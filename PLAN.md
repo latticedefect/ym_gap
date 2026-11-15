@@ -1,0 +1,246 @@
+# PLAN — the mass gap for the OpenAI existence statement
+
+Written 2026-11-15 (Tom: "All of this needs to be put into plan"). It covers the Yang–Mills work in this folder,
+what was found in Turok's papers, in rh-lean and in the OpenAI collection, and the order of what comes next. The
+record of what is proved is `README.md`; the thesis-side account is
+`thesis_final/09_strong_yangmills_qed_precision/OPENAI_YM_THESIS_MECHANISMS_2026-11-14.md` (§3.21 for this pass).
+This file says what to do. Nothing in it is a claim that the gap is proved.
+
+Rules of work that apply here: check one Lean file at a time with `lake env lean` (no `lake build` until Tom asks);
+rh-lean is changed only from a session rooted there; nothing is committed until Tom asks. Another session is
+working in this folder (`LadderGap.lean`, `OAI/`), so shared files (`README.md`, `YMGap.lean`, `lakefile.toml`,
+the mechanisms note) get small edits only.
+
+## 0. Where it stands
+
+| | |
+|---|---|
+| Terminal | `YangMills.JointExistenceWithGap` (`YMGap/MassGap.lean`): their existence statement with `HasMassGap Δ` |
+| Proved | `jointExistenceWithGap_of_inequality : OneScaleInequality → JointExistenceWithGap` (`TheirTheorem.lean`), on their `YangMills.constructed` |
+| Open | one `sorry`, `oneScaleInequality` (`Challenge.lean`) |
+| Split (new) | `OneScaleInequality ↔ OneScaleGap ∧ VacuumUnique` (`SecondDifference.lean`): the gap above the ground space, with no vacuum subtraction, and the unique vacuum. These are the assessors' open items 1 and 2 |
+
+Added 2026-11-15 in this pass, each checked alone, standard axioms, not yet built by `lake`:
+
+| File | Content |
+|---|---|
+| `YMGap/SecondDifference.lean` | the split; `GapAbove`; `LatticeGapAbove` (reflected two-point pairs only) equivalent to the limit form |
+| `YMGap/CenterSymmetry.lean` | the twist of one sheet of links by a scalar group element leaves the lattice law unchanged; the Polyakov loop has expectation zero at every coupling |
+| `YMGap/KreinSquares.lean` | the Wilson energy as a sum of squares; reflection positivity as "odd part ≤ even part" |
+| `YMGap/TwistedTrace.lean` | the partition function with a twisted action; it depends on the twist only modulo coboundaries; moving the twist across a Wilson loop multiplies the loop by a phase; the free energy of a twist is at most `2|β|` per twisted plaquette |
+| `YMGap/TraceDoubling.lean` | the doubling criterion for torus partition functions, as a recursion on a function `L n w` (no measure, no operator): `Δ ≤ 2⁻¹⁰` at one box gives `Δ(2ᵏn, 2ᵏw) ≤ 2^{−2ᵏ}/64` and a gap `log 2 / n` at every larger volume |
+| `YMGap/TraceConcentration.lean` | the hypotheses of the criterion in one direction, proved for a finite spectrum: `p ≥ 0`, `1 + s ≤ e^p`, `(λ_j/λ₁)ⁿ ≤ 2p`, `p(2n) ≤ 4p(n)²` |
+| `YMGap/KreinPencil.lean` | the thesis's pencil form for the transfer step (`pen ℓ` of the Brandt tower, with the vacuum for the photon): the one-scale inequality is "Krein index one" (`contractsAt_iff_no_negPlane`), is pole-paid positivity, splits by sector under a swap, and is contraction of the area of every pair of vectors (`contractsAt_iff_area`: the swap-odd part of two copies, where there is no vacuum); the terminal from either form. `TraceConcentration` gained `Z_sq_sub_Z_two_mul`: the doubling defect is the trace on that swap-odd part |
+| `YMGap/ReplicaArea.lean` | the area statement on two copies of Wilson's law (`LatticeAreaContraction`: antisymmetrised reflected pairs, no expectation value subtracted), equivalent to the one-scale inequality of the limit in both directions; the terminal from it |
+| `YMGap/WilsonPencil.lean` | the Wilson pencil's companion transfer and invariant metric at any `q`; the vacuum is the indefinite direction |
+
+## 1. The route this plan puts first: the trace route
+
+**Where it comes from.** The OpenAI collection (`openai-math/`, result family 215) proves, for the two-dimensional
+`O(3)` and `O(4)` models, which are asymptotically free: a unique vacuum, a gap of the full transfer operator on the
+whole vacuum complement, uniform in the volume and fixed in physical units, and for `O(3)` the continuum limit. The
+method is in `preprints/The-canonical-massive-continuum-limit-of-the-two-dimensional-O3-model-October-4-2026/build/sections/trace.tex`
+and `preprints/Sharp-mass-bounds-for-the-two-dimensional-O4-model-September-23-2026/build/sections/finite-volume.tex`:
+
+1. With `Z(n, w)` the partition function of the torus with periods `n`, `w`, the defect
+   `Δ(n, w) = 4 log Z(n, w) − log Z(2n, 2w)` cancels every term of `log Z` proportional to the area.
+2. Transfer positivity in each direction makes the one-direction defects nonnegative and makes each square when
+   its direction is doubled ("concentration of the transfer trace").
+3. So `Δ ≤ 2⁻¹⁰` at one box propagates to all doublings, and the ratio of the second to the first transfer
+   eigenvalue at every larger volume is at most `e^{−(log 2)/n}` ("rectangular doubling criterion").
+4. The physics input is one statement: at a box of fixed physical size, `Δ` is small at every fine cutoff. In
+   their papers it comes from the exact renormalisation and an endpoint comparison.
+5. A slab estimate then gives decay for all bounded local observables, hence the gap of the full transfer
+   operator (`trace.tex`, "A uniform physical gap"; `os.tex`).
+
+This is the same shape as the open statement here, with the input moved from correlators to partition functions:
+no observable, no vacuum subtraction, and it yields the gap and the unique limit together.
+
+**Steps.**
+
+| # | Step | Status |
+|---|---|---|
+| T1 | The recursion, two directions, on an abstract `L n w` | **done** (`TraceDoubling.lean`: `delta_double`, `delta_iterate`, `gap_of_delta`) |
+| T2 | Concentration of the trace for a finite spectrum | **done** (`TraceConcentration.lean`) |
+| T3 | Join T1 and T2: a family of finite spectra indexed by the spatial period, with `Z(n, w) = Σ λ_i(w)ⁿ` and the same in the other direction, satisfies `Positivity` | next; needs the statement that the two directions give the same `Z` |
+| T4 | Countably many eigenvalues (a trace-class positive operator) in T2 | next; `tsum` in place of the finite sum |
+| T5 | Four directions in T1. The defect is `16 log Z(n) − log Z(2n)` on the hypercubic torus, with four one-direction defects | to do; the algebra of `trace.tex` Proposition "Rectangular doubling criterion" with four directions; read `finite-volume.tex` for whether their Proposition is already for any dimension |
+| T6 | Wilson tori with four different periods, and the transfer operator in each direction: positive, trace class, `Z = Tr Kⁿ`. The submission's lattice has one side length, so this is new lattice code here; reflection positivity in every direction is `reflection_positive_wilsonLaw` after a relabelling of axes | to do; the largest piece of construction. In their library: `YM.Slice.reflected_positive`, and the transfer-operator representation used in their Theorem 5.1 (locate) |
+| T7 | From the gap of the transfer operators at every volume to `LatticeGapAbove` and `VacuumUnique` for their family (the slab estimate and the plane limit of `trace.tex` §"Local insertions and the volume limit"), then `OneScaleInequality` by the split | to do; this is where the two halves of the split are both produced |
+| T8 | **The input**: `Δ ≤ 2⁻¹⁰` at one box of fixed physical size along the family. Stated as a named open statement on the Wilson partition functions, replacing `oneScaleInequality` | open (physics). Nothing here proves it. In two dimensions it came from exact renormalisation; here it would have to come from control of `log Z` at the physical scale |
+
+After T7 the project's single `sorry` would be T8: an inequality between five partition functions.
+
+## 2. The other tracks
+
+### A. The gap inequality (`OneScaleGap`)
+- Done: `GapAbove` and its three forms; equivalence with the lattice form; `contracts_off_ground_of_gapAbove`.
+- Next: A1, the count of negative directions of `u ↦ ⟪u, (1 − T)(κ − T)u⟫` on a finite-dimensional space equals the
+  number of eigenvalues in `(κ, 1)` (the index Tom asked about; compare rh-lean's sealed
+  `pencilRealisation_card_negEigen_le_one`).
+- Done (2026-11-15, `KreinPencil.lean`; mechanisms note §3.23): A1b. The thesis's Krein index and swap were read in
+  full (`brandt_bridge/BrandtBridge/{KreinLanger,BrandtTower,PontryaginPencil,PencilGaps,LocalWeil}.lean`; rh-lean's
+  `KreinHeckeTwistedMoment.lean`, `Phi4Scalar.lean`). `ContractsAt V ℓ w` is the Brandt tower's `pen_cusp_nonneg`
+  (Ramanujan at `ℓ`) for the transfer step, term for term. Carried over: index one (an equivalence here), pole-paid
+  positivity, the swap-odd sector, and the two-copy form `contractsAt_iff_area`. In the thesis the positivity is
+  Deligne's theorem, a field; here it is the open statement, so these are forms of it and not proofs.
+- Next: A3, the lattice form of the area statement: for two observables `F`, `G` on two independent copies of the
+  Wilson law, antisymmetrised under the swap of the copies (`Replica.lean`), the reflected pair at separation `2ℓ`
+  is at most `w²` times the pair at separation zero. No means are subtracted. Then its limit, as
+  `latticeGapAbove_iff_gapAbove` does for the single copy.
+- Next: A4, a swap of the chamber from a lattice symmetry (charge conjugation, a spatial reflection), to instantiate
+  `Swap`.
+- Open: A2, whether `OneScaleGap` alone gives the terminal (the selected phase without `VacuumUnique`); it needs
+  the gap inequality localised in the phase, through their `Spread`/`Resolution` (`YM/Phase/Unique.lean`).
+
+### B. The unique vacuum (`VacuumUnique`)
+- Next: B1, its lattice form: the connected reflected pair of `F` with `F_t` tends to zero as `t → ∞`, with no
+  rate, uniformly along the family; equivalent to `UniqueHeat` by their `emerges` and the density of the smeared
+  vectors (the density needs `tendsto_mean_bulb` once more).
+- To read: B2, the `O(3)` paper's `uniqueness.tex` ("two descriptions of one cutoff", two incommensurable periods)
+  and the `O(4)` paper's "unique periodic local limit".
+- Picture (literature, not formalised): with `N` coexisting phases the transfer matrix has `N` top eigenvalues
+  split by a surface tension times the cross-section, then a gap (Borgs–Imbrie).
+
+### C. Twists, loops and the area law (the assessors' open item 4)
+- Done: `CenterSymmetry.lean`, `TwistedTrace.lean`.
+- Next: C1, the twisted partition function as a trace: for the twist on one sheet in a time direction,
+  `Z_twisted = Tr(κ Kⁿ)` with `κ` the twist acting on the states of a spatial torus; then `|Z_twisted| ≤ Z` and the
+  flux sectors. Needs T6.
+- Next: C2, the doubling criterion with a twist inserted (the "twisted trace" of the `O(4)` paper,
+  `04-bethe-transfer.tex`, `06-comparison.tex`: "Cauchy–Schwarz bounds a twisted pairing by the geometric mean of
+  its two untwisted doubled-half pairings").
+- To do: C3, the Tomboulis–Yaffe inequality (Wilson loop ≤ a power of `(1 − Z_twisted/Z)/2`) by reflection
+  positivity; Kanazawa's form for SU(N) (arXiv:0808.3442). Check the exact statement against the paper first.
+- To do: C4, `periodic_ode_ratio` (`openai-math/lean/OAI/Probability/ClassicalON/PeriodicODE.lean`): a positive
+  periodic `F` with `F'' ≥ −δF` has `F(x)/F(y) ≥ 1 − δP²/2`. It is calculus only; copy it adapted to this pin
+  (their pin is Lean 4.34.1) once the other session has finished with `OAI/`.
+- Open: C5, the analytic step of the `O(n)` proof for plaquettes. In `ClassicalON` the bound on the twisted
+  partition function comes from a fourth variation in two rotation directions that do not commute
+  (`RotationInequality.lean`, `rotation_family_bound`; `MixedWard.lean`; `MatrixSquare.lean`). The twist there is
+  a field of rotations on the edges and the Ward identity is its invariance under gradients. For a gauge theory
+  the corresponding exact symmetry is the centre twist, which is discrete; a continuous twist of the plaquettes is
+  not a symmetry. Whether a fourth-order inequality survives is not known.
+- Link to rh-lean and the thesis: the trace with `(−1)^F` inserted (`MobiusFermion.lean`, notebook 159: the finite
+  form of `ζ(s) · Σ μ(n) n^{−s} = 1` is `det(I − uB) · det(I − uB)⁻¹ = 1`; sealed `RH.Thesis.MoebiusDoor`), and
+  `KreinHeckeTwistedMoment.twistedTraceMoment_eq_zero_of_swap` (a swap that reverses the character and preserves
+  the trace Gram forces the twisted moment to vanish). The second has the same shape as
+  `integral_wilsonLoop_eq_zero_of_crossing`. A common statement is not written.
+
+### D. The O(n) proof as a template for decay (the Lean-verified one)
+`openai-math/lean/OAI/Probability/ClassicalON/` (117 files; comparator `lean/ComparatorChallenges/ClassicalON.lean`):
+exponential decay of the spin two-point function for the two-dimensional `O(n)` model, `n ≥ 3`, at every
+temperature, uniformly over finite subgraphs and over edge strengths in `[0, β]`.
+- Architecture: Ward identities for local rotations; the fourth-variation family inequality; the twisted partition
+  function `Z(t)` with the two boundary layers of an annulus pinned at relative angle `t`; `Z(π)/Z(0) ≥ 1 − ε` at
+  one scale; the crossing probability of a sign cluster is exactly `1 − Z(π)/Z(0)`; disjoint annuli are
+  independent after pinning; coarse paths.
+- D1 (to read, then decide): the slab reduction of Durhuus and Fröhlich (thesis reference
+  `15_self_energy_synthesis/refs/2509.04688_dynamical_area_law.md`, and the mechanisms note §3.11b) turns a
+  `d`-dimensional gauge theory into a `(d − 1)`-dimensional model with values in the group, in the environment of
+  the horizontal links. For SU(2) in three dimensions that is an `O(4)` model in two dimensions with a rotation on
+  each edge, which is the object `W(A)` of the `O(n)` paper's `rotation.tex`. Their theorem is uniform in the edge
+  strengths, not in a field of rotations. For four dimensions the reduced model is three-dimensional and can
+  order.
+
+### E. Entropy and curvature
+- Literature, not formalised: a logarithmic Sobolev inequality gives a gap and does not degrade with volume;
+  Bakry–Émery gives it from curvature; Shen–Zhu–Zhu carry it out for lattice Yang–Mills at `|β| < 1/(16(d − 1))`
+  in their normalisation (`β < N²/48` in the normalisation of `wilsonLaw`, `1/12` for SU(2), against `3.9·10⁻³`
+  for the cluster bound here).
+- E1 (possible): replace the cluster bound's range by theirs. It needs Riemannian geometry on products of the
+  group that Mathlib does not have; not scheduled.
+- Area: the family 265 of the collection proves an entropy area law from a spectral gap in two dimensions. Not
+  used.
+
+### F. The trace of the stress tensor
+- Their proved law `r⁸ log²(1/r) ⟨Θ(r)Θ(0)⟩ → 3 dim g/π⁴` is the short-distance end of the channel that Turok's
+  dimension-zero scalar couples to.
+- F1 (possible): the long-distance end as a consequence of `HasMassGap Δ`: `traceTwo r` decays like `e^{−Δr}`.
+  It needs the Euclidean vectors of `ConstructedVectors.lean` for the one-point word. Not scheduled.
+
+### G. The Krein index, the swap and the Grassmann levels: the list (Tom, 2026-11-15)
+
+Tom: "Krein index + swap"; "we also have level with the Grassmannian but yes Wilson's law, make a list to do all of
+these"; "it should be in rh-lean formalized as well"; "Corner.lean relates to the Turok work".
+
+Where the thesis has it (read in full 2026-11-15 unless marked):
+
+| Thesis / Bridge / rh-lean | What it says | For the transfer step |
+|---|---|---|
+| `brandt_bridge/BrandtBridge/PontryaginPencil.lean` (`pen`, `pen_cusp_nonneg`, `pen_noNegPlane`) | the pencil is `≥ 0` off the photon and has no negative plane | `KreinPencil.lean` (done) |
+| rh-lean sealed `RH.Thesis.Fib.PFLevel` (definition read; nothing else) | positivity of the Weil form on photon-free windows at a level `x` | **no correspondence.** I first wrote that `ContractsAt` is this statement at the level `ℓ`; that was an analogy of shape (positivity off the pole), stated as more than it is. The rh-lean session that checked the sealed statements reports that `PFLevel`, a Weil-form input, does not map onto the transfer-step contraction. The exact correspondence is the pencil's (`pen_cusp_nonneg` ↔ `ContractsAt`, rate `2√ℓ/(ℓ+1)`) and only that |
+| `LocalWeil.lean` (`pen_frickeOdd_nonneg`), `KreinHeckeTwistedMoment.lean` | the swap-odd sector has no ghost; a swap kills the twisted moment | `Swap` (done, as a hypothesis); G5 |
+| `openai-math/lean/OAI/Bridge/Corner.lean` (`collective_plucker`, `wardProduct_ne_zero`, `wardConvergence_iff_bounded`) | the levels' collective kernel is rank one, so every 2×2 minor vanishes; every finite Grassmann product is zero-free; the open input is exactly a bound uniform in the level | the transfer kernel `⟪u, e^{−tH}v⟫` tends to the rank-one kernel `⟪u,Ω⟫⟪Ω,v⟫` (clustering), and its 2×2 minors are the area form; G1, G3 |
+| `openai-math/lean/OAI/Bridge/WardGrassmann.lean` (lines 1–120 read) | the Grassmann product over the primes with the Ward counterterm that removes the photon's pole | the antisymmetric part of two copies removes the vacuum with no counterterm; G4 |
+| `openai-math/lean/OAI/Bridge/WilsonPencil.lean` | the D4 Wilson time kernel is the Hecke pencil at 2; `T_λᵀ M_λ T_λ = 2 M_λ`, `det M_λ = (8 − λ²)/4`: the metric is positive exactly in the Ramanujan range, and indefinite at the photon | G6 |
+| rh-lean `LIVE_PROOF.md` §7.12.11 (first 60 lines read) | the positive Grassmannian is positivity of all minors, order by order | G4 |
+
+The list, in order:
+
+| | Step | State |
+|---|---|---|
+| G0 | The pencil, index one, pole-paid positivity, the swap by sector, the area of every pair of vectors; the terminal from each | **done** (`KreinPencil.lean`) |
+| G1 | **Wilson's law, two copies.** The area statement on the lattice measures: for two observables on two independent copies of the Wilson law, antisymmetrised, the reflected pair at separation `2ℓ` is at most `κ` times the pair at separation zero, in the limit along the family | **done** (`ReplicaArea.lean`: `LatticeAreaContraction`, `latticeAreaContraction_of_contractsAt`, `contractsAt_of_latticeArea`, `constructedLatticeArea_iff_block`, `jointExistenceWithGap_of_latticeArea`). Not done, G1b: the definition is the product of single-copy pairs; the identity with the expectation on the product of two copies of the lattice law (independence) is not formalised |
+| G2 | **Levels.** The one-scale inequality at one level `ℓ` gives it at every level with the same rate | **done** (`KreinPencil.lean`: `contractsAt_level`, `pencil_nonneg_level`) |
+| G3 | **Plücker.** The 2×2 minor `⟪u,E_t u'⟫⟪v,E_t v'⟫ − ⟪u,E_t v'⟫⟪v,E_t u'⟫` of the transfer kernel is bounded by `w^{t/ℓ}` times the two areas; so the kernel tends to rank one at the rate of the gap (Corner's `collective_plucker` in the limit) | part: the principal minor (`u' = u`, `v' = v`) is the area form (`contractsAt_iff_area`, `gramDet_E_eq`), and the convergence to rank one on the diagonal is `norm_inner_E_sub_le` (`BlockContraction.lean`). The general minor needs the Cauchy–Schwarz inequality for the Gram determinant form; to do |
+| G4 | **Higher Grassmann levels.** The Gram determinant of `k` vectors, the `k`-th exterior power, and the trace identity `e_k(λⁿ)` from `Z(n), …, Z(kn)` (Newton); `det(1 − uT) · det(1 − uT)⁻¹ = 1` | to do |
+| G5 | **A swap of the chamber** from a lattice symmetry (charge conjugation, a spatial reflection), to instantiate `Swap` | to do |
+| G6 | **The Wilson pencil's 2×2 metric** at any `q`: `Tᵀ M T = q M`, `det M = (4q − λ²)/4`, negative at the vacuum's eigenvalue `λ = q + 1` (`−(q−1)²/4`, the number in `pen_photon`), positive exactly when the normalised eigenvalue is at most `2√q/(q+1)`; the gap form `κ − (1+κ)T + T²` is `κ` times the vacuum's pencil `(1 − T)(1 − T/κ)` | **done** (`WilsonPencil.lean`, Mathlib only) |
+| G7 | The Gram-matrix form of index one (the thesis's `gram_noNegPlane`, `card_negEigen_le_one`, stated for a general form) | to do |
+| G8 | rh-lean: the transfer-step forms as intake there | **done** as a copy (`rh-lean/intake/raw/plans_2026-11-15/ym_krein_pencil/`, commits `465cf2bf`, `04afd0a9`, not pushed): three Mathlib-only files compile there, two are copies only |
+
+## 3. Where things live
+
+| What | Here (`new-physics`) | rh-lean | OpenAI collection |
+|---|---|---|---|
+| Their Yang–Mills proof | `ym_gap/YM/` (copied, 9,467 modules) | `intake/raw/yangmills_ym/` | — |
+| Ward identities and the square inside their proof | `ym_gap/YM/AnalyticNext/CUBIC_MATCH/Ward.lean`, `QUARTIC_MATCH/Ward.lean`, `AnalyticBridge/VERIFIED_RESET_STEP/Squares.lean` | same files in the intake | — |
+| The doubling criterion | `ym_gap/YMGap/TraceDoubling.lean`, `TraceConcentration.lean` | — | papers of family 215 (`trace.tex`, `finite-volume.tex`); no Lean of theirs |
+| Decay for `O(n)`, verified | `openai-math/lean/OAI/Probability/ClassicalON/` | **not in the intake** (`intake/raw/openai_bridge/lean` has only `OAI/Bridge` and `OAI/Thesis`) | `lean/docs/215.md` |
+| Twisted partition function | `ym_gap/YMGap/TwistedTrace.lean`, `CenterSymmetry.lean` | — | `ClassicalON/PeriodicPartition.lean` (`potential_partition_ratio`), `AnnulusCrossing.lean` |
+| Twisted trace, thesis | `thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/` | `intake/raw/thesis_rh/lean_rh_final/RHClose/KreinHeckeTwistedMoment.lean`, `TwistedVEdgeTrace.lean`, `TwistedCuspSynthesis.lean` | — |
+| Möbius / `(−1)^F` | `thesis_final/notes/Turok Correspondance/notebooks/159_…` | sealed `RH.Thesis.MoebiusDoor`; `intake/raw/thesis_lean_framework/Framework/Brandt/MobiusFermion.lean` | — |
+| Reflection | `ym_gap/YMGap/ReflectionPositivity.lean`, `HalfEnergy.lean` | sealed `RH.KreinLanger` (`kernel_posSemidef`, `ham_comm_W`, `pencilRealisation_card_negEigen_le_one`), `RH.LocalWeil.pen_frickeOdd_nonneg`; intake `plans_2026-11-11/hurwitz_wilson` (reflection, crossing weight an `NNKernel`), `ym_positivity`, `plans_2026-11-03/sheet_swap` | `ClassicalON/TorusDouble.lean`; the reflection modules of the quasi-RH proof (`OAI/NumberTheory/DirichletL/Reflection/`) |
+| Sheet swap | `thesis_final/09_…/review_checks_2026-10-29/sheet_swap_icosian/` | `intake/raw/plans_2026-11-03/sheet_swap/SheetSwap.lean` (`σ ≠ W`) | — |
+| Turok's papers | `thesis_final/notes/Turok Correspondance/` | `intake/raw/thesis_other/notes/Turok Correspondance/` | — |
+| Map of all of it | this file; the mechanisms note | `dag/YM_MAP.md` §8 (points here) | `openai-math/CONTENTS.md` |
+
+## 4. The rh-lean side (from a session rooted there)
+
+1. Take `openai-math/lean/OAI/Probability/ClassicalON/` and its comparator into the intake
+   (`intake/raw/openai_bridge/`), with the three papers of family 215 that carry the trace argument.
+2. An intake folder for the twisted trace at rh-lean's pin: the recursion and the concentration lemmas
+   (`TraceDoubling.lean`, `TraceConcentration.lean` use Mathlib only and should compile there unchanged), and the
+   statement joining `twistedTraceMoment_eq_zero_of_swap` with the centre twist.
+3. `dag/YM_MAP.md` §8: add the split, the trace route and this plan.
+
+## 5. Reading still owed
+
+- The `O(3)` paper: `trace.tex` §"A fixed physical box" and §"Local insertions and the volume limit", `os.tex`,
+  `uniqueness.tex`, `volume.tex`. The `O(4)` paper: `finite-volume.tex`, `rectangle-doubling`, `06-comparison.tex`.
+- The `O(n)` paper: `rotation.tex` from "The family inequality" on, `annulus.tex`, `clusters.tex`.
+- Their Yang–Mills library: the bodies of `CUBIC_MATCH/Ward.lean`, `QUARTIC_MATCH/Ward.lean`, `Squares.lean`; where
+  the transfer-operator representation of Theorem 5.1 is.
+- Turok: seven of the fifteen papers are known only through the digest; `3_synthesis_connections.md`,
+  `4_writeup_for_turok.md` and the correspondence notebooks are unread; Ch4 §4.3.3.
+
+## 6. Housekeeping
+
+- The six files of §0 and `LadderGap.lean` are imported by `YMGap.lean` and have never been built by `lake`.
+  `.lake/build/lib/lean/YMGap/` has hand-written outputs for `CenterSymmetry`, `TwistedTrace`, `TraceDoubling`,
+  `TraceConcentration` (written with `lake env lean -o` so that later files can import them); the next build
+  replaces them.
+- The whole folder is untracked in git.
+- `YMGap/MassGap.lean`'s header still says the terminal rests on three `sorry`s; the `## Build` section of the
+  README was empty on 2026-11-15 morning.
+- The mechanisms note has two sections numbered around 3.20: the ladder is §3.20, the Turok pass is §3.21.
+
+## 7. Order
+
+1. T3, T4 (close the abstract trace argument in two directions).
+2. T5 (four directions).
+3. A3 (the area statement on two copies of the lattice law), then B1 and A1.
+4. T6, then C1 (Wilson tori with unequal periods; the twist as a trace).
+5. T7 and the restatement of the open statement as T8.
+6. C2–C4. C5 and D1 are research questions, not steps.

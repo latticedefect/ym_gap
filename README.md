@@ -1,0 +1,1320 @@
+# ym_gap — additions to the OpenAI Yang–Mills Lean, stated against its public specification
+
+Started 2026-11-14 (Tom: "can we improve their lean", "Yes, set it up").
+
+The OpenAI submission of 2026-10-28 proves `YangMills.JointExistence` (`ChallengeSpec.lean`). Its three public
+statement files import only Mathlib, so statements about its conclusions can be written and checked without its
+9,477 source files. This project holds such statements.
+
+## Layout
+
+| File | What it is |
+|---|---|
+| `PublicTheory.lean`, `PublicWilson.lean`, `ChallengeSpec.lean` | their public statement files, copied byte for byte from yang-mills-group/YM @ 55ba9fc, `submissions/openai-20261028/submission/`; hashes in `SPEC.sha256` (equal to their `SOURCES.sha256` entries); their licence and notice are `LICENSE.openai-ym`, `NOTICE.openai-ym` |
+| `YMGap/MassGap.lean` | the mass gap stated in their language, with its elementary consequences; no `sorry` |
+| `YMGap/PhaseUniqueness.lean` | clustering of the mixed state forces every phase to agree with it; no `sorry` |
+| `YMGap/WilsonLoop.lean` | paths, holonomy and the Wilson loop on their `Configuration`; gauge invariance, the bound by one, the Wilson energy as a sum over elementary loops; no `sorry` |
+| `YMGap/WilsonLaw.lean` | their `wilsonLaw` is a probability measure at every β; loop expectations exist and are bounded by one; no `sorry` |
+| `YMGap/ZeroCoupling.lean` | the exact results at β = 0: disjoint regions are uncorrelated; loops through a once-used link vanish; no `sorry` |
+| `YMGap/ReflectionPositivity.lean` | reflection positivity of their `wilsonLaw` from a `WilsonReflection` (a reflection splitting); no `sorry` |
+| `YMGap/TimeReflection.lean` | the time reflection on their lattice and the invariance of the Wilson energy under it; no `sorry` |
+| `YMGap/LinkClasses.lean` | shared, positive and negative links on a lattice of even side; no `sorry` |
+| `YMGap/ReflectionSplit.lean` | the splitting preserves the product measure; no `sorry` |
+| `YMGap/HalfEnergy.lean` | the half energy, the assembled splitting, and `reflection_positive_wilsonLaw`; no `sorry` |
+| `YMGap/Translation.lean` | translations of their lattice; the Wilson energy and `wilsonLaw` are translation invariant; how translations pass through the time reflection; no `sorry` |
+| `YMGap/HankelLattice.lean` | observables of a time slab, reflection positivity for them, the time correlator, and its positivity as a kernel in the time shifts (positive Hankel matrices); no `sorry` |
+| `YMGap/HankelGap.lean` | the thesis's Hankel criterion for a gap, copied byte for byte from `brandt_bridge/BrandtBridge/HankelGap.lean` (sha256 `25ab2a7f…8234`); it compiles unchanged at their pin; no `sorry` |
+| `YMGap/ChannelGap.lean` | the correlator is real and satisfies Cauchy–Schwarz; the Hankel gap condition on their correlator, its consequences (exponential decay), and its relation to the thesis's criterion; no `sorry` |
+| `YMGap/Replica.lean` | two copies of the lattice; the partial swap of the copies on a set of links preserves the doubled product measure; no `sorry` |
+| `YMGap/Activity.lean` | the Wilson weight as a product of plaquette factors in `[1, e^{2|β|}]`; the weight of a set of plaquettes in two copies; no `sorry` |
+| `YMGap/ClusterBound.lean` | the cluster induction: the estimate behind exponential clustering, independent of the lattice size; no `sorry` |
+| `YMGap/Clustering.lean` | the covariance under `wilsonLaw` as a doubled integral, and the clustering theorem for a general distance; no `sorry` |
+| `YMGap/PlaquetteCount.lean` | at most 6 plaquettes through a link and 21 sharing a link with a plaquette, the true counts in four dimensions, on their lattice of any size; no `sorry` |
+| `YMGap/TimeClustering.lean` | **exponential clustering in the time direction at small `|β|`, uniform in the volume**, with explicit constants; the connected time correlator; no `sorry` |
+| `YMGap/SlabClustering.lean` | clustering against observables of a time slab; the correlator of a mean-zero local observable decays in the torus distance; no `sorry` |
+| `YMGap/SpectralGap.lean` | log-convexity of the even correlators, the finite-volume form of the gap, and **the gap in the infinite-volume limit**; no `sorry` |
+| `YMGap/HankelLimit.lean` | the correlator of a combination of time translates is a Hankel sum; **the Hankel gap condition holds in the infinite-volume limit**; no `sorry` |
+| `YMGap/VolumeComparison.lean` | the expectation with only a set `Q` of plaquettes in the action; it does not feel plaquettes far from the observable; no `sorry` |
+| `YMGap/BoxPotential.lean` | a box `[0, R)⁴` in the torus, its depth function and the plaquettes of its interior; no `sorry` |
+| `YMGap/BoxEmbedding.lean` | the same box in lattices of different sizes; the expectation over its interior plaquettes is the same number in all of them; no `sorry` |
+| `YMGap/InfiniteVolume.lean` | **the infinite-volume limit exists and is unique among the periodic lattices**, at small `|β|`, with an exponential rate; no `sorry` |
+| `YMGap/LimitGap.lean` | the time correlator of a box observable is the expectation of a box observable; **the infinite-volume limit has a mass gap**, with no hypothesis of convergence; no `sorry` |
+| `YMGap/MomentOperator.lean` | from a moment sequence with the two Hankel conditions, a real Hilbert space, a vector and a self-adjoint operator of norm at most `λ` with those moments; imports only Mathlib; no `sorry` |
+| `YMGap/ChannelOperator.lean` | positivity of the limiting correlators; **the transfer operator of the limit in the channel of an observable, self-adjoint with `‖T‖ ≤ λ`**; no `sorry` |
+| `YM/` (9,456 files), `PublicView.lean`, `WilsonBridge.lean`, `HierarchyBridge.lean`, `TraceBridge.lean`, `ContactSpec.lean`, `ContactBridge.lean`, `Construction.lean`, `Solution.lean` | their library and their final theorem, copied byte for byte from yang-mills-group/YM @ 55ba9fc (taken from the copy in `~/Developer/rh-lean/intake/raw/yangmills_ym/`; hashes in `SPEC.sha256`, each checked against their `SOURCES.sha256`): the import closure of `Construction` and `Solution`, 9,467 modules. **Their existence theorem is in this project**: `YangMills.constructed` (`Construction.lean`) and `YangMills.jointExistence` (`Solution.lean`) build here and `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for both. Their `YM.lean` is not copied |
+| `YMGap/GapSupport.lean` | `YM.Paley.supports_above`: their support lemma with a gap, the analytic core of `SpectralInput`; no `sorry` |
+| `YMGap/EnergyGap.lean` | against the public axioms: decay in Euclidean time of the time translations gives the energy gap `σ(H) ⊂ {0} ∪ [Δ, ∞)`; no `sorry` |
+| `YMGap/Reduction.lean` | uniform clustering of the lattice family and of the continuum correlations, stated on their public objects; **the terminal proved from three named inputs**; no `sorry` |
+| `YMGap/Boost.lean` | boosts as elements of their public `ProperLorentz` (determinant one with no matrix computed); a nonzero momentum of the forward cone with `p² < Δ²` is carried by a boost to energy below `Δ`; no `sorry` |
+| `YMGap/LorentzGap.lean` | covariance of the energy–momentum measure, from the public Poincaré action and `W0`; **under `W0` an energy gap is a mass gap: `LorentzInput` is proved**; no `sorry` |
+| `YMGap/EuclideanGap.lean` | why the reconstruction input is not reached from the public fields; the Euclidean vectors stated on the public objects (`Hierarchy.EuclideanVectors`); **given them, clustering of the selected phase gives the mass gap**; no `sorry` |
+| `YMGap/ConstructedVectors.lean` | on their copied library: **the hierarchies of the submission's construction have Euclidean vectors** (`hierarchy_euclideanVectors`); the terminal from the transfer input and the clustering input stated for their construction; no `sorry` |
+| `YMGap/ConstructedTransfer.lean` | on their copied library: **the transfer step for the hierarchies of the submission's construction** (`hierarchy_timeClusters`: uniform clustering of the lattice family gives clustering of the mixed continuum state, from their point limits); **the terminal from the clustering input alone** (`jointExistenceWithGap_of_constructedClustering`); no `sorry` |
+| `YMGap/ConstructedPhases.lean` | on their copied library: **clustering of the mixed state makes the vacuum of the mixed theory unique** (`uniqueHeat_of_timeClusters`), and then **there is one phase** (`subsingleton_phases`, `hierarchy_phasesAgree`); **the terminal from uniform clustering alone** (`jointExistenceWithGap_of_uniformClustering`); no `sorry` |
+| `YMGap/BlockContraction.lean` | on their copied library: **one inequality at one block scale** (`ContractsAt V ℓ w`: one step of the transfer operator blocked to Euclidean time `ℓ` contracts everything orthogonal to the vacuum by `w < 1`); it gives decay at every time, a unique vacuum and **the mass gap `−log w / ℓ`** (`hasMassGap_of_contractsAt`); **the terminal from it** (`jointExistenceWithGap_of_blockContraction`); **uniform clustering implies it** (`constructedBlockContraction_of_uniform`); no `sorry` |
+| `YMGap/LatticeContraction.lean` | on their copied library: **the one-scale inequality on the Wilson lattice measures of the family** (`LatticeBlockContraction C f s κ`: for every finite combination `F` of smeared words, `Re⟨(θF)^* F_s⟩ − |⟨F⟩|² ≤ κ (Re⟨(θF)^* F⟩ − |⟨F⟩|²) + ε` on all large volumes and fine lattices); **it gives the inequality of the limit** (`contractsAt_of_lattice`, through their smeared limits and their peaking argument); **the terminal from it** (`jointExistenceWithGap_of_latticeContraction`); no `sorry` |
+| `YMGap/SmearedVectors.lean` | on their copied library: the vectors of smeared words in the Osterwalder–Schrader space (`smearedVec`, an integral of word vectors), their inner products, vacuum components and time translates; **the converse: the inequality of the limit gives the lattice inequality** (`latticeBlockContraction_of_contractsAt`); **the two open statements are equivalent** (`constructedLatticeContraction_iff_block`) and **uniform clustering gives the lattice statement** (`constructedLatticeContraction_of_uniform`); no `sorry` |
+| `YMGap/TheirTheorem.lean` | on their final theorem: `OneScaleInequality` (every family with their data `Final` satisfies the one-scale inequality on its Wilson lattice measures); **their `YangMills.constructed` and `OneScaleInequality` give the terminal** (`jointExistenceWithGap_of_inequality`); no `sorry` |
+| `YMGap/SecondDifference.lean` | the open statement split in two. `GapAbove V ℓ κ`: `κ‖u‖² − (1+κ)‖e^{−ℓH}u‖² + ‖e^{−2ℓH}u‖² ≥ 0` for every vector, the gap above the ground space with no vacuum subtraction; **`contractsAt_iff_gapAbove_and_uniqueHeat`**: the one-scale inequality is that gap inequality together with a unique vacuum; `LatticeGapAbove`, the same inequality on the Wilson lattice measures, using reflected two-point pairs only, equivalent to the statement on the limit (`latticeGapAbove_iff_gapAbove`); **`oneScaleInequality_iff_gap_and_vacuum`**: `OneScaleInequality ↔ OneScaleGap ∧ VacuumUnique`; `jointExistenceWithGap_of_gap_and_vacuum`; no `sorry` |
+| `YMGap/CenterSymmetry.lean` | the centre symmetry: for a scalar matrix `z = ω·1` in the gauge group, the twist by `z` of every link in one direction that starts on one hyperplane (one sheet of links) leaves `wilsonEnergy` and `wilsonLaw` unchanged at every `β` (`wilsonEnergy_centerTwist`, `integral_wilsonLaw_centerTwist`); a Wilson loop is multiplied by `ω` to its net crossing number of the sheet (`wilsonLoop_centerTwist`); **the Polyakov loop has expectation zero at every coupling** for `ω ≠ 1` (`integral_polyakovLine_eq_zero`); no `sorry` |
+| `YMGap/KreinSquares.lean` | two identities: the Wilson energy is a sum of squares, each plaquette term `‖1 − U_p‖²/(2N)` in the Frobenius norm (`wilsonEnergy_eq_sum_sq`); the reflection form is the square of the part even under the reflection minus the square of the odd part, and on observables of the positive half the odd part is dominated by the even part (`WilsonReflection.odd_le_even`); no `sorry` |
+| `YMGap/TwistedTrace.lean` | the partition function with a twisted action (`twistedPartition`): on the plaquette `p` the holonomy is multiplied by `z^{n p}` for a scalar group element `z = ω·1`; it depends on `n` only modulo coboundaries (`twistedPartition_add_coboundary`); moving the twist across a Wilson loop multiplies the loop by a phase (`twistedLoop_add_coboundary`); the free energy of a twist is at most `2|β|` per twisted plaquette (`twistedPartition_ratio_bounds`); no `sorry` |
+| `YMGap/TraceDoubling.lean` | the doubling criterion of OpenAI's `O(3)`/`O(4)` mass-gap papers, as a recursion on a function `L n w` (the logarithm of a torus partition function): with `Δ = 4L(n,w) − L(2n,2w)`, in which area terms cancel, `Δ ≤ 2⁻¹⁰` at one box gives `Δ(2ᵏn, 2ᵏw) ≤ 2^{−2ᵏ}/64` (`delta_iterate`) and a gap `log 2/n` at every larger volume (`gap_of_delta`); Mathlib only; the positivity of the transfer operators is a hypothesis; no `sorry` |
+| `YMGap/TraceConcentration.lean` | that hypothesis in one direction for a finite spectrum `λ_i ≥ 0`, `Z n = Σ λ_iⁿ`, `p n = 2 log Z n − log Z(2n)`: `p ≥ 0`, `1 + s ≤ e^p` for the excited trace `s`, `(λ_j/λ₁)ⁿ ≤ 2p` and `p(2n) ≤ 4p(n)²` when `p ≤ 1/4`; Mathlib only; no `sorry` |
+| `YMGap/KreinPencil.lean` | the thesis's pencil form for the transfer step, `pencil V ℓ w u = w²‖u‖² − ‖e^{−ℓH}u‖²` (the Brandt tower's `pen ℓ u u = 4ℓ‖u‖² − ‖T_ℓ u‖²`, with the vacuum for the photon and `ContractsAt` for Ramanujan at `ℓ`): `ContractsAt` is `pencil ≥ 0` off the vacuum, is pole-paid positivity for every vector (`contractsAt_iff_pencil_paid`), and is "no negative-definite plane", Krein index one (`contractsAt_iff_no_negPlane`); for a swap (a unitary involution commuting with the transfer step and fixing the vacuum, a hypothesis) the odd sector has no ghost and the statement splits by sector (`Swap.pencil_odd_nonneg`, `Swap.contractsAt_iff_even_odd`); for two copies, `ContractsAt` is contraction of the Gram determinant of every pair of vectors, with nothing subtracted (`contractsAt_iff_area`); the terminal from either form (`jointExistenceWithGap_of_kreinIndexOne`, `jointExistenceWithGap_of_areaContraction`); no `sorry` |
+| `YMGap/ReplicaArea.lean` | **the area statement on two copies of Wilson's law**: `LatticeAreaContraction C f s κ` (for two finite combinations `F`, `G` of smeared words, `Re⟨F;F⟩_s · Re⟨G;G⟩_s − |⟨F;G⟩_s|² ≤ κ (Re⟨F;F⟩₀ · Re⟨G;G⟩₀ − |⟨F;G⟩₀|²) + ε` eventually along the family: the antisymmetrised reflected pair on two independent copies, as products of single-copy pairs; no expectation value); it follows from the one-scale inequality of the limit (`latticeAreaContraction_of_contractsAt`) and gives it back (`contractsAt_of_latticeArea`, with the empty word, whose vector is the vacuum, for `G`); `ConstructedLatticeArea ↔ ConstructedBlockContraction`; **`jointExistenceWithGap_of_latticeArea`**; no `sorry` |
+| `YMGap/WilsonPencil.lean` | the thesis's Wilson pencil at any `q`, Mathlib only: companion transfer `T` and metric `M` of `1 − λz + qz²` with `Tᵀ M T = q M`, `det M = (4q − λ²)/4`; positive exactly in the Ramanujan range; at the vacuum's eigenvalue `λ = q + 1` it is `−(q − 1)²/4` (`vacuum_metric`); `metric_nonneg_iff_contract`: positive metric is contraction by `2√q/(q + 1)`; `second_difference_eq`: the gap form is the vacuum's pencil; no `sorry` |
+| `YMGap/PlaquetteActivity.lean` | the cluster induction for any plaquette activity (`PlaqActivity`: for each plaquette a measurable function of its four links with values in `[1, bound]`): `PlaqActivity.cluster_bound`, with `bound² − 1` in place of `e^{4|β|} − 1`; no `sorry` |
+| `YMGap/PlaquetteWeightClustering.lean` | **exponential clustering in time for any plaquette weight**: for a measurable weight `w` of the plaquette holonomy with `0 < lower ≤ w ≤ upper`, under the law with density `∝ Π_p w`, `‖⟨AB⟩ − ⟨A⟩⟨B⟩‖ ≤ 2‖A‖‖B‖ (63((upper/lower)² − 1))ᵐ (1 + 1/21)^{6|X|}` (`PlaquetteWeight.time_clustering`); the Wilson weight as an instance, giving back the bound of `time_clustering` (`time_clustering_of_activity`); no `sorry` |
+| `YMGap/ReferenceLevel.lean` | **the open statement on the reference level of their renormalisation group**: their library has an exact blocking kernel and a history of levels (`YM/RG/Block.lean`, `History.lean`), returned by their final theorem as `C.Makes`; `History.levelLaw N p m` is the law of the level-`m` field, a probability measure, the Wilson law at the top level, and one step down is the image under the kernel; `exists_blocked`: every reference-level expectation is a Wilson expectation of a blocked observable with the same bound; `reference_weak`: the reference coupling is large; `ReferenceGap` (open) and `ReferenceBridge` (not done) with `jointExistenceWithGap_of_reference : ReferenceGap → ReferenceBridge → JointExistenceWithGap` |
+| `YMGap/LadderGap.lean` | the (2,3,n) ladder, Mathlib only, off the route: the angle excess `π(1/n − 1/6)` and its sign (sphere `n < 6`, plane `n = 6`, hyperbolic `n > 6`); `ladderGap n A = π(1/6 − 1/n)/(4A)`, zero at 6, increasing, tending to `π/(24A)` as `n → ∞`; the rotation of order `n` on the `(q+1)`-regular tree tends to the gap `(√q − 1)²`, the vacuum is its Wick rotation at `½ log q`, the contraction factor is `1/cosh(½ log q)`; the Casimir `s(1 − s)` under the fold and the Wick rotation; **Hardy's inequality on the half-line and McKean's bound `¼ ∫ f²/y² ≤ ∫ (f_x² + f_y²)` on the upper half-plane** (`hardy_halfline`, `mckean_halfplane`, `ladder_massGap`); the half-plane metric `(dx² + dy²)/(κ y²)` has curvature `−κ`, by Liouville's formula and from the Riemann tensor with OpenAI's `gaussianCurvature` (`gaussianCurvature_hyperbolic`, `halfPlane_pullback`); **Gauss–Bonnet for the (2,3,n) triangle** (`gaussBonnet_triangle`, `triArea_ladder`) and the gap with the triangle's own area (`ladder_gap_of_triangle`) |
+| `OAI/Geometry/IsometricImmersion/{Calculus/CoordinateDerivatives,Metric,Metrics/WarpedMetric}.lean`, `OAI.sha256` | three files of OpenAI's mathematics library (openai/math), copied unchanged: coordinate derivatives; Christoffel symbols, Riemann tensor and Gaussian curvature of a two-dimensional metric; the warped metric and its curvature |
+| `YMGap/GoldenTree.lean` | the thesis's golden tree kernel: on the `(q+1)`-regular tree `C u^{d}` is the Green's function of `(u⁻¹ + qu) − A`; reflection positivity of the two-point function; the transfer eigenvalue `u`; the φ box (the reflected form as physical minus internal, internal contracted by `√u`); at `q = 3`, `u = φ⁻²`: `β = 6 − √5`, amplitude `1/√5`, gap `2 log φ`, contraction `φ⁻¹`; imports only Mathlib and `MomentOperator.lean`; no `sorry`; not a statement about a gauge theory |
+| `Definitions/Def_RH_Golden_Chi5.lean`, `GoldenResidue.lean`, `GoldenResidue.pin.diff` | from the rh-lean repository (latticedefect/rh-lean, Lean 4.33.1): its definition of `χ₅`, copied unchanged (sha256 `a93c0f54…ec5ab`), and `intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean` (sha256 there `0e0270d9…e9679`) **adapted to this pin: ten lines**, listed in the `.diff` (three renamed Mathlib identifiers at six lines, `Ideal.mul_le_left`/`mul_le_right` swapped at three, one cast step). 107 theorems, standard axioms: `ℚ(√5)` has discriminant 5, class number 1, regulator `log φ`; `ζ_K = ζ·L(χ₅)` for `Re s > 1`; the residue at 1 and `L(1, χ₅)` are `2 log φ/√5` |
+| `YMGap/PrimeTrees.lean` | the three frequencies: the tree at `q` with weight `q^{−s}` is the Green's function of `(q^s + q^{1−s}) − A`; at the photon point `s = 1` the gap is `log q`; the cell `{2, 3, 5}` has kernel `(5/96)/N`, transfer rates `log 2, log 3, log 5`, and these are independent; no `sorry` |
+| `YMGap/PlaquetteTree.lean` | the tree kernel and the plaquette action: the kernel inverts the Ihara (Kazakov–Migdal) operator `1 − uA + qu²`; the connected correlations of `wilsonLaw` are bounded by the tree kernel along a ray with weight per step `63(e^{4|β|} − 1)`; **at `|β|` up to the golden coupling the plaquette action clusters at the rate `φ⁻²` and the transfer operator of its infinite-volume limit has norm at most `φ⁻²`**; no `sorry` |
+| `YMGap/GoldenArithmetic.lean` | the tie: the gap of the golden tree kernel is twice the regulator, its amplitude `1/√|d|`, and amplitude × gap is the residue of `ζ_{ℚ(√5)}` at 1 and `L(1, χ₅)`; no `sorry` |
+| `YMGap/Challenge.lean` | one named open statement, a `sorry` (`oneScaleInequality`: the one-scale inequality on the Wilson lattice measures, with no existence part), and `YangMills.jointExistenceWithGap` proved from it and their theorem; not in the default target |
+| `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
+
+## What `YMGap/MassGap.lean` proves
+
+- `WightmanTheory.HasMassGap Δ`: `0 < Δ` and the energy–momentum projection of `{p ≠ 0, p² < Δ²}` is zero.
+- `EnergyMomentumMeasure.projection_eq_zero_iff_diagonal`: a region has zero projection iff every state's diagonal
+  measure gives it mass zero.
+- `HasMassGap.mono`: a gap is a gap at every smaller positive value.
+- `HasMassGap.energy`: with the spectrum condition (`W0`), the projection of `{p ≠ 0, time p < Δ}` is zero, which
+  is `σ(H) ⊂ {0} ∪ [Δ, ∞)`.
+- `JointExistenceWithGap` and `JointExistenceWithGap.toJointExistence`.
+
+## What `YMGap/PhaseUniqueness.lean` proves
+
+The assessment's §6.2 remark ("a short calculation shows ∫|S^ξ(A) − S^mix(A)|² dν = 0. Continuity and full support
+would then identify every component"), against the public fields `mixture`, `characterContinuity`, `fullSupport`
+and `normalized`.
+
+- `eq_integral_of_integral_conj_mul_eq`: on a compact space with a probability measure of full support, a continuous
+  complex `f` with `∫ conj f · f = conj (∫ f) · ∫ f` equals its mean everywhere.
+- `Hierarchy.phase_eq_mixed`: given a squaring sequence for a word (correlations tending, in every phase and
+  boundedly, to `conj S^ξ · S^ξ`) along which the mixed state clusters, `S^ξ = S^mix` for that word and every `ξ`.
+- `Hierarchy.phases_agree`: if that holds for every word, any two characters have the same correlations.
+
+The two hypotheses are not proved for the submission's hierarchy. The conjugate word is not in the public
+specification, so the squaring sequence is a hypothesis; clustering of the mixed state is open.
+
+## What `YMGap/WilsonLoop.lean` and `YMGap/WilsonLaw.lean` prove
+
+Their observables are local (a fixed finite stencil per insertion), so a Wilson loop of fixed physical size is not
+among them. These files define it on their configurations and prove what holds at every coupling.
+
+- `holonomy_gaugeAct`: along a path from `a` to `b`, the holonomy transforms to `t a * holonomy U γ * (t b)⁻¹` under
+  the gauge transformation of their `WilsonRegularity.invariant`.
+- `wilsonLoop_gaugeAct`: the Wilson loop of a closed path is gauge invariant.
+- `norm_wilsonLoop_le_one`: it has norm at most one.
+- `holonomy_square`, `wilsonEnergy_eq_sum_wilsonLoop`: the elementary square has holonomy `plaquette`, and their
+  `wilsonEnergy` is `Σ (1 − Re W(square))`; `wilsonEnergy_nonneg`, `wilsonEnergy_le`: it lies in
+  `[0, 2 · (number of plaquettes)]`.
+- `isProbabilityMeasure_wilsonLaw`: their `wilsonLaw g l β haar` is a probability measure at every real `β`, for a
+  probability `haar`; `wilsonLaw_zero`: at `β = 0` it is the product measure.
+- `integrable_wilsonLoop`, `norm_integral_wilsonLoop_le_one`: the expectation of a Wilson loop exists and has norm at
+  most one.
+
+Not proved: any decay of the expectation with the loop (perimeter bound, area law), gauge invariance of the law, a
+continuum limit of loops.
+
+## What `YMGap/ZeroCoupling.lean` proves
+
+At β = 0 their law is the product measure, and the β = 0 forms of a mass gap and of an area law are exact.
+
+- `integral_mul_of_disjoint_links`: two observables that read disjoint sets of links are uncorrelated. The
+  correlation length is zero.
+- `integral_wilsonLoop_pi_eq_zero`: for a `haar` of mean zero (`HaarMeanZero`: every entry of the defining
+  representation integrates to zero), a Wilson loop that runs along some link exactly once has expectation zero.
+- `integral_wilsonLoop_square_eq_zero`: in particular the elementary square, on a lattice of side at least two.
+
+`HaarMeanZero` is a hypothesis. It holds for normalised Haar measure when the defining representation has no
+invariant vector; that is not proved here and does not follow from the public `GaugeGroup.IsSimple`. Nothing is
+proved for β ≠ 0.
+
+## Reflection positivity
+
+Reflection positivity is what gives a lattice measure a transfer operator. For the Wilson action it is a theorem of
+Osterwalder and Seiler; the submission uses it internally and it is not in the public specification.
+
+Proved (`ReflectionPositivity.lean`):
+
+- `integral_mul_conj_reflected`: on `X₀ × X₁ × X₁` with measure `ν₀ ⊗ ν₁ ⊗ ν₁`,
+  `∫ f(x₀, x₁) · conj f(x₀, x₂) = ∫ ‖∫ f(x₀, ·)‖² dν₀`.
+- `WilsonReflection.reflection_positive`: given a `WilsonReflection` (a splitting of the configurations into shared
+  links and two halves exchanged by the reflection, carrying the product measure to `νShared ⊗ νHalf ⊗ νHalf` and
+  writing `wilsonEnergy` as half energy plus reflected half energy), for every real β and every bounded measurable
+  observable φ of the positive half, `∫ φ(positive) · conj φ(negative) d(wilsonLaw)` is a nonnegative real.
+
+Proved (`TimeReflection.lean`), the first piece of that splitting:
+
+- `reflectSite`, `reflectConfig`: the reflection `t ↦ −t`; spatial links are read at the reflected site, time links
+  one step below it and inverted.
+- `plaquette_reflect_spatial`, `plaquette_reflect_time`: what the reflection does to each plaquette.
+- `wilsonEnergy_reflectConfig`: the Wilson energy is invariant under the reflection.
+
+Proved, the rest of the splitting, on a lattice of side `2 L`:
+
+- `LinkClasses.lean`: `reflectLink` and its involutivity; the time coordinate as a number and its values after
+  reflection; `IsFixedLink` (spatial links in the hyperplanes `t = 0` and `t = L`) and `IsPosLink` (time links
+  starting at `t < L`, spatial links at `0 < t < L`); `link_trichotomy`, `not_fixed_and_pos`,
+  `not_pos_and_reflect_pos`: every link is shared, positive, or the reflection of a positive link, and exactly one
+  of the three; `linkEquiv : shared ⊕ (positive ⊕ positive) ≃ links`.
+- `ReflectionSplit.lean`: `measurePreserving_reflectionSplit`: the map
+  `U ↦ (U on shared, U on positive, reflectConfig U on positive)` carries the product of `haar` over the links to the
+  product of the three product measures, for a `haar` invariant under inversion.
+- `HalfEnergy.lean`: `links_of_pos_or_fixed` (a shared or positive plaquette reads only shared and positive links);
+  `halfEnergy` (the positive plaquettes plus half of the shared ones); `wilsonEnergy_eq_halfEnergy_add`;
+  `wilsonReflection`, the assembled `WilsonReflection`.
+
+**`reflection_positive_wilsonLaw`** (`HalfEnergy.lean`): on a lattice of even side, for a probability `haar`
+invariant under inversion and every real β, if φ is a bounded measurable function of the shared and positive links,
+then `∫ φ(U) · conj φ(reflected U) d(wilsonLaw)` is a nonnegative real number. No other hypothesis.
+
+Not proved: that normalised Haar measure on the gauge group is invariant under inversion (true for a compact
+group; here it is the instance argument `haar.IsInvInvariant`).
+
+## Time correlators, Hankel positivity and the gap condition
+
+A transfer operator `T` would give, for an observable `F` of the positive half, the correlator
+`C(n) = ⟨Tⁿ F, F⟩`, with `⟨Tⁱ F, Tʲ F⟩ = C(i + j)`. On a finite torus translations move observables out of the half,
+so `T` is not an operator on a fixed Hilbert space there. What is proved is the form-level content, for shifts that
+fit in the half lattice. Throughout: a lattice of side `2 L`, a probability `haar` invariant under inversion, any
+real β, and a bounded measurable `F` that reads only the links of the time slab `[0, a]` (`DependsOnSlab a F`).
+
+Proved (`Translation.lean`):
+
+- `wilsonEnergy_shiftConfig`, `integral_wilsonLaw_shiftConfig`: the Wilson energy and expectations under
+  `wilsonLaw` are invariant under lattice translations (`integral_wilsonLaw_comp`: under any map preserving the
+  product measure and the energy).
+- `reflectConfig_shiftConfig`: reflecting a translated configuration is translating the reflected one by the
+  reflected vector.
+
+Proved (`HankelLattice.lean`):
+
+- `reflection_positive_slab`: for an observable of the slab `[0, L]`, `∫ F(U) · conj F(reflected U)` is a
+  nonnegative real.
+- `timeCorrelator β haar F n = ∫ F(U shifted n steps in time) · conj F(reflected U)`, and
+  `integral_shiftTime_mul_conj`: `∫ F(shift i) · conj F(shift j of reflected) = C(i + j)`.
+- **`timeCorrelator_psd`**: for any finite family of shifts `n` with `a + nᵢ ≤ L` and any complex `x`,
+  `Σᵢ Σⱼ xᵢ conj xⱼ C(nᵢ + nⱼ)` is a nonnegative real. `hankel_timeCorrelator_psd`: in particular the Hankel
+  matrices `[C(i + j)]`, `i, j ≤ N`, `a + N ≤ L`, are positive semidefinite. `timeCorrelator_even_nonneg`:
+  `C(2k) ≥ 0`.
+
+Proved (`ChannelGap.lean`):
+
+- `timeCorrelator_im_eq_zero`, `timeCorrelator_sq_le`: `C(i + j)` is real and `C(i + j)² ≤ C(2i) · C(2j)`.
+- `HankelGapCondition β haar F a L r`, the gap of the channel of `F` at rate `r` per lattice step: for every family
+  of shifts with `a + nᵢ + 1 ≤ L` and every complex `x`,
+  `Σᵢ Σⱼ xᵢ conj xⱼ (C(nᵢ + nⱼ) − r² C(nᵢ + nⱼ + 2))` is a nonnegative real. In operator language
+  `⟨u, (1 − r² T²) u⟩ ≥ 0` on the span of the time translates of `F`. Two steps, because the reflection is through
+  a site hyperplane and makes `T²` positive, not `T`.
+- `hankelGapCondition_zero`: at `r = 0` the condition is reflection positivity and holds.
+  `HankelGapCondition.mono`: a gap at rate `r` is a gap at every smaller rate.
+- **`HankelGapCondition.decay`**: under the condition, `|r|ⁿ · |C(n)| ≤ C(0)` for every `n = i + j` with
+  `a + i ≤ L`, `a + j ≤ L` (`.step`, `.even_decay`: `r² C(2k+2) ≤ C(2k)`, `r^{2k} C(2k) ≤ C(0)`).
+- `HankelGapCondition.thesis_form`: under the condition, the shifted Hankel form of the thesis's criterion, for the
+  sequence `m ↦ C(2m)` with parameter `r²`, is nonnegative on every window that fits.
+- `gap_iff_hankel_sq`: the thesis's `gap_iff_hankel` applied to `T²`. For a symmetric `T` on a finite-dimensional
+  real inner product space, every eigenvalue of `T²` that `v` meets is at most `1/r²` iff that same form, with
+  `⟪v, T^{2m} v⟫` in place of `C(2m)`, is nonnegative on every window.
+
+**The condition does not fit the torus** (found and proved the same day, after the statements above were written).
+`HankelGapCondition.correlator_zero_of_one_lt`: time is periodic, so `C(2L) = C(0)`; for an observable of the
+time-zero hyperplane the window of the condition reaches `2L`, the decay gives `r^{2L} C(2L) ≤ C(0)`, and for
+`r² > 1` that forces `C(0) = 0`. The correlator of a periodic lattice decays from both sides and turns back up past
+the midpoint, so `⟨u, (1 − r² T²) u⟩ ≥ 0` with `r > 1` is not a property of the submission's finite lattice. The
+implications above are correct as stated, but their hypothesis is not satisfiable there for `r² > 1`. The condition
+is the right statement on a lattice with an open time direction, where the thesis's criterion makes it equivalent
+to a spectral gap; that lattice is not in the public specification and is not built here. On the torus the
+statement that holds is exponential clustering in the torus distance, which is the next section.
+
+Not built: a transfer operator on a Hilbert space (it needs an infinite or open time direction).
+
+## Strong coupling: exponential clustering, uniform in the volume
+
+For small `|β|` the connected correlations of `wilsonLaw` decay exponentially, at a rate and with constants that do
+not depend on the size of the lattice. This is the finite-volume content of a mass gap at strong coupling
+(Osterwalder–Seiler). It is proved for every lattice size `l`, every probability `haar` (no invariance is used) and
+either sign of `β`. Write `δ = e^{4|β|} − 1`.
+
+**`time_clustering`** (`TimeClustering.lean`): if `A` is bounded by `cA` and reads only a finite set `X` of links
+at time distance at least `m` from the hyperplane `t = 0` (distance on the torus), and `B` is bounded by `cB` and
+reads only links based at time zero, then
+
+    ‖⟨A B⟩ − ⟨A⟩⟨B⟩‖ ≤ 2 · cA · cB · (63 δ)ᵐ · (1 + 1/21)^(6 |X|).
+
+**`timeCorrelator_connected_bound`**: for an observable `F` of finitely many spatial links `X₀` at time zero, and
+`n < l`,
+
+    ‖C(n) − ⟨F⟩ · conj ⟨F⟩‖ ≤ 2 · ‖F‖² · (63 δ)^min(n, l − n) · (1 + 1/21)^(6 |X₀|).
+
+The bounds decay when `63 δ < 1`, that is `|β| < log(1 + 1/63) / 4 ≈ 3.9 · 10⁻³`. The exponent `min(n, l − n)`
+is the torus distance. At `β = 0` the bound is zero at every nonzero distance.
+
+How it is proved:
+
+- `Activity.lean`: `exp(−β · wilsonEnergy) = const · Π_p boost`, with `1 ≤ boost ≤ e^{2|β|}`. The activity
+  `boost − 1` is nonnegative for either sign of `β`. Because of that no estimate on ratios of partition functions is
+  needed anywhere: removing a plaquette never increases the integral of the weight (`clusterNorm_erase_le`).
+- `Replica.lean`, `Clustering.lean`: `⟨A B⟩ − ⟨A⟩⟨B⟩ = ½ ∫∫ (A(U) − A(U'))(B(U) − B(U')) · weight · weight / Z²`
+  over two copies (`replica_integral`, `integral_wilsonLaw_eq_boost`); exchanging the copies on a set of links
+  preserves the doubled product measure (`measurePreserving_swapOn`).
+- `ClusterBound.lean`, `cluster_bound`: induction on the number of plaquettes. One plaquette touching the support of
+  `A − A'` is removed at a time; its weight is `1 + (dw − 1)` with `0 ≤ dw − 1 ≤ δ`. The first term has one
+  plaquette fewer on the support; the second gains `δ`, enlarges the support by four links and brings it at most
+  one step closer. When no plaquette touches the support the integral vanishes by the partial swap
+  (`integral_cluster_eq_zero`). The induction closes when `λ + δ θ^κ ≤ λ θ`, with `κ` the number of plaquettes
+  meeting a plaquette. There are no polymers, no counting of connected sets and no convergence of a series.
+- `covariance_bound` (`Clustering.lean`): the theorem for any potential `d` on the links that changes by at most one
+  across a plaquette. The time distance on the torus is one such potential (`timeDist_plaq`); a spatial distance
+  would be another.
+- `PlaquetteCount.lean`: `κ ≤ 21`, and at most 6 plaquettes through a link. These are the true values in four
+  dimensions (a link lies in two plaquettes for each of the three other axes; a plaquette shares a link with itself
+  and five others through each of its four links). An earlier version had the crude counts 320 and 80; sharpening
+  them (2026-11-15) enlarged the admissible `|β|` by a factor of about fifteen.
+
+Not proved, and the limits of this result:
+
+- It is a statement at small `|β|`, the strong-coupling end. The continuum limit of the submission is at large
+  `β`. Nothing here bears on the mass gap of the continuum theory, and the constants give no control as `β` grows.
+- The admissible range `|β| < 3.9 · 10⁻³` is still below the true radius of the strong-coupling expansion (the
+  factor 3 in `63 = 3 · 21` and the one-plaquette-at-a-time recursion are not sharp).
+- The prefactor grows exponentially in the number of links `A` reads. It is uniform in the volume for local
+  observables, not for observables of a whole time slab.
+- The passage from uniform clustering to a spectral gap in the infinite-volume limit is the next section.
+- Clustering is proved in the time direction. The general theorem covers any direction; the spatial case is not
+  written out.
+
+## The gap in the infinite-volume limit, at strong coupling
+
+Uniform clustering and reflection positivity together give the spectral gap of the transfer operator in the
+infinite-volume limit, in the form of an inequality between correlators. Here the lattice has even side `2 L`, `haar`
+is a probability measure invariant under inversion, `δ = e^{4|β|} − 1` and `λ = 63 δ`.
+
+The argument (`SpectralGap.lean`):
+
+- Reflection positivity makes the even correlators `sₙ = C(2n) = ⟨Tⁿ G, Tⁿ G⟩` log-convex, `sₙ₊₁² ≤ sₙ sₙ₊₂`
+  (`timeCorrelator_sq_le`), so the ratios `sₙ₊₁ / sₙ` do not decrease and `s₁^{k+1} ≤ s_{k+1} · s₀ᵏ`
+  (`logConvex_ratio`, `logConvex_pow`).
+- Clustering bounds `s_{k+1}` for a mean-zero local observable `G` of a slab `[0, a]`
+  (`timeCorrelator_meanZero_bound`, from `time_clustering_slab` in `SlabClustering.lean`).
+- **`timeCorrelator_pow_le`**, the finite-volume form of the gap: for a window `k + 1` that fits in the lattice,
+  `C(2)^{k+1} ≤ 2 ‖G‖² · λ^{min(2(k+1), l − a − 2(k+1)) − a} · (1 + 1/21)^{6 |X₀|} · C(0)ᵏ`. The constants do not
+  depend on the lattice.
+- `le_mul_of_pow_bound`: if `c₂ᴺ ≤ K μ^{N − s} c₀^{N − 1}` for all large `N`, then `c₂ ≤ μ c₀`.
+
+**`gap_in_limit`**: take lattices of sides `2 L k` with `L k → ∞` and `λ ≤ 1`. On each lattice take an observable
+`G k` of mean zero, bounded by `c`, reading at most `M` links, all in the time slab `[0, a]`. If along the sequence
+`C(0) → c₀` and `C(2) → c₂`, then
+
+    c₂ ≤ λ² · c₀.
+
+`C(0) = ⟨G, G⟩` and `C(2) = ⟨T G, T G⟩` in the reflection inner product, so this is `‖T G‖ ≤ λ ‖G‖` in the limit,
+for local vectors orthogonal to the vacuum: a mass gap of at least `−log λ` per lattice step.
+
+**`hankel_gap_in_limit`** (`HankelLimit.lean`): if `C(t) → cor t` for every `t`, then for every family of shifts `n`
+and every complex `x`,
+
+    Re Σᵢ Σⱼ xᵢ conj xⱼ cor(nᵢ + nⱼ + 2) ≤ λ² · Re Σᵢ Σⱼ xᵢ conj xⱼ cor(nᵢ + nⱼ).
+
+With `r = 1/λ` this is the Hankel gap condition `⟨u, (1 − r² T²) u⟩ ≥ 0` of `ChannelGap.lean` for the limiting
+correlator, on all combinations `u = Σ xᵢ T^{nᵢ} G`. The periodic lattice cannot satisfy it for `r > 1`; the limit
+does. It follows from `gap_in_limit` applied to `u`, whose correlators are the Hankel sums (`timeCorrelator_comb`).
+
+Not proved, and the limits of this result:
+
+- These two theorems are stated for any sequence of lattices and observables along which the correlators converge.
+  That the expectation of every local observable does converge is the next section.
+- The Hilbert space and the operator `T` are built in the last section, channel by channel.
+- The thesis's `gap_iff_hankel` is for a finite-dimensional symmetric `T`. The inequality proved here is the
+  limiting form of its hypothesis; the restatement in the thesis's exact form (even shifts, powers of `r` absorbed
+  into `x`, as in `HankelGapCondition.thesis_form`) is not written out for the limit, and its conclusion about
+  eigenvalues is not transported to the infinite-dimensional limit.
+- Strong coupling only: `|β| < 3.9 · 10⁻³`. The submission's continuum limit is at large `β`, and nothing here
+  reaches it.
+- The observables are functions of finitely many links in a time slab; gauge invariance plays no role and is not
+  used.
+
+## The infinite-volume limit exists and is unique, at strong coupling
+
+Fix a bounded measurable observable `a` of the links of a box `[0, R₀)⁴`. It can be read in the lattice of every
+side (`placed l R₀ 0 a`); `torusMean β haar R₀ a l` is its expectation under `wilsonLaw g l β haar`. With
+`λ = 63 (e^{4|β|} − 1)`, for every probability `haar`:
+
+- **`torusMean_sub_le`**: for lattices of sides `l, l' ≥ R₀ + 2m`,
+  `‖⟨a⟩_l − ⟨a⟩_{l'}‖ ≤ 4 ‖a‖ λ^{m−1} (1 + 1/21)^{6 · #links of the box}`.
+- **`exists_infiniteVolume_limit`**: for `λ < 1` the limit `ω(a) = lim_{l → ∞} ⟨a⟩_l` exists. The limit is over all
+  lattice sizes, so every sequence of lattices whose sides tend to infinity gives the same value.
+- **`torusMean_sub_limit_le`**: `‖⟨a⟩_l − ω(a)‖ ≤ 4 ‖a‖ λ^{m−1} (1 + 1/21)^{6 · #links}` for `l ≥ R₀ + 2m`: the
+  convergence is exponential in the side of the lattice.
+
+How it is proved:
+
+- `ClusterBound.lean`, `cluster_bound_weighted`: the cluster induction with the second observable dominated by a
+  bounded nonnegative weight, the bound being in terms of the integral of that weight. With a constant weight it is
+  the earlier `cluster_bound`.
+- `VolumeComparison.lean`, `gibbsMean_sub_le`: for sets of plaquettes `Q ⊆ Q'` and an observable at distance `m`
+  from the plaquettes of `Q' \ Q`, `‖⟨A⟩_{Q'} − ⟨A⟩_Q‖ ≤ 2 ‖A‖ λᵐ θ^…`. In two copies the difference is
+  `∫∫ (A(U) − A(U')) · weight_{Q' \ Q}(U) · weight_Q(U) weight_Q(U') / (Z_{Q'} Z_Q)`, which is the weighted estimate
+  with the weight of `Q' \ Q` in the first copy. No ratio of partition functions is estimated.
+- `BoxPotential.lean`: the depth of a site in the box `[0, R)⁴` of a torus of side at least `R`; it changes by at
+  most one across a plaquette, including across the wrap of the torus (`boxPot_plaq`), and the plaquettes outside
+  the interior of the box sit at potential zero.
+- `BoxEmbedding.lean`: the marginal of a product measure on a subfamily of coordinates
+  (`measurePreserving_comp_of_injective`); an interior plaquette has the same weight in two lattices for
+  configurations that agree on the box (`boost_castSite`); hence the expectation over the interior plaquettes of an
+  observable of the box is the same number in both (`gibbsMean_interior_cast`).
+- `InfiniteVolume.lean`: move the observable `m` steps along every axis, by translation invariance, so that it sits
+  at depth `m` in the box `[0, R₀ + 2m)⁴`; in each lattice remove the plaquettes outside the interior of the box;
+  what is left is common to the two lattices.
+
+Not proved, and the limits of this result:
+
+- Uniqueness is among the periodic lattices of the submission: all sizes give one limit. Other boundary conditions
+  are not treated, so this is not uniqueness of the Gibbs state in the sense of Dobrushin, Lanford and Ruelle.
+- The limit is a number for each observable. The state as a functional on an algebra of local observables, its
+  positivity and its invariance are not packaged.
+- Strong coupling only, `|β| < 3.9 · 10⁻³`. The submission's uniqueness question is at weak coupling, along its
+  continuum sequence, and is untouched.
+
+## The infinite-volume limit has a mass gap, at strong coupling
+
+The last two sections join (`LimitGap.lean`). The time correlator of an observable of a box is itself the
+expectation of an observable of a larger box, so it converges; the gap inequality then holds for the limit with no
+hypothesis of convergence.
+
+- `timeCorrelator_placed`: for `F = placed l R₀ 0 a`, `C_F(t) = torusMean β haar (2 R₀ + t + 1) (corObs R₀ t a) l`,
+  where `corObs` is the forward copy times the conjugate of the reflected copy, written in the coordinates of the
+  box `[0, 2 R₀ + t + 1)⁴` after a translation by `R₀` in time. `integral_placed_reflect`: likewise for the
+  expectation of the reflected observable. The identities hold in the lattice of every side.
+- `timeCorrelator_sub_const`: `C_{F − ⟨F⟩}(t) = C_F(t) − ⟨F⟩ · conj ⟨F reflected⟩`.
+
+**`limit_has_gap`**: let `haar` be a probability measure invariant under inversion, `λ = 63 (e^{4|β|} − 1) < 1`,
+and `a` a bounded measurable observable of the links of a box `[0, R₀)⁴`. There is `cor : ℕ → ℂ` such that, along
+the lattices of even side, the time correlator of `a − ⟨a⟩` at separation `t` converges to `cor t` for every `t`,
+and for every family of shifts `n` and every complex `x`
+
+    Re Σᵢ Σⱼ xᵢ conj xⱼ cor(nᵢ + nⱼ + 2) ≤ λ² · Re Σᵢ Σⱼ xᵢ conj xⱼ cor(nᵢ + nⱼ).
+
+In operator language: on the vectors `u = Σ xᵢ T^{nᵢ} (a − ⟨a⟩)` of the limit, `⟨T u, T u⟩ ≤ λ² ⟨u, u⟩`, a mass gap
+of at least `−log λ` per lattice step. There is no remaining hypothesis: the statement is about the submission's
+`wilsonLaw` on its own lattices, for every gauge group of its `GaugeGroup` type whose `haar` is a probability
+measure invariant under inversion.
+
+Not proved, and the limits of this result:
+
+- Strong coupling only, `|β| < 3.9 · 10⁻³`. The continuum limit of the submission is at large `β`. This is the
+  classical strong-coupling mass gap of lattice gauge theory (Osterwalder and Seiler), in a small range of `β`, and
+  it says nothing about the gap of the continuum theory.
+- The limit along even sides only is used for the correlators (the reflection needs an even side); the expectations
+  themselves converge along all sides.
+- The Hilbert space and the operator `T` are built in the next section, channel by channel.
+- Observables are functions of finitely many links; gauge invariance is not used and not needed.
+- `haar.IsInvInvariant` is a hypothesis; it holds for Haar measure on a compact group and is not proved from the
+  submission's `GaugeGroup`.
+
+## The transfer operator of the limit, as an operator on a Hilbert space
+
+The Hankel inequalities are turned into an operator.
+
+**`exists_moment_operator`** (`MomentOperator.lean`, Mathlib only). Let `c` be a real sequence and `L` the linear
+functional on real polynomials with `L(Xⁿ) = c n`. If `L(p²) ≥ 0` and `L((X p)²) ≤ λ² L(p²)` for every polynomial
+`p` (in coefficients: `Σ pᵢ pⱼ c(i + j) ≥ 0` and `Σ pᵢ pⱼ c(i + j + 2) ≤ λ² Σ pᵢ pⱼ c(i + j)`), then there are a
+real Hilbert space `H`, a vector `v` and a bounded operator `T` with
+
+    T self-adjoint,   ‖T‖ ≤ λ,   |s| ≤ λ for every s in the spectrum of T,   ⟪Tᵐ v, Tⁿ v⟫ = c(m + n).
+
+`H` is the completion of the polynomials for the semi-inner product `⟪p, q⟫ = L(p q)`, `T` is multiplication by
+`X`, and `v` is the polynomial `1`. This is the direction of the thesis's Hankel criterion that produces the
+operator from the Hankel condition, without the restriction to finite dimension.
+
+**`limit_channel_operator`** (`ChannelOperator.lean`). Let `haar` be a probability measure invariant under
+inversion, `λ = 63 (e^{4|β|} − 1) < 1`, and `a` a bounded measurable observable of the links of a box. Let `cor t`
+be the limit, along the lattices of even side, of the time correlator of `a − ⟨a⟩` at separation `t`. Then there
+are a real Hilbert space `H`, a vector `v` and a bounded operator `T` on `H` with
+
+    T self-adjoint,   ‖T‖ ≤ λ,   |s| ≤ λ for every s in the spectrum of T,   ⟪Tᵐ v, Tⁿ v⟫ = Re cor(m + n).
+
+`H` is the closure of the span of the time translates of `a − ⟨a⟩` in the reflection inner product of the limit,
+`v` is the class of `a − ⟨a⟩`, and `T` is translation by one step in time. Its spectrum lies in `[−λ, λ]`: every
+state that `a` reaches is transferred with a factor of absolute value at most `λ`, an energy of at least `−log λ`
+per lattice step above the vacuum. `hankel_psd_in_limit` supplies the positivity: the Hankel sums of the limiting
+correlators are nonnegative, as limits of the reflection-positive finite-volume sums.
+
+Not proved, and the limits of this result:
+
+- The space is the cyclic space of one observable. A single Hilbert space carrying all observables at once, with one
+  operator `T` and a vacuum vector, is not built. Each vector of the form `a − ⟨a⟩` of that larger space is the
+  cyclic vector of its own channel, and the bound `λ` is the same in every channel; the bundling is not written.
+- The Hilbert space is real, built from the real parts of the correlators (they are real in finite volume; that
+  the limits are real is not separately stated).
+- No spectral measure is produced: the statement is about the norm and the spectrum of `T`, not a representation
+  `cor(n) = ∫ sⁿ dν(s)`.
+- Strong coupling only, `|β| < 3.9 · 10⁻³`. Nothing here bears on the continuum limit of the submission, which is
+  at large `β`.
+
+## The terminal, reduced to three named inputs (2026-11-15)
+
+Everything above is at small fixed `|β|`. The submission's sequence has `β → ∞`: its public
+`WilsonRegularity.running` says `β / log(1/mesh)` tends to a positive slope. So none of the theorems above applies
+along that sequence, and the terminal `JointExistenceWithGap` is as open as before. What changed is where the gap
+is recorded: `Reduction.lean` states three inputs on the submission's public objects and proves the terminal from
+them, and `Challenge.lean` leaves exactly those three open.
+
+Definitions (`Reduction.lean`):
+
+- `WilsonFamily.ClustersUniformly C Δ`: for two nonempty groups of insertions, of physical shapes `(M, η)` (each
+  group within distance `M` of its centre, distinct sites at distance at least `η`), with centres at physical
+  torus distance `d ≥ 2M + η`, the connected lattice expectation `⟨v w⟩ − ⟨v⟩⟨w⟩` of `C.finiteMoment` is at most
+  `K · exp(−Δ d)`. `K` depends on the insertions and the shapes, not on the spacing or the volume. Required for
+  all large volumes and, in each, all fine lattices.
+- `Hierarchy.TimeClustersAt T s Δ`: the same for the continuum correlations `T.correlation s`, with the second
+  group moved by `t ≥ 2M + η` in Euclidean time and the bound `K · exp(−Δ t)`.
+- `Hierarchy.PhasesAgree T`: every phase has the correlations of the mixed state at separated points.
+  `phasesAgree_of_squaring`: this follows from the hypotheses of `PhaseUniqueness.lean`.
+
+The three inputs:
+
+| Input | Kind | Statement |
+|---|---|---|
+| `ClusteringInput` | **physics; this is the open problem** | the submission's existence theorem, for a family `C` with `C.ClustersUniformly Δ` for some `Δ > 0` and hierarchies with `PhasesAgree` |
+| `TransferInput` | analysis, not carried out | `T.Properties order` and `C.ClustersUniformly Δ` give `T.TimeClustersAt none Δ` |
+| `SpectralInput` | analysis, not carried out | `T.Properties order` and `T.TimeClustersAt (some T.selected) Δ` give `T.theory.HasMassGap Δ` |
+
+Proved, with no `sorry`:
+
+- **`jointExistenceWithGap_of_inputs`**: `SpectralInput → TransferInput → ClusteringInput → JointExistenceWithGap`.
+- `ClusteringInput.toJointExistence`: the clustering input contains the target the submission proves.
+- `Hierarchy.TimeClustersAt.of_phasesAgree`, `.mono`.
+
+`Challenge.lean` at that point had `clusteringInput`, `transferInput`, `spectralInput`, each `by sorry`, and
+`jointExistenceWithGap` proved from them. The spectral one has since been reduced further (below); the file now
+has `clusteringInput`, `transferInput`, `euclideanInput`.
+
+Progress on the spectral input (2026-11-15, `GapSupport.lean`). The submission's `YM.Paley.supports` says: if
+`F(p) = ∫ e^{i x(y) p} dμ(y)` on the real line and `F` is bounded and holomorphic on the upper half-plane, then `μ`
+lives on `{x ≥ 0}`. Applied to `e^{−iΔz} F(z)` and `x − Δ` it gives **`YM.Paley.supports_above`**: if in addition
+`‖F z‖ ≤ C e^{−Δ · Im z}` on the upper half-plane, then `μ` lives on `{x ≥ Δ}`. With `x` the energy and `μ` the
+spectral measure of a vector, exponential decay at rate `Δ` in Euclidean time puts the spectrum above `Δ`. This is
+the Paley–Wiener step of `SpectralInput`. Not done: producing that bounded holomorphic function, for the vectors of
+the reconstructed theory, from `TimeClustersAt` and the public fields `analytic`, `root`, `boundary`. `SpectralInput`
+is still open.
+
+The energy gap against the public axioms (2026-11-15, `EnergyGap.lean`). Their proof gets positive energy by applying
+`YM.Paley.supports` to the diagonal energy–momentum measure of each vector (`YM/Heat/Lift.lean`, `nonneg`), the bound
+coming from contraction of the heat semigroup. The public axiom `W0.spectralRepresentation` states the Fourier
+representation that argument uses, so the argument with `supports_above` runs against the public statement.
+
+- `WightmanTheory.TimeDecay theory ψ Δ`: the matrix element `p ↦ ⟪ψ, U(p e₀) ψ⟫` of the time translations extends to
+  the upper half-plane with `‖F z‖ ≤ C e^{−Δ · Im z}`.
+- `diagonal_time_lt_eq_zero`: under `W0`, such a state has no energy below `Δ`.
+- **`energy_gap_of_timeDecay`**, **`energy_gap_of_timeDecay_dense`**: under `W0`, if every vector (or every vector
+  of a dense set) with its zero-momentum part removed has that decay, the projection of `{p ≠ 0, time p < Δ}` is
+  zero. That is the energy gap.
+
+So the spectral input is no longer open on its own. `spectralInput_of_parts` (`Reduction.lean`) proves it from two
+smaller statements:
+
+| Statement | Status | Content |
+|---|---|---|
+| `ReconstructionInput` | analysis, not carried out | clustering of the selected phase gives a dense set of vectors with `TimeDecay` after the zero-momentum part is removed |
+| `LorentzInput` | **proved** (next paragraph) | under the public axioms, the energy gap gives `HasMassGap Δ` |
+
+The Lorentz statement, proved (2026-11-15, `Boost.lean`, `LorentzGap.lean`). For a theory satisfying the public
+axioms, `projection {p ≠ 0, time p < Δ} = 0` gives `projection {p ≠ 0, p² < Δ²} = 0`.
+
+1. The public `PoincareAction` has a homeomorphism `coordinates` onto `ProperLorentz × Spacetime` carrying the
+   product to the semidirect product. So `g · T(a)` and `T(Λ a) · g` have the same coordinates and are equal, and
+   with `translationCompatibility`: `U(g) U(a) = U(Λ a) U(g)` (`onStates_comp_translation`).
+2. `U(g)` preserves norms, hence inner products (`inner_onStates`).
+3. `W0.spectralRepresentation` gives the characteristic function of each diagonal measure as a matrix element of
+   the translations. So the diagonal measure of `U(g) ψ` is the image of that of `ψ` under the transpose of `Λ⁻¹`,
+   by uniqueness of characteristic functions (**`diagonal_onStates`**).
+4. Boosts are built as elements of the public `ProperLorentz` (`boostLorentz`): the map
+   `x ↦ x + (c − 1)(t e₀ + a n) + s(t n + a e₀)` for a unit vector `n` orthogonal to time. It is symmetric, composes
+   by the addition law, preserves `minkowskiSquare` and the forward cone, and has determinant one
+   (`det_lorentzBoost`: `det B(θ) = det B(θ/2)²` and `det B(φ)² = 1` by conjugation with time reversal; no matrix
+   is computed).
+5. A nonzero momentum of the forward cone with `p² < Δ²` has energy below `Δ` or is carried there by a boost
+   (**`belowGap_forwardCone_cover`**; with `t` the energy and `r` the spatial length, `e^θ = Δ/(t + r)` gives
+   energy `(Δ + (t² − r²)/Δ)/2 < Δ`, light cone included). The preimages are open and null for every state, so
+   the region is locally null, hence null; the rest of `{p ≠ 0, p² < Δ²}` is outside the forward cone, null by
+   `W0.positiveEnergy`.
+
+- **`WightmanTheory.hasMassGap_of_energy_gap`**: under `W0`, an energy gap `Δ > 0` is a mass gap `Δ`.
+- `WightmanTheory.hasMassGap_iff_energy_gap`: under `W0` the two forms are equivalent.
+- **`lorentzInput_holds : LorentzInput`**, `spectralInput_of_reconstruction`,
+  `jointExistenceWithGap_of_three_inputs` (clustering, transfer, reconstruction give the terminal).
+
+Used: `W0` (`spectralRepresentation`, `positiveEnergy`) and the structure fields `coordinates`,
+`productCoordinates`, `translationCoordinates`, `composition`, `unitary`, `translationCompatibility`. `W1`, `W2`,
+`W3` are not used. Not proved: that any theory has an energy gap. This step converts one form of the gap into the
+other; it produces no gap.
+
+The reconstruction input: not proved; what is proved instead (2026-11-15, `EuclideanGap.lean`).
+`ReconstructionInput` asks that clustering of the selected phase give decay of the time translations on a dense
+set of vectors. The attempt to prove it from the public fields stopped at a definite point.
+
+- The public `Reconstructed` ties the Euclidean correlations to the Wightman theory by three fields only:
+  `analytic` (`continuation` is holomorphic in the complex times on the ordered tube, for each spatial
+  configuration), `root` (at purely imaginary ordered times it is the correlation of the selected phase),
+  `boundary` (smeared against product test functions, its limit at real times is the vacuum expectation).
+- No vector of the Hilbert space is attached to a Euclidean configuration, and no bound on `continuation` near
+  the real boundary is given. The correlations reach the Hilbert space only as boundary values at real times.
+- Decay of the correlations bounds `continuation` at purely imaginary times. To turn that into a statement about
+  the spectrum one needs vectors `Ψ(x) = φ(x₁)⋯φ(xₙ)Ω` at Euclidean points with `⟪Ψ(x), e^{−tH}Ψ(x)⟫` a
+  correlation. Getting them from the three fields is the Wightman-to-Euclidean direction of the
+  Osterwalder–Schrader dictionary: analytic continuation of the vector-valued Wightman functions from the spectrum
+  condition, and uniqueness of a holomorphic function on a tube with given distributional boundary values.
+  Neither is in Mathlib; neither is a public statement of the submission. I expect the statement to be true; I
+  did not find a short route, and a formalisation would be long.
+- The submission has these vectors inside its construction. Its Hilbert space is the Kolmogorov space of the
+  reflected correlation kernel on future words (`YM.Kernel.Gram.plant`, `.dense`, `.measure`), and its heat
+  semigroup moves them (`atBirth : plant (travel v t) = E t (plant v)`, `YM/OS/Dynamics.lean`). They are not
+  exported through `Reconstructed`.
+
+Proved, with no `sorry`:
+
+- `measure_energyBelow_eq_zero_of_laplace`: a finite measure on the forward cone whose Laplace transform in the
+  energy is within `K e^{−Δt}` of a constant for large `t` gives no mass to `{p ≠ 0, time p < Δ}`.
+- `Hierarchy.EuclideanVectors T`, a definition on the public objects: a conjugation of tags and, for each word at
+  strictly increasing positive times, a vector `Ψ a x`, such that (1) the vectors span a dense subspace, (2) for
+  `t ≥ 0` the Laplace transform of the energy–momentum measure of `Ψ a x` is the correlation of the selected phase
+  at the reflected configuration followed by the configuration moved forward by `t`, (3) those correlations are
+  invariant under forward time translation.
+- **`Hierarchy.hasMassGap_of_euclideanVectors`**: for a hierarchy with the submission's properties and Euclidean
+  vectors, `TimeClustersAt (some T.selected) Δ` gives `HasMassGap Δ`. (Clustering makes each Laplace transform
+  converge at rate `Δ`; the lemma above gives the energy gap on each vector; density and the Lorentz step finish.)
+- `EuclideanInput` (every hierarchy with the public properties has Euclidean vectors), `spectralInput_of_euclidean`,
+  `jointExistenceWithGap_of_euclidean`.
+- `ClusteringInputWithVectors`, `jointExistenceWithGap_of_vectors`: the terminal with the vectors carried by the
+  existence statement, and no universal statement about hierarchies. This is the form in which the submission's
+  own construction would supply them.
+
+Not proved: `EuclideanVectors` for any hierarchy, and `ReconstructionInput` itself. The definition of
+`EuclideanVectors` is written here. Its conventions (order of the word, reflection, sign of the time shift) were
+checked by hand against `root`, `boundary`, `spectralRepresentation` and `fieldCovariance`, and against the
+submission's `plant`/`measure`/`atBirth`; that their heat semigroup is the Laplace transform of the public
+energy–momentum measure, and the passage from their words to the public tags, were not traced at that point (they
+are traced in the next paragraph). At that point `Challenge.lean` had three named `sorry`s: `clusteringInput`,
+`transferInput`, `euclideanInput`, the third containing no clustering and no gap. It has one now (below).
+
+The Euclidean vectors, traced through their construction (2026-11-15; by reading their source in
+`~/Developer/rh-lean/intake/raw/yangmills_ym/submissions/openai-20261028/submission/`, nothing compiled here).
+Their library has every part of `EuclideanVectors` for the hierarchy it builds, as separate proved lemmas. None is
+public, and they are not assembled into one statement.
+
+- The Wightman space and the Euclidean space are identified. `YM/Next/BOUNDARY/Core.lean`: `Attachment F V U` is an
+  isometry `U` from the Hilbert space of a field model `F : Boundary.Wightman S` into the Osterwalder–Schrader space
+  of a chamber `V`, intertwining the translations and sending vacuum to vacuum, with
+  `Attachment.measures : F.momentum.diagonal x = V.flow.ℚmeasure.diagonal (U x)`. `YM/EveryPhase/Surjective.lean`:
+  `onto`, the map `U` is surjective. `YM/EveryPhase/Compatibility.lean`: `onFinal` gives, for every `Spec.Final`,
+  the attachment of `F.action` into the chamber `F.α.leaps` of the selected phase (`Compatible.attachments`).
+- The public objects are these. `PublicView.lean`: `energyMomentum.diagonal := A.momentum.diagonal`.
+  `HierarchyBridge.lean`: `correlation s v x := S.useAt (spectator F s) x v`, with
+  `spectator F (some i) = F.α.ensemble i`, and `H := stateSpace F.action`.
+- Field (2), the Laplace identity. `YM/EveryPhase/Projection.lean`:
+  `boltzmann : ⟪x, E s x⟫ = ∫ exp(−s · p₀) d(ℚmeasure.diagonal x)`. With `Chamber.atBirth`, `Gram.measure` and
+  `Table.gram a w v = expect (reflect w a ++ v)` (`YM/Euclid/Words.lean`), the Laplace transform of the
+  energy–momentum measure of `U⁻¹ (plant b)` is the expectation of the reflected word followed by the word moved
+  forward by `t`. Their `reflect` reverses the word, flips the time of each point and applies `reflectedToken`.
+  This is the convention of `EuclideanVectors` (`reflected`, `i.rev`, `star`), with `star` the class of the
+  reflected token of a representative (`quoteTag`, `classTokens`, `Table.at_project`).
+- Field (1), density. `Kernel.Gram.dense` for the plants, `onto`, and the reduction to strictly increasing times
+  that is carried out inside the proof of `onto` (`same_plant`, `Table.order`, `Work.B14.plant_cont`).
+- Field (3), invariance under forward time shifts. `OS.invariance`, from `Table.Homogeneous` of the selected table
+  (`Selection.Certificate.states`).
+
+What follows from the trace, and what does not.
+
+- The statement their construction supports is `(hierarchy F Q).EuclideanVectors` for every `Spec.Final`. On the
+  route to the terminal that is the existential form (`ClusteringInputWithVectors`,
+  `jointExistenceWithGap_of_vectors`). The trace gives nothing for `EuclideanInput`, which quantifies over every
+  hierarchy with the public properties; that one still needs the Wightman-to-Euclidean dictionary.
+- At the time of the trace it was not assembled in Lean, and the identifications of types (their `E4` and `timeAxis`
+  with the public `Spacetime` and `timeAxis`, the hypotheses of `onto`) were read from the source. It is assembled now
+  and those identifications are checked by Lean: see "The Euclidean vectors of their hierarchies, proved" below.
+- Their library has a heat-decay result of its own, used for uniqueness of the vacuum in every phase.
+  `YM/EveryPhase/Light.lean`, `light_bound`: for a compactly smeared word the energy–momentum measure gives mass at
+  most `M u²` to the energies in `(0, u]`, `u ≤ 1` (from locality). `YM/EveryPhase/Decay.lean`, `inverse_square`:
+  `⟪A, (e^{−sH} − P₀) A⟫ ≤ M / s²` for `s ≥ 1`. The rate is a power of `s`. A mass gap is the exponential rate,
+  and nothing in their library gives it. `boltz_zero_atom` in `Projection.lean` is the same dominated-convergence
+  step as the first half of `measure_energyBelow_eq_zero_of_laplace` here.
+
+The Euclidean vectors of their hierarchies, proved (2026-11-15, `ConstructedVectors.lean`). Their library is now a
+dependency of this project: 6,579 modules copied unchanged at that point (9,467 since their final theorem was
+imported, below). The first build took about 80 minutes on this machine and `.lake/build` was 25 GB.
+
+- **`YangMills.hierarchy_euclideanVectors`**: for every `F : YM.Spec.Final C p S` and reader `Q`,
+  `(hierarchy F Q).EuclideanVectors`. The vector of a word at strictly increasing positive times is the preimage, under
+  the attachment, of the plant of the word of class representatives. Standard axioms.
+- Used from their library: `onFinal`, `Compatible.attachments`, `Attachment.measures`, `onto`, `boltzmann`,
+  `Chamber.atBirth`, `Kernel.Gram.measure`, `Kernel.Gram.dense`, `Table.at_project`, `Table.Homogeneous`,
+  `Work.B14.plant_cont`.
+- Added: `exists_attachment` (the attachment of a `Final` is onto); `plant_mem_of_ordered` (plants at strictly
+  increasing times are total; the argument inside their `onto`, with two of their private lemmas restated);
+  `gram_travel_eq_useAt` (the Gram kernel of a word with its forward translate is the correlation at the reflected
+  configuration followed by the translated one; their `reflect` is `timeFlip` in reversed order); `laplace_plant`;
+  `dense_euclideanVector`.
+- `ConstructedClusteringInput`, `clusteringInputWithVectors_of_constructed`, **`jointExistenceWithGap_of_constructed`**:
+  the terminal from `TransferInput` and the clustering input stated for their construction (a family with its `Final`
+  and the hierarchy built from it, clustering uniformly, phases coinciding).
+- `Challenge.lean` at that point had two named `sorry`s, `constructedClusteringInput` and `transferInput` (one now,
+  below). `EuclideanInput` (every hierarchy with the public properties) is no longer on the route and is not proved.
+- At that point it was not checked in Lean that `ConstructedClusteringInput` without its two additions is what
+  their `constructed` proves. Their `Construction.lean` is now copied and used (`TheirTheorem.lean`, below).
+
+The transfer step for their hierarchies, proved (2026-11-15, `ConstructedTransfer.lean`).
+
+- **`YangMills.hierarchy_timeClusters`**: for every `F : YM.Spec.Final C p S` and reader `Q`,
+  `(wilsonFamily C).ClustersUniformly Δ → (hierarchy F Q).TimeClustersAt none Δ`. Standard axioms. No condition on
+  `Δ`.
+- Used from their library: `Seed.generic : f.PointLimits C S` (tables `P p` at fixed period with `Meshes`, the
+  lattice moments at lattice points converge to `P p`; and `VolumePoints`, `P (f.per i)` converges to `S`, both on
+  configurations with no coordinate ties), `Order.evaluated`, `room`, `no_wrap_tie`, `YM.Dash.full` (configurations
+  with no coordinate ties are dense), `Table.smooth_read`, `Table.at_project`.
+- The proof, in three steps. `mesh_step`: at a fixed large period take the lattice points below the continuum
+  points (`near`); their torus positions converge to the continuum positions (`place_wrap`, `tendsto_place_sub`), so
+  the lattice shape conditions hold on fine lattices and the bound passes to `P p` as the mesh goes to zero.
+  `read_clusters_generic`: the period goes to infinity, giving the bound for `S` at configurations with no
+  coordinate ties. `read_clusters`: those are dense and `S` is continuous at separated configurations, so the bound
+  holds at all separated configurations.
+- The lattice bound is used at the shape `(M + η/8, η/2)` to give the continuum bound at the shape `(M, η)`.
+- **`jointExistenceWithGap_of_constructedClustering`**: `ConstructedClusteringInput → JointExistenceWithGap`.
+  `Challenge.lean` at that point had one named `sorry`, `constructedClusteringInput` (it is weaker now, below).
+  `TransferInput` (the transfer step for every hierarchy with the public properties) is off the route and is not
+  proved.
+
+One phase for their hierarchies, proved (2026-11-15, `ConstructedPhases.lean`).
+
+- Their phases are the characters of an abelian algebra of operators on the ground space `D` of the mixed theory:
+  the vectors of the Osterwalder–Schrader space of the mixed table fixed by the heat semigroup
+  (`YM/Phase/Mixture.lean`). The correlation of a word in a phase is the character's value on the compression of
+  the word's operator to `D` (`Certificate.chosen`); the mixed correlation is the vacuum expectation of that
+  compression (`Spread.insertValue`). Their library proves a unique vacuum only for the selected phase
+  (`Certificate.heat`), not for the mixed theory.
+- **`YangMills.uniqueHeat_of_timeClusters`**: for every `F : YM.Spec.Final C p S`, if the mixed state clusters in
+  Euclidean time at a rate `Δ > 0`, then `F.α.room.UniqueHeat`: `D` is the vacuum line. For a word at strictly
+  increasing positive times with vector `v`, `⟪v, e^{−tH} v⟫` is the mixed correlation at the reflected
+  configuration followed by the forward translate (`gram_travel_eq_useAt`); clustering makes it tend to
+  `|⟪Ω, v⟫|²` (`tendsto_heat_plant`); their `Semigroup.emerges` makes it tend to `⟪v, P_D v⟫`; so
+  `P_D v = ⟪Ω, v⟫ Ω` (`orth_eq_smul_omega`) on a total set (`plant_mem_of_ordered`).
+- `character_eq_ground`: with `D` a line every operator on it is a scalar, so every character is the vacuum
+  expectation. **`subsingleton_phases`**: the space of phases is a point. **`phasesAgree_of_uniqueHeat`**,
+  **`hierarchy_phasesAgree`**: `(wilsonFamily C).ClustersUniformly Δ` with `Δ > 0` gives
+  `(hierarchy F Q).PhasesAgree`.
+- `ConstructedUniformClustering` is `ConstructedClusteringInput` without the coincidence of the phases.
+  **`jointExistenceWithGap_of_uniformClustering`**: `ConstructedUniformClustering → JointExistenceWithGap`.
+  `Challenge.lean` at that point had one named `sorry`, `constructedUniformClustering` (replaced below by a
+  statement it implies).
+- Only the limit is used, not the rate: any decay to zero of the connected mixed correlations in time would give
+  one phase.
+
+One inequality at one block scale (2026-11-15, `BlockContraction.lean`).
+
+- **The inequality.** Block the theory in Euclidean time by a length `ℓ`: what is left between two time slices a
+  distance `ℓ` apart is one step of the blocked transfer operator, `e^{−ℓH}`, on the Osterwalder–Schrader space of
+  the mixed table (their `Chamber.flow.E ℓ`). `ContractsAt V ℓ w` says `‖e^{−ℓH} u‖ ≤ w ‖u‖` for every `u`
+  orthogonal to the vacuum. It suffices to check it on finite combinations of words (`contractsAt_of_stems`),
+  where it reads `S(θΨ · τ_{2ℓ}Ψ) − |S(Ψ)|² ≤ w² (S(θΨ · Ψ) − |S(Ψ)|²)`.
+- **It gives the gap.** `norm_E_le_exp`: `‖e^{−tH} u‖ ≤ w⁻¹ e^{−Δt} ‖u‖` for all `t`, with `Δ = −log w / ℓ`.
+  `uniqueHeat_of_contractsAt`: the vacuum is unique, so there is one phase (`phasesAgree_of_uniqueHeat`).
+  **`hasMassGap_of_contractsAt`**: for a hierarchy of the construction, `HasMassGap (−log w / ℓ)`, through
+  `Hierarchy.hasMassGap_of_diagonalDecay` (`EuclideanGap.lean`: the spectral step needs only the decay of
+  `⟪Ψ, e^{−tH} Ψ⟫` for each word, not clustering of two arbitrary groups).
+- **`jointExistenceWithGap_of_blockContraction`**: `ConstructedBlockContraction → JointExistenceWithGap`.
+  `Challenge.lean` at that point had one named `sorry`, `constructedBlockContraction` (now the lattice statement,
+  below).
+- **Uniform clustering implies it.** `contractsAt_of_timeClusters`: clustering of the mixed state at the rate `Δ`
+  gives `ContractsAt V ℓ e^{−Δℓ}` for every `ℓ`. The step is `norm_E_le_of_eventually`: because the semigroup is
+  self-adjoint, `‖e^{−sH} u‖² ≤ ‖u‖ ‖e^{−2sH} u‖`, so decay at the rate `Δ` for large times is decay at the rate
+  `Δ` from time zero with constant one. `constructedBlockContraction_of_uniform`:
+  `ConstructedUniformClustering → ConstructedBlockContraction`. So the statement now left open is no stronger than
+  the previous one, and `w = e^{−Δℓ}` returns the same rate.
+- **What it is not.** It is not a statement about an effective plaquette weight in all four directions (the
+  Migdal–Kadanoff picture, `thesis_final/09_strong_yangmills_qed_precision/review_checks_2026-10-30/blocking_curvature/`).
+  Blocking in time is exact; an effective plaquette weight is not an exact description of the family's
+  correlations. The cluster bound of `ClusterBound.lean` is still stated for the Wilson weight only. A bound of
+  the blocked transfer operator by an effective weight per step at the block scale is the missing link, and it is
+  not proved here.
+
+The one-scale inequality on the lattice family (2026-11-15, `LatticeContraction.lean`).
+
+- **The objects.** A past test `W` (their `Table.PastTest`) is a word of tokens with a smooth compactly supported
+  function of the positions, supported at distinct points of positive Euclidean time. On the lattice `(N, p)` it
+  is the smeared observable `F_W` (their `stem`). `latticePair C N p Q V` is their
+  `smears C N p (tied Q.v V.v) (withOther Q V)`, which their `Banks.at_cut` identifies with the reflection form
+  `⟨(θF_Q)^* · F_V⟩` under the Wilson law of that lattice; `latticeMean C N p W` is `⟨F_W⟩`. `shiftTest s W` is `W`
+  moved forward in time by `s`.
+- **`LatticeBlockContraction C f s κ`.** For every finite family `W i`, `c i` and every `ε > 0`, on all large
+  volumes and in each all fine lattices (their `f.fuse`):
+  `Re Σ c̄ᵢcⱼ latticePair (W i) (shift (W j)) − |Σ cⱼ latticeMean (W j)|² ≤ κ (Re Σ c̄ᵢcⱼ latticePair (W i) (W j) − |Σ cⱼ latticeMean (W j)|²) + ε`.
+  With `F = Σ cᵢ F_{W i}`: `Re⟨(θF)^* F_s⟩ − |⟨F⟩|² ≤ κ (Re⟨(θF)^* F⟩ − |⟨F⟩|²) + ε`.
+- **It gives the inequality of the limit.** `smeared_contraction_of_lattice`: the lattice quantities converge to
+  the smeared correlations of the limit table (their `Ordered.reads`, `along`, `at_integral`), so the inequality
+  holds for those, without `ε`. `pointwise_contraction_of_smeared`: peaking the tests at the configurations of
+  words gives the inequality for finite combinations of words (their `Bulb`s and the proof of their private
+  `kernel`, restated as `tendsto_smeared_bulbs`; `bulbShift` and `tendsto_mean_bulb` are added for the shifted
+  test and the expectation). **`contractsAt_of_lattice`**: `LatticeBlockContraction C f (ℓ + ℓ) κ` with `0 ≤ κ`
+  gives `ContractsAt F.α.room ℓ √κ`. The mass gap is then `−log κ / (2ℓ)`.
+- **`jointExistenceWithGap_of_latticeContraction`**: `ConstructedLatticeContraction → JointExistenceWithGap`.
+  `Challenge.lean` has one named `sorry`, `constructedLatticeContraction`.
+- **Why smeared.** Their pointwise limits (`PointLimits`) are given only at configurations with no coordinate
+  ties, and a configuration with its time reflection always has ties in the spatial coordinates. Their smeared
+  limits (`Ordered`) hold for all tests on separated configurations, so the lattice statement is made with tests.
+- **The converse** is proved in `SmearedVectors.lean` (next paragraph).
+- **Not proved.** That for `s` a multiple of the lattice spacing the shifted smeared observable is the translate
+  of `F` by `s / a` lattice steps, and the restatement with their `form` and `stem` (their `at_cut` holds on all
+  large volumes and fine lattices; it is cited, not applied).
+- **The strong-coupling results against this form.** At fixed `|β|` with `λ = 63(e^{4|β|} − 1) < 1`,
+  `limit_channel_operator` above is an inequality of this kind: translation by one lattice step has norm at most
+  `λ` on the space generated by one bounded observable, in the infinite-volume limit of the lattice. That is
+  `κ = λ²` at the block size 2, one observable at a time, at a fixed lattice spacing. It is not on the family's
+  sequence and is not written as an instance of `LatticeBlockContraction`.
+
+The vectors of smeared words, and the converse (2026-11-15, `SmearedVectors.lean`).
+
+- **`smearedVec V W`**: for a past test `W`, the integral `∫ W.f x • (vector of the word W.v at x) dx` in the
+  Osterwalder–Schrader space. The vector of a word is continuous in the positions (their `Work.B14.plant_cont`),
+  so the integrand is continuous with compact support (`continuous_smearedIntegrand`).
+- `inner_smearedVec`: `⟪smearedVec Q, smearedVec W⟫ = smearedPair S Q W`. `inner_omega_smearedVec`:
+  `⟪Ω, smearedVec W⟫ = smearedMean S W`. `E_smearedVec`: `e^{−sH} (smearedVec W) = smearedVec (shiftTest s W)`.
+- **`smeared_contraction_of_contractsAt`**: `ContractsAt V ℓ w` applied to a finite combination of these vectors
+  is the smeared inequality at the time `2ℓ` with the factor `w²`. `latticeBlockContraction_of_smeared`: the
+  smeared inequality gives the lattice inequality, because the lattice quantities converge to the smeared ones and
+  the lattice statement allows any `ε > 0`.
+- **`latticeBlockContraction_of_contractsAt`**: `ContractsAt F.α.room ℓ w` gives
+  `LatticeBlockContraction C p (ℓ + ℓ) w²`. **`constructedLatticeContraction_iff_block`**:
+  `ConstructedLatticeContraction ↔ ConstructedBlockContraction`.
+  **`constructedLatticeContraction_of_uniform`**: `ConstructedUniformClustering → ConstructedLatticeContraction`.
+- So the open statement of `Challenge.lean` is no stronger than uniform clustering of the lattice family, and is
+  the same statement as the one-scale inequality of the limit.
+
+Their final theorem, imported and used (2026-11-15, `TheirTheorem.lean`).
+
+- **Copied.** The import closure of their `Construction.lean` and `Solution.lean`: 2,888 more files, 9,467 modules
+  in all, each checked against their `SOURCES.sha256`. `lake build Solution` succeeds here (18,121 jobs, about an
+  hour for the new files; `.lake/build` is 41 GB). `#print axioms YangMills.constructed` and
+  `#print axioms YangMills.jointExistence` give the three standard axioms.
+- **`OneScaleInequality`.** For every simple group, every family `C`, order `o` and table `S` with a
+  `Final C o S`: there are `ℓ > 0` and `0 ≤ κ < 1` with `LatticeBlockContraction C o (ℓ + ℓ) κ`.
+- **`constructedLatticeContraction_of_inequality`**: their `YangMills.constructed` gives the family, its regularity
+  and, along every refinement, the table, the `Final`, the reader and the public properties; `OneScaleInequality`
+  gives the inequality for that family. **`jointExistenceWithGap_of_inequality`**:
+  `OneScaleInequality → JointExistenceWithGap`. `Challenge.lean` has one named `sorry`, `oneScaleInequality`, and it
+  has no existence part.
+- **The quantifier.** Their theorem says there is a family. To use it, the inequality is asked of every family
+  with their data. That is stronger than the earlier form, which asked for one family with the data and the
+  inequality. The earlier form and its equivalents (`constructedLatticeContraction_iff_block`,
+  `constructedLatticeContraction_of_uniform`) are still theorems here.
+
+The cluster bound for any plaquette weight (2026-11-15, `PlaquetteActivity.lean`, `PlaquetteWeightClustering.lean`).
+
+- **What the induction uses.** The cluster induction of `ClusterBound.lean` uses four facts about the weight of a
+  plaquette: it reads only the four links, it is measurable, and after division by its minimum it lies in
+  `[1, bound]`. `PlaqActivity g l` is that data. `PlaqActivity.cluster_bound_weighted` and
+  `PlaqActivity.cluster_bound` are the estimate with `bound² − 1` in place of `e^{4|β|} − 1`.
+- **`PlaqActivity.law`, `covariance_bound`, `time_clustering`.** For the law with density proportional to the
+  product of the activities: `‖⟨AB⟩ − ⟨A⟩⟨B⟩‖ ≤ 2 ‖A‖ ‖B‖ (63 (bound² − 1))ᵐ (1 + 1/21)^{6|X|}`, uniformly in the
+  lattice size, with the same counts 6 and 21.
+- **`PlaquetteWeight g`, `plaquetteLaw`, `PlaquetteWeight.time_clustering`.** A weight `w` of the plaquette
+  holonomy with `0 < lower ≤ w ≤ upper` (an effective single-plaquette action `S` gives `w = e^{−S}`). The weight
+  per lattice step is `63 ((upper/lower)² − 1)`. It is below one when `upper/lower < √(64/63) ≈ 1.0079`; for a
+  weight of the Wilson form `e^{β cos θ}` that is `β < log(64/63)/4 ≈ 3.9·10⁻³`.
+- **The Wilson weight is an instance.** `wilsonActivity β` (the activity `boost β`, bound `e^{2|β|}`),
+  `wilsonLaw_eq_law` (its law is the submission's `wilsonLaw`), and `time_clustering_of_activity`: the general
+  theorem gives the bound of `time_clustering`, `63 (e^{4|β|} − 1)`.
+- **The proofs** are those of `Activity.lean`, `ClusterBound.lean`, `Clustering.lean` and `TimeClustering.lean`
+  with the Wilson weight replaced by the activity; the Wilson files are unchanged.
+- **Not done.** Reflection positivity and the transfer operator for a general plaquette weight: the files after
+  `TimeClustering.lean` (the Hankel inequalities, the infinite-volume limit, `limit_channel_operator`) are stated
+  for the Wilson weight only. Nothing here says that blocking the Wilson weight produces a weight within the
+  threshold; Migdal–Kadanoff blocking is not exact in four dimensions. The weight is real and positive: a complex
+  weight (complex `β`, real time) is not covered.
+
+The reference level (2026-11-15, `ReferenceLevel.lean`).
+
+- **What their library already has.** A block-spin renormalisation group: an exact probability kernel from a fine
+  lattice to a coarser one (`YM.RG.StepData.density`, `isKernel`), the effective action at every level with bounds
+  uniform in the cutoff and the volume (`History.Selected.represents`), the coupling dropping by the one-loop step
+  per level and arriving at a fixed reference coupling `bar` at level 0, the lattice of spacing one
+  (`Transfer`, `reaches`). Their final theorem returns it as `C.Makes`; `TheirTheorem.lean` had discarded that.
+- **The reference-level theory.** `History.levelLaw N p m` is the law of the level-`m` field at cutoff `N`. Proved:
+  it is a probability measure; at `m = N` it is the Wilson law; one step down is the image under the kernel
+  (`integral_levelLaw_step`); and `exists_blocked`: every expectation at level `m` is a Wilson expectation of a
+  measurable observable with the same bound. So the level-0 theory is the blocked Wilson theory, one lattice gauge
+  theory at unit spacing.
+- **It is at weak coupling.** `reference_weak`: `bar > 1` and `(√bar)⁻¹ · exp((log log bar)²) ≤ 1`. That inequality
+  holds at `bar = 10⁶` and fails at `10⁵` (arithmetic, not Lean). The cluster bound here needs coupling below `0.0039`.
+- **The two named statements.** `ReferenceGap`: the reference-level theory clusters exponentially in time at some
+  rate, uniformly in cutoff and volume; it mentions no continuum limit. `ReferenceBridge`: that clustering carries to
+  the family's own renormalised insertions. `jointExistenceWithGap_of_reference` takes both to the terminal.
+- **The level step.** `History.cond` is the conditional expectation of a level-`(k+1)` observable given the level-`k`
+  field; `integral_levelLaw_cond` is the tower property; **`covariance_step`**: the truncated two-point function at
+  level `k + 1` equals the one at level `k` of the conditional expectations plus the mean conditional covariance.
+  That second term is the cross term of the step. rh-lean has the level transfer for the Weil form in the same
+  shape (`RH.Connections.allLevels_iff_rh`, `RH.LevinsonStep.statPos_iff_cross`, `RH.Stitch.TransferStep`, and the
+  Grassmann determinant at every level in `plans_2026-11-15/wilson_cycles/GrassmannLoops.lean`); those are about the
+  Weil form's levels, and this is the same construction for the renormalisation-group levels. Not proved: that the
+  cross term decays and that the conditional expectations stay local, which is what `LevelTransfer` still needs.
+- **The cross term.** The kernel's finite range does not bound it: the kernel gives the coarse field given the fine
+  one, and the cross term is the covariance of the fine field given the coarse one, the fluctuation of one
+  renormalisation-group step. Proved instead: the kernel and the density at every level are strictly positive
+  (`StepData.density_pos`, `History.eval_pos`); the conditional expectation and tower property for complex
+  observables (`condC`, `integral_levelLaw_condC`); and `YM.Source.TransferData.condC_readout`: the conditional
+  expectation of an insertion's readout at level `k + 1` is its readout at level `k`, exactly, up to the step's
+  scaling factor (their `Based.unnormalized` in the language of the step). For their insertions only the cross term
+  is left; their library carries it for several insertions in `YM.Multi.Rolling`, not yet matched in Lean here.
+- **The cross term matched to their grouped pushes.** For their multi-insertion descent `YM.Multi.Rolling`:
+  `YM.Multi.modeReadout` (the readout of a group of insertions), `condC_modeReadout` (every group passes the level
+  step exactly: `Rolling.exacts` in the language of the step), `History.integral_cross` and `covariance_stepC` (the
+  step for complex observables; the cross term is a difference of two means), and `YM.Multi.cross_pair`: for two
+  groups the cross term is the scaled mean of the connected readout `K = (pair) − (single)(single)` at the coarser
+  level minus its mean at the finer level. Hypotheses: the three readouts at the finer level are measurable and
+  bounded; these now hold at every level of the descent (`modeReadout_regular`, next item).
+- **The exact two-point formula.** `modeReadout_top`: at the finest level the readout of a group is the product of
+  its insertions, each with the factor `a_N^d` (their `first_prepare` and `Single.cache_full`), so `K` vanishes
+  there. `modeReadout_regular`: the readouts are measurable and bounded at every level. `scaleTo C d i N` is the
+  product of the steps' scaling factors from level `i` to `N`, and `integral_modeReadout_telescope` is the mean of
+  a group's readout carried over all the steps. **`two_point_formula`**: for two disjoint groups `a`, `b` of
+  insertions,
+  `(a_N^d · scaleTo)^{|a|+|b|} · (truncated Wilson correlation of ∏_a O and ∏_b O)`
+  `= (truncated correlation at level i of the readouts of a and b) + (mean at level i of K)`.
+  The only hypotheses are `C.Makes`, their descent `Rolling` from `N` to `i`, and `C.ref d ≤ N`. Their `rolling`
+  provides the descent for `C.ref d ≤ i ≤ N` at points spaced by each level's cover size, so the formula reaches
+  the level `C.ref d`, not level 0. It is an identity: no decay is proved. Not done: decay of the first term
+  (clustering at level `i` for the readouts, which depend on the level-`i` field through tails as well as near
+  the points); the bound on the mean of `K` from their `Afield`; the passage from the formula to
+  `WilsonFamily.ClustersUniformly`, so `SourceBridge` is still unproved. Checked: `lake env lean
+  YMGap/ReferenceLevel.lean` alone, no build; no errors, no warnings, no `sorry`; standard axioms for the four
+  theorems named here.
+- **The descent to any level, and the bridge on it.** Their `Rolling` needs the insertion points on the lattice of
+  the level where it stops; `WilsonFamily.ClustersUniformly` asks for every site of the finest lattice. So the
+  connection is made on the general descent. `History.condDown`: the conditional expectation of an observable of
+  the level-`(j + k)` field given the level-`j` field, for any `j`, `0` included. **`History.covariance_descent`**:
+  for bounded measurable observables, truncated correlation = `projectedTerm` (truncated correlation at level `j`
+  of the conditional expectations) + `conditionalTerm` (mean conditional covariance). `YM.Multi.condDown_modeReadout`
+  ties it to their library: the conditional expectation of a readout is their readout further down. Two named
+  statements, neither proved: `ProjectedDecay` (the projected term decays at some level) and `ConditionalDecay`
+  (the conditional term decays at every level). Proved from them: **`clustersUniformly_of_descent`**,
+  `sourceBridge_of_descent` (`SourceBridge` from `ProjectedInput` and `ConditionalInput`), and
+  `referenceBridge_of_descent`, `jointExistenceWithGap_of_descent`: the terminal from `ReferenceGap`,
+  `ProjectedInputRef` and `ConditionalInput`, with no separate `LevelTransfer`. The two decay statements carry
+  what `LevelTransfer` and `SourceBridge` carried: the projected one contains the locality, up to tails, of a
+  conditional expectation given the coarser field. Checked as above (single file, no build, standard axioms).
+  rh-lean's `RH.NaturalHodge.NatData.hodge_descends` was read for this and is not used (Tom: "natural hodge
+  didn't work out").
+- **The Elser–Sloane descent (Tom: "Elser–Sloane descent").** Read in full: thesis receipt
+  `experiments/sage/ch13_engagements/129_elser_sloane_positivity_descent.sage` and
+  `07_mass_spectrum/sage/68_elser_sloane_mass_gap.sage`; read by its notes and declarations: rh-lean
+  `plans_2026-11-01/e8fold/E8Fold.lean`. Theorem grade there: the E₈ Gram form is positive definite, the fold splits
+  the space into two complementary 4-spaces by projections self-adjoint for the form, each projected form is
+  positive, and the positivity persists through every step of the cascade 24 → 8 → 4. Identification grade, by
+  the receipts' own labels: the mass gap as the angular gap `1/φ` and the link to RH. `History.covariance_descent`
+  is the same sum rule for the renormalisation-group levels (form = covariance, projections = conditional
+  expectation and fluctuation); its docstring records this. Not in Lean: positivity of the two parts (needs the
+  conditional Jensen inequality for their kernel; proved in the next item). Not read: the other Elser–Sloane
+  scripts (ch4 `11`, `31`, `56`; ch7 `43`; ch13 `38`, `70`, `74`, `162`; thesis_rh `27`, `222`) and Ch4 §4.5.
+- **The positivity descent, proved (Tom: "Yes, prove positivity").** `History.condC_sq_le`: Jensen's inequality for
+  one step of their kernel, pointwise in the coarse configuration. `integral_norm_sq_condDown_le`: the descent
+  contracts the mean square over any number of levels. **`variance_descent`**: variance at the finer level
+  `= projectedVar + conditionalVar`; **`projectedVar_nonneg`**, **`conditionalVar_nonneg`**: both parts are
+  nonnegative at every level, `0` included; `projectedVar_le`. `projectedTerm_conj`, `conditionalTerm_conj`: they
+  are the two terms of `covariance_descent` on an observable and its conjugate. So both projections of the
+  covariance form are positive forms and they add up, as in the Elser–Sloane descent. It carries bounds from the
+  finer level to the coarser one and gives no decay: `ProjectedDecay`, `ConditionalDecay` and `ReferenceGap` stay
+  open. Checked: `lake env lean YMGap/ReferenceLevel.lean` alone, no build; no errors, no warnings; standard
+  axioms.
+- **Where separation enters their bounds (Tom: "Yes, the Afield bound").** Read: `Accrue.lean` (`Afield`,
+  `earned`, `unblock`), `Collateral.lean` (`Credit`), `Bulk.lean` (`fare`, `burn`, `Banked`), `Evaluate.lean`
+  (`Pulse`, `many`, `composeAt`), `YM/Lattice/Support.lean` (`coverNumber`: least number of `B`-balls with
+  connected union covering a set), `YM/Corona/Fit.lean` (`extent`). Finding: the bound their descent exports
+  (`Rolling.accepts`, an `Afield`) prices each group of insertions at rate `0` and keeps a sum over the groups
+  through a point; it does not depend on the distance between the points. The dependence is inside their proof:
+  `unblock` prices a group of two or more insertions with `earned`, which contains
+  `fare P 2 X = exp(−2 · coverNumber B X)`. Proved here: `YM.Multi.fare_le_of_separation`, `fare_group_le`,
+  **`earned_le_of_separation`**: that price is at most `exp(−2 (dist − 2B)/(4B + 2))` times the rest, for any two
+  points of the group. `ConditionalDecay` is still open. Needed for it and not done: (1) their `rolling` rerun
+  with the fare kept in the exported bound; (2) a bound on the truncated correlations of their polymer sum
+  (`composeAt`), which their exports do not contain; (3) the mean over the level-`j` field. Checked as above
+  (single file, no build, standard axioms).
+- **Their descent with the fare kept (Tom: "Yes, keep the fare").** Item (1) is done. `Afield.balance_keep` and
+  `move_book_keep` are their `Afield.balance` and `move_book` with the prices of the groups of two or more
+  insertions kept in the conclusion (their proofs; the added clause is a step of their proof). `FareRolling` is
+  their `Rolling` with one family of prices for all levels and, below the top level, price of a group `= earned`.
+  **`fareRolling`**: their `rolling` with the same hypotheses, rerun. **`FareRolling.price_le`**: at level `j` the
+  price of a group is at most `(touch · neighboring)^{|x|} · exp(−2 (dist − 2B)/(4B + 2)) · Σ ∏ (prices at level
+  j + 1)`, for any two points of the group. Items (2) and (3) are not done and `ConditionalDecay` is still open.
+  Checked: `lake env lean YMGap/ReferenceLevel.lean` alone, no build; no errors, no warnings; standard axioms.
+- **The connected readout, split (Tom: "Yes, split it").** Their grouped density is
+  `exp(exponent) · bulkPoly · gasPoly` (`many_eq_bulk_gas`): the bulk factor is the truncated exponential of the
+  bulk parts of the pulses, the polymer sum runs over compatible families of polymers with the pulses' polymer
+  parts added to the activities. On their marker polynomials: `cutTo`, `part_mul_cutTo`, `part_mul_within`,
+  **`connected_split`** (an exact identity for any product `X * Y` and disjoint groups). **`many_connected_split`**:
+  `(readout of ab) − (readout of a)(readout of b)` = a bulk term, in which the bulk factor is replaced by what in
+  it joins `a` and `b`, + a polymer term, in which the normalised polymer sum is replaced by its truncated
+  correlation between `a` and `b`. Exact, no hypothesis. Not done: the bound of the bulk term from
+  `FareRolling.price_le`; the bound of the polymer term (their exports have none); the mean over the level field.
+  `ConditionalDecay` is still open. Checked: single file, no build, no errors, no warnings, standard axioms.
+- **The bulk part of a joined pulse (Tom: "Yes, bound the bulk").** `Banked.norm_le` and `Credit.bulk_norm_le`:
+  from their `Credit` (a budget on a sum of masked local functions with derivative bounds) to a bound at every
+  field configuration: on a set of two or more sites the bulk part of the pulse is at most its price.
+  **`FareRolling.bulk_pulse_le`**: so in the descent with the fare kept, the bulk part of the pulse of a group
+  joining two points is at most `(touch · neighboring)^{|x|} · exp(−2 (dist − 2B)/(4B + 2)) · Σ ∏ (prices one
+  level up)`, uniformly in the field. This is the small factor of the bulk term. Not done: the bulk term of
+  `many_connected_split` itself (the bulk factor as a sum over partitions into groups, and the size of the parts
+  of the normalised polymer sum), the polymer term, the mean over the level field. `ConditionalDecay` is still
+  open. Checked: single file, no build, no errors, no warnings, standard axioms.
+- **The bridge in two parts.** `ReferenceBridge` follows from `LevelTransfer` (clustering at level 0 gives clustering
+  at every level, in physical units: `History.LevelClusters`) and `SourceBridge` (clustering at the levels `C.ref d`
+  gives uniform clustering of the insertions): `referenceBridge_of_parts`. Their library reads an insertion of
+  dimension `d` only at the level `C.ref d` and finer (`YM.Source.TransferData.Based`), never at level 0, which is
+  why the first part is needed. For several insertions it has the descent `YM.Multi.Rolling`
+  (`YM/Next/MULTISOURCE/Journey.lean`, `rolling`): exact pushes of every grouping of the insertions, with bounds, for
+  points spaced by the level's cover size. Neither part is proved; the second is a formalisation on about seventy
+  of their files, the first has no counterpart in their library as a statement about truncated correlations.
+- **Status.** `ReferenceGap` is open: what is missing is the levels below the reference level, on coarser lattices,
+  from coupling about `10⁶` down to the threshold; their method needs small fields at each step and stops at level 0.
+  `ReferenceBridge` is not proved: their library transfers each insertion through the levels (`Family.factory`), but
+  has no statement that the transfer keeps exponential decay. `Challenge.lean` is unchanged, with its one `sorry` at
+  `OneScaleInequality`; this file is a second route with two hypotheses and no `sorry`.
+
+The (2,3,n) ladder (2026-11-15, `LadderGap.lean`; Mathlib only, not on the route to the terminal).
+
+- **What it is for.** Tom's picture of the triangle ladder in the Riemann visualizer: sphere for `n ≤ 5`, plane at
+  `n = 6`, hyperbolic plane for `n ≥ 7`, a cusp at `n = ∞`, with a gap created toward `n = ∞`; and his pointer to the
+  rotation, the Wick rotation and the fold. The record is §3.20 of
+  `thesis_final/09_strong_yangmills_qed_precision/OPENAI_YM_THESIS_MECHANISMS_2026-11-14.md`.
+- **The ladder.** `excess n = π(1/n − 1/6)`, its sign on the three sides, `ladderGap n A = π(1/6 − 1/n)/(4A)`: zero at
+  `n = 6`, increasing in `n`, below `π/(24A)` and tending to it (`ladderGap_tendsto`).
+- **Rotation, Wick rotation, fold.** On the `(q+1)`-regular tree a rotation by `θ` has energy `q + 1 − 2√q cos θ`,
+  at least `(√q − 1)²`; the corner of order `n` tends to exactly that as `n → ∞` (`rotEnergy_tendsto`). With
+  `θ = iu` the cosine becomes `cosh` and the energy is zero at `u = ½ log q`, the vacuum (`wickEnergy_photon`). The
+  contraction factor off the vacuum is `2√q/(q+1) = 1/cosh(½ log q)` (`contraction_eq_sech`). In the plane the same
+  is `s(1 − s)`: `¼ + r²` on the fold's fixed line, `¼ − u²` after the Wick rotation, zero at `u = ½`.
+- **The bound.** `hardy_halfline`, `mckean_halfplane`, `ladder_massGap`: for `n > 6` the Dirichlet energy on the
+  half-plane of curvature `−κ`, `κ·A = π(1/6 − 1/n)`, is at least `ladderGap n A` times the squared norm.
+- **The curvature.** `conformalCurvature` is Liouville's formula `−(1/(2λ)) Δ log λ` for a conformal metric
+  `λ(dx² + dy²)`; `halfPlane_curvature`: for `λ = 1/(κ y²)` it is `−κ` wherever `y > 0`. `energy_conformal` is the
+  conformal invariance of the energy density, and `ladder_massGap'` the bound with the norm written `∫ f² λ`.
+- **From the Riemann tensor.** OpenAI's `gaussianCurvature` (their mathematics library, openai/math) is defined
+  from the Riemann tensor of a two-dimensional metric. Three of their files are copied unchanged into `OAI/`
+  (lib `OAIVendor`, hashes in `OAI.sha256`) and compile at this pin. `gaussianCurvature_hyperbolic`: the warped
+  metric `ds² + e^{2√κ s} dv²` has curvature `−κ`; `halfPlane_pullback`: the half-plane metric is that warped metric
+  in the coordinates `(s, v) ↦ (√κ v, e^{−√κ s})`.
+- **Gauss–Bonnet for the triangle.** For `0 < θ < π/6` the triangle bounded by the line `x = 0`, the unit circle
+  and the circle of centre `(triCen θ, 0)`, radius `triRad θ`, has angles `π/2`, `θ`, `π/3` (`tri_vertices`,
+  `tri_angles`) and area `π/6 − θ` in the metric `(dx² + dy²)/y²` (**`gaussBonnet_triangle`**); for `θ = π/n` that
+  is `π(1/6 − 1/n)` (`triArea_ladder`). **`ladder_gap_of_triangle`** is the gap statement with the triangle's own
+  area and no hypothesis left on curvature or area.
+- **The area as a 2D integral, and the sides as geodesics.** `setIntegral_between` (Fubini on the region between
+  two graphs, by the method of rh-lean's `one_sided_riesz/TailPrimitive.lean`) and `triArea_eq_setIntegral`: the
+  area is the integral of `1/y²` over the triangle's region. `vertical_isGeodesic`, `circle_isGeodesic`: in Mathlib's
+  upper half-plane a vertical line and a half-circle centred on the boundary carry the hyperbolic distance as the
+  parameter difference; `tri_sides_geodesic`: each pair of the triangle's vertices lies on one of them.
+- **Not in Lean.** That Mathlib's hyperbolic distance is the distance of the metric `(dx² + dy²)/y²` (Mathlib
+  defines it by formula); that OpenAI's `gaussianCurvature` is independent of the coordinates. The sphere side and
+  the sharpness of `¼`. The statement is about the tiled plane, not a compact quotient (Klein quartic, Bolza
+  surface). An earlier version of this paragraph said Mathlib has no Riemannian curvature; that was written
+  without checking.
+- **It does not touch the open statement.** Wilson's lattice is flat, the `n = 6` rung. Using the hyperbolic side
+  would need a map from the Yang–Mills states off the vacuum to a space where such an operator dominates their
+  transfer operator; none is here.
+
+Where more of their Lean is. The whole submission (9,564 files) is in `~/Developer/rh-lean/intake/raw/yangmills_ym/`,
+and `~/Developer/rh-lean/dag/YM_MAP.md` indexes what bears on Yang–Mills there. The part this project imports is in the Layout table. Their
+`YM/Hilbert/Kolmogorov.lean` (`YM.Kernel.host`: a positive kernel gives a Hilbert space) is the general form of the
+construction in `MomentOperator.lean`. Their `YM/Compact/State.lean` (a spectral measure for each vector, by
+Riesz–Markov) is what a spectral measure for the operator of `ChannelOperator.lean` would use; it is in the copied
+closure and `YMGap` does not use it.
+
+The 2D test (2026-11-15). The thesis's curvature functional followed along exact blocking in 2D is recorded in
+`thesis_final/09_strong_yangmills_qed_precision/review_checks_2026-11-15/blocking_curvature_2d/`. It does not test the
+open step (blocking is exact in 2D and clustering of local observables is trivial there). It shows that the
+functional's threshold is the condition that the coarse fundamental character coefficient is small, and that the
+functional rises along an exact flow toward strong coupling.
+
+What to keep in mind:
+
+- `ConstructedLatticeContraction` is the mass gap problem. Its one addition to the submission's theorem is the
+  one-scale inequality on the Wilson lattice measures of the family. It is equivalent to the inequality of the
+  limit (`ConstructedBlockContraction`: one step of the blocked transfer operator of the mixed theory contracts by
+  `w < 1` off the vacuum; `constructedLatticeContraction_iff_block`), it gives the mass gap, and it follows from
+  uniform clustering (`constructedLatticeContraction_of_uniform`); all proved. Not proved: that a mass gap of the
+  mixed theory gives the inequality of the limit back (standard spectral theory). It is not known for any gauge
+  group in four dimensions, and nothing here bears on it.
+- The open statement of `Challenge.lean` is now `OneScaleInequality`: the inequality for every family with their
+  data `Final`, with no existence part. Their theorem `YangMills.constructed`, built here, supplies the family.
+  `OneScaleInequality` is universal in the family, because their theorem is an existence statement; it implies
+  `ConstructedLatticeContraction` (`constructedLatticeContraction_of_inequality`) and is stronger than it in its
+  quantifier.
+- No analysis input remains on the route. `TransferInput` and `EuclideanInput` are off it: the transfer step
+  (`hierarchy_timeClusters`) and the Euclidean vectors (`hierarchy_euclideanVectors`) are proved for the hierarchies
+  of their construction. For an arbitrary hierarchy with the public properties the first would need pointwise
+  limits, which the public `wilson` field does not give (it gives convergence after smearing; their library's
+  `PointLimits` gives the pointwise form), and the second the Wightman-to-Euclidean dictionary.
+- The definitions of clustering are written here. The lattice one (`ClustersUniformly`) and the continuum one
+  (`TimeClustersAt`) are now joined by a proof (`hierarchy_timeClusters`) and the continuum one is used by the
+  spectral step, so the two fit each other and the route. Whether `ClustersUniformly` is the right statement of
+  the physics is still a judgement: it asks for a bound pointwise in the positions, with a constant depending on
+  the insertions and the shape. `PhasesAgree` is no longer an input: it is derived from clustering through their
+  phase decomposition (`hierarchy_phasesAgree`). From the public specification alone it could not be derived,
+  because that does not say what the phases are. The open statement no longer uses either definition of
+  clustering: `ContractsAt` is stated on their chamber, with their heat semigroup and their vacuum.
+- No family of the strong-coupling theorems above satisfies `WilsonRegularity`, so none of them supplies an
+  instance of `ClustersUniformly` on the submission's sequence.
+
+Checked 2026-11-15: `lake build YMGap` succeeds (18174 jobs, about 9,470 of them their library); `#print axioms` on the
+theorems of the thirty-six earlier files of the default target, and on the theorems named in the headers of
+`ConstructedVectors.lean`, `ConstructedTransfer.lean`, `ConstructedPhases.lean`, `BlockContraction.lean`,
+`LatticeContraction.lean`, `SmearedVectors.lean`, `TheirTheorem.lean`, `PlaquetteActivity.lean`,
+`PlaquetteWeightClustering.lean`, `GoldenTree.lean`,
+`GoldenArithmetic.lean`, `PrimeTrees.lean` and `PlaquetteTree.lean`, gives `propext`, `Classical.choice`, `Quot.sound`.
+The only `sorry` in the project is the one named open statement in `Challenge.lean` (`lake build YMGap.Challenge`
+reports exactly one, at `oneScaleInequality`).
+
+Added after that build and not yet built by `lake`: `LadderGap.lean` and the three `OAI/` files (new lib `OAIVendor` in `lakefile.toml`). Checked without a build: the three `OAI/` files compiled with `lean -o` into a scratch directory, and `LadderGap.lean` checked against them with `lean` (no errors, no warnings; `#print axioms` on its main theorems gives the same three axioms). `ReferenceLevel.lean` was checked alone with `lake env lean` against the built project (no errors, no warnings, same three axioms). `LadderGap.lean` and `ReferenceLevel.lean` are in the root import list; the whole project has not been rebuilt since.
+
+## The open statement as a gap inequality and a unique vacuum (2026-11-15)
+
+Tom: read Turok's papers and see what applies here ("the ward, perfect squares, sheets swap", "the Krein index and
+the φ⁴ scalar field", "his entropy and loop stuff"), then "start getting the stuff you found into the ym lean". The
+reading is recorded in `thesis_final/09_strong_yangmills_qed_precision/OPENAI_YM_THESIS_MECHANISMS_2026-11-14.md`
+§3.21, and the plan is `PLAN.md` in this folder. Six files came out of it (three here, three in the next section).
+None of them proves the open statement.
+
+**The split (`SecondDifference.lean`).** Write `T = e^{−2ℓH}` on the Osterwalder–Schrader space of the mixed table.
+
+- `GapAbove V ℓ κ`: for every vector `u`, `κ‖u‖² − (1+κ)‖e^{−ℓH}u‖² + ‖e^{−2ℓH}u‖² ≥ 0`. This is
+  `⟪u, (1 − T)(κ − T)u⟫ ≥ 0`: the spectrum of `T` lies in `[0, κ] ∪ {1}`. No vacuum component is subtracted, because
+  the polynomial vanishes at the eigenvalue 1 of the vacuum and that eigenvalue is exact (`E_omega`).
+- `gapAbove_iff_dissipation`: the same as `‖e^{−ℓH}u‖² − ‖e^{−2ℓH}u‖² ≤ κ(‖u‖² − ‖e^{−ℓH}u‖²)`: the loss in one step
+  contracts by `κ` in the next. `gapAbove_iff_squares`: the same as `‖(T − c)u‖² ≥ r²‖u‖²`, `c = (1+κ)/2`,
+  `r = (1−κ)/2`, a difference of two squares. In the continuum these read `‖Hu‖² ≥ Δ⟪u, Hu⟫`.
+- **`gapAbove_of_contractsAt`**: `ContractsAt V ℓ w` gives `GapAbove V ℓ w²` (Cauchy–Schwarz, `norm_E_sq_le`).
+- **`contracts_off_ground_of_gapAbove`**: `GapAbove V ℓ κ` gives `‖e^{−ℓH}v‖² ≤ κ‖v‖²` for every `v` orthogonal to
+  the ground space (the vectors fixed by the semigroup). Their `Semigroup.emerges` and a monotone sequence; no
+  spectral theory. This is the step listed above as not proved ("a mass gap of the mixed theory gives the
+  inequality of the limit back").
+- **`contractsAt_iff_gapAbove_and_uniqueHeat`**: for `0 < ℓ`, `0 ≤ w < 1`:
+  `ContractsAt V ℓ w ↔ GapAbove V ℓ w² ∧ V.UniqueHeat`.
+- `LatticeGapAbove C f s κ`: for every finite combination `F` of smeared words and every `ε > 0`, on all large
+  volumes and fine lattices, `κ Re⟨(θF)^* F⟩ − (1+κ) Re⟨(θF)^* F_s⟩ + Re⟨(θF)^* F_{2s}⟩ ≥ −ε`. Only reflected
+  two-point pairs enter; the expectation `⟨F⟩` does not. **`gapAbove_of_lattice`**,
+  **`latticeGapAbove_of_gapAbove`**: for the submission's construction it is equivalent to `GapAbove F.α.room ℓ κ`
+  with `s = 2ℓ`. **`latticeBlockContraction_iff_gap_and_uniqueHeat`**:
+  `LatticeBlockContraction C p (2ℓ) κ ↔ LatticeGapAbove C p (2ℓ) κ ∧ F.α.room.UniqueHeat`.
+- `OneScaleGap` (every family with the data `Final` satisfies `LatticeGapAbove` at some `ℓ > 0`, `κ < 1`),
+  `VacuumUnique` (for every family with the data `Final`, the ground space of the mixed theory is the vacuum line).
+  **`oneScaleInequality_iff_gap_and_vacuum`**: `OneScaleInequality ↔ OneScaleGap ∧ VacuumUnique`.
+  `jointExistenceWithGap_of_gap_and_vacuum`.
+
+What this says about the open statement. It is two statements, the first two open items of the assessment of the
+submission: the mass gap and the uniqueness of the vacuum. `OneScaleInequality` would be false if the mixed state
+had more than one phase, even with a gap in each phase. `Challenge.lean` is unchanged: it still has the one
+`sorry`, `oneScaleInequality`.
+
+Not proved. That `OneScaleGap` alone gives the terminal. The route uses the unique vacuum to identify the selected
+phase with the mixed state (`phasesAgree_of_uniqueHeat`); the Euclidean vectors are those of the selected phase;
+the lattice measures see only the mixed state. A lattice form of `VacuumUnique` (the connected reflected pair of
+`F` with `F_t` tends to zero as `t → ∞`, with no rate, uniformly along the family) is not written.
+
+**The centre symmetry (`CenterSymmetry.lean`).** If the gauge group contains a scalar matrix `z = ω·1`, multiply by
+`z` every link in the direction `a` that starts on the hyperplane `x_a = t₀`. A plaquette meets that sheet of links
+twice with opposite orientation or not at all, so `wilsonEnergy` is unchanged; `haar` is taken invariant under left
+multiplication. Then `wilsonLaw` is invariant at every real `β` on every lattice
+(`integral_wilsonLaw_centerTwist`). A Wilson loop along `γ` is multiplied by `ω ^ crossing a t₀ γ`
+(`wilsonLoop_centerTwist`), so it has expectation zero unless that power is one
+(`integral_wilsonLoop_eq_zero_of_crossing`); the straight line winding once around the torus crosses once
+(`crossing_polyakovLine`): **the Polyakov loop has expectation zero at every coupling**
+(`integral_polyakovLine_eq_zero`). Hypotheses: `IsScalar z ω` and `haar.IsMulLeftInvariant`; that a simple
+`GaugeGroup` has such a `z`, and that normalised Haar measure is left invariant, are not proved from the public
+structure. Not formalised: the sectors of the space of states under the twist, the partition function with twisted
+boundary conditions as a trace with the twist inserted, any bound on a loop that does not wind.
+
+**Squares (`KreinSquares.lean`).** `wilsonEnergy_eq_sum_sq`: for a unitary matrix `Σ|δ_ij − M_ij|² = 2N − 2 Re tr M`,
+so `wilsonEnergy U = Σ_p ‖1 − U_p‖²/(2N)`. `WilsonReflection.odd_le_even`: with `4 Re(a b̄) = |a+b|² − |a−b|²`,
+reflection positivity is `∫|φ(pos) − φ(neg)|² ≤ ∫|φ(pos) + φ(neg)|²` for an observable `φ` of the positive half.
+
+Checked 2026-11-15, each file alone with `lake env lean` against the existing build (no `lake build` was run, so
+there are no compiled outputs for these three files yet): no errors, no warnings; the axioms of
+`oneScaleInequality_iff_gap_and_vacuum`, `jointExistenceWithGap_of_gap_and_vacuum`,
+`integral_polyakovLine_eq_zero`, `wilsonEnergy_eq_sum_sq` and `WilsonReflection.odd_le_even` are `propext`,
+`Classical.choice`, `Quot.sound`. `YMGap.lean` imports the three files, so the next `lake build YMGap` compiles
+them.
+
+## The twisted partition function and the trace route (2026-11-15)
+
+Tom: "twisted trace should be done … canvass rh-lean with the reflection … or might be in the openai bridge",
+"mobius". The plan that came out of it is `PLAN.md`. Three more files; none proves the open statement.
+
+**The twisted partition function (`TwistedTrace.lean`).** For an integer function `k` on the links, `linkTwist z k`
+multiplies the link `e` by `z^{k e}`; a Wilson loop along `γ` is multiplied by `ω` to the pairing of `k` with `γ`
+(`wilsonLoop_linkTwist`). For an integer function `n` on the plaquettes, `twistedEnergy ω n` is
+`Σ_p (1 − Re(ω^{n p} W_p))` and `twistedPartition β haar ω n` its partition function; at `n = 0` it is the Wilson
+one (`twistedEnergy_zero`). Twisting the links by `k` adds the coboundary of `k` to `n`
+(`twistedEnergy_linkTwist`), so **`twistedPartition_add_coboundary`**: the twisted partition function depends on
+the twist only modulo coboundaries (the sheet of twisted plaquettes can be moved), and
+**`twistedLoop_add_coboundary`**: moving it across a loop multiplies the loop by `ω` to minus the pairing.
+**`twistedPartition_ratio_bounds`**: `e^{−2|β|A} Z ≤ Z_twisted ≤ e^{2|β|A} Z` with `A` the number of twisted
+plaquettes. Hypotheses as in `CenterSymmetry.lean`. Not formalised: the twisted partition function as the trace of
+the transfer operator with the twist inserted; any bound that makes the ratio tend to one.
+
+**The doubling criterion (`TraceDoubling.lean`, `TraceConcentration.lean`).** OpenAI's proofs of a mass gap for the
+two-dimensional `O(3)` and `O(4)` models (`openai-math/`, result family 215; no Lean of theirs for this part) get a
+gap uniform in the volume from one inequality between partition functions of tori. With `L n w` the logarithm of
+the partition function of the torus with periods `n`, `w`:
+
+- `p = 2L(n,w) − L(2n,w)`, `q = 2L(n,w) − L(n,2w)`, `Δ = 4L(n,w) − L(2n,2w)`; `Δ = 2p(n,w) + q(2n,w) = 2q(n,w) + p(n,2w)`;
+  an area term `c·n·w` cancels in `Δ` (`delta_add_area`).
+- `Positivity L` (a hypothesis): `p, q ≥ 0`, and each squares when its own direction is doubled.
+- **`delta_double`**: `Δ(n,w) ≤ 2⁻¹⁰` gives `Δ(2n,2w) ≤ 64 Δ(n,w)²`. **`delta_iterate`**:
+  `Δ(2ᵏn, 2ᵏw) ≤ (1/64)(1/2)^{2ᵏ}`. **`gap_of_delta`**: with `r w` the ratio of the second to the first transfer
+  eigenvalue at spatial period `w`, `r(2ᵏn) ≤ e^{−(log 2)/n}` for every `k`.
+- `TraceConcentration.lean` proves the one-direction hypotheses for a finite spectrum: `Spectrum.p_nonneg`,
+  `one_add_s_le_exp`, `ratio_pow_le`, `p_double_le`.
+
+Not done, in the order of `PLAN.md` §1: the two directions joined; countably many eigenvalues; four directions;
+Wilson tori with unequal periods and their transfer operators; the passage from the gap of the transfer operators
+to `LatticeGapAbove` and `VacuumUnique`; and the input itself, `Δ ≤ 2⁻¹⁰` at one box of fixed physical size along
+the family, which is open.
+
+Checked 2026-11-15 as the three files of the previous section were (each alone, no build): no errors, no warnings;
+standard axioms for `twistedPartition_add_coboundary`, `twistedLoop_add_coboundary`,
+`twistedPartition_ratio_bounds`, `delta_iterate`, `gap_of_delta`, `Spectrum.p_double_le`, `Spectrum.ratio_pow_le`,
+`Spectrum.one_add_s_le_exp`. To let later files import them without a build, `.lake/build/lib/lean/YMGap/` has
+outputs written by `lake env lean -o` for `CenterSymmetry`, `TwistedTrace`, `TraceDoubling` and
+`TraceConcentration`; the next `lake build` replaces them.
+
+## The Krein index and the swap (2026-11-15)
+
+Tom: "Krein index + swap". The thesis's proofs under those names were read in full
+(`brandt_bridge/BrandtBridge/KreinLanger.lean`, `BrandtTower.lean`, `PontryaginPencil.lean`, `PencilGaps.lean`,
+`LocalWeil.lean` §0–§2; rh-lean's `RHClose/KreinHeckeTwistedMoment.lean`, `RiemannHypothesis/Phi4Scalar.lean` and its
+note). The record is the mechanisms note §3.23.
+
+The Brandt tower's pencil form is `pen ℓ u v = 4ℓ⟪u,v⟫ − ⟪T_ℓ u, T_ℓ v⟫`. It is nonnegative off the photon
+(Ramanujan at `ℓ`, Deligne's theorem, a field of the structure), negative on the photon, so its Krein index is at
+most one; the Fricke swap fixes the photon, so the odd sector has no ghost. `ContractsAt V ℓ w` is the same
+statement for the Wilson transfer step with the vacuum in place of the photon and `w` in place of `2√ℓ`: the open
+statement of this project is Ramanujan at one prime for the transfer step.
+
+`KreinPencil.lean` carries over what the thesis proves on top of that field. For the transfer step every
+implication reverses, so each is a form of the open statement:
+
+- `contractsAt_iff_pencil_paid`: `w²‖u‖² − ‖e^{−ℓH}u‖² + (1 − w²)|⟪Ω,u⟫|² ≥ 0` for every `u`.
+- `contractsAt_iff_no_negPlane`: the pencil has no negative-definite plane (`0 ≤ w < 1`).
+- `Swap.contractsAt_iff_even_odd`: with a swap, the odd sector (nothing subtracted) and the even sector off the
+  vacuum. No swap of the chamber is constructed.
+- `contractsAt_iff_area`: `G(e^{−ℓH}u, e^{−ℓH}v) ≤ w² G(u, v)` for all `u`, `v`, with
+  `G(u,v) = ‖u‖²‖v‖² − |⟪u,v⟫|²` (`0 ≤ w ≤ 1`). This is the swap of two copies: `G(u,v)` is the squared norm of
+  `u ∧ v`, and the antisymmetric part of two copies contains no vacuum.
+- `TraceConcentration.Spectrum.Z_sq_sub_Z_two_mul`, `exp_p_sub_one`: the trace on that antisymmetric part is
+  `(Z(n)² − Z(2n))/2`, and the defect of the doubling criterion is that trace over `Z(2n)`, the trace with the swap
+  inserted.
+
+**On Wilson's law, and the levels (same day).** Tom: "we also have level with the Grassmannian but yes Wilson's law,
+make a list to do all of these"; "Corner.lean relates to the Turok work". The list is `PLAN.md` §2 G. Done from it:
+
+- `ReplicaArea.lean`: the area statement on the lattice measures, `LatticeAreaContraction`, equivalent in both
+  directions to the one-scale inequality of the limit, with the terminal (`jointExistenceWithGap_of_latticeArea`).
+  It is stated with products of single-copy reflected pairs; that these are the expectation on two independent
+  copies is not formalised.
+- `KreinPencil.contractsAt_level`: the inequality at one level gives it at every level with the same rate
+  (rh-lean's `PFLevel` is a different statement, about the Weil form; no correspondence is claimed).
+- `WilsonPencil.lean`: the thesis's Wilson pencil metric at any `q`; the vacuum is its one indefinite direction.
+
+Read for it: `openai-math/lean/OAI/Bridge/Corner.lean`, `WilsonPencil.lean`, `WardGrassmann.lean` (lines 1–120),
+rh-lean's `research/notes/2026-10-24_grassmann_determinant_cluster.md`, `grassmann_ward/RESULTS.md`, and
+`LIVE_PROOF.md` §7.12.11 (first 60 lines). Not done from the list: the general 2×2 minor (G3), higher Grassmann
+levels (G4), a swap from a lattice symmetry (G5), the Gram-matrix form (G7), the rh-lean side (G8).
+
+Nothing here proves the one-scale inequality. Checked 2026-11-15, each file alone, no build: no errors, no
+warnings; standard axioms for the theorems named above and for `constructedBlockContraction_iff_kreinIndexOne`,
+`constructedBlockContraction_iff_areaContraction`. `.lake/build/lib/lean/YMGap/KreinPencil.olean` was written by
+`lake env lean -o`.
+
+## The golden tree kernel (2026-11-15)
+
+`GoldenTree.lean` proves the kernel statements of the thesis note
+`thesis_final/15_self_energy_synthesis/paper/GOLDEN_KERR_TREE_ZETA_BRIDGE_2026-09-26.md` (§2–§3), which claimed no Lean.
+The kernel itself is not a gauge theory; `PlaquetteTree.lean` connects it to the submission's plaquette action at
+strong coupling. None of it bears on `ConstructedLatticeContraction`.
+
+- The `(q+1)`-regular tree is cut at an edge: a vertex is a side of the edge and a word over `Fin q`.
+- `greens_function`: for `0 < u < 1`, `K = (u/(1 − u²)) u^{d}` satisfies
+  `(u⁻¹ + qu) K(x, y) − Σ_{z ∼ x} K(z, y) = δ_{xy}`.
+- `reflection_positive`: across the edge the kernel has rank one,
+  `Σ conj(f v) K(θ v, w) f w = C u |Σ f v u^{|v|}|²`.
+- `transfer_eigenvalue`: moving the second argument one step deeper multiplies the reflected form by `u`.
+  `exists_ray_transfer` feeds the ray correlator `C uⁿ` to `exists_moment_operator` and gets a self-adjoint `T` with
+  `‖T‖ ≤ u`.
+- The golden values, `q = 3` and `u = φ⁻² = 3 − φ²`: `golden_greens_function` (`β = 6 − √5`, `C = 1/√5`), `golden_gap`
+  (`−log u = 2 log φ`), `golden_residue` (amplitude × gap `= 2 log φ/√5`), `golden_line` (on the line the same kernel
+  is the Green's function of `−Δ + 1`), `amplitude_fixed_point` (with `u = (1 − κ)/(1 + κ)` the amplitude returns `κ`
+  exactly at `κ = 1/√5`), `exists_golden_transfer` (`‖T‖ ≤ φ⁻²`).
+- Not proved: the Gaussian measure with this covariance and reflection positivity of all its cylinder observables;
+  that `dist` is Mathlib's graph distance for this adjacency.
+- The φ box (rh-lean's golden fold, `RH.Window.zeta_ne_zero_of_golden_fold`: a form written as `‖A g‖² − ‖K (A g)‖²`
+  with `K` contracted by `φ⁻¹` is at least `φ⁻¹‖A g‖²`). `tree_fold`: the reflected form of `f` minus its reflected form
+  against the one-step translate is `‖A f‖² − ‖K (A f)‖²`, `A` linear and `K` multiplication by `√u`. **`golden_fold`**:
+  at the golden weight `K` contracts by exactly `φ⁻¹` and physical minus internal is exactly `φ⁻¹` times physical.
+  `sqrt_eq_one_sub_iff`: the contraction equals the gap, `√u = 1 − u`, exactly at `u = φ⁻²` (the golden orbit's local
+  weight one, rh-lean's `golden_halfTrace_unique`).
+- Orbits and tilts. `kernel_reflect_tilt`, `reflection_null`: the reflected form depends on the two words through their
+  depths only, and a difference of two vertices at one depth on different branches is null; the reflected two-point
+  form has one frequency, the radial one. `goldenClass_physical`, `goldenClass_internal`, `tilt_orthogonal`: the class
+  `[[2,1],[1,1]]` of trace 3 stretches the direction of slope `1/φ` by `φ²` and shrinks the perpendicular one by `φ⁻²`.
+  `double_tilt`: twice that tilt has tangent 2. `golden_spectral_parameter`: the golden point is the tree eigenvalue
+  `3^σ + 3^{1−σ}` at `σ = 2 log φ/log 3 ≈ 0.876`, strictly between the balance point `1/2` and the photon `1`.
+- The golden point against `7/8` (Tom: "that 7/8 is the upper bound in Riemann, now in d4"). `seven_eighths_lt_goldenSigma`:
+  `σ > 7/8`, because `φ¹⁶ = (2207 + 987√5)/2 > 3⁷ = 2187`. The value is `σ = 0.8760357590`. In the Riemann record
+  (`brandt_bridge/LIVE_PROOF.md` §0) `7/8` is the edge of OpenAI's zero-free region, lowered there to `0.87495702`
+  (unconditional) and `0.873879` (golden conditional); `σ` is `0.00104` above `7/8` and `0.00108` above the record.
+  `7/8` is the continued-fraction convergent `[0; 1, 7]` of `σ` (next partial quotient 14). Of the trees, only degree 4
+  gives this: `2 log φ/log q` is `1.39, 0.876, 0.694, 0.598` at `q = 2, 3, 4, 5`, and `u + u⁻¹ = 3 = q` only at `q = 3`.
+  Not established: any derivation of one number from the other. On the tree the golden point is a point of the
+  resolvent set, on the zero-free side of the bound.
+- The three frequencies (`PrimeTrees.lean`; Tom's cell `{2, 3, 5}`). `spectral_greens_function`: for `q ≥ 2`, `s > 0` the
+  kernel with weight `q^{−s}` is the Green's function of `(q^s + q^{1−s}) − A`, the tree eigenvalue of spectral
+  parameter `s`. `photon_greens_function`: at `s = 1` the weight is `1/q`, the amplitude `q/(q² − 1)`, the eigenvalue
+  the photon's `q + 1`, and the gap `log q` (`photon_gap`, `photon_transfer`). The cell is the product of the trees at
+  2, 3, 5 at their photon points: `cellKernel_eq` (the kernel is `(5/96)/N`, `N = 2^{d₂} 3^{d₃} 5^{d₅}`),
+  `cell_greens_function`, **`cell_transfer`** (steps `(n₂, n₃, n₅)` multiply the reflected kernel by
+  `exp(−(n₂ log 2 + n₃ log 3 + n₅ log 5))`), **`log_two_three_five_independent`** (the three rates are
+  incommensurable). `golden_gap_eq_sigma_mul`: on the tree at 3 the golden gap is `σ` times the photon gap.
+- The plaquette action (`PlaquetteTree.lean`; Tom: "this should connect to plaquette action"). Two connections.
+  (1) `GoldenTree.ihara_form`: the tree kernel inverts `1 − uA + qu²` up to the factor `u`. That operator is the one of
+  the Bass determinant and of the Kazakov–Migdal lattice gauge model at its tuning (rh-lean
+  `intake/raw/plans_2026-11-11/ihara_km/`, `extended_ihara_regular`, `gKM_det_eq_ihara`); with gauge links its
+  determinant generates the Wilson loops along reduced cycles at weight `u` per step, the plaquette at `u⁴` (the cited
+  expansion, not proved here or there). (2) For the submission's Wilson plaquette action, `time_clustering_tree`: a
+  connected correlation at time distance `m` is at most a constant times the tree kernel along a ray with weight per
+  step `plaquetteWeight β = 63(e^{4|β|} − 1)`, the plaquette activity times three times the number of plaquettes
+  meeting a plaquette. `goldenCoupling = ¼ log(1 + φ⁻²/63) ≈ 1.5·10⁻³` is where that weight is `φ⁻²`.
+  **`time_clustering_golden`**: for `|β| ≤ goldenCoupling` the plaquette action clusters at the rate `φ^{−2m}`.
+  **`golden_plaquette_gap`**: the transfer operator of its infinite-volume limit has norm at most `φ⁻²` in every
+  channel; `golden_plaquette_gap_regulator`: the gap per step is at least twice the regulator of `ℚ(√5)`. These are
+  upper bounds (the constant 63 uses the true plaquette counts 6 and 21 and the factor `3 ≥ e`), at strong coupling; they do not identify the true weight per step of the
+  plaquette action with `φ⁻²`, and they do not apply along the continuum sequence (`β → ∞`).
+- The arithmetic (`GoldenArithmetic.lean`, on the adapted `GoldenResidue.lean`): `golden_gap_eq_regulator` (the gap is
+  twice the regulator of `ℚ(√5)`), `golden_amplitude_eq_discr`, `golden_residue_eq_dedekind` (amplitude × gap is the
+  residue of `ζ_{ℚ(√5)}` at 1), `golden_residue_eq_LFunction` (and is `L(1, χ₅)`).
+
+## Build
+
+    lake exe cache get
+    lake build WilsonPublic YMGap
+
+The first `lake build YMGap` compiles their copied library: about 80 minutes for the first 6,573 files and about
+an hour for the remaining 2,888 on an Apple M5 Pro, 41 GB under `.lake/build`.
+
+## Not here
+
+No proof of a gap of the continuum theory, and none at weak coupling. Background, the list of thesis mechanisms and the physical account of their proof are in
+`thesis_final/09_strong_yangmills_qed_precision/OPENAI_YM_THESIS_MECHANISMS_2026-11-14.md`.

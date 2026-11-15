@@ -1,0 +1,89 @@
+--- /Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean	2026-11-08 21:50:55
++++ GoldenResidue.lean	2026-11-15 09:09:16
+@@ -501,7 +501,7 @@
+   rw [Units.regOfFamily_eq_det u wm (Fintype.equivOfCardEq hc), Matrix.det_unique]
+   simp only [Matrix.of_apply]
+   have hw : ((default : {w : InfinitePlace K // w ≠ wm}) : InfinitePlace K) = wp := rfl
+-  rw [hw, InfinitePlace.IsReal.mult_eq_one wp_isReal]
++  rw [hw, InfinitePlace.mult_isReal ⟨wp, wp_isReal⟩]
+   simp only [u, wp_apply, Nat.cast_one, one_mul]
+   rw [σp_φu, abs_of_pos Real.goldenRatio_pos, abs_of_pos (Real.log_pos Real.one_lt_goldenRatio)]
+ 
+@@ -683,7 +683,7 @@
+ /-- The ideals of norm `n`. -/
+ def S (n : ℕ) : Set (Ideal (𝓞 K)) := {I | Ideal.absNorm I = n}
+ 
+-theorem S_finite (n : ℕ) : (S n).Finite := Ideal.finite_setOfPred_absNorm_eq n
++theorem S_finite (n : ℕ) : (S n).Finite := Ideal.finite_setOf_absNorm_eq n
+ 
+ /-- The number of ideals of norm `n` (the coefficient of `dedekindZeta K`). -/
+ noncomputable def c (n : ℕ) : ℕ := Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = n}
+@@ -702,7 +702,7 @@
+     intro h; rw [h, Ideal.absNorm_bot] at hQ; omega
+   have himg : {I | I ∈ S (q * m) ∧ I ≤ Q} = (fun J => Q * J) '' S m := by
+     ext I
+-    simp only [S, Set.mem_ofPred_eq, Set.mem_image]
++    simp only [S, Set.mem_setOf_eq, Set.mem_image]
+     constructor
+     · rintro ⟨hI, hle⟩
+       obtain ⟨J, rfl⟩ := Ideal.dvd_iff_le.mpr hle
+@@ -710,7 +710,7 @@
+       rw [map_mul, hQ] at hI
+       exact Nat.eq_of_mul_eq_mul_left hq hI
+     · rintro ⟨J, hJ, rfl⟩
+-      exact ⟨by rw [map_mul, hQ, hJ], Ideal.mul_le_left⟩
++      exact ⟨by rw [map_mul, hQ, hJ], Ideal.mul_le_right⟩
+   rw [himg, Set.ncard_image_of_injective _ (fun J J' h => mul_left_cancel₀ hQ0 h)]
+ 
+ /-- An ideal of norm `pᵏ`, `k ≥ 1`, lies in a maximal ideal containing `p`. -/
+@@ -856,7 +856,7 @@
+   have hcover : ∀ k, 1 ≤ k → S (p ^ k) = {I | I ∈ S (p ^ k) ∧ I ≤ P1} ∪ {I | I ∈ S (p ^ k) ∧ I ≤ P2} := by
+     intro k hk
+     ext I
+-    simp only [Set.mem_union, Set.mem_ofPred_eq]
++    simp only [Set.mem_union, Set.mem_setOf_eq]
+     constructor
+     · intro hI
+       obtain ⟨M, hM, hIM, hpM⟩ := exists_maximal p hk I hI
+@@ -869,7 +869,7 @@
+     intro k
+     rw [← inf_eq_span p r hr hneq]
+     ext I
+-    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, le_inf_iff]
++    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, le_inf_iff]
+     tauto
+   have hfin : ∀ k Q, ({I | I ∈ S (p ^ k) ∧ I ≤ Q} : Set (Ideal (𝓞 K))).Finite :=
+     fun k Q => (S_finite _).subset fun I h => h.1
+@@ -882,7 +882,7 @@
+     have h0 : {I | I ∈ S p ∧ I ≤ Ideal.span {(p : 𝓞 K)}}.ncard = 0 := by
+       rw [Set.ncard_eq_zero ((S_finite p).subset fun I h => h.1)]
+       ext I
+-      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
++      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+       intro hI
+       exact not_le_span_of_absNorm_eq p I hI
+     have hA1 : {I | I ∈ S p ∧ I ≤ P1}.ncard = 1 := by
+@@ -918,7 +918,7 @@
+ theorem coprime_one {m n : ℕ} (h : Nat.Coprime m n) :
+     ∃ u v : 𝓞 K, u * (m : 𝓞 K) + v * (n : 𝓞 K) = 1 := by
+   obtain ⟨u, v, huv⟩ := (Nat.isCoprime_iff_coprime.mpr h)
+-  exact ⟨u, v, by exact_mod_cast congrArg (Int.cast : ℤ → 𝓞 K) huv⟩
++  exact ⟨u, v, by have h2 := congrArg (Int.cast : ℤ → 𝓞 K) huv; push_cast at h2; exact h2⟩
+ 
+ theorem sup_eq_top_of_mem {m n : ℕ} (h : Nat.Coprime m n) {A B : Ideal (𝓞 K)} (hm : (m : 𝓞 K) ∈ A)
+     (hn : (n : 𝓞 K) ∈ B) : A ⊔ B = ⊤ := by
+@@ -931,12 +931,12 @@
+     (hJ : Ideal.absNorm J = m) (hJ' : Ideal.absNorm J' = n) :
+     J * J' ⊔ Ideal.span {(m : 𝓞 K)} = J := by
+   apply le_antisymm
+-  · exact sup_le Ideal.mul_le_left ((Ideal.span_singleton_le_iff_mem J).mpr (natCast_mem_of_absNorm hJ))
++  · exact sup_le Ideal.mul_le_right ((Ideal.span_singleton_le_iff_mem J).mpr (natCast_mem_of_absNorm hJ))
+   · have htop : J' ⊔ Ideal.span {(m : 𝓞 K)} = ⊤ :=
+       sup_eq_top_of_mem h.symm (natCast_mem_of_absNorm hJ') (Ideal.mem_span_singleton_self _)
+     calc J = J * (J' ⊔ Ideal.span {(m : 𝓞 K)}) := by rw [htop, Ideal.mul_top]
+       _ = J * J' ⊔ J * Ideal.span {(m : 𝓞 K)} := Ideal.mul_sup _ _ _
+-      _ ≤ J * J' ⊔ Ideal.span {(m : 𝓞 K)} := sup_le_sup_left Ideal.mul_le_right _
++      _ ≤ J * J' ⊔ Ideal.span {(m : 𝓞 K)} := sup_le_sup_left Ideal.mul_le_left _
+ 
+ theorem inf_le_of_coprime {m n : ℕ} (h : Nat.Coprime m n) {I : Ideal (𝓞 K)}
+     (hI : Ideal.absNorm I = m * n) :

@@ -28,8 +28,8 @@ TERMINAL = "YangMills.JointExistenceWithGap"
 EXISTENCE = "YangMills.JointExistence"
 LEVEL_MODULES = ["YMGap.ReferenceLevel", "YMGap.LevelLatticeTransfer", "YMGap.LevelEntropy"]
 # the level of a quaternion order (11, 167) is not a level of the hierarchy: keep its theorems out of "The levels"
-NOT_HIERARCHY_LEVELS = ["YMGap.LatticeClasses"]
-LISTED_MODULES = ["YMGap.LevelEntropy", "YMGap.E8Block", "YMGap.LatticeClasses"]   # every theorem is listed with its conclusion
+NOT_HIERARCHY_LEVELS = ["YMGap.LatticeClasses", "YMGap.ClassField", "YMGap.PolyakovClasses"]
+LISTED_MODULES = ["YMGap.LevelEntropy", "YMGap.E8Block", "YMGap.LatticeClasses", "YMGap.ClassField", "YMGap.PolyakovClasses"]   # every theorem is listed with its conclusion
 
 
 def modules():

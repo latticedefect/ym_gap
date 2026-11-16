@@ -3,7 +3,8 @@ import YMGap.WalkEntropy
 /-!
 # The half-step between lattice classes (2026-11-16)
 
-Tom: "so what does it unlock fo rus here"; "Yes, build it".
+Tom: "so what does it unlock fo rus here"; "Yes, build it"; then, for the norm 3 at level 167, "why at 167?" and
+"Yes, norm 3".
 
 `YMGap/HalfBlock.lean` and `YMGap/E8Block.lean` have the half-step of a block on `ℤ⁴` and on `E₈`. Those lattices
 have one class: every half-step sublattice has the shape of the lattice itself, and the average over the
@@ -50,10 +51,20 @@ For a family with the bound (`HalfStepFamily.contracts`): `κ = 4q/(q + 1)²`, `
   `G = 83 (8 M − Bᵀ M B) + m mᵀ` (`cert167_entry`, by the kernel), so `N · 83 · (8 Σ m u² − Σ m (Bu)²)` is a sum of
   squares when `Σ m u = 0`. Hence **`level167_two_sqLoss`** (the loss contracts by `8/9` at every half-step) and
   **`level167_two_dissipation`** (the entropy is dissipated at the rate `(√2 − 1)²/3`), with no hypothesis.
+* `level167_three`: level 167, the same fifteen classes, the half-steps of norm 3, `brandt167_three = B₃(167)`.
+  In the thesis the norm 3 is the strong sector. **The bound is proved** (`level167_three_ramanujan`) from its own
+  certificate (`cert167_three_entry`), so **`level167_three_sqLoss`** (the loss contracts by `3/4` at every
+  half-step) and **`level167_three_dissipation`** (the rate `(√3 − 1)²/4`), with no hypothesis.
+* **`HalfStepFamily.ramanujan_of_certificate`**: the step from a certificate to the bound, for any family on
+  `Fin n` with integer masses. Both proofs at 167 are instances; another level or norm needs only its table and
+  its certificate.
+
+Nothing depends on 167. It is the level the thesis calls the vacuum level, and the level whose tables are here.
 
 The tables and the certificate come from Sage: `BrandtModule(11)`, `BrandtModule(167)` (`hecke_matrix`,
-`monodromy_weights`), and `scripts/cert167.sage` (the rational `LDLᵀ` elimination of `G`). Sage's largest
-eigenvalue of `B₂(167)` off the constants is `2.6393` in absolute value, against `2√2 = 2.8284`. rh-lean has the
+`monodromy_weights`), and `scripts/cert167.sage` (the rational `LDLᵀ` elimination of `G`; `sage scripts/cert167.sage`
+for the norm 2, with the argument `3` for the norm 3). Sage's largest eigenvalue off the constants is `2.6393` in
+absolute value for `B₂(167)`, against `2√2 = 2.8284`, and `3.3646` for `B₃(167)`, against `2√3 = 3.4641`. rh-lean has the
 bound at 167 as a sealed statement (`ramanujan167_form_nonneg`, used by
 `intake/raw/plans_2026-11-15/hecke_walk/HeckeWalk.lean`); the proof here is a separate one, at this project's pin.
 
@@ -63,12 +74,12 @@ bound at 167 as a sealed statement (`ramanujan167_form_nonneg`, used by
   levels 11 and 167 is Sage's computation, not a Lean statement. No quaternion order of level `p`, no ideal class
   and no half-step map between lattices of different classes is constructed (`HalfBlock.lean` and `E8Block.lean`
   have the maps for one class).
-* **Deligne's theorem.** `Ramanujan` is a hypothesis for a general family. It is proved for the three tables here
+* **Deligne's theorem.** `Ramanujan` is a hypothesis for a general family. It is proved for the four tables here
   by computation.
 * **A gauge field.** The observables see the class of the lattice only. The average over the half-steps of an
   observable of a gauge field on these lattices is not defined, and nothing here bears on `WordLossContraction`
   for the Yang–Mills construction. `level167_two_sqLoss` is that statement's shape for a walk on fifteen states.
-* Other norms at 167, and other levels.
+* The norms beyond 2 and 3 at 167, and other levels.
 -/
 
 set_option autoImplicit false
@@ -560,22 +571,75 @@ lemma sq_linear (m : ι → ℝ) (u : ι → ℝ) :
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
 /-- A combination of three quadratic forms is the quadratic form of the combination. -/
-lemma qf_comb (D E F : ι → ι → ℝ) (N : ℝ) (u : ι → ℝ) :
-    N * (83 * (8 * ∑ i, ∑ j, D i j * (u i * u j) - ∑ i, ∑ j, E i j * (u i * u j))
-        + ∑ i, ∑ j, F i j * (u i * u j))
-      = ∑ i, ∑ j, (N * (83 * (8 * D i j - E i j) + F i j)) * (u i * u j) := by
-  have h : ∀ i j, (N * (83 * (8 * D i j - E i j) + F i j)) * (u i * u j)
-      = N * 83 * 8 * (D i j * (u i * u j)) - N * 83 * (E i j * (u i * u j))
-        + N * (F i j * (u i * u j)) := fun i j => by ring
+lemma qf_comb (D E F : ι → ι → ℝ) (N T c d : ℝ) (u : ι → ℝ) :
+    N * (T * (c * ∑ i, ∑ j, D i j * (u i * u j) - ∑ i, ∑ j, E i j * (u i * u j))
+        + d * ∑ i, ∑ j, F i j * (u i * u j))
+      = ∑ i, ∑ j, (N * (T * (c * D i j - E i j) + d * F i j)) * (u i * u j) := by
+  have h : ∀ i j, (N * (T * (c * D i j - E i j) + d * F i j)) * (u i * u j)
+      = N * T * c * (D i j * (u i * u j)) - N * T * (E i j * (u i * u j))
+        + N * d * (F i j * (u i * u j)) := fun i j => by ring
   simp_rw [h, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
   ring
 
 end certificate
 
+/-- **A certificate proves the bound.** For a family on `Fin n` with integer masses `m`: positive integers `T`,
+`N`, nonnegative integers `a_k` and integer vectors `v_k` with
+
+  `N · (T (4q M − Bᵀ M B) + (q − 1)² m mᵀ) = Σ a_k v_k v_kᵀ`, entry by entry,
+
+`B` the table and `M` the diagonal matrix of the masses. Then `N T (4q Σ m u² − Σ m (Bu)²)` is a sum of squares
+whenever `Σ m u = 0`. -/
+theorem HalfStepFamily.ramanujan_of_certificate {n r : ℕ} (F : HalfStepFamily (Fin n)) (m : Fin n → ℕ)
+    (hm : ∀ i, F.mass i = (m i : ℝ)) (T N : ℤ) (hT : 0 < T) (hN : 0 < N) (a : Fin r → ℤ)
+    (ha : ∀ k, 0 ≤ a k) (V : Fin r → Fin n → ℤ)
+    (entry : ∀ i j : Fin n,
+      N * (T * (4 * (F.q : ℤ) * (if i = j then (m i : ℤ) else 0)
+            - ∑ k, (m k : ℤ) * (F.count k i : ℤ) * (F.count k j : ℤ))
+          + ((F.q : ℤ) - 1) ^ 2 * ((m i : ℤ) * (m j : ℤ)))
+        = ∑ k, a k * V k i * V k j) : F.Ramanujan := by
+  intro u hu
+  have hu' : ∑ i, (m i : ℝ) * u i = 0 := by
+    rw [← hu]
+    exact Finset.sum_congr rfl fun i _ => by rw [hm i]
+  have hgoal : ∑ i, (m i : ℝ) * (∑ j, (F.count i j : ℝ) * u j) ^ 2
+      ≤ 4 * (F.q : ℝ) * ∑ i, (m i : ℝ) * u i ^ 2 := by
+    have key : (N : ℝ) * ((T : ℝ) * (4 * (F.q : ℝ) * ∑ i, (m i : ℝ) * u i ^ 2
+          - ∑ i, (m i : ℝ) * (∑ j, (F.count i j : ℝ) * u j) ^ 2)
+          + ((F.q : ℝ) - 1) ^ 2 * (∑ i, (m i : ℝ) * u i) ^ 2)
+        = ∑ k, (a k : ℝ) * (∑ i, (V k i : ℝ) * u i) ^ 2 := by
+      rw [sum_sq_diag (fun i => (m i : ℝ)) u,
+        sum_sq_linear (fun k => (m k : ℝ)) (fun k i => (F.count k i : ℝ)) u,
+        sum_sq_linear (fun k => (a k : ℝ)) (fun k i => (V k i : ℝ)) u,
+        sq_linear (fun i => (m i : ℝ)) u, qf_comb]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      have e' : (N : ℝ) * ((T : ℝ) * (4 * (F.q : ℝ) * (if i = j then (m i : ℝ) else 0)
+            - ∑ k, (m k : ℝ) * (F.count k i : ℝ) * (F.count k j : ℝ))
+          + ((F.q : ℝ) - 1) ^ 2 * ((m i : ℝ) * (m j : ℝ)))
+          = ∑ k, (a k : ℝ) * (V k i : ℝ) * (V k j : ℝ) := by
+        exact_mod_cast entry i j
+      rw [e']
+    rw [hu', zero_pow two_ne_zero, mul_zero, add_zero] at key
+    have hNr : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN
+    have hTr : (0 : ℝ) < (T : ℝ) := by exact_mod_cast hT
+    have hrhs : 0 ≤ ∑ k, (a k : ℝ) * (∑ i, (V k i : ℝ) * u i) ^ 2 :=
+      Finset.sum_nonneg fun k _ => mul_nonneg (by exact_mod_cast ha k) (sq_nonneg _)
+    rw [← key] at hrhs
+    have h1 := (mul_nonneg_iff_of_pos_left hNr).mp hrhs
+    have h2 := (mul_nonneg_iff_of_pos_left hTr).mp h1
+    linarith
+  have e1 : ∑ i, F.mass i * (∑ j, (F.count i j : ℝ) * u j) ^ 2
+      = ∑ i, (m i : ℝ) * (∑ j, (F.count i j : ℝ) * u j) ^ 2 :=
+    Finset.sum_congr rfl fun i _ => by rw [hm i]
+  have e2 : ∑ i, F.mass i * u i ^ 2 = ∑ i, (m i : ℝ) * u i ^ 2 :=
+    Finset.sum_congr rfl fun i _ => by rw [hm i]
+  rw [e1, e2]
+  exact hgoal
+
 /-- The certificate at `(167, 2)`: a positive integer `N`, nonnegative integers `a_k` and integer vectors `v_k`,
 `k < 14`, with `N · G = Σ a_k v_k v_kᵀ` for the integer matrix `G = 83 (8 M − Bᵀ M B) + m mᵀ` (`B = B₂(167)`, `m`
-the masses, `M` their diagonal matrix, `83 = Σ m`). Computed by the rational `LDLᵀ` elimination in Sage; the
-identity is checked here by the kernel (`cert167_entry`). -/
+the masses, `M` their diagonal matrix, `83 = Σ m`). Computed by the rational `LDLᵀ` elimination in Sage
+(`scripts/cert167.sage`); the identity is checked here by the kernel (`cert167_entry`). -/
 def cert167N : ℤ := 508345537070869510129187150907134312175291120
 
 def cert167a : Fin 14 → ℤ :=
@@ -607,47 +671,20 @@ theorem cert167N_pos : 0 < cert167N := by decide +kernel
 
 theorem cert167a_nonneg : ∀ k, 0 ≤ cert167a k := by decide +kernel
 
-/-- **The certificate, entry by entry**: `N · G = Σ a_k v_k v_kᵀ`. -/
+/-- **The certificate at `(167, 2)`, entry by entry**: `N · G = Σ a_k v_k v_kᵀ`. -/
 theorem cert167_entry : ∀ i j : Fin 15,
-    cert167N * (83 * (8 * (if i = j then (mass167 i : ℤ) else 0)
-          - ∑ k, (mass167 k : ℤ) * (brandt167 k i : ℤ) * (brandt167 k j : ℤ))
-        + (mass167 i : ℤ) * (mass167 j : ℤ))
+    cert167N * (83 * (4 * (level167_two.q : ℤ) * (if i = j then (mass167 i : ℤ) else 0)
+          - ∑ k, (mass167 k : ℤ) * (level167_two.count k i : ℤ) * (level167_two.count k j : ℤ))
+        + ((level167_two.q : ℤ) - 1) ^ 2 * ((mass167 i : ℤ) * (mass167 j : ℤ)))
       = ∑ k, cert167a k * cert167V k i * cert167V k j := by
   decide +kernel
 
 /-- **The bound holds at level 167 for the half-steps of norm 2.** For an observable `u` of the fifteen classes
 with weighted sum zero, `Σ m_i (B u)_i² ≤ 8 Σ m_i u_i²`: every eigenvalue of `B₂(167)` off the constants is at most
 `2√2` in absolute value. The proof is the sum of squares of the certificate. -/
-theorem level167_two_ramanujan : level167_two.Ramanujan := by
-  intro u hu
-  have hu' : ∑ i, (mass167 i : ℝ) * u i = 0 := hu
-  show ∑ i, (mass167 i : ℝ) * (∑ j, (brandt167 i j : ℝ) * u j) ^ 2
-    ≤ 4 * ((2 : ℕ) : ℝ) * ∑ i, (mass167 i : ℝ) * u i ^ 2
-  have key : (cert167N : ℝ) * (83 * (8 * ∑ i, (mass167 i : ℝ) * u i ^ 2
-        - ∑ i, (mass167 i : ℝ) * (∑ j, (brandt167 i j : ℝ) * u j) ^ 2)
-        + (∑ i, (mass167 i : ℝ) * u i) ^ 2)
-      = ∑ k, (cert167a k : ℝ) * (∑ i, (cert167V k i : ℝ) * u i) ^ 2 := by
-    rw [sum_sq_diag (fun i => (mass167 i : ℝ)) u,
-      sum_sq_linear (fun k => (mass167 k : ℝ)) (fun k i => (brandt167 k i : ℝ)) u,
-      sum_sq_linear (fun k => (cert167a k : ℝ)) (fun k i => (cert167V k i : ℝ)) u,
-      sq_linear (fun i => (mass167 i : ℝ)) u, qf_comb]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    have e := cert167_entry i j
-    have e' : (cert167N : ℝ) * (83 * (8 * (if i = j then (mass167 i : ℝ) else 0)
-          - ∑ k, (mass167 k : ℝ) * (brandt167 k i : ℝ) * (brandt167 k j : ℝ))
-        + (mass167 i : ℝ) * (mass167 j : ℝ))
-        = ∑ k, (cert167a k : ℝ) * (cert167V k i : ℝ) * (cert167V k j : ℝ) := by
-      exact_mod_cast e
-    rw [e']
-  rw [hu', zero_pow two_ne_zero, add_zero] at key
-  have hN : (0 : ℝ) < (cert167N : ℝ) := by exact_mod_cast cert167N_pos
-  have hrhs : 0 ≤ ∑ k, (cert167a k : ℝ) * (∑ i, (cert167V k i : ℝ) * u i) ^ 2 :=
-    Finset.sum_nonneg fun k _ => mul_nonneg (by exact_mod_cast cert167a_nonneg k) (sq_nonneg _)
-  rw [← key] at hrhs
-  have h83 := (mul_nonneg_iff_of_pos_left hN).mp hrhs
-  have e4 : (4 : ℝ) * ((2 : ℕ) : ℝ) = 8 := by norm_num
-  rw [e4]
-  linarith
+theorem level167_two_ramanujan : level167_two.Ramanujan :=
+  level167_two.ramanujan_of_certificate mass167 (fun _ => rfl) 83 cert167N (by norm_num) cert167N_pos
+    cert167a cert167a_nonneg cert167V cert167_entry
 
 /-- **At level 167 the loss of a class observable contracts by `8/9` at every half-step of norm 2.** No
 hypothesis. -/
@@ -669,6 +706,120 @@ theorem level167_two_dissipation (f : Fin 15 → ℝ) (hf : ∀ i, 0 < f i) :
   have e : (Real.sqrt ((level167_two.q : ℕ) : ℝ) - 1) ^ 2 / (((level167_two.q : ℕ) : ℝ) + 1)
       = (Real.sqrt 2 - 1) ^ 2 / 3 := by
     show (Real.sqrt ((2 : ℕ) : ℝ) - 1) ^ 2 / (((2 : ℕ) : ℝ) + 1) = _
+    norm_num
+  rwa [e] at h
+
+/-! ### Level 167, half-steps of norm 3 -/
+
+/-- **The Brandt matrix `B₃(167)`**: for each of the fifteen classes, the classes of its four half-step
+sublattices of norm 3 (Sage, `BrandtModule(167).hecke_matrix(3)`). In the thesis the norm 3 is the strong
+sector. -/
+def brandt167_three : Fin 15 → Fin 15 → ℕ :=
+  ![![0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0],
+    ![0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1],
+    ![0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1],
+    ![0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+    ![0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0],
+    ![1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0],
+    ![0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0],
+    ![0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    ![0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0],
+    ![0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0],
+    ![1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0],
+    ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0],
+    ![0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+    ![0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0],
+    ![0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]]
+
+theorem brandt167_three_ward : ∀ i, ∑ j, brandt167_three i j = 3 + 1 := by decide +kernel
+
+theorem brandt167_three_balance :
+    ∀ i j, mass167 i * brandt167_three i j = mass167 j * brandt167_three j i := by
+  decide +kernel
+
+/-- **Level 167, half-steps of norm 3: the fifteen classes.** -/
+def level167_three : HalfStepFamily (Fin 15) where
+  q := 3
+  count := brandt167_three
+  mass := fun i => (mass167 i : ℝ)
+  mass_pos := fun i => by exact_mod_cast mass167_pos i
+  ward := brandt167_three_ward
+  balance := fun i j => by exact_mod_cast brandt167_three_balance i j
+
+/-- The certificate at `(167, 3)`: `N · G = Σ a_k v_k v_kᵀ` for `G = 83 (12 M − Bᵀ M B) + 4 m mᵀ`, `B = B₃(167)`
+(`sage scripts/cert167.sage 3`). -/
+def cert167N3 : ℤ := 107519565181824083407155030657603947350314671374711508260551020518158900
+
+def cert167a3 : Fin 14 → ℤ :=
+    ![1908631334588593196576716520549182497342863988900204288648834683754300,
+      226309143958361764736953530293688781827796730112452794225504683930867,
+      3322582341148739313747297942805438635122721517592261508479740386093,
+      5226534019784533751962041707783836055249224859133894507720939933180,
+      103304594589692603328122074893067831594735795559076033865074134580,
+      24670111385769914080131202076737887362799248487538754917372200,
+      572194075305745768180933995689755341054014570423305275791385,
+      11223839770873446060213628976142217080078220873631610436515,
+      2889896901356107031214376764666565039191016251857399390863800,
+      23651811359777339913670537574870833995771088227600635431700,
+      1204581812753780866196179954512286593269359234777172330680,
+      210688360506973294110272402119125740204827109364519829080,
+      35326441852701435848048354580787534662871505186890009620,
+      40447022731415111872896449737354214729852785183411294870876633201947964980]
+
+def cert167V3 : Fin 14 → Fin 15 → ℤ :=
+  ![![338, 12, 12, 12, 12, 12, 12, -71, -71, -71, 12, 4, -71, -154, 12],
+    ![0, 1400, -121, 48, -121, 48, -121, -284, -284, 54, -121, 16, -284, 60, -290],
+    ![0, 0, 11511, 432, -1089, -2368, -1089, -1156, -1156, -2314, 311, 144, 244, 540, -4010],
+    ![0, 0, 0, 8010, -847, -847, -847, 522, 522, 474, -2174, -1167, -2084, -2138, 576],
+    ![0, 0, 0, 0, 64709, -15391, -15391, 1116, -6894, -14178, 508, 129, -7862, 1966, -8712],
+    ![0, 0, 0, 0, 0, 3726821, -1385190, 165149, 26630, -1405438, -1054333, 11610, 4219, 176940, -266408],
+    ![0, 0, 0, 0, 0, 0, 25109320, -2691271, -180339, -11508440, -2215150, 101910, -4517970, 1553140, -5651200],
+    ![0, 0, 0, 0, 0, 0, 0, 189994239, -83697349, -5257060, -17004290, 4953450, -55769530, 3667780, -36887240],
+    ![0, 0, 0, 0, 0, 0, 0, 0, 10629689, -525706, -1700429, 495345, -5576953, 366778, -3688724],
+    ![0, 0, 0, 0, 0, 0, 0, 0, 0, 106488297, -10966666, 4690262, -14496849, -33250034, -52465010],
+    ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 417425195, -218705986, -122534568, -7661456, -68523185],
+    ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 608832237, -197381854, -467362753, 55912370],
+    ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2489541130, -1102559549, -1386981581],
+    ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1]]
+
+theorem cert167N3_pos : 0 < cert167N3 := by decide +kernel
+
+theorem cert167a3_nonneg : ∀ k, 0 ≤ cert167a3 k := by decide +kernel
+
+/-- **The certificate at `(167, 3)`, entry by entry.** -/
+theorem cert167_three_entry : ∀ i j : Fin 15,
+    cert167N3 * (83 * (4 * (level167_three.q : ℤ) * (if i = j then (mass167 i : ℤ) else 0)
+          - ∑ k, (mass167 k : ℤ) * (level167_three.count k i : ℤ) * (level167_three.count k j : ℤ))
+        + ((level167_three.q : ℤ) - 1) ^ 2 * ((mass167 i : ℤ) * (mass167 j : ℤ)))
+      = ∑ k, cert167a3 k * cert167V3 k i * cert167V3 k j := by
+  decide +kernel
+
+/-- **The bound holds at level 167 for the half-steps of norm 3**: `Σ m_i (B u)_i² ≤ 12 Σ m_i u_i²` off the
+constants. Every eigenvalue of `B₃(167)` off the constants is at most `2√3` in absolute value. -/
+theorem level167_three_ramanujan : level167_three.Ramanujan :=
+  level167_three.ramanujan_of_certificate mass167 (fun _ => rfl) 83 cert167N3 (by norm_num)
+    cert167N3_pos cert167a3 cert167a3_nonneg cert167V3 cert167_three_entry
+
+/-- **At level 167 the loss of a class observable contracts by `3/4` at every half-step of norm 3.** No
+hypothesis. -/
+theorem level167_three_sqLoss (u : Fin 15 → ℝ) :
+    level167_three.walk.sqLoss (level167_three.walk.step u) ≤ 3 / 4 * level167_three.walk.sqLoss u := by
+  have h1 := level167_three.sqLoss_step_le level167_three_ramanujan u
+  have e : level167_three.kappa = 3 / 4 := by
+    unfold HalfStepFamily.kappa
+    simp [level167_three]
+    norm_num
+  rwa [e] at h1
+
+/-- **At level 167, norm 3, the entropy of a distribution over the fifteen classes is dissipated at the rate
+`(√3 − 1)²/4`** times the variance of its logarithm: the thesis's gap `(√3 − 1)²` over the four half-steps. -/
+theorem level167_three_dissipation (f : Fin 15 → ℝ) (hf : ∀ i, 0 < f i) :
+    (Real.sqrt 3 - 1) ^ 2 / 4 * level167_three.walk.var (fun i => Real.log (f i))
+      ≤ level167_three.walk.dissipation f := by
+  have h := level167_three.dissipation_ge level167_three_ramanujan f hf
+  have e : (Real.sqrt ((level167_three.q : ℕ) : ℝ) - 1) ^ 2 / (((level167_three.q : ℕ) : ℝ) + 1)
+      = (Real.sqrt 3 - 1) ^ 2 / 4 := by
+    show (Real.sqrt ((3 : ℕ) : ℝ) - 1) ^ 2 / (((3 : ℕ) : ℝ) + 1) = _
     norm_num
   rwa [e] at h
 

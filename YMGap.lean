@@ -70,4 +70,7 @@ import YMGap.HalfBlock
 import YMGap.HalfBlockKernel
 import YMGap.E8Block
 import YMGap.LatticeClasses
+import YMGap.ClassField
 import YMGap.WilsonBessel
+import YMGap.HagedornGibbsBias
+import YMGap.PolyakovClasses

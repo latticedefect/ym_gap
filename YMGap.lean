@@ -86,3 +86,4 @@ import YMGap.SliceDoubling
 import YMGap.LatticeLetter
 import YMGap.PlaquetteCell
 import YMGap.NormTwo
+import YMGap.PlaquetteLetter

@@ -29,7 +29,7 @@ EXISTENCE = "YangMills.JointExistence"
 LEVEL_MODULES = ["YMGap.ReferenceLevel", "YMGap.LevelLatticeTransfer", "YMGap.LevelEntropy"]
 # the level of a quaternion order (11, 167) is not a level of the hierarchy: keep its theorems out of "The levels"
 NOT_HIERARCHY_LEVELS = ["YMGap.LatticeClasses", "YMGap.ClassField", "YMGap.PolyakovClasses", "YMGap.TwoPlaces"]
-LISTED_MODULES = ["YMGap.LevelEntropy", "YMGap.E8Block", "YMGap.LatticeClasses", "YMGap.ClassField", "YMGap.PolyakovClasses", "YMGap.HolonomyTrace", "YMGap.LinkHolonomy", "YMGap.TwoPlaces", "YMGap.WilsonSelection", "YMGap.RectangleSpans", "YMGap.ZeroMomentumGap", "YMGap.SliceGaussLaw", "YMGap.SliceGap", "YMGap.SliceDoubling", "YMGap.LatticeLetter", "YMGap.PlaquetteCell", "YMGap.NormTwo"]   # every theorem is listed with its conclusion
+LISTED_MODULES = ["YMGap.LevelEntropy", "YMGap.E8Block", "YMGap.LatticeClasses", "YMGap.ClassField", "YMGap.PolyakovClasses", "YMGap.HolonomyTrace", "YMGap.LinkHolonomy", "YMGap.TwoPlaces", "YMGap.WilsonSelection", "YMGap.RectangleSpans", "YMGap.ZeroMomentumGap", "YMGap.SliceGaussLaw", "YMGap.SliceGap", "YMGap.SliceDoubling", "YMGap.LatticeLetter", "YMGap.PlaquetteCell", "YMGap.NormTwo", "YMGap.PlaquetteLetter"]   # every theorem is listed with its conclusion
 
 
 def modules():

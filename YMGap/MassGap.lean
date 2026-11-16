@@ -23,8 +23,10 @@ Mathlib.
 
 ## What is not here
 
-No proof of a gap. The statement `JointExistenceWithGap` is open. `YMGap/Reduction.lean` reduces it to three named
-inputs, and `YMGap/Challenge.lean` proves it from those three, each left open with a `sorry`.
+No proof of a gap. The statement `JointExistenceWithGap` is open. `YMGap/PhaseGap.lean` proves it from the
+submission's theorem and one named statement, the gap inequality `OneScaleGap`, which `YMGap/Challenge.lean` leaves
+open with the project's one `sorry`. The earlier reduction to three named inputs (`YMGap/Reduction.lean`) is no
+longer on the route.
 -/
 
 set_option autoImplicit false

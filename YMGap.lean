@@ -51,6 +51,7 @@ import YMGap.LadderGap
 import YMGap.ReferenceLevel
 import YMGap.LevelLatticeTransfer
 import YMGap.SecondDifference
+import YMGap.PhaseGap
 import YMGap.CenterSymmetry
 import YMGap.KreinSquares
 import YMGap.TwistedTrace

@@ -79,7 +79,8 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/PrimeTrees.lean` | the three frequencies: the tree at `q` with weight `q^{−s}` is the Green's function of `(q^s + q^{1−s}) − A`; at the photon point `s = 1` the gap is `log q`; the cell `{2, 3, 5}` has kernel `(5/96)/N`, transfer rates `log 2, log 3, log 5`, and these are independent; no `sorry` |
 | `YMGap/PlaquetteTree.lean` | the tree kernel and the plaquette action: the kernel inverts the Ihara (Kazakov–Migdal) operator `1 − uA + qu²`; the connected correlations of `wilsonLaw` are bounded by the tree kernel along a ray with weight per step `63(e^{4|β|} − 1)`; **at `|β|` up to the golden coupling the plaquette action clusters at the rate `φ⁻²` and the transfer operator of its infinite-volume limit has norm at most `φ⁻²`**; no `sorry` |
 | `YMGap/GoldenArithmetic.lean` | the tie: the gap of the golden tree kernel is twice the regulator, its amplitude `1/√|d|`, and amplitude × gap is the residue of `ζ_{ℚ(√5)}` at 1 and `L(1, χ₅)`; no `sorry` |
-| `YMGap/Challenge.lean` | one named open statement, a `sorry` (`oneScaleInequality`: the one-scale inequality on the Wilson lattice measures, with no existence part), and `YangMills.jointExistenceWithGap` proved from it and their theorem; not in the default target |
+| `YMGap/Challenge.lean` | one named open statement, a `sorry` (`oneScaleGap`: the gap inequality on the Wilson lattice measures, reflected two-point pairs only, no vacuum subtraction and no existence part; until 2026-11-15 evening it was `oneScaleInequality`), and `YangMills.jointExistenceWithGap` proved from it and their theorem by `YMGap/PhaseGap.lean`; not in the default target |
+| `YMGap/PhaseGap.lean` | on their copied library: **the gap inequality alone gives the mass gap of the selected phase**. Contraction off the ground space of the mixed theory makes `e^{−tH}` converge to the ground projection at the rate of the gap (`norm_E_sub_orth_le`); the compression of "word, time `t`, word" then differs from the product of the two compressions by a term of that size (`atom_sandwich_sub_le`); a phase is a continuous multiplicative character of the compression algebra, so every phase has diagonal decay (`diagonalDecay_of_off_ground`); **`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`**, with no `VacuumUnique`; no `sorry` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -1196,7 +1197,9 @@ theorems of the thirty-six earlier files of the default target, and on the theor
 `PlaquetteWeightClustering.lean`, `GoldenTree.lean`,
 `GoldenArithmetic.lean`, `PrimeTrees.lean` and `PlaquetteTree.lean`, gives `propext`, `Classical.choice`, `Quot.sound`.
 The only `sorry` in the project is the one named open statement in `Challenge.lean` (`lake build YMGap.Challenge`
-reports exactly one, at `oneScaleInequality`).
+reports exactly one, at `oneScaleInequality`). Since the evening of 2026-11-15 that `sorry` is `oneScaleGap` (see
+"The terminal from the gap inequality alone" below); `Challenge.lean` and `PhaseGap.lean` were checked alone with
+`lake env lean` and have not been built by `lake`.
 
 Added after that build and not yet built by `lake`: `LadderGap.lean` and the three `OAI/` files (new lib `OAIVendor` in `lakefile.toml`). Checked without a build: the three `OAI/` files compiled with `lean -o` into a scratch directory, and `LadderGap.lean` checked against them with `lean` (no errors, no warnings; `#print axioms` on its main theorems gives the same three axioms). `ReferenceLevel.lean` was checked alone with `lake env lean` against the built project (no errors, no warnings, same three axioms). `LadderGap.lean` and `ReferenceLevel.lean` are in the root import list; the whole project has not been rebuilt since.
 
@@ -1425,6 +1428,36 @@ strong coupling. None of it bears on `ConstructedLatticeContraction`.
 - The arithmetic (`GoldenArithmetic.lean`, on the adapted `GoldenResidue.lean`): `golden_gap_eq_regulator` (the gap is
   twice the regulator of `ℚ(√5)`), `golden_amplitude_eq_discr`, `golden_residue_eq_dedekind` (amplitude × gap is the
   residue of `ζ_{ℚ(√5)}` at 1), `golden_residue_eq_LFunction` (and is `L(1, χ₅)`).
+
+## The terminal from the gap inequality alone (2026-11-15, evening)
+
+Tom: "why don't you look for ways to close this for me and explore ways to reduce"; "Yes, promote it".
+
+`YMGap/PhaseGap.lean`. The open statement was `OneScaleInequality`, which is the gap inequality together with a
+unique vacuum of the mixed theory (`oneScaleInequality_iff_gap_and_vacuum`). The unique vacuum was used only to
+identify the selected phase with the mixed state. It is not needed:
+
+- `norm_E_sub_orth_le`: if one step `e^{−ℓH}` contracts everything orthogonal to the ground space by `w < 1`
+  (which the gap inequality gives, `contracts_off_ground_of_gapAbove`), then `‖e^{−tH}y − P_D y‖ ≤ 2w⁻¹e^{−Δt}‖y‖`
+  for every vector, `Δ = −log w/ℓ`.
+- `place_sandwich`, `atom_sandwich_sub_le`: their slab operators compose and an empty slab is the heat semigroup
+  (`Spread.concatenate`, `Spread.blank`), so the compression to the ground space of "word, time `t`, word" is the
+  product of the two compressions up to an operator of norm at most `‖A‖‖B‖ · 2w⁻¹e^{−Δt}`.
+- `character_bound`, `character_sub_mul_le`: a continuous character of a star subalgebra of operators is bounded
+  by a multiple of the operator norm (abstract Hilbert space; on the chamber's own types the instance search
+  times out, as in their `Mixture.lean`).
+- `diagonalDecay_of_off_ground`: the correlation of a phase is the value of its character on the compression
+  (`Selection.Certificate.chosen`), so every phase has diagonal decay at the rate `Δ`; for the selected phase this
+  is `Hierarchy.DiagonalDecay`.
+- `hasMassGap_of_gapAbove`, **`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`**.
+
+`Challenge.lean` now leaves `oneScaleGap : OneScaleGap` open in place of `oneScaleInequality`. What this does and
+does not change: the open statement is weaker (reflected two-point pairs only, no expectation value, no statement
+about the vacuum; the assessors' open item 2 is no longer an input to the mass-gap terminal), and it is still the
+mass gap. Nothing here proves it. Checked: `PhaseGap.lean`, `SecondDifference.lean` and `Challenge.lean` each
+alone with `lake env lean`; `#print axioms jointExistenceWithGap_of_gap` gives `propext`, `Classical.choice`,
+`Quot.sound`; `#print axioms jointExistenceWithGap` adds `sorryAx`. No `lake build` was run. The development file
+is gone from `scratch_phase_gap/`, which keeps the axiom-check files.
 
 ## Build
 

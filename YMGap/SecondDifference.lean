@@ -47,9 +47,9 @@ the generator. On a finite-dimensional space the number of negative directions o
 ## What is not here
 
 That the gap inequality alone, without the unique vacuum, gives the mass gap of the selected phase. The route to
-the terminal uses the unique vacuum to identify the selected phase with the mixed state
-(`phasesAgree_of_uniqueHeat`); without it one needs the gap inequality in the selected phase, and the lattice
-measures see only the mixed state.
+the terminal in this file uses the unique vacuum to identify the selected phase with the mixed state
+(`phasesAgree_of_uniqueHeat`). That step is proved without it in `YMGap/PhaseGap.lean` (2026-11-15, evening):
+`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`.
 -/
 
 set_option autoImplicit false

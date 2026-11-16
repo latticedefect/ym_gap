@@ -20,6 +20,8 @@ stated that inequality in the thesis's terms and pinned down what is missing.
 
 - the OpenAI theory exists (their theorem, built here);
 - if the one-scale inequality holds, the theory has a mass gap and a unique vacuum (`TheirTheorem.lean`);
+- if the gap inequality alone holds (`OneScaleGap`: reflected two-point pairs, no vacuum subtraction), the theory
+  has a mass gap (`PhaseGap.lean`, `jointExistenceWithGap_of_gap`); the unique vacuum is not needed for the terminal;
 - the inequality holds at strong coupling, `|β|` below about `0.004`, with the infinite-volume limit
   (`TimeClustering.lean`, `InfiniteVolume.lean`);
 - the inequality is equivalent to: a gap above the ground space together with a unique vacuum
@@ -31,7 +33,7 @@ stated that inequality in the thesis's terms and pinned down what is missing.
 
 | Statement | Where | Kind |
 |---|---|---|
-| `OneScaleInequality` | `Challenge.lean`, the one `sorry` | the mass gap |
+| `OneScaleGap` | `Challenge.lean`, the one `sorry` | the mass gap: the gap inequality alone, no vacuum statement (since `PhaseGap.lean`, 2026-11-15 evening; before that the `sorry` was `OneScaleInequality`) |
 | `ReferenceGap` | `ReferenceLevel.lean` (the other session) | physics: the blocked Wilson theory at their reference lattice has a gap. Nothing touches it |
 | `ProjectedDecay`, `ConditionalDecay` | `ReferenceLevel.lean` | bounds inside their library; heavy, of a known kind |
 | `Δ ≤ 2⁻¹⁰` at one physical box (T8) | §1 below | the trace route's input |
@@ -74,7 +76,7 @@ for the files added today were written by `lake env lean -o`.
 |---|---|
 | Terminal | `YangMills.JointExistenceWithGap` (`YMGap/MassGap.lean`): their existence statement with `HasMassGap Δ` |
 | Proved | `jointExistenceWithGap_of_inequality : OneScaleInequality → JointExistenceWithGap` (`TheirTheorem.lean`), on their `YangMills.constructed` |
-| Open | one `sorry`, `oneScaleInequality` (`Challenge.lean`) |
+| Open | one `sorry`, `oneScaleGap : OneScaleGap` (`Challenge.lean`); the terminal from it is `jointExistenceWithGap_of_gap` (`PhaseGap.lean`). Until 2026-11-15 evening the `sorry` was `oneScaleInequality` |
 | Split (new) | `OneScaleInequality ↔ OneScaleGap ∧ VacuumUnique` (`SecondDifference.lean`): the gap above the ground space, with no vacuum subtraction, and the unique vacuum. These are the assessors' open items 1 and 2 |
 
 Added 2026-11-15 in this pass, each checked alone, standard axioms, not yet built by `lake`:
@@ -127,8 +129,8 @@ no observable, no vacuum subtraction, and it yields the gap and the unique limit
 | T4 | Countably many eigenvalues (a trace-class positive operator) in T2 | next; `tsum` in place of the finite sum |
 | T5 | Four directions in T1. The defect is `16 log Z(n) − log Z(2n)` on the hypercubic torus, with four one-direction defects | to do; the algebra of `trace.tex` Proposition "Rectangular doubling criterion" with four directions; read `finite-volume.tex` for whether their Proposition is already for any dimension |
 | T6 | Wilson tori with four different periods, and the transfer operator in each direction: positive, trace class, `Z = Tr Kⁿ`. The submission's lattice has one side length, so this is new lattice code here; reflection positivity in every direction is `reflection_positive_wilsonLaw` after a relabelling of axes | to do; the largest piece of construction. In their library: `YM.Slice.reflected_positive`, and the transfer-operator representation used in their Theorem 5.1 (locate) |
-| T7 | From the gap of the transfer operators at every volume to `LatticeGapAbove` and `VacuumUnique` for their family (the slab estimate and the plane limit of `trace.tex` §"Local insertions and the volume limit"), then `OneScaleInequality` by the split | to do; this is where the two halves of the split are both produced |
-| T8 | **The input**: `Δ ≤ 2⁻¹⁰` at one box of fixed physical size along the family. Stated as a named open statement on the Wilson partition functions, replacing `oneScaleInequality` | open (physics). Nothing here proves it. In two dimensions it came from exact renormalisation; here it would have to come from control of `log Z` at the physical scale |
+| T7 | From the gap of the transfer operators at every volume to `LatticeGapAbove` and `VacuumUnique` for their family (the slab estimate and the plane limit of `trace.tex` §"Local insertions and the volume limit"), then `OneScaleInequality` by the split | to do; this is where the two halves of the split are both produced. Since `PhaseGap.lean`, `LatticeGapAbove` alone is enough for the terminal |
+| T8 | **The input**: `Δ ≤ 2⁻¹⁰` at one box of fixed physical size along the family. Stated as a named open statement on the Wilson partition functions, replacing `oneScaleGap` | open (physics). Nothing here proves it. In two dimensions it came from exact renormalisation; here it would have to come from control of `log Z` at the physical scale |
 
 After T7 the project's single `sorry` would be T8: an inequality between five partition functions.
 
@@ -151,8 +153,11 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   `latticeGapAbove_iff_gapAbove` does for the single copy.
 - Next: A4, a swap of the chamber from a lattice symmetry (charge conjugation, a spatial reflection), to instantiate
   `Swap`.
-- Open: A2, whether `OneScaleGap` alone gives the terminal (the selected phase without `VacuumUnique`); it needs
-  the gap inequality localised in the phase, through their `Spread`/`Resolution` (`YM/Phase/Unique.lean`).
+- Done (2026-11-15 evening, `PhaseGap.lean`): A2. `OneScaleGap` alone gives the terminal
+  (`jointExistenceWithGap_of_gap`), with no `VacuumUnique`. The gap inequality is localised in every phase through
+  the characters of their compression algebra (`YM/Phase/Mixture.lean`: `Spread.atom`, `Resolution.character`,
+  `Selection.Certificate.chosen`) and the composition of slab operators (`Spread.concatenate`, `blank`).
+  `Challenge.lean`'s `sorry` is now `OneScaleGap`.
 
 ### B. The unique vacuum (`VacuumUnique`)
 - Next: B1, its lattice form: the connected reflected pair of `F` with `F_t` tends to zero as `t → ∞`, with no
@@ -296,9 +301,9 @@ The list, in order:
   `.lake/build/lib/lean/YMGap/` has hand-written outputs for `CenterSymmetry`, `TwistedTrace`, `TraceDoubling`,
   `TraceConcentration` (written with `lake env lean -o` so that later files can import them); the next build
   replaces them.
-- The whole folder is untracked in git.
-- `YMGap/MassGap.lean`'s header still says the terminal rests on three `sorry`s; the `## Build` section of the
-  README was empty on 2026-11-15 morning.
+- The folder is committed in git (see the status section above); not pushed.
+- `YMGap/MassGap.lean`'s header said the terminal rests on three `sorry`s; corrected 2026-11-15 to the one open
+  statement. The `## Build` section of the README was empty on 2026-11-15 morning.
 - The mechanisms note has two sections numbered around 3.20: the ladder is §3.20, the Turok pass is §3.21.
 
 ## 7. Order

@@ -84,3 +84,4 @@ import YMGap.SliceGaussLaw
 import YMGap.SliceGap
 import YMGap.SliceDoubling
 import YMGap.LatticeLetter
+import YMGap.PlaquetteCell

@@ -82,6 +82,9 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/Challenge.lean` | one named open statement, a `sorry` (`wordLossContraction`: for each single word, the loss of its reflected two-point function in the mixed state over one time step contracts by `κ < 1` in the next, at arbitrarily late steps; before that `mixedWordDecay`, `oneScaleGap` and `oneScaleInequality`), and `YangMills.jointExistenceWithGap` proved from it and their theorem by `YMGap/LossContraction.lean`; not in the default target |
 | `YMGap/WordDecay.lean` | on their copied library: **the terminal from decay of single words in the mixed state**. `Hierarchy.MixedDiagonalDecay` (`DiagonalDecay` for the mixed state `none`, on the public correlations); a word whose diagonal heat kernel converges exponentially has its part orthogonal to the ground space decaying (`mem_groundDecaying_of_inner`); if every word does, one step contracts everything orthogonal to the ground space (`contracts_off_ground_of_groundDecaying`); **`jointExistenceWithGap_of_mixedWordDecay : MixedWordDecay → JointExistenceWithGap`** and **`mixedWordDecay_of_gap : OneScaleGap → MixedWordDecay`**; no `sorry` |
 | `YMGap/LossContraction.lean` | on their copied library: **the open statement as a contraction of the loss**. For a word, `C(t) = S(θW · τ_t W)` and `D_k = Re C(ks) − Re C((k+1)s)`; `Hierarchy.MixedLossContraction`: `D_{m+1} ≤ κ D_m` for arbitrarily large `m`. The loss is logarithmically convex in the step (`loss_sq_le`), so a late contraction is an early one; the ground space drops out of the loss (`loss_offGround`); **`wordLossContraction_iff_mixedWordDecay`**, `jointExistenceWithGap_of_lossContraction`. The entropy form: `Hierarchy.wordCompression` (`log D_k − log D_{k+1}`, in nats) never increases (`wordCompression_succ_le`), and a rate of compression `Δ` is the contraction with `κ = e^{−Δs}` (**`wordCompressionRate_iff_lossContraction`**); no `sorry` |
+| `YMGap/WalkEntropy.lean` | Mathlib only: **entropy on a reversible walk**, from the thesis's Turok correspondence. `Walk`: positive weights, a nonnegative kernel with row sums one (Ward) and detailed balance. For a positive density `f`, `R(f) = −Σ π_i log f_i` obeys `dR/dt = −½ Σ c_ij (f_i − f_j)²/(f_i f_j)` along `df/dt = (P − 1)f` (**`sum_rate_eq_dissipation`**, `hasDerivAt_R`); `R(Pf) ≤ R(f)` (`R_step_le`); the quadratic loss is `½ Σ c_ij (u_i − u_j)²` (`loss_eq`); the entropy's rate is at least the loss of `log f` (`loss_log_le_dissipation`); no `sorry` |
+| `YMGap/LevelEntropy.lean` | on their copied library: **the loss and the entropy at every level** of the submission's renormalisation group. For a history `A` and each level `k`: the walk of the level, `levelWalk = lift ∘ cond` (one step down and back), fixes the constants and is self-adjoint for the level law (`levelWalk_const`, `integral_mul_levelWalk`); `levelLoss` is the mean conditional variance and the loss of that walk (`levelLoss_eq`, `levelLoss_eq_walk`); the entropy `levelR m f = −⟨log f⟩_m` obeys `levelR k (cond f) + levelLoss k f/(4M²) ≤ levelR (k+1) f` (**`levelR_step`**) and the same through any number of levels (**`levelR_descent`**); no `sorry` |
+| `dag/`, `scripts/graph.py`, `scripts/graph_body.lean` | **the graph of this project**, read from the compiled Lean: `dag/ROUTES.md` (every closed statement, its computed status, its route to the terminal, the diagram, which statement gives which, the level statements), `dag/INVENTORY.md`, `dag/graph.jsonl` (one line per theorem), `dag/statements.jsonl`; regenerate with `python3 scripts/graph.py` (one file with `lake env lean`, no build) |
 | `YMGap/ComplexTime.lean` | against the public axioms: **the mass gap in complex time**. For a state `ψ`, `F_ψ(τ) = ∫ e^{−τE} dμ_ψ` on `Re τ ≥ 0` is within `μ_ψ(univ) e^{−Δ·Re τ}` of the vacuum weight, uniformly in `Im τ` (`HasMassGap.complexTime`); on the imaginary axis it is the real-time evolution (`W0.complexTime_imaginary`); for a hierarchy with Euclidean vectors the gap is exactly diagonal decay of words in the selected phase (**`hasMassGap_iff_diagonalDecay`**); no `sorry` |
 | `YMGap/PhaseGap.lean` | on their copied library: **the gap inequality alone gives the mass gap of the selected phase**. Contraction off the ground space of the mixed theory makes `e^{−tH}` converge to the ground projection at the rate of the gap (`norm_E_sub_orth_le`); the compression of "word, time `t`, word" then differs from the product of the two compressions by a term of that size (`atom_sandwich_sub_le`); a phase is a continuous multiplicative character of the compression algebra, so every phase has diagonal decay (`diagonalDecay_of_off_ground`); **`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`**, with no `VacuumUnique`; no `sorry` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
@@ -1570,6 +1573,109 @@ errors; one `sorry` warning, at `wordLossContraction`). `#print axioms` (`scratc
 `propext`, `Classical.choice`, `Quot.sound` for `wordLossContraction_iff_mixedWordDecay`,
 `jointExistenceWithGap_of_lossContraction`, `wordCompression_succ_le`, `wordCompressionRate_iff_lossContraction`
 and `jointExistenceWithGap_of_compressionRate`. No `lake build` was run.
+
+## Entropy on the walk (2026-11-15, evening)
+
+Tom: "look at turok work please and the correspondance grep the entropy please"; "Yes, promote it". Before that:
+"you're not reading the right thing", "I don't know why you keep looking at openAI". The source is the thesis, not
+the submission.
+
+Read for it, in `thesis_final/notes/Turok Correspondance/`: every line with "entropy" (grep over the
+correspondence, the fifteen READ notes and the paper texts); in full `4_writeup_for_turok.md` §2c ("The five, on
+one object": the `φ⁴` field, the Ward identity, the Born rule, the Krein space and the entropy on `B₂(167)`) and
+§7, `8_letter_to_send.md` "Entropy on the walk", `3_synthesis_connections.md` §1–§2; and
+`thesis_final/experiments/sage/ch13_engagements/THE_GAP_precise_2026-05-31.md`,
+`RH_equals_YangMills_unification_2026-05-31.md`.
+
+`YMGap/WalkEntropy.lean` (Mathlib only). A `Walk` is positive weights `π`, a nonnegative kernel `P` with row sums
+one, and detailed balance `π_i P_ij = π_j P_ji`; `c_ij = π_i P_ij`.
+
+- **`sum_rate_eq_dissipation`**, **`hasDerivAt_R`**: for a positive `f`, with `R(f) = −Σ π_i log f_i` (the letter's
+  reverse relative entropy), `dR/dt = −½ Σ c_ij (f_i − f_j)²/(f_i f_j)` along `df/dt = (P − 1)f`. The thesis has
+  this on `B₂(167)` (receipt `04_substrate/sage/64`, five exact trials); here it is a theorem for every reversible
+  walk.
+- `R_step_le`: one step does not increase `R` (Jensen and stationarity).
+- `loss_eq`: `Σ π_i u_i² − Σ π_i u_i (Pu)_i = ½ Σ c_ij (u_i − u_j)²`. This is the loss of `LossContraction.lean`
+  for a walk; the entropy's rate is the same sum with each square divided by `f_i f_j`.
+- **`loss_log_le_dissipation`**: the entropy's rate is at least the loss of `log f`
+  (`(x − y)²/(xy) ≥ (log x − log y)²`, `log_sub_log_sq_le`). A gap bounds the dissipation of entropy from below.
+- `Walk.ofRowSum`: a nonnegative matrix with constant row sum that is self-adjoint for positive masses gives a
+  walk. That is the shape of a Hecke operator with the Eichler masses.
+
+What it is not: a proof of a gap (the identity gives the arrow, the rate is the gap); Münch's `W = tI + N` (a
+computation in the thesis, and the write-up says its chain of theorems does not compose); the Yang–Mills transfer
+step as a `Walk` (on the lattice the step between time slices is a conditional expectation; not written; the limit
+space has no positive functions); `B₂(167)` itself (its matrix is not in this project).
+
+Checked 2026-11-15: compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms` for the five
+main theorems gives `propext`, `Classical.choice`, `Quot.sound`. No `lake build` was run.
+
+## The graph (2026-11-15, evening)
+
+Tom: "I don't think you really undrestnd the graph for YM you are lost"; "this repo needs its own graph here".
+
+`dag/` is the project's graph, generated from the kernel environment by `scripts/graph.py` (the reading is
+`scripts/graph_body.lean`, modelled on `rh-lean/scripts/intake_graph_body.lean`). Read `dag/ROUTES.md` first and
+`dag/README.md` for the rules. No status is typed in: proved, open and hypothesis are computed.
+
+What the first reading shows (1,274 theorems in 71 modules, 29 closed statements, 51 predicates, one `sorry`):
+
+- **Three families of routes to the terminal.** The limit: one statement about the limit theory in its forms
+  (`OneScaleInequality`, the four `Constructed…` equivalents, `OneScaleGap` with `VacuumUnique`, and the class
+  `MixedWordDecay ↔ WordLossContraction ↔ WordCompressionRate`, where the `sorry` is). The levels:
+  `ReferenceGap` with `ReferenceBridge`, or with `LevelTransfer` and `SourceBridge`, or with `ConditionalInput` and
+  `ProjectedInputRef` (`ReferenceLevel.lean`). The inputs of the first reduction (`Reduction.lean`,
+  `EuclideanGap.lean`).
+- **The levels feed the limit and not the reverse.** `ReferenceGap` and `ReferenceBridge` give
+  `ConstructedUniformClustering`, which gives `ConstructedBlockContraction`; no theorem goes from a limit statement
+  to a level statement.
+- **The levels are there at every level.** For a history `A` of the submission's renormalisation group,
+  `A.levelLaw N p m` is the law of the field at level `m` (cutoff `N`, volume `p`), and `A.LevelClusters m Δ` is
+  exponential clustering of that law in physical units, at the rate `Δ`; `ReferenceClusters` is its level `0`
+  (`referenceClusters_iff_level_zero`). The loss, compression and entropy statements of this evening exist only
+  for the limit; none is stated at a level.
+- Of the 29 closed statements, two are proved (`JointExistence`, their theorem, and `LorentzInput`); 27 reach the
+  terminal.
+
+To build it, the five modules that had no compiled output were compiled alone with `lake env lean -o`
+(`ComplexTime`, `KreinSquares`, `LevelLatticeTransfer`, `ReferenceLevel`, `LadderGap`): no errors, no warnings.
+No `lake build` was run.
+
+## The loss and the entropy at every level (2026-11-16)
+
+Tom: "yeah I think we want all levels"; "dones't the YM have all levels"; "Yes, every level".
+
+`YMGap/LevelEntropy.lean`, on the levels of `ReferenceLevel.lean`. For a history `A` of the submission's
+renormalisation group, `A.levelLaw N p m` is the law of the field at level `m`, from the Wilson lattice (`m = N`) to
+the reference level (`m = 0`); `A.cond N p k` is the step down (the conditional mean of an observable of level
+`k + 1` given the field of level `k`) and `lift` the step up (the blocking kernel).
+
+- **The walk of a level.** `levelWalk N p k Φ = lift (cond Φ)` is a reversible walk on the fields of level `k + 1`
+  with the level law as weights: it fixes the constants (`cond_const`, `levelWalk_const`: Ward), and
+  `⟨Ψ · walk Φ⟩_{k+1} = ⟨cond Ψ · cond Φ⟩_k`, symmetric (`integral_mul_levelWalk`, from `integral_lift_mul`: the
+  step up and the step down are adjoint).
+- **The loss.** `levelLoss N p k Φ = ⟨Φ²⟩_{k+1} − ⟨(cond Φ)²⟩_k` is the mean conditional variance
+  (`levelLoss_eq`), nonnegative (`cond_sq_le`, `levelLoss_nonneg`), and equal to `⟨Φ²⟩ − ⟨Φ · walk Φ⟩` at level
+  `k + 1` (`levelLoss_eq_walk`). `descentLoss`, over the levels from `j + k` to `j`, is the sum of the losses of the
+  steps (`descentLoss_succ`).
+- **The entropy.** `levelR N p m f = −⟨log f⟩_m` (the letter's reverse relative entropy, with the level law as the
+  weights). For `0 < a₀ ≤ f ≤ M`:
+  `levelR k (cond f) + levelLoss k f / (4M²) ≤ levelR (k + 1) f` (**`levelR_step`**), and through every level
+  `levelR j (condDownR k f) + descentLoss j k f / (4M²) ≤ levelR (j + k) f` (**`levelR_descent`**). So the entropy
+  does not increase down the levels (`levelR_condDownR_le`), it is nonnegative for a density (`levelR_nonneg`), and
+  the entropy lost in a step is at least the loss of that step over `4M²`. The pointwise fact is
+  `−log x ≥ −log a − (x − a)/a + (x − a)²/(4M²)` for `0 < x, a ≤ M` (`neg_log_tangent`).
+
+What it is not: a rate (nothing bounds the loss of a level step from below); the time direction at a level
+(`LevelClusters m Δ` is not touched, and no transfer step in time is defined at a level: that would need reflection
+positivity of the level law); any change to the open statements of the level route. The loss of
+`LossContraction.lean` is per step of time and is still stated for the limit only; the loss here is per step of
+the renormalisation group.
+
+Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms`
+(`scratch_phase_gap/AxiomsSide.lean`) gives `propext`, `Classical.choice`, `Quot.sound` for `levelR_step`,
+`levelR_descent`, `levelLoss_eq_walk`, `integral_mul_levelWalk` and `levelWalk_const`. `dag/` regenerated. No
+`lake build` was run.
 
 ## Build
 

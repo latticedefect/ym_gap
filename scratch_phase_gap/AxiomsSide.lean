@@ -8,6 +8,8 @@ import YMGap.TraceConcentration
 import YMGap.WilsonPencil
 import YMGap.HeckeStep
 import YMGap.ReplicaArea
+import YMGap.WalkEntropy
+import YMGap.LevelEntropy
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -31,3 +33,13 @@ import YMGap.ReplicaArea
 #print axioms YangMills.TraceDoubling.gap_of_delta
 #print axioms YangMills.exists_isHeckeStep_iff
 #print axioms YangMills.contractsAt_iff_area
+#print axioms YangMills.Walk.sum_rate_eq_dissipation
+#print axioms YangMills.Walk.hasDerivAt_R
+#print axioms YangMills.Walk.R_step_le
+#print axioms YangMills.Walk.loss_eq
+#print axioms YangMills.Walk.loss_log_le_dissipation
+#print axioms YM.RG.History.levelR_step
+#print axioms YM.RG.History.levelR_descent
+#print axioms YM.RG.History.levelLoss_eq_walk
+#print axioms YM.RG.History.integral_mul_levelWalk
+#print axioms YM.RG.History.levelWalk_const

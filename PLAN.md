@@ -1,5 +1,8 @@
 # PLAN — the mass gap for the OpenAI existence statement
 
+> **Map.** `dag/ROUTES.md` is the generated graph of this project (statements, computed status, routes to the
+> terminal, the levels). Read it before this plan; regenerate with `python3 scripts/graph.py`.
+
 Written 2026-11-15 (Tom: "All of this needs to be put into plan"). It covers the Yang–Mills work in this folder,
 what was found in Turok's papers, in rh-lean and in the OpenAI collection, and the order of what comes next. The
 record of what is proved is `README.md`; the thesis-side account is
@@ -32,6 +35,14 @@ stated that inequality in the thesis's terms and pinned down what is missing.
   is compressed by at least `Δ` per unit time at arbitrarily late steps (`WordCompressionRate`,
   `wordCompressionRate_iff_lossContraction`), and the compression per step never increases
   (`wordCompression_succ_le`);
+- the thesis's entropy on the walk, for every reversible walk (`WalkEntropy.lean`, from the Turok correspondence):
+  `dR/dt = −½ Σ c_ij (f_i − f_j)²/(f_i f_j)` for `R(f) = −Σ π_i log f_i`, the second law for one step, and the
+  entropy's rate at least the loss of `log f`. The Yang–Mills transfer step in time is not yet stated as such a
+  walk;
+- the same at every level of their renormalisation group (`LevelEntropy.lean`): the step down and back is a
+  reversible walk for the level law, its loss is the mean conditional variance, and for `a₀ ≤ f ≤ M` the entropy
+  `−⟨log f⟩` drops by at least the loss over `4M²` at each step and through every level (`levelR_step`,
+  `levelR_descent`). No rate, and nothing in the time direction at a level;
 - the mass gap in complex time (`ComplexTime.lean`): for every state `‖∫ e^{−τE} dμ_ψ − μ_ψ{0}‖ ≤ μ_ψ(univ) e^{−Δ·Re τ}`
   for `Re τ ≥ 0`, uniformly in `Im τ`; on the imaginary axis the function is the real-time evolution; and for the
   construction's hierarchies the gap is exactly diagonal decay of words in the selected phase

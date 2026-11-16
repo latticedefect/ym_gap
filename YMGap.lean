@@ -54,6 +54,8 @@ import YMGap.SecondDifference
 import YMGap.PhaseGap
 import YMGap.WordDecay
 import YMGap.LossContraction
+import YMGap.WalkEntropy
+import YMGap.LevelEntropy
 import YMGap.ComplexTime
 import YMGap.CenterSymmetry
 import YMGap.KreinSquares

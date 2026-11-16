@@ -82,3 +82,4 @@ import YMGap.RectangleSpans
 import YMGap.ZeroMomentumGap
 import YMGap.SliceGaussLaw
 import YMGap.SliceGap
+import YMGap.SliceDoubling

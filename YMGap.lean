@@ -68,4 +68,6 @@ import YMGap.WilsonPencil
 import YMGap.HeckeStep
 import YMGap.HalfBlock
 import YMGap.HalfBlockKernel
+import YMGap.E8Block
+import YMGap.LatticeClasses
 import YMGap.WilsonBessel

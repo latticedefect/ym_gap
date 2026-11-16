@@ -43,6 +43,15 @@ stated that inequality in the thesis's terms and pinned down what is missing.
   reversible walk for the level law, its loss is the mean conditional variance, and for `a₀ ≤ f ≤ M` the entropy
   `−⟨log f⟩` drops by at least the loss over `4M²` at each step and through every level (`levelR_step`,
   `levelR_descent`). No rate, and nothing in the time direction at a level;
+- a block step on `E₈` by its two multiplications (`E8Block.lean`): the octonion half-step (`ᾱ(αx) = N(α)x`, the
+  eight-dimensional form of `HalfBlock.lean`) and the icosian step by `φ` (a bijection of the lattice; one
+  four-dimensional space stretched by `φ`, the other shrunk by `1/φ`; the field norm kept; the `E₈` form
+  log-convex in the level). Lattice algebra only: no gauge field, no kernel, no contraction;
+- the half-step between lattice classes (`LatticeClasses.lean`): for a reversible walk that contracts by `κ` off
+  the constants, the loss of every observable contracts by `κ` at every step (`Walk.sqLoss_step_le`: the shape of
+  `WordLossContraction`), with a Poincaré inequality and a rate for the entropy. For a family of lattice classes
+  with the bound of Ramanujan and Deligne, `κ = 4q/(q+1)²`. Proved with no hypothesis at level 11 (two classes)
+  and at level 167 (fifteen classes, `8/9`, by an exact certificate). Observables of the class only;
 - the mass gap in complex time (`ComplexTime.lean`): for every state `‖∫ e^{−τE} dμ_ψ − μ_ψ{0}‖ ≤ μ_ψ(univ) e^{−Δ·Re τ}`
   for `Re τ ≥ 0`, uniformly in `Im τ`; on the imaginary axis the function is the real-time evolution; and for the
   construction's hierarchies the gap is exactly diagonal decay of words in the selected phase

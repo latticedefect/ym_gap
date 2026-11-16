@@ -27,7 +27,9 @@ WORK = ROOT / ".lake" / "ymgap_graph"
 TERMINAL = "YangMills.JointExistenceWithGap"
 EXISTENCE = "YangMills.JointExistence"
 LEVEL_MODULES = ["YMGap.ReferenceLevel", "YMGap.LevelLatticeTransfer", "YMGap.LevelEntropy"]
-LISTED_MODULES = ["YMGap.LevelEntropy"]   # every theorem is listed with its conclusion
+# the level of a quaternion order (11, 167) is not a level of the hierarchy: keep its theorems out of "The levels"
+NOT_HIERARCHY_LEVELS = ["YMGap.LatticeClasses"]
+LISTED_MODULES = ["YMGap.LevelEntropy", "YMGap.E8Block", "YMGap.LatticeClasses"]   # every theorem is listed with its conclusion
 
 
 def modules():
@@ -297,7 +299,8 @@ def derive():
             L.append(f"| `{short(n)}` | {stmts[n]['arity']} | {st} | "
                      f"{first_sentence(stmts[n]['doc']).replace('|', '¦')} |")
     L.append("")
-    lv = [t for t in thms if t["module"] in LEVEL_MODULES or re.search(r"[lL]evel", t["name"].split(".")[-1])]
+    lv = [t for t in thms if t["module"] in LEVEL_MODULES
+          or (t["module"] not in NOT_HIERARCHY_LEVELS and re.search(r"[lL]evel", t["name"].split(".")[-1]))]
     L.append(f"{len(lv)} theorems. Those that conclude a statement:")
     L.append("")
     for t in lv:
@@ -306,6 +309,11 @@ def derive():
             hy = ", ".join("`" + short(x) + "`" for x in sorted(set(t["hyp_heads"]))) or "no statement hypothesis"
             L.append(f"- `{short(t['name'])}` (`{t['module']}`): {hy} ⟹ `{short(tgt)}`"
                      + (" (iff)" if t["iff"] else ""))
+    L.append("")
+    L.append("## Modules listed in full")
+    L.append("")
+    L.append("Every theorem of these modules, with its conclusion as Lean prints it. They state identities and "
+             "inequalities, not routes: none has a statement above as hypothesis or conclusion.")
     L.append("")
     for m in LISTED_MODULES:
         ts = [t for t in thms if t["module"] == m]

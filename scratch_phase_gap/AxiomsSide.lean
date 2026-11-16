@@ -10,6 +10,8 @@ import YMGap.HeckeStep
 import YMGap.ReplicaArea
 import YMGap.WalkEntropy
 import YMGap.LevelEntropy
+import YMGap.E8Block
+import YMGap.LatticeClasses
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -43,3 +45,16 @@ import YMGap.LevelEntropy
 #print axioms YM.RG.History.levelLoss_eq_walk
 #print axioms YM.RG.History.integral_mul_levelWalk
 #print axioms YM.RG.History.levelWalk_const
+#print axioms YangMills.E8Block.Oct.conj_mul_mul
+#print axioms YangMills.E8Block.Ico.N_up
+#print axioms YangMills.E8Block.Ico.three_term
+#print axioms YangMills.E8Block.Ico.A_up_mul_A_down
+#print axioms YangMills.E8Block.Ico.par_up
+#print axioms YangMills.E8Block.Ico.conj_mul_mul
+#print axioms YangMills.Walk.sqLoss_step_le
+#print axioms YangMills.Walk.dissipation_ge
+#print axioms YangMills.HalfStepFamily.contracts
+#print axioms YangMills.cert167_entry
+#print axioms YangMills.level167_two_ramanujan
+#print axioms YangMills.level167_two_sqLoss
+#print axioms YangMills.level11_two_sqLoss

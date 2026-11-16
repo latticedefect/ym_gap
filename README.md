@@ -67,6 +67,8 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/HeckeStep.lean` | the thesis's identification of the gauge theory with the Hecke operator `T_q` (Ch9 §9.1), stated for the transfer step: `IsHeckeStep V ℓ q` (`(q+1) e^{−ℓH}` has norm at most `2√q` off the vacuum), which is `ContractsAt` with `w = 2√q/(q+1)` (`isHeckeStep_iff_contractsAt`); `isHeckeStep_of_intertwiner` (domination through a linear map; as an existence statement it is equivalent to its conclusion); **`hecke_plaquette_gap`**: at `|β| ≤ heckeCoupling q` (`0.0034` at `q = 3`) the transfer operator of the infinite-volume limit of the plaquette action has norm at most `2√q/(q+1)` in every channel; **`exists_isHeckeStep_iff`**: being a Hecke step at `q` at some time is exactly having a gap, for every `q` (the prime fixes the unit of time); `ConstructedHeckeStep q` (open) and `jointExistenceWithGap_of_heckeStep`, with the gap `log((q+1)/(2√q))/ℓ` (`0.144/ℓ` at `q = 3`); no `sorry` |
 | `YMGap/HalfBlock.lean` | the half-step of a block on `ℤ⁴` read as integer quaternions, Mathlib only: multiplication by `α` scales squared lengths by its norm (`normSq_mul`); `ᾱ(αx) = N(α)x`, so the scalar block `q·ℤ⁴` of the submission is two half-steps (`conj_mul_mul`); `8(q+1) = 32, 48, 64` quaternions of norm `3, 5, 7` (`count_three`, `count_five`, `count_seven`), that is `q + 1` half-step sublattices, the degree of `T_q`; no `sorry` |
 | `YMGap/HalfBlockKernel.lean` | a half-step block map for gauge fields on `ℤ⁴`, Mathlib only: the coarse link is the transport along a staircase from `αy` by `αe_μ` (`halfBlock`); it commutes with gauge transformations (`halfBlock_gauge`); two half-steps, `α` then its conjugate, give links from `qy` to `q(y + e_μ)` (`two_halfBlocks`), which differ from the straight link of the submission by a closed loop (`two_halfBlocks_loop`); no measure, no noise, no periodic lattice; no `sorry` |
+| `YMGap/E8Block.lean` | Mathlib and `HalfBlock.lean` only: **a block step on `E₈`**, by its two multiplications. Octonions: the norm is multiplicative and `ᾱ(αx) = N(α)x` (`Oct.normSq_mul`, **`Oct.conj_mul_mul`**), the half-step of `HalfBlock.lean` in eight dimensions (`ofQ4_mul`). Quaternions over `ℤ[φ]` (icosians): the step by `φ` is a bijection of the lattice, stretches one four-dimensional space by `φ` and shrinks the other by `1/φ` (`par_up`, `perp_up`), keeps the product of the two squared lengths (**`N_up`**, a sum of integer squares, `N_eq_sq`), and the `E₈` form obeys `A(φx) + A(φ⁻¹x) = 3A(x)` and `A(φx)A(φ⁻¹x) − A(x)² = N(x) ≥ 0` (**`three_term`**, **`A_up_mul_A_down`**); no gauge field, no measure; no `sorry` |
+| `YMGap/LatticeClasses.lean` | Mathlib and `WalkEntropy.lean` only: **the half-step between lattice classes**. `HalfStepFamily`: classes, a norm `q`, the table of half-steps between classes (a Brandt matrix), masses; Ward (rows sum to `q + 1`) and Eichler (balance). Its walk; the bound of Ramanujan and Deligne as `HalfStepFamily.Ramanujan`. For a reversible walk that contracts by `κ` off the constants, the loss of every observable contracts by `κ` at every step (**`Walk.sqLoss_step_le`**: the shape of `WordLossContraction`), with a Poincaré inequality and a rate for the entropy (`Walk.poincare`, `Walk.dissipation_ge`); for a family `κ = 4q/(q+1)²` and the gap is `(√q − 1)²/(q + 1)`. Families: one class (`ℤ⁴`, `E₈`: the bound is empty); level 11 (two classes; proved: `8/9`, `3/4`); **level 167, the fifteen classes, with the bound proved from an exact certificate** (`level167_two_ramanujan`, **`level167_two_sqLoss`**, `level167_two_dissipation`). Observables of the class only; no lattice, no gauge field; no `sorry` |
 | `RHClose/GammaHalfStep.lean`, `BesselGamma.lean`, `BudgetQuadratic.lean`, `BudgetZeroFree.lean` | rh-lean's half-step chain, copied from `rh-lean/intake/raw/thesis_rh/lean_rh_final/RHClose/` (written at Lean 4.28): the first two adapted to this pin (`*.pin.diff`, 44 and 57 lines), the other two byte-identical. `B(ν)B(ν+½)ν = π`, `|B(ν+½)/B(ν) − 1| ≤ 2/Re ν`, `J(a,ν) = a^{−ν}Γ(ν)(1 − a²E)` with `|E| ≤ 1/(Re ν − 1)`, and `sum_J_ne_zero`. Not in `lakefile.toml` |
 | `YMGap/WilsonBessel.lean` | the half-step for the coefficients of the Wilson weight, Mathlib only: `besselI n x = Σ_k (x/2)^{2k+n}/(k!(k+n)!)`; `besselI_succ_le`: `I_{n+1}(x) ≤ x/(2(n+1)) I_n(x)`; `besselI_le`; `besselI_two_le_hecke`: `I_2 ≤ (√3/2) I_1` for `0 ≤ x ≤ 2√3`. One link, large order against the coupling; no `sorry` |
 | `YMGap/PlaquetteActivity.lean` | the cluster induction for any plaquette activity (`PlaqActivity`: for each plaquette a measurable function of its four links with values in `[1, bound]`): `PlaqActivity.cluster_bound`, with `bound² − 1` in place of `e^{4|β|} − 1`; no `sorry` |
@@ -1676,6 +1678,81 @@ Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnin
 (`scratch_phase_gap/AxiomsSide.lean`) gives `propext`, `Classical.choice`, `Quot.sound` for `levelR_step`,
 `levelR_descent`, `levelLoss_eq_walk`, `integral_mul_levelWalk` and `levelWalk_const`. `dag/` regenerated. No
 `lake build` was run.
+
+## A block step on E₈ (2026-11-16)
+
+Tom: "can you use quanterion or octoanion here on e8"; "Yes, promote it".
+
+`YMGap/E8Block.lean`. `HalfBlock.lean` reads `ℤ⁴` as the integer quaternions; `E₈` carries two multiplications of the
+same kind. Found before writing: rh-lean `intake/raw/plans_2026-11-01/connect_groups/Octavians.lean` (the octonion
+product from the thesis's cross product, the 240 unit octavians, their lattice closed under the product),
+`plans_2026-10-31/golden_icosian/` (`NOTES.md` read in full; `IcosianGroup.lean`: the icosians, the `E₈` form as a
+twisted trace, multiplication by `φ`), `plans_2026-11-01/e8fold/E8Fold.lean` (header).
+
+- **Octonions.** `Oct.normSq_mul` (the eight-square identity): multiplication by `α` is a similarity of scale
+  `√N(α)`. **`Oct.conj_mul_mul`**: `ᾱ(αx) = N(α)x`, so two half-steps are the scalar block; no associativity is
+  used. `ofQ4_mul`: the quaternion half-step of `HalfBlock.lean` is this one on a quaternion line.
+- **Quaternions over `ℤ[φ]`.** A point of `ℤ[φ]⁴` has reduced norm `A + Bφ`; `A` is the sum of the eight squares
+  (the `E₈` form in these coordinates) and `N = A² + AB − B²` the field norm. The step up a level is multiplication
+  by `φ`: a bijection of the lattice (`down_up`, `up_down`); it multiplies the squared length in one
+  four-dimensional space by `φ²` and in the other by `φ⁻²` (`par_up`, `perp_up`); `N` is the same at every level
+  (**`N_up`**) and is `(Σ nᵢ)² + 5 Σ_{i<j}(aᵢbⱼ − aⱼbᵢ)²` (`N_eq_sq`); `A(φx) + A(φ⁻¹x) = 3A(x)`
+  (**`three_term`**); `A(φx)A(φ⁻¹x) − A(x)² = N(x) ≥ 0` (**`A_up_mul_A_down`**), the shape of `loss_sq_le`. For a
+  general `α`: `A_mul`, `B_mul`, `N_mul`, `conj_mul_mul` (`ᾱ(αx) = nrd(α)x`), `mul_phi`.
+
+What it is not: `E₈` itself (the identities are on the ambient rings; that the octavian and icosian sublattices
+are closed under the products is rh-lean's and is not ported); the closed form `h₁φ²ⁿ + h₂φ⁻²ⁿ`; a gauge field, a
+measure or a block kernel on these lattices; a contraction. The submission's levels are scalar blocks of odd side
+on `ℤ⁴`, and the only block map for gauge fields here is the quaternion half-step of `HalfBlockKernel.lean`.
+
+Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms`
+(`scratch_phase_gap/AxiomsSide.lean`) gives a subset of `propext`, `Classical.choice`, `Quot.sound` for
+`Oct.conj_mul_mul`, `Ico.N_up`, `Ico.three_term`, `Ico.A_up_mul_A_down`, `Ico.par_up`, `Ico.conj_mul_mul`. `dag/`
+regenerated, with `ROUTES.md` listing every theorem of this file; the graph no longer counts the lemmas Lean
+generates for a structure (`inj`, `injEq`, `sizeOf_spec`, `ext`, `ext_iff`), so its count at that reading was 1,316
+theorems in 73 modules. No `lake build` was run.
+
+## The half-step between lattice classes (2026-11-16)
+
+Tom: "so what does it unlock fo rus here"; "Yes, build it".
+
+`YMGap/LatticeClasses.lean`. On `ℤ⁴` and `E₈` there is one lattice class, so the average over the half-steps is a
+number and no gap can be stated. This file has the families with several classes.
+
+- `HalfStepFamily ι`: classes, a norm `q`, the table `count i j` of half-steps from class `i` to class `j`, masses;
+  `ward` (rows sum to `q + 1`), `balance` (Eichler). `walk`: its `Walk`. `Ramanujan`: the bound
+  `Σ mᵢ (Σⱼ count i j uⱼ)² ≤ 4q Σ mᵢ uᵢ²` off the constants, a hypothesis in general.
+- For any reversible walk with `Walk.Contracts κ` (one step contracts the square norm by `κ` off the constants):
+  **`Walk.sqLoss_step_le`**, `sqLoss_iterate_le`: the loss of the square norm of every observable contracts by `κ`
+  at every step, with nothing subtracted (`sqLoss_add_const`: the constants drop out). This is the statement
+  `WordLossContraction` asks of the mixed theory, proved for a walk from its gap. **`Walk.poincare`**,
+  **`Walk.dissipation_ge`**: with `κ = r²`, loss `≥ (1 − r)` variance, and the entropy is dissipated at
+  `(1 − r)` times the variance of `log f`.
+- For a family: `contracts` (`κ = 4q/(q+1)²`), `one_sub_r` (`1 − r = (√q − 1)²/(q + 1)`), `sqLoss_step_le`,
+  `poincare`, `dissipation_ge`.
+- `oneClass q` (the bound is empty, `oneClass_ramanujan`). `level11_two`, `level11_three` (two classes;
+  `B₂(11) = (1 2; 3 0)`, `B₃(11) = (2 2; 3 1)`, masses `3 : 2`; the bound proved; `level11_two_sqLoss`: `8/9`,
+  `level11_three_sqLoss`: `3/4`).
+- **Level 167.** `brandt167` (`B₂(167)`, fifteen classes), `mass167`; `brandt167_ward`, `brandt167_balance` by the
+  kernel. **`level167_two_ramanujan`**: the bound, proved from the certificate `cert167N`, `cert167a`, `cert167V`
+  (`N · G = Σ a_k v_k v_kᵀ` with `G = 83(8M − BᵀMB) + mmᵀ`, checked entry by entry by the kernel, `cert167_entry`).
+  **`level167_two_sqLoss`**: the loss of every observable of the fifteen classes contracts by `8/9` at every
+  half-step. `level167_two_dissipation`: the entropy is dissipated at the rate `(√2 − 1)²/3`. No hypothesis.
+
+The tables are Sage's (`BrandtModule(11)`, `BrandtModule(167)`: `hecke_matrix`, `monodromy_weights`); the
+certificate is `sage scripts/cert167.sage` (rational `LDLᵀ` of `G`; its output was compared with the file). Sage's
+largest eigenvalue of `B₂(167)` off the constants is `2.6393`, against `2√2 = 2.8284`.
+
+What it is not: the lattices (the tables are tables; that they are the Brandt matrices is Sage's computation;
+no quaternion order of level `p` and no half-step map between classes is constructed); Deligne's theorem (a
+hypothesis in general; proved for these three tables by computation); a gauge field (the observables see the class
+only; nothing here bears on `WordLossContraction` for the Yang–Mills construction). rh-lean has the bound at 167
+sealed (`ramanujan167_form_nonneg`); this is a separate proof at this project's pin.
+
+Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms`
+(`scratch_phase_gap/AxiomsSide.lean`) gives a subset of `propext`, `Classical.choice`, `Quot.sound` for
+`Walk.sqLoss_step_le`, `Walk.dissipation_ge`, `HalfStepFamily.contracts`, `cert167_entry`,
+`level167_two_ramanujan`, `level167_two_sqLoss`, `level11_two_sqLoss`. `dag/` regenerated. No `lake build` was run.
 
 ## Build
 

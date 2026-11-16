@@ -31,6 +31,8 @@ here". This folder is that graph. It is read from the compiled Lean, in the way 
 - `reaches_sorry` is followed through the constants of `YMGap/` only. The submission's library and Mathlib are taken
   as they are (the README records their axiom check). `axioms` is the kernel's own answer, computed for the
   theorems that conclude a terminal statement.
+- A theorem is a theorem of a file. The lemmas Lean generates by itself are not counted: equation lemmas, the
+  constructor lemmas `inj`, `injEq`, `sizeOf_spec`, and the `ext`, `ext_iff` of `@[ext]`.
 - The pages are generated. Change the Lean and regenerate; do not edit them.
 
 ## Regenerate

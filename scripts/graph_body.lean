@@ -9,7 +9,8 @@ One JSON line per **statement**: a definition or structure of `YMGap/` whose val
 and the public `YangMills.JointExistence`.
   name, module, arity (0 = a closed statement such as `YangMills.MixedWordDecay`), doc, value
 
-One JSON line per **theorem** of `YMGap/`:
+One JSON line per **theorem** of `YMGap/` (Lean's own equation lemmas, constructor lemmas `inj`, `injEq`,
+`sizeOf_spec` and the `ext`, `ext_iff` of `@[ext]` are not counted):
   name, module,
   deps        the theorems of `YMGap/` its type or proof reaches first (walking through definitions and helper
               constants of `YMGap/`, stopping at each theorem),
@@ -39,6 +40,16 @@ def isEqnNameG (n : Name) : Bool := match n with
   | .str _ s => s == "eq_def" || s == "eq_unfold" || (s.startsWith "eq_" && (s.drop 3).all Char.isDigit && s.length > 3)
   | _ => false
 
+/-- A lemma Lean generates for a structure or an inductive type, not a theorem of a file: the constructor lemmas
+`C.inj`, `C.injEq`, `C.sizeOf_spec`, and the `T.ext`, `T.ext_iff` of `@[ext]`. -/
+def isAutoG (env : Environment) (n : Name) : Bool := match n with
+  | .str p s =>
+    ((s == "inj" || s == "injEq" || s == "sizeOf_spec") &&
+      (match env.find? p with | some (.ctorInfo _) => true | _ => false)) ||
+    ((s == "ext" || s == "ext_iff") &&
+      (match env.find? p with | some (.inductInfo _) => true | _ => false))
+  | _ => false
+
 partial def reachesSorryG (env : Environment) (isOurs : Name → Bool) (n : Name) :
     StateM (NameMap Bool) Bool := do
   if let some b := (← get).find? n then return b
@@ -65,7 +76,7 @@ run_meta do
   -- our constants, by kind
   let (thms0, cands0) := env.constants.fold (init := ((#[] : Array Name), (#[] : Array Name)))
     fun (acc : Array Name × Array Name) n ci =>
-      if n.isInternal || isEqnNameG n || !isOurs n then acc else
+      if n.isInternal || isEqnNameG n || isAutoG env n || !isOurs n then acc else
       match ci with
       | .thmInfo _ => (acc.1.push n, acc.2)
       | .defnInfo _ => (acc.1, acc.2.push n)
@@ -92,7 +103,7 @@ run_meta do
       s!"\"doc\":{jstrG (truncG 1200 doc)},\"value\":{jstrG (truncG 900 val)}" ++ "}")
   IO.FS.writeFile outS ("\n".intercalate sOut.toList ++ "\n")
   -- theorems
-  let isNode (n : Name) : Bool := isOurs n && !n.isInternal && !isEqnNameG n &&
+  let isNode (n : Name) : Bool := isOurs n && !n.isInternal && !isEqnNameG n && !isAutoG env n &&
     (match env.find? n with | some (.thmInfo _) => true | _ => false)
   let arr (xs : List Name) := "[" ++ ",".intercalate (xs.map (jstrG ·.toString)) ++ "]"
   let sortN (ns : NameSet) : List Name :=

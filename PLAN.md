@@ -25,6 +25,10 @@ stated that inequality in the thesis's terms and pinned down what is missing.
 - if each single word's reflected two-point function in the mixed state converges exponentially at one rate
   (`MixedWordDecay`: no linear combinations, no uniformity, any limit), the theory has a mass gap (`WordDecay.lean`,
   `jointExistenceWithGap_of_mixedWordDecay`); the gap inequality implies it (`mixedWordDecay_of_gap`);
+- the mass gap in complex time (`ComplexTime.lean`): for every state `‖∫ e^{−τE} dμ_ψ − μ_ψ{0}‖ ≤ μ_ψ(univ) e^{−Δ·Re τ}`
+  for `Re τ ≥ 0`, uniformly in `Im τ`; on the imaginary axis the function is the real-time evolution; and for the
+  construction's hierarchies the gap is exactly diagonal decay of words in the selected phase
+  (`hasMassGap_iff_diagonalDecay`). A restatement and a converse, not a proof of decay;
 - the inequality holds at strong coupling, `|β|` below about `0.004`, with the infinite-volume limit
   (`TimeClustering.lean`, `InfiniteVolume.lean`);
 - the inequality is equivalent to: a gap above the ground space together with a unique vacuum

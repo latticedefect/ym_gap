@@ -81,6 +81,7 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/GoldenArithmetic.lean` | the tie: the gap of the golden tree kernel is twice the regulator, its amplitude `1/√|d|`, and amplitude × gap is the residue of `ζ_{ℚ(√5)}` at 1 and `L(1, χ₅)`; no `sorry` |
 | `YMGap/Challenge.lean` | one named open statement, a `sorry` (`mixedWordDecay`: each single word's reflected two-point function in the mixed state converges exponentially in Euclidean time, at one rate, constants free; before that `oneScaleGap`, and before that `oneScaleInequality`), and `YangMills.jointExistenceWithGap` proved from it and their theorem by `YMGap/WordDecay.lean`; not in the default target |
 | `YMGap/WordDecay.lean` | on their copied library: **the terminal from decay of single words in the mixed state**. `Hierarchy.MixedDiagonalDecay` (`DiagonalDecay` for the mixed state `none`, on the public correlations); a word whose diagonal heat kernel converges exponentially has its part orthogonal to the ground space decaying (`mem_groundDecaying_of_inner`); if every word does, one step contracts everything orthogonal to the ground space (`contracts_off_ground_of_groundDecaying`); **`jointExistenceWithGap_of_mixedWordDecay : MixedWordDecay → JointExistenceWithGap`** and **`mixedWordDecay_of_gap : OneScaleGap → MixedWordDecay`**; no `sorry` |
+| `YMGap/ComplexTime.lean` | against the public axioms: **the mass gap in complex time**. For a state `ψ`, `F_ψ(τ) = ∫ e^{−τE} dμ_ψ` on `Re τ ≥ 0` is within `μ_ψ(univ) e^{−Δ·Re τ}` of the vacuum weight, uniformly in `Im τ` (`HasMassGap.complexTime`); on the imaginary axis it is the real-time evolution (`W0.complexTime_imaginary`); for a hierarchy with Euclidean vectors the gap is exactly diagonal decay of words in the selected phase (**`hasMassGap_iff_diagonalDecay`**); no `sorry` |
 | `YMGap/PhaseGap.lean` | on their copied library: **the gap inequality alone gives the mass gap of the selected phase**. Contraction off the ground space of the mixed theory makes `e^{−tH}` converge to the ground projection at the rate of the gap (`norm_E_sub_orth_le`); the compression of "word, time `t`, word" then differs from the product of the two compressions by a term of that size (`atom_sandwich_sub_le`); a phase is a continuous multiplicative character of the compression algebra, so every phase has diagonal decay (`diagonalDecay_of_off_ground`); **`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`**, with no `VacuumUnique`; no `sorry` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
@@ -1486,6 +1487,25 @@ terminal needs less.
 still the mass gap; nothing here proves it. Checked: `PhaseGap.lean`, `WordDecay.lean`, `Challenge.lean` and
 `MassGap.lean` each alone; `#print axioms` on the two new theorems gives `propext`, `Classical.choice`,
 `Quot.sound`; on `jointExistenceWithGap` it adds `sorryAx`. No `lake build` was run.
+
+## The mass gap in complex time (2026-11-15, evening)
+
+Tom: "complex time"; "Yes, promote it".
+
+`YMGap/ComplexTime.lean`, on the public objects (it imports only `EuclideanGap.lean`). rh-lean's
+`kerr_complex_time` has the boost that becomes a rotation at imaginary time. Here, for a state `ψ` with
+energy–momentum measure `μ_ψ`, `F_ψ(τ) = ∫ e^{−τE} dμ_ψ` for `Re τ ≥ 0`.
+
+- `WightmanTheory.HasMassGap.complexTime`: a mass gap `Δ` and the spectrum condition give
+  `‖F_ψ(τ) − μ_ψ{0}‖ ≤ μ_ψ(univ) e^{−Δ·Re τ}` for every state, uniformly in `Im τ`.
+- `WightmanTheory.W0.complexTime_imaginary`: `F_ψ(is) = ⟪ψ, U(−s e₀)ψ⟫`, the real-time evolution.
+- `Hierarchy.diagonalDecay_of_hasMassGap`, **`Hierarchy.hasMassGap_iff_diagonalDecay`**: for a hierarchy with
+  Euclidean vectors the mass gap `Δ` is exactly `DiagonalDecay` of the selected phase at the rate `Δ`.
+
+What it is: a restatement of the gap and the converse of `hasMassGap_of_diagonalDecay`. What it is not: a proof of
+decay, a statement about the mixed state (`MixedWordDecay` is untouched), or anything built on the two fixed
+points and the sheet swap of the Kerr notes. Checked alone; `#print axioms` on `HasMassGap.complexTime` and
+`hasMassGap_iff_diagonalDecay` gives `propext`, `Classical.choice`, `Quot.sound`. No `lake build` was run.
 
 ## Build
 

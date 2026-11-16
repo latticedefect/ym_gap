@@ -179,8 +179,8 @@ unit spacing. This file puts that theory in Lean and states the open statement o
 `ReferenceGap` is not proved, and the reference level is at weak coupling, where the cluster bound of
 `PlaquetteWeightClustering.lean` (coupling below `0.0039`) does not apply. What is missing is the levels below the
 reference level, on coarser lattices, down to that threshold; their method needs small fields at every step and stops
-at level `0`. `ReferenceBridge` is stated as the implication it is; it is not proved here. `Challenge.lean` is
-unchanged: its one `sorry` is still `OneScaleInequality`. This file gives a second route to the terminal with two
+at level `0`. `ReferenceBridge` is stated as the implication it is; it is not proved here. `Challenge.lean` was
+not changed by this file: its one `sorry` was `OneScaleInequality` then (see that file for its current form). This file gives a second route to the terminal with two
 named hypotheses and no `sorry`.
 -/
 

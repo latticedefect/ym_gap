@@ -23,10 +23,10 @@ Mathlib.
 
 ## What is not here
 
-No proof of a gap. The statement `JointExistenceWithGap` is open. `YMGap/WordDecay.lean` proves it from the
-submission's theorem and one named statement, `MixedWordDecay` (exponential convergence of each single word's
-reflected two-point function in the mixed state), which `YMGap/Challenge.lean` leaves open with the project's one
-`sorry`. The earlier reduction to three named inputs (`YMGap/Reduction.lean`) is no longer on the route.
+No proof of a gap. The statement `JointExistenceWithGap` is open. It is proved from the submission's theorem and
+one named statement about the reflected two-point function of each single word in the mixed state, which
+`YMGap/Challenge.lean` states in its current form and leaves open with the project's one `sorry`. The earlier
+reduction to three named inputs (`YMGap/Reduction.lean`) is no longer on the route.
 -/
 
 set_option autoImplicit false

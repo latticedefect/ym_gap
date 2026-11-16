@@ -25,6 +25,13 @@ stated that inequality in the thesis's terms and pinned down what is missing.
 - if each single word's reflected two-point function in the mixed state converges exponentially at one rate
   (`MixedWordDecay`: no linear combinations, no uniformity, any limit), the theory has a mass gap (`WordDecay.lean`,
   `jointExistenceWithGap_of_mixedWordDecay`); the gap inequality implies it (`mixedWordDecay_of_gap`);
+- the single-word statement without its constants (`LossContraction.lean`): with `D_k = Re C(ks) − Re C((k+1)s)` the
+  loss of a word's reflected two-point function over one step, `D_{m+1} ≤ κ D_m` at arbitrarily late steps for
+  every word (`WordLossContraction`) is equivalent to `MixedWordDecay` (`wordLossContraction_iff_mixedWordDecay`).
+  The loss is logarithmically convex in the step, so the late steps are the hard ones. In nats: every word's loss
+  is compressed by at least `Δ` per unit time at arbitrarily late steps (`WordCompressionRate`,
+  `wordCompressionRate_iff_lossContraction`), and the compression per step never increases
+  (`wordCompression_succ_le`);
 - the mass gap in complex time (`ComplexTime.lean`): for every state `‖∫ e^{−τE} dμ_ψ − μ_ψ{0}‖ ≤ μ_ψ(univ) e^{−Δ·Re τ}`
   for `Re τ ≥ 0`, uniformly in `Im τ`; on the imaginary axis the function is the real-time evolution; and for the
   construction's hierarchies the gap is exactly diagonal decay of words in the selected phase
@@ -40,7 +47,7 @@ stated that inequality in the thesis's terms and pinned down what is missing.
 
 | Statement | Where | Kind |
 |---|---|---|
-| `MixedWordDecay` | `Challenge.lean`, the one `sorry` | the mass gap, in its weakest form here: each single word's reflected two-point function in the mixed state converges exponentially, constants free (`WordDecay.lean`, 2026-11-15 evening). Before that the `sorry` was `OneScaleGap` (`PhaseGap.lean`), and before that `OneScaleInequality` |
+| `WordLossContraction` | `Challenge.lean`, the one `sorry` | the mass gap, in the form with the fewest constants here: for each single word, the loss of its reflected two-point function in the mixed state over one time step contracts by `κ < 1` in the next, at arbitrarily late steps (`LossContraction.lean`, 2026-11-15 evening). Equivalent to `MixedWordDecay` (exponential convergence of each word, constants free; `WordDecay.lean`). Before that the `sorry` was `MixedWordDecay`, `OneScaleGap` (`PhaseGap.lean`), and before that `OneScaleInequality` |
 | `ReferenceGap` | `ReferenceLevel.lean` (the other session) | physics: the blocked Wilson theory at their reference lattice has a gap. Nothing touches it |
 | `ProjectedDecay`, `ConditionalDecay` | `ReferenceLevel.lean` | bounds inside their library; heavy, of a known kind |
 | `Δ ≤ 2⁻¹⁰` at one physical box (T8) | §1 below | the trace route's input |
@@ -83,7 +90,7 @@ for the files added today were written by `lake env lean -o`.
 |---|---|
 | Terminal | `YangMills.JointExistenceWithGap` (`YMGap/MassGap.lean`): their existence statement with `HasMassGap Δ` |
 | Proved | `jointExistenceWithGap_of_inequality : OneScaleInequality → JointExistenceWithGap` (`TheirTheorem.lean`), on their `YangMills.constructed` |
-| Open | one `sorry`, `mixedWordDecay : MixedWordDecay` (`Challenge.lean`); the terminal from it is `jointExistenceWithGap_of_mixedWordDecay` (`WordDecay.lean`). Chain: `OneScaleInequality → OneScaleGap → MixedWordDecay → JointExistenceWithGap`, each arrow proved |
+| Open | one `sorry`, `wordLossContraction : WordLossContraction` (`Challenge.lean`); the terminal from it is `jointExistenceWithGap_of_lossContraction` (`LossContraction.lean`). Chain: `OneScaleInequality → OneScaleGap → MixedWordDecay ↔ WordLossContraction → JointExistenceWithGap`, each arrow proved |
 | Split (new) | `OneScaleInequality ↔ OneScaleGap ∧ VacuumUnique` (`SecondDifference.lean`): the gap above the ground space, with no vacuum subtraction, and the unique vacuum. These are the assessors' open items 1 and 2 |
 
 Added 2026-11-15 in this pass, each checked alone, standard axioms, not yet built by `lake`:
@@ -137,7 +144,7 @@ no observable, no vacuum subtraction, and it yields the gap and the unique limit
 | T5 | Four directions in T1. The defect is `16 log Z(n) − log Z(2n)` on the hypercubic torus, with four one-direction defects | to do; the algebra of `trace.tex` Proposition "Rectangular doubling criterion" with four directions; read `finite-volume.tex` for whether their Proposition is already for any dimension |
 | T6 | Wilson tori with four different periods, and the transfer operator in each direction: positive, trace class, `Z = Tr Kⁿ`. The submission's lattice has one side length, so this is new lattice code here; reflection positivity in every direction is `reflection_positive_wilsonLaw` after a relabelling of axes | to do; the largest piece of construction. In their library: `YM.Slice.reflected_positive`, and the transfer-operator representation used in their Theorem 5.1 (locate) |
 | T7 | From the gap of the transfer operators at every volume to `LatticeGapAbove` and `VacuumUnique` for their family (the slab estimate and the plane limit of `trace.tex` §"Local insertions and the volume limit"), then `OneScaleInequality` by the split | to do; this is where the two halves of the split are both produced. Since `PhaseGap.lean`, `LatticeGapAbove` alone is enough for the terminal |
-| T8 | **The input**: `Δ ≤ 2⁻¹⁰` at one box of fixed physical size along the family. Stated as a named open statement on the Wilson partition functions, replacing `mixedWordDecay` | open (physics). Nothing here proves it. In two dimensions it came from exact renormalisation; here it would have to come from control of `log Z` at the physical scale |
+| T8 | **The input**: `Δ ≤ 2⁻¹⁰` at one box of fixed physical size along the family. Stated as a named open statement on the Wilson partition functions, replacing `wordLossContraction` | open (physics). Nothing here proves it. In two dimensions it came from exact renormalisation; here it would have to come from control of `log Z` at the physical scale |
 
 After T7 the project's single `sorry` would be T8: an inequality between five partition functions.
 
@@ -165,7 +172,9 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   the characters of their compression algebra (`YM/Phase/Mixture.lean`: `Spread.atom`, `Resolution.character`,
   `Selection.Certificate.chosen`) and the composition of slab operators (`Spread.concatenate`, `blank`).
   `Challenge.lean`'s `sorry` became `OneScaleGap`, and then `MixedWordDecay` (`WordDecay.lean`, same evening):
-  decay of each single word in the mixed state, which `OneScaleGap` implies.
+  decay of each single word in the mixed state, which `OneScaleGap` implies. Then `WordLossContraction`
+  (`LossContraction.lean`, same evening): the same statement as a contraction of each word's loss, with no
+  constants.
 
 ### B. The unique vacuum (`VacuumUnique`)
 - Next: B1, its lattice form: the connected reflected pair of `F` with `F_t` tends to zero as `t → ∞`, with no

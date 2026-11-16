@@ -46,7 +46,8 @@ phase.
 
 ## What is not here
 
-* A proof of the decay. `MixedWordDecay` is the open statement (`YMGap/Challenge.lean`).
+* A proof of the decay. `MixedWordDecay` was the open statement of `YMGap/Challenge.lean` until
+  `YMGap/LossContraction.lean` restated it as `WordLossContraction` (the same evening).
 * The converse `MixedWordDecay → OneScaleGap`. Not written.
 * A lattice form of the single-word statement. It is stated on the limit correlations; the lattice form with its
   `ε` is `OneScaleGap`.

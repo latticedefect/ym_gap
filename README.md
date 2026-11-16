@@ -79,8 +79,9 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/PrimeTrees.lean` | the three frequencies: the tree at `q` with weight `q^{−s}` is the Green's function of `(q^s + q^{1−s}) − A`; at the photon point `s = 1` the gap is `log q`; the cell `{2, 3, 5}` has kernel `(5/96)/N`, transfer rates `log 2, log 3, log 5`, and these are independent; no `sorry` |
 | `YMGap/PlaquetteTree.lean` | the tree kernel and the plaquette action: the kernel inverts the Ihara (Kazakov–Migdal) operator `1 − uA + qu²`; the connected correlations of `wilsonLaw` are bounded by the tree kernel along a ray with weight per step `63(e^{4|β|} − 1)`; **at `|β|` up to the golden coupling the plaquette action clusters at the rate `φ⁻²` and the transfer operator of its infinite-volume limit has norm at most `φ⁻²`**; no `sorry` |
 | `YMGap/GoldenArithmetic.lean` | the tie: the gap of the golden tree kernel is twice the regulator, its amplitude `1/√|d|`, and amplitude × gap is the residue of `ζ_{ℚ(√5)}` at 1 and `L(1, χ₅)`; no `sorry` |
-| `YMGap/Challenge.lean` | one named open statement, a `sorry` (`mixedWordDecay`: each single word's reflected two-point function in the mixed state converges exponentially in Euclidean time, at one rate, constants free; before that `oneScaleGap`, and before that `oneScaleInequality`), and `YangMills.jointExistenceWithGap` proved from it and their theorem by `YMGap/WordDecay.lean`; not in the default target |
+| `YMGap/Challenge.lean` | one named open statement, a `sorry` (`wordLossContraction`: for each single word, the loss of its reflected two-point function in the mixed state over one time step contracts by `κ < 1` in the next, at arbitrarily late steps; before that `mixedWordDecay`, `oneScaleGap` and `oneScaleInequality`), and `YangMills.jointExistenceWithGap` proved from it and their theorem by `YMGap/LossContraction.lean`; not in the default target |
 | `YMGap/WordDecay.lean` | on their copied library: **the terminal from decay of single words in the mixed state**. `Hierarchy.MixedDiagonalDecay` (`DiagonalDecay` for the mixed state `none`, on the public correlations); a word whose diagonal heat kernel converges exponentially has its part orthogonal to the ground space decaying (`mem_groundDecaying_of_inner`); if every word does, one step contracts everything orthogonal to the ground space (`contracts_off_ground_of_groundDecaying`); **`jointExistenceWithGap_of_mixedWordDecay : MixedWordDecay → JointExistenceWithGap`** and **`mixedWordDecay_of_gap : OneScaleGap → MixedWordDecay`**; no `sorry` |
+| `YMGap/LossContraction.lean` | on their copied library: **the open statement as a contraction of the loss**. For a word, `C(t) = S(θW · τ_t W)` and `D_k = Re C(ks) − Re C((k+1)s)`; `Hierarchy.MixedLossContraction`: `D_{m+1} ≤ κ D_m` for arbitrarily large `m`. The loss is logarithmically convex in the step (`loss_sq_le`), so a late contraction is an early one; the ground space drops out of the loss (`loss_offGround`); **`wordLossContraction_iff_mixedWordDecay`**, `jointExistenceWithGap_of_lossContraction`. The entropy form: `Hierarchy.wordCompression` (`log D_k − log D_{k+1}`, in nats) never increases (`wordCompression_succ_le`), and a rate of compression `Δ` is the contraction with `κ = e^{−Δs}` (**`wordCompressionRate_iff_lossContraction`**); no `sorry` |
 | `YMGap/ComplexTime.lean` | against the public axioms: **the mass gap in complex time**. For a state `ψ`, `F_ψ(τ) = ∫ e^{−τE} dμ_ψ` on `Re τ ≥ 0` is within `μ_ψ(univ) e^{−Δ·Re τ}` of the vacuum weight, uniformly in `Im τ` (`HasMassGap.complexTime`); on the imaginary axis it is the real-time evolution (`W0.complexTime_imaginary`); for a hierarchy with Euclidean vectors the gap is exactly diagonal decay of words in the selected phase (**`hasMassGap_iff_diagonalDecay`**); no `sorry` |
 | `YMGap/PhaseGap.lean` | on their copied library: **the gap inequality alone gives the mass gap of the selected phase**. Contraction off the ground space of the mixed theory makes `e^{−tH}` converge to the ground projection at the rate of the gap (`norm_E_sub_orth_le`); the compression of "word, time `t`, word" then differs from the product of the two compressions by a term of that size (`atom_sandwich_sub_le`); a phase is a continuous multiplicative character of the compression algebra, so every phase has diagonal decay (`diagonalDecay_of_off_ground`); **`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`**, with no `VacuumUnique`; no `sorry` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
@@ -1199,9 +1200,11 @@ theorems of the thirty-six earlier files of the default target, and on the theor
 `PlaquetteWeightClustering.lean`, `GoldenTree.lean`,
 `GoldenArithmetic.lean`, `PrimeTrees.lean` and `PlaquetteTree.lean`, gives `propext`, `Classical.choice`, `Quot.sound`.
 The only `sorry` in the project is the one named open statement in `Challenge.lean` (`lake build YMGap.Challenge`
-reports exactly one, at `oneScaleInequality`). Since the evening of 2026-11-15 that `sorry` is `mixedWordDecay` (see
-"The terminal from the gap inequality alone" and "The terminal from decay of single words" below);
-`Challenge.lean`, `PhaseGap.lean` and `WordDecay.lean` were checked alone and have not been built by `lake`.
+reports exactly one, at `oneScaleInequality`). Since the evening of 2026-11-15 that `sorry` is `wordLossContraction`
+(see "The terminal from the gap inequality alone", "The terminal from decay of single words" and "The open
+statement as a contraction of the loss" below). `Challenge.lean` and `LossContraction.lean` were compiled alone with
+`lake env lean`; `PhaseGap.lean` and `WordDecay.lean` have since been compiled by `lake` as imports of a
+single-file check. No whole build has been run since 13:56 on 2026-11-15.
 
 Added after that build and not yet built by `lake`: `LadderGap.lean` and the three `OAI/` files (new lib `OAIVendor` in `lakefile.toml`). Checked without a build: the three `OAI/` files compiled with `lean -o` into a scratch directory, and `LadderGap.lean` checked against them with `lean` (no errors, no warnings; `#print axioms` on its main theorems gives the same three axioms). `ReferenceLevel.lean` was checked alone with `lake env lean` against the built project (no errors, no warnings, same three axioms). `LadderGap.lean` and `ReferenceLevel.lean` are in the root import list; the whole project has not been rebuilt since.
 
@@ -1506,6 +1509,67 @@ What it is: a restatement of the gap and the converse of `hasMassGap_of_diagonal
 decay, a statement about the mixed state (`MixedWordDecay` is untouched), or anything built on the two fixed
 points and the sheet swap of the Kerr notes. Checked alone; `#print axioms` on `HasMassGap.complexTime` and
 `hasMassGap_iff_diagonalDecay` gives `propext`, `Classical.choice`, `Quot.sound`. No `lake build` was run.
+
+## The open statement as a contraction of the loss (2026-11-15, evening)
+
+Tom: "now perfect squares, ward, phi krien should make more sense"; "and the proof should reduce now"; "and just
+tweak the born rule"; "Yes, promote it".
+
+`YMGap/LossContraction.lean`. For a word `W` write `C(t) = S(θW · τ_t W)` in the mixed state and, for a time step
+`s`, `D_k = Re C(ks) − Re C((k+1)s)`, the loss of step `k`.
+
+- `Hierarchy.MixedLossContraction star s κ`: for every word, `D_{m+1} ≤ κ D_m` for arbitrarily large `m`.
+  `WordLossContraction`: every family with the data `Final` has it for some `s > 0`, `0 < κ < 1`.
+- **`wordLossContraction_iff_mixedWordDecay`**: it is `MixedWordDecay` without the constant, the starting time and
+  the limit. `jointExistenceWithGap_of_lossContraction`: the terminal. `wordLossContraction_of_gap`: `OneScaleGap`
+  implies it.
+
+How, in the chamber of the mixed table, with `z` the vector of the word and `h = s/2`, where
+`D_k = ‖e^{−khH}z‖² − ‖e^{−(k+1)hH}z‖²` (`wordLoss_eq_loss`):
+
+- The Born rule at two times: `⟪e^{−pH}z, e^{−qH}z⟫ = ‖e^{−rH}z‖²` for `p + q = 2r` (`inner_E_E`).
+- Perfect squares: `D_{k+1}² ≤ D_k D_{k+2}` (`loss_sq_le`, from the Cauchy–Schwarz inequality of the form
+  `‖y‖² − ‖e^{−hH}y‖²`, `sq_re_inner_sub_le`), so a contraction at a late step holds at every earlier one
+  (`contract_of_later`).
+- Ward: the ground space is fixed exactly, so `D_k` is the same for `z` and for its part off the ground space
+  (`loss_offGround`).
+- Krein, φ⁴: `D_{m+1} ≤ κ D_m` is the gap form of `SecondDifference.lean` at the vector `e^{−mhH}z`
+  (`loss_contract_of_form`); off the ground space it follows from one step of contraction (`gapForm_off_ground`).
+- Then `‖e^{−khH}(z − P_D z)‖² ≤ D_0 κ^k/(1 − κ)` (`norm_E_nsmul_offGround_sq_le`) and the word is in
+  `groundDecaying` at the rate `−log κ / s` (`mem_groundDecaying_of_loss`).
+
+**The entropy form.** Tom: "yeah but wordloss is compresion the AI is thinking entropy with words". One step
+`e^{−sH}` compresses the word, and `Hierarchy.wordCompression = log D_k − log D_{k+1}` is the compression of step
+`k` in nats: minus the logarithm of the fraction of the loss that survives the step.
+
+- `wordCompression_succ_le`: the compression never increases from one step to the next (`loss_sq_le` in nats).
+  `loss_succ_le`: neither does the loss (the square `‖(1 − e^{−2hH})e^{−khH}z‖² ≥ 0`).
+- `Hierarchy.MixedCompressionRate star s Δ`: at arbitrarily late steps every word's loss has vanished or is
+  compressed by at least `Δs` nats. `mixedCompressionRate_iff`: it is `MixedLossContraction` with `κ = e^{−Δs}`.
+  `mixedDiagonalDecay_of_compressionRate`: the rate of compression is the rate of decay.
+- `WordCompressionRate`, **`wordCompressionRate_iff_lossContraction`**, `wordCompressionRate_iff_mixedWordDecay`,
+  `jointExistenceWithGap_of_compressionRate`.
+
+Not formalised: the entropy of a measure. With `C(t) = ∫ e^{−tE} dμ_W(E)` the correlation is a partition function
+at inverse temperature `t`, `d²/dt² log C` is the variance of the energy, and the relative entropy of the cooled
+word against the original is `−log(C(t)/C(0)) − t⟨E⟩_t`. The chamber of the mixed table has no spectral measure in
+this project; what is formalised is the logarithm of the loss ratio.
+
+`Challenge.lean` now leaves `wordLossContraction : WordLossContraction` open; `mixedWordDecay` is proved from it.
+Chain: `OneScaleInequality → OneScaleGap → MixedWordDecay ↔ WordLossContraction ↔ WordCompressionRate`, and
+`WordLossContraction → JointExistenceWithGap`.
+
+What it is not: a proof of the contraction; a weaker statement (it is equivalent to `MixedWordDecay`); a finite
+check (the ratio `D_{k+1}/D_k` never decreases, so the late steps are the hard ones). Read for it and not carried
+over as theorems: rh-lean `intake/raw/plans_2026-11-11/born_floor`, `plans_2026-11-12/born_photon` (the Born
+witness; the photon at its exact imaginary angle, zero on pole-free windows) and
+`plans_2026-11-07/kerr_complex_time/NOTES.md`.
+
+Checked 2026-11-15: `LossContraction.lean` and `Challenge.lean` each compiled alone with `lake env lean -o` (no
+errors; one `sorry` warning, at `wordLossContraction`). `#print axioms` (`scratch_phase_gap/AxiomsRoute.lean`) gives
+`propext`, `Classical.choice`, `Quot.sound` for `wordLossContraction_iff_mixedWordDecay`,
+`jointExistenceWithGap_of_lossContraction`, `wordCompression_succ_le`, `wordCompressionRate_iff_lossContraction`
+and `jointExistenceWithGap_of_compressionRate`. No `lake build` was run.
 
 ## Build
 

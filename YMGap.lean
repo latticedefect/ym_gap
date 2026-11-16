@@ -53,6 +53,7 @@ import YMGap.LevelLatticeTransfer
 import YMGap.SecondDifference
 import YMGap.PhaseGap
 import YMGap.WordDecay
+import YMGap.LossContraction
 import YMGap.ComplexTime
 import YMGap.CenterSymmetry
 import YMGap.KreinSquares

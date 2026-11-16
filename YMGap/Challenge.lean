@@ -10,6 +10,7 @@ import YMGap.SmearedVectors
 import YMGap.TheirTheorem
 import YMGap.PhaseGap
 import YMGap.WordDecay
+import YMGap.LossContraction
 
 /-!
 # The open statement (2026-11-15)
@@ -19,15 +20,16 @@ The terminal `YangMills.jointExistenceWithGap` is proved here from the submissio
 statement, left open with a proof placeholder. Nothing imports this file. It is not in the default build target,
 so the default build has no `sorry`.
 
-* `YangMills.mixedWordDecay` — **the open problem: decay of single words in the mixed state.** For every family
-  carrying the data of the submission's construction (`YM.Spec.Final`), there is a rate `Δ > 0` such that, for
-  each word `W` of fields at strictly increasing positive Euclidean times, the correlation of the mixed state at
-  the reflected word followed by the word moved forward in time by `t` converges exponentially:
-  `‖S(θW · τ_t W) − c‖ ≤ K e^{−Δt}` for `t ≥ t₀`,
-  with `K`, `t₀` and the limit `c` depending on `W` (`MixedWordDecay`, `Hierarchy.MixedDiagonalDecay`,
-  `YMGap/WordDecay.lean`). One word at a time; no linear combinations, no uniformity over words, nothing asked of
-  the limit, no statement about the vacuum. The correlations `S` are the public mixed correlations, the limits of
-  the Wilson lattice expectations. Nothing in this project proves it.
+* `YangMills.wordLossContraction` — **the open problem: contraction of the loss of single words in the mixed
+  state.** For every family carrying the data of the submission's construction (`YM.Spec.Final`), there are a time
+  step `s > 0` and `κ < 1` such that, for each word `W` of fields at strictly increasing positive Euclidean times,
+  with `C(t) = S(θW · τ_t W)` the correlation of the mixed state at the reflected word followed by the word moved
+  forward in time by `t`, and `D_k = Re C(ks) − Re C((k+1)s)` the loss of step `k`,
+  `D_{m+1} ≤ κ D_m` for arbitrarily large `m`
+  (`WordLossContraction`, `Hierarchy.MixedLossContraction`, `YMGap/LossContraction.lean`). One word at a time; three
+  values of one correlation at equally spaced times; no constant, no starting time, no limit, no linear
+  combinations, no statement about the vacuum. The correlations `S` are the public mixed correlations, the limits
+  of the Wilson lattice expectations. Nothing in this project proves it.
 
 The existence part is not restated here. It is their theorem.
 
@@ -44,8 +46,13 @@ uniqueness of the vacuum of the mixed theory (`oneScaleInequality_iff_gap_and_va
 2. `YMGap/WordDecay.lean`: the terminal needs only decay of each single word (`jointExistenceWithGap_of_mixedWordDecay`),
    and the gap inequality implies it (`mixedWordDecay_of_gap`). The open statement became `MixedWordDecay`.
 
-So `OneScaleInequality → OneScaleGap → MixedWordDecay → JointExistenceWithGap`, each arrow a theorem of this
-project. `jointExistenceWithGap_of_inequality` and `jointExistenceWithGap_of_gap` remain.
+3. `YMGap/LossContraction.lean`: decay of a single word is the contraction of its loss at arbitrarily late steps
+   (`wordLossContraction_iff_mixedWordDecay`). The constant, the starting time and the limit of `MixedWordDecay`
+   are gone. The open statement became `WordLossContraction`; it is equivalent to `MixedWordDecay`, not weaker.
+
+So `OneScaleInequality → OneScaleGap → MixedWordDecay ↔ WordLossContraction → JointExistenceWithGap`, each arrow a
+theorem of this project. `jointExistenceWithGap_of_inequality`, `jointExistenceWithGap_of_gap` and
+`jointExistenceWithGap_of_mixedWordDecay` remain.
 
 Proved and no longer open:
 
@@ -69,10 +76,13 @@ Proved and no longer open:
   phase (`YangMills.diagonalDecay_of_off_ground`, `hasMassGap_of_gapAbove`, `YMGap/PhaseGap.lean`);
 * decay of every single word in the mixed state gives contraction off the ground space
   (`YangMills.contracts_off_ground_of_groundDecaying`, `hasMassGap_of_mixedDiagonalDecay`,
-  `YMGap/WordDecay.lean`).
+  `YMGap/WordDecay.lean`);
+* the loss of a word is logarithmically convex in the step, and its contraction at arbitrarily late steps puts
+  the word among the vectors that decay (`YangMills.loss_sq_le`, `mem_groundDecaying_of_loss`,
+  `YMGap/LossContraction.lean`).
 
-The quantifier. `MixedWordDecay` asks the decay of every family with the data `Final` and every reader, because
-the submission's theorem is an existence statement and the decay has to hold for the hierarchy it produces.
+The quantifier. `WordLossContraction` asks the contraction of every family with the data `Final` and every reader, because
+the submission's theorem is an existence statement and the contraction has to hold for the hierarchy it produces.
 `Final` carries the construction's own certificates (`Seed.cutoff : C.Makes`, `calibration`).
 
 Three statements of earlier versions of this file are no longer on the route and are not proved: `TransferInput`
@@ -83,14 +93,19 @@ Three statements of earlier versions of this file are no longer on the route and
 
 namespace YangMills
 
-/-- **Open (physics).** For every family carrying the data of the submission's construction, each single word's
-reflected two-point function in the mixed state converges exponentially in Euclidean time, at one common rate;
-the constant, the starting time and the limit may depend on the word. -/
-theorem mixedWordDecay : MixedWordDecay := by
+/-- **Open (physics).** For every family carrying the data of the submission's construction there are a time step
+`s > 0` and `κ < 1` such that, for each single word, the loss of its reflected two-point function in the mixed
+state over one step, `D_k = Re C(ks) − Re C((k+1)s)`, contracts by `κ` in the next step, at arbitrarily late
+steps. -/
+theorem wordLossContraction : WordLossContraction := by
   sorry
+
+/-- Decay of single words in the mixed state, from the open statement above. -/
+theorem mixedWordDecay : MixedWordDecay :=
+  mixedWordDecay_of_lossContraction wordLossContraction
 
 /-- **The terminal**, from the submission's theorem and the open statement above. -/
 theorem jointExistenceWithGap : JointExistenceWithGap :=
-  jointExistenceWithGap_of_mixedWordDecay mixedWordDecay
+  jointExistenceWithGap_of_lossContraction wordLossContraction
 
 end YangMills

@@ -1,0 +1,434 @@
+import Mathlib
+import YM.Slice.Mirror
+import YMGap.WilsonPencil
+import YMGap.PlaquetteLetter
+
+/-!
+# The flip `r ↦ 2M − r` is the reflection through a link (2026-11-16)
+
+## Where this comes from
+
+Tom's picture of 2026-11-16, "fcc shells round the rung-3 Kerr hole": the shells of the face-centred cubic lattice
+(`12, 6, 24, 12` points at radii `1, √2, √3, 2`) round a Kerr hole with horizons `r₋ = ½` and `r₊ = 1`
+(`2M = 3/2`, `a² = ½`), and the flip `r ↦ 2M − r`, which sends the `12` nearest neighbours from `r₊` to `r₋`
+and the shell radii to `½, 0.086, −0.232, −½`.
+
+The submission's proof of reflection positivity (`YM/Slice/Reflection.lean`, `reflected_positive`) reflects the
+time coordinate of a slice by `level C t = 2 · baseLine − shift − t` (`YM/Slice/Mirror.lean`), with `shift = 1`
+for a cut through a link and `0` for a cut through a site. In half-units of the radius the horizons are at `1` and
+`2` and the flip is `k ↦ 3 − k`: the reflection of a link cut with base `2`, the seam between `r₋` and `r₊`.
+
+## What is here
+
+**The Kerr numbers.**
+
+* `mass = 3/4`, `aSq = 1/2`, `rPlus = 1`, `rMinus = 1/2`, `horizon r = r² − 2Mr + a²`; `horizon_factor`,
+  `rPlus_add_rMinus`, `rPlus_mul_rMinus`: the horizons are the roots, with sum `2M` and product `a²`.
+* `flip r = 2M − r`; `flip_flip`, `flip_rPlus`, `flip_rMinus`, `flip_mass`, `add_flip`, **`horizon_flip`**: an
+  involution that exchanges the horizons, fixes `M`, keeps `r + flip r = 2M`, and leaves the horizon function
+  unchanged.
+* `omegaH`, `omegaH_sq`, `omegaH_mul`: the angular velocity of the horizon `a/(r₊² + a²)` has square `2/9` and is
+  `2/(3√2)`.
+
+**The shells.**
+
+* `shell N`: the points of the face-centred cubic lattice (integer points of even coordinate sum) of norm `N`;
+  **`shell_counts`**: `12, 6, 24, 12` at norms `2, 4, 6, 8` (radii `1, √2, √3, 2`).
+* `shell_eight_eq_two_mul`, `shell_two_neg`: the fourth shell is twice the first, and the first is closed under
+  `v ↦ −v`.
+* `flip_one`, `flip_two`, `flip_sqrt_two`, `edge`, `flip_sqrt_three_neg`: the flipped radii. The first shell lands
+  on `r₋`; the fourth on `−r₋` (through the centre: with the two facts above, on the same `12` points); the second
+  at `(3 − 2√2)/2`, where `(3 − 2√2)(3 + 2√2) = 1`; the third at a negative radius.
+
+**The flip as the submission's reflection.**
+
+* `level_add`: `level C t + t = 2 · baseLine − shift`: the reflection keeps the sum, as the flip keeps `2M`.
+* `level_link`, `level_link_base_two`, `level_one`, `level_two`: for a cut through a link with base `2` the
+  reflection is `t ↦ 3 − t`; it exchanges `1` and `2`.
+* **`flip_is_level`**: on half-integer radii `k/2` the flip is the same map `k ↦ 3 − k`.
+
+**The Wilson pencil at the prime two, the ergosphere and the Wilson loop** (Tom, same day: "that is the cell
+flip, the ergosphere also flips, the orbitals"; "the Wilson loop"; "at low primes under 3").
+
+* **`two_mul_horizon`**, `two_mul_horizon_factor`: twice the horizon function is `1 − 3r + 2r² = (1 − r)(1 − 2r)`,
+  the Hecke pencil `1 − λz + qz²` at `q = 2` with the vacuum's eigenvalue `λ = q + 1 = 3`: the thesis's D4 Wilson
+  temporal transfer at zero mass (`HagedornGibbsBias.wilson_temporal_transfer_is_horizon_equation`), the vacuum's
+  pencil of `YMGap/WilsonPencil.lean`. The horizons `r₋ = ½`, `r₊ = 1` are its roots `1/q` and `1`.
+  `vacuum_metric_two`: its metric has determinant `−1/4` (the one indefinite direction).
+* `inv_rPlus`, `inv_rMinus`: the inversion `r ↦ a²/r = 1/(q r)` exchanges the horizons too.
+* `ergo`, `flip_ergo`, `flip_zero`, **`flip_four`**: the equatorial ergosphere is at `2M`; the flip exchanges it
+  with the centre `r = 0`. On the four radii `0, ½, 1, 3/2` (centre, inner horizon, outer horizon, ergosphere) the
+  flip is `k ↦ 3 − k`, the reversal `Fin.rev` of four points.
+* **`loopTr_rev`**: reversing a loop of four links (`k ↦ 3 − k` on its links, each inverted) conjugates its
+  trace: the Wilson loop read backwards. The same reversal of four points.
+
+**The two ergosurfaces** (rh-lean `intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean`:
+`ergo_mirror`, `ergo_touch`, `foldKerr_touch`, for general `M`, `a`; here at these numbers, real statements only).
+
+* `ergoP θ`, `ergoM θ = M ± √(M² − a² cos² θ)`; **`flip_ergoP`**: the flip exchanges them. `ergoP_pole`,
+  `ergoM_pole`: at the poles they are the horizons. `ergoP_equator`, `ergoM_equator`: at the equator they are `2M`
+  and `0`.
+* `cosh_half_log_two_sq`, **`ergo_touch`**: at the imaginary angle `θ = i y`, `y = ½ log (r₊/r₋) = ½ log 2`,
+  `M² − a² cosh² y = 0`: both ergosurfaces are at `r = M`, the fixed point of the flip. The angle is the half-width
+  `½ log q` of a level-`q` window at `q = 2`.
+* **`spin_sq`**: `a²/M² = 4q/(q + 1)²` at `q = 2`: the spin `a/M = 2√q/(q + 1) = 1/cosh(½ log q)` is the
+  contraction factor of the one-scale inequality in `YMGap/WilsonPencil.lean` (`metric_nonneg_iff_contract`).
+* `fold_horizon`, `fold_spin_sq`: for the fold rung `D` (`M = D/4`, `a² = (D − 1)/4`), four times the horizon
+  function is `(2r − 1)(2r − (D − 1))`, the vacuum's polynomial at level `q = D − 1` in the half-unit `2r`, and
+  `a²/M² = 4(D − 1)/D²`. Here `D = 3`, `q = 2`: the prime under three.
+
+## What is not here
+
+* The complex statement that the ergosurfaces coincide at `θ = i y` (it is `ergo_touch` in the rh-lean intake,
+  with `Complex.cos`), the loop and the torus of the 2026-11-16 note, and any test of the flip against a statement
+  of the Riemann hypothesis work.
+* The orbits. No orbital radii are computed here, so "the orbitals flip" is not stated.
+
+* The radii `√2` and `√3` are not half-integers: the reading is exact for the two shells of `12` and for the
+  horizons, and says nothing about the shells of `6` and `24`.
+* No Kerr geometry: the horizon function and the angular velocity are the formulas, with these numbers.
+* That the flip of the picture *is* the reflection of reflection positivity for a physical reason. The two maps
+  have the same form on the lattice of half-integer radii; that is what is proved. The open item G5 of `PLAN.md`
+  (a swap of the chamber from a lattice symmetry) is not closed by this.
+-/
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace YangMills.HorizonFlip
+
+open YM YM.Lattice YM.Cells YM.Slice
+
+/-! ### The Kerr numbers -/
+
+/-- The mass: `2M = r₋ + r₊ = 3/2`. -/
+def mass : ℝ := 3 / 4
+
+/-- The square of the spin parameter: `a² = r₋ r₊`. -/
+def aSq : ℝ := 1 / 2
+
+def rPlus : ℝ := 1
+
+def rMinus : ℝ := 1 / 2
+
+/-- The horizon function `r² − 2Mr + a²`. -/
+def horizon (r : ℝ) : ℝ := r ^ 2 - 2 * mass * r + aSq
+
+/-- The flip `r ↦ 2M − r`. -/
+def flip (r : ℝ) : ℝ := 2 * mass - r
+
+theorem horizon_factor (r : ℝ) : horizon r = (r - rPlus) * (r - rMinus) := by
+  unfold horizon mass aSq rPlus rMinus
+  ring
+
+theorem rPlus_add_rMinus : rPlus + rMinus = 2 * mass := by
+  unfold rPlus rMinus mass
+  norm_num
+
+theorem rPlus_mul_rMinus : rPlus * rMinus = aSq := by
+  unfold rPlus rMinus aSq
+  norm_num
+
+@[simp] theorem flip_flip (r : ℝ) : flip (flip r) = r := by
+  unfold flip
+  ring
+
+/-- The flip sends the outer horizon to the inner one. -/
+theorem flip_rPlus : flip rPlus = rMinus := by
+  unfold flip rPlus rMinus mass
+  norm_num
+
+theorem flip_rMinus : flip rMinus = rPlus := by
+  unfold flip rPlus rMinus mass
+  norm_num
+
+theorem flip_mass : flip mass = mass := by
+  unfold flip
+  ring
+
+theorem add_flip (r : ℝ) : r + flip r = 2 * mass := by
+  unfold flip
+  ring
+
+/-- **The horizon function does not change under the flip.** -/
+theorem horizon_flip (r : ℝ) : horizon (flip r) = horizon r := by
+  unfold horizon flip
+  ring
+
+/-- The angular velocity of the horizon, `a/(r₊² + a²)`. -/
+def omegaH : ℝ := Real.sqrt aSq / (rPlus ^ 2 + aSq)
+
+theorem omegaH_sq : omegaH ^ 2 = 2 / 9 := by
+  unfold omegaH
+  rw [div_pow, Real.sq_sqrt (by unfold aSq; norm_num)]
+  unfold aSq rPlus
+  norm_num
+
+/-- `Ω_H = 2/(3√2)`. -/
+theorem omegaH_mul : omegaH * (3 * Real.sqrt 2) = 2 := by
+  have h : Real.sqrt aSq * Real.sqrt 2 = 1 := by
+    rw [← Real.sqrt_mul (by unfold aSq; norm_num)]
+    unfold aSq
+    norm_num
+  unfold omegaH
+  have hd : rPlus ^ 2 + aSq = 3 / 2 := by
+    unfold rPlus aSq
+    norm_num
+  rw [hd]
+  linear_combination (2 : ℝ) * h
+
+/-! ### The shells of the face-centred cubic lattice -/
+
+/-- The coordinates that a point of norm at most `8` can have. -/
+def range2 : List ℤ := [-2, -1, 0, 1, 2]
+
+/-- The points of the face-centred cubic lattice of norm `N`: integer points with even coordinate sum. The
+nearest neighbours have norm `2`, so the radius is `√(N/2)`. -/
+def shell (N : ℤ) : List (ℤ × ℤ × ℤ) :=
+  (range2.flatMap fun a => range2.flatMap fun b => range2.map fun c => (a, b, c)).filter
+    fun x => (x.1 + x.2.1 + x.2.2) % 2 = 0 ∧ x.1 ^ 2 + x.2.1 ^ 2 + x.2.2 ^ 2 = N
+
+set_option maxRecDepth 100000 in
+/-- **The shells have `12, 6, 24, 12` points** at radii `1, √2, √3, 2`. -/
+theorem shell_counts :
+    (shell 2).length = 12 ∧ (shell 4).length = 6 ∧ (shell 6).length = 24 ∧ (shell 8).length = 12 := by
+  decide
+
+set_option maxRecDepth 100000 in
+/-- The fourth shell is twice the first. -/
+theorem shell_eight_eq_two_mul :
+    ∀ x ∈ shell 8, ∃ v ∈ shell 2, x = (2 * v.1, 2 * v.2.1, 2 * v.2.2) := by
+  decide
+
+set_option maxRecDepth 100000 in
+/-- The first shell is closed under `v ↦ −v`. -/
+theorem shell_two_neg : ∀ v ∈ shell 2, (-v.1, -v.2.1, -v.2.2) ∈ shell 2 := by
+  decide
+
+/-- The first shell, at radius `1 = r₊`, lands on the inner horizon. -/
+theorem flip_one : flip 1 = rMinus := flip_rPlus
+
+/-- The fourth shell, at radius `2`, lands on the inner horizon through the centre. -/
+theorem flip_two : flip 2 = -rMinus := by
+  unfold flip mass rMinus
+  norm_num
+
+/-- The second shell, at radius `√2`, lands at `(3 − 2√2)/2`. -/
+theorem flip_sqrt_two : flip (Real.sqrt 2) = (3 - 2 * Real.sqrt 2) / 2 := by
+  unfold flip mass
+  ring
+
+/-- `3 − 2√2` is the inverse of `3 + 2√2`. -/
+theorem edge : (3 - 2 * Real.sqrt 2) * (3 + 2 * Real.sqrt 2) = 1 := by
+  have h := Real.mul_self_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  linear_combination (-4 : ℝ) * h
+
+/-- The third shell, at radius `√3`, lands at a negative radius. -/
+theorem flip_sqrt_three_neg : flip (Real.sqrt 3) < 0 := by
+  have h : (3 / 2 : ℝ) < Real.sqrt 3 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  unfold flip mass
+  linarith
+
+/-! ### The flip as the submission's reflection through a link -/
+
+section Reflection
+
+variable {n : Side} (C : Cut n)
+
+/-- The reflection keeps the sum, as the flip keeps `2M`. -/
+theorem level_add (t : Per n) : level C t + t = 2 * C.baseLine - (C.kind.shift : Per n) := by
+  unfold level
+  ring
+
+/-- The reflection through a link. -/
+theorem level_link (h : C.kind = Kind.link) (t : Per n) : level C t = 2 * C.baseLine - 1 - t := by
+  unfold level
+  rw [h]
+  simp [Kind.shift]
+
+/-- **With base `2`, the reflection through a link is `t ↦ 3 − t`.** -/
+theorem level_link_base_two (h : C.kind = Kind.link) (hb : C.baseLine = 2) (t : Per n) :
+    level C t = 3 - t := by
+  rw [level_link C h, hb]
+  ring
+
+/-- It sends `1` (the inner horizon, in half-units) to `2` (the outer). -/
+theorem level_one (h : C.kind = Kind.link) (hb : C.baseLine = 2) : level C 1 = 2 := by
+  rw [level_link_base_two C h hb]
+  ring
+
+theorem level_two (h : C.kind = Kind.link) (hb : C.baseLine = 2) : level C 2 = 1 := by
+  rw [level_link_base_two C h hb]
+  ring
+
+/-- **On half-integer radii the flip is the reflection through a link**: both are `k ↦ 3 − k`. -/
+theorem flip_is_level (h : C.kind = Kind.link) (hb : C.baseLine = 2) (k : ℤ) :
+    level C (k : Per n) = ((3 - k : ℤ) : Per n) ∧ 2 * flip ((k : ℝ) / 2) = ((3 - k : ℤ) : ℝ) := by
+  refine ⟨?_, ?_⟩
+  · rw [level_link_base_two C h hb]
+    push_cast
+    ring
+  · unfold flip mass
+    push_cast
+    ring
+
+end Reflection
+
+/-! ### The Wilson pencil at the prime two -/
+
+/-- **Twice the horizon function is the Hecke pencil at `q = 2` with the vacuum's eigenvalue `3 = q + 1`**:
+`1 − 3r + 2r²`, the D4 Wilson temporal transfer at zero mass. -/
+theorem two_mul_horizon (r : ℝ) : 2 * horizon r = 1 - (2 + 1) * r + 2 * r ^ 2 := by
+  unfold horizon mass aSq
+  ring
+
+/-- The vacuum's pencil `(1 − z)(1 − qz)` at `q = 2`: the horizons are its roots `1` and `1/q`. -/
+theorem two_mul_horizon_factor (r : ℝ) : 2 * horizon r = (1 - r) * (1 - 2 * r) := by
+  unfold horizon mass aSq
+  ring
+
+/-- It is the thesis's Wilson temporal transfer `−z(μ + 3) + 2z² + 1` at `μ = 0`. -/
+theorem two_mul_horizon_wilson (r : ℝ) : 2 * horizon r = -(r * ((0 : ℝ) + 3)) + 2 * r ^ 2 + 1 := by
+  unfold horizon mass aSq
+  ring
+
+/-- The metric of the vacuum's pencil at `q = 2` is indefinite: determinant `−1/4`. -/
+theorem vacuum_metric_two : (YangMills.WilsonPencil.M (2 + 1) 2).det = -1 / 4 := by
+  rw [YangMills.WilsonPencil.vacuum_metric]
+  norm_num
+
+/-- The inversion `r ↦ a²/r` exchanges the horizons as well. -/
+theorem inv_rPlus : aSq / rPlus = rMinus := by
+  unfold aSq rPlus rMinus
+  norm_num
+
+theorem inv_rMinus : aSq / rMinus = rPlus := by
+  unfold aSq rPlus rMinus
+  norm_num
+
+/-! ### The ergosphere and the four radii -/
+
+/-- The equatorial radius of the ergosphere, `2M`. -/
+def ergo : ℝ := 2 * mass
+
+/-- The flip sends the ergosphere to the centre. -/
+theorem flip_ergo : flip ergo = 0 := by
+  unfold flip ergo
+  ring
+
+theorem flip_zero : flip 0 = ergo := by
+  unfold flip ergo
+  ring
+
+/-- **On the four radii `0, ½, 1, 3/2` (centre, inner horizon, outer horizon, ergosphere) the flip is the
+reversal of four points.** -/
+theorem flip_four (k : Fin 4) : flip ((k : ℝ) / 2) = ((Fin.rev k : ℕ) : ℝ) / 2 := by
+  unfold flip mass
+  fin_cases k <;> norm_num [Fin.rev]
+
+theorem four_radii : ((0 : Fin 4) : ℝ) / 2 = 0 ∧ ((1 : Fin 4) : ℝ) / 2 = rMinus ∧
+    ((2 : Fin 4) : ℝ) / 2 = rPlus ∧ ((3 : Fin 4) : ℝ) / 2 = ergo := by
+  unfold rMinus rPlus ergo mass
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+/-! ### The Wilson loop read backwards -/
+
+open YangMills.PlaquetteLetter in
+/-- **Reversing a loop of four links conjugates its trace.** The reversed loop visits the links in the order
+`k ↦ 3 − k`, each inverted: the same reversal of four points as the flip. -/
+theorem loopTr_rev (G : Gauge) {ι : Type*} (l₁ l₂ l₃ l₄ : ι) (Y : ι → G.El) :
+    loopTr G l₄ l₃ l₂ l₁ Y = (starRingEnd ℂ) (loopTr G l₁ l₂ l₃ l₄ Y) := by
+  unfold loopTr
+  have h : Y l₄ * Y l₃ * (Y l₂)⁻¹ * (Y l₁)⁻¹ = (Y l₁ * Y l₂ * (Y l₃)⁻¹ * (Y l₄)⁻¹)⁻¹ := by group
+  rw [h, Gauge.mat_inv, Matrix.star_eq_conjTranspose, Matrix.trace_conjTranspose]
+  rfl
+
+/-! ### The two ergosurfaces -/
+
+/-- The outer ergosurface at polar angle `θ`. -/
+def ergoP (θ : ℝ) : ℝ := mass + Real.sqrt (mass ^ 2 - aSq * Real.cos θ ^ 2)
+
+/-- The inner ergosurface at polar angle `θ`. -/
+def ergoM (θ : ℝ) : ℝ := mass - Real.sqrt (mass ^ 2 - aSq * Real.cos θ ^ 2)
+
+/-- **The flip exchanges the two ergosurfaces**, as it exchanges the horizons. -/
+theorem flip_ergoP (θ : ℝ) : flip (ergoP θ) = ergoM θ := by
+  unfold flip ergoP ergoM
+  ring
+
+theorem flip_ergoM (θ : ℝ) : flip (ergoM θ) = ergoP θ := by
+  unfold flip ergoP ergoM
+  ring
+
+private lemma sqrt_pole : Real.sqrt (mass ^ 2 - aSq * Real.cos 0 ^ 2) = 1 / 4 := by
+  rw [Real.cos_zero, show mass ^ 2 - aSq * 1 ^ 2 = (1 / 4 : ℝ) ^ 2 by unfold mass aSq; norm_num]
+  exact Real.sqrt_sq (by norm_num)
+
+/-- At the poles the ergosurfaces are the horizons. -/
+theorem ergoP_pole : ergoP 0 = rPlus := by
+  unfold ergoP
+  rw [sqrt_pole]
+  unfold mass rPlus
+  norm_num
+
+theorem ergoM_pole : ergoM 0 = rMinus := by
+  unfold ergoM
+  rw [sqrt_pole]
+  unfold mass rMinus
+  norm_num
+
+private lemma sqrt_equator : Real.sqrt (mass ^ 2 - aSq * Real.cos (Real.pi / 2) ^ 2) = mass := by
+  rw [Real.cos_pi_div_two, show mass ^ 2 - aSq * (0 : ℝ) ^ 2 = mass ^ 2 by ring]
+  exact Real.sqrt_sq (by unfold mass; norm_num)
+
+/-- At the equator the outer ergosurface is at `2M` and the inner at the centre. -/
+theorem ergoP_equator : ergoP (Real.pi / 2) = ergo := by
+  unfold ergoP ergo
+  rw [sqrt_equator]
+  ring
+
+theorem ergoM_equator : ergoM (Real.pi / 2) = 0 := by
+  unfold ergoM
+  rw [sqrt_equator]
+  ring
+
+/-- `cosh² (½ log 2) = 9/8`. -/
+theorem cosh_half_log_two_sq : Real.cosh (Real.log 2 / 2) ^ 2 = 9 / 8 := by
+  have h2 := Real.cosh_two_mul (Real.log 2 / 2)
+  rw [show 2 * (Real.log 2 / 2) = Real.log 2 by ring, Real.cosh_eq, Real.exp_neg,
+    Real.exp_log (by norm_num : (0 : ℝ) < 2)] at h2
+  have hs := Real.cosh_sq (Real.log 2 / 2)
+  norm_num at h2
+  linarith
+
+/-- **The ergosurfaces touch at the imaginary angle `i · ½ log (r₊/r₋)`**: there `M² − a² cosh² y = 0`, so both
+are at `r = M`, the fixed point of the flip. Here `r₊/r₋ = 2` and the angle is `½ log 2`. -/
+theorem ergo_touch : mass ^ 2 - aSq * Real.cosh (Real.log (rPlus / rMinus) / 2) ^ 2 = 0 := by
+  rw [show rPlus / rMinus = 2 by unfold rPlus rMinus; norm_num, cosh_half_log_two_sq]
+  unfold mass aSq
+  norm_num
+
+/-- **The spin is the contraction factor of the one-scale inequality at `q = 2`**: `a²/M² = 4q/(q + 1)²`. -/
+theorem spin_sq : aSq / mass ^ 2 = 4 * 2 / (2 + 1) ^ 2 := by
+  unfold aSq mass
+  norm_num
+
+/-- For the fold rung `D` (`M = D/4`, `a² = (D − 1)/4`), four times the horizon function is the vacuum's
+polynomial at level `D − 1` in the half-unit `2r`. -/
+theorem fold_horizon (D r : ℝ) :
+    4 * (r ^ 2 - 2 * (D / 4) * r + (D - 1) / 4) = (2 * r - 1) * (2 * r - (D - 1)) := by
+  ring
+
+/-- For the fold rung `D`, `a²/M² = 4(D − 1)/D²`: the square of `2√q/(q + 1)` at `q = D − 1`. -/
+theorem fold_spin_sq {D : ℝ} (hD : D ≠ 0) : (D - 1) / 4 / (D / 4) ^ 2 = 4 * (D - 1) / D ^ 2 := by
+  field_simp
+
+/-- The numbers of this file are the fold rung `D = 3`. -/
+theorem rung_three : mass = (3 : ℝ) / 4 ∧ aSq = ((3 : ℝ) - 1) / 4 := by
+  unfold mass aSq
+  norm_num
+
+end YangMills.HorizonFlip

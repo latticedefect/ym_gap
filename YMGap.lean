@@ -88,3 +88,5 @@ import YMGap.PlaquetteCell
 import YMGap.NormTwo
 import YMGap.PlaquetteLetter
 import YMGap.UnitaryCommutant
+import YMGap.SpecialUnitary
+import YMGap.HorizonFlip

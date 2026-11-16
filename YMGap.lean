@@ -80,3 +80,4 @@ import YMGap.TwoPlaces
 import YMGap.WilsonSelection
 import YMGap.RectangleSpans
 import YMGap.ZeroMomentumGap
+import YMGap.SliceGaussLaw

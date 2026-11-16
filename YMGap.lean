@@ -87,3 +87,4 @@ import YMGap.LatticeLetter
 import YMGap.PlaquetteCell
 import YMGap.NormTwo
 import YMGap.PlaquetteLetter
+import YMGap.UnitaryCommutant

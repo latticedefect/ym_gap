@@ -1,0 +1,57 @@
+--- /Users/tomblackburn/Developer/rh-lean/intake/raw/thesis_rh/lean_rh_final/RHClose/BesselGamma.lean	2026-10-25 16:13:47
++++ RHClose/BesselGamma.lean	2026-11-15 19:02:08
+@@ -98,7 +98,8 @@
+   have h : ∀ θ, sin θ ^ (2 * k) * cos θ ^ 2 = sin θ ^ (2 * k) - sin θ ^ (2 * (k + 1)) := fun θ => by
+     rw [cos_sq', mul_sub, mul_one, show 2 * (k + 1) = 2 * k + 2 by ring, pow_add]
+   simp_rw [h]
+-  rw [intervalIntegral.integral_sub ((continuous_sin.pow _).intervalIntegrable _ _)
++  rw [intervalIntegral.integral_sub (f := fun θ : ℝ => sin θ ^ (2 * k)) (g := fun θ : ℝ => sin θ ^ (2 * (k + 1)))
++    ((continuous_sin.pow _).intervalIntegrable _ _)
+     ((continuous_sin.pow _).intervalIntegrable _ _), integral_sin_pow_even, integral_sin_pow_even,
+     prod_range_succ, wallis_prod, Nat.factorial_succ k]
+   push_cast
+@@ -126,7 +127,7 @@
+       exact mul_le_one₀ (pow_le_one₀ (by positivity) (sin_sq_le_one θ)) (by positivity)
+         (cos_sq_le_one θ)
+     · exact Eventually.of_forall (fun θ _ => (Real.hasSum_cosh c).summable)
+-    · exact intervalIntegral.intervalIntegrable_const
++    · exact intervalIntegrable_const
+     · refine Eventually.of_forall (fun θ _ => ?_)
+       exact (Real.hasSum_cos (c * sin θ)).mul_right (cos θ ^ 2)
+   have hterm : ∀ n : ℕ, ∫ θ in (0 : ℝ)..π,
+@@ -227,12 +228,15 @@
+   rw [Finset.sum_range_one, pow_zero, Nat.factorial_zero, Nat.cast_one, div_one] at h1
+   have h3 : HasSum (fun n : ℕ => a * ((-a) ^ n / (((n + 1)! : ℝ) * t ^ (n + 1))))
+       (1 - Real.exp (-(a / t))) := by
+-    convert h1.neg using 1
+-    · ext n
++    have hfun : (fun n : ℕ => a * ((-a) ^ n / (((n + 1)! : ℝ) * t ^ (n + 1)))) =
++        fun n : ℕ => -((-(a / t)) ^ (n + 1) / ((n + 1)! : ℝ)) := by
++      funext n
++      have ht' : t ≠ 0 := ht.ne'
+       rw [show (-(a / t)) ^ (n + 1) = (-a) ^ n * (-a) / t ^ (n + 1) by
+         rw [← pow_succ, ← div_pow, neg_div]]
+-      field_simp
+-    · ring
++      first | (field_simp; ring) | field_simp
++    rw [hfun, show (1 - Real.exp (-(a / t))) = -(Real.exp (-(a / t)) - 1) by ring]
++    exact h1.neg
+   exact h3.tsum_eq
+ 
+ /-! ## The Bessel-type integral relative to Gamma -/
+@@ -241,12 +245,11 @@
+     HasDerivAt (fun v : ℝ => -(c + v) ^ (1 - σ) / (σ - 1)) ((c + x) ^ (-σ)) x := by
+   have hx1 : 0 < c + x := by linarith
+   have h := ((hasDerivAt_id x).const_add c).rpow_const (p := 1 - σ) (Or.inl hx1.ne')
+-  convert (h.neg.div_const (σ - 1)) using 1
+-  rw [show 1 - σ - 1 = -σ by ring]
++  refine (h.neg.div_const (σ - 1)).congr_deriv ?_
+   have : σ - 1 ≠ 0 := by linarith
+   simp only [id]
+-  field_simp
+-  ring
++  rw [show 1 - σ - 1 = -σ by ring]
++  first | (field_simp; ring) | field_simp
+ 
+ theorem tendsto_add_rpow {σ : ℝ} (hσ : 1 < σ) (c : ℝ) :
+     Tendsto (fun v : ℝ => -(c + v) ^ (1 - σ) / (σ - 1)) atTop (nhds 0) := by

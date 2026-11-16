@@ -1,0 +1,44 @@
+--- /Users/tomblackburn/Developer/rh-lean/intake/raw/thesis_rh/lean_rh_final/RHClose/GammaHalfStep.lean	2026-10-25 16:13:47
++++ RHClose/GammaHalfStep.lean	2026-11-15 19:02:54
+@@ -154,7 +154,7 @@
+   have hre : IntervalIntegrable (fun x : ℝ =>
+       ((x : ℂ) ^ ((b : ℂ) - 1) * (1 - (x : ℂ)) ^ ((1 / 2 : ℂ) - 1)).re) MeasureTheory.volume 0 1 := by
+     rw [intervalIntegrable_iff] at hc ⊢
+-    simpa using hc.re
++    exact hc.re
+   refine hre.congr (fun x hx => ?_)
+   rw [Set.uIoc_of_le zero_le_one] at hx
+   have hx0 : 0 ≤ x := hx.1.le
+@@ -204,10 +204,9 @@
+ 
+ theorem hasDerivAt_phi {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) : HasDerivAt phi (phi' x) x := by
+   have h1 : HasDerivAt (fun y => Real.sqrt (1 - y)) (-(1 / (2 * Real.sqrt (1 - x)))) x := by
+-    have := (Real.hasDerivAt_sqrt (by linarith [hx.2] : (1 - x) ≠ 0)).comp x
+-      ((hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x))
+-    convert this using 1
+-    simp
++    have hsub : HasDerivAt (fun y : ℝ => 1 - y) (-1) x := (hasDerivAt_id' x).const_sub 1
++    have := (Real.hasDerivAt_sqrt (by linarith [hx.2] : (1 - x) ≠ 0)).comp x hsub
++    exact this.congr_deriv (by ring)
+   have h2 : HasDerivAt (fun y => 1 + Real.sqrt y) (1 / (2 * Real.sqrt x)) x := by
+     have := (Real.hasDerivAt_sqrt hx.1.ne').const_add 1
+     simpa using this
+@@ -280,8 +279,7 @@
+     have hc : HasDerivAt (fun y : ℝ => (y : ℂ) ^ ν) (ν * (x : ℂ) ^ (ν - 1)) x :=
+       (Complex.hasStrictDerivAt_cpow_const (Complex.ofReal_mem_slitPlane.mpr hx.1)).hasDerivAt.comp_ofReal
+     have hp : HasDerivAt (fun y : ℝ => (phi y : ℂ)) (phi' x : ℂ) x := (hasDerivAt_phi hx).ofReal_comp
+-    convert hc.mul hp using 1
+-    rw [hF'def]; ring
++    exact (hc.mul hp).congr_deriv (by simp only [hF'def]; ring)
+   -- integrability of the two parts
+   have hmeas1 : MeasureTheory.AEStronglyMeasurable (fun x : ℝ => (x : ℂ) ^ (ν - 1) * (phi x : ℂ))
+       (MeasureTheory.volume.restrict (Ι (0 : ℝ) 1)) := by
+@@ -290,7 +288,7 @@
+       (Complex.continuous_ofReal.comp phi_continuous).measurable
+   have hint1 : IntervalIntegrable (fun x : ℝ => (x : ℂ) ^ (ν - 1) * (phi x : ℂ))
+       MeasureTheory.volume 0 1 := by
+-    refine (intervalIntegral.intervalIntegrable_const (c := (1 : ℝ))).mono_fun' hmeas1 ?_
++    refine (intervalIntegrable_const (c := (1 : ℝ))).mono_fun' hmeas1 ?_
+     refine (MeasureTheory.ae_restrict_iff' measurableSet_uIoc).mpr (Filter.Eventually.of_forall ?_)
+     intro x hx
+     rw [Set.uIoc_of_le zero_le_one] at hx

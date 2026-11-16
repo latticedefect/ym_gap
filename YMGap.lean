@@ -49,6 +49,7 @@ import YMGap.PlaquetteActivity
 import YMGap.PlaquetteWeightClustering
 import YMGap.LadderGap
 import YMGap.ReferenceLevel
+import YMGap.LevelLatticeTransfer
 import YMGap.SecondDifference
 import YMGap.CenterSymmetry
 import YMGap.KreinSquares
@@ -58,3 +59,7 @@ import YMGap.TraceConcentration
 import YMGap.KreinPencil
 import YMGap.ReplicaArea
 import YMGap.WilsonPencil
+import YMGap.HeckeStep
+import YMGap.HalfBlock
+import YMGap.HalfBlockKernel
+import YMGap.WilsonBessel

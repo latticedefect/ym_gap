@@ -64,6 +64,11 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/KreinPencil.lean` | the thesis's pencil form for the transfer step, `pencil V ℓ w u = w²‖u‖² − ‖e^{−ℓH}u‖²` (the Brandt tower's `pen ℓ u u = 4ℓ‖u‖² − ‖T_ℓ u‖²`, with the vacuum for the photon and `ContractsAt` for Ramanujan at `ℓ`): `ContractsAt` is `pencil ≥ 0` off the vacuum, is pole-paid positivity for every vector (`contractsAt_iff_pencil_paid`), and is "no negative-definite plane", Krein index one (`contractsAt_iff_no_negPlane`); for a swap (a unitary involution commuting with the transfer step and fixing the vacuum, a hypothesis) the odd sector has no ghost and the statement splits by sector (`Swap.pencil_odd_nonneg`, `Swap.contractsAt_iff_even_odd`); for two copies, `ContractsAt` is contraction of the Gram determinant of every pair of vectors, with nothing subtracted (`contractsAt_iff_area`); the terminal from either form (`jointExistenceWithGap_of_kreinIndexOne`, `jointExistenceWithGap_of_areaContraction`); no `sorry` |
 | `YMGap/ReplicaArea.lean` | **the area statement on two copies of Wilson's law**: `LatticeAreaContraction C f s κ` (for two finite combinations `F`, `G` of smeared words, `Re⟨F;F⟩_s · Re⟨G;G⟩_s − |⟨F;G⟩_s|² ≤ κ (Re⟨F;F⟩₀ · Re⟨G;G⟩₀ − |⟨F;G⟩₀|²) + ε` eventually along the family: the antisymmetrised reflected pair on two independent copies, as products of single-copy pairs; no expectation value); it follows from the one-scale inequality of the limit (`latticeAreaContraction_of_contractsAt`) and gives it back (`contractsAt_of_latticeArea`, with the empty word, whose vector is the vacuum, for `G`); `ConstructedLatticeArea ↔ ConstructedBlockContraction`; **`jointExistenceWithGap_of_latticeArea`**; no `sorry` |
 | `YMGap/WilsonPencil.lean` | the thesis's Wilson pencil at any `q`, Mathlib only: companion transfer `T` and metric `M` of `1 − λz + qz²` with `Tᵀ M T = q M`, `det M = (4q − λ²)/4`; positive exactly in the Ramanujan range; at the vacuum's eigenvalue `λ = q + 1` it is `−(q − 1)²/4` (`vacuum_metric`); `metric_nonneg_iff_contract`: positive metric is contraction by `2√q/(q + 1)`; `second_difference_eq`: the gap form is the vacuum's pencil; no `sorry` |
+| `YMGap/HeckeStep.lean` | the thesis's identification of the gauge theory with the Hecke operator `T_q` (Ch9 §9.1), stated for the transfer step: `IsHeckeStep V ℓ q` (`(q+1) e^{−ℓH}` has norm at most `2√q` off the vacuum), which is `ContractsAt` with `w = 2√q/(q+1)` (`isHeckeStep_iff_contractsAt`); `isHeckeStep_of_intertwiner` (domination through a linear map; as an existence statement it is equivalent to its conclusion); **`hecke_plaquette_gap`**: at `|β| ≤ heckeCoupling q` (`0.0034` at `q = 3`) the transfer operator of the infinite-volume limit of the plaquette action has norm at most `2√q/(q+1)` in every channel; **`exists_isHeckeStep_iff`**: being a Hecke step at `q` at some time is exactly having a gap, for every `q` (the prime fixes the unit of time); `ConstructedHeckeStep q` (open) and `jointExistenceWithGap_of_heckeStep`, with the gap `log((q+1)/(2√q))/ℓ` (`0.144/ℓ` at `q = 3`); no `sorry` |
+| `YMGap/HalfBlock.lean` | the half-step of a block on `ℤ⁴` read as integer quaternions, Mathlib only: multiplication by `α` scales squared lengths by its norm (`normSq_mul`); `ᾱ(αx) = N(α)x`, so the scalar block `q·ℤ⁴` of the submission is two half-steps (`conj_mul_mul`); `8(q+1) = 32, 48, 64` quaternions of norm `3, 5, 7` (`count_three`, `count_five`, `count_seven`), that is `q + 1` half-step sublattices, the degree of `T_q`; no `sorry` |
+| `YMGap/HalfBlockKernel.lean` | a half-step block map for gauge fields on `ℤ⁴`, Mathlib only: the coarse link is the transport along a staircase from `αy` by `αe_μ` (`halfBlock`); it commutes with gauge transformations (`halfBlock_gauge`); two half-steps, `α` then its conjugate, give links from `qy` to `q(y + e_μ)` (`two_halfBlocks`), which differ from the straight link of the submission by a closed loop (`two_halfBlocks_loop`); no measure, no noise, no periodic lattice; no `sorry` |
+| `RHClose/GammaHalfStep.lean`, `BesselGamma.lean`, `BudgetQuadratic.lean`, `BudgetZeroFree.lean` | rh-lean's half-step chain, copied from `rh-lean/intake/raw/thesis_rh/lean_rh_final/RHClose/` (written at Lean 4.28): the first two adapted to this pin (`*.pin.diff`, 44 and 57 lines), the other two byte-identical. `B(ν)B(ν+½)ν = π`, `|B(ν+½)/B(ν) − 1| ≤ 2/Re ν`, `J(a,ν) = a^{−ν}Γ(ν)(1 − a²E)` with `|E| ≤ 1/(Re ν − 1)`, and `sum_J_ne_zero`. Not in `lakefile.toml` |
+| `YMGap/WilsonBessel.lean` | the half-step for the coefficients of the Wilson weight, Mathlib only: `besselI n x = Σ_k (x/2)^{2k+n}/(k!(k+n)!)`; `besselI_succ_le`: `I_{n+1}(x) ≤ x/(2(n+1)) I_n(x)`; `besselI_le`; `besselI_two_le_hecke`: `I_2 ≤ (√3/2) I_1` for `0 ≤ x ≤ 2√3`. One link, large order against the coupling; no `sorry` |
 | `YMGap/PlaquetteActivity.lean` | the cluster induction for any plaquette activity (`PlaqActivity`: for each plaquette a measurable function of its four links with values in `[1, bound]`): `PlaqActivity.cluster_bound`, with `bound² − 1` in place of `e^{4|β|} − 1`; no `sorry` |
 | `YMGap/PlaquetteWeightClustering.lean` | **exponential clustering in time for any plaquette weight**: for a measurable weight `w` of the plaquette holonomy with `0 < lower ≤ w ≤ upper`, under the law with density `∝ Π_p w`, `‖⟨AB⟩ − ⟨A⟩⟨B⟩‖ ≤ 2‖A‖‖B‖ (63((upper/lower)² − 1))ᵐ (1 + 1/21)^{6|X|}` (`PlaquetteWeight.time_clustering`); the Wilson weight as an instance, giving back the bound of `time_clustering` (`time_clustering_of_activity`); no `sorry` |
 | `YMGap/ReferenceLevel.lean` | **the open statement on the reference level of their renormalisation group**: their library has an exact blocking kernel and a history of levels (`YM/RG/Block.lean`, `History.lean`), returned by their final theorem as `C.Makes`; `History.levelLaw N p m` is the law of the level-`m` field, a probability measure, the Wilson law at the top level, and one step down is the image under the kernel; `exists_blocked`: every reference-level expectation is a Wilson expectation of a blocked observable with the same bound; `reference_weak`: the reference coupling is large; `ReferenceGap` (open) and `ReferenceBridge` (not done) with `jointExistenceWithGap_of_reference : ReferenceGap → ReferenceBridge → JointExistenceWithGap` |
@@ -970,6 +975,121 @@ The reference level (2026-11-15, `ReferenceLevel.lean`).
   `many_connected_split` itself (the bulk factor as a sum over partitions into groups, and the size of the parts
   of the normalised polymer sum), the polymer term, the mean over the level field. `ConditionalDecay` is still
   open. Checked: single file, no build, no errors, no warnings, standard axioms.
+- **Their bounds on the marked logarithm (Tom: "can you look please for things to help us", "Yes, read them").**
+  Correction: the truncated correlations of their polymer sum are not new work for the combinatorics or the
+  weights. `YM/Extra/MULTISOURCE_BOUNDS` (23 files, 4,200 lines; read: every header and the statements of
+  `LogTerms.estimates`, `Layers.logs`, `Scheme.raw_cost`, the definitions `Rooted`, `Ac.Hit`, `Pool`; proofs not
+  read) has the Ursell tree estimate (`Ursell.tree_estimate`) and estimates for the terms of the marked logarithm,
+  exported as rooted budgets: for each marker, the sum over the terms carrying it of
+  `exp(a · coverNumber B (support)) · weight` is bounded. `LogTerms.estimates`: a rooted budget at exponent
+  `a + 2` and a hit budget with `8 (2B + 1)⁴ γ ≤ 1` for the input terms give a rooted budget at exponent `a` for
+  the terms of the logarithm. Proved here: **`YM.Extra.Multi.Rooted.term_le_of_separation`**: each term of a
+  rooted budget is at most the budget times `exp(−a (dist − 2M)/(4M + 2))` for two sites of its support. By their
+  own headers the folder proves no logarithm identity and does not claim that the data of the
+  renormalisation-group map satisfy its hypotheses. Still needed for the polymer term: that identity for their
+  polymer sum (`AnalyticNext/CONNECTED_LOG_IDENTITY`, unread), the input budgets for the actual activities with
+  insertions, and that a joining term has both clusters in its support. Other folders found and unread:
+  `MultiNext/VACUUM_STABILITY`, `AnalyticNext/CONNECTED_ACTIVITY_BOUNDS`, `Primitives/CONNECTED_GAUSSIAN_CUMULANTS`,
+  `AnalyticBridge/NONFLAT_COVARIANCE_LOCALITY`, `SectorNext/RECONNECTED_LOCALITY`, `TimeKernel/`, `Trace/`,
+  `Pressure/`. Checked: single file, no build, no errors, no warnings, standard axioms.
+- **The logarithm identity (Tom: "Yes, find the identity").** Found, for a hard-core gas with real weights:
+  `price_log` in `YM/Push/ABSOLUTE_SUMS/Log.lean` (31 files in that folder: `Gas`, `Clusters`, `Coef`, `Ursell`,
+  `Forest`, `FiniteLog`, `Log`, …): under the criterion `Ready X B ‖w‖ a γ δ q`,
+  `Real.log (total R w) = logSum R w`, with `total` the sum over finite compatible families and `logSum` the
+  cluster series with Ursell coefficients, and budgets for both. `AnalyticNext/CONNECTED_LOG_IDENTITY`
+  (`Exponential.mayer`, `Exponential.exponential`, `Covered.unforce`, `Covered.exclusion`) has the exponential
+  side and the gas with forced polymers: full sum `= exp (logSum of the unforced gas) ·` (residual sum over the
+  forced families). Read: headers and these statements; proofs not read. Not found in what was read: the identity
+  for the marked polymer sum `gasPoly` at a fixed field (weights in the marker polynomials). Two obstacles are
+  recorded in the docstring of `YangMills.ConditionalDecay`: the proved identity is for unmarked real weights, and
+  at a field with large-field flags the polymer sum is a covered sum whose logarithm their library does not claim
+  to be the cluster series. No Lean was added for this item.
+- **The marked identity, tried (Tom: "okay try it").** Not obtained for the polymer sum. Their real identity
+  (`price_log`) is proved through an ordinary differential equation on a real interval (`FiniteLog.lean`) and has
+  no version over a general commutative ring, so marker-polynomial weights cannot be substituted into it; the
+  marked identity needs their cluster series differentiated term by term in real parameters, with the budgets
+  uniform near the base point. Not done. Proved instead, exact, for the bulk factor: `pass_lit_eq_prod` and
+  **`bulkPoly_eq_prod`**: `bulkPoly = ∏ over groups T of (1 + send T (bulk part of the pulse of T))`, from their
+  `pass_sum_send` (`Next/MULTISOURCE/Formal.lean`, which also has `pass_map` and `append_pass`). This is the
+  partition form of the bulk factor that the bulk term needed. Checked: single file, no build, no errors, no
+  warnings, standard axioms.
+- **The joined part of the bulk factor (Tom: "Yes, bound it").** Restriction to the sub-modes of a group is
+  multiplicative on their marker polynomials (`cutTo_mul`, with `cutTo_one`, `cutTo_add`, `cutTo_send`,
+  `cutTo_prod`). **`bulkPoly_joined`**: for disjoint `a`, `b`,
+  `bulkPoly − cutTo a bulkPoly · cutTo b bulkPoly = cutTo a bulkPoly · cutTo b bulkPoly · (joinProd a b − 1)`,
+  with `joinProd a b` the product over the groups of insertions lying inside neither `a` nor `b` of
+  `1 + send T (bulk part of the pulse of T)`. So the first factor of the bulk term of `many_connected_split` is
+  the unjoined part times a factor every term of which contains the bulk pulse of a group inside neither cluster;
+  for a group joining a point of `a` to a point of `b`, `FareRolling.bulk_pulse_le` bounds that pulse by
+  `exp(−2 (dist − 2B)/(4B + 2))` times prices. Exact identity; the numerical inequality (a norm on the marker
+  polynomials, the sizes of the other factors and of the normalised polymer sum) is not written, so the bulk term
+  is still not bounded as a number. Checked: single file, no build, no errors, no warnings, standard axioms.
+- **The bulk term, bounded (Tom: "Yes, the inequality").** `markSize P` is the sum of the norms of the parts of a
+  marker polynomial (their `Poly.price` with unit weights; submultiplicative by their `Poly.multiplication`).
+  `markSize_prod_sub_one_le`: a product of factors `1 + send x c`, minus one, has size at most `∏ (1 + κ) − 1`
+  when `‖c‖ ≤ κ`. **`bulk_term_le`**: for disjoint `a`, `b` and any bounds `κ T` on the bulk parts of the pulses
+  of the groups `T` inside neither `a` nor `b`,
+  `‖bulk term‖ ≤ markSize (cutTo a bulkPoly) · markSize (cutTo b bulkPoly) · markSize (gasUnit) · (∏_T (1 + κ T) − 1)`.
+  With `FareRolling.bulk_pulse_le` the `κ T` of a group joining a point of `a` to a point of `b` is
+  `exp(−2 (dist − 2B)/(4B + 2))` times prices. What it does not give: the three sizes are not bounded (they need
+  their bounds on the unjoined pulses and on the polymer sum), and the product runs over every group inside
+  neither cluster, including groups that contain insertions outside `a ∪ b`; when the census has only the
+  insertions of `a ∪ b` these are exactly the joining groups. The polymer term and the mean over the level field
+  are untouched; `ConditionalDecay` is still open. Checked: single file, no build, no errors, no warnings,
+  standard axioms.
+- **The decay statements restated on the level lattice (Tom: "Restate on the lattice").** Their descent takes
+  insertion points that are embeddings of sites of the level where it stops; `ProjectedDecay` and
+  `ConditionalDecay` asked for every site of the finest lattice. `YangMills.OnLevel C p j k x`: the site `x` of
+  the lattice at cutoff `j + k` is reached from a level-`j` site by the embeddings of the steps (the hypothesis of
+  their `rolling`, as a predicate). `ProjectedDecayOn`, `ConditionalDecayOn`: the two statements for insertions
+  on the lattice of level `j`, at every level from some `j₀` on, with a constant independent of the level (the
+  level lattices together are needed to reach all continuum points). `connected_moment_eq_descent` (exact, any
+  sites), `ClustersOnLevels`, **`clustersOnLevels_of_descent`**: the two restated statements give uniform
+  clustering for insertions on the level lattices. **Not done, and it is a real gap:** from `ClustersOnLevels` to
+  the terminal. The proved transfer to the continuum (`hierarchy_timeClusters`) takes
+  `WilsonFamily.ClustersUniformly` and uses it at the lattice points just below arbitrary continuum points
+  (`mesh_step`), which are not on a level lattice; it has to be proved again with approximants on the level
+  lattices and the continuity of the limit correlations (their `smooth_read`), unchecked. So the route to the
+  terminal still goes through the old statements; the restated ones are what the work with their descent can
+  reach. Checked: single file, no build, no errors, no warnings, standard axioms.
+- **Can the continuum transfer run on level-lattice points? (Tom: "Yes, check the transfer").** Yes, by reading;
+  not written in Lean. Read: `mesh_step` (`ConstructedTransfer.lean`), their `Meshes` and `VolumePoints`
+  (`YM/Extraction/Limits.lean`), `embed` (`YM/Lattice/Subdivision.lean`). (1) The embedding of a coarse site is
+  `wrap (count • lift x)`: the same physical point, so a level-`j` lattice point is an on-level site at every
+  finer cutoff. (2) `Meshes.onK` is uniform over all lattice tuples with configuration in a compact set of
+  tie-free configurations, not only the floor points `mesh_step` uses, so the cutoff limit can be taken at a fixed
+  on-level configuration. (3) Volume limit by `VolumePoints` at a fixed level; the order level, period, cutoff
+  matches the quantifiers of `ClustersOnLevels`. (4) Density of the level lattices, the level-independent
+  constant, and continuity of the limit correlations (`Meshes.continuous`, `smooth_read`) extend the bound to all
+  configurations. To do: the rerun of `mesh_step` and `hierarchy_timeClusters` with on-level configurations and
+  the density step. Not read: the second half of `ConstructedTransfer.lean` (lines 262–470).
+- **The rerun, first part (Tom: "Yes, rerun it").** New file `YMGap/LevelLatticeTransfer.lean` (174 lines, imports
+  `ConstructedTransfer.lean`; added to the root `YMGap.lean`). `tendsto_grid_of`, and
+  **`mesh_step_of_approximants`**: the mesh step of the continuum transfer for any sequences of lattice points
+  converging to the continuum points, with the lattice bound asked only along those sequences. Its proof is
+  `mesh_step`'s with the floor points replaced by the given sequences (the helper lemmas `tendsto_place`,
+  `tendsto_place_sub` and their `YM.Extraction.Order.evaluated` were already for arbitrary sequences). Checked
+  alone with `lake env lean` (no errors, no warnings, standard axioms); no build. Not done, the rest of the rerun:
+  (a) the approximants on a level lattice and that they are `OnLevel` (needs the composition of their embeddings);
+  (b) the volume limit at a fixed level; (c) density of the level lattices and continuity of the limit
+  correlations; (d) the terminal from `ClustersOnLevels`.
+- **The trace route's open input, read at its source (Tom: "look at the trace route in PLAN.md").** Read:
+  `PLAN.md` §1; `TraceDoubling.lean` (header and statements); the O(3) paper's `trace.tex` lines 1–109
+  (Proposition "A uniform reference-box test" and its proof) and the statement of Proposition "Preliminary mixing
+  and rectangular doubling" in `preliminary.tex`. In two dimensions the input `Δ ≤ 2⁻¹⁰` at a fixed physical box
+  (T8 of the plan) is proved from two separate things. (i) A preliminary estimate that needs no renormalisation:
+  at every bond strength `b ≥ b₀`, local mixing and rectangular doubling hold on every torus of side at least
+  `C X(b)`, `X(b) = C exp((4π − η) b)`. The true correlation length is of order `exp(2π b)`, so this asks for a
+  length with exponent anything below twice the true one. (ii) The exact renormalisation: the partition functions
+  at cutoffs `N ≥ K`, run to the same terminal rectangle with the bulk scalars removed, differ in logarithm by at
+  most `C · (volume) · δ_K`, `δ_K = L^{−(2−υ)K}`. The reference box is taken larger than `X` (so it mixes) and
+  small enough that (ii) carries the test to every finer cutoff. For Yang–Mills: (ii) is weak-coupling
+  renormalisation of the kind in their library (whether it has this comparison for partition functions is not
+  checked); (i) is exponential decay of the lattice theory at every coupling with a correlation length up to nearly
+  the square of the asymptotic-freedom one. (i) is not known for four-dimensional lattice gauge theory; it is the
+  plan's item C5. It is a weaker statement than `ReferenceGap`: any rate within a factor two in the exponent, for
+  the Wilson theory at a fixed coupling. Not read: the proof of the preliminary estimate (`preliminary.tex`, its
+  stiffness argument), `os.tex`, `uniqueness.tex`, `volume.tex`, the O(4) paper.
 - **The bridge in two parts.** `ReferenceBridge` follows from `LevelTransfer` (clustering at level 0 gives clustering
   at every level, in physical units: `History.LevelClusters`) and `SourceBridge` (clustering at the levels `C.ref d`
   gives uniform clustering of the insertions): `referenceBridge_of_parts`. Their library reads an insertion of

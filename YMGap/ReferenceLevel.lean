@@ -1,5 +1,6 @@
 import YMGap.TheirTheorem
 import YM.Next.MULTISOURCE.Journey
+import YM.Extra.MULTISOURCE_BOUNDS.Root
 
 /-!
 # The open statement on the reference level of their renormalisation group (2026-11-15)
@@ -135,6 +136,36 @@ unit spacing. This file puts that theory in Lean and states the open statement o
   the fare kept, the bulk part of the pulse of a group of two or more insertions is at most the scaling factors
   times `exp(−2 (dist − 2B)/(4B + 2))` times the prices one level up, for any two points of the group and every
   field configuration. Not done: the bound of the bulk term of `many_connected_split` itself.
+* **Their bounds on the marked logarithm** (2026-11-15, after "can you look please for things to help us",
+  "Yes, read them"). Read in `YM/Extra/MULTISOURCE_BOUNDS`: the headers of all 23 files and the main statements.
+  Their estimates for the terms of the marked logarithm are exported as `Rooted` budgets weighted by
+  `exp(a · coverNumber)`. Proved: **`YM.Extra.Multi.Rooted.term_le_of_separation`**: every term of a rooted
+  budget is at most the budget times `exp(−a (dist − 2M)/(4M + 2))` for two sites of its support. What that folder
+  does not contain is recorded in the docstring of `YangMills.ConditionalDecay`.
+* **The bulk factor as a product** (2026-11-15, after "okay try it"). `pass_lit_eq_prod`, **`bulkPoly_eq_prod`**:
+  the bulk factor is the product over the groups of insertions of `1 +` the bulk part of the group's pulse (their
+  `pass_sum_send`). The marked logarithm identity for the polymer sum was tried and is not obtained; the reason is
+  in the docstring of `YangMills.ConditionalDecay`.
+* **The joined part of the bulk factor** (2026-11-15, after "Yes, bound it"). Restriction to the sub-modes of a
+  group is a ring map on their marker polynomials: `cutTo_mul`, `cutTo_one`, `cutTo_add`, `cutTo_send`,
+  `cutTo_prod`. `groupProd`, `joinProd`, `cutTo_groupProd`, `groupProd_joined`, and **`bulkPoly_joined`**: for
+  disjoint groups `a`, `b`, the bulk factor minus the product of its restrictions to `a` and to `b` equals that
+  product times `(joinProd a b − 1)`, where `joinProd` is the product, over the groups of insertions inside neither
+  `a` nor `b`, of `1 +` the bulk part of the group's pulse. Exact.
+* **The bulk term, bounded** (2026-11-15, after "Yes, the inequality"). `markSize` (their `Poly.price` with unit
+  weights: the sum of the norms of the parts), `markSize_mul_le`, `markSize_prod_sub_one_le`, and
+  **`bulk_term_le`**: the bulk term of `many_connected_split` is at most
+  `markSize (cutTo a bulk) · markSize (cutTo b bulk) · markSize (gasUnit) · (∏ (1 + κ T) − 1)`, the product over
+  the groups `T` inside neither `a` nor `b`, for any bounds `κ T` on the bulk parts of their pulses. The three
+  sizes are not bounded here, and the groups inside neither cluster include those not contained in `a ∪ b`.
+* **The decay statements restated on the level lattice** (2026-11-15, after "Restate on the lattice").
+  `YangMills.OnLevel`: a site of the finest lattice reached from a level-`j` site by the embeddings of the steps
+  (the form of the points in their `rolling`). `connected_moment_eq_descent`: the connected moment of two groups
+  is the projected term plus the conditional term, at any sites. `ProjectedDecayOn`, `ConditionalDecayOn`: the
+  two decay statements for insertions on the lattice of level `j`, for every level from some `j₀` on, with one
+  constant (neither proved). `ClustersOnLevels`, **`clustersOnLevels_of_descent`**: both give uniform clustering
+  for insertions on the level lattices. Not done: from `ClustersOnLevels` to the terminal (see the docstring of
+  `clustersOnLevels_of_descent`).
 * **The bridge in two parts** (2026-11-15, after "Yes, the bridge"). `History.LevelClusters m Δ`: clustering at
   level `m` in physical units. `LevelTransfer`: clustering at level `0` gives clustering at every level.
   `SourceBridge`: clustering at the levels `C.ref d`, where their library reads the insertions, gives uniform
@@ -1925,6 +1956,341 @@ theorem FareRolling.bulk_pulse_le (hY : FareRolling C R v o k i N D f) {j : ℕ}
 
 end YM.Multi
 
+namespace YM.Extra.Multi
+open Filter Function Lattice RG Wilson Marker Finset
+open scoped Topology BigOperators Classical
+
+/-- **A rooted budget makes every term exponentially small in the distance between two sites of its support.**
+Their `Rooted` budget bounds, for each marker, the sum over the terms carrying it of
+`exp(a · coverNumber M (support)) · (weight)`. So each weight is at most the budget times
+`exp(−a (dist − 2M)/(4M + 2))` for any two sites of the term's support (their `Corona.extent`). This is the form in
+which their estimates for the terms of the marked logarithm (`LogTerms.estimates`, `Layers.logs`,
+`Scheme.raw_cost`) carry the dependence on the separation. -/
+theorem Rooted.term_le_of_separation {V ι : Type*} {n : Side} {mode : ι → Finset V} {X : ι → Support n}
+    {M : ℕ} {a c : ℝ} {f : ι → ℝ} (h : Rooted mode X M a f c) (ha : 0 ≤ a) {s : V} {i : ι}
+    (hs : s ∈ mode i) {x y : Site n} (hx : x ∈ X i) (hy : y ∈ X i) :
+    f i ≤ c * Real.exp (-a * (((separation x y : ℝ) - 2 * M) / (4 * M + 2))) := by
+  have hcap := h.cap s {i} (fun j hj => by rw [Finset.mem_singleton.mp hj]; exact hs)
+  rw [Finset.sum_singleton] at hcap
+  have hc : 0 ≤ c := (tsum_nonneg (h s).1).trans (h s).2.2
+  have hE : 0 < Real.exp (a * coverNumber M (X i)) := Real.exp_pos _
+  have h1 : f i ≤ c * Real.exp (-(a * coverNumber M (X i))) := by
+    rw [Real.exp_neg, ← div_eq_mul_inv, le_div_iff₀ hE]
+    linarith [mul_comm (f i) (Real.exp (a * coverNumber M (X i)))]
+  have h' : (separation x y : ℝ) ≤ coverNumber M (X i) * (4 * (M : ℝ) + 2) + 2 * M := by
+    exact_mod_cast Corona.extent (X i) M hx hy
+  have hpos : (0 : ℝ) < 4 * (M : ℝ) + 2 := by positivity
+  have hdiv : ((separation x y : ℝ) - 2 * M) / (4 * M + 2) ≤ coverNumber M (X i) := by
+    rw [div_le_iff₀ hpos]
+    linarith
+  have hexp : Real.exp (-(a * coverNumber M (X i)))
+      ≤ Real.exp (-a * (((separation x y : ℝ) - 2 * M) / (4 * M + 2))) := by
+    apply Real.exp_le_exp.mpr
+    have := mul_le_mul_of_nonneg_left hdiv ha
+    linarith
+  exact h1.trans (mul_le_mul_of_nonneg_left hexp hc)
+
+end YM.Extra.Multi
+
+namespace YM.Multi
+open Marker RG Wilson Lattice Finset
+open scoped BigOperators
+
+section BulkProduct
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Census V} {n : Side} {G : Gauge}
+
+/-- The truncated exponential of a sum over groups is the product, over the groups, of `1 +` the group's term
+(their `pass_sum_send`, `YM/Next/MULTISOURCE/Formal.lean`). -/
+theorem pass_lit_eq_prod (a : Hot R → ℂ) :
+    Poly.pass (lit R a) = ∏ T : Hot R, (1 + Poly.send T.val (a T)) := by
+  unfold lit
+  exact pass_sum_send Finset.univ (fun T : Hot R => T) a
+
+/-- **The bulk factor is a product over the groups of insertions**: each group contributes `1 +` the bulk part of
+its pulse, marked by the group. Expanding the product gives the sum over families of disjoint groups. This is the
+exact marked identity for the bulk factor. -/
+theorem bulkPoly_eq_prod (D : Hot R → Pulse G n) (U : Config G n) :
+    bulkPoly R D U = ∏ T : Hot R, (1 + Poly.send T.val ((D T).1 U)) := by
+  unfold bulkPoly
+  exact pass_lit_eq_prod _
+
+end BulkProduct
+
+end YM.Multi
+
+namespace YM.Multi
+open Marker RG Wilson Lattice Finset
+open scoped BigOperators
+
+section CutAlgebra
+variable {V : Type*} [DecidableEq V] {R : Census V}
+
+/-- Restriction to the sub-modes of `a` is multiplicative. -/
+theorem cutTo_mul (a : R.Mode) (P Q : Poly R) : cutTo a (P * Q) = cutTo a P * cutTo a Q := by
+  apply Marker.Poly.ext
+  intro z
+  by_cases hz : z.val ⊆ a.val
+  · rw [cutTo_part, if_pos hz, Poly.part_mul, Poly.part_mul]
+    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+    split_ifs with h
+    · obtain ⟨-, hu⟩ : Disjoint x.val y.val ∧ x.val ∪ y.val = z.val := h
+      rw [cutTo_part, cutTo_part, if_pos ((hu ▸ Finset.subset_union_left).trans hz),
+        if_pos ((hu ▸ Finset.subset_union_right).trans hz)]
+    · rfl
+  · rw [cutTo_part, if_neg hz]
+    exact (((cutTo_within a P).mul (cutTo_within a Q)) z hz).symm
+
+theorem cutTo_one (a : R.Mode) : cutTo a (1 : Poly R) = 1 := by
+  apply Marker.Poly.ext
+  intro z
+  rw [cutTo_part, Poly.one_part]
+  by_cases h : z = R.quiet
+  · rw [if_pos h, if_pos]
+    rw [h]
+    exact Finset.empty_subset _
+  · rw [if_neg h, ite_self]
+
+theorem cutTo_add (a : R.Mode) (P Q : Poly R) : cutTo a (P + Q) = cutTo a P + cutTo a Q := by
+  apply Marker.Poly.ext
+  intro z
+  show (if z.val ⊆ a.val then P.part z + Q.part z else 0)
+    = (if z.val ⊆ a.val then P.part z else 0) + (if z.val ⊆ a.val then Q.part z else 0)
+  split_ifs <;> simp
+
+theorem cutTo_send (a x : R.Mode) (c : ℂ) :
+    cutTo a (Poly.send x c) = if x.val ⊆ a.val then Poly.send x c else 0 := by
+  apply Marker.Poly.ext
+  intro z
+  rw [cutTo_part, Poly.part_send]
+  by_cases hx : x.val ⊆ a.val
+  · rw [if_pos hx, Poly.part_send]
+    by_cases hz : z = x
+    · rw [if_pos hz, if_pos (by rw [hz]; exact hx)]
+    · rw [if_neg hz, ite_self]
+  · rw [if_neg hx]
+    by_cases hz : z = x
+    · rw [if_neg (by rw [hz]; exact hx)]
+      rfl
+    · rw [if_neg hz, ite_self]
+      rfl
+
+theorem cutTo_prod {ι : Type*} (a : R.Mode) (s : Finset ι) (f : ι → Poly R) :
+    cutTo a (∏ i ∈ s, f i) = ∏ i ∈ s, cutTo a (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [cutTo_one]
+  | insert i s hi ih => rw [Finset.prod_insert hi, Finset.prod_insert hi, cutTo_mul, ih]
+
+/-- The product over all groups of `1 +` the group's term. -/
+def groupProd (c : Hot R → ℂ) : Poly R := ∏ T : Hot R, (1 + Poly.send T.val (c T))
+
+/-- The same product over the groups that lie inside neither `a` nor `b`. -/
+def joinProd (a b : R.Mode) (c : Hot R → ℂ) : Poly R :=
+  ∏ T ∈ Finset.univ.filter (fun T : Hot R => ¬ T.val.val ⊆ a.val ∧ ¬ T.val.val ⊆ b.val),
+    (1 + Poly.send T.val (c T))
+
+/-- Restricting the product to the sub-modes of `a` keeps the groups inside `a`. -/
+theorem cutTo_groupProd (a : R.Mode) (c : Hot R → ℂ) :
+    cutTo a (groupProd c)
+      = ∏ T ∈ Finset.univ.filter (fun T : Hot R => T.val.val ⊆ a.val), (1 + Poly.send T.val (c T)) := by
+  unfold groupProd
+  rw [cutTo_prod, Finset.prod_filter]
+  refine Finset.prod_congr rfl fun T _ => ?_
+  rw [cutTo_add, cutTo_one, cutTo_send]
+  by_cases h : T.val.val ⊆ a.val
+  · rw [if_pos h, if_pos h]
+  · rw [if_neg h, if_neg h, add_zero]
+
+/-- **The joined part of a product over groups.** For disjoint `a`, `b`: the product over all groups, minus the
+product of its restrictions to `a` and to `b`, is that product of restrictions times
+`(product over the groups inside neither a nor b) − 1`. Every term of the last factor contains the term of a
+group that lies inside neither cluster. -/
+theorem groupProd_joined {a b : R.Mode} (hd : Disjoint a.val b.val) (c : Hot R → ℂ) :
+    groupProd c - cutTo a (groupProd c) * cutTo b (groupProd c)
+      = cutTo a (groupProd c) * cutTo b (groupProd c) * (joinProd a b c - 1) := by
+  have hsplit : groupProd c
+      = (∏ T ∈ Finset.univ.filter (fun T : Hot R => T.val.val ⊆ a.val), (1 + Poly.send T.val (c T)))
+        * ((∏ T ∈ Finset.univ.filter (fun T : Hot R => T.val.val ⊆ b.val), (1 + Poly.send T.val (c T)))
+          * joinProd a b c) := by
+    unfold groupProd joinProd
+    rw [← Finset.prod_filter_mul_prod_filter_not Finset.univ (fun T : Hot R => T.val.val ⊆ a.val)]
+    congr 1
+    rw [← Finset.prod_filter_mul_prod_filter_not
+      (Finset.univ.filter fun T : Hot R => ¬ T.val.val ⊆ a.val) (fun T : Hot R => T.val.val ⊆ b.val)]
+    congr 1
+    · refine Finset.prod_congr ?_ fun _ _ => rfl
+      ext T
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨-, h⟩
+        exact h
+      · intro h
+        refine ⟨fun ha => ?_, h⟩
+        obtain ⟨t, ht⟩ := T.property
+        exact Finset.disjoint_left.mp hd (ha ht) (h ht)
+    · refine Finset.prod_congr ?_ fun _ _ => rfl
+      ext T
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  rw [cutTo_groupProd a c, cutTo_groupProd b c]
+  rw [hsplit]
+  ring
+
+end CutAlgebra
+
+section BulkJoined
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Census V} {n : Side} {G : Gauge}
+
+theorem bulkPoly_eq_groupProd (D : Hot R → Pulse G n) (U : Config G n) :
+    bulkPoly R D U = groupProd fun T => (D T).1 U := bulkPoly_eq_prod D U
+
+/-- **The joined part of the bulk factor.** For disjoint groups `a`, `b`, the bulk factor minus the product of its
+restrictions to `a` and to `b`, which is the first factor of the bulk term of `many_connected_split`, is the
+product of the restrictions times `(product over the groups of insertions inside neither a nor b of 1 + the bulk
+part of the group's pulse) − 1`. -/
+theorem bulkPoly_joined (D : Hot R → Pulse G n) (U : Config G n) {a b : R.Mode}
+    (hd : Disjoint a.val b.val) :
+    bulkPoly R D U - cutTo a (bulkPoly R D U) * cutTo b (bulkPoly R D U)
+      = cutTo a (bulkPoly R D U) * cutTo b (bulkPoly R D U)
+        * (joinProd a b (fun T => (D T).1 U) - 1) := by
+  rw [bulkPoly_eq_groupProd]
+  exact groupProd_joined hd _
+
+end BulkJoined
+
+end YM.Multi
+
+namespace YM.Multi
+open Marker RG Wilson Lattice Finset
+open scoped BigOperators
+
+section MarkSize
+variable {V : Type*} [DecidableEq V] {R : Census V}
+
+/-- The size of a marker polynomial: the sum of the norms of its parts (their `Poly.price` with unit weights). -/
+def markSize (P : Poly R) : ℝ := Poly.price (fun _ : V => (1 : ℝ)) P
+
+theorem markSize_nonneg (P : Poly R) : 0 ≤ markSize P := by
+  unfold markSize
+  exact Poly.nonnegative (w := fun _ : V => (1 : ℝ)) (fun _ => one_pos) P
+
+theorem norm_part_le_markSize (P : Poly R) (x : R.Mode) : ‖P.part x‖ ≤ markSize P := by
+  have h := Poly.member (w := fun _ : V => (1 : ℝ)) (fun _ => one_pos) x P
+  have ht : Poly.toll (fun _ : V => (1 : ℝ)) x = 1 := by
+    unfold Poly.toll
+    exact Finset.prod_const_one
+  rw [ht, one_mul] at h
+  exact h
+
+theorem markSize_mul_le (P Q : Poly R) : markSize (P * Q) ≤ markSize P * markSize Q := by
+  unfold markSize
+  exact Poly.multiplication (w := fun _ : V => (1 : ℝ)) (fun _ => one_pos) P Q
+
+theorem markSize_add_le (P Q : Poly R) : markSize (P + Q) ≤ markSize P + markSize Q := by
+  unfold markSize
+  exact Poly.addition (w := fun _ : V => (1 : ℝ)) (fun _ => one_pos) P Q
+
+theorem markSize_one : markSize (1 : Poly R) = 1 := by
+  unfold markSize
+  exact Poly.one_price
+
+theorem markSize_zero : markSize (0 : Poly R) = 0 := by
+  unfold markSize
+  exact Poly.zero_price
+
+theorem markSize_send (x : R.Mode) (c : ℂ) : markSize (Poly.send x c) = ‖c‖ := by
+  unfold markSize
+  rw [Poly.solo]
+  unfold Poly.toll
+  rw [Finset.prod_const_one, one_mul]
+
+/-- A product of factors `1 +` (a marked term), minus one, has size at most the product of `1 +` (bounds on the
+terms), minus one; and the product itself has size at most the product of the bounds. -/
+theorem markSize_prod_sub_one_le {ι : Type*} (S : Finset ι) (x : ι → R.Mode) (c : ι → ℂ) (κ : ι → ℝ)
+    (h : ∀ i ∈ S, ‖c i‖ ≤ κ i) :
+    markSize (∏ i ∈ S, (1 + Poly.send (x i) (c i)) - 1) ≤ ∏ i ∈ S, (1 + κ i) - 1 ∧
+      markSize (∏ i ∈ S, (1 + Poly.send (x i) (c i))) ≤ ∏ i ∈ S, (1 + κ i) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty =>
+    constructor
+    · rw [Finset.prod_empty, Finset.prod_empty, sub_self, sub_self, markSize_zero]
+    · rw [Finset.prod_empty, Finset.prod_empty, markSize_one]
+  | insert i S hi ih =>
+    obtain ⟨ih1, ih2⟩ := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
+    have hk := h i (Finset.mem_insert_self i S)
+    have hk0 : 0 ≤ κ i := (norm_nonneg _).trans hk
+    have hP0 := markSize_nonneg (∏ j ∈ S, (1 + Poly.send (x j) (c j)))
+    have hs : markSize (Poly.send (x i) (c i)) = ‖c i‖ := markSize_send _ _
+    rw [Finset.prod_insert hi, Finset.prod_insert hi]
+    constructor
+    · have e : (1 + Poly.send (x i) (c i)) * ∏ j ∈ S, (1 + Poly.send (x j) (c j)) - 1
+          = (∏ j ∈ S, (1 + Poly.send (x j) (c j)) - 1)
+            + Poly.send (x i) (c i) * ∏ j ∈ S, (1 + Poly.send (x j) (c j)) := by ring
+      rw [e]
+      have h1 := markSize_add_le (∏ j ∈ S, (1 + Poly.send (x j) (c j)) - 1)
+        (Poly.send (x i) (c i) * ∏ j ∈ S, (1 + Poly.send (x j) (c j)))
+      have h2 := markSize_mul_le (Poly.send (x i) (c i)) (∏ j ∈ S, (1 + Poly.send (x j) (c j)))
+      rw [hs] at h2
+      have h3 := mul_le_mul hk ih2 hP0 hk0
+      linarith
+    · have h1 := markSize_mul_le (1 + Poly.send (x i) (c i)) (∏ j ∈ S, (1 + Poly.send (x j) (c j)))
+      have h3 := markSize_add_le (1 : Poly R) (Poly.send (x i) (c i))
+      rw [markSize_one, hs] at h3
+      exact h1.trans (mul_le_mul (h3.trans (by linarith)) ih2 hP0 (by linarith))
+
+theorem norm_part_mul4_le (A B E Y : Poly R) (x : R.Mode) :
+    ‖(A * B * E * Y).part x‖ ≤ markSize A * markSize B * markSize E * markSize Y := by
+  have h1 := norm_part_le_markSize (A * B * E * Y) x
+  have h2 := markSize_mul_le (A * B * E) Y
+  have h3 := markSize_mul_le (A * B) E
+  have h4 := markSize_mul_le A B
+  have hY := markSize_nonneg Y
+  have hE := markSize_nonneg E
+  calc ‖(A * B * E * Y).part x‖ ≤ markSize (A * B * E * Y) := h1
+    _ ≤ markSize (A * B * E) * markSize Y := h2
+    _ ≤ markSize (A * B) * markSize E * markSize Y := mul_le_mul_of_nonneg_right h3 hY
+    _ ≤ markSize A * markSize B * markSize E * markSize Y :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h4 hE) hY
+
+end MarkSize
+
+section BulkTerm
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Census V} {n : Side} {G : Gauge}
+
+/-- **The bulk term, bounded.** For disjoint groups `a`, `b` with union `ab` and any bounds `κ T` on the bulk
+parts of the pulses of the groups `T` of insertions that lie inside neither `a` nor `b`: the bulk term of
+`many_connected_split` is at most the sizes of the two restrictions of the bulk factor and of the normalised
+polymer sum, times `∏ (1 + κ T) − 1` over those groups. The last factor is small when every such `κ T` is. -/
+theorem bulk_term_le (P : Rep G n) (D : Hot R → Pulse G n) (U : Config G n) {a b : R.Mode} (ab : R.Mode)
+    (hd : Disjoint a.val b.val) (κ : Hot R → ℝ)
+    (hκ : ∀ T : Hot R, ¬ T.val.val ⊆ a.val → ¬ T.val.val ⊆ b.val → ‖(D T).1 U‖ ≤ κ T) :
+    ‖((bulkPoly R D U - cutTo a (bulkPoly R D U) * cutTo b (bulkPoly R D U)) * gasUnit P R D U).part ab‖
+      ≤ markSize (cutTo a (bulkPoly R D U)) * markSize (cutTo b (bulkPoly R D U))
+          * markSize (gasUnit P R D U)
+        * (∏ T ∈ Finset.univ.filter (fun T : Hot R => ¬ T.val.val ⊆ a.val ∧ ¬ T.val.val ⊆ b.val),
+            (1 + κ T) - 1) := by
+  rw [bulkPoly_joined D U hd]
+  have hJ : markSize (joinProd a b (fun T => (D T).1 U) - 1)
+      ≤ ∏ T ∈ Finset.univ.filter (fun T : Hot R => ¬ T.val.val ⊆ a.val ∧ ¬ T.val.val ⊆ b.val),
+          (1 + κ T) - 1 := by
+    unfold joinProd
+    exact (markSize_prod_sub_one_le _ (fun T : Hot R => T.val) (fun T => (D T).1 U) κ
+      (fun T hT => hκ T (Finset.mem_filter.mp hT).2.1 (Finset.mem_filter.mp hT).2.2)).1
+  have h := norm_part_mul4_le (cutTo a (bulkPoly R D U)) (cutTo b (bulkPoly R D U))
+    (joinProd a b (fun T => (D T).1 U) - 1) (gasUnit P R D U) ab
+  have hA := markSize_nonneg (cutTo a (bulkPoly R D U))
+  have hB := markSize_nonneg (cutTo b (bulkPoly R D U))
+  have hY := markSize_nonneg (gasUnit P R D U)
+  have h5 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hJ (mul_nonneg hA hB)) hY
+  calc _ ≤ markSize (cutTo a (bulkPoly R D U)) * markSize (cutTo b (bulkPoly R D U))
+          * markSize (joinProd a b (fun T => (D T).1 U) - 1) * markSize (gasUnit P R D U) := h
+    _ ≤ _ := h5
+    _ = _ := by ring
+
+end BulkTerm
+
+end YM.Multi
+
 namespace YangMills
 
 open YM YM.Spec YM.OPE YM.OPE.Orbits YM.Boundary
@@ -2073,8 +2439,46 @@ distance at every field configuration (`Credit.bulk_norm_le`, `FareRolling.bulk_
 for this statement: the bound of the bulk term itself (it needs the bulk factor written as a sum over partitions
 into groups, and a bound on the parts of the normalised polymer sum);
 (2) a bound on the truncated correlations of their polymer sum (`composeAt`: two groups attached to different
-polymers are correlated through the sum over compatible families of polymers, with no group joining them), which
-their exports do not contain; (3) the mean over the level-`j` field. -/
+polymers are correlated through the sum over compatible families of polymers, with no group joining them);
+(3) the mean over the level-`j` field.
+
+On (2), corrected 2026-11-15 after reading `YM/Extra/MULTISOURCE_BOUNDS` (headers of all 23 files; the statements
+of `LogTerms.estimates`, `Layers.logs`, `Scheme.raw_cost`; the definitions `Rooted`, `Ac.Hit`, `Pool`; the proofs
+were not read). Their library has estimates for the terms of the marked logarithm of an overlap sum, exported as
+rooted budgets with the cover exponent: `LogTerms.estimates` turns a rooted budget at exponent `a + 2` and a hit
+budget with `8 (2B + 1)⁴ γ ≤ 1` for the input terms into a rooted budget at exponent `a` for the terms of the
+logarithm; `Ursell.tree_estimate` is the tree bound behind it. `YM.Extra.Multi.Rooted.term_le_of_separation`
+(proved here) shows that a rooted budget makes each term exponentially small in the distance between two sites of
+its support. So (2) is not a new expansion for the combinatorics or for the weights. Their headers state what that
+folder does not contain: no logarithm identity ("No logarithm identity itself proved", "Assert no
+formal-to-analytic log identity"), and no claim that the data of the renormalisation-group map satisfy its
+hypotheses (`Scheme`: "It is NOT claimed that the physical RG map has data obeying this model"; `Trajectory`:
+`Skeleton` and `Unbilled` are inputs). Still needed for (2): the identity writing the truncated correlation of
+their polymer sum as a sum of such terms, the input budgets for the actual activities with insertions, and that a
+term joining the two clusters has both in its support.
+
+The identity, found 2026-11-15 (read: the headers of the 18 files of `AnalyticNext/CONNECTED_LOG_IDENTITY`, the
+statements of `Exponential.lean` and of `Covered.unforce`, `Covered.exclusion`, and the header and main statement
+of `Push/ABSOLUTE_SUMS/Log.lean`; proofs not read). For a hard-core gas with real weights their library proves
+the logarithm identity: `price_log` (`YM/Push/ABSOLUTE_SUMS/Log.lean`) gives, under the convergence criterion
+`Ready X B ‖w‖ a γ δ q`, `Real.exp (logSum R w) = total R w`, `0 < total R w` and
+`Real.log (total R w) = logSum R w`, where `total` is the sum over finite families and `logSum` the sum over
+clusters of `coefficient · ∏ w / (n + 1)!`, with budgets for both series. `Exponential.mayer` and
+`Exponential.exponential` are the exponential side. For a gas with forced polymers, `Covered.exclusion` writes
+the full sum as `exp (logSum of the unforced gas)` times a residual sum over the forced families; its header
+states that the logarithm of the covered sum is not claimed to be the cluster series. Not found in what was read:
+the identity for the marked polymer sum `gasPoly` at a fixed field, with weights in the marker polynomials. The
+real identity is for unmarked real weights ("No claim here about complex/analytic branches"); the parts of the
+marked identity would be its mixed derivatives in real parameters, which is not in Lean. And at a field with
+large-field flags `gasPoly` is a covered sum, to which only `Covered.exclusion` applies.
+
+Tried 2026-11-15 (Tom: "okay try it"), for fields with no large-field region. Their real identity is proved by
+an ordinary differential equation on a real interval (`FiniteLog.lean`: "Evaluate the discrete coefficient
+recurrence as an ODE on a real interval"); there is no version over a general commutative ring, so the marked
+identity for the polymer sum cannot be obtained from it by substitution. It needs their cluster series
+differentiated term by term in real parameters, with the budgets of `price_log` uniform near the base point. Not
+done. What is exact and proved for the marked objects: the bulk factor (`YM.Multi.bulkPoly_eq_prod`, from their
+`pass_sum_send`). -/
 def ConditionalDecay (C : YM.Family g.core) (Δ : ℝ) : Prop :=
   ∀ (n m : ℕ), 0 < n → 0 < m → ∀ (v : Fin n → C.book.Token) (w : Fin m → C.book.Token) (M η : ℝ),
     0 ≤ M → 0 < η → ∀ j : ℕ,
@@ -2179,5 +2583,153 @@ theorem referenceBridge_of_descent (h1 : ProjectedInputRef) (h2 : ConditionalInp
 theorem jointExistenceWithGap_of_descent (hA : ReferenceGap) (h1 : ProjectedInputRef)
     (h2 : ConditionalInput) : JointExistenceWithGap :=
   jointExistenceWithGap_of_reference hA (referenceBridge_of_descent h1 h2)
+
+end YangMills
+
+namespace YangMills
+
+variable {g : GaugeGroup}
+
+/-- **A site of the finest lattice that lies on the lattice of level `j`**: it is reached from a level-`j` site by
+the embeddings of the steps from level `j` to the cutoff `j + k`. This is the form in which their descent
+`YM.Multi.rolling` takes its points (its hypothesis on the family `o`). -/
+def OnLevel (C : YM.Family g.core) (p j k : ℕ) (x : YM.Lattice.Site (C.side (j + k) p)) : Prop :=
+  ∃ o : ∀ m : ℕ, YM.Lattice.Site (C.side m p),
+    (∀ m, j ≤ m → m < j + k → (C.path.levels.clock.op m p).ratio.embed (o m) = o (m + 1)) ∧
+      o (j + k) = x
+
+/-- **The connected moment of two groups of insertions, descended to level `j`**: the projected term plus the
+conditional term, exactly, at any sites of the finest lattice. -/
+theorem connected_moment_eq_descent {C : YM.Family g.core} (H : C.Makes) (j k p : ℕ) {n m : ℕ}
+    (v : Fin n → C.book.Token) (w : Fin m → C.book.Token)
+    (x : Fin n → YM.Lattice.Site (C.side (j + k) p)) (y : Fin m → YM.Lattice.Site (C.side (j + k) p)) :
+    (wilsonFamily C).finiteMoment (j + k) p (Fin.append v w) (Fin.append x y)
+        - (wilsonFamily C).finiteMoment (j + k) p v x * (wilsonFamily C).finiteMoment (j + k) p w y
+      = C.path.projectedTerm (j + k) p j k (groupObs C (j + k) p v x) (groupObs C (j + k) p w y)
+        + C.path.conditionalTerm (j + k) p j k (groupObs C (j + k) p v x) (groupObs C (j + k) p w y) := by
+  obtain ⟨hFm, MF, hFb⟩ := groupObs_regular C (j + k) p v x
+  obtain ⟨hGm, MG, hGb⟩ := groupObs_regular C (j + k) p w y
+  have hdesc : (∫ U, groupObs C (j + k) p v x U * groupObs C (j + k) p w y U
+          ∂YM.Wilson.law g.core (C.side (j + k) p) (C.beta (j + k) p))
+        - (∫ U, groupObs C (j + k) p v x U ∂YM.Wilson.law g.core (C.side (j + k) p) (C.beta (j + k) p))
+          * ∫ U, groupObs C (j + k) p w y U ∂YM.Wilson.law g.core (C.side (j + k) p) (C.beta (j + k) p)
+      = C.path.projectedTerm (j + k) p j k (groupObs C (j + k) p v x) (groupObs C (j + k) p w y)
+        + C.path.conditionalTerm (j + k) p j k (groupObs C (j + k) p v x) (groupObs C (j + k) p w y) := by
+    have h0 := C.path.covariance_descent H.wilson (le_refl (j + k)) hFm hGm hFb hGb
+    rw [C.path.levelLaw_top H.wilson] at h0
+    exact h0
+  have hAB : (wilsonFamily C).finiteMoment (j + k) p (Fin.append v w) (Fin.append x y)
+      = ∫ U, groupObs C (j + k) p v x U * groupObs C (j + k) p w y U
+          ∂YM.Wilson.law g.core (C.side (j + k) p) (C.beta (j + k) p) :=
+    (finiteMoment_eq_groupObs C (j + k) p (Fin.append v w) (Fin.append x y)).trans
+      (MeasureTheory.integral_congr_ae
+        (Filter.Eventually.of_forall fun U => groupObs_append C (j + k) p v w x y U))
+  have hA := finiteMoment_eq_groupObs C (j + k) p v x
+  have hB := finiteMoment_eq_groupObs C (j + k) p w y
+  rw [hAB, hA, hB, hdesc]
+
+/-- **The projected term decays, for insertions on the level lattice (not proved).** `ProjectedDecay` restated for
+the points their descent covers: from some level on, at every level `j`, for insertions at sites on the lattice of
+level `j`, with one constant for all those levels. -/
+def ProjectedDecayOn (C : YM.Family g.core) (Δ : ℝ) : Prop :=
+  ∀ (n m : ℕ), 0 < n → 0 < m → ∀ (v : Fin n → C.book.Token) (w : Fin m → C.book.Token) (M η : ℝ),
+    0 ≤ M → 0 < η →
+    ∃ (j₀ : ℕ) (K : ℝ), ∀ j : ℕ, j₀ ≤ j → ∀ᶠ p : ℕ in Filter.atTop, ∀ᶠ k : ℕ in Filter.atTop,
+      ∀ (x : Fin n → Site ((wilsonFamily C).period p * (wilsonFamily C).denominator (j + k)))
+        (y : Fin m → Site ((wilsonFamily C).period p * (wilsonFamily C).denominator (j + k)))
+        (o : Site ((wilsonFamily C).period p * (wilsonFamily C).denominator (j + k))),
+        (∀ i, OnLevel C p j k (x i)) → (∀ i, OnLevel C p j k (y i)) →
+        (wilsonFamily C).Shaped (j + k) p M η 0 x → (wilsonFamily C).Shaped (j + k) p M η o y →
+        2 * M + η ≤ ‖(wilsonFamily C).place (j + k) p o‖ →
+        ‖C.path.projectedTerm (j + k) p j k (groupObs C (j + k) p v x) (groupObs C (j + k) p w y)‖
+          ≤ K * Real.exp (-Δ * ‖(wilsonFamily C).place (j + k) p o‖)
+
+/-- **The conditional term decays, for insertions on the level lattice (not proved).** `ConditionalDecay` restated
+in the same way. For these points their descent applies: the conditional term is the mean of the connected readout
+of `YM.Multi.many_connected_split`. -/
+def ConditionalDecayOn (C : YM.Family g.core) (Δ : ℝ) : Prop :=
+  ∀ (n m : ℕ), 0 < n → 0 < m → ∀ (v : Fin n → C.book.Token) (w : Fin m → C.book.Token) (M η : ℝ),
+    0 ≤ M → 0 < η →
+    ∃ (j₀ : ℕ) (K : ℝ), ∀ j : ℕ, j₀ ≤ j → ∀ᶠ p : ℕ in Filter.atTop, ∀ᶠ k : ℕ in Filter.atTop,
+      ∀ (x : Fin n → Site ((wilsonFamily C).period p * (wilsonFamily C).denominator (j + k)))
+        (y : Fin m → Site ((wilsonFamily C).period p * (wilsonFamily C).denominator (j + k)))
+        (o : Site ((wilsonFamily C).period p * (wilsonFamily C).denominator (j + k))),
+        (∀ i, OnLevel C p j k (x i)) → (∀ i, OnLevel C p j k (y i)) →
+        (wilsonFamily C).Shaped (j + k) p M η 0 x → (wilsonFamily C).Shaped (j + k) p M η o y →
+        2 * M + η ≤ ‖(wilsonFamily C).place (j + k) p o‖ →
+        ‖C.path.conditionalTerm (j + k) p j k (groupObs C (j + k) p v x) (groupObs C (j + k) p w y)‖
+          ≤ K * Real.exp (-Δ * ‖(wilsonFamily C).place (j + k) p o‖)
+
+/-- **Uniform exponential clustering for insertions on the level lattices.** `WilsonFamily.ClustersUniformly`
+with the insertion sites restricted to the lattice of a level `j`, for every level from some `j₀` on, with a
+constant that does not depend on the level. -/
+def ClustersOnLevels (C : YM.Family g.core) (Δ : ℝ) : Prop :=
+  ∀ (n m : ℕ), 0 < n → 0 < m → ∀ (v : Fin n → C.book.Token) (w : Fin m → C.book.Token) (M η : ℝ),
+    0 ≤ M → 0 < η →
+    ∃ (j₀ : ℕ) (K : ℝ), ∀ j : ℕ, j₀ ≤ j → ∀ᶠ p : ℕ in Filter.atTop, ∀ᶠ k : ℕ in Filter.atTop,
+      ∀ (x : Fin n → Site ((wilsonFamily C).period p * (wilsonFamily C).denominator (j + k)))
+        (y : Fin m → Site ((wilsonFamily C).period p * (wilsonFamily C).denominator (j + k)))
+        (o : Site ((wilsonFamily C).period p * (wilsonFamily C).denominator (j + k))),
+        (∀ i, OnLevel C p j k (x i)) → (∀ i, OnLevel C p j k (y i)) →
+        (wilsonFamily C).Shaped (j + k) p M η 0 x → (wilsonFamily C).Shaped (j + k) p M η o y →
+        2 * M + η ≤ ‖(wilsonFamily C).place (j + k) p o‖ →
+        ‖(wilsonFamily C).finiteMoment (j + k) p (Fin.append v w) (Fin.append x y)
+            - (wilsonFamily C).finiteMoment (j + k) p v x * (wilsonFamily C).finiteMoment (j + k) p w y‖
+          ≤ K * Real.exp (-Δ * ‖(wilsonFamily C).place (j + k) p o‖)
+
+theorem decay_sum_le {a b K₁ K₂ Δ₁ Δ₂ r : ℝ} (hr : 0 ≤ r) (ha : a ≤ K₁ * Real.exp (-Δ₁ * r))
+    (hb : b ≤ K₂ * Real.exp (-Δ₂ * r)) : a + b ≤ (|K₁| + |K₂|) * Real.exp (-(min Δ₁ Δ₂) * r) := by
+  have b1 : K₁ * Real.exp (-Δ₁ * r) ≤ |K₁| * Real.exp (-(min Δ₁ Δ₂) * r) :=
+    mul_le_mul (le_abs_self K₁)
+      (Real.exp_le_exp.mpr (by nlinarith [mul_nonneg (sub_nonneg.mpr (min_le_left Δ₁ Δ₂)) hr]))
+      (Real.exp_pos _).le (abs_nonneg _)
+  have b2 : K₂ * Real.exp (-Δ₂ * r) ≤ |K₂| * Real.exp (-(min Δ₁ Δ₂) * r) :=
+    mul_le_mul (le_abs_self K₂)
+      (Real.exp_le_exp.mpr (by nlinarith [mul_nonneg (sub_nonneg.mpr (min_le_right Δ₁ Δ₂)) hr]))
+      (Real.exp_pos _).le (abs_nonneg _)
+  linarith
+
+/-- **Clustering on the level lattices from the two restated decay statements.**
+
+Not done: the passage from `ClustersOnLevels` to the terminal. The proved transfer to the continuum
+(`hierarchy_timeClusters` in `ConstructedTransfer.lean`) takes `WilsonFamily.ClustersUniformly` and uses it at the
+lattice points just below arbitrary continuum points (`mesh_step`), which do not lie on a level lattice. It would
+have to be proved again with approximants on the level lattices and the continuity of the limit correlations at
+separated points (their `smooth_read`). Until then the route to the terminal still goes through `ProjectedDecay`
+and `ConditionalDecay`, which ask for every site.
+
+Checked 2026-11-15 (Tom: "Yes, check the transfer"; read: `mesh_step` in `ConstructedTransfer.lean`, their
+`Meshes`, `VolumePoints` in `YM/Extraction/Limits.lean`, `embed` in `YM/Lattice/Subdivision.lean`): the transfer
+can run on level-lattice points. (1) Their embedding of a coarse site is `wrap (count • lift x)`, the same
+physical point (`embeds_place : S.place (r.embed x) = S.place x` in `YM/Lattice/Scale.lean`), so a point of the
+level-`j` lattice is an on-level site of every finer lattice. (2) `Meshes.onK` gives convergence of the lattice moments to the fixed-period table
+uniformly over all lattice tuples whose configuration lies in a compact set of configurations with no coordinate
+ties; it is not tied to the floor points that `mesh_step` uses. So at a fixed level and period the cutoff limit
+can be taken at a fixed tie-free configuration on the level lattice. (3) The volume limit is `VolumePoints`, at a
+fixed level; the order level, period, cutoff is the order of the quantifiers of `ClustersOnLevels`. (4) The
+level lattices for all levels from `j₀` on are dense, the constant of `ClustersOnLevels` does not depend on the
+level, and the limit correlations are continuous at separated points (`Meshes.continuous`, `smooth_read`), so the
+bound extends to all configurations, with the shape conditions strict at the target as in `mesh_step`. None of
+(1)–(4) is written in Lean here: it is a rerun of `mesh_step` and `hierarchy_timeClusters` with exact on-level
+configurations in place of the floor points, plus the density step. Not read: lines 262–470 of
+`ConstructedTransfer.lean`. -/
+theorem clustersOnLevels_of_descent {C : YM.Family g.core} (H : C.Makes) {Δ₁ Δ₂ : ℝ}
+    (h1 : ProjectedDecayOn C Δ₁) (h2 : ConditionalDecayOn C Δ₂) : ClustersOnLevels C (min Δ₁ Δ₂) := by
+  intro n m hn hm v w M η hM hη
+  obtain ⟨j₁, K₁, hK₁⟩ := h1 n m hn hm v w M η hM hη
+  obtain ⟨j₂, K₂, hK₂⟩ := h2 n m hn hm v w M η hM hη
+  refine ⟨max j₁ j₂, |K₁| + |K₂|, fun j hj => ?_⟩
+  filter_upwards [hK₁ j ((le_max_left _ _).trans hj), hK₂ j ((le_max_right _ _).trans hj)] with p hp1 hp2
+  filter_upwards [hp1, hp2] with k hk1 hk2
+  intro x y o hxL hyL hx hy hsep
+  have e1 := hk1 x y o hxL hyL hx hy hsep
+  have e2 := hk2 x y o hxL hyL hx hy hsep
+  have key : (wilsonFamily C).finiteMoment (j + k) p (Fin.append v w) (Fin.append x y)
+        - (wilsonFamily C).finiteMoment (j + k) p v x * (wilsonFamily C).finiteMoment (j + k) p w y
+      = C.path.projectedTerm (j + k) p j k (groupObs C (j + k) p v x) (groupObs C (j + k) p w y)
+        + C.path.conditionalTerm (j + k) p j k (groupObs C (j + k) p v x) (groupObs C (j + k) p w y) :=
+    connected_moment_eq_descent H j k p v w x y
+  rw [key]
+  exact (norm_add_le _ _).trans (decay_sum_le (norm_nonneg _) e1 e2)
 
 end YangMills

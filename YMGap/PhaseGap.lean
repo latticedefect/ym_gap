@@ -43,7 +43,8 @@ character is multiplicative, and a continuous character is bounded by a multiple
 
 ## What is not here
 
-* A proof of the gap inequality. `OneScaleGap` is the open statement (`YMGap/Challenge.lean`).
+* A proof of the gap inequality. `OneScaleGap` was the open statement of `YMGap/Challenge.lean` until
+  `YMGap/WordDecay.lean` weakened it to `MixedWordDecay` (the same evening).
 * A sharp rate. The mass gap obtained is `−log (max (√κ) (1/2)) / ℓ`.
 * A converse. The gap inequality of the mixed theory gives the decay in every phase; the terminal uses it in the
   selected one only.

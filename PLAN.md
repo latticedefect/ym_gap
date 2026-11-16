@@ -22,6 +22,9 @@ stated that inequality in the thesis's terms and pinned down what is missing.
 - if the one-scale inequality holds, the theory has a mass gap and a unique vacuum (`TheirTheorem.lean`);
 - if the gap inequality alone holds (`OneScaleGap`: reflected two-point pairs, no vacuum subtraction), the theory
   has a mass gap (`PhaseGap.lean`, `jointExistenceWithGap_of_gap`); the unique vacuum is not needed for the terminal;
+- if each single word's reflected two-point function in the mixed state converges exponentially at one rate
+  (`MixedWordDecay`: no linear combinations, no uniformity, any limit), the theory has a mass gap (`WordDecay.lean`,
+  `jointExistenceWithGap_of_mixedWordDecay`); the gap inequality implies it (`mixedWordDecay_of_gap`);
 - the inequality holds at strong coupling, `|β|` below about `0.004`, with the infinite-volume limit
   (`TimeClustering.lean`, `InfiniteVolume.lean`);
 - the inequality is equivalent to: a gap above the ground space together with a unique vacuum
@@ -33,7 +36,7 @@ stated that inequality in the thesis's terms and pinned down what is missing.
 
 | Statement | Where | Kind |
 |---|---|---|
-| `OneScaleGap` | `Challenge.lean`, the one `sorry` | the mass gap: the gap inequality alone, no vacuum statement (since `PhaseGap.lean`, 2026-11-15 evening; before that the `sorry` was `OneScaleInequality`) |
+| `MixedWordDecay` | `Challenge.lean`, the one `sorry` | the mass gap, in its weakest form here: each single word's reflected two-point function in the mixed state converges exponentially, constants free (`WordDecay.lean`, 2026-11-15 evening). Before that the `sorry` was `OneScaleGap` (`PhaseGap.lean`), and before that `OneScaleInequality` |
 | `ReferenceGap` | `ReferenceLevel.lean` (the other session) | physics: the blocked Wilson theory at their reference lattice has a gap. Nothing touches it |
 | `ProjectedDecay`, `ConditionalDecay` | `ReferenceLevel.lean` | bounds inside their library; heavy, of a known kind |
 | `Δ ≤ 2⁻¹⁰` at one physical box (T8) | §1 below | the trace route's input |
@@ -76,7 +79,7 @@ for the files added today were written by `lake env lean -o`.
 |---|---|
 | Terminal | `YangMills.JointExistenceWithGap` (`YMGap/MassGap.lean`): their existence statement with `HasMassGap Δ` |
 | Proved | `jointExistenceWithGap_of_inequality : OneScaleInequality → JointExistenceWithGap` (`TheirTheorem.lean`), on their `YangMills.constructed` |
-| Open | one `sorry`, `oneScaleGap : OneScaleGap` (`Challenge.lean`); the terminal from it is `jointExistenceWithGap_of_gap` (`PhaseGap.lean`). Until 2026-11-15 evening the `sorry` was `oneScaleInequality` |
+| Open | one `sorry`, `mixedWordDecay : MixedWordDecay` (`Challenge.lean`); the terminal from it is `jointExistenceWithGap_of_mixedWordDecay` (`WordDecay.lean`). Chain: `OneScaleInequality → OneScaleGap → MixedWordDecay → JointExistenceWithGap`, each arrow proved |
 | Split (new) | `OneScaleInequality ↔ OneScaleGap ∧ VacuumUnique` (`SecondDifference.lean`): the gap above the ground space, with no vacuum subtraction, and the unique vacuum. These are the assessors' open items 1 and 2 |
 
 Added 2026-11-15 in this pass, each checked alone, standard axioms, not yet built by `lake`:
@@ -130,7 +133,7 @@ no observable, no vacuum subtraction, and it yields the gap and the unique limit
 | T5 | Four directions in T1. The defect is `16 log Z(n) − log Z(2n)` on the hypercubic torus, with four one-direction defects | to do; the algebra of `trace.tex` Proposition "Rectangular doubling criterion" with four directions; read `finite-volume.tex` for whether their Proposition is already for any dimension |
 | T6 | Wilson tori with four different periods, and the transfer operator in each direction: positive, trace class, `Z = Tr Kⁿ`. The submission's lattice has one side length, so this is new lattice code here; reflection positivity in every direction is `reflection_positive_wilsonLaw` after a relabelling of axes | to do; the largest piece of construction. In their library: `YM.Slice.reflected_positive`, and the transfer-operator representation used in their Theorem 5.1 (locate) |
 | T7 | From the gap of the transfer operators at every volume to `LatticeGapAbove` and `VacuumUnique` for their family (the slab estimate and the plane limit of `trace.tex` §"Local insertions and the volume limit"), then `OneScaleInequality` by the split | to do; this is where the two halves of the split are both produced. Since `PhaseGap.lean`, `LatticeGapAbove` alone is enough for the terminal |
-| T8 | **The input**: `Δ ≤ 2⁻¹⁰` at one box of fixed physical size along the family. Stated as a named open statement on the Wilson partition functions, replacing `oneScaleGap` | open (physics). Nothing here proves it. In two dimensions it came from exact renormalisation; here it would have to come from control of `log Z` at the physical scale |
+| T8 | **The input**: `Δ ≤ 2⁻¹⁰` at one box of fixed physical size along the family. Stated as a named open statement on the Wilson partition functions, replacing `mixedWordDecay` | open (physics). Nothing here proves it. In two dimensions it came from exact renormalisation; here it would have to come from control of `log Z` at the physical scale |
 
 After T7 the project's single `sorry` would be T8: an inequality between five partition functions.
 
@@ -157,7 +160,8 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   (`jointExistenceWithGap_of_gap`), with no `VacuumUnique`. The gap inequality is localised in every phase through
   the characters of their compression algebra (`YM/Phase/Mixture.lean`: `Spread.atom`, `Resolution.character`,
   `Selection.Certificate.chosen`) and the composition of slab operators (`Spread.concatenate`, `blank`).
-  `Challenge.lean`'s `sorry` is now `OneScaleGap`.
+  `Challenge.lean`'s `sorry` became `OneScaleGap`, and then `MixedWordDecay` (`WordDecay.lean`, same evening):
+  decay of each single word in the mixed state, which `OneScaleGap` implies.
 
 ### B. The unique vacuum (`VacuumUnique`)
 - Next: B1, its lattice form: the connected reflected pair of `F` with `F_t` tends to zero as `t → ∞`, with no

@@ -9,6 +9,7 @@ import YMGap.LatticeContraction
 import YMGap.SmearedVectors
 import YMGap.TheirTheorem
 import YMGap.PhaseGap
+import YMGap.WordDecay
 
 /-!
 # The open statement (2026-11-15)
@@ -18,27 +19,33 @@ The terminal `YangMills.jointExistenceWithGap` is proved here from the submissio
 statement, left open with a proof placeholder. Nothing imports this file. It is not in the default build target,
 so the default build has no `sorry`.
 
-* `YangMills.oneScaleGap` — **the open problem: one gap inequality at one scale on the Wilson lattice measures.**
-  Every family carrying the data of the submission's construction (`YM.Spec.Final`) satisfies, for some physical
-  time `s > 0` and some `κ < 1`: every finite combination `F` of smeared words in the future half-space has, on all
-  large volumes and in each all fine lattices, and up to any `ε > 0`,
-  `κ Re ⟨(θF)^* · F⟩ − (1 + κ) Re ⟨(θF)^* · F_s⟩ + Re ⟨(θF)^* · F_{2s}⟩ ≥ 0`,
-  where the expectations are under the Wilson law of the lattice and `F_s` is `F` moved forward in time by `s`
-  (`OneScaleGap`, `LatticeGapAbove`, `YMGap/SecondDifference.lean`). Only reflected two-point pairs enter: no
-  expectation value is subtracted and nothing is asked of the vacuum. Nothing in this project proves it.
+* `YangMills.mixedWordDecay` — **the open problem: decay of single words in the mixed state.** For every family
+  carrying the data of the submission's construction (`YM.Spec.Final`), there is a rate `Δ > 0` such that, for
+  each word `W` of fields at strictly increasing positive Euclidean times, the correlation of the mixed state at
+  the reflected word followed by the word moved forward in time by `t` converges exponentially:
+  `‖S(θW · τ_t W) − c‖ ≤ K e^{−Δt}` for `t ≥ t₀`,
+  with `K`, `t₀` and the limit `c` depending on `W` (`MixedWordDecay`, `Hierarchy.MixedDiagonalDecay`,
+  `YMGap/WordDecay.lean`). One word at a time; no linear combinations, no uniformity over words, nothing asked of
+  the limit, no statement about the vacuum. The correlations `S` are the public mixed correlations, the limits of
+  the Wilson lattice expectations. Nothing in this project proves it.
 
 The existence part is not restated here. It is their theorem.
 
-## The change of 2026-11-15, evening
+## The changes of 2026-11-15, evening
 
-Until then the open statement was `OneScaleInequality` (`YMGap/TheirTheorem.lean`): the inequality with the
-vacuum subtracted, which is the gap inequality above together with uniqueness of the vacuum of the mixed theory
-(`oneScaleInequality_iff_gap_and_vacuum`, `YMGap/SecondDifference.lean`). `YMGap/PhaseGap.lean` proves that the
-terminal needs the gap inequality only (`jointExistenceWithGap_of_gap`): every phase, the selected one included,
-decays at the rate of the gap of the mixed theory, by the characters of the submission's phase decomposition. So
-the vacuum statement `VacuumUnique` is no longer an input, and the open statement here is the weaker one.
-`jointExistenceWithGap_of_inequality` (`YMGap/TheirTheorem.lean`) remains, and `OneScaleInequality` implies
-`OneScaleGap`.
+The open statement was first `OneScaleInequality` (`YMGap/TheirTheorem.lean`): an inequality at one time step for
+every finite combination of smeared words, with the vacuum subtracted. It is a gap inequality together with
+uniqueness of the vacuum of the mixed theory (`oneScaleInequality_iff_gap_and_vacuum`,
+`YMGap/SecondDifference.lean`).
+
+1. `YMGap/PhaseGap.lean`: the terminal needs the gap inequality only (`jointExistenceWithGap_of_gap`). Every
+   phase, the selected one included, decays at the rate of the gap of the mixed theory, by the characters of the
+   submission's phase decomposition. The open statement became `OneScaleGap`.
+2. `YMGap/WordDecay.lean`: the terminal needs only decay of each single word (`jointExistenceWithGap_of_mixedWordDecay`),
+   and the gap inequality implies it (`mixedWordDecay_of_gap`). The open statement became `MixedWordDecay`.
+
+So `OneScaleInequality → OneScaleGap → MixedWordDecay → JointExistenceWithGap`, each arrow a theorem of this
+project. `jointExistenceWithGap_of_inequality` and `jointExistenceWithGap_of_gap` remain.
 
 Proved and no longer open:
 
@@ -58,12 +65,15 @@ Proved and no longer open:
   smeared words);
 * the lattice gap inequality is the gap inequality of the limit, in both directions
   (`YangMills.latticeGapAbove_iff_gapAbove`, `YMGap/SecondDifference.lean`);
-* the gap inequality of the mixed theory gives diagonal decay, and so the mass gap, of the selected phase
-  (`YangMills.diagonalDecay_of_off_ground`, `hasMassGap_of_gapAbove`, `YMGap/PhaseGap.lean`).
+* contraction off the ground space of the mixed theory gives diagonal decay, and so the mass gap, of the selected
+  phase (`YangMills.diagonalDecay_of_off_ground`, `hasMassGap_of_gapAbove`, `YMGap/PhaseGap.lean`);
+* decay of every single word in the mixed state gives contraction off the ground space
+  (`YangMills.contracts_off_ground_of_groundDecaying`, `hasMassGap_of_mixedDiagonalDecay`,
+  `YMGap/WordDecay.lean`).
 
-The quantifier. `OneScaleGap` asks the inequality of every family with the data `Final`, because the submission's
-theorem is an existence statement and the inequality has to hold for the family it produces. `Final` carries the
-construction's own certificates (`Seed.cutoff : C.Makes`, `calibration`).
+The quantifier. `MixedWordDecay` asks the decay of every family with the data `Final` and every reader, because
+the submission's theorem is an existence statement and the decay has to hold for the hierarchy it produces.
+`Final` carries the construction's own certificates (`Seed.cutoff : C.Makes`, `calibration`).
 
 Three statements of earlier versions of this file are no longer on the route and are not proved: `TransferInput`
 (the transfer step for every hierarchy with the public properties; `YMGap/Reduction.lean`), `EuclideanInput`
@@ -73,14 +83,14 @@ Three statements of earlier versions of this file are no longer on the route and
 
 namespace YangMills
 
-/-- **Open (physics).** Every family carrying the data of the submission's construction satisfies the gap
-inequality on its Wilson lattice measures, at some physical time `s > 0` with some factor `κ < 1`. Reflected
-two-point pairs only; no statement about the vacuum. -/
-theorem oneScaleGap : OneScaleGap := by
+/-- **Open (physics).** For every family carrying the data of the submission's construction, each single word's
+reflected two-point function in the mixed state converges exponentially in Euclidean time, at one common rate;
+the constant, the starting time and the limit may depend on the word. -/
+theorem mixedWordDecay : MixedWordDecay := by
   sorry
 
 /-- **The terminal**, from the submission's theorem and the open statement above. -/
 theorem jointExistenceWithGap : JointExistenceWithGap :=
-  jointExistenceWithGap_of_gap oneScaleGap
+  jointExistenceWithGap_of_mixedWordDecay mixedWordDecay
 
 end YangMills

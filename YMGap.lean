@@ -74,3 +74,8 @@ import YMGap.ClassField
 import YMGap.WilsonBessel
 import YMGap.HagedornGibbsBias
 import YMGap.PolyakovClasses
+import YMGap.HolonomyTrace
+import YMGap.LinkHolonomy
+import YMGap.TwoPlaces
+import YMGap.WilsonSelection
+import YMGap.RectangleSpans

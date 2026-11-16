@@ -11,6 +11,63 @@ rh-lean is changed only from a session rooted there; nothing is committed until 
 working in this folder (`LadderGap.lean`, `OAI/`), so shared files (`README.md`, `YMGap.lean`, `lakefile.toml`,
 the mechanisms note) get small edits only.
 
+## Status, 2026-11-15 evening: progress and where we are
+
+**In one line.** The mass gap of the OpenAI theory rests on one open inequality. Nothing proves it. Today's work
+stated that inequality in the thesis's terms and pinned down what is missing.
+
+**Proved, in Lean** (no `sorry` outside `Challenge.lean`; each file checked alone with `lake env lean`):
+
+- the OpenAI theory exists (their theorem, built here);
+- if the one-scale inequality holds, the theory has a mass gap and a unique vacuum (`TheirTheorem.lean`);
+- the inequality holds at strong coupling, `|β|` below about `0.004`, with the infinite-volume limit
+  (`TimeClustering.lean`, `InfiniteVolume.lean`);
+- the inequality is equivalent to: a gap above the ground space together with a unique vacuum
+  (`SecondDifference.lean`); the thesis's pencil having Krein index one, pole-paid positivity, the swap by sector, the
+  area of every pair of vectors (`KreinPencil.lean`); the area statement on two copies of Wilson's law
+  (`ReplicaArea.lean`); a Hecke step at any `q`, at its own time (`HeckeStep.lean`).
+
+**Open.**
+
+| Statement | Where | Kind |
+|---|---|---|
+| `OneScaleInequality` | `Challenge.lean`, the one `sorry` | the mass gap |
+| `ReferenceGap` | `ReferenceLevel.lean` (the other session) | physics: the blocked Wilson theory at their reference lattice has a gap. Nothing touches it |
+| `ProjectedDecay`, `ConditionalDecay` | `ReferenceLevel.lean` | bounds inside their library; heavy, of a known kind |
+| `Δ ≤ 2⁻¹⁰` at one physical box (T8) | §1 below | the trace route's input |
+
+**The thesis's idea, as it stands** (Tom, confirmed: "`q` is the blocking scale, `P` the family of lattices").
+
+- A Hecke step `T_q` is a blocking: a sum over the `q + 1` coarser sublattices `αΛ`, `α` a quaternion of norm `q`, a
+  rotation and a dilation by `√q`. Deligne is a uniform contraction of that step.
+- The submission's block step is the scalar one, `L·ℤ⁴`. It is two half-steps, `α` then its conjugate
+  (`HalfBlock.lean`). A gauge-covariant half-step block map exists on `ℤ⁴` (`HalfBlockKernel.lean`).
+- rh-lean already had the half-step: `GammaHalfStep` and its chain, now compiling here (`RHClose/`).
+- **Missing, in order of weight.** (1) Any statement that carries Deligne's bound from functions on the 15 lattice
+  classes to functions of gauge fields on those lattices. This is the real gap in the idea. (2) A half-step kernel
+  with a measure, on the tori a half-step lands on (`ℤ⁴/βℤ⁴`, not cubic).
+
+**Learned today, including what does not work.**
+
+- The prime alone fixes a unit of time and does not select a theory: any gapped theory is a Hecke step at every `q`
+  (`exists_isHeckeStep_iff`).
+- `T_3/4` at level 167 cannot be the transfer step: six of its fourteen cusp eigenvalues are negative. Only
+  `4 − T_3` as a Hamiltonian is consistent with reflection positivity.
+- 167 is not about glueballs (Tom). The comparison in `review_checks_2026-11-15/hecke_spectrum/` is a record only.
+- rh-lean's `PFLevel` is a statement about the Weil form and does not correspond to the one-scale inequality.
+- The half-step bound on the Wilson weight's Bessel coefficients (`WilsonBessel.lean`) controls one link for
+  couplings up to about `3.5` and is empty at large coupling. It does not bound the four-dimensional transfer step.
+- "Some map into the Brandt module exists" is equivalent to its conclusion; only a particular map would mean
+  something.
+
+**State of the tree.** `ym_gap` is committed in new-physics (`ab6ea1673`, `3dfdf645d`), not pushed. rh-lean has a
+copy of five files (`intake/raw/plans_2026-11-15/ym_krein_pencil/`, commits `465cf2bf`, `04afd0a9`, `a9202741`), not
+pushed. No whole-project build was run (Tom: no full builds). `RHClose/` is not in `lakefile.toml`. Compiled modules
+for the files added today were written by `lake env lean -o`.
+
+**Next. Not started; each needs Tom's direction.** The two missing items above; the two decay statements in
+`ReferenceLevel.lean` (the other session's file); the rest of track G (§2).
+
 ## 0. Where it stands
 
 | | |
@@ -33,6 +90,10 @@ Added 2026-11-15 in this pass, each checked alone, standard axioms, not yet buil
 | `YMGap/KreinPencil.lean` | the thesis's pencil form for the transfer step (`pen ℓ` of the Brandt tower, with the vacuum for the photon): the one-scale inequality is "Krein index one" (`contractsAt_iff_no_negPlane`), is pole-paid positivity, splits by sector under a swap, and is contraction of the area of every pair of vectors (`contractsAt_iff_area`: the swap-odd part of two copies, where there is no vacuum); the terminal from either form. `TraceConcentration` gained `Z_sq_sub_Z_two_mul`: the doubling defect is the trace on that swap-odd part |
 | `YMGap/ReplicaArea.lean` | the area statement on two copies of Wilson's law (`LatticeAreaContraction`: antisymmetrised reflected pairs, no expectation value subtracted), equivalent to the one-scale inequality of the limit in both directions; the terminal from it |
 | `YMGap/WilsonPencil.lean` | the Wilson pencil's companion transfer and invariant metric at any `q`; the vacuum is the indefinite direction |
+| `YMGap/HeckeStep.lean` | the thesis's identification of the gauge theory with `T_q`, for the transfer step; true at strong coupling; equivalent to a gap at every `q` |
+| `YMGap/HalfBlock.lean`, `HalfBlockKernel.lean` | the scalar block is two quaternion half-steps; a gauge-covariant half-step block map on `ℤ⁴` |
+| `RHClose/` (four modules) | rh-lean's half-step chain, copied and compiling at this pin |
+| `YMGap/WilsonBessel.lean` | the half-step bound for the Bessel coefficients of the Wilson weight |
 
 ## 1. The route this plan puts first: the trace route
 

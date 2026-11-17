@@ -16,6 +16,7 @@ import YMGap.ClassField
 import YMGap.LetterCoupling
 import YMGap.ClassSplit
 import YMGap.HalfStep
+import YMGap.HalfStepNoise
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -96,3 +97,9 @@ import YMGap.HalfStep
 #print axioms YangMills.HalfBlock.halfBlock_α₃_indicator
 #print axioms YangMills.HalfBlock.straight_not_determined
 #print axioms YangMills.HalfBlock.straight_not_determined_two
+#print axioms YangMills.HalfBlock.integral_noise
+#print axioms YangMills.HalfBlock.noise_conj
+#print axioms YangMills.HalfBlock.measurable_transport
+#print axioms YangMills.HalfBlock.halfStepDensity_total
+#print axioms YangMills.HalfBlock.measurable_halfStepDensity
+#print axioms YangMills.HalfBlock.halfStepDensity_gauge

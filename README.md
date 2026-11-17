@@ -160,7 +160,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/HalfStep.lean` | Mathlib and `HalfBlockKernel.lean` only: **the half-step onto any sublattice, on the torus, and what it forgets**. The transport reads only the links of its path (`transport_congr`); the half-step onto the sublattice spanned by any four vectors `M μ` (`halfStep`, **`halfStep_gauge`**, `two_halfSteps`), of which the quaternion half-step is a case (`halfBlock_eq_halfStep`); the half-step of a field periodic under `Λ` is periodic under `{y : lin M y ∈ Λ}` (**`halfStep_periodic`**); for `N(α) = q` and fine period `qk ℤ⁴` the coarse period is `k ᾱ ℤ⁴` (**`coarsePeriod_mul`**), not cubic for `α = 1 + i + j` (`coarsePeriod_not_cubic`); for `α₃ = 1 + i + j` the fine link from `e₀` to `2e₀` is on the submission's straight coarse link `0 → 3e₀` and on no staircase (`halfBlock_α₃_indicator`), so no function of one half-step's field, or of two (`α₃` then `ᾱ₃`, landing on `3ℤ⁴`), gives the straight link (**`straight_not_determined`**, **`straight_not_determined_two`**); no measure; no `sorry` |
 | `YMGap/HalfStepNoise.lean` | Mathlib and `HalfStep.lean` only: **the noise kernel around the half-step**, built as the submission's `StepData.noise`: `noise μ w Q V = ∏_b Z⁻¹ w(V_b Q_b⁻¹)` on a finite set of coarse links, a probability density against the Haar product for every prediction (**`integral_noise`**, right invariance) and unchanged by the same transformation of prediction and field for a class function `w` (`noise_conj`); the transport is measurable in the fine field (`measurable_transport`); the half-step kernel `halfStepDensity` (noise around the half-step's prediction) is a probability density for every fine field (**`halfStepDensity_total`**), jointly measurable, and gauge covariant (**`halfStepDensity_gauge`**); no frames; no `sorry` |
 | `YMGap/HalfStepHaar.lean` | on `HalfStepNoise.lean` and `ClassField.lean`: **the half-step carries Haar measure to Haar measure**. The private-link criterion on finitely many links (**`map_eq_pi_of_private`**: if each coarse link is `A_c · W_{p c}^{±1} · B_c` with distinct private fine links not read by any `A`, `B`, the image of the product of an invariant probability measure is the product); with `PrivateLinks M` the half-step carries the infinite Haar product over the links of `ℤ⁴` to itself (**`map_halfStepF`**); decidable certificates for the four half-step sublattices of norm 3 (`cert3`, by `decide`) and **`map_halfStep_three`**; the member of `FieldFamily` with a gauge field, law the Haar product at every depth, consistency proved (**`haarField`**, `haarField_gauge` for the submission's groups). Zero coupling, one class (the bound is empty); no `sorry` |
-| `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg` |
+| `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -2181,6 +2181,30 @@ proved.
   `HolonomyTrace.ratio_le_max_letter` on each spectrum). Bosonic letters only.
 * **Doors**: `jointExistenceWithGap_of_sliceGap`, **`jointExistenceWithGap_of_timeDefect`**,
   **`jointExistenceWithGap_of_dominated`**, each with `SliceTransferBridge`.
+
+**T7, split and proved from its third part (2026-11-17).** Tom: "Prove T7 next", "Yes, split and prove". The first
+version called T7 construction; it is not. On a torus of finite period a reflected pair is
+`Σ_{m,n} w_{mn} μ_nᵘ μ_mᵛ` over pairs of states; the ratio bounds `μ_n` only against the top state, and a term with an
+excited state `m` can make the gap combination negative. So:
+
+* **T7a, `TransferForm`** (construction; not proved): at all large lattices, the reflected pairs at the shifts `0, 1,
+  2` are limits of transfer forms (`PairRep`: spectra with the Wilson traces, weights `w ≥ 0`, a remaining period
+  `R`). Their spacing is `a_N = 1/denominator N`, so with `ℓ = 1/2` the shifts are `denominator N` and twice that
+  many lattice steps: no shift falls off the lattice. `SliceRatio` is now stated for every family of spectra with the
+  Wilson traces, so that it applies to the spectra of a transfer form; `sliceRatio_of_timeDefect` proves that form
+  (the argument of `wilson_gap` uses only the convergence of the traces).
+* **T7b, `gap_form_ge`** (proved): `κP₀ − (1 + κ)P₁ + P₂ ≥ −Θ/4`, `Θ` the excited-state part of the pair at shift
+  zero. Top state: `(a − 1)(a − κ) ≥ 0` because `a = μᵏ ≤ rᵏ ≤ κ`; excited state:
+  `a² − (1 + κ)ab + κb² = (a − (1 + κ)b/2)² + κ(2 − κ)b²/4 − b²/4 ≥ −b²/4`. `PairRep.gap`: in the limit.
+* **T7c, `ThermalVanishes`** (open; analysis): a transfer form whose excited-state part is eventually at most `ε`. It
+  contains T7a. `thermalPart_le` (`Θ ≤` row weight `·` excited trace at the remaining period) with `Spectrum.s_le`
+  gives `thermalVanishes_of_byDefect`: T7c from `ThermalByDefect`, the row weight times `D e^D` below `ε`, `D` the
+  time defect of the Wilson partition functions at the torus's remaining period. Sufficient, not necessary: whether
+  the row weight of their renormalised insertions stays bounded as the cutoff is removed is not known here.
+* **`sliceTransferBridge_of_thermalVanishes`**: T7 from T7c, `κ = e^{−Δ}`. Doors
+  `jointExistenceWithGap_of_sliceGap_thermal`, **`jointExistenceWithGap_of_timeDefect_thermal`**,
+  `jointExistenceWithGap_of_dominated_thermal`, **`jointExistenceWithGap_of_timeDefect_byDefect`** (both inputs are
+  time defects of the Wilson partition functions). Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 After it (`dag/ROUTES.md`): 33 of 122 modules on a route (`OpeningTrace`, `OpeningTraceWilson`, `SliceDoubling`,
 `SliceGap`, `SliceGaussLaw`, `TraceConcentration`, `HolonomyTrace` and this file joined), 34 closed statements reach

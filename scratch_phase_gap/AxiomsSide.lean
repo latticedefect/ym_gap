@@ -28,6 +28,8 @@ import YMGap.CoarseLoopPairs
 import YMGap.HalfStepPairs
 import YMGap.ProjectedAreas
 import YMGap.Flip167
+import YMGap.Ramanujan167a
+import YMGap.Ramanujan167b
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -248,3 +250,5 @@ import YMGap.Flip167
 #print axioms YangMills.Flip167.odd_two_contracts
 #print axioms YangMills.Flip167.odd_three_contracts
 #print axioms YangMills.Flip167.rate_three_eq
+#print axioms YangMills.Ramanujan167.ramanujan_5_to_43
+#print axioms YangMills.Ramanujan167.ramanujan_47_to_97

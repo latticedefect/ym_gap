@@ -175,6 +175,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/ClassClock.lean` | on `ClassHolonomy.lean` and `ReferenceCoupling.lean`: **the half-step on two clocks, time and blocking**. `sqNorm_iterate_le`, `abs_pair_iterate_le`, `decayRate`, `decay_of_clock`, `power_of_log_clock`; reading A: `ClassTimeModel`, `referenceClusters_of_classTime`, `ClassTimeInput`, `referenceGapAbove_of_classTime`, `jointExistenceWithGap_of_classTime`; reading B: `ClassBlockModel`, `projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `ClassBlockInput`, `jointExistenceWithGap_of_classBlock` |
 | `YMGap/Level23.lean` | on `ClassClock.lean`: **the Leech prime, the three supersingular curves mod 23**, ported from rh-lean `MonsterFlip.lean` with FLT's `Φ₂` restated. `ssJ23`, `fibrePoly_phiTwo_ssJ23` (`B₂(23)` is the `Φ₂`-correspondence), `level23_two`, `brandt23_golden`, `level23_two_contracts` (rate `(φ/3)²`), `level23_two_ramanujan`, `level23_two_sqLoss`, `level23_two_poincare`, `level23_two_holonomy`; doors `jointExistenceWithGap_of_classTime23`, `jointExistenceWithGap_of_classBlock23` | `YMGap` |
 | `YMGap/Flip167.lean` | on `Level23.lean` and `LatticeClasses.lean`: **the flip of the fifteen classes at 167, and its golden plane**. `flip167` exchanges the classes `4, 6` and `7, 8` and fixes eleven (`flip167_involutive`, `flip167_fixed`); the tables of norm 2 and 3 are unchanged when both classes are flipped (`brandt167_flip`, `brandt167_three_flip`), so the half-steps commute with the flip (`step_two_flip`, `step_three_flip`). On the observables that change sign under the flip, a plane: `B₂² + B₂ = 1`, `B₃² + B₃ = 1`, `B₃ = −1 − B₂` (`golden_two`, `golden_three`, `two_three_conjugate`), and a half-step contracts the square norm by `(φ/3)²` at norm 2, the `rate23` of `Level23.lean`, and by `(φ/4)²` at norm 3 (`odd_two_contracts`, `odd_three_contracts`). Not here: that the table is the level's operator; that the plane is the newform `167.2.a.a`; anything about L-functions (LMFDB, `scratch_lmfdb/`). |
+| `YMGap/Ramanujan167a.lean`, `YMGap/Ramanujan167b.lean` | on `LatticeClasses.lean`, written by `scripts/ramanujan167.sage`: **the bound of Ramanujan at level 167 for the half-steps of every prime norm from 5 to 97**. For each of the 23 norms: the table `brandt167q<q>` of the fifteen classes, the family `level167q<q>`, an exact certificate checked entry by entry by the kernel, and **`level167q<q>_ramanujan`**; `ramanujan_5_to_43`, `ramanujan_47_to_97`. With the norms 2 and 3 already in `LatticeClasses.lean`: the 25 primes below 100. Not here: all primes at once (Deligne); that the tables are the Brandt matrices; LMFDB's polynomials. |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -2719,6 +2720,42 @@ Checked 2026-11-17: `Flip167.lean` (304 lines, 28 theorems and lemmas, no `sorry
 `lake env lean -o`, no errors, no warnings, 7 seconds, 2.0 GB at peak; `#print axioms` gives `propext`,
 `Classical.choice`, `Quot.sound` (or fewer) for its thirteen theorems listed in
 `scratch_phase_gap/AxiomsSide.lean`. No `lake build` was run.
+
+## The bound of Ramanujan at level 167 at every prime norm below 100 (2026-11-17)
+
+Tom: "Ramanujan at more primes". `YMGap/Ramanujan167a.lean` (norms 5 to 43) and `YMGap/Ramanujan167b.lean`
+(norms 47 to 97), written by `sage scripts/ramanujan167.sage`, on `LatticeClasses.lean`.
+
+`LatticeClasses.lean` proves the bound for the half-steps of norm 2 and norm 3 between the fifteen classes, from
+exact certificates. These two files do the same for the 23 primes from 5 to 97, with the same theorem
+(`HalfStepFamily.ramanujan_of_certificate`) and the same method: for each norm `q`, the table `B_q(167)`, and
+nonnegative integers `a_k` and integer vectors `v_k` with
+`N · (83 (4q M − Bᵀ M B) + (q − 1)² m mᵀ) = Σ a_k v_k v_kᵀ`, which the kernel checks entry by entry.
+
+- For each norm: `brandt167q<q>`, `level167q<q>`, **`level167q<q>_ramanujan`**: every eigenvalue of the table off
+  the constants is at most `2√q` in absolute value.
+- **`ramanujan_5_to_43`**, **`ramanujan_47_to_97`**: all of them. With `level167_two_ramanujan` and
+  `level167_three_ramanujan`, the bound holds at the 25 primes below 100.
+- By `HalfStepFamily.sqLoss_step_le` and `dissipation_ge`, at each of these norms the loss of every class
+  observable contracts by `4q/(q + 1)²` at every half-step, and the entropy is dissipated at the rate
+  `(√q − 1)²/(q + 1)`, with no hypothesis.
+
+The largest eigenvalue off the constants against `2√q` is in each file's header; the nearest approach is
+`0.971` at norm 3, and `0.949` at norm 97 among the new ones. The certificates' integers have up to 189 digits.
+
+Why Sage and not LMFDB for this: Lean needs the table of the walk at each norm and a proof object. LMFDB stores
+the eigenvalue data of `T_q` (polynomials, angles) and has no operator matrices at level 167, and a database row
+is not a proof. LMFDB's polynomials agree with these tables at all 25 primes (`scratch_lmfdb/model.sage`); that
+comparison is outside Lean.
+
+Not here: the bound at all primes at once (Deligne's theorem with Jacquet–Langlands; not in Mathlib); that the
+tables are the Brandt matrices of the maximal order at 167; LMFDB's polynomials as Lean statements; a gauge
+field; the gap; anything on `WordLossContraction`.
+
+Checked 2026-11-17: `Ramanujan167a.lean` (1,135 lines, 73 theorems) and `Ramanujan167b.lean` (1,044 lines, 67
+theorems), no `sorry`, each compiled alone with `lake env lean -o`, no errors, no warnings, about 20 seconds and
+3.4 GB at peak each (the 23 norms in one module took 5.9 GB, so they are two); `#print axioms` gives `propext`,
+`Classical.choice`, `Quot.sound` for the two summary theorems. No `lake build` was run.
 
 ## The time transfer spectra on the route: T7 stated, two inputs (2026-11-17)
 

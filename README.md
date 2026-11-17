@@ -161,6 +161,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/HalfStepNoise.lean` | Mathlib and `HalfStep.lean` only: **the noise kernel around the half-step**, built as the submission's `StepData.noise`: `noise μ w Q V = ∏_b Z⁻¹ w(V_b Q_b⁻¹)` on a finite set of coarse links, a probability density against the Haar product for every prediction (**`integral_noise`**, right invariance) and unchanged by the same transformation of prediction and field for a class function `w` (`noise_conj`); the transport is measurable in the fine field (`measurable_transport`); the half-step kernel `halfStepDensity` (noise around the half-step's prediction) is a probability density for every fine field (**`halfStepDensity_total`**), jointly measurable, and gauge covariant (**`halfStepDensity_gauge`**); no frames; no `sorry` |
 | `YMGap/HalfStepHaar.lean` | on `HalfStepNoise.lean` and `ClassField.lean`: **the half-step carries Haar measure to Haar measure**. The private-link criterion on finitely many links (**`map_eq_pi_of_private`**: if each coarse link is `A_c · W_{p c}^{±1} · B_c` with distinct private fine links not read by any `A`, `B`, the image of the product of an invariant probability measure is the product); with `PrivateLinks M` the half-step carries the infinite Haar product over the links of `ℤ⁴` to itself (**`map_halfStepF`**); decidable certificates for the four half-step sublattices of norm 3 (`cert3`, by `decide`) and **`map_halfStep_three`**; the member of `FieldFamily` with a gauge field, law the Haar product at every depth, consistency proved (**`haarField`**, `haarField_gauge` for the submission's groups). Zero coupling, one class (the bound is empty); no `sorry` |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
+| `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -2215,6 +2216,33 @@ its identification with the quadrature spectra is part of T7.
 Checked 2026-11-17: `TimeDefectRoute.lean` compiled alone with `lake env lean -o`, no errors, no warnings;
 `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for the three doors and
 `familySliceGapInput_of_timeDefect`. No `lake build` was run.
+
+## T7a, first half: a transfer form from quadrature matrices (2026-11-17)
+
+Tom: "go back to your list and get everything sorted". `YMGap/TransferTrace.lean` proves the linear algebra in T7a
+and leaves one statement about traces of matrices.
+
+* **`trace_pair`**: for a Hermitian `H` with eigenvalues `λ` and eigenvector unitary `U` (Mathlib's
+  `spectral_theorem`: `H = U D U*`), and any `A`, `tr(A* Hᵘ A Hᵛ) = Σ_{m,n} |B_{nm}|² λ_nᵘ λ_mᵛ` with `B = U* A U`.
+  `Hᵘ = U Dᵘ U*`, then the cyclicity of the trace. `trace_pow`: `tr Hᴺ = Σ λᴺ`.
+* `specOf`: the spectrum of a positive semidefinite matrix with positive trace (a largest eigenvalue as the top,
+  positive since the trace is).
+* **`QuadPairs`**: positive semidefinite matrices `H_j` with `re tr H_jᴺ` converging to the Wilson partition
+  functions, matrices `A_j`, normalisations `z_j > 0`, such that the pairs at the shifts `0, k, 2k` are the limits of
+  `re tr(A_j* H_jᵘ A_j H_jᵛ)/z_j` with `u + v = R + 2k`. **`QuadPairs.toPairRep`**: a transfer form with
+  `w_{mn} = |B_{nm}|² λ_top^{R+2k}/z_j ≥ 0` (`form_eq`). This is the reflection-positivity step of T7a: the weights are
+  squares because the same `A` appears on both sides.
+* **`QuadratureForm`** (T7a-ii, open): at all large lattices of the family the reflected pairs have quadrature pairs.
+  `transferForm_of_quadrature`: T7a from it. What it needs from their library: `closed_eval` (the insertions as a
+  chronological product of slab observables), `TimeKernel.learns` (the quadrature), and the time reflection taking
+  the slab operator of the future insertions to the adjoint of the past one.
+* `QuadThermal` (T7c on quadrature pairs), `thermalVanishes_of_quadThermal`, door
+  `jointExistenceWithGap_of_timeDefect_quad`.
+
+Checked 2026-11-17: `TransferTrace.lean` compiled alone with `lake env lean -o`, no errors, no warnings;
+`#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `trace_pair`, `QuadPairs.toPairRep`,
+`transferForm_of_quadrature`, `thermalVanishes_of_quadThermal`, `jointExistenceWithGap_of_timeDefect_quad`.
+No `lake build` was run.
 
 ## Build
 

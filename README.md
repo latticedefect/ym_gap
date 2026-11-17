@@ -167,6 +167,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/SpatialCluster.lean` | on `SpatialFirstOrder.lean`: **the coupling through the half-step at first order, and at all orders through the cluster of a word**. At zero temporal coupling the kinetic law is the Haar product; there a word that uses every link once is uncorrelated with every function that does not read one of its links (**`integral_word_mul`**, **`kinCov_zero_word`**), so to first order a function is moved only by the plaquettes all of whose links it reads (**`hasDerivAt_tilt_haar`**), the half-stepped field only by the fine plaquettes on its paths (**`hasDerivAt_tilt_haar_block`**), a coarse word only by the fine plaquettes inside its fine word, and not at all if there are none (**`hasDerivAt_tilt_haar_block_word_zero`**); for the half-step by `1 + i + j` the fine loop of the coarse plaquette at the origin contains no fine plaquette, in all six planes (**`no_inner_plaquette_α₃`**). All orders: a part of the potential on links that neither the word nor the rest of the potential reads drops out at every coupling (**`tilt_add_far`**); with a coupling `t_p` on every plaquette the mean of a word depends only on the couplings of a closed set of plaquettes around it (**`tilt_cluster_couplings`**, `tilt_cluster_congr`): connected clusters, without cumulants. In the Haar law, at every coupling, a plaquette with a link that nothing else reads drops out (**`tilt_haar_free_link`**, `tilt_haar_drop`): only sets of plaquettes with every link read twice move a word. No expansion written, no bound on its coefficients, no radius of convergence; the order at which a coarse plaquette first moves is not found |
 | `YMGap/SpatialClosedSet.lean` | on `SpatialCluster.lean`: **the smallest closed set of fine plaquettes on the coarse loop: seven**. `ClosedOn`: a set of plaquettes is closed on a word when every link of the word lies on one of them and every link of each lies on the word or on another of them. In the Haar law a set with no closed subset integrates to zero against the centred word (`integral_prod_mul_sub`), so couplings that contain no closed set leave the mean of the word at its Haar mean (`tilt_haar_of_no_closed`, `tilt_haar_of_card_lt`), and with one coupling `s` the word moves at the order of the smallest closed set or later (`abs_tilt_haar_sub_le`). On `ℤ⁴`, for the fine loop of the coarse plaquette of `1 + i + j` at the origin, in each of the six planes: every closed set has at least seven plaquettes, and there is one of seven (`seven_le_card`, `exists_closed_seven`; the lower bound is a search run by the kernel, `noClosed_sound`). On every finite region: `tilt_coarseLoop_of_card_lt`, `abs_tilt_coarseLoop_sub_le` (the mean of the coarse plaquette is within `K\|s\|⁷` of its Haar mean). Not here: that the seventh order is not zero; a constant uniform in the volume; a coarse law and its coupling; nonzero temporal coupling. |
 | `YMGap/CoarseLoopPairs.lean` | on `SpatialClosedSet.lean`: **the 144 pairs of links of the coarse loop, and the seven that are plaquettes**. The staircase loop of the coarse plaquette of `1 + i + j` has twelve steps (`steps_length`), 144 ordered pairs. Of the nine pairs (step of the first side, step of the second side) two are along a common axis (`parallel_card`); the other seven span plaquettes (`pairFace`, `blocked_card`), which are different, closed on the coarse loop and a smallest closed set, one to one with the seven pairs (`surface_spec`, `closedOn_surface`, `surface_smallest`, `mem_surface_iff`, `pairFace_injOn`); the other `144 − 7 = 137` pairs are not plaquettes (`not_blocked_card`). Over all pairs `i < j` of the steps `Σ s_i ∧ s_j = 2 (a ∧ b)` (`pairs_area`); the six components add to seven and none is zero (`area_seven`, `area_all_planes`); the surface has a plaquette in each of the six coordinate planes (`surface_all_planes`). Not here: that these are the blocked modes of the thesis's `144 − 7 = 137` (Tom's reading). |
+| `YMGap/HalfStepPairs.lean` | on `CoarseLoopPairs.lean`: **the pair count for other half-steps**. `reduce` cancels a step followed by the same link backwards and trims a word that leaves and returns by the same link; a function invariant under conjugation does not see it (`hol_reduce_class`, `hol_loopOf`); for `1 + i + j` the reduced loop is `coarseLoop` (`loopOf_three`). `Counted`, `SearchedTo`, `smallest_of`: the plaquettes of the non-parallel pairs (step of one side, step of the next) are a smallest closed set. `1 + i` (norm 2): 8 steps, 64 pairs, 2 or 4 by plane (`counted_two`, `smallest_two`). `2 + i` (norm 5): 12 steps, 144 pairs, 5 or 9 by plane (`counted_five`, `smallest_five`). `1 + i + j` (norm 3): 7 in each plane, all six projections (`counted_three`, `smallest_three`). Not here: every quaternion of each norm, and norms 4, 6, 7 (script); a general theorem. |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
@@ -2523,6 +2524,57 @@ Checked 2026-11-17: `CoarseLoopPairs.lean` (217 lines, 16 theorems and lemmas, n
 `lake env lean -o`, no errors, no warnings, 1.7 GB at peak; `#print axioms` gives `propext`, `Classical.choice`,
 `Quot.sound` (or fewer) for its thirteen theorems listed in `scratch_phase_gap/AxiomsSide.lean`. No `lake build`
 was run.
+
+## The pair count for other half-steps: seven in every plane is norm 3 (2026-11-17)
+
+Tom, to "Run the same pair count for other half-steps (norm 2, norm 5)?": "Yes, count them".
+`YMGap/HalfStepPairs.lean`, on `CoarseLoopPairs.lean`.
+
+**Reducing a loop.** `cancel` takes out a step followed by the same link backwards (`hol_cancel`: same
+holonomy); `trim` takes both ends off a word that leaves and returns by the same link (`hol_trim_class`: a
+function invariant under conjugation has the same value); `reduce`, **`hol_reduce_class`**. `stepsOf α k` is the
+staircase loop of the coarse plaquette of the half-step by `α` in the plane `k`, `loopOf α k` the reduced loop
+(**`hol_loopOf`**). For `1 + i + j` it is the `coarseLoop` that `SpatialClosedSet.lean` cut by hand
+(**`loopOf_three`**).
+
+**The count.** `Counted` (steps, parallel pairs, the plaquettes of the other pairs closed on the loop, the
+projected areas), `SearchedTo` (the kernel's search finds nothing smaller), **`smallest_of`**: the plaquettes of
+the pairs are a smallest closed set.
+
+| half-step | norm | steps | pairs | parallel pairs, by plane | smallest closed set, by plane | pairs left | planes with area |
+|---|---|---|---|---|---|---|---|
+| `1 + i` | 2 | 8 | 64 | 2, 0, 0, 0, 0, 2 | 2, 4, 4, 4, 4, 2 | 62 or 60 | 1, 4, 4, 4, 4, 1 |
+| `1 + i + j` | 3 | 12 | 144 | 2 in each | 7 in each | 137 | 6 in each |
+| `2 + i` | 5 | 12 | 144 | 4, 0, 0, 0, 0, 4 | 5, 9, 9, 9, 9, 5 | 139 or 135 | 1, 4, 4, 4, 4, 1 |
+
+(`counted_two`, `smallest_two`; `counted_three`, `smallest_three`; `counted_five`, `smallest_five`. The planes are
+in the order `(0,1), (0,2), (0,3), (1,2), (1,3), (2,3)`.)
+
+What the table says:
+
+- **Twelve steps is not enough.** Norm 5 also has a loop of twelve steps and 144 pairs, and it gives five or nine,
+  not seven.
+- **Norm 3 is the one that is the same in every plane.** For norms 2 and 5 two of the six coarse plaquettes lie in
+  a coordinate plane (one projection, all pairs along the two axes of that plane or parallel) and the other four
+  project on four planes. For norm 3 every coarse plaquette projects on all six.
+- **In every row** the smallest closed set is the number of pairs (step of one side, step of the next) that are
+  not parallel, and it is the sum of the six projected areas: `4 − 2`, `4`; `9 − 2`; `9 − 4`, `9`.
+
+**From the script, not in Lean** (`scratch_closed_set/halfsteps.py`, in `receipt.txt`). The same numbers for
+every quaternion of each norm, up to sign: all 12 of norm 2, all 16 of norm 3, all 24 of norm 5. Norm 4:
+`1 + i + j + k` has 16 steps, 256 pairs and ten in every plane, while its projected areas add to eight and the
+plaquettes of its pairs are not always closed; the scalar `2` has 8 steps and four. Norms 6 and 7 (`2 + i + j`,
+`2 + i + j + k`): 16 and 20 steps, all six projections, projected areas 12 or 14 and 15; the search stops above
+ten.
+
+Not here: a general theorem for why the smallest closed set is the number of non-parallel pairs (it fails for
+`1 + i + j + k`); every quaternion of a norm in Lean; norms above 5; other paths than the staircase for a coarse
+link; the reading beside the thesis, which is Tom's.
+
+Checked 2026-11-17: `HalfStepPairs.lean` (335 lines, 20 theorems and lemmas, no `sorry`) compiled alone with
+`lake env lean -o`, no errors, no warnings, 19 seconds, 2.4 GB at peak; `#print axioms` gives `propext`,
+`Classical.choice`, `Quot.sound` for its twelve theorems listed in `scratch_phase_gap/AxiomsSide.lean`. No
+`lake build` was run.
 
 ## The time transfer spectra on the route: T7 stated, two inputs (2026-11-17)
 

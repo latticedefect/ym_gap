@@ -25,6 +25,7 @@ import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster
 import YMGap.SpatialClosedSet
 import YMGap.CoarseLoopPairs
+import YMGap.HalfStepPairs
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -211,3 +212,15 @@ import YMGap.CoarseLoopPairs
 #print axioms YangMills.CoarseLoopPairs.area_seven
 #print axioms YangMills.CoarseLoopPairs.area_all_planes
 #print axioms YangMills.CoarseLoopPairs.surface_all_planes
+#print axioms YangMills.HalfStepPairs.hol_cancel
+#print axioms YangMills.HalfStepPairs.hol_trim_class
+#print axioms YangMills.HalfStepPairs.hol_reduce_class
+#print axioms YangMills.HalfStepPairs.hol_loopOf
+#print axioms YangMills.HalfStepPairs.loopOf_three
+#print axioms YangMills.HalfStepPairs.smallest_of
+#print axioms YangMills.HalfStepPairs.counted_two
+#print axioms YangMills.HalfStepPairs.smallest_two
+#print axioms YangMills.HalfStepPairs.counted_five
+#print axioms YangMills.HalfStepPairs.smallest_five
+#print axioms YangMills.HalfStepPairs.counted_three
+#print axioms YangMills.HalfStepPairs.smallest_three

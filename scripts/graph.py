@@ -56,7 +56,7 @@ AREAS = [
      "SliceGaussLaw SliceGap SliceDoubling LatticeLetter PlaquetteLetter UnitaryCommutant SpecialUnitary "
      "PlaquetteDecay LetterCoupling LetterFlip TensorContraction KineticDoeblin SliceTensor KineticSlice "
      "FirstEigenvalue EigenRatio PositiveEigenfunction FiniteVolumeGap RepLetter ChargeConjugation PlaquetteCell "
-     "WordHolonomy SpatialFirstOrder SpatialCluster SpatialClosedSet CoarseLoopPairs"),
+     "WordHolonomy SpatialFirstOrder SpatialCluster SpatialClosedSet CoarseLoopPairs HalfStepPairs"),
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
      "TraceDoubling TraceConcentration HolonomyTrace WindingCopies TraceFamily TraceCountable "
      "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace"),

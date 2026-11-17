@@ -127,3 +127,110 @@ plane (1,3): side a steps ['-0', '+1', '-3'], side b steps ['+1', '-2', '+3']
 plane (2,3): side a steps ['-0', '+2', '+3'], side b steps ['+1', '-2', '+3']
    pairs along the same axis (no plaquette): [(1, 1), (2, 2)]; plaquettes: 7, distinct: 7; closed on the loop: True; is one of the smallest closed sets: True
    as pairs of loop steps (i, 3 + j): [(0, 3), (0, 4), (0, 5), (1, 3), (1, 5), (2, 3), (2, 4)]
+
+== python3 scratch_closed_set/halfsteps.py ==
+== alpha = 1 + i: norm 2, 2 steps to a side, 8 steps in the loop, 64 ordered pairs ==
+  plane (0,1): a = (1, 1, 0, 0), b = (-1, 1, 0, 0); loop 8 steps, 6 after cancelling; a^b = [2, 0, 0, 0, 0, 0], sum of |.| = 2, planes with area: 1
+     pairs (side one, side two): 4, parallel 2, plaquettes 2 (distinct 2), closed on the loop: True; smallest closed set: 2  [4 nodes]
+  plane (0,2): a = (1, 1, 0, 0), b = (0, 0, 1, 1); loop 8 steps, 8 after cancelling; a^b = [0, 1, 1, 1, 1, 0], sum of |.| = 4, planes with area: 4
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [22 nodes]
+  plane (0,3): a = (1, 1, 0, 0), b = (0, 0, -1, 1); loop 8 steps, 8 after cancelling; a^b = [0, -1, 1, -1, 1, 0], sum of |.| = 4, planes with area: 4
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [15 nodes]
+  plane (1,2): a = (-1, 1, 0, 0), b = (0, 0, 1, 1); loop 8 steps, 8 after cancelling; a^b = [0, -1, -1, 1, 1, 0], sum of |.| = 4, planes with area: 4
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [22 nodes]
+  plane (1,3): a = (-1, 1, 0, 0), b = (0, 0, -1, 1); loop 8 steps, 8 after cancelling; a^b = [0, 1, -1, -1, 1, 0], sum of |.| = 4, planes with area: 4
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [24 nodes]
+  plane (2,3): a = (0, 0, 1, 1), b = (0, 0, -1, 1); loop 8 steps, 6 after cancelling; a^b = [0, 0, 0, 0, 0, 2], sum of |.| = 2, planes with area: 1
+     pairs (side one, side two): 4, parallel 2, plaquettes 2 (distinct 2), closed on the loop: True; smallest closed set: 2  [12 nodes]
+== alpha = 1 + i + j: norm 3, 3 steps to a side, 12 steps in the loop, 144 ordered pairs ==
+  plane (0,1): a = (1, 1, 1, 0), b = (-1, 1, 0, -1); loop 12 steps, 12 after cancelling; a^b = [2, 1, -1, -1, -1, -1], sum of |.| = 7, planes with area: 6
+     pairs (side one, side two): 9, parallel 2, plaquettes 7 (distinct 7), closed on the loop: True; smallest closed set: 7  [71 nodes]
+  plane (0,2): a = (1, 1, 1, 0), b = (-1, 0, 1, 1); loop 12 steps, 12 after cancelling; a^b = [1, 2, 1, 1, 1, 1], sum of |.| = 7, planes with area: 6
+     pairs (side one, side two): 9, parallel 2, plaquettes 7 (distinct 7), closed on the loop: True; smallest closed set: 7  [504 nodes]
+  plane (0,3): a = (1, 1, 1, 0), b = (0, 1, -1, 1); loop 12 steps, 12 after cancelling; a^b = [1, -1, 1, -2, 1, 1], sum of |.| = 7, planes with area: 6
+     pairs (side one, side two): 9, parallel 2, plaquettes 7 (distinct 7), closed on the loop: True; smallest closed set: 7  [481 nodes]
+  plane (1,2): a = (-1, 1, 0, -1), b = (-1, 0, 1, 1); loop 12 steps, 10 after cancelling; a^b = [1, -1, -2, 1, 1, 1], sum of |.| = 7, planes with area: 6
+     pairs (side one, side two): 9, parallel 2, plaquettes 7 (distinct 7), closed on the loop: True; smallest closed set: 7  [342 nodes]
+  plane (1,3): a = (-1, 1, 0, -1), b = (0, 1, -1, 1); loop 12 steps, 12 after cancelling; a^b = [-1, 1, -1, -1, 2, -1], sum of |.| = 7, planes with area: 6
+     pairs (side one, side two): 9, parallel 2, plaquettes 7 (distinct 7), closed on the loop: True; smallest closed set: 7  [519 nodes]
+  plane (2,3): a = (-1, 0, 1, 1), b = (0, 1, -1, 1); loop 12 steps, 10 after cancelling; a^b = [-1, 1, -1, -1, -1, 2], sum of |.| = 7, planes with area: 6
+     pairs (side one, side two): 9, parallel 2, plaquettes 7 (distinct 7), closed on the loop: True; smallest closed set: 7  [236 nodes]
+== alpha = 1 + i + j + k: norm 4, 4 steps to a side, 16 steps in the loop, 256 ordered pairs ==
+  plane (0,1): a = (1, 1, 1, 1), b = (-1, 1, 1, -1); loop 16 steps, 16 after cancelling; a^b = [2, 2, 0, 0, -2, -2], sum of |.| = 8, planes with area: 4
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 11), closed on the loop: False; smallest closed set: 10  [223 nodes]
+  plane (0,2): a = (1, 1, 1, 1), b = (-1, -1, 1, 1); loop 16 steps, 12 after cancelling; a^b = [0, 2, 2, 2, 2, 0], sum of |.| = 8, planes with area: 4
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 11), closed on the loop: False; smallest closed set: 10  [6364 nodes]
+  plane (0,3): a = (1, 1, 1, 1), b = (-1, 1, -1, 1); loop 16 steps, 14 after cancelling; a^b = [2, 0, 2, -2, 0, 2], sum of |.| = 8, planes with area: 4
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 12), closed on the loop: True; smallest closed set: 10  [1482 nodes]
+  plane (1,2): a = (-1, 1, 1, -1), b = (-1, -1, 1, 1); loop 16 steps, 14 after cancelling; a^b = [2, 0, -2, 2, 0, 2], sum of |.| = 8, planes with area: 4
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 12), closed on the loop: True; smallest closed set: 10  [1837 nodes]
+  plane (1,3): a = (-1, 1, 1, -1), b = (-1, 1, -1, 1); loop 16 steps, 12 after cancelling; a^b = [0, 2, -2, -2, 2, 0], sum of |.| = 8, planes with area: 4
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 11), closed on the loop: False; smallest closed set: 10  [11010 nodes]
+  plane (2,3): a = (-1, -1, 1, 1), b = (-1, 1, -1, 1); loop 16 steps, 12 after cancelling; a^b = [-2, 2, 0, 0, -2, 2], sum of |.| = 8, planes with area: 4
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 12), closed on the loop: True; smallest closed set: 10  [6273 nodes]
+== alpha = 2: norm 4, 2 steps to a side, 8 steps in the loop, 64 ordered pairs ==
+  plane (0,1): a = (2, 0, 0, 0), b = (0, 2, 0, 0); loop 8 steps, 8 after cancelling; a^b = [4, 0, 0, 0, 0, 0], sum of |.| = 4, planes with area: 1
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [8 nodes]
+  plane (0,2): a = (2, 0, 0, 0), b = (0, 0, 2, 0); loop 8 steps, 8 after cancelling; a^b = [0, 4, 0, 0, 0, 0], sum of |.| = 4, planes with area: 1
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [14 nodes]
+  plane (0,3): a = (2, 0, 0, 0), b = (0, 0, 0, 2); loop 8 steps, 8 after cancelling; a^b = [0, 0, 4, 0, 0, 0], sum of |.| = 4, planes with area: 1
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [20 nodes]
+  plane (1,2): a = (0, 2, 0, 0), b = (0, 0, 2, 0); loop 8 steps, 8 after cancelling; a^b = [0, 0, 0, 4, 0, 0], sum of |.| = 4, planes with area: 1
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [16 nodes]
+  plane (1,3): a = (0, 2, 0, 0), b = (0, 0, 0, 2); loop 8 steps, 8 after cancelling; a^b = [0, 0, 0, 0, 4, 0], sum of |.| = 4, planes with area: 1
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [22 nodes]
+  plane (2,3): a = (0, 0, 2, 0), b = (0, 0, 0, 2); loop 8 steps, 8 after cancelling; a^b = [0, 0, 0, 0, 0, 4], sum of |.| = 4, planes with area: 1
+     pairs (side one, side two): 4, parallel 0, plaquettes 4 (distinct 4), closed on the loop: True; smallest closed set: 4  [24 nodes]
+== alpha = 2 + i: norm 5, 3 steps to a side, 12 steps in the loop, 144 ordered pairs ==
+  plane (0,1): a = (2, 1, 0, 0), b = (-1, 2, 0, 0); loop 12 steps, 10 after cancelling; a^b = [5, 0, 0, 0, 0, 0], sum of |.| = 5, planes with area: 1
+     pairs (side one, side two): 9, parallel 4, plaquettes 5 (distinct 5), closed on the loop: True; smallest closed set: 5  [51 nodes]
+  plane (0,2): a = (2, 1, 0, 0), b = (0, 0, 2, 1); loop 12 steps, 12 after cancelling; a^b = [0, 4, 2, 2, 1, 0], sum of |.| = 9, planes with area: 4
+     pairs (side one, side two): 9, parallel 0, plaquettes 9 (distinct 9), closed on the loop: True; smallest closed set: 9  [1874 nodes]
+  plane (0,3): a = (2, 1, 0, 0), b = (0, 0, -1, 2); loop 12 steps, 12 after cancelling; a^b = [0, -2, 4, -1, 2, 0], sum of |.| = 9, planes with area: 4
+     pairs (side one, side two): 9, parallel 0, plaquettes 9 (distinct 9), closed on the loop: True; smallest closed set: 9  [1608 nodes]
+  plane (1,2): a = (-1, 2, 0, 0), b = (0, 0, 2, 1); loop 12 steps, 12 after cancelling; a^b = [0, -2, -1, 4, 2, 0], sum of |.| = 9, planes with area: 4
+     pairs (side one, side two): 9, parallel 0, plaquettes 9 (distinct 9), closed on the loop: True; smallest closed set: 9  [2451 nodes]
+  plane (1,3): a = (-1, 2, 0, 0), b = (0, 0, -1, 2); loop 12 steps, 12 after cancelling; a^b = [0, 1, -2, -2, 4, 0], sum of |.| = 9, planes with area: 4
+     pairs (side one, side two): 9, parallel 0, plaquettes 9 (distinct 9), closed on the loop: True; smallest closed set: 9  [3869 nodes]
+  plane (2,3): a = (0, 0, 2, 1), b = (0, 0, -1, 2); loop 12 steps, 10 after cancelling; a^b = [0, 0, 0, 0, 0, 5], sum of |.| = 5, planes with area: 1
+     pairs (side one, side two): 9, parallel 4, plaquettes 5 (distinct 5), closed on the loop: True; smallest closed set: 5  [131 nodes]
+== alpha = 2 + i + j: norm 6, 4 steps to a side, 16 steps in the loop, 256 ordered pairs ==
+  plane (0,1): a = (2, 1, 1, 0), b = (-1, 2, 0, -1); loop 16 steps, 16 after cancelling; a^b = [5, 1, -2, -2, -1, -1], sum of |.| = 12, planes with area: 6
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 12), closed on the loop: True; smallest closed set: > 10  [583 nodes]
+  plane (0,2): a = (2, 1, 1, 0), b = (-1, 0, 2, 1); loop 16 steps, 16 after cancelling; a^b = [1, 5, 2, 2, 1, 1], sum of |.| = 12, planes with area: 6
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 12), closed on the loop: True; smallest closed set: > 10  [7900 nodes]
+  plane (0,3): a = (2, 1, 1, 0), b = (0, 1, -1, 2); loop 16 steps, 16 after cancelling; a^b = [2, -2, 4, -2, 2, 2], sum of |.| = 14, planes with area: 6
+     pairs (side one, side two): 16, parallel 2, plaquettes 14 (distinct 14), closed on the loop: True; smallest closed set: > 10  [8010 nodes]
+  plane (1,2): a = (-1, 2, 0, -1), b = (-1, 0, 2, 1); loop 16 steps, 14 after cancelling; a^b = [2, -2, -2, 4, 2, 2], sum of |.| = 14, planes with area: 6
+     pairs (side one, side two): 16, parallel 2, plaquettes 14 (distinct 14), closed on the loop: True; smallest closed set: > 10  [3944 nodes]
+  plane (1,3): a = (-1, 2, 0, -1), b = (0, 1, -1, 2); loop 16 steps, 16 after cancelling; a^b = [-1, 1, -2, -2, 5, -1], sum of |.| = 12, planes with area: 6
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 12), closed on the loop: True; smallest closed set: > 10  [10276 nodes]
+  plane (2,3): a = (-1, 0, 2, 1), b = (0, 1, -1, 2); loop 16 steps, 14 after cancelling; a^b = [-1, 1, -2, -2, -1, 5], sum of |.| = 12, planes with area: 6
+     pairs (side one, side two): 16, parallel 4, plaquettes 12 (distinct 12), closed on the loop: True; smallest closed set: > 10  [4384 nodes]
+== alpha = 2 + i + j + k: norm 7, 5 steps to a side, 20 steps in the loop, 400 ordered pairs ==
+  plane (0,1): a = (2, 1, 1, 1), b = (-1, 2, 1, -1); loop 20 steps, 20 after cancelling; a^b = [5, 3, -1, -1, -3, -2], sum of |.| = 15, planes with area: 6
+     pairs (side one, side two): 25, parallel 6, plaquettes 19 (distinct 18), closed on the loop: False; smallest closed set: > 10  [21 nodes]
+  plane (0,2): a = (2, 1, 1, 1), b = (-1, -1, 2, 1); loop 20 steps, 16 after cancelling; a^b = [-1, 5, 3, 3, 2, -1], sum of |.| = 15, planes with area: 6
+     pairs (side one, side two): 25, parallel 6, plaquettes 19 (distinct 18), closed on the loop: False; smallest closed set: > 10  [808 nodes]
+  plane (0,3): a = (2, 1, 1, 1), b = (-1, 1, -1, 2); loop 20 steps, 18 after cancelling; a^b = [3, -1, 5, -2, 1, 3], sum of |.| = 15, planes with area: 6
+     pairs (side one, side two): 25, parallel 6, plaquettes 19 (distinct 19), closed on the loop: True; smallest closed set: > 10  [107 nodes]
+  plane (1,2): a = (-1, 2, 1, -1), b = (-1, -1, 2, 1); loop 20 steps, 18 after cancelling; a^b = [3, -1, -2, 5, 1, 3], sum of |.| = 15, planes with area: 6
+     pairs (side one, side two): 25, parallel 6, plaquettes 19 (distinct 19), closed on the loop: True; smallest closed set: > 10  [137 nodes]
+  plane (1,3): a = (-1, 2, 1, -1), b = (-1, 1, -1, 2); loop 20 steps, 16 after cancelling; a^b = [1, 2, -3, -3, 5, 1], sum of |.| = 15, planes with area: 6
+     pairs (side one, side two): 25, parallel 6, plaquettes 19 (distinct 18), closed on the loop: False; smallest closed set: > 10  [758 nodes]
+  plane (2,3): a = (-1, -1, 2, 1), b = (-1, 1, -1, 2); loop 20 steps, 16 after cancelling; a^b = [-2, 3, -1, -1, -3, 5], sum of |.| = 15, planes with area: 6
+     pairs (side one, side two): 25, parallel 6, plaquettes 19 (distinct 19), closed on the loop: True; smallest closed set: > 10  [803 nodes]
+
+== summary: by plane (01, 02, 03, 12, 13, 23) ==
+1 + i          norm 2, loop  8 steps,  64 pairs | projected areas [2, 4, 4, 4, 4, 2] | parallel [2, 0, 0, 0, 0, 2] | plaquettes of the pairs [2, 4, 4, 4, 4, 2] | smallest closed [2, 4, 4, 4, 4, 2]
+1 + i + j      norm 3, loop 12 steps, 144 pairs | projected areas [7, 7, 7, 7, 7, 7] | parallel [2, 2, 2, 2, 2, 2] | plaquettes of the pairs [7, 7, 7, 7, 7, 7] | smallest closed [7, 7, 7, 7, 7, 7]
+1 + i + j + k  norm 4, loop 16 steps, 256 pairs | projected areas [8, 8, 8, 8, 8, 8] | parallel [4, 4, 4, 4, 4, 4] | plaquettes of the pairs [11, 11, 12, 12, 11, 12] | smallest closed [10, 10, 10, 10, 10, 10]
+2              norm 4, loop  8 steps,  64 pairs | projected areas [4, 4, 4, 4, 4, 4] | parallel [0, 0, 0, 0, 0, 0] | plaquettes of the pairs [4, 4, 4, 4, 4, 4] | smallest closed [4, 4, 4, 4, 4, 4]
+2 + i          norm 5, loop 12 steps, 144 pairs | projected areas [5, 9, 9, 9, 9, 5] | parallel [4, 0, 0, 0, 0, 4] | plaquettes of the pairs [5, 9, 9, 9, 9, 5] | smallest closed [5, 9, 9, 9, 9, 5]
+2 + i + j      norm 6, loop 16 steps, 256 pairs | projected areas [12, 12, 14, 14, 12, 12] | parallel [4, 4, 2, 2, 4, 4] | plaquettes of the pairs [12, 12, 14, 14, 12, 12] | smallest closed ['> 10', '> 10', '> 10', '> 10', '> 10', '> 10']
+2 + i + j + k  norm 7, loop 20 steps, 400 pairs | projected areas [15, 15, 15, 15, 15, 15] | parallel [6, 6, 6, 6, 6, 6] | plaquettes of the pairs [18, 18, 19, 19, 18, 19] | smallest closed ['> 10', '> 10', '> 10', '> 10', '> 10', '> 10']
+
+== every quaternion of norm 2, 3, 5 (up to sign) ==
+norm 2: 12 of 12 quaternions: 8 steps; smallest closed set by plane (sorted) (2, 2, 4, 4, 4, 4); projected areas (sorted) (2, 2, 4, 4, 4, 4); planes with area (sorted) (1, 1, 4, 4, 4, 4); the plaquettes of the pairs are a smallest closed set in every plane: True
+norm 3: 16 of 16 quaternions: 12 steps; smallest closed set by plane (sorted) (7, 7, 7, 7, 7, 7); projected areas (sorted) (7, 7, 7, 7, 7, 7); planes with area (sorted) (6, 6, 6, 6, 6, 6); the plaquettes of the pairs are a smallest closed set in every plane: True
+norm 5: 24 of 24 quaternions: 12 steps; smallest closed set by plane (sorted) (5, 5, 9, 9, 9, 9); projected areas (sorted) (5, 5, 9, 9, 9, 9); planes with area (sorted) (1, 1, 4, 4, 4, 4); the plaquettes of the pairs are a smallest closed set in every plane: True

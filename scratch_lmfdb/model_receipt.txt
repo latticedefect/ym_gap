@@ -1,0 +1,86 @@
+The class walk at level 167 against LMFDB: sage scratch_lmfdb/model.sage, run 2026-11-17.
+LMFDB data: hecke_167.json (trusted, not re-derived; Tom: "Trust it for now").
+
+level 167: 15 classes; tables at the 32 primes up to 131 built in 120 s
+the flip B_167: an involution: True; trace 11 (so 11 classes fixed, 4 swapped in pairs)
+
+== 1. the walk's characteristic polynomial at each prime l < 100 against LMFDB ==
+   (x - (l + 1)) * T_l on 167.2.a.a * T_l on 167.2.a.b = charpoly(B_l): 25 of 25 primes
+
+== 2. the gap of the walk at each prime ==
+    l   largest cuspidal |a_l|   2 sqrt l   ratio     gap (l+1 - max a_l)   bound (sqrt l - 1)^2   contraction (max|a_l|/(l+1))^2   4l/(l+1)^2
+     2   2.639327               2.828427   0.9331    0.360673              0.171573               0.774005                       0.888889
+     3   3.364587               3.464102   0.9713    0.635413              0.535898               0.707528                       0.750000
+     5   4.206930               4.472136   0.9407    1.793070              1.527864               0.491618                       0.555556
+     7   4.806203               5.291503   0.9083    3.193797              2.708497               0.360931                       0.437500
+    11   6.023305               6.633250   0.9080    5.976695              5.366750               0.251946                       0.305556
+    13   6.218961               7.211103   0.8624    8.103384              6.788897               0.197324                       0.265306
+    17   7.773866               8.246211   0.9427    10.911004              9.753789               0.186522                       0.209877
+    19   7.053950               8.717798   0.8091    12.946050              11.282202               0.124396                       0.190000
+    23   8.837660               9.591663   0.9214    15.502649              14.408337               0.135598                       0.159722
+    29   9.541239               10.770330   0.8859    20.458761              19.229670               0.101150                       0.128889
+    31   7.668993               11.135529   0.6887    24.331007              20.864471               0.057435                       0.121094
+    37   10.906936               12.165525   0.8965    27.093064              25.834475               0.082383                       0.102493
+    41   9.944272               12.806248   0.7765    32.055728              29.193752               0.056059                       0.092971
+    43   12.342282               13.114877   0.9411    31.657718              30.885123               0.078684                       0.088843
+    47   11.939734               13.711309   0.8708    38.278618              34.288691               0.061874                       0.081597
+    53   12.484838               14.560220   0.8575    41.515162              39.439780               0.053454                       0.072702
+    59   13.007327               15.362291   0.8467    46.992673              44.637709               0.046997                       0.065556
+    61   11.003031               15.620499   0.7044    50.996969              46.379501               0.031495                       0.063476
+    67   10.807582               16.370706   0.6602    57.192418              51.629294               0.025260                       0.057958
+    71   14.036660               16.852300   0.8329    60.382139              55.147700               0.038007                       0.054784
+    73   15.267994               17.088007   0.8935    58.732006              56.911993               0.042570                       0.053324
+    79   15.688260               17.776389   0.8825    64.311740              62.223611               0.038456                       0.049375
+    83   16.483895               18.220867   0.9047    73.026484              65.779133               0.038509                       0.047052
+    89   14.156637               18.867962   0.7503    75.843363              71.132038               0.024742                       0.043951
+    97   18.694207               19.697716   0.9491    79.305793              78.302284               0.036388                       0.040400
+   every cuspidal eigenvalue is inside the bound; the nearest approach is 0.9713 of the bound, at l = 3
+
+== 3. zeros of the Dirichlet series built from the walk, against LMFDB ==
+   common eigenvectors off the constants: 14 (from the factors of charpoly(B_2) of degrees [2, 12])
+   eigenvalue of the flip on them: [(2, -1), (12, 1)]
+   a_2        flip   check of the functional equation   zeros from the walk                         LMFDB L-function        largest difference
+   -2.548916  +1     8.4e-17                            1.8459577930  2.7395755572  5.7163970317   2-167-1.1-c1-0-3       2.9e-15
+   -2.430348  +1     1.4e-17                            1.2090449398  3.3634465835  5.3480748828   2-167-1.1-c1-0-1       1.8e-15
+   -1.618034  -1     2.7e-17                            2.6874874940  4.2823728136  6.1959544773   2-167-1.1-c1-0-10      4.9e-15
+   -1.326316  +1     2.1e-17                            1.8780089825  3.5315420106  4.7377585881   2-167-1.1-c1-0-6       4.0e-15
+   -1.189287  +1     9.0e-17                            0.7757470921  4.3087776119  5.0288199658   2-167-1.1-c1-0-0       4.4e-15
+   -0.977398  +1     1.7e-17                            1.2741776724  3.8306525282  5.7378815938   2-167-1.1-c1-0-2       4.4e-15
+   -0.068250  +1     2.2e-19                            1.8528118026  3.9738434994  4.9134777423   2-167-1.1-c1-0-4       2.2e-15
+   +0.466291  +1     4.5e-17                            2.3945288604  3.4901324368  5.1474503237   2-167-1.1-c1-0-7       8.9e-16
+   +0.618034  -1     2.2e-17                            3.2903596035  4.7180661798  5.5706876998   2-167-1.1-c1-0-13      3.6e-15
+   +1.559353  +1     1.6e-17                            2.6030533238  3.6948595069  5.1580181462   2-167-1.1-c1-0-9       4.4e-15
+   +1.604238  +1     2.1e-17                            1.8775037894  4.5628685939  5.2896332525   2-167-1.1-c1-0-5       6.7e-16
+   +1.859707  +1     5.8e-17                            2.9278336598  3.7786104807  4.4663089145   2-167-1.1-c1-0-12      3.1e-15
+   +2.411599  +1     2.6e-17                            2.6936842116  3.7830907479  5.3253120451   2-167-1.1-c1-0-11      3.6e-15
+   +2.639327  +1     8.6e-17                            2.5573303544  4.3655141411  4.8343154504   2-167-1.1-c1-0-8       8.9e-16
+   every one of the 14 L-functions of LMFDB is matched once: True; coefficients used: 122; largest difference over the 42 zeros: 4.9e-15
+
+total time 184 s
+      187.71 real       182.77 user         2.27 sys
+           337346560  maximum resident set size
+             1163576  peak memory footprint
+exit 0
+
+(The L-function evaluator printed 2098 warnings "Loss of 2 (or 3) decimal digits due to cancellation"; they are left
+out here. The zeros still agree with LMFDB to the last digits of double precision.)
+
+== from LMFDB's side, through the connector (no load here) ==
+query: for the 14 embeddings of 167.2.a.a and 167.2.a.b, the largest |cos(2 pi theta_l)| = |a_l| / (2 sqrt l) over
+the embeddings, for each of the first 100 good primes l (mf_hecke_cc.angles):
+   largest 0.997012 (at the 39th good prime, l = 173); mean of the per-prime maxima 0.858579; smallest 0.660178;
+   3 primes above 0.99, 15 above 0.95, 36 above 0.90.
+query: the same maximum for every prime level below 400 with newforms of weight 2 and trivial character:
+   73 levels, 1120 embeddings; the largest anywhere 0.99980994, at level 251; at 167 it is 0.997012; 16 levels come
+   closer to the bound than 167.
+
+What this shows and what it does not.
+- The tables B_l of the walk, as Sage builds them, have exactly LMFDB's Hecke spectrum at the 25 primes below 100.
+- From the walk alone (the eigenvalues at the primes up to 131 on each common eigenvector, completed
+  multiplicatively) and the flip B_167 (its eigenvalue as the sign of the functional equation), the first three
+  zeros of all fourteen L-functions come out as LMFDB has them, to 5e-15.
+- The flip is -1 exactly on the two golden eigenvectors (a_2 = -phi, 1/phi), and those are the two L-functions
+  that vanish at the centre.
+- This agreement is what the theorems of Eichler and Jacquet-Langlands say must happen if the tables are the
+  Brandt matrices; so it checks the tables, the flip and the completion, and it is not a new fact about zeros.
+- Nothing here predicts a zero from fewer data than the eigenvalues themselves, and nothing is proved.

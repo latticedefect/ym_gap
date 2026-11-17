@@ -1,0 +1,39 @@
+LMFDB lattices of levels 11 and 23, pulled 2026-11-17 through the LMFDB MCP connector (Tom: "Yes, pull them").
+
+Source: table lat_lattices_new (3.9 million lattices; positive definite of rank 4 up to determinant 1000, so prime
+levels up to 31; level 167 is not there). Query and rows: lattices_level_11_23.json.
+
+What the rows are: the genus II_{4,0}(p^2) of even lattices of rank 4, determinant p^2, level p.
+  level 11: 3 lattices (automorphisms 72, 32, 24; kissing 6, 4, 12)
+  level 23: 6 lattices (automorphisms 72, 32, 24, 12, 8, 8; kissing 6, 4, 12, 6, 4, 2)
+each with its Gram matrix, theta series and its 2-, 3-, 5-neighbours (labels, no multiplicities).
+
+== sage scratch_lmfdb/check.sage ==
+== level 11: 2 ideal classes (Sage), 3 lattices in the genus (LMFDB) ==
+   pair (0, 0): LMFDB 4.4.121.2.0.2 (minimum 2, kissing 4, automorphisms 32)
+   pair (0, 1): LMFDB 4.4.121.2.0.3 (minimum 4, kissing 12, automorphisms 24)
+   pair (1, 1): LMFDB 4.4.121.2.0.1 (minimum 2, kissing 6, automorphisms 72)
+   every LMFDB lattice is the lattice of exactly one pair of classes: True
+   l = 2: Brandt matrix [(1, 2), (3, 0)]; LMFDB neighbours = pairs of Brandt neighbours: True
+   l = 3: Brandt matrix [(2, 2), (3, 1)]; LMFDB neighbours = pairs of Brandt neighbours: True
+   l = 5: Brandt matrix [(4, 2), (3, 3)]; LMFDB neighbours = pairs of Brandt neighbours: True
+== level 23: 3 ideal classes (Sage), 6 lattices in the genus (LMFDB) ==
+   pair (0, 0): LMFDB 4.4.529.2.0.2 (minimum 2, kissing 4, automorphisms 32)
+   pair (0, 1): LMFDB 4.4.529.2.0.5 (minimum 4, kissing 4, automorphisms 8)
+   pair (0, 2): LMFDB 4.4.529.2.0.3 (minimum 6, kissing 12, automorphisms 24)
+   pair (1, 1): LMFDB 4.4.529.2.0.6 (minimum 2, kissing 2, automorphisms 8)
+   pair (1, 2): LMFDB 4.4.529.2.0.4 (minimum 4, kissing 6, automorphisms 12)
+   pair (2, 2): LMFDB 4.4.529.2.0.1 (minimum 2, kissing 6, automorphisms 72)
+   every LMFDB lattice is the lattice of exactly one pair of classes: True
+   l = 2: Brandt matrix [(1, 2, 0), (1, 1, 1), (0, 3, 0)]; LMFDB neighbours = pairs of Brandt neighbours: True
+   l = 3: Brandt matrix [(0, 2, 2), (1, 3, 0), (3, 0, 1)]; LMFDB neighbours = pairs of Brandt neighbours: True
+   l = 5: Brandt matrix [(2, 4, 0), (2, 2, 2), (0, 6, 0)]; LMFDB neighbours = pairs of Brandt neighbours: True
+
+What the check says:
+- each LMFDB lattice is the lattice I_i conj(I_j) / (N(I_i) N(I_j)) of exactly one pair (i <= j) of right ideal
+  classes of a maximal order of the quaternion algebra ramified at p and infinity: 2 classes and 3 lattices at
+  11, 3 classes and 6 lattices at 23;
+- the Brandt matrices at 11 are B_2 = (1 2; 3 0), B_3 = (2 2; 3 1), the tables of YMGap/LatticeClasses.lean;
+- for l = 2, 3, 5 the l-neighbours LMFDB lists for the lattice of (i, j) are the lattices of the pairs (i', j')
+  with B_l[i, i'] != 0 and B_l[j, j'] != 0: the neighbour graph of the lattices is the Brandt graph on pairs.
+Not checked: multiplicities (LMFDB lists neighbours without them); anything at level 167.

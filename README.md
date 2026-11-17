@@ -168,11 +168,13 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/SpatialClosedSet.lean` | on `SpatialCluster.lean`: **the smallest closed set of fine plaquettes on the coarse loop: seven**. `ClosedOn`: a set of plaquettes is closed on a word when every link of the word lies on one of them and every link of each lies on the word or on another of them. In the Haar law a set with no closed subset integrates to zero against the centred word (`integral_prod_mul_sub`), so couplings that contain no closed set leave the mean of the word at its Haar mean (`tilt_haar_of_no_closed`, `tilt_haar_of_card_lt`), and with one coupling `s` the word moves at the order of the smallest closed set or later (`abs_tilt_haar_sub_le`). On `ℤ⁴`, for the fine loop of the coarse plaquette of `1 + i + j` at the origin, in each of the six planes: every closed set has at least seven plaquettes, and there is one of seven (`seven_le_card`, `exists_closed_seven`; the lower bound is a search run by the kernel, `noClosed_sound`). On every finite region: `tilt_coarseLoop_of_card_lt`, `abs_tilt_coarseLoop_sub_le` (the mean of the coarse plaquette is within `K\|s\|⁷` of its Haar mean). Not here: that the seventh order is not zero; a constant uniform in the volume; a coarse law and its coupling; nonzero temporal coupling. |
 | `YMGap/CoarseLoopPairs.lean` | on `SpatialClosedSet.lean`: **the 144 pairs of links of the coarse loop, and the seven that are plaquettes**. The staircase loop of the coarse plaquette of `1 + i + j` has twelve steps (`steps_length`), 144 ordered pairs. Of the nine pairs (step of the first side, step of the second side) two are along a common axis (`parallel_card`); the other seven span plaquettes (`pairFace`, `blocked_card`), which are different, closed on the coarse loop and a smallest closed set, one to one with the seven pairs (`surface_spec`, `closedOn_surface`, `surface_smallest`, `mem_surface_iff`, `pairFace_injOn`); the other `144 − 7 = 137` pairs are not plaquettes (`not_blocked_card`). Over all pairs `i < j` of the steps `Σ s_i ∧ s_j = 2 (a ∧ b)` (`pairs_area`); the six components add to seven and none is zero (`area_seven`, `area_all_planes`); the surface has a plaquette in each of the six coordinate planes (`surface_all_planes`). Not here: that these are the blocked modes of the thesis's `144 − 7 = 137` (Tom's reading). |
 | `YMGap/HalfStepPairs.lean` | on `CoarseLoopPairs.lean`: **the pair count for other half-steps**. `reduce` cancels a step followed by the same link backwards and trims a word that leaves and returns by the same link; a function invariant under conjugation does not see it (`hol_reduce_class`, `hol_loopOf`); for `1 + i + j` the reduced loop is `coarseLoop` (`loopOf_three`). `Counted`, `SearchedTo`, `smallest_of`: the plaquettes of the non-parallel pairs (step of one side, step of the next) are a smallest closed set. `1 + i` (norm 2): 8 steps, 64 pairs, 2 or 4 by plane (`counted_two`, `smallest_two`). `2 + i` (norm 5): 12 steps, 144 pairs, 5 or 9 by plane (`counted_five`, `smallest_five`). `1 + i + j` (norm 3): 7 in each plane, all six projections (`counted_three`, `smallest_three`). Not here: every quaternion of each norm, and norms 4, 6, 7 (script); a general theorem. |
+| `YMGap/ProjectedAreas.lean` | on `HalfStepPairs.lean` and `E8Block.lean`: **where the projected areas of a coarse plaquette sit**. On `ℤ⁴` (three pairs of complementary coordinate planes, `dual`): for `1 + i + j` the area is `1` on every plane and `2` on the coarse plaquette's plane or its complement, `7 = 2 · 3 + 1` (`seven_is_six_and_one`, `seven_by_pairs`); for `1 + i + j + k` it is `2` on four planes, two of the three pairs, and `0` on the third, eight (`root_two_pairs`, `root_area`). On `ℤ⁸` with the octonion product: for the 224 roots of `E₈` with four entries `±1` and the 28 coarse planes, eight (four planes of area two, the two sides on the same four axes), fourteen (one of area two, twelve of area one) or sixteen (`root_kinds`, `kinds_occur`, `roots_norm`). Not here: the lattices `D₈`, `E₈` with their own links; closed sets on `ℤ⁸`; which planes are gauge fields and which is time (Tom's reading). |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
 | `YMGap/ClassClock.lean` | on `ClassHolonomy.lean` and `ReferenceCoupling.lean`: **the half-step on two clocks, time and blocking**. `sqNorm_iterate_le`, `abs_pair_iterate_le`, `decayRate`, `decay_of_clock`, `power_of_log_clock`; reading A: `ClassTimeModel`, `referenceClusters_of_classTime`, `ClassTimeInput`, `referenceGapAbove_of_classTime`, `jointExistenceWithGap_of_classTime`; reading B: `ClassBlockModel`, `projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `ClassBlockInput`, `jointExistenceWithGap_of_classBlock` |
 | `YMGap/Level23.lean` | on `ClassClock.lean`: **the Leech prime, the three supersingular curves mod 23**, ported from rh-lean `MonsterFlip.lean` with FLT's `Φ₂` restated. `ssJ23`, `fibrePoly_phiTwo_ssJ23` (`B₂(23)` is the `Φ₂`-correspondence), `level23_two`, `brandt23_golden`, `level23_two_contracts` (rate `(φ/3)²`), `level23_two_ramanujan`, `level23_two_sqLoss`, `level23_two_poincare`, `level23_two_holonomy`; doors `jointExistenceWithGap_of_classTime23`, `jointExistenceWithGap_of_classBlock23` | `YMGap` |
+| `YMGap/Flip167.lean` | on `Level23.lean` and `LatticeClasses.lean`: **the flip of the fifteen classes at 167, and its golden plane**. `flip167` exchanges the classes `4, 6` and `7, 8` and fixes eleven (`flip167_involutive`, `flip167_fixed`); the tables of norm 2 and 3 are unchanged when both classes are flipped (`brandt167_flip`, `brandt167_three_flip`), so the half-steps commute with the flip (`step_two_flip`, `step_three_flip`). On the observables that change sign under the flip, a plane: `B₂² + B₂ = 1`, `B₃² + B₃ = 1`, `B₃ = −1 − B₂` (`golden_two`, `golden_three`, `two_three_conjugate`), and a half-step contracts the square norm by `(φ/3)²` at norm 2, the `rate23` of `Level23.lean`, and by `(φ/4)²` at norm 3 (`odd_two_contracts`, `odd_three_contracts`). Not here: that the table is the level's operator; that the plane is the newform `167.2.a.a`; anything about L-functions (LMFDB, `scratch_lmfdb/`). |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -2575,6 +2577,148 @@ Checked 2026-11-17: `HalfStepPairs.lean` (335 lines, 20 theorems and lemmas, no 
 `lake env lean -o`, no errors, no warnings, 19 seconds, 2.4 GB at peak; `#print axioms` gives `propext`,
 `Classical.choice`, `Quot.sound` for its twelve theorems listed in `scratch_phase_gap/AxiomsSide.lean`. No
 `lake build` was run.
+
+## Where the projected areas sit: two for each pair of planes and one more; a root gives eight (2026-11-17)
+
+Tom, on the pair count: "the projected area should give 8 in d8 e8 it should be 2Xeach gauge field plus ergent
+time fwd and back". `YMGap/ProjectedAreas.lean`, on `HalfStepPairs.lean` and `E8Block.lean`.
+
+The thesis's eight-dimensional cell (Chapter 4) is three equal rotation planes, an unrotated direction and time:
+`2 · 3 + 2 = 8`. The counts of the two sections above are sums of projected areas; this section says on which
+coordinate planes the areas are.
+
+**Four dimensions.** The six coordinate planes of `ℤ⁴` are three pairs of complementary planes, `(0,1), (2,3)`;
+`(0,2), (1,3)`; `(0,3), (1,2)`.
+
+- **`seven_is_six_and_one`**, **`seven_by_pairs`**: for `1 + i + j`, in each of the six coarse planes, the
+  projected area is `1` on every coordinate plane except one, where it is `2`, and that one is the plane of the
+  coarse plaquette or its complement. Each of the three pairs carries two and the pair of the coarse plaquette one
+  more: `7 = 2 · 3 + 1`.
+- **`root_two_pairs`**, **`root_area`**: for `1 + i + j + k` (norm 4, twice a Hurwitz unit: a root of `D₄` in
+  doubled coordinates), in each coarse plane, the area is `2` on four coordinate planes, which are two of the
+  three pairs, and `0` on the third pair, which is never the pair of the coarse plaquette: `8 = (2 + 2) + (2 + 2)`.
+
+**Eight dimensions.** On `ℤ⁸` with the octonion product of `E8Block.lean`, for the 224 unit octavians with four
+entries `±½` (in doubled coordinates: four entries `±1` on one of fourteen sets of four axes; the roots of `E₈`
+other than `±eₖ`) and each of the 28 coarse planes:
+
+- **`root_kinds`**, **`kinds_occur`**: the 28 projected areas add to **eight**, on four planes of area two, when
+  the two sides have the same four axes; to **fourteen**, one plane of area two and twelve of area one, when they
+  have two axes in common; to **sixteen**, sixteen planes of area one, when they have none.
+- By the script: 1152, 3072 and 2048 of the `224 · 28` cases; 96 roots have eight in twelve planes and sixteen
+  in the other sixteen, 128 roots have fourteen in twenty-four planes and sixteen in four. Octonions of norm 3
+  give seven or nine, of norm 2 (the roots `eᵢ ± eⱼ` of `D₈`) two or four.
+
+**Beside what Tom says.** Eight does come out for a root, in four dimensions and in eight, and it is four
+planes of area two. Read as he says, three of the planes are the gauge fields with two each and the fourth is
+time, one forwards and one back. The counts do not make that split: the four planes are alike (they join two
+pairs of axes, and when the real axis is one of the four, two of the planes pass through it), and in four
+dimensions they are two of the three pairs of complementary planes with the third pair empty. What does have
+the form "two for each of three, plus something" is norm 3 on `ℤ⁴`: `2 · 3 + 1`, with the one on the coarse
+plaquette's own pair.
+
+Not here: the lattices `D₈` and `E₈` with their own links (their roots) and plaquettes, which is another
+computation if "in d8 e8" means that; the smallest closed set on `ℤ⁸` (on `ℤ⁴` for `1 + i + j + k` it is ten,
+not eight); a statement that says which planes are gauge fields and which is time.
+
+Checked 2026-11-17: `ProjectedAreas.lean` (341 lines, 33 theorems and lemmas, no `sorry`) compiled alone with
+`lake env lean -o`, no errors, no warnings, 68 seconds, 3.4 GB at peak (a first version of the eight-dimensional
+check took 28 GB and did not finish; see the file); `#print axioms` gives `propext`, `Quot.sound` and for one
+`Classical.choice`, for its nine theorems listed in `scratch_phase_gap/AxiomsSide.lean`. No `lake build` was
+run.
+
+## The lattices of the classes at levels 11 and 23, from LMFDB (2026-11-17)
+
+Tom: "isn't it possible to pull from lmfdb"; "okay I put an mcp connector on it"; "Yes, pull them".
+`scratch_lmfdb/`: `lattices_level_11_23.json` (the rows and the query), `check.sage`, `receipt.txt`. No Lean.
+
+LMFDB's table of lattices (`lat_lattices_new`, read through the LMFDB MCP connector) has the even lattices of
+rank 4, determinant `p²` and level `p` for the prime levels up to 31: three at level 11, six at level 23, each with
+its Gram matrix, theta series and 2-, 3-, 5-neighbours. The check, in Sage with nothing from the network:
+
+- each of them is the lattice `I_i · conj(I_j) / (N(I_i) N(I_j))` of exactly one pair `i ≤ j` of right ideal
+  classes of a maximal order of the quaternion algebra ramified at `p` and infinity (2 classes and 3 lattices at
+  11; 3 classes and 6 lattices at 23);
+- the Brandt matrices at 11 are `B₂ = (1 2; 3 0)`, `B₃ = (2 2; 3 1)`, the tables of `YMGap/LatticeClasses.lean`;
+- for `l = 2, 3, 5` the `l`-neighbours LMFDB lists for the lattice of `(i, j)` are the lattices of the pairs
+  `(i', j')` with `B_l[i, i'] ≠ 0` and `B_l[j, j'] ≠ 0`: the neighbour graph of the lattices is the Brandt graph on
+  pairs.
+
+So for these two levels the classes of `LatticeClasses.lean` have actual lattices on file, one for every pair of
+classes. Not here: multiplicities (LMFDB lists neighbours without them); level 167 (determinant 27,889 is past the
+table's bound of 1000); any Lean; a gauge field on these lattices.
+
+## The class walk at 167 as a model of the Hecke L-functions, against LMFDB (2026-11-17)
+
+Tom: "now we can do crazy math on them to figure out the model on the hecke L function and primes"; "Trust it for
+now.. we can build the model and see if its close and then chase that in lean". `scratch_lmfdb/`: `hecke_167.json`
+(LMFDB's data and the queries), `model.sage`, `model_receipt.txt`. No Lean; LMFDB is taken as given.
+
+The model is the thesis's (Chapter 14, §14.3 to §14.5.2): for each prime `l` the half-steps of norm `l` between
+the 15 lattice classes, with table `B_l`, and the level's own operator `B₁₆₇`. Nothing else goes in.
+
+- **The spectrum.** At each of the 25 primes below 100 the characteristic polynomial of `B_l` is
+  `(x − (l + 1))` times LMFDB's polynomials of `T_l` on the newforms `167.2.a.a` and `167.2.a.b`. Exactly, 25 of 25.
+- **The gap.** At each of those primes every eigenvalue off the constants is inside `2√l`; the nearest approach
+  is `0.971` of the bound, at `l = 3`. From LMFDB's side, over the first 100 good primes it is `0.997` (at
+  `l = 173`), and over the 73 prime levels below 400 the nearest anywhere is `0.9998`, at level 251.
+- **The flip.** `B₁₆₇` is an involution of the 15 classes with trace 11: eleven classes fixed, two pairs swapped.
+  It commutes with every `B_l`. On the 14 common eigenvectors off the constants it is `−1` on the two golden ones
+  (`a₂ = −φ, 1/φ`) and `+1` on the other twelve.
+- **The zeros.** For each of the 14 eigenvectors: the Dirichlet series with the walk's eigenvalues at the primes
+  up to 131, completed multiplicatively, with the eigenvalue of the flip as the sign of its functional equation.
+  Its first three zeros are LMFDB's, for all fourteen L-functions, to `5·10⁻¹⁵`. The two with flip `−1` are the two
+  that vanish at the centre.
+
+So the model is not merely close: with LMFDB trusted, the walk and the flip carry the fourteen L-functions.
+That is what the theorems of Eichler and Jacquet–Langlands say must happen if the tables are the Brandt
+matrices; the run checks the tables, the flip and the completion, and is not a new fact about zeros. Nothing
+here predicts a zero from fewer data than the eigenvalues, and the constants' eigenvalue `l + 1` gives
+`ζ(s) ζ(s − 1)` as the thesis says.
+
+What can be chased in Lean, as finite statements on the tables: the flip (a permutation of the 15 classes that
+commutes with `brandt167` and `brandt167_three`), its `−1` plane with `B₂² + B₂ = 1` there (the rate
+`(3 + √5)/18` of `Level23.lean`), the polynomials of the tables at more primes, and the bound of Ramanujan at
+more norms by `ramanujan_of_certificate`. Not here: any of that; the L-functions themselves in Lean.
+
+## The flip of the fifteen classes at 167 and its golden plane (2026-11-17)
+
+Tom: "Trust it for now.. we can build the model and see if its close and then chase that in lean"; to "Chase the
+flip and its golden plane in Lean first?": "Yes, the flip first". `YMGap/Flip167.lean`, on `Level23.lean` and
+`LatticeClasses.lean`.
+
+The model run of the section above found that the level's own operator at 167 is a permutation of the fifteen
+classes, and that it is `−1` on exactly the two golden eigenvectors. This file proves, on the tables, what can be
+said without an L-function.
+
+- **The flip.** `flip167` exchanges the classes `4, 6` and the classes `7, 8` and fixes the other eleven
+  (`flip167_involutive`, `flip167_fixed`, `flip167_pairs`); it keeps the masses (`mass167_flip`).
+- **The half-steps commute with it.** The tables of norm 2 and norm 3 are unchanged when both classes are
+  flipped (**`brandt167_flip`**, **`brandt167_three_flip`**), so `P (u ∘ flip) = (P u) ∘ flip`
+  (**`step_two_flip`**, **`step_three_flip`**).
+- **The odd plane.** An observable that changes sign under the flip vanishes on the eleven fixed classes
+  (`flipOdd_fixed`), so these observables are a plane; they have weighted sum zero (`flipOdd_wsum`) and the
+  half-steps keep the plane (`flipOdd_step_two`, `flipOdd_step_three`).
+- **It is golden.** On the plane `9 P₂² u + 3 P₂ u = u` (**`golden_two`**: `B₂² + B₂ = 1`),
+  `16 P₃² u + 4 P₃ u = u` (**`golden_three`**) and `3 P₂ u + 4 P₃ u + u = 0` (**`two_three_conjugate`**:
+  `B₃ = −1 − B₂`). The half-steps of norm 2 and norm 3 are the two roots of `x² + x − 1`, one each way round.
+- **The rates.** On the plane a half-step of norm 2 contracts the square norm by `(3 + √5)/18 = (φ/3)²`
+  (**`odd_two_contracts`**), which is `rate23`, the rate `Level23.lean` proves for the three classes at 23; of
+  norm 3, by `(3 + √5)/32 = (φ/4)²` (**`odd_three_contracts`**, `rate_three_eq`).
+
+With LMFDB taken as given (`scratch_lmfdb/`): the plane is the newform `167.2.a.a`, whose Hecke field is `ℚ(√5)`
+and on which `T₂` and `T₃` both have `x² + x − 1`; the flip's eigenvalue is the sign of the functional equation;
+and the two L-functions of the plane are the two of the fourteen that vanish at the centre. So the part of the
+class walk that the flip turns over is the part with a zero at the centre, and it is the golden part.
+
+Not here: that `flip167` is the operator of the level (it is a table read off Sage, like the Brandt tables);
+that the plane is the newform; the sign of a functional equation, a central zero, any L-function; the other
+twelve eigenvectors; other norms; the gap; anything on `WordLossContraction`.
+
+Checked 2026-11-17: `Flip167.lean` (304 lines, 28 theorems and lemmas, no `sorry`) compiled alone with
+`lake env lean -o`, no errors, no warnings, 7 seconds, 2.0 GB at peak; `#print axioms` gives `propext`,
+`Classical.choice`, `Quot.sound` (or fewer) for its thirteen theorems listed in
+`scratch_phase_gap/AxiomsSide.lean`. No `lake build` was run.
 
 ## The time transfer spectra on the route: T7 stated, two inputs (2026-11-17)
 

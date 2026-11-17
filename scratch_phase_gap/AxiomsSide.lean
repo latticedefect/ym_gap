@@ -26,6 +26,8 @@ import YMGap.SpatialCluster
 import YMGap.SpatialClosedSet
 import YMGap.CoarseLoopPairs
 import YMGap.HalfStepPairs
+import YMGap.ProjectedAreas
+import YMGap.Flip167
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -224,3 +226,25 @@ import YMGap.HalfStepPairs
 #print axioms YangMills.HalfStepPairs.smallest_five
 #print axioms YangMills.HalfStepPairs.counted_three
 #print axioms YangMills.HalfStepPairs.smallest_three
+#print axioms YangMills.ProjectedAreas.seven_is_six_and_one
+#print axioms YangMills.ProjectedAreas.seven_by_pairs
+#print axioms YangMills.ProjectedAreas.root_two_pairs
+#print axioms YangMills.ProjectedAreas.root_area
+#print axioms YangMills.ProjectedAreas.rootOK_iff
+#print axioms YangMills.ProjectedAreas.root_kinds
+#print axioms YangMills.ProjectedAreas.kinds_occur
+#print axioms YangMills.ProjectedAreas.roots_norm
+#print axioms YangMills.ProjectedAreas.roots_length
+#print axioms YangMills.Flip167.flip167_involutive
+#print axioms YangMills.Flip167.flip167_fixed
+#print axioms YangMills.Flip167.brandt167_flip
+#print axioms YangMills.Flip167.brandt167_three_flip
+#print axioms YangMills.Flip167.step_two_flip
+#print axioms YangMills.Flip167.step_three_flip
+#print axioms YangMills.Flip167.flipOdd_wsum
+#print axioms YangMills.Flip167.golden_two
+#print axioms YangMills.Flip167.golden_three
+#print axioms YangMills.Flip167.two_three_conjugate
+#print axioms YangMills.Flip167.odd_two_contracts
+#print axioms YangMills.Flip167.odd_three_contracts
+#print axioms YangMills.Flip167.rate_three_eq

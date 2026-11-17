@@ -133,6 +133,7 @@ import YMGap.TripleJoin
 import YMGap.RicciFlow
 import YMGap.LadderBridge
 import YMGap.TraceLadder
+import YMGap.QuaternionLadder
 import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster

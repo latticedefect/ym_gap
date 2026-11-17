@@ -113,3 +113,6 @@ import YMGap.TraceFamily
 import YMGap.TraceCountable
 import YMGap.TraceDoublingFour
 import YMGap.EvenOddTrace
+import YMGap.OpeningWord
+import YMGap.OpeningTrace
+import YMGap.OpeningTraceWilson

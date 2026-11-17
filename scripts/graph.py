@@ -42,7 +42,7 @@ AREAS = [
      "GapSupport EnergyGap Reduction Boost LorentzGap EuclideanGap ComplexTime ZeroMomentumGap"),
     ("construction", "On the submission's construction: the one-scale inequality and its forms",
      "ConstructedVectors ConstructedTransfer ConstructedPhases BlockContraction LatticeContraction SmearedVectors "
-     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction KreinPencil ReplicaArea HeckeStep"),
+     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction OpeningWord KreinPencil ReplicaArea HeckeStep"),
     ("levels", "The levels: the submission's renormalisation group, level by level",
      "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
@@ -58,7 +58,7 @@ AREAS = [
      "FirstEigenvalue EigenRatio PositiveEigenfunction FiniteVolumeGap RepLetter ChargeConjugation PlaquetteCell"),
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
      "TraceDoubling TraceConcentration HolonomyTrace WindingCopies TraceFamily TraceCountable "
-     "TraceDoublingFour EvenOddTrace"),
+     "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
      "HalfBlock HalfBlockKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces"),

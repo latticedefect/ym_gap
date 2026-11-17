@@ -1,0 +1,33 @@
+(A) k equal eigenvalues give 2k/(k-1) exactly (k = 2, 3, 4, 8, 27; n = 1, 2, 5): True
+    values: k=2: 4, k=3: 3, k=4: 8/3, k=8: 16/7, k=27: 27/13
+(B) two eigenvalues: s = (x+y)^2/(xy), exactly: True
+(C) scale factors (x, 1-x, x^2+y^2-x)/y: sum = g, pair sum = 1, g^2 = Z^2/O; largest error 2.28e-13: True
+(D) the point (a/(a+b), sqrt(P)/(a+b)) has scale factors (a, b, c)/sqrt(P); largest error 1.78e-15: True
+
+ladder value of the trace, s(n) = 2/(1 - exp(-p(n))); the edge is 4; four equal states give 8/3 = 2.6667
+source: scratch_small_torus/_out/doubling_defect_z2.json (isotropic Z2 gauge theory, slices 2x2, 3x3, 4x4)
+  beta |  2x2: n=1        n=2        n=4 |  3x3: n=1        n=2        n=4 |  4x4: n=1        n=2
+  0.05 |    100.436  40130.717   6.44e+09 |   1226.314   1.07e+07   6.43e+14 |   6611.924   1.08e+09
+  0.10 |     25.491   2530.690   2.56e+07 |    139.339   1.67e+05   1.73e+11 |    403.623   4.33e+06
+  0.15 |     11.688    505.974   1.01e+06 |     37.561  14699.518   1.39e+09 |     77.035   1.76e+05
+  0.20 |      6.935    161.921   1.02e+05 |     14.710   2602.475   4.58e+07 |     23.558  18587.780
+  0.25 |      4.808     66.747  16510.991 |      7.314    670.554   3.23e+06 |      9.548   3282.929
+  0.30 |      3.716     32.165   3528.556 |      4.406    216.816   3.61e+05 |      4.852    795.305
+  0.40 |      2.765     10.192    254.375 |      2.545     33.769   9145.132 |      2.378     80.004
+  0.50 |      2.451      4.726     29.994 |      2.145      7.735    319.531 |      2.041     12.014
+  0.76 |      2.396      2.748      3.171 |      2.074      2.547      2.827 |      2.007      2.311
+  1.00 |      2.516      2.674      2.713 |      2.195      2.644      2.669 |      2.037      2.592
+
+first period at which the trace is beyond the edge (s > 4), by slice; '-' if none of the periods computed
+  0.05 |  2x2: 1   3x3: 1   4x4: 1
+  0.10 |  2x2: 1   3x3: 1   4x4: 1
+  0.15 |  2x2: 1   3x3: 1   4x4: 1
+  0.20 |  2x2: 1   3x3: 1   4x4: 1
+  0.25 |  2x2: 1   3x3: 1   4x4: 1
+  0.30 |  2x2: 2   3x3: 1   4x4: 1
+  0.40 |  2x2: 2   3x3: 2   4x4: 2
+  0.50 |  2x2: 2   3x3: 2   4x4: 2
+  0.76 |  2x2: -   3x3: -   4x4: -
+  1.00 |  2x2: -   3x3: -   4x4: -
+
+all controls pass: True

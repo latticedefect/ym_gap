@@ -68,7 +68,8 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/HalfBlock.lean` | the half-step of a block on `ℤ⁴` read as integer quaternions, Mathlib only: multiplication by `α` scales squared lengths by its norm (`normSq_mul`); `ᾱ(αx) = N(α)x`, so the scalar block `q·ℤ⁴` of the submission is two half-steps (`conj_mul_mul`); `8(q+1) = 32, 48, 64` quaternions of norm `3, 5, 7` (`count_three`, `count_five`, `count_seven`), that is `q + 1` half-step sublattices, the degree of `T_q`; no `sorry` |
 | `YMGap/HalfBlockKernel.lean` | a half-step block map for gauge fields on `ℤ⁴`, Mathlib only: the coarse link is the transport along a staircase from `αy` by `αe_μ` (`halfBlock`); it commutes with gauge transformations (`halfBlock_gauge`); two half-steps, `α` then its conjugate, give links from `qy` to `q(y + e_μ)` (`two_halfBlocks`), which differ from the straight link of the submission by a closed loop (`two_halfBlocks_loop`); no measure, no noise, no periodic lattice; no `sorry` |
 | `YMGap/E8Block.lean` | Mathlib and `HalfBlock.lean` only: **a block step on `E₈`**, by its two multiplications. Octonions: the norm is multiplicative and `ᾱ(αx) = N(α)x` (`Oct.normSq_mul`, **`Oct.conj_mul_mul`**), the half-step of `HalfBlock.lean` in eight dimensions (`ofQ4_mul`). Quaternions over `ℤ[φ]` (icosians): the step by `φ` is a bijection of the lattice, stretches one four-dimensional space by `φ` and shrinks the other by `1/φ` (`par_up`, `perp_up`), keeps the product of the two squared lengths (**`N_up`**, a sum of integer squares, `N_eq_sq`), and the `E₈` form obeys `A(φx) + A(φ⁻¹x) = 3A(x)` and `A(φx)A(φ⁻¹x) − A(x)² = N(x) ≥ 0` (**`three_term`**, **`A_up_mul_A_down`**); no gauge field, no measure; no `sorry` |
-| `YMGap/LatticeClasses.lean` | Mathlib and `WalkEntropy.lean` only: **the half-step between lattice classes**. `HalfStepFamily`: classes, a norm `q`, the table of half-steps between classes (a Brandt matrix), masses; Ward (rows sum to `q + 1`) and Eichler (balance). Its walk; the bound of Ramanujan and Deligne as `HalfStepFamily.Ramanujan`. For a reversible walk that contracts by `κ` off the constants, the loss of every observable contracts by `κ` at every step (**`Walk.sqLoss_step_le`**: the shape of `WordLossContraction`), with a Poincaré inequality and a rate for the entropy (`Walk.poincare`, `Walk.dissipation_ge`); for a family `κ = 4q/(q+1)²` and the gap is `(√q − 1)²/(q + 1)`. Families: one class (`ℤ⁴`, `E₈`: the bound is empty); level 11 (two classes; proved: `8/9`, `3/4`); **level 167, the fifteen classes, with the bound proved from an exact certificate** (`level167_two_ramanujan`, **`level167_two_sqLoss`**, `level167_two_dissipation`). Observables of the class only; no lattice, no gauge field; no `sorry` |
+| `YMGap/LatticeClasses.lean` | Mathlib and `WalkEntropy.lean` only: **the half-step between lattice classes**. `HalfStepFamily`: classes, a norm `q`, the table of half-steps between classes (a Brandt matrix), masses; Ward (rows sum to `q + 1`) and Eichler (balance). Its walk; the bound of Ramanujan and Deligne as `HalfStepFamily.Ramanujan`. For a reversible walk that contracts by `κ` off the constants, the loss of every observable contracts by `κ` at every step (**`Walk.sqLoss_step_le`**: the shape of `WordLossContraction`), with a Poincaré inequality and a rate for the entropy (`Walk.poincare`, `Walk.dissipation_ge`); for a family `κ = 4q/(q+1)²` and the gap is `(√q − 1)²/(q + 1)`. Families: one class (`ℤ⁴`, `E₈`: the bound is empty); level 11 (two classes; proved: `8/9`, `3/4`); **level 167, the fifteen classes, with the bound proved from exact certificates** for the norm 2 (`level167_two_ramanujan`, **`level167_two_sqLoss`**: `8/9`) and for the norm 3, the strong sector of the thesis (`level167_three_ramanujan`, **`level167_three_sqLoss`**: `3/4`); `HalfStepFamily.ramanujan_of_certificate` turns any such certificate into the bound. Observables of the class only; no lattice, no gauge field; no `sorry` |
+| `YMGap/ClassField.lean` | Mathlib and `LatticeClasses.lean` only: **a field over the lattice classes**. `FieldFamily`: for each class a space of fields and, at each depth of blocking, a law; the half-steps as maps of fields; `consistent` (each half-step carries the law to the law of the class it lands on). What carries: the class profile of every bounded observable of the field is carried by the family's walk (**`classMean_step`**), so with the bound its variance over the classes contracts by `4q/(q+1)²` at every half-step (**`classProfile_contracts`**; `level167_classProfile`: `8/9`, `level167_three_classProfile`: `3/4`, no hypothesis on the bound). What does not: an observable on which the half-steps agree loses nothing (**`sqNorm_of_agree`**), so no contraction holds for all observables of the field. No gauge theory is constructed; no `sorry` |
 | `RHClose/GammaHalfStep.lean`, `BesselGamma.lean`, `BudgetQuadratic.lean`, `BudgetZeroFree.lean` | rh-lean's half-step chain, copied from `rh-lean/intake/raw/thesis_rh/lean_rh_final/RHClose/` (written at Lean 4.28): the first two adapted to this pin (`*.pin.diff`, 44 and 57 lines), the other two byte-identical. `B(ν)B(ν+½)ν = π`, `|B(ν+½)/B(ν) − 1| ≤ 2/Re ν`, `J(a,ν) = a^{−ν}Γ(ν)(1 − a²E)` with `|E| ≤ 1/(Re ν − 1)`, and `sum_J_ne_zero`. Not in `lakefile.toml` |
 | `YMGap/WilsonBessel.lean` | the half-step for the coefficients of the Wilson weight, Mathlib only: `besselI n x = Σ_k (x/2)^{2k+n}/(k!(k+n)!)`; `besselI_succ_le`: `I_{n+1}(x) ≤ x/(2(n+1)) I_n(x)`; `besselI_le`; `besselI_two_le_hecke`: `I_2 ≤ (√3/2) I_1` for `0 ≤ x ≤ 2√3`. One link, large order against the coupling; no `sorry` |
 | `YMGap/PlaquetteActivity.lean` | the cluster induction for any plaquette activity (`PlaqActivity`: for each plaquette a measurable function of its four links with values in `[1, bound]`): `PlaqActivity.cluster_bound`, with `bound² − 1` in place of `e^{4|β|} − 1`; no `sorry` |
@@ -89,6 +90,7 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `dag/`, `scripts/graph.py`, `scripts/graph_body.lean` | **the graph of this project**, read from the compiled Lean: `dag/ROUTES.md` (every closed statement, its computed status, its route to the terminal, the diagram, which statement gives which, the level statements), `dag/INVENTORY.md`, `dag/graph.jsonl` (one line per theorem), `dag/statements.jsonl`; regenerate with `python3 scripts/graph.py` (one file with `lake env lean`, no build) |
 | `YMGap/ComplexTime.lean` | against the public axioms: **the mass gap in complex time**. For a state `ψ`, `F_ψ(τ) = ∫ e^{−τE} dμ_ψ` on `Re τ ≥ 0` is within `μ_ψ(univ) e^{−Δ·Re τ}` of the vacuum weight, uniformly in `Im τ` (`HasMassGap.complexTime`); on the imaginary axis it is the real-time evolution (`W0.complexTime_imaginary`); for a hierarchy with Euclidean vectors the gap is exactly diagonal decay of words in the selected phase (**`hasMassGap_iff_diagonalDecay`**); no `sorry` |
 | `YMGap/PhaseGap.lean` | on their copied library: **the gap inequality alone gives the mass gap of the selected phase**. Contraction off the ground space of the mixed theory makes `e^{−tH}` converge to the ground projection at the rate of the gap (`norm_E_sub_orth_le`); the compression of "word, time `t`, word" then differs from the product of the two compressions by a term of that size (`atom_sandwich_sub_le`); a phase is a continuous multiplicative character of the compression algebra, so every phase has diagonal decay (`diagonalDecay_of_off_ground`); **`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`**, with no `VacuumUnique`; no `sorry` |
+| `YMGap/LetterCoupling.lean` | on `PlaquetteDecay.lean`: **the coupling of the flip**. The letter is continuous and does not decrease in `β` (`letter_mono`, by two copies of the link), comes as close to `1` as one likes (`exists_letter_ge`), and is `0` at `β = 0` when the group holds a scalar `ω·1 ≠ 1` (`letter_zero_eq_zero`; `SU(d)`, `d ≥ 2`, and `U(d)`); so for every `q > 1` there is `β_q ≥ 0` with `letter⁴ = 1/q` (**`exists_letter_su`**), and `t` kinetic steps multiply every spatial plaquette by exactly `q^{−t}` relative to the vacuum with no hypothesis (**`plaquette_decay_flip_su`**). The loss of the plaquette word contracts by `letter⁴` at every step (**`plaqLoss_succ`**), by `1/q` at `β_q` (`plaqLoss_su`). Zero spatial coupling only; no `sorry` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -1753,6 +1755,111 @@ Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnin
 (`scratch_phase_gap/AxiomsSide.lean`) gives a subset of `propext`, `Classical.choice`, `Quot.sound` for
 `Walk.sqLoss_step_le`, `Walk.dissipation_ge`, `HalfStepFamily.contracts`, `cert167_entry`,
 `level167_two_ramanujan`, `level167_two_sqLoss`, `level11_two_sqLoss`. `dag/` regenerated. No `lake build` was run.
+
+## A field over the lattice classes (2026-11-16)
+
+Tom: "now carry it to the gauge field"; "why at 167?".
+
+`YMGap/ClassField.lean`. `LatticeClasses.lean` is about observables of the lattice class. Here a field lives on the
+lattices: `FieldFamily F X` has, for each class `i`, a space `X i` of fields and at each depth `n` of blocking a law
+`μ n i`; the `q + 1` half-steps of a lattice as maps of fields (`target`, `block`, counted by the table of `F`); and
+`consistent`: each half-step carries the law of depth `n` to the law of depth `n + 1` of the class it lands on.
+`step Φ` averages an observable over the half-steps; `classMean n Φ` is its mean in the law of each class.
+
+**What carries.**
+
+- `step_class`: on an observable of the class, `step` is the walk of the family.
+- **`classMean_step`**, `classMean_iterate`: the class profile of the step of any bounded observable of the field
+  is one step of the family's walk on its class profile.
+- **`classProfile_contracts`**: with the bound of Ramanujan and Deligne, the variance over the classes of the
+  class profile of every observable of the field is multiplied by at most `4q/(q + 1)²` at every half-step. The
+  dependence of a mean on the class of the lattice dies at the rate of the thesis's gap.
+  `level167_classProfile`: `8/9` at level 167, no hypothesis on the bound.
+
+**What does not.**
+
+- **`sqNorm_of_agree`**, `step_of_agree`: an observable that reads the same value on all the `q + 1` blocked fields
+  loses nothing in a step. So no contraction of the square norm of all observables of the field is a theorem of
+  this setting; a blocking is made to keep the observables of long distances. The bound controls the class
+  profile of an observable and not its fluctuation within a class.
+
+**Why 167.** Nothing depends on it. The theorems are for every family with the bound; 167 is the instance whose
+tables and bounds are proved in `LatticeClasses.lean`, and it is the level the thesis calls the vacuum level.
+Level 11 is proved there too, for the norms 2 and 3. In the thesis the strong sector is the norm 3; it was added
+the same day (next section).
+
+What it is not: a gauge theory (no member with a gauge field is constructed; `FieldFamily.passive` only shows the
+structure has members); a proof of `consistent` for Wilson's theory; anything about decay in Euclidean time.
+`WordLossContraction` is untouched.
+
+Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms`
+(`scratch_phase_gap/AxiomsSide.lean`) gives `propext`, `Classical.choice`, `Quot.sound` for `classMean_step`,
+`classProfile_contracts`, `sqNorm_of_agree`, `level167_classProfile`. `dag/` regenerated. No `lake build` was run.
+
+## The norm 3 at level 167 (2026-11-16)
+
+Tom: "why at 167?"; "Yes, norm 3".
+
+The first certificate at 167 was for the half-steps of norm 2. In the thesis the strong sector is the norm 3.
+Added to `LatticeClasses.lean`:
+
+- **`HalfStepFamily.ramanujan_of_certificate`**: for a family on `Fin n` with integer masses, a certificate
+  `N · (T (4q M − BᵀMB) + (q − 1)² m mᵀ) = Σ a_k v_k v_kᵀ` (entry by entry, `N, T > 0`, `a_k ≥ 0`) gives the bound.
+  The norm-2 proof at 167 is now an instance of it.
+- `brandt167_three` (`B₃(167)`), `brandt167_three_ward`, `brandt167_three_balance`, `level167_three`; the
+  certificate `cert167N3`, `cert167a3`, `cert167V3`, `cert167_three_entry` (by the kernel);
+  **`level167_three_ramanujan`**; **`level167_three_sqLoss`** (the loss of every observable of the fifteen classes
+  contracts by `3/4` at every half-step of norm 3); `level167_three_dissipation` (the entropy is dissipated at the
+  rate `(√3 − 1)²/4`: the thesis's gap `(√3 − 1)²` over the four half-steps). No hypothesis.
+- `ClassField.lean`: `level167_three_classProfile` (`(3/4)^k` for the class profile of an observable of a field).
+
+`scripts/cert167.sage` now takes the norm as an argument (`sage scripts/cert167.sage 3`) and prints the table, the
+masses and the certificate; its output for the norms 2 and 3 was compared with the file. Sage's largest
+eigenvalue of `B₃(167)` off the constants is `3.3646`, against `2√3 = 3.4641`.
+
+As before: tables, not lattices; observables of the class; no gauge field; `WordLossContraction` untouched.
+
+Checked 2026-11-16: `LatticeClasses.lean` and `ClassField.lean` each compiled alone with `lake env lean -o`, no
+errors, no warnings; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for
+`ramanujan_of_certificate`, `level167_two_ramanujan`, `level167_three_ramanujan`, `level167_three_sqLoss`,
+`level167_three_classProfile`. `dag/` regenerated. No `lake build` was run.
+
+## The coupling of the flip and the loss of the plaquette word (2026-11-16)
+
+Tom: "All, 1a first". Items 1a and 1c of the list of the same day.
+
+`PlaquetteDecay.lean` had `plaquette_decay_flip`, the Born weight `q^{−t}` over `t` steps, under the condition
+`letter β ^ 4 = 1/q`, and recorded that nothing showed such a coupling exists. `YMGap/LetterCoupling.lean`:
+
+- **Continuity**: `continuous_linkZ`, `continuous_num` (parametric integrals over the compact group),
+  `continuousOn_letter` on `β ≥ 0`.
+- **Monotonicity**: `num_mul_linkZ_le`, **`letter_mono`**. Twice `num β₂ · Z β₁ − num β₁ · Z β₂` is the integral
+  over two copies of the link of `(ret x − ret y)(w₂(x)w₁(y) − w₁(x)w₂(y))`, which is pointwise nonnegative for
+  `β₁ ≤ β₂` (`two_copy_nonneg`). No derivative is taken.
+- **Strong coupling end**: **`exists_letter_ge`**: for `t < 1` some `β ≥ 0` has `letter β ≥ t`. With
+  `δ = (1 − t)/2`: the set where the price is below `δ/2` is open, holds the identity, so has positive Haar measure
+  `m`; the vacuum weight is at least `e^{−βδ/2} m`; the integral of price against the weight is at most
+  `δ Z + 2e^{−βδ}`; at `β = (2/δ) max(0, log(2/(δm)))` the second term is at most `δ Z`.
+- **Zero coupling end**: **`letter_zero_eq_zero`**: a scalar `ω·1` in the group with `ω ≠ 1` makes the Haar mean of
+  the trace `ω` times itself, so zero. `letter_zero_su` (`ω = e^{2πi/d}`, `d ≥ 2`), `letter_zero_unitary` (`ω = −1`).
+- **The coupling**: `exists_letter_eq` (intermediate values), **`exists_letter_pow_four_eq_inv`** (`letter = q^{−1/4}`),
+  `exists_letter_su`, `exists_letter_unitary`.
+- **The flip without its condition**: **`plaquette_decay_flip_su`**, `plaquette_decay_flip_unitary`: for every
+  `q > 1` a coupling at which `t` kinetic steps multiply the trace of every spatial plaquette by exactly `q^{−t}`
+  relative to the vacuum, on every torus of side at least two, for every slice.
+- **The loss of the plaquette word** (1c): `relPlaq` (relative to the vacuum, **`relPlaq_eq`**: `letter^{4k}` times
+  the plaquette); `plaqLoss k = Re relPlaq k − Re relPlaq (k + 1)`, the `D_k` of `LossContraction.lean` for this word
+  and kernel; **`plaqLoss_succ`**: `plaqLoss (k + 1) = letter⁴ · plaqLoss k`, with equality at every step;
+  **`plaqLoss_su`**, `plaqLoss_unitary`: by exactly `1/q` at `β_q`.
+
+Not here: uniqueness of `β_q` (monotone, not shown strictly); its value; the spatial coupling (everything is the
+kinetic kernel at zero spatial coupling); anything on `wordLossContraction`, which is for every word, in the mixed
+state of the submission's family, with the spatial plaquettes in the action. No theorem here reaches the terminal.
+
+Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms` gives `propext`,
+`Classical.choice`, `Quot.sound` for `num_mul_linkZ_le`, `exists_letter_ge`, `letter_zero_su`, `letter_zero_unitary`,
+`exists_letter_su`, `plaquette_decay_flip_su`, `plaquette_decay_flip_unitary`, `plaqLoss_succ`, `plaqLoss_su`.
+`dag/` regenerated. No `lake build` was run.
 
 ## Build
 

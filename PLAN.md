@@ -51,7 +51,13 @@ stated that inequality in the thesis's terms and pinned down what is missing.
   the constants, the loss of every observable contracts by `κ` at every step (`Walk.sqLoss_step_le`: the shape of
   `WordLossContraction`), with a Poincaré inequality and a rate for the entropy. For a family of lattice classes
   with the bound of Ramanujan and Deligne, `κ = 4q/(q+1)²`. Proved with no hypothesis at level 11 (two classes)
-  and at level 167 (fifteen classes, `8/9`, by an exact certificate). Observables of the class only;
+  and at level 167 (fifteen classes) for the norm 2 (`8/9`) and the norm 3 (`3/4`), by exact certificates
+  (`ramanujan_of_certificate`). Observables of the class only;
+- a field over the lattice classes (`ClassField.lean`): under a consistency hypothesis on the laws, the class
+  profile of every observable of the field is carried by the family's walk, so with the bound its variance over
+  the classes contracts by `4q/(q+1)²` per half-step (`classProfile_contracts`). An observable on which the
+  half-steps agree loses nothing (`sqNorm_of_agree`), so the contraction does not hold for all observables of the
+  field. No gauge theory is constructed;
 - the mass gap in complex time (`ComplexTime.lean`): for every state `‖∫ e^{−τE} dμ_ψ − μ_ψ{0}‖ ≤ μ_ψ(univ) e^{−Δ·Re τ}`
   for `Re τ ≥ 0`, uniformly in `Im τ`; on the imaginary axis the function is the real-time evolution; and for the
   construction's hierarchies the gap is exactly diagonal decay of words in the selected phase

@@ -12,6 +12,8 @@ import YMGap.WalkEntropy
 import YMGap.LevelEntropy
 import YMGap.E8Block
 import YMGap.LatticeClasses
+import YMGap.ClassField
+import YMGap.LetterCoupling
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -58,3 +60,20 @@ import YMGap.LatticeClasses
 #print axioms YangMills.level167_two_ramanujan
 #print axioms YangMills.level167_two_sqLoss
 #print axioms YangMills.level11_two_sqLoss
+#print axioms YangMills.FieldFamily.classMean_step
+#print axioms YangMills.FieldFamily.classProfile_contracts
+#print axioms YangMills.FieldFamily.sqNorm_of_agree
+#print axioms YangMills.level167_classProfile
+#print axioms YangMills.HalfStepFamily.ramanujan_of_certificate
+#print axioms YangMills.level167_three_ramanujan
+#print axioms YangMills.level167_three_sqLoss
+#print axioms YangMills.level167_three_classProfile
+#print axioms YangMills.LetterCoupling.num_mul_linkZ_le
+#print axioms YangMills.LetterCoupling.exists_letter_ge
+#print axioms YangMills.LetterCoupling.letter_zero_su
+#print axioms YangMills.LetterCoupling.letter_zero_unitary
+#print axioms YangMills.LetterCoupling.exists_letter_su
+#print axioms YangMills.LetterCoupling.plaquette_decay_flip_su
+#print axioms YangMills.LetterCoupling.plaquette_decay_flip_unitary
+#print axioms YangMills.LetterCoupling.plaqLoss_succ
+#print axioms YangMills.LetterCoupling.plaqLoss_su

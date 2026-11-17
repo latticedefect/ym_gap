@@ -121,6 +121,7 @@ import YMGap.OpeningTraceWilson
 import YMGap.TimeDefectRoute
 import YMGap.TransferTrace
 import YMGap.LevelRoute
+import YMGap.ClassClock
 import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster

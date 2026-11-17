@@ -168,6 +168,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
+| `YMGap/ClassClock.lean` | on `ClassHolonomy.lean` and `ReferenceCoupling.lean`: **the half-step on two clocks, time and blocking**. `sqNorm_iterate_le`, `abs_pair_iterate_le`, `decayRate`, `decay_of_clock`, `power_of_log_clock`; reading A: `ClassTimeModel`, `referenceClusters_of_classTime`, `ClassTimeInput`, `referenceGapAbove_of_classTime`, `jointExistenceWithGap_of_classTime`; reading B: `ClassBlockModel`, `projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `ClassBlockInput`, `jointExistenceWithGap_of_classBlock` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -2512,6 +2513,44 @@ Checked 2026-11-17: `LevelRoute.lean` compiled alone with `lake env lean -o`, no
 `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `read_clusters_level_generic`,
 `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`, `jointExistenceWithGap_of_levelClustering`,
 `jointExistenceWithGap_of_descentOn`. No `lake build` was run.
+
+## The half-step on two clocks: time and blocking (2026-11-17)
+
+Tom: "Yes, draft it"; "try both"; "blocking is on the way to the proof are they the same thing consider complex
+time". `YMGap/ClassClock.lean` wires the classes cluster to the route in both readings of the half-step.
+
+* **The core (proved).** `t` half-steps with a holonomy contract a mean-zero observable of the class and its
+  holonomy by `ρᵗ`, `ρ = max(4q/(q+1)², (1 − e^{−2β}/linkZ β)²)` (`sqNorm_iterate_le`, from
+  `ClassHolonomy.holonomyStep_contracts`, the mean kept by `wmean_holonomyStep`); hence
+  `|⟨f, Sᵗ h⟩| ≤ a b e^{−Δ₀ t}` for `‖f‖² ≤ a²`, `‖h‖² ≤ b²`, `h` of mean zero, `Δ₀ = −½ log max(ρ, ½) > 0`
+  (`abs_pair_iterate_le`).
+* **Reading A, the half-step is the time step.** `ClassTimeModel A`: an encoding of the bounded local observables of
+  the level-`0` field with `cov_t(Φ, Ψ) = ⟨EΦ, Sᵗ E₀Ψ⟩` and sizes `θ^{2|X|}`. **`referenceClusters_of_classTime`**
+  (`K = 1`), `ClassTimeInput` (families with `Makes` and reference coupling above `6.5·10⁵`),
+  **`referenceGapAbove_of_classTime`**, door **`jointExistenceWithGap_of_classTime`** (with `ProjectedInputRef`,
+  `ConditionalInput`).
+* **Reading B, the half-step is the blocking step.** `ClassBlockModel C`: the projected and the conditional terms of
+  the descent at distance `r` bounded by `K |⟨f, S^{J(r)} h⟩|`, with a clock `J(r) ≥ c r − c₀`.
+  **`projectedDecay_of_classBlock`**, **`conditionalDecay_of_classBlock`** (rate `Δ₀ c`), `ClassBlockInput`, door
+  **`jointExistenceWithGap_of_classBlock`** with no other input (`clustersUniformly_of_descent`).
+* **The same thing on two clocks.** In complex time a half-step `α` of norm `q` is `log α = log √q + (angle)`: the
+  real part is the logarithm of the scale, the imaginary part a phase (the Ramanujan bound: the eigenvalues are `√q`
+  times a phase pair), as in `ComplexTime.lean`, where the gap bound does not depend on `Im τ`. A blocking step moves
+  the logarithm of the scale by a fixed amount, so its natural clock is logarithmic in the distance, and on it the
+  contraction is `e^{Δ₀} r^{−Δ₀/log b}` (**`power_of_log_clock`**): a scaling dimension, not a mass gap. B reaches
+  the terminal only with a clock linear in the distance, i.e. if blocking acts as a step of Euclidean time, which
+  is reading A.
+* **Why each model may be empty.** Their level-0 lattice is a `ℤ⁴` torus, one class, where the bound is empty
+  (`oneClass_ramanujan`): a model needs their theory mapped onto a family of several classes (the fifteen at 167),
+  which nothing in the construction gives. The proved contraction is for the kinetic step only (no spatial
+  plaquette). The rate within a class is the Doeblin floor, about `1 − 10^{−564000}` at `β > 6.5·10⁵`; the letter
+  is the sharp one.
+
+Checked 2026-11-17: `ClassClock.lean` compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms`
+gives `propext`, `Classical.choice`, `Quot.sound` for `sqNorm_iterate_le`, `abs_pair_iterate_le`,
+`power_of_log_clock`, `referenceClusters_of_classTime`, `jointExistenceWithGap_of_classTime`,
+`projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `jointExistenceWithGap_of_classBlock`. No
+`lake build` was run.
 
 ## Build
 

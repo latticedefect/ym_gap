@@ -62,7 +62,7 @@ AREAS = [
      "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
      "HalfBlock HalfBlockKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
-     "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassHolonomy WordHalfStep"),
+     "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock ClassHolonomy WordHalfStep"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
      "HagedornGibbsBias"),

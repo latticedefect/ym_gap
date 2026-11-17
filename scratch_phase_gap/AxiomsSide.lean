@@ -18,6 +18,11 @@ import YMGap.ClassSplit
 import YMGap.HalfStep
 import YMGap.HalfStepNoise
 import YMGap.HalfStepHaar
+import YMGap.ClassHolonomy
+import YMGap.WordHolonomy
+import YMGap.WordHalfStep
+import YMGap.SpatialFirstOrder
+import YMGap.SpatialCluster
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -122,3 +127,58 @@ import YMGap.HalfStepHaar
 #print axioms YangMills.SpecialUnitary.kin_plaquette_su
 #print axioms YangMills.PlaquetteDecay.plaquette_decay
 #print axioms YangMills.PlaquetteDecay.plaquette_decay_su
+#print axioms YangMills.ClassHolonomy.graph_partition
+#print axioms YangMills.ClassHolonomy.integral_edgeKernel
+#print axioms YangMills.ClassHolonomy.integral_edgeKernel_mul
+#print axioms YangMills.ClassHolonomy.holonomyStep_character
+#print axioms YangMills.ClassHolonomy.holonomyStep_eq_edge
+#print axioms YangMills.ClassHolonomy.holonomyStep_sq_le
+#print axioms YangMills.ClassHolonomy.holonomyStep_contracts
+#print axioms YangMills.ClassHolonomy.level167_two_holonomy
+#print axioms YangMills.ClassHolonomy.level167_three_holonomy
+#print axioms YangMills.ClassHolonomy.pair_holonomyStep
+#print axioms YangMills.ClassHolonomy.holonomyStep_loss_le
+#print axioms YangMills.ClassHolonomy.level167_two_holonomy_loss
+#print axioms YangMills.ClassHolonomy.level167_three_holonomy_loss
+#print axioms YangMills.WordHolonomy.prodStep_word
+#print axioms YangMills.WordHolonomy.integral_word
+#print axioms YangMills.WordHolonomy.word_sq_le
+#print axioms YangMills.WordHolonomy.kinR_plaquette_word
+#print axioms YangMills.WordHalfStep.hol_block
+#print axioms YangMills.WordHalfStep.hol_halfStepF
+#print axioms YangMills.WordHalfStep.plaquette_α₃
+#print axioms YangMills.WordHalfStep.plaquette_α₃_12
+#print axioms YangMills.WordHalfStep.plaquette_α₃_23
+#print axioms YangMills.WordHalfStep.prodStep_block_word
+#print axioms YangMills.WordHalfStep.block_word_sq_le
+#print axioms YangMills.WordHalfStep.avg_words_sq_le
+#print axioms YangMills.WordHalfStep.WordFamily.fieldStep_word
+#print axioms YangMills.WordHalfStep.WordFamily.integral_fieldStep_word
+#print axioms YangMills.WordHalfStep.WordFamily.fieldStep_word_sq_le
+#print axioms YangMills.WordHalfStep.WordFamily.fieldStep_word_contracts
+#print axioms YangMills.WordHalfStep.oneLink_fieldStep
+#print axioms YangMills.WordHalfStep.level167_two_word
+#print axioms YangMills.WordHalfStep.level167_three_word
+#print axioms YangMills.SpatialFirstOrder.prodStep_mul
+#print axioms YangMills.SpatialFirstOrder.prodStep_two_words
+#print axioms YangMills.SpatialFirstOrder.kinCov_potential
+#print axioms YangMills.SpatialFirstOrder.abs_kinCov_potential_le
+#print axioms YangMills.SpatialFirstOrder.hasDerivAt_tilt
+#print axioms YangMills.SpatialFirstOrder.hasDerivAt_tilt_potential
+#print axioms YangMills.SpatialFirstOrder.hasDerivAt_tilt_words
+#print axioms YangMills.SpatialFirstOrder.weight2_ratio
+#print axioms YangMills.SpatialFirstOrder.hasDerivAt_tilt_slice
+#print axioms YangMills.SpatialFirstOrder.kinR_two_plaquettes
+#print axioms YangMills.SpatialCluster.integral_word_mul
+#print axioms YangMills.SpatialCluster.kinCov_zero_word
+#print axioms YangMills.SpatialCluster.hasDerivAt_tilt_haar
+#print axioms YangMills.SpatialCluster.hasDerivAt_tilt_haar_block
+#print axioms YangMills.SpatialCluster.hasDerivAt_tilt_haar_block_word
+#print axioms YangMills.SpatialCluster.hasDerivAt_tilt_haar_block_word_zero
+#print axioms YangMills.SpatialCluster.no_inner_plaquette_α₃
+#print axioms YangMills.SpatialCluster.tilt_add_far
+#print axioms YangMills.SpatialCluster.tilt_cluster
+#print axioms YangMills.SpatialCluster.tilt_cluster_couplings
+#print axioms YangMills.SpatialCluster.tilt_cluster_congr
+#print axioms YangMills.SpatialCluster.tilt_haar_free_link
+#print axioms YangMills.SpatialCluster.tilt_haar_drop

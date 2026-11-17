@@ -55,13 +55,14 @@ AREAS = [
     ("transfer-kernel", "The submission's transfer kernel on a time slice: Gauss's law, the letter, the first two eigenvalues",
      "SliceGaussLaw SliceGap SliceDoubling LatticeLetter PlaquetteLetter UnitaryCommutant SpecialUnitary "
      "PlaquetteDecay LetterCoupling LetterFlip TensorContraction KineticDoeblin SliceTensor KineticSlice "
-     "FirstEigenvalue EigenRatio PositiveEigenfunction FiniteVolumeGap RepLetter ChargeConjugation PlaquetteCell"),
+     "FirstEigenvalue EigenRatio PositiveEigenfunction FiniteVolumeGap RepLetter ChargeConjugation PlaquetteCell "
+     "WordHolonomy SpatialFirstOrder SpatialCluster"),
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
      "TraceDoubling TraceConcentration HolonomyTrace WindingCopies TraceFamily TraceCountable "
      "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
      "HalfBlock HalfBlockKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
-     "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces"),
+     "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassHolonomy WordHalfStep"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
      "HagedornGibbsBias"),

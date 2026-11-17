@@ -112,10 +112,15 @@ import YMGap.ReferenceCoupling
 import YMGap.TraceFamily
 import YMGap.TraceCountable
 import YMGap.TraceDoublingFour
+import YMGap.ClassHolonomy
 import YMGap.EvenOddTrace
 import YMGap.OpeningWord
+import YMGap.WordHolonomy
 import YMGap.OpeningTrace
 import YMGap.OpeningTraceWilson
 import YMGap.TimeDefectRoute
 import YMGap.TransferTrace
 import YMGap.LevelRoute
+import YMGap.WordHalfStep
+import YMGap.SpatialFirstOrder
+import YMGap.SpatialCluster

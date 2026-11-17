@@ -160,6 +160,11 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/HalfStep.lean` | Mathlib and `HalfBlockKernel.lean` only: **the half-step onto any sublattice, on the torus, and what it forgets**. The transport reads only the links of its path (`transport_congr`); the half-step onto the sublattice spanned by any four vectors `M μ` (`halfStep`, **`halfStep_gauge`**, `two_halfSteps`), of which the quaternion half-step is a case (`halfBlock_eq_halfStep`); the half-step of a field periodic under `Λ` is periodic under `{y : lin M y ∈ Λ}` (**`halfStep_periodic`**); for `N(α) = q` and fine period `qk ℤ⁴` the coarse period is `k ᾱ ℤ⁴` (**`coarsePeriod_mul`**), not cubic for `α = 1 + i + j` (`coarsePeriod_not_cubic`); for `α₃ = 1 + i + j` the fine link from `e₀` to `2e₀` is on the submission's straight coarse link `0 → 3e₀` and on no staircase (`halfBlock_α₃_indicator`), so no function of one half-step's field, or of two (`α₃` then `ᾱ₃`, landing on `3ℤ⁴`), gives the straight link (**`straight_not_determined`**, **`straight_not_determined_two`**); no measure; no `sorry` |
 | `YMGap/HalfStepNoise.lean` | Mathlib and `HalfStep.lean` only: **the noise kernel around the half-step**, built as the submission's `StepData.noise`: `noise μ w Q V = ∏_b Z⁻¹ w(V_b Q_b⁻¹)` on a finite set of coarse links, a probability density against the Haar product for every prediction (**`integral_noise`**, right invariance) and unchanged by the same transformation of prediction and field for a class function `w` (`noise_conj`); the transport is measurable in the fine field (`measurable_transport`); the half-step kernel `halfStepDensity` (noise around the half-step's prediction) is a probability density for every fine field (**`halfStepDensity_total`**), jointly measurable, and gauge covariant (**`halfStepDensity_gauge`**); no frames; no `sorry` |
 | `YMGap/HalfStepHaar.lean` | on `HalfStepNoise.lean` and `ClassField.lean`: **the half-step carries Haar measure to Haar measure**. The private-link criterion on finitely many links (**`map_eq_pi_of_private`**: if each coarse link is `A_c · W_{p c}^{±1} · B_c` with distinct private fine links not read by any `A`, `B`, the image of the product of an invariant probability measure is the product); with `PrivateLinks M` the half-step carries the infinite Haar product over the links of `ℤ⁴` to itself (**`map_halfStepF`**); decidable certificates for the four half-step sublattices of norm 3 (`cert3`, by `decide`) and **`map_halfStep_three`**; the member of `FieldFamily` with a gauge field, law the Haar product at every depth, consistency proved (**`haarField`**, `haarField_gauge` for the submission's groups). Zero coupling, one class (the bound is empty); no `sorry` |
+| `YMGap/ClassHolonomy.lean` | on `ClassField.lean` and `RepLetter.lean`: **a gauge field on the lattice classes: Gauss's law gives the holonomy model, and the holonomy contracts** (from hexagon:2611.00175 §2). For a gauge field on a finite graph with a weight on each temporal plaquette and no spatial plaquette, the integral over the links at fixed holonomies is a product over the links (**`graph_partition_fixed`**, **`graph_partition`**); the link weight `edgeKernel β g h = ∫ w_β(U h U⁻¹ g⁻¹) dU` is symmetric, a class function of each holonomy, between `e^{−2β}` and `1`, of mass `linkZ β` at every holonomy (**`integral_edgeKernel`**), and on invariant functions it is the one-link kinetic step (**`integral_edgeKernel_mul`**); the character of an irreducible representation is an eigenfunction of that step (`linkStep_character`); the half-step with a holonomy (`holonomyStep`) carries `u_j · χ_R` to `letter_R · (P u)_i · χ_R` (**`holonomyStep_character`**), is the normalised link weight averaged over the half-steps (`holonomyStep_eq_edge`), and with the bound of Ramanujan and Deligne contracts the part between the classes by `4q/(q+1)²` and the part within by `(1 − e^{−2β}/linkZ β)²` (**`holonomyStep_sq_le`**, `holonomyStep_contracts`, `rate_lt_one`); at level 167 with no hypothesis (`level167_two_holonomy`, `level167_three_holonomy`); the half-step is symmetric (`pair_holonomyStep`) and keeps the constants, so the loss of every observable contracts at every half-step, the inequality of `WordLossContraction` for this theory (**`holonomyStep_loss_le`**, `level167_two_holonomy_loss`, `level167_three_holonomy_loss`). No spatial plaquette; time period one; one group element per class; no map from the words of the mixed theory |
+| `YMGap/WordHolonomy.lean` | on `KineticSlice.lean` and `ClassHolonomy.lean`: **a word is carried by its holonomy**. For a word `γ` (oriented links, each used once) on a family of links and any continuous `φ` on the group: the kinetic step on a link of the word acts on `φ ∘ hol γ` as `(K φ) ∘ hol γ`, on any other link as `linkZ` (**`coordStep_hol_mem`**, `coordStep_hol_not_mem`); so the kinetic step of the slice is `P (φ ∘ hol γ) = linkZ^{#links − |γ|} (K^{|γ|} φ) ∘ hol γ` (**`prodStep_word`**); the holonomy of a non-empty word is Haar distributed (**`integral_word`**); a word of mean zero contracts by `((1 − e^{−2β}/linkZ)²)^{|γ|}` per normalised step in every volume (**`word_sq_le`**); on the submission's kinetic kernel, every conjugation-invariant function of a plaquette's holonomy goes to four steps of the one-link walk (**`kinR_plaquette_word`**; `kin_plaquette` is the case of the trace). No spatial coupling; the half-step between the classes is `WordHalfStep.lean` |
+| `YMGap/WordHalfStep.lean` | on `WordHolonomy.lean` and `HalfStepHaar.lean`: **a word across the half-step between the classes**. A half-step reads a coarse link as a path of fine links; `fineWord paths γ` replaces every link of a coarse word by its path, `block paths X` is the coarse field. **`hol_block`**: `hol γ (block paths X) = hol (fineWord paths γ) X`; on `ℤ⁴` the half-step of `HalfStepHaar.lean` is of this kind with the staircases (**`transport_eq_hol`**, **`hol_halfStepF`**). The kinetic step of the finer slice on a coarse word is the one-link step once for each link of the fine word (**`prodStep_block_word`**, `block_word_sq_le`). `WordFamily F L`: finite lattices of links over the classes with half-steps by paths; `fieldStep` (half-step average, then kinetic step) on words: the explicit form (**`fieldStep_word`**), the class means move by the walk (**`integral_fieldStep_word`**), and with Ramanujan the part between classes contracts by `4q/(q+1)²`, the part within by `((1 − e^{−2β}/linkZ)²)^n` (**`fieldStep_word_sq_le`**; `level167_two_word`, `level167_three_word` with no hypothesis); with one link per class it is `ClassHolonomy.holonomyStep` (**`oneLink_fieldStep`**). For the staircase half-step by `1 + i + j`: four planes give plaquettes of twelve different fine links (**`plaquette_α₃`**), the planes `(1, 2)` and `(2, 3)` use one link twice (`plaquette_α₃_12`, `plaquette_α₃_23`). No spatial coupling; no member with lattices beyond one link per class; no loss form |
+| `YMGap/SpatialFirstOrder.lean` | on `WordHolonomy.lean` and `SliceTensor.lean`: **the spatial coupling to first order**. The kinetic step of the slice factorises over functions of different links, `P (f g) · linkZ^{#links} = P f · P g` (**`prodStep_mul`**; two words with no common link, **`prodStep_two_words`**). `kinStep = P / linkZ^{#links}` is a mean and `kinCov` its covariance; for a potential `V = Σ_p v_p` and a function `w`, `kinCov V w` is the sum over the `p` whose links meet those `w` reads (**`kinCov_potential`**), of size at most their number times `2 sup|v| sup|w|` in every volume (**`abs_kinCov_potential_le`**). `tilt β s V h X`: the mean of `h` on the next slice in the kinetic law tilted by `e^{−s V/2}`; its derivative at `s = 0` is `−½ kinCov V h` (**`hasDerivAt_tilt`**), so to first order only the plaquettes that share a link with a word act on it (**`hasDerivAt_tilt_potential`**, `hasDerivAt_tilt_words`). On a slice of the submission: their potential is a sum of plaquette words (`potential_eq`); `weight2` divided by its mass is `tilt` at the repainted slice, for each temporal gauge field (**`weight2_ratio`**); the derivative for their potential (**`hasDerivAt_tilt_slice`**); under their `kinR`, two plaquettes with no common link are independent (**`kinR_two_plaquettes`**). First order only: nothing at a fixed `s > 0`, no cluster expansion, no gap |
+| `YMGap/SpatialCluster.lean` | on `SpatialFirstOrder.lean`: **the coupling through the half-step at first order, and at all orders through the cluster of a word**. At zero temporal coupling the kinetic law is the Haar product; there a word that uses every link once is uncorrelated with every function that does not read one of its links (**`integral_word_mul`**, **`kinCov_zero_word`**), so to first order a function is moved only by the plaquettes all of whose links it reads (**`hasDerivAt_tilt_haar`**), the half-stepped field only by the fine plaquettes on its paths (**`hasDerivAt_tilt_haar_block`**), a coarse word only by the fine plaquettes inside its fine word, and not at all if there are none (**`hasDerivAt_tilt_haar_block_word_zero`**); for the half-step by `1 + i + j` the fine loop of the coarse plaquette at the origin contains no fine plaquette, in all six planes (**`no_inner_plaquette_α₃`**). All orders: a part of the potential on links that neither the word nor the rest of the potential reads drops out at every coupling (**`tilt_add_far`**); with a coupling `t_p` on every plaquette the mean of a word depends only on the couplings of a closed set of plaquettes around it (**`tilt_cluster_couplings`**, `tilt_cluster_congr`): connected clusters, without cumulants. In the Haar law, at every coupling, a plaquette with a link that nothing else reads drops out (**`tilt_haar_free_link`**, `tilt_haar_drop`): only sets of plaquettes with every link read twice move a word. No expansion written, no bound on its coefficients, no radius of convergence; the order at which a coarse plaquette first moves is not found |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
@@ -2156,6 +2161,239 @@ Not here: the sharp threshold in Lean; `casimir = 2N²` in Lean.
 Checked 2026-11-17: `ReferenceCoupling.lean` compiled alone with `lake env lean -o`, no errors, no warnings;
 `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `smallField_fails`, `Bar.value_gt`,
 `calibrated_bar_gt`, `final_bar_gt`, `Levels.smallField_bar`. `dag/` regenerated. No `lake build` was run.
+
+## A gauge field on the lattice classes: the holonomy (2026-11-17)
+
+Tom, on the sessions that read *The Hawking–Page transition at weak coupling* (hexagon:2611.00175v1): "you compacted
+after reading the paper vs. trying to use it". The paper was read again in full (§1–§10). Its §2 runs: open letters;
+Gauss's law as an integral over the holonomy round the time circle (10); at a fixed holonomy the trace of free
+letters is a product over the letters (11); a model of the holonomy alone is left, with a `1` from the Haar measure
+and a `z` from the letters (13). `PolyakovClasses.lean` had that model on the lattice classes placed by hand.
+`YMGap/ClassHolonomy.lean` derives it from a gauge field whose links are the half-steps between the classes, with
+the submission's kinetic weight `exp(−β · price)` on each temporal plaquette and no spatial plaquette:
+
+- **`graph_partition_fixed`**, **`graph_partition`**: on a finite graph (`src tgt : E → V`), for any weight, the
+  integral over the links at fixed holonomies is the product over the links of
+  `∫ W(u · v_{tgt} · u⁻¹ · v_{src}⁻¹) du`. The partition function is a model of one holonomy per vertex.
+- `edgeKernel β g h = ∫ w_β(U h U⁻¹ g⁻¹) dU`: symmetric (`edgeKernel_symm`), a class function of each holonomy
+  (`edgeKernel_conj_left`, `edgeKernel_conj_right`), between `e^{−2β}` and `1`, of mass `linkZ β` at every holonomy
+  (**`integral_edgeKernel`**: the paper's `1`).
+- **`integral_edgeKernel_mul`**: on a continuous function of the holonomy invariant under conjugation, the link
+  weight is the one-link kinetic step of `KineticDoeblin.lean`. `linkStep_character`: the real part of the character
+  of an irreducible representation is an eigenfunction, with the numerator of `RepLetter.lean` (the paper's `z`).
+- `holonomyStep`: from a class and its holonomy, go to one of the `q + 1` half-step sublattices and carry the
+  holonomy through one normalised kinetic step. **`holonomyStep_character`**: on `u_j · χ_R(holonomy)` it is
+  `(num R β / linkZ β) · (P u)_i · χ_R`. `holonomyStep_eq_edge`: on invariant functions it is the link weight of the
+  gauge field, averaged over the half-steps and normalised.
+- **`holonomyStep_sq_le`**: with the bound of Ramanujan and Deligne, for a continuous observable of mean zero,
+  `sqNorm (step f) ≤ 4q/(q+1)² · between f + (1 − e^{−2β}/linkZ β)² · within f`; `sqNorm = between + within`
+  (`sqNorm_eq`). **`holonomyStep_contracts`**: one rate, the larger of the two, below one (`rate_lt_one`).
+- `level167_two_holonomy` (`max (8/9) ℓ²`), `level167_three_holonomy` (`max (3/4) ℓ²`), `ℓ = 1 − e^{−2β}/linkZ β`:
+  no hypothesis.
+- **`holonomyStep_loss_le`**: the inequality of the open statement, for this theory. The half-step `M` is symmetric
+  for the pairing (**`pair_holonomyStep`**: detailed balance of the walk and symmetry of the one-link step) and
+  keeps the constants (`holonomyStep_add_const`). With the time step `E_s = M²` the losses of `LossContraction.lean`
+  are `D_k = ‖M^k f‖² − ‖M^{k+1} f‖² = loss (M^k f)`, and `loss (M f) ≤ κ · loss f` for every continuous observable,
+  with `κ = max (4q/(q+1)²) ℓ²`; nothing is subtracted from the observable (`loss_add_const`, Ward).
+  `level167_two_holonomy_loss`, `level167_three_holonomy_loss`: no hypothesis.
+
+What it means: `ClassSplit.lean` records that the bound reaches the class part and nothing else, and that a
+contraction within a class has to come from the field's own law. For one holonomy per class it does, and it is the
+letter (here through its floor `e^{−2β}`).
+
+Not here: a spatial plaquette; time periods above one (the weight is then an `n`-fold convolution, and the collapse
+of the cyclic integral to one holonomy per class is not proved); the identification of the half-step (an average
+over the half-steps of one class) with the Gibbs weight of `graph_partition` (a product over all links); a gauge
+field on the lattice of a class; completeness of the characters; a map from the words of the submission's mixed
+theory to observables of the class and its holonomy, which is what would make `holonomyStep_loss_le` bear on
+`WordLossContraction`. The direct use
+of the paper for the gap, a bound of the trace over singlets by a confined holonomy integral (`HolonomyTrace.Dominated`),
+is not obtained: the pointwise bound of the Wilson kernel by the kinetic one loses the vacuum's free energy (Γ8 of
+`PLAN.md`).
+
+Checked 2026-11-17: `ClassHolonomy.lean` compiled alone with `lake env lean -o`, no errors, no warnings;
+`#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `graph_partition`, `integral_edgeKernel`,
+`integral_edgeKernel_mul`, `holonomyStep_character`, `holonomyStep_eq_edge`, `holonomyStep_sq_le`,
+`level167_two_holonomy`, `level167_three_holonomy`, `pair_holonomyStep`, `holonomyStep_loss_le`,
+`level167_two_holonomy_loss`, `level167_three_holonomy_loss`. `dag/` regenerated. No `lake build` was run.
+
+## A word is carried by its holonomy (2026-11-17)
+
+`ClassHolonomy.lean` ends with what it lacks: a map from the words of the Wilson theory to observables of a class
+and a holonomy. Asked what should carry a word there, Tom: "Its holonomy". A word on a slice is a function of the
+holonomy of the gauge field round a closed curve of links. `YMGap/WordHolonomy.lean` takes that holonomy as the
+map: for a word `γ` (a list of oriented links, each link used once) and a function `φ` on the group, the observable
+is `φ ∘ hol γ`.
+
+- `linkStep_shift`, `linkStep_shift_inv`: `∫ w(x⁻¹ g) φ(A g^{±1} B) dg = (K φ)(A x^{±1} B)` for every `φ`.
+- **`coordStep_hol_mem`**, `coordStep_hol_not_mem`: the kinetic step on one link of the slice acts on `φ ∘ hol γ`
+  as `(K φ) ∘ hol γ` if the link is in the word, and as multiplication by `linkZ` if it is not.
+- **`prodStep_word`**: the kinetic step on all the links (temporal gauge) is
+  `P (φ ∘ hol γ) = linkZ^{#links − |γ|} · (K^{|γ|} φ) ∘ hol γ`. In one time step the holonomy of a word of `|γ|`
+  links takes `|γ|` steps of the one-link walk on the group. No hypothesis on `φ` or on the group.
+- **`integral_word`**: the holonomy of a non-empty word is Haar distributed, so `φ ↦ φ ∘ hol γ` keeps integrals and
+  square norms.
+- **`word_sq_le`**: for `φ` of mean zero, the square norm of the word contracts under the normalised kinetic step by
+  `((1 − e^{−2β}/linkZ β)²)^{|γ|}`, in every volume: the rate of `ClassHolonomy.holonomyStep_sq_le` within a class,
+  once for each link of the word.
+- **`kinR_plaquette_word`**: on the submission's kinetic kernel `kinR` (temporal gauge field integrated), on a
+  torus of side at least two, for `φ` continuous and invariant under conjugation,
+  `∫ kin(X, Y) φ(smallLoop Y f) dY = linkZ^{#links − 4} · (K⁴ φ)(smallLoop X f)`. `kin_plaquette` is the case of
+  the trace in the defining representation.
+
+Not here: the spatial coupling (with the potential, `D · (φ ∘ hol γ)` is not a function of the holonomy of `γ`
+alone); the class (that the holonomy of a coarse word under the half-step of `HalfStep.lean` is the holonomy of the
+fine word made of its paths is not stated, so the walk on the classes is not joined to this map); words longer than
+a plaquette on the submission's kernel; words that use a link twice; anything on `WordLossContraction`.
+
+Checked 2026-11-17: `WordHolonomy.lean` compiled alone with `lake env lean -o`, no errors, no warnings;
+`#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `prodStep_word`, `integral_word`,
+`word_sq_le`, `kinR_plaquette_word`. No `lake build` was run.
+
+## A word across the half-step between the classes (2026-11-17)
+
+Tom: "Yes, the half-step". `WordHolonomy.lean` carries a word by its holonomy through the kinetic step of one
+slice; `ClassHolonomy.lean` has the half-step between the lattice classes with one holonomy on each class. A
+half-step reads a link of the coarser lattice as a path of links of the finer one. `YMGap/WordHalfStep.lean` joins
+the two.
+
+- **`hol_block`**: for `paths c` the path of the coarse link `c`, `block paths X` the coarse field (its link `c` is
+  the holonomy of `X` along `paths c`) and `fineWord paths γ` the word `γ` with every link replaced by its path,
+  `hol γ (block paths X) = hol (fineWord paths γ) X`. A word of the coarser lattice, read on the finer one, is the
+  word of its paths, with the same holonomy. `hol_rev`: the reversed word has the inverse holonomy.
+- **`transport_eq_hol`**, **`halfStepF_eq_block`**, **`hol_halfStepF`**: on `ℤ⁴` the half-step of
+  `HalfStepHaar.lean` is of this kind, with the staircases as paths.
+- **`prodStep_block_word`**, `integral_block_word`, `block_word_sq_le`: the kinetic step of the finer slice on a
+  coarse word `φ ∘ hol γ ∘ block` is the one-link step on `φ`, once for each link of the fine word; its holonomy is
+  Haar distributed; a word of mean zero contracts by `((1 − e^{−2β}/linkZ β)²)^{|fine word|}`. The hypothesis is
+  that the fine word uses every link once.
+- `WordFamily F L`: finite sets of links `L i` over the classes of a family `F`; the half-step `s` from the class
+  `i` lands on `target i s` (counted by the table of `F`) and reads each link there as a path in `L i`. `fieldStep`
+  is the average over the half-steps of an observable read on the half-stepped field, followed by the normalised
+  kinetic step of the class.
+  - **`fieldStep_word`**: on the words `f j ∘ hol (γ j)`,
+    `fieldStep i X = (1/(q+1)) Σ_s (K^{n_s} f_{target i s} / linkZ^{n_s})(hol (fine γ i s) X)`, `n_s` the length of
+    the fine word.
+  - **`integral_fieldStep_word`**: the class means move by one step of the walk of the family.
+  - **`fieldStep_word_sq_le`**: with the bound of Ramanujan and Deligne, for `f` of mean zero,
+    `Σ_i m_i ∫ (fieldStep i)² ≤ 4q/(q+1)² · between f + ((1 − e^{−2β}/linkZ β)²)^n · within f`, `n` a lower bound
+    of the lengths of the fine words. It is `ClassHolonomy.holonomyStep_sq_le` with a gauge field on a lattice of
+    every class in place of one group element. `fieldStep_word_contracts`: one rate against `sqNorm f`;
+    `level167_two_word`, `level167_three_word`: `8/9` and `3/4` at level 167, no hypothesis on the bound.
+  - **`oneLink_fieldStep`**: with one link on every class, `fieldStep` on the words is
+    `ClassHolonomy.holonomyStep`.
+- **The plaquettes of the half-step by `1 + i + j`** (`plaquette_α₃`, `plaquette_α₃_12`, `plaquette_α₃_23`). In
+  four of the six planes (the three that contain the direction `0`, and `(1, 3)`) a coarse plaquette is a fine loop
+  of twelve different links, at every site. In the planes `(1, 2)` and `(2, 3)` the staircase loop uses one link
+  twice, in opposite directions, and ten other links, all different: the two staircases begin, or end, with the
+  same step. `hol_backtrack`, `hol_ends`, `hol_ends_class`: that link drops out of the holonomy, exactly in the
+  plane `(2, 3)` and up to a conjugation in the plane `(1, 2)`. A first statement, that all six planes give twelve
+  different links, was refuted by `decide`.
+
+Not here: the spatial coupling; a member of `WordFamily` with lattices (only `oneLink` is constructed: the lattices
+of the fifteen classes are not entered, `ℤ⁴` has infinitely many links, the half-step between finite tori is not
+set up); the cancellation between half-steps inside a class (the part within is bounded by convexity over the
+half-steps; the bound of Ramanujan and Deligne acts on the class means only); the loss form (`fieldStep` is not a
+symmetric operator on one space); the second step; the kinetic statements in the two planes where the staircase
+uses a link twice; anything on `WordLossContraction`.
+
+Checked 2026-11-17: `WordHalfStep.lean` (921 lines, 52 theorems and lemmas, no `sorry`) compiled alone with
+`lake env lean -o`, no errors, no warnings; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for
+its fifteen theorems listed in `scratch_phase_gap/AxiomsSide.lean`. No `lake build` was run.
+
+## The spatial coupling to first order (2026-11-17)
+
+Tom: "Spatial coupling". The files on words are at zero spatial coupling. The submission's transfer weight is
+`e^{−s V(X)/2} · (kinetic weight) · e^{−s V(Y)/2}`, `V` the potential of a slice: the sum over the spatial
+plaquettes of the price of their holonomy (`PlaquetteLetter.weight2`). `YMGap/SpatialFirstOrder.lean` takes the
+first step in `s`.
+
+- **`prodStep_mul`**: the kinetic step of the slice factorises over functions of different links. If `f` reads only
+  the links of a set `S` and `g` only the links outside it, `P (f · g) · linkZ^{#links} = P f · P g`.
+  **`prodStep_two_words`**: two words with no common link step independently, for any functions of their
+  holonomies.
+- `kinStep = P / linkZ^{#links}`: the mean of a function of the next slice given this one (`kinStep_one`,
+  `abs_kinStep_le`). `kinCov f g = kinStep (f g) − kinStep f · kinStep g`; it vanishes on different links
+  (`kinCov_eq_zero`).
+- **`kinCov_potential`**: for `V = Σ_p v_p`, each `v_p` reading the links of `S p`, and `w` reading the links of
+  `A`, `kinCov V w = Σ_{p : S p meets A} kinCov (v_p) w`. **`abs_kinCov_potential_le`**: its size is at most the
+  number of such `p` times `2 · sup|v| · sup|w|`. The number of links of the slice does not enter.
+- `tilt β s V h X`: the mean of `h` on the next slice, given `X`, in the kinetic law tilted by `e^{−s V/2}`.
+  **`hasDerivAt_tilt`**: its derivative in `s` at `s = 0` is `−½ · kinCov V h`. **`hasDerivAt_tilt_potential`**,
+  `hasDerivAt_tilt_words`: for a potential that is a sum over plaquettes, the derivative is `−½` times the sum of
+  the covariances with the plaquettes that share a link with the word.
+- On a slice of the submission: `potential_eq` (their potential is a sum of words, one for each spatial
+  plaquette); **`weight2_ratio`** (for every temporal gauge field `u`, `weight2` integrated against a function of
+  the next slice and divided by its mass is `tilt` at the repainted slice: the factor `e^{−s V(X)/2}` cancels);
+  **`hasDerivAt_tilt_slice`** (the derivative at `s = 0` for their potential: `−½` times the sum over the spatial
+  plaquettes that share a link with what the function reads); **`kinR_two_plaquettes`** (under their kinetic
+  kernel `kinR`, the temporal gauge field integrated, two spatial plaquettes with no common link are independent,
+  for functions invariant under conjugation).
+
+Not here: the second order and beyond (at order `s²` a plaquette that does not touch the word acts through one
+that does; the sum over such chains is the cluster expansion, and nothing bounds it); any statement at a fixed
+`s > 0`; the gap (the derivative is of the one-step mean of a word given the slice, not of a spectrum, and the
+vacuum of the coupled theory is not constructed); the gauge average at `s ≠ 0` (`weight2_ratio` and
+`hasDerivAt_tilt_slice` are for a fixed temporal gauge field); the values of the covariances of the touching
+plaquettes; anything on `WordLossContraction`.
+
+Checked 2026-11-17: `SpatialFirstOrder.lean` (635 lines, 37 theorems and lemmas, no `sorry`) compiled alone with
+`lake env lean -o`, no errors, no warnings; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for
+its ten theorems listed in `scratch_phase_gap/AxiomsSide.lean`. No `lake build` was run.
+
+## The coupling through the half-step, and all orders through the cluster of a word (2026-11-17)
+
+Tom: "try the half step then all orders in s". `YMGap/SpatialCluster.lean`, on `SpatialFirstOrder.lean`.
+
+**The half-step at first order.** At zero temporal coupling the kinetic law is the Haar product (`kinStep_zero`),
+and `tilt G 0 s V h` is the mean of `h` in the law with density proportional to `e^{−s V/2}` against it: a Wilson
+law on a finite family of links.
+
+- **`integral_word_mul`**, **`kinCov_zero_word`**: in the Haar law a word that uses every link once is
+  uncorrelated with every function that does not read one of its links. Integrating that one link makes the
+  holonomy Haar distributed, whatever the other links are.
+- **`hasDerivAt_tilt_haar`**: so to first order in the coupling a function is moved only by the plaquettes all of
+  whose links it reads. In the kinetic law of a slice one common link is enough (`SpatialFirstOrder.lean`); in the
+  Haar law all four are needed.
+- **`hasDerivAt_tilt_haar_block`**: the half-stepped field is moved, at first order, only by the fine plaquettes
+  all of whose links lie on the paths of the half-step. **`hasDerivAt_tilt_haar_block_word`**: a coarse word only
+  by the fine plaquettes inside its fine word; **`hasDerivAt_tilt_haar_block_word_zero`**: if there are none, the
+  derivative is zero.
+- **`no_inner_plaquette_α₃`**: for the half-step by `1 + i + j` on `ℤ⁴`, the fine loop of the coarse plaquette at
+  the origin contains no fine plaquette, in each of the six planes (`decide`). A coarse plaquette of that half-step
+  is not moved at first order: the coupling of the coarse field begins at a higher order of the fine one.
+
+**All orders.**
+
+- **`tilt_add_far`**: at every coupling `s`, a part of the potential on links that neither the word nor the rest
+  of the potential reads drops out of the mean of the word, exactly (`kinStep_pos` for the division).
+- **`tilt_cluster`**, **`tilt_cluster_couplings`**, `tilt_cluster_congr`: for a potential `Σ_p t_p v_p` with a
+  coupling on every plaquette, and a set `C` of plaquettes such that no plaquette outside `C` with `t ≠ 0` shares a
+  link with the word or with a plaquette of `C`: the mean of the word is the mean for the potential restricted to
+  `C`, at every value of the couplings, and it does not depend on the couplings outside `C`. So in the expansion
+  of the mean in the `t_p`, a monomial has a nonzero coefficient only if its plaquettes together with the word are
+  connected. This is the statement of connected clusters, proved from the factorisation and without cumulants.
+
+**The Haar law at every coupling.**
+
+- **`tilt_haar_free_link`**: in the Haar law, at every coupling, a plaquette with a link that neither the rest of
+  the potential nor the word reads drops out of the mean of the word, exactly. **`tilt_haar_drop`** (peeling): with
+  a coupling `t_p` on every plaquette, a plaquette with a link read by no other plaquette with `t ≠ 0` and not by
+  the word can be left out. Applied again and again, the mean of a word depends only on sets of plaquettes in which
+  every link is read twice. For a coarse word these are the sets of fine plaquettes that close up with its fine
+  loop: the first order is the case of one plaquette, and there is none.
+
+Not here: the expansion itself (the series in the couplings is not written, its coefficients are not bounded, no
+radius of convergence; with every `t_p ≠ 0` on a connected lattice the cluster of a word is everything, and how
+fast the dependence on a far plaquette decays is not proved); a volume-uniform statement at a fixed small
+coupling; the smallest set of fine plaquettes with no free link for the loop of `1 + i + j`, that its size is
+the order at which the coarse plaquette first moves, and the coupling of the half-stepped law; the
+half-step on a finite lattice (the measure statements are for finite families with paths, the plaquette statement
+is combinatorics on `ℤ⁴` at the origin); the gap; anything on `WordLossContraction`.
+
+Checked 2026-11-17: `SpatialCluster.lean` (480 lines, 22 theorems and lemmas, no `sorry`) compiled alone with
+`lake env lean -o`, no errors, no warnings; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for
+its thirteen theorems listed in `scratch_phase_gap/AxiomsSide.lean`. No `lake build` was run.
 
 ## The time transfer spectra on the route: T7 stated, two inputs (2026-11-17)
 

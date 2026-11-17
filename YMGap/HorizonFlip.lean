@@ -2,6 +2,7 @@ import Mathlib
 import YM.Slice.Mirror
 import YMGap.WilsonPencil
 import YMGap.PlaquetteLetter
+import YMGap.SecondDifference
 
 /-!
 # The flip `r ↦ 2M − r` is the reflection through a link (2026-11-16)
@@ -76,6 +77,23 @@ flip, the ergosphere also flips, the orbitals"; "the Wilson loop"; "at low prime
 * `fold_horizon`, `fold_spin_sq`: for the fold rung `D` (`M = D/4`, `a² = (D − 1)/4`), four times the horizon
   function is `(2r − 1)(2r − (D − 1))`, the vacuum's polynomial at level `q = D − 1` in the half-unit `2r`, and
   `a²/M² = 4(D − 1)/D²`. Here `D = 3`, `q = 2`: the prime under three.
+
+**The gap inequality at `κ = ½` is the horizon function of the transfer step.**
+
+`YMGap/SecondDifference.lean` states the gap above the ground space as a polynomial in the transfer step
+`T = e^{−2ℓH}`: the spectrum of `T` lies in `[0, κ] ∪ {1}` exactly when `(1 − T)(κ − T) ≥ 0` (`GapAbove V ℓ κ`).
+
+* **`horizon_eq_gap`**: `horizon r = (1 − r)(½ − r)`, that polynomial at `κ = ½`, exactly. The radius is the
+  eigenvalue of the transfer step: `r₊ = 1` is the vacuum and `r₋ = ½` the edge of the excited spectrum.
+* `gap_centre`, `gap_radius_sq`, `horizon_eq_squares`, `flip_sub_mass`: the centre `(1 + κ)/2` of the forbidden
+  interval is `M`, the square of its half-width `(1 − κ)/2` is `M² − a²`, the horizon function is
+  `(r − M)² − (M² − a²)`, and the flip is the reflection in the centre (`gapAbove_iff_squares`).
+* **`gapAbove_half_iff_horizon`**: `GapAbove V ℓ ½` says `a²‖u‖² − 2M‖e^{−ℓH}u‖² + ‖e^{−2ℓH}u‖² ≥ 0` for every
+  vector: the horizon function of the transfer step is nonnegative; there is no state between the horizons.
+
+This is a restatement of the open gap inequality at one value of `κ`, not a proof of it. The time reflection of
+`flip_is_level` is not a `Swap` of `YMGap/KreinPencil.lean` (it reverses time and defines the inner product; a
+`Swap` is a linear operator commuting with the transfer step), so `PLAN.md` item G5 is not addressed here.
 
 ## What is not here
 
@@ -430,5 +448,55 @@ theorem fold_spin_sq {D : ℝ} (hD : D ≠ 0) : (D - 1) / 4 / (D / 4) ^ 2 = 4 * 
 theorem rung_three : mass = (3 : ℝ) / 4 ∧ aSq = ((3 : ℝ) - 1) / 4 := by
   unfold mass aSq
   norm_num
+
+/-! ### The gap inequality at `κ = ½` is the horizon function of the transfer step -/
+
+/-- **The horizon function is the gap polynomial `(1 − r)(κ − r)` at `κ = ½`.** -/
+theorem horizon_eq_gap (r : ℝ) : horizon r = (1 - r) * (1 / 2 - r) := by
+  unfold horizon mass aSq
+  ring
+
+/-- The centre `(1 + κ)/2` of the forbidden interval is `M`. -/
+theorem gap_centre : (1 + (1 / 2 : ℝ)) / 2 = mass := by
+  unfold mass
+  norm_num
+
+/-- The square of its half-width `(1 − κ)/2` is `M² − a²`. -/
+theorem gap_radius_sq : ((1 - (1 / 2 : ℝ)) / 2) ^ 2 = mass ^ 2 - aSq := by
+  unfold mass aSq
+  norm_num
+
+/-- The horizon function measures the distance from the centre. -/
+theorem horizon_eq_squares (r : ℝ) : horizon r = (r - mass) ^ 2 - (mass ^ 2 - aSq) := by
+  unfold horizon
+  ring
+
+/-- The flip is the reflection in the centre of the forbidden interval. -/
+theorem flip_sub_mass (r : ℝ) : flip r - mass = -(r - mass) := by
+  unfold flip
+  ring
+
+section Chamber
+
+open scoped NNReal
+
+variable {G : YM.Gauge} {C : YM.Family G} {S : YM.Table C.book} {V : YM.OS.Chamber S YM.timeAxis}
+
+/-- **The gap inequality at `κ = ½` is: the horizon function of the transfer step is nonnegative.** For every
+vector `u`, `a²‖u‖² − 2M‖e^{−ℓH}u‖² + ‖e^{−2ℓH}u‖² ≥ 0`; with `T = e^{−2ℓH}` this is `⟪u, horizon(T) u⟫ ≥ 0`, no
+spectrum of `T` strictly between `r₋` and `r₊`. -/
+theorem gapAbove_half_iff_horizon {ℓ : ℝ≥0} :
+    GapAbove V ℓ (1 / 2) ↔
+      ∀ u : V.H, 0 ≤ aSq * ‖u‖ ^ 2 - 2 * mass * ‖V.flow.E ℓ u‖ ^ 2 + ‖V.flow.E (ℓ + ℓ) u‖ ^ 2 := by
+  unfold GapAbove aSq mass
+  constructor
+  · intro h u
+    have := h u
+    linarith
+  · intro h u
+    have := h u
+    linarith
+
+end Chamber
 
 end YangMills.HorizonFlip

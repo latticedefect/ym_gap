@@ -3,6 +3,7 @@ import YMGap.HorizonFlip
 import YMGap.PlaquetteDecay
 import YMGap.LetterCoupling
 import YMGap.TraceDoubling
+import YM.Slice.Positive
 
 /-!
 # The letter as a flip, the letter through the potential, and the defect of a scale-invariant theory (2026-11-16)
@@ -34,11 +35,25 @@ attached to an object this project already has.
 * **The gap as a distance from extremality** (`gap_is_extremality`): for the Kerr black hole of the rung of `q`,
   `M = (q+1)/4`, `a = √q/2`, the gap `(√q − 1)²` is `4(M − a)`.
 
+* **The submission's kernel is `D K D`** (`heat_eq_evenPart_mul_kin`): `YM.Slice.heat β X Y` is the half weight
+  `e^{−βV(X)/2}`, the kinetic kernel `PlaquetteLetter.kin`, and the half weight at `Y`; the half weight is positive and
+  at most one (`evenPart_pos`, `evenPart_le_one`). **`heat_dressed_plaquette`**: the real kernel sends the dressed
+  plaquette `e^{βV/2}·tr` to `letter⁴` times the vacuum's weight times `e^{−βV/2}·tr`, at equal couplings, in any
+  volume: `T (D⁻¹ p) = letter⁴ Z · D p`.
+  `heat_form_eq_kin_form`: the form of the real kernel on `f`, `g` is the kinetic form on the dressed `D f`, `D g`.
+  `KineticContraction β ℓ` (a hypothesis: the kinetic kernel contracts mean-zero functions by `ℓ`) and
+  **`heat_form_le_of_kineticContraction`**: then the real kernel's form on every `f` with `D f` of mean zero is at
+  most `ℓ` times the vacuum's weight times `‖D f‖²`.
+* **Real and imaginary angles** (`flip_fraction_real_angle`, `letter_imaginary_angle`): a letter `cos θ` has flip
+  fraction `sin²(θ/2)`, a real angle of the link; over `t` time steps `letter^{4t} = e^{−4ty}` with the rapidity
+  `y = −log letter`, an imaginary angle of the time step.
+
 ## What is not here
 
-* No abstract-to-concrete step for `letter_through_potential`: it is not applied to the submission's kernel
-  `YM.Slice.heat`. That needs the kinetic step's contraction on the whole complement of the constants (the letters
-  of every representation), which this project has for matrix entries of one link only (`LatticeLetter.kinetic_entry`).
+* `KineticContraction` is not proved. It is the kinetic step's contraction on the whole complement of the constants
+  (the letters of every representation, tensorised over the links); this project has the letters of matrix entries
+  of one link and of a plaquette only. With it, `heat_form_le_of_kineticContraction` is the concrete form of
+  `letter_through_potential` for `YM.Slice.heat`.
 * The bound controls the second eigenvalue and not its ratio to the first. The first eigenvalue is bounded below
   only by `⟪D e, e⟫²`, which is the square of a partition function of the slice and falls exponentially with the
   volume. So this is not a gap and not `WordLossContraction`.
@@ -128,6 +143,113 @@ theorem plaquette_decay_flip_fraction (hirr : ScalarCommutant G) {β : ℝ} (hβ
   rw [plaquette_decay G a hirr hβ hn f t X, ← letter_eq_flip]
 
 end Letter
+
+/-! ## The submission's kernel is `D K D`, and what it does to a dressed plaquette -/
+
+section Kernel
+
+variable (G : Gauge) {n : Side} (a : Axis)
+
+/-- The potential of a slice is nonnegative. -/
+theorem potential_nonneg (X : Leaf G a n) : 0 ≤ potential a X :=
+  Finset.sum_nonneg fun _ _ => (G.price_range _).1
+
+/-- The half weight `e^{−β V/2}` is positive. -/
+theorem evenPart_pos (β : ℝ) (X : Leaf G a n) : 0 < evenPart a β X := by
+  unfold evenPart
+  exact Real.exp_pos _
+
+/-- The half weight is a contraction: `e^{−β V/2} ≤ 1` for `β ≥ 0`. -/
+theorem evenPart_le_one {β : ℝ} (hβ : 0 ≤ β) (X : Leaf G a n) : evenPart a β X ≤ 1 := by
+  unfold evenPart
+  rw [Real.exp_le_one_iff]
+  have h := mul_nonneg hβ (potential_nonneg G a X)
+  linarith
+
+/-- **The submission's transfer kernel is `D K D`**: the half weight of the potential on each side of the kinetic
+kernel `PlaquetteLetter.kin`. -/
+theorem heat_eq_evenPart_mul_kin (β : ℝ) (X Y : Leaf G a n) :
+    heat a β X Y = (evenPart a β X : ℂ) * kin G a β X Y * (evenPart a β Y : ℂ) := by
+  unfold heat kin Slice.weight
+  simp only [Complex.ofReal_mul]
+  rw [MeasureTheory.integral_mul_const, MeasureTheory.integral_const_mul]
+
+/-- **The real kernel on a dressed plaquette.** The plaquette divided by the half weight, `e^{βV/2}·tr`, is carried
+by the submission's kernel to the half weight times the vacuum's weight times `letter⁴` times the plaquette:
+`T (D⁻¹ p) = letter⁴ · Z · D p`, at equal spatial and temporal couplings and in any volume. -/
+theorem heat_dressed_plaquette (hirr : ScalarCommutant G) {β : ℝ} (hβ : 0 ≤ β) (hn : 1 < n.val)
+    (X : Leaf G a n) (f : SmallFace a n) :
+    ∫ Y, heat a β X Y * ((G.mat (smallLoop a Y f)).trace / (evenPart a β Y : ℂ)) ∂(trans n G a) =
+      (evenPart a β X : ℂ) * ((linkZ G β : ℂ) ^ Fintype.card (Tile a n) * (letter G β : ℂ) ^ 4 *
+        (G.mat (smallLoop a X f)).trace) := by
+  have h : ∀ Y : Leaf G a n, heat a β X Y * ((G.mat (smallLoop a Y f)).trace / (evenPart a β Y : ℂ)) =
+      (evenPart a β X : ℂ) * (kin G a β X Y * (G.mat (smallLoop a Y f)).trace) := by
+    intro Y
+    have hne : (evenPart a β Y : ℂ) ≠ 0 := by exact_mod_cast (evenPart_pos G a β Y).ne'
+    rw [heat_eq_evenPart_mul_kin]
+    field_simp
+  simp_rw [h]
+  rw [MeasureTheory.integral_const_mul, kin_plaquette G a hirr hβ hn X f]
+
+/-- The half weight is continuous on the slice. -/
+theorem continuous_evenPart (β : ℝ) : Continuous fun X : Leaf G a n => evenPart a β X := by
+  unfold evenPart potential
+  fun_prop
+
+/-- **The form of the real kernel is the kinetic form on dressed functions**: for any `f`, `g`,
+`∬ f(X) heat(X, Y) g(Y) = ∬ (D f)(X) kin(X, Y) (D g)(Y)` with `D` the half weight. This is `T = D K D` for the
+submission's kernel, as an identity of iterated integrals. -/
+theorem heat_form_eq_kin_form (β : ℝ) (f g : Leaf G a n → ℝ) :
+    ∫ X, ∫ Y, (f X : ℂ) * heat a β X Y * (g Y : ℂ) ∂(trans n G a) ∂(trans n G a) =
+      ∫ X, ∫ Y, ((evenPart a β X * f X : ℝ) : ℂ) * kin G a β X Y * ((evenPart a β Y * g Y : ℝ) : ℂ)
+        ∂(trans n G a) ∂(trans n G a) := by
+  have h : ∀ X Y : Leaf G a n, (f X : ℂ) * heat a β X Y * (g Y : ℂ) =
+      ((evenPart a β X * f X : ℝ) : ℂ) * kin G a β X Y * ((evenPart a β Y * g Y : ℝ) : ℂ) := by
+    intro X Y
+    rw [heat_eq_evenPart_mul_kin]
+    push_cast
+    ring
+  simp_rw [h]
+
+/-- **The kinetic contraction** with constant `ℓ`: on continuous real functions with mean zero the form of the
+kinetic kernel is at most `ℓ` times the vacuum's weight times the square norm. For a single link this is the
+statement that every nontrivial letter is at most `ℓ`; for the slice it is the same statement for the product over
+links. It is a hypothesis here: this project has the letters of the matrix entries of one link
+(`LatticeLetter.kinetic_entry`) and of a plaquette (`PlaquetteLetter.kin_plaquette`), not the whole complement of
+the constants. -/
+def KineticContraction (β ℓ : ℝ) : Prop :=
+  ∀ h : Leaf G a n → ℝ, Continuous h → ∫ X, h X ∂(trans n G a) = 0 →
+    (∫ X, ∫ Y, (h X : ℂ) * kin G a β X Y * (h Y : ℂ) ∂(trans n G a) ∂(trans n G a)).re ≤
+      linkZ G β ^ Fintype.card (Tile a n) * ℓ * ∫ X, h X ^ 2 ∂(trans n G a)
+
+/-- **The letter bound for the submission's kernel, from the kinetic contraction.** If the kinetic kernel contracts
+mean-zero functions by `ℓ`, then for every continuous `f` whose dressed function `e^{−βV/2} f` has mean zero, the
+form of the real transfer kernel on `f` is at most `ℓ` times the vacuum's weight times the square norm of the
+dressed function, at equal couplings and in every volume. -/
+theorem heat_form_le_of_kineticContraction {β ℓ : ℝ} (hK : KineticContraction G (n := n) a β ℓ)
+    (f : Leaf G a n → ℝ) (hf : Continuous f) (h0 : ∫ X, evenPart a β X * f X ∂(trans n G a) = 0) :
+    (∫ X, ∫ Y, (f X : ℂ) * heat a β X Y * (f Y : ℂ) ∂(trans n G a) ∂(trans n G a)).re ≤
+      linkZ G β ^ Fintype.card (Tile a n) * ℓ * ∫ X, (evenPart a β X * f X) ^ 2 ∂(trans n G a) := by
+  rw [heat_form_eq_kin_form]
+  exact hK (fun X => evenPart a β X * f X) ((continuous_evenPart G a β).mul hf) h0
+
+end Kernel
+
+/-! ## Real and imaginary angles -/
+
+/-- **The real angle of a link.** If the letter is the cosine of an angle, the flip fraction is `sin²(θ/2)`. -/
+theorem flip_fraction_real_angle (θ : ℝ) : (1 - Real.cos θ) / 2 = Real.sin (θ / 2) ^ 2 := by
+  have h1 := Real.cos_two_mul (θ / 2)
+  rw [show 2 * (θ / 2) = θ by ring] at h1
+  have h2 := Real.sin_sq_add_cos_sq (θ / 2)
+  linarith
+
+/-- **The imaginary angle of a time step.** For a positive letter, `letter^{4t} = e^{−4 t y}` with `y = −log letter`:
+the decay of a plaquette over `t` steps is a rapidity `y` per link. -/
+theorem letter_imaginary_angle {ℓ : ℝ} (hℓ : 0 < ℓ) (t : ℕ) :
+    ℓ ^ (4 * t) = Real.exp (-(4 * (t : ℝ)) * (-Real.log ℓ)) := by
+  have h : -(4 * (t : ℝ)) * (-Real.log ℓ) = ((4 * t : ℕ) : ℝ) * Real.log ℓ := by push_cast; ring
+  rw [h, Real.exp_nat_mul, Real.exp_log hℓ]
 
 /-! ## The letter through the potential -/
 

@@ -58,6 +58,14 @@ stated that inequality in the thesis's terms and pinned down what is missing.
   the classes contracts by `4q/(q+1)²` per half-step (`classProfile_contracts`). An observable on which the
   half-steps agree loses nothing (`sqNorm_of_agree`), so the contraction does not hold for all observables of the
   field. No gauge theory is constructed;
+- the lattice letter and the plaquette letter (2026-11-16; `LatticeLetter.lean`, `PlaquetteLetter.lean`,
+  `UnitaryCommutant.lean`, `SpecialUnitary.lean`, `PlaquetteDecay.lean`): from the submission's slice kernel, the
+  one-link weight gives a vacuum weight `linkZ` and a letter `letter β = ⟨Re tr g/d⟩_β`; every matrix entry of a link
+  is an eigenfunction of the one-link kinetic step with eigenvalue `letter` relative to the vacuum; the trace of a
+  spatial plaquette is an exact eigenfunction of the kinetic step with eigenvalue `letter⁴`; Schur's lemma for
+  `U(d)` and `SU(d)` removes the hypothesis on the representation; after `t` steps the plaquette carries
+  `letter^{4t}` in any volume (`plaquette_decay`). Zero spatial coupling only. `LetterCoupling.lean` then gives the
+  coupling with `letter⁴ = 1/q` (see "Where (1) and (2) stand" below);
 - the mass gap in complex time (`ComplexTime.lean`): for every state `‖∫ e^{−τE} dμ_ψ − μ_ψ{0}‖ ≤ μ_ψ(univ) e^{−Δ·Re τ}`
   for `Re τ ≥ 0`, uniformly in `Im τ`; on the imaginary axis the function is the real-time evolution; and for the
   construction's hierarchies the gap is exactly diagonal decay of words in the selected phase

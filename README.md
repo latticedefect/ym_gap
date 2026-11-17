@@ -90,6 +90,11 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `dag/`, `scripts/graph.py`, `scripts/graph_body.lean` | **the graph of this project**, read from the compiled Lean: `dag/ROUTES.md` (every closed statement, its computed status, its route to the terminal, the diagram, which statement gives which, the level statements), `dag/INVENTORY.md`, `dag/graph.jsonl` (one line per theorem), `dag/statements.jsonl`; regenerate with `python3 scripts/graph.py` (one file with `lake env lean`, no build) |
 | `YMGap/ComplexTime.lean` | against the public axioms: **the mass gap in complex time**. For a state `ψ`, `F_ψ(τ) = ∫ e^{−τE} dμ_ψ` on `Re τ ≥ 0` is within `μ_ψ(univ) e^{−Δ·Re τ}` of the vacuum weight, uniformly in `Im τ` (`HasMassGap.complexTime`); on the imaginary axis it is the real-time evolution (`W0.complexTime_imaginary`); for a hierarchy with Euclidean vectors the gap is exactly diagonal decay of words in the selected phase (**`hasMassGap_iff_diagonalDecay`**); no `sorry` |
 | `YMGap/PhaseGap.lean` | on their copied library: **the gap inequality alone gives the mass gap of the selected phase**. Contraction off the ground space of the mixed theory makes `e^{−tH}` converge to the ground projection at the rate of the gap (`norm_E_sub_orth_le`); the compression of "word, time `t`, word" then differs from the product of the two compressions by a term of that size (`atom_sandwich_sub_le`); a phase is a continuous multiplicative character of the compression algebra, so every phase has diagonal decay (`diagonalDecay_of_off_ground`); **`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`**, with no `VacuumUnique`; no `sorry` |
+| `YMGap/LatticeLetter.lean` | on their slice kernel: **the lattice letter, the weight of one unit of flux on one link**. From the one-link kinetic weight `w_β(g) = e^{−β·price g}`: the vacuum weight `linkZ β = ∫ w_β`, in `[e^{−2β}, 1]`; the letter `letter β = ⟨Re tr g/d⟩_β`, in `[−1, 1]` (`letter_mem`) and within `2(e^{2β} − 1)` of its Haar value (`abs_letter_sub_le`); the one-link matrix `∫ w_β ρ` commutes with the representation and has trace `d · linkZ · letter` (`linkMatrix_comm`, `trace_linkMatrix`); under `ScalarCommutant` it is `linkZ · letter · 1` (`linkMatrix_eq`), and every matrix entry of a link is an eigenfunction of the one-link kinetic step with eigenvalue `linkZ · letter` (**`kinetic_entry`**); no `sorry` |
+| `YMGap/PlaquetteLetter.lean` | on `LatticeLetter.lean` and their slice kernel: **a spatial plaquette is a letter of weight `letter⁴`**. The kinetic step of a product over links factorises (`kinetic_monomial`); the trace around four different links is an eigenfunction with eigenvalue `linkZ^{#links} · letter⁴` (`kinetic_loop`); the transfer weight with separate spatial and temporal couplings (`weight2`, the submission's at equal couplings, `weight2_same`); on a torus of side at least two the trace of a spatial plaquette is an exact eigenfunction of the kinetic step for every temporal gauge field (**`kinetic_plaquette`**) and with it integrated (**`kin_plaquette`**). Zero spatial coupling only; under `ScalarCommutant`; no `sorry` |
+| `YMGap/UnitaryCommutant.lean` | Mathlib and the letter files: **Schur's lemma for `U(d)`**: a matrix commuting with every unitary matrix is a scalar (`scalar_of_commute_unitary`: reflections make it diagonal, transpositions make the diagonal constant); `ScalarCommutant` for any gauge group containing every unitary matrix up to a scalar (`scalarCommutant_of_projectively_full`); `unitaryGauge n`; the letter and the plaquette letter for `U(d)` with no hypothesis (`kinetic_entry_unitary`, **`kin_plaquette_unitary`**); no `sorry` |
+| `YMGap/SpecialUnitary.lean` | on `UnitaryCommutant.lean`: **`SU(d)` as a gauge group**: every unitary matrix is a modulus-one scalar times one of determinant one (`exists_scalar_det_one`); `suSubgroup`, closed in `U(d)`; `suGauge n`; only scalars commute with it (**`scalarCommutant_suGauge`**); the letter and the plaquette letter for `SU(d)` with no hypothesis (`kinetic_entry_su`, **`kin_plaquette_su`**). That `suGauge` satisfies the submission's `G.Simple` is not proved; no `sorry` |
+| `YMGap/PlaquetteDecay.lean` | on `SpecialUnitary.lean`: **the plaquette over `t` time steps**. The kinetic step on functions of a slice (`kinStep`), linear, constants to `vacuumWeight = linkZ^{#links}` times themselves; after `t` steps the plaquette is `letter^{4t}` times the vacuum's weight times itself, in any volume (**`plaquette_decay`**); at a coupling with `letter⁴ = 1/q`, `q^{−t}` (`plaquette_decay_flip`, conditional; the condition is met in `LetterCoupling.lean`); `plaquette_decay_su` for `SU(d)`. Zero spatial coupling only; no `sorry` |
 | `YMGap/LetterCoupling.lean` | on `PlaquetteDecay.lean`: **the coupling of the flip**. The letter is continuous and does not decrease in `β` (`letter_mono`, by two copies of the link), comes as close to `1` as one likes (`exists_letter_ge`), and is `0` at `β = 0` when the group holds a scalar `ω·1 ≠ 1` (`letter_zero_eq_zero`; `SU(d)`, `d ≥ 2`, and `U(d)`); so for every `q > 1` there is `β_q ≥ 0` with `letter⁴ = 1/q` (**`exists_letter_su`**), and `t` kinetic steps multiply every spatial plaquette by exactly `q^{−t}` relative to the vacuum with no hypothesis (**`plaquette_decay_flip_su`**). The loss of the plaquette word contracts by `letter⁴` at every step (**`plaqLoss_succ`**), by `1/q` at `β_q` (`plaqLoss_su`). Zero spatial coupling only; no `sorry` |
 | `YMGap/ClassSplit.lean` | on `ClassField.lean`: **the class part and the fluctuation within a class**. For an observable of a field over the classes, `totalVar = within + between` (`totalVar_eq`: the variance in each class, weighted by the masses, plus the variance over the classes of the class profile); in one half-step the class part contracts by `4q/(q+1)²` with the bound (`between_step_le`) and the fluctuation does not grow, with no hypothesis (**`within_step_le`**); **`totalVar_step_le`**; `level167_totalVar_step_le` (`8/9`), `level167_three_totalVar_step_le` (`3/4`); an observable on which the half-steps agree keeps its fluctuation exactly (**`within_of_agree`**). The bound reaches the class part and nothing else; no gauge field; no `sorry` |
 | `YMGap/HalfStep.lean` | Mathlib and `HalfBlockKernel.lean` only: **the half-step onto any sublattice, on the torus, and what it forgets**. The transport reads only the links of its path (`transport_congr`); the half-step onto the sublattice spanned by any four vectors `M μ` (`halfStep`, **`halfStep_gauge`**, `two_halfSteps`), of which the quaternion half-step is a case (`halfBlock_eq_halfStep`); the half-step of a field periodic under `Λ` is periodic under `{y : lin M y ∈ Λ}` (**`halfStep_periodic`**); for `N(α) = q` and fine period `qk ℤ⁴` the coarse period is `k ᾱ ℤ⁴` (**`coarsePeriod_mul`**), not cubic for `α = 1 + i + j` (`coarsePeriod_not_cubic`); for `α₃ = 1 + i + j` the fine link from `e₀` to `2e₀` is on the submission's straight coarse link `0 → 3e₀` and on no staircase (`halfBlock_α₃_indicator`), so no function of one half-step's field, or of two (`α₃` then `ᾱ₃`, landing on `3ℤ⁴`), gives the straight link (**`straight_not_determined`**, **`straight_not_determined_two`**); no measure; no `sorry` |
@@ -1827,6 +1832,59 @@ Checked 2026-11-16: `LatticeClasses.lean` and `ClassField.lean` each compiled al
 errors, no warnings; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for
 `ramanujan_of_certificate`, `level167_two_ramanujan`, `level167_three_ramanujan`, `level167_three_sqLoss`,
 `level167_three_classProfile`. `dag/` regenerated. No `lake build` was run.
+
+## The lattice letter, the plaquette letter and its decay (2026-11-16)
+
+Written up 2026-11-16 evening (Tom: "Yes, add them"); the files were committed the same day without a README entry:
+`f68824ea8` (`LatticeLetter.lean`), `e416ed423` (`PlaquetteLetter.lean`), `6a0240d31` (`UnitaryCommutant.lean`),
+`52822155b` (`SpecialUnitary.lean`), `223159f8c` (`PlaquetteDecay.lean`).
+
+Where it comes from: *The Hawking–Page transition at weak coupling* (hexagon:2611.00175v1, §2) counts open letters,
+each with a weight `x^E`, and then imposes Gauss's law. `HolonomyTrace.lean` turns a trace dominated by a confined
+holonomy integral into a gap; `SliceGaussLaw.lean` proves Gauss's law for the submission's transfer kernel. These
+files supply the letter on the lattice, from the submission's slice kernel (`YM/Slice/Hamilton.lean`, `transition`),
+which has no character expansion.
+
+- **One link** (`LatticeLetter.lean`). Each spatial link of a slice carries the kinetic factor
+  `w_β(g) = e^{−β·price g}`, `g` the temporal plaquette through it. `linkZ β = ∫ w_β dg` (the vacuum: no flux on
+  the link), `letter β = ⟨Re tr g/d⟩_β` (`letter_mem`: in `[−1, 1]`; `letter_zero`: the Haar mean of the
+  normalised trace; `abs_letter_sub_le`: within `2(e^{2β} − 1)` of it). The one-link matrix `∫ w_β ρ` commutes with
+  the representation and has trace `d · linkZ · letter`. `ScalarCommutant G` (only scalars commute with the defining
+  representation) makes it `linkZ · letter · 1`, and then **`kinetic_entry`**: for the one-link step
+  `(K f)(h) = ∫ w_β(h g⁻¹) f(g) dg`, every matrix entry of a link has eigenvalue `linkZ · letter`. One unit of
+  fundamental flux on one link survives one time step with weight `letter` relative to the vacuum.
+- **One plaquette** (`PlaquetteLetter.lean`). By Gauss's law flux closes into loops, and the smallest loop is a
+  spatial plaquette. `kinetic_monomial`: the kinetic step of a product of one-link functions is the product of their
+  one-link steps, times `linkZ` for every other link. `kinetic_loop`: the trace around four different links has
+  eigenvalue `linkZ^{#links} · letter⁴`. The transfer weight is written with separate spatial and temporal couplings
+  (`weight2 βs βt`; `weight2_same`: the submission's at equal couplings; `weight2_zero`: the kinetic step alone at
+  `βs = 0`); the temporal link acts as a gauge transformation of the earlier slice and the trace of a plaquette is
+  gauge invariant, so on a torus of side at least two **`kinetic_plaquette`** (every temporal gauge field) and
+  **`kin_plaquette`** (the temporal field integrated) hold exactly.
+- **No hypothesis on the representation** (`UnitaryCommutant.lean`, `SpecialUnitary.lean`). `ScalarCommutant` does
+  not follow from the submission's `G.Simple`, a condition on the Lie algebra. `scalar_of_commute_unitary` is
+  Schur's lemma for `U(d)` (reflections, then transpositions); `scalarCommutant_of_projectively_full` gives it for
+  any group containing every unitary matrix up to a scalar; `exists_scalar_det_one` puts `SU(d)` in that class.
+  So `kinetic_entry_unitary`, `kin_plaquette_unitary`, `kinetic_entry_su`, `kin_plaquette_su` hold with no
+  hypothesis. That `suGauge n` satisfies `G.Simple` for `n ≥ 1` is not proved here.
+- **Many steps** (`PlaquetteDecay.lean`; Tom: "isn't it a flip, it's ħ"). `kinStep`, the kinetic step on functions
+  of a slice; `kinStep_iterate_one`: the vacuum after `t` steps is `vacuumWeight^t`; **`plaquette_decay`**:
+  `(Kᵗ plaq)(X) = (Kᵗ 1)(X) · letter^{4t} · plaq(X)`, independent of the size of the slice; `plaquette_decay_flip`:
+  if `letter⁴ = 1/q`, `t` steps give `q^{−t}`, the Born weight `1/q` per flip of the thesis (Ch 11 §11.4.1);
+  `plaquette_decay_su`.
+
+What it is not: anything with the spatial coupling (with `βs > 0` the plaquette is not an eigenfunction and
+`letter⁴` is the leading term of its decay; no bound on the correction is proved, and `TimeClustering.lean` keeps
+its cruder rate `63(e^{4|β|} − 1)`); larger loops or other representations; an identification of one lattice time
+step with the thesis's flip beyond both multiplying by a fixed weight; anything on `WordLossContraction`. The
+existence of the coupling with `letter⁴ = 1/q` is the next section.
+
+Checked 2026-11-16 evening, for this entry: `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for
+`letter_mem`, `abs_letter_sub_le`, `linkMatrix_comm`, `trace_linkMatrix`, `linkMatrix_eq`, `kinetic_entry`,
+`kinetic_monomial`, `kinetic_loop`, `kinetic_plaquette`, `kin_plaquette`, `scalar_of_commute_unitary`,
+`scalarCommutant_unitaryGauge`, `kin_plaquette_unitary`, `exists_scalar_det_one`, `scalarCommutant_suGauge`,
+`kin_plaquette_su`, `plaquette_decay`, `plaquette_decay_flip`, `plaquette_decay_su`, read from the compiled modules
+of those commits. The files were not recompiled for this entry. No `lake build` was run.
 
 ## The coupling of the flip and the loss of the plaquette word (2026-11-16)
 

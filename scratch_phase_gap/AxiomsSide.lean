@@ -110,3 +110,15 @@ import YMGap.HalfStepHaar
 #print axioms YangMills.HalfBlock.map_halfStep_three
 #print axioms YangMills.haarField
 #print axioms YangMills.haarField_gauge
+#print axioms YangMills.LatticeLetter.letter_mem
+#print axioms YangMills.LatticeLetter.abs_letter_sub_le
+#print axioms YangMills.LatticeLetter.kinetic_entry
+#print axioms YangMills.PlaquetteLetter.kinetic_loop
+#print axioms YangMills.PlaquetteLetter.kinetic_plaquette
+#print axioms YangMills.PlaquetteLetter.kin_plaquette
+#print axioms YangMills.UnitaryCommutant.scalar_of_commute_unitary
+#print axioms YangMills.UnitaryCommutant.kin_plaquette_unitary
+#print axioms YangMills.SpecialUnitary.scalarCommutant_suGauge
+#print axioms YangMills.SpecialUnitary.kin_plaquette_su
+#print axioms YangMills.PlaquetteDecay.plaquette_decay
+#print axioms YangMills.PlaquetteDecay.plaquette_decay_su

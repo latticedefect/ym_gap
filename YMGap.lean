@@ -140,5 +140,6 @@ import YMGap.CoarseLoopPairs
 import YMGap.HalfStepPairs
 import YMGap.ProjectedAreas
 import YMGap.Flip167
+import YMGap.Level167Curves
 import YMGap.Ramanujan167a
 import YMGap.Ramanujan167b

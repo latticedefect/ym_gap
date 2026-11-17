@@ -175,6 +175,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/ClassClock.lean` | on `ClassHolonomy.lean` and `ReferenceCoupling.lean`: **the half-step on two clocks, time and blocking**. `sqNorm_iterate_le`, `abs_pair_iterate_le`, `decayRate`, `decay_of_clock`, `power_of_log_clock`; reading A: `ClassTimeModel`, `referenceClusters_of_classTime`, `ClassTimeInput`, `referenceGapAbove_of_classTime`, `jointExistenceWithGap_of_classTime`; reading B: `ClassBlockModel`, `projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `ClassBlockInput`, `jointExistenceWithGap_of_classBlock` |
 | `YMGap/Level23.lean` | on `ClassClock.lean`: **the Leech prime, the three supersingular curves mod 23**, ported from rh-lean `MonsterFlip.lean` with FLT's `Φ₂` restated. `ssJ23`, `fibrePoly_phiTwo_ssJ23` (`B₂(23)` is the `Φ₂`-correspondence), `level23_two`, `brandt23_golden`, `level23_two_contracts` (rate `(φ/3)²`), `level23_two_ramanujan`, `level23_two_sqLoss`, `level23_two_poincare`, `level23_two_holonomy`; doors `jointExistenceWithGap_of_classTime23`, `jointExistenceWithGap_of_classBlock23` | `YMGap` |
 | `YMGap/Flip167.lean` | on `Level23.lean` and `LatticeClasses.lean`: **the flip of the fifteen classes at 167, and its golden plane**. `flip167` exchanges the classes `4, 6` and `7, 8` and fixes eleven (`flip167_involutive`, `flip167_fixed`); the tables of norm 2 and 3 are unchanged when both classes are flipped (`brandt167_flip`, `brandt167_three_flip`), so the half-steps commute with the flip (`step_two_flip`, `step_three_flip`). On the observables that change sign under the flip, a plane: `B₂² + B₂ = 1`, `B₃² + B₃ = 1`, `B₃ = −1 − B₂` (`golden_two`, `golden_three`, `two_three_conjugate`), and a half-step contracts the square norm by `(φ/3)²` at norm 2, the `rate23` of `Level23.lean`, and by `(φ/4)²` at norm 3 (`odd_two_contracts`, `odd_three_contracts`). Not here: that the table is the level's operator; that the plane is the newform `167.2.a.a`; anything about L-functions (LMFDB, `scratch_lmfdb/`). |
+| `YMGap/Level167Curves.lean` | on `Flip167.lean` and `Level23.lean`: **the fifteen supersingular curves mod 167**, ported from rh-lean `Brandt167Isogeny.lean` onto ym_gap's `brandt167`. `F167 = 𝔽₁₆₇[i]`, `ssJ167`, `brandt167_eq_card_isoNbr`, `fibrePoly_phiTwo_ssJ167` (`B₂(167)` is the `Φ₂`-correspondence), `flip167_is_frobenius` (the flip of `Flip167.lean` is `j ↦ j¹⁶⁷`), `flip167_fixed_iff`, `level167_two_flipOdd_iterate`, `level167_two_kappa_lt`; doors `jointExistenceWithGap_of_classTime167`, `jointExistenceWithGap_of_classBlock167` | `YMGap` |
 | `YMGap/Ramanujan167a.lean`, `YMGap/Ramanujan167b.lean` | on `LatticeClasses.lean`, written by `scripts/ramanujan167.sage`: **the bound of Ramanujan at level 167 for the half-steps of every prime norm from 5 to 97**. For each of the 23 norms: the table `brandt167q<q>` of the fifteen classes, the family `level167q<q>`, an exact certificate checked entry by entry by the kernel, and **`level167q<q>_ramanujan`**; `ramanujan_5_to_43`, `ramanujan_47_to_97`. With the norms 2 and 3 already in `LatticeClasses.lean`: the 25 primes below 100. Not here: all primes at once (Deligne); that the tables are the Brandt matrices; LMFDB's polynomials. |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
@@ -2947,6 +2948,47 @@ errors, no warnings; `#print axioms` (`scratch_level23/axioms.lean`, output `axi
 `Classical.choice`, `Quot.sound` for `fibrePoly_phiTwo_ssJ23`, `level23_two_contracts`, `level23_two_ramanujan`,
 `level23_two_sqLoss`, `level23_two_poincare`, `level23_two_dissipation`, `level23_two_holonomy`, `rate23_eq`, the two
 doors at 23 and the two doors of `ClassClock`. No `lake build` was run.
+
+## The fifteen supersingular curves mod 167, and the flip as Frobenius (2026-11-17)
+
+Tom: "Yes, port 167", after the three curves at 23. `YMGap/Level167Curves.lean` ports rh-lean
+`Vendor/Nov01/Brandt167Isogeny.lean` (its `F167`, `ssJ`, `isoNbr` and the `Φ₂` fibre) onto ym_gap's own
+`brandt167`, with the `Φ₂` and Vieta lemmas of `Level23.lean`; the flip and its odd plane are `Flip167.lean`'s.
+
+* **The field and the invariants.** `F167 = 𝔽₁₆₇[i]`, `i² = −1` (Mathlib's `QuadraticAlgebra`; a field as `−1` is
+  not a square mod 167, `factNotSquare` by the kernel). `ssJ167`: the fifteen supersingular `j`'s mod 167, in the
+  row order of `brandt167`: `1728` (`ssJ167_zero`), `0` (`ssJ167_eleven`), nine more in `𝔽₁₆₇`, and the two
+  conjugate pairs `88 ± 22i`, `79 ± 27i`; `ssJ167_injective`.
+* **The table is the 2-isogeny correspondence.** `brandt167_eq_card_isoNbr`: row `i` of `brandt167` counts the
+  three `Φ₂`-neighbours of `jᵢ`. **`fibrePoly_phiTwo_ssJ167`**: over `𝔽₁₆₇[i]`,
+  `Φ₂(jᵢ, Y) = ∏ⱼ (Y − jⱼ)^{B₂(167) i j}` (Vieta for all fifteen fibres, by the kernel). The fifteen classes of
+  `level167_two` are the supersingular curves and its half-steps are their 2-isogenies.
+* **The flip is Frobenius.** **`flip167_is_frobenius`**: `j_{flip167 i} = jᵢ^{167}` for all fifteen, by the kernel;
+  `flip167_fixed_iff`: the flip fixes a class exactly when its `j` is in `𝔽₁₆₇` (the eleven of
+  `Flip167.flip167_fixed`). `Flip167.lean` read the flip off Sage's `B(167)`; now it is also the Frobenius of the
+  curves. 167 is not a Monster prime (four `j`'s are not in `𝔽₁₆₇`), so unlike 23 the flip is not trivial.
+* **So the golden plane is the Frobenius-odd plane.** The observables odd under Frobenius are the plane of
+  `Flip167.lean`, where `B₂² + B₂ = 1` (`golden_two`) and one half-step contracts by `(φ/3)² = (3 + √5)/18`
+  (`odd_two_contracts`), the rate of all of the part off the constants at 23. **`level167_two_flipOdd_iterate`**:
+  `k` half-steps contract it by `((φ/3)²)^k`. On the flip-even part off the constants the largest eigenvalue of
+  `B₂` is `2.63933` (Sage, `scratch_level167/level167.out`): rate `≈ 0.774` there, against the bound's `8/9`.
+* **On the route.** `ClassTimeInput167`, `ClassBlockInput167`: the two clock models of `ClassClock.lean` on the
+  fifteen curves. `classTimeInput_of_level167`, `classBlockInput_of_level167` supply the bound
+  (`level167_two_ramanujan`) and `κ < 1` (`level167_two_kappa_lt`); doors
+  **`jointExistenceWithGap_of_classTime167`** (with `ProjectedInputRef`, `ConditionalInput`) and
+  **`jointExistenceWithGap_of_classBlock167`**.
+* **Not here.** Supersingularity of the fifteen `j`'s and Deuring's correspondence in Lean (Sage receipt
+  `scratch_level167/level167.sage`: the fifteen are the roots of `supersingular_j_polynomial(167)` with `0` and
+  `1728`, `Φ₂` gives the table, Frobenius gives the flip, and `B₂` has `x² + x − 1` on the odd plane); that the
+  flip is the operator `B(167)`; the norm 3 as the `Φ₃`-correspondence; rh-lean's Vélu count
+  (`veluQuotient2_j_count`, on FLT); the map from their `ℤ⁴` to the fifteen curves, which either model needs.
+
+Checked 2026-11-17: `Level167Curves.lean` (204 lines, 14 theorems, no `sorry`) compiled alone with
+`lake env lean -o`, no errors, no warnings, 9 seconds, 1.6 GB at peak; `#print axioms`
+(`scratch_level167/axioms.lean`, output `axioms.out`) gives `propext`, `Classical.choice`, `Quot.sound` for
+`ssJ167_injective`, `brandt167_eq_card_isoNbr`, `fibrePoly_phiTwo_ssJ167`, `flip167_is_frobenius`,
+`flip167_fixed_iff`, `level167_two_flipOdd_iterate`, `level167_two_kappa_lt` and the two doors at 167. No
+`lake build` was run.
 
 ## Build
 

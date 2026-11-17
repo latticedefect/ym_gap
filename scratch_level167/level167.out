@@ -1,0 +1,16 @@
+supersingular_j_polynomial(167): degree 13  roots in GF(167^2) (+ 0, 1728 if supersingular):
+p mod 3 = 2  p mod 4 = 3
+number of supersingular j's: 15  ours all supersingular: True  distinct: True
+j_0 = 1728: True   j_11 = 0: True
+Phi_2(j_k, Y) = prod_l (Y - j_l)^B[k,l] for all k: True
+j_sigma(k) = j_k^167 for all k: True   fixed: 11
+in GF(167): [0, 1, 2, 3, 5, 9, 10, 11, 12, 13, 14]
+monodromy weights: (2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1)
+charpoly ours: (x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+charpoly Sage hecke_matrix(2): (x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+odd sector dimension: 2  even: 13
+B on odd sector, charpoly: x^2 + x - 1
+B on even sector, charpoly: (x - 3) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+even-sector eigenvalues: [3.00000, 2.63933, 2.41160, 1.85971, 1.60424, 1.55935, 0.466291, -0.0682496, -0.977398, -1.18929, -1.32632, -2.43035, -2.54892]
+largest |eigenvalue| off the constants, even sector: 2.63933   rate (lam/3)^2 = 0.774005
+odd-sector rate (phi/3)^2 = (3+sqrt5)/18 = 0.290893   8/9 = 0.888889

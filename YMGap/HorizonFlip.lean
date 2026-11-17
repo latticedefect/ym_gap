@@ -3,6 +3,7 @@ import YM.Slice.Mirror
 import YMGap.WilsonPencil
 import YMGap.PlaquetteLetter
 import YMGap.SecondDifference
+import YMGap.HeckeStep
 
 /-!
 # The flip `r ↦ 2M − r` is the reflection through a link (2026-11-16)
@@ -91,7 +92,21 @@ flip, the ergosphere also flips, the orbitals"; "the Wilson loop"; "at low prime
 * **`gapAbove_half_iff_horizon`**: `GapAbove V ℓ ½` says `a²‖u‖² − 2M‖e^{−ℓH}u‖² + ‖e^{−2ℓH}u‖² ≥ 0` for every
   vector: the horizon function of the transfer step is nonnegative; there is no state between the horizons.
 
-This is a restatement of the open gap inequality at one value of `κ`, not a proof of it. The time reflection of
+**Every level** (the fold rung `D = q + 1`: `M = D/4`, `a² = (D − 1)/4`, horizons `½` and `q/2`).
+
+* `foldMass`, `foldASq`, `foldHorizon`, `foldHorizon_factor`, `foldHorizon_three`, `rung_four`: the horizon
+  function of the rung; at `D = 3` it is `horizon`; at `D = 4` (the level `q = 3`) the horizons are `½` and `3/2`.
+* `foldHorizon_scale`, **`gapAbove_iff_foldHorizon`**: `GapAbove V ℓ (1/q)` holds exactly when the horizon function
+  of rung `q + 1`, evaluated at `(q/2) T`, is nonnegative: no spectrum of the transfer step between the horizons,
+  whose ratio is `r₋/r₊ = 1/q`.
+* **`heckeFactor_sq`**, **`gapAbove_of_heckeStep`**: the thesis's identification asks for less. A Hecke step at
+  `q` (`YMGap/HeckeStep.lean`) contracts by `2√q/(q + 1)`, which is the spin `a/M` of the rung, and gives the gap
+  inequality with `κ = (a/M)²`.
+* **`inv_le_spin_sq`**: `r₋/r₊ = 1/q ≤ 4q/(q + 1)² = (a/M)²` for `q ≥ 1`, with equality only at `q = 1`. So "no
+  state between the horizons" is the stronger statement, and the Hecke step the weaker; at `q = 2` the two
+  constants are `½` and `8/9`.
+
+These are restatements of the open gap inequality at particular values of `κ`, not proofs of it. The time reflection of
 `flip_is_level` is not a `Swap` of `YMGap/KreinPencil.lean` (it reverses time and defines the inner product; a
 `Swap` is a linear operator commuting with the transfer step), so `PLAN.md` item G5 is not addressed here.
 
@@ -498,5 +513,97 @@ theorem gapAbove_half_iff_horizon {ℓ : ℝ≥0} :
     linarith
 
 end Chamber
+
+/-! ### Every level: the fold rung `D = q + 1` -/
+
+/-- The mass of the fold rung `D`. -/
+def foldMass (D : ℝ) : ℝ := D / 4
+
+/-- The square of the spin parameter of the fold rung `D`. -/
+def foldASq (D : ℝ) : ℝ := (D - 1) / 4
+
+/-- The horizon function of the fold rung `D`. -/
+def foldHorizon (D r : ℝ) : ℝ := r ^ 2 - 2 * foldMass D * r + foldASq D
+
+/-- Its horizons are `½` and `(D − 1)/2`. -/
+theorem foldHorizon_factor (D r : ℝ) : foldHorizon D r = (r - 1 / 2) * (r - (D - 1) / 2) := by
+  unfold foldHorizon foldMass foldASq
+  ring
+
+theorem foldHorizon_three (r : ℝ) : foldHorizon 3 r = horizon r := by
+  unfold foldHorizon foldMass foldASq horizon mass aSq
+  ring
+
+/-- The rung of the level `q = 3`: `M = 1`, `a² = 3/4`, horizons `½` and `3/2`. -/
+theorem rung_four (r : ℝ) :
+    foldMass 4 = 1 ∧ foldASq 4 = 3 / 4 ∧ foldHorizon 4 r = (r - 1 / 2) * (r - 3 / 2) := by
+  refine ⟨by unfold foldMass; norm_num, by unfold foldASq; norm_num, ?_⟩
+  rw [foldHorizon_factor]
+  norm_num
+
+/-- At `r = (q/2) t` the horizon function of rung `q + 1` is `q²/4` times the gap polynomial at `κ = 1/q`. -/
+theorem foldHorizon_scale {q : ℝ} (hq : q ≠ 0) (t : ℝ) :
+    foldHorizon (q + 1) (q / 2 * t) = q ^ 2 / 4 * ((1 - t) * (q⁻¹ - t)) := by
+  unfold foldHorizon foldMass foldASq
+  field_simp
+  ring
+
+section ChamberLevels
+
+open scoped NNReal
+
+variable {G : YM.Gauge} {C : YM.Family G} {S : YM.Table C.book} {V : YM.OS.Chamber S YM.timeAxis}
+
+/-- **The gap inequality at `κ = 1/q` is: the horizon function of rung `q + 1` of `(q/2) T` is nonnegative.** -/
+theorem gapAbove_iff_foldHorizon {ℓ : ℝ≥0} {q : ℝ} (hq : 0 < q) :
+    GapAbove V ℓ q⁻¹ ↔
+      ∀ u : V.H, 0 ≤ foldASq (q + 1) * ‖u‖ ^ 2 - 2 * foldMass (q + 1) * (q / 2) * ‖V.flow.E ℓ u‖ ^ 2 +
+        (q / 2) ^ 2 * ‖V.flow.E (ℓ + ℓ) u‖ ^ 2 := by
+  have key : ∀ x y z : ℝ, foldASq (q + 1) * x - 2 * foldMass (q + 1) * (q / 2) * y + (q / 2) ^ 2 * z =
+      q ^ 2 / 4 * (q⁻¹ * x - (1 + q⁻¹) * y + z) := by
+    intro x y z
+    unfold foldASq foldMass
+    field_simp
+    ring
+  have hpos : 0 < q ^ 2 / 4 := by positivity
+  unfold GapAbove
+  constructor
+  · intro h u
+    rw [key]
+    exact mul_nonneg hpos.le (h u)
+  · intro h u
+    have h1 := h u
+    rw [key] at h1
+    exact (mul_nonneg_iff_of_pos_left hpos).mp h1
+
+/-- **The contraction factor of a Hecke step is the spin of the rung**: `(2√q/(q + 1))² = a²/M²`. -/
+theorem heckeFactor_sq {q : ℝ} (hq : 0 < q) :
+    heckeFactor q ^ 2 = foldASq (q + 1) / foldMass (q + 1) ^ 2 := by
+  have hq1 : q + 1 ≠ 0 := by positivity
+  unfold heckeFactor foldASq foldMass
+  rw [div_pow, mul_pow, Real.sq_sqrt hq.le]
+  field_simp
+  ring
+
+/-- **A Hecke step at `q` gives the gap inequality with `κ = (a/M)²`**, the square of the spin of rung `q + 1`. -/
+theorem gapAbove_of_heckeStep (hb : S.Basic) {ℓ : ℝ≥0} {q : ℝ} (hq : 0 < q) (h : IsHeckeStep V ℓ q) :
+    GapAbove V ℓ (foldASq (q + 1) / foldMass (q + 1) ^ 2) := by
+  rw [← heckeFactor_sq hq]
+  exact gapAbove_of_contractsAt hb ((isHeckeStep_iff_contractsAt hq).mp h)
+
+end ChamberLevels
+
+/-- **The ratio of the horizons is at most the square of the spin**: `1/q ≤ 4q/(q + 1)²` for `q ≥ 1`. "No state
+between the horizons" is the stronger gap; the Hecke step gives the weaker one. -/
+theorem inv_le_spin_sq {q : ℝ} (hq : 1 ≤ q) : q⁻¹ ≤ foldASq (q + 1) / foldMass (q + 1) ^ 2 := by
+  have hq0 : 0 < q := by linarith
+  unfold foldASq foldMass
+  rw [inv_eq_one_div, div_le_div_iff₀ hq0 (by positivity)]
+  nlinarith
+
+/-- At `q = 2` the two constants are `½` and `8/9`. -/
+theorem constants_two : (2 : ℝ)⁻¹ = 1 / 2 ∧ foldASq (2 + 1) / foldMass (2 + 1) ^ 2 = 8 / 9 := by
+  unfold foldASq foldMass
+  refine ⟨by norm_num, by norm_num⟩
 
 end YangMills.HorizonFlip

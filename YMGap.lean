@@ -95,6 +95,7 @@ import YMGap.PlaquetteDecay
 import YMGap.ChargeConjugation
 import YMGap.LetterCoupling
 import YMGap.LetterFlip
+import YMGap.TensorContraction
 import YMGap.ClassSplit
 import YMGap.HalfStep
 import YMGap.HalfStepNoise

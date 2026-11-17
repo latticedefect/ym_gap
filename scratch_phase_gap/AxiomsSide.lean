@@ -14,6 +14,7 @@ import YMGap.E8Block
 import YMGap.LatticeClasses
 import YMGap.ClassField
 import YMGap.LetterCoupling
+import YMGap.ClassSplit
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -77,3 +78,10 @@ import YMGap.LetterCoupling
 #print axioms YangMills.LetterCoupling.plaquette_decay_flip_unitary
 #print axioms YangMills.LetterCoupling.plaqLoss_succ
 #print axioms YangMills.LetterCoupling.plaqLoss_su
+#print axioms YangMills.FieldFamily.totalVar_eq
+#print axioms YangMills.FieldFamily.between_step_le
+#print axioms YangMills.FieldFamily.within_step_le
+#print axioms YangMills.FieldFamily.totalVar_step_le
+#print axioms YangMills.FieldFamily.within_of_agree
+#print axioms YangMills.level167_totalVar_step_le
+#print axioms YangMills.level167_three_totalVar_step_le

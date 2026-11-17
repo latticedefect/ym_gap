@@ -91,6 +91,7 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/ComplexTime.lean` | against the public axioms: **the mass gap in complex time**. For a state `ψ`, `F_ψ(τ) = ∫ e^{−τE} dμ_ψ` on `Re τ ≥ 0` is within `μ_ψ(univ) e^{−Δ·Re τ}` of the vacuum weight, uniformly in `Im τ` (`HasMassGap.complexTime`); on the imaginary axis it is the real-time evolution (`W0.complexTime_imaginary`); for a hierarchy with Euclidean vectors the gap is exactly diagonal decay of words in the selected phase (**`hasMassGap_iff_diagonalDecay`**); no `sorry` |
 | `YMGap/PhaseGap.lean` | on their copied library: **the gap inequality alone gives the mass gap of the selected phase**. Contraction off the ground space of the mixed theory makes `e^{−tH}` converge to the ground projection at the rate of the gap (`norm_E_sub_orth_le`); the compression of "word, time `t`, word" then differs from the product of the two compressions by a term of that size (`atom_sandwich_sub_le`); a phase is a continuous multiplicative character of the compression algebra, so every phase has diagonal decay (`diagonalDecay_of_off_ground`); **`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`**, with no `VacuumUnique`; no `sorry` |
 | `YMGap/LetterCoupling.lean` | on `PlaquetteDecay.lean`: **the coupling of the flip**. The letter is continuous and does not decrease in `β` (`letter_mono`, by two copies of the link), comes as close to `1` as one likes (`exists_letter_ge`), and is `0` at `β = 0` when the group holds a scalar `ω·1 ≠ 1` (`letter_zero_eq_zero`; `SU(d)`, `d ≥ 2`, and `U(d)`); so for every `q > 1` there is `β_q ≥ 0` with `letter⁴ = 1/q` (**`exists_letter_su`**), and `t` kinetic steps multiply every spatial plaquette by exactly `q^{−t}` relative to the vacuum with no hypothesis (**`plaquette_decay_flip_su`**). The loss of the plaquette word contracts by `letter⁴` at every step (**`plaqLoss_succ`**), by `1/q` at `β_q` (`plaqLoss_su`). Zero spatial coupling only; no `sorry` |
+| `YMGap/ClassSplit.lean` | on `ClassField.lean`: **the class part and the fluctuation within a class**. For an observable of a field over the classes, `totalVar = within + between` (`totalVar_eq`: the variance in each class, weighted by the masses, plus the variance over the classes of the class profile); in one half-step the class part contracts by `4q/(q+1)²` with the bound (`between_step_le`) and the fluctuation does not grow, with no hypothesis (**`within_step_le`**); **`totalVar_step_le`**; `level167_totalVar_step_le` (`8/9`), `level167_three_totalVar_step_le` (`3/4`); an observable on which the half-steps agree keeps its fluctuation exactly (**`within_of_agree`**). The bound reaches the class part and nothing else; no gauge field; no `sorry` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -1860,6 +1861,34 @@ Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnin
 `Classical.choice`, `Quot.sound` for `num_mul_linkZ_le`, `exists_letter_ge`, `letter_zero_su`, `letter_zero_unitary`,
 `exists_letter_su`, `plaquette_decay_flip_su`, `plaquette_decay_flip_unitary`, `plaqLoss_succ`, `plaqLoss_su`.
 `dag/` regenerated. No `lake build` was run.
+
+## The class part and the fluctuation within a class (2026-11-16)
+
+Item 1b of the same list. `ClassField.lean` listed as not done "the splitting of the square norm of an observable
+into its class profile and its fluctuation, with the loss of each". `YMGap/ClassSplit.lean`:
+
+- `classVar n Φ j`, the variance of `Φ` in the law of class `j`; `within n Φ = Σ m_j classVar n Φ j`;
+  `between n Φ = F.walk.var (classMean n Φ)`; `totalVar n Φ`, the square norm with the square of the family's mean
+  removed. **`totalVar_eq`**: `totalVar = within + between`.
+- **`between_step_le`**: with the bound, the class part of the step is at most `4q/(q+1)²` times the class part one
+  depth further.
+- **`classVar_step_le`**, **`within_step_le`**: with no hypothesis, the fluctuation does not grow. The variance of
+  an average over the `q + 1` half-steps is at most the average of their variances (pointwise,
+  `(Σ_s Z_s/(q+1))² ≤ Σ_s Z_s²/(q+1)`, by `sq_sum_le_card_mul_sum_sq`); `consistent` carries each variance to the
+  class the half-step lands on; the walk keeps the masses.
+- **`totalVar_step_le`**: `totalVar n (step Φ) ≤ 4q/(q+1)² · between (n+1) Φ + within (n+1) Φ`;
+  `level167_totalVar_step_le` (`8/9`, norm 2), `level167_three_totalVar_step_le` (`3/4`, norm 3).
+- **`classVar_of_agree`**, **`within_of_agree`**: an observable on which the half-steps agree keeps its fluctuation
+  exactly, `within n Ψ = within (n+1) Φ`, while its class part contracts. `sqNorm_of_agree`, part by part.
+
+What it says: the bound of Ramanujan and Deligne contracts the class part of every observable of a field over the
+classes and nothing else. A contraction of the fluctuation within a class would have to come from the field's own
+law. What it is not: a gauge theory; anything in Euclidean time; anything on `WordLossContraction`.
+
+Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms` gives `propext`,
+`Classical.choice`, `Quot.sound` for `totalVar_eq`, `between_step_le`, `classVar_step_le`, `within_step_le`,
+`totalVar_step_le`, `within_of_agree`, `level167_totalVar_step_le`, `level167_three_totalVar_step_le`. `dag/`
+regenerated. No `lake build` was run.
 
 ## Build
 

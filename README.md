@@ -165,6 +165,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/WordHalfStep.lean` | on `WordHolonomy.lean` and `HalfStepHaar.lean`: **a word across the half-step between the classes**. A half-step reads a coarse link as a path of fine links; `fineWord paths γ` replaces every link of a coarse word by its path, `block paths X` is the coarse field. **`hol_block`**: `hol γ (block paths X) = hol (fineWord paths γ) X`; on `ℤ⁴` the half-step of `HalfStepHaar.lean` is of this kind with the staircases (**`transport_eq_hol`**, **`hol_halfStepF`**). The kinetic step of the finer slice on a coarse word is the one-link step once for each link of the fine word (**`prodStep_block_word`**, `block_word_sq_le`). `WordFamily F L`: finite lattices of links over the classes with half-steps by paths; `fieldStep` (half-step average, then kinetic step) on words: the explicit form (**`fieldStep_word`**), the class means move by the walk (**`integral_fieldStep_word`**), and with Ramanujan the part between classes contracts by `4q/(q+1)²`, the part within by `((1 − e^{−2β}/linkZ)²)^n` (**`fieldStep_word_sq_le`**; `level167_two_word`, `level167_three_word` with no hypothesis); with one link per class it is `ClassHolonomy.holonomyStep` (**`oneLink_fieldStep`**). For the staircase half-step by `1 + i + j`: four planes give plaquettes of twelve different fine links (**`plaquette_α₃`**), the planes `(1, 2)` and `(2, 3)` use one link twice (`plaquette_α₃_12`, `plaquette_α₃_23`). No spatial coupling; no member with lattices beyond one link per class; no loss form |
 | `YMGap/SpatialFirstOrder.lean` | on `WordHolonomy.lean` and `SliceTensor.lean`: **the spatial coupling to first order**. The kinetic step of the slice factorises over functions of different links, `P (f g) · linkZ^{#links} = P f · P g` (**`prodStep_mul`**; two words with no common link, **`prodStep_two_words`**). `kinStep = P / linkZ^{#links}` is a mean and `kinCov` its covariance; for a potential `V = Σ_p v_p` and a function `w`, `kinCov V w` is the sum over the `p` whose links meet those `w` reads (**`kinCov_potential`**), of size at most their number times `2 sup|v| sup|w|` in every volume (**`abs_kinCov_potential_le`**). `tilt β s V h X`: the mean of `h` on the next slice in the kinetic law tilted by `e^{−s V/2}`; its derivative at `s = 0` is `−½ kinCov V h` (**`hasDerivAt_tilt`**), so to first order only the plaquettes that share a link with a word act on it (**`hasDerivAt_tilt_potential`**, `hasDerivAt_tilt_words`). On a slice of the submission: their potential is a sum of plaquette words (`potential_eq`); `weight2` divided by its mass is `tilt` at the repainted slice, for each temporal gauge field (**`weight2_ratio`**); the derivative for their potential (**`hasDerivAt_tilt_slice`**); under their `kinR`, two plaquettes with no common link are independent (**`kinR_two_plaquettes`**). First order only: nothing at a fixed `s > 0`, no cluster expansion, no gap |
 | `YMGap/SpatialCluster.lean` | on `SpatialFirstOrder.lean`: **the coupling through the half-step at first order, and at all orders through the cluster of a word**. At zero temporal coupling the kinetic law is the Haar product; there a word that uses every link once is uncorrelated with every function that does not read one of its links (**`integral_word_mul`**, **`kinCov_zero_word`**), so to first order a function is moved only by the plaquettes all of whose links it reads (**`hasDerivAt_tilt_haar`**), the half-stepped field only by the fine plaquettes on its paths (**`hasDerivAt_tilt_haar_block`**), a coarse word only by the fine plaquettes inside its fine word, and not at all if there are none (**`hasDerivAt_tilt_haar_block_word_zero`**); for the half-step by `1 + i + j` the fine loop of the coarse plaquette at the origin contains no fine plaquette, in all six planes (**`no_inner_plaquette_α₃`**). All orders: a part of the potential on links that neither the word nor the rest of the potential reads drops out at every coupling (**`tilt_add_far`**); with a coupling `t_p` on every plaquette the mean of a word depends only on the couplings of a closed set of plaquettes around it (**`tilt_cluster_couplings`**, `tilt_cluster_congr`): connected clusters, without cumulants. In the Haar law, at every coupling, a plaquette with a link that nothing else reads drops out (**`tilt_haar_free_link`**, `tilt_haar_drop`): only sets of plaquettes with every link read twice move a word. No expansion written, no bound on its coefficients, no radius of convergence; the order at which a coarse plaquette first moves is not found |
+| `YMGap/SpatialClosedSet.lean` | on `SpatialCluster.lean`: **the smallest closed set of fine plaquettes on the coarse loop: seven**. `ClosedOn`: a set of plaquettes is closed on a word when every link of the word lies on one of them and every link of each lies on the word or on another of them. In the Haar law a set with no closed subset integrates to zero against the centred word (`integral_prod_mul_sub`), so couplings that contain no closed set leave the mean of the word at its Haar mean (`tilt_haar_of_no_closed`, `tilt_haar_of_card_lt`), and with one coupling `s` the word moves at the order of the smallest closed set or later (`abs_tilt_haar_sub_le`). On `ℤ⁴`, for the fine loop of the coarse plaquette of `1 + i + j` at the origin, in each of the six planes: every closed set has at least seven plaquettes, and there is one of seven (`seven_le_card`, `exists_closed_seven`; the lower bound is a search run by the kernel, `noClosed_sound`). On every finite region: `tilt_coarseLoop_of_card_lt`, `abs_tilt_coarseLoop_sub_le` (the mean of the coarse plaquette is within `K\|s\|⁷` of its Haar mean). Not here: that the seventh order is not zero; a constant uniform in the volume; a coarse law and its coupling; nonzero temporal coupling. |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
@@ -2388,14 +2389,87 @@ law on a finite family of links.
 Not here: the expansion itself (the series in the couplings is not written, its coefficients are not bounded, no
 radius of convergence; with every `t_p ≠ 0` on a connected lattice the cluster of a word is everything, and how
 fast the dependence on a far plaquette decays is not proved); a volume-uniform statement at a fixed small
-coupling; the smallest set of fine plaquettes with no free link for the loop of `1 + i + j`, that its size is
-the order at which the coarse plaquette first moves, and the coupling of the half-stepped law; the
+coupling; the smallest set of fine plaquettes with no free link for the loop of `1 + i + j` (found since: seven,
+the next section), that its size is the order at which the coarse plaquette first moves, and the coupling of the
+half-stepped law; the
 half-step on a finite lattice (the measure statements are for finite families with paths, the plaquette statement
 is combinatorics on `ℤ⁴` at the origin); the gap; anything on `WordLossContraction`.
 
 Checked 2026-11-17: `SpatialCluster.lean` (480 lines, 22 theorems and lemmas, no `sorry`) compiled alone with
 `lake env lean -o`, no errors, no warnings; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for
 its thirteen theorems listed in `scratch_phase_gap/AxiomsSide.lean`. No `lake build` was run.
+
+## The smallest closed set on the coarse loop: seven plaquettes (2026-11-17)
+
+Tom: "find the smallest closed set on the coarse loop". `YMGap/SpatialClosedSet.lean`, on `SpatialCluster.lean`.
+
+The section above ends with peeling: in the Haar law a plaquette with a link that nothing else reads drops out of
+the mean of a word, at every coupling. What peeling leaves is a set of plaquettes in which no link is read once.
+
+**Closed sets.**
+
+- **`ClosedOn π γ C`**: the set `C` of plaquettes is closed on the word `γ` when every link of `γ` lies on a
+  plaquette of `C`, and every link of a plaquette of `C` lies on `γ` or on another plaquette of `C`.
+- **`integral_prod_mul_sub`**: for a set `S` of plaquettes with no closed subset, the Haar integral of any product
+  `∏_{p ∈ S} g_p(hol π_p)` against the centred word `φ(hol γ) − ∫ φ` is zero. Either a plaquette of `S` has a free
+  link and its factor comes out, leaving a smaller set; or none has one, and then, `S` not being closed, the word
+  has a link that no plaquette reads, and integrating it makes the word Haar distributed.
+- **`tilt_haar_of_no_closed`**: with a coupling `t_p` on every plaquette, if the plaquettes with `t_p ≠ 0` contain
+  no closed set on the word, the tilted Haar mean of the word is its Haar mean, at every value of the couplings.
+  **`tilt_haar_of_card_lt`**: if every closed set has at least `k` plaquettes, fewer than `k` couplings do not
+  move the word.
+- **`abs_tilt_haar_sub_le`**: with one coupling `s` on all `n` plaquettes, `|v_p| ≤ M`, `|φ| ≤ Mφ`, `|s| ≤ 1`:
+  `|⟨φ(hol γ)⟩_s − ∫ φ| ≤ 2 Mφ (1 + (M/2) e^{M/2})ⁿ e^{nM/2} |s|^k`. The word moves at order `k` or later. The
+  weight is `∏_p (1 + f_p)` with `f_p = e^{−s v_p/2} − 1`; expanded over the sets of plaquettes, only the sets
+  that contain a closed set meet the centred word.
+
+**Seven.** On `ℤ⁴` a plaquette is its lowest corner and one of the six planes (`Face`). `coarseLoop k` is the fine
+loop of the coarse plaquette of `1 + i + j` at the origin in the plane `k`, as a word that uses every link once:
+twelve links in four planes, ten in the planes `(1, 2)` and `(2, 3)`, where the staircase loop uses one link
+forwards and backwards and that link is left out (`hol_coarseLoop`: a function invariant under conjugation does
+not see the difference).
+
+- **`seven_le_card`**: every set of fine plaquettes closed on `coarseLoop k` has at least seven plaquettes, in
+  each of the six planes.
+- **`exists_closed_seven`**: in each plane there is a closed set of seven.
+
+The lower bound is a search that the kernel runs (`decide +kernel`, no `native_decide`). Given plaquettes already
+chosen, take a link that shows they are not closed; a closed set that contains them must contain one of the six
+plaquettes around that link; try each. A branch stops when the links of the loop still uncovered are more than
+the remaining plaquettes can cover (a plaquette has at most two or three links of the loop). **`noClosed_sound`**
+proves that a search that returns `true` excludes every closed set of the given size. Depth six from the empty
+list, 1,322 nodes over the six planes (counted by `scratch_closed_set/count_nodes.py`, which mirrors the
+search).
+
+**On a finite region.** For a finite set `L` of links of `ℤ⁴` that contains the coarse loop and a finite set `F`
+of plaquettes on `L` (`restrictWord`, `regionWord`, `closedOn_region`, `seven_le_card_region`):
+
+- **`tilt_coarseLoop_of_card_lt`**: with a coupling on every plaquette of `F`, fewer than seven nonzero couplings
+  leave the mean of every continuous function of the loop's holonomy at its Haar mean.
+- **`abs_tilt_coarseLoop_sub_le`**: with one coupling `s` on all of them and `|s| ≤ 1`, the mean is within
+  `2 Mφ (1 + (M/2) e^{M/2})^{|F|} e^{|F| M/2} |s|⁷` of the Haar mean.
+
+So a coarse plaquette of the half-step by `1 + i + j` is not moved by the fine coupling before its seventh order.
+
+**From the scripts, not in Lean** (`scratch_closed_set/`, `receipt.txt`). The two sides `a = α e_μ`, `b = α e_ν`
+of the coarse plaquette are orthogonal of length `√3`, so the flat square has area 3. The six components of
+`a ∧ b`, the areas of the six coordinate projections of the loop, have absolute values 2, 1, 1, 1, 1, 1 in every
+plane: they add to seven. The smallest closed sets are 2, 2, 3, 5, 2, 5 in number in the six planes, and each is
+a surface: every link of the loop on one of its plaquettes, every other link on two. The order found is the
+lattice area of the tilted coarse plaquette, seven, and not its flat area, three.
+
+Not here: that the seventh order is not zero (the bound is one-sided; the coefficient depends on the group and
+the price); a constant uniform in the volume (it grows with `|F|`; combining with `tilt_cluster_couplings` is not
+done); a coarse law, so "the coarse coupling begins at the seventh power of the fine one" is a statement about
+the mean of one coarse plaquette and not yet about a coupling; nonzero temporal coupling, where one common link
+already correlates a plaquette with a word and these closed sets are not the right notion; other coarse sites
+(translation, not written) and the blocked field on a finite lattice; the reference coupling of the submission,
+which is at the other end; the gap; anything on `WordLossContraction`.
+
+Checked 2026-11-17: `SpatialClosedSet.lean` (951 lines, 45 theorems and lemmas, no `sorry`) compiled alone with
+`lake env lean -o`, no errors, no warnings, 11.5 seconds, 2.1 GB at peak; `#print axioms` gives `propext`,
+`Classical.choice`, `Quot.sound` (or fewer) for its fourteen theorems listed in
+`scratch_phase_gap/AxiomsSide.lean`. No `lake build` was run.
 
 ## The time transfer spectra on the route: T7 stated, two inputs (2026-11-17)
 

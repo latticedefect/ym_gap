@@ -126,3 +126,4 @@ import YMGap.Level23
 import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster
+import YMGap.SpatialClosedSet

@@ -23,6 +23,7 @@ import YMGap.WordHolonomy
 import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster
+import YMGap.SpatialClosedSet
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -182,3 +183,17 @@ import YMGap.SpatialCluster
 #print axioms YangMills.SpatialCluster.tilt_cluster_congr
 #print axioms YangMills.SpatialCluster.tilt_haar_free_link
 #print axioms YangMills.SpatialCluster.tilt_haar_drop
+#print axioms YangMills.SpatialClosedSet.integral_prod_mul_sub
+#print axioms YangMills.SpatialClosedSet.tilt_haar_of_no_closed
+#print axioms YangMills.SpatialClosedSet.tilt_haar_of_card_lt
+#print axioms YangMills.SpatialClosedSet.abs_tilt_haar_sub_le
+#print axioms YangMills.SpatialClosedSet.noClosed_sound
+#print axioms YangMills.SpatialClosedSet.coarseLoop_nodup
+#print axioms YangMills.SpatialClosedSet.coarseLoop_length
+#print axioms YangMills.SpatialClosedSet.hol_coarseLoop
+#print axioms YangMills.SpatialClosedSet.seven_le_card
+#print axioms YangMills.SpatialClosedSet.exists_closed_seven
+#print axioms YangMills.SpatialClosedSet.closedOn_region
+#print axioms YangMills.SpatialClosedSet.seven_le_card_region
+#print axioms YangMills.SpatialClosedSet.tilt_coarseLoop_of_card_lt
+#print axioms YangMills.SpatialClosedSet.abs_tilt_coarseLoop_sub_le

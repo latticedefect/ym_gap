@@ -62,8 +62,9 @@ first order in its coupling.
   of a word is everything. A volume-uniform statement at a fixed small coupling is not proved.
 * **The order at which a coarse plaquette first moves.** The first order vanishes, and by `tilt_haar_drop` only
   sets of fine plaquettes with no free link can move it. The smallest such set for the loop of `1 + i + j` is not
-  found, that its size is the first nonzero order is not proved, and the coupling of the half-stepped law is not
-  defined.
+  found here (found since, `YMGap/SpatialClosedSet.lean`: seven plaquettes in each plane, and the mean of the
+  coarse plaquette moves at the seventh order or later); that the first order allowed is not zero is not proved,
+  and the coupling of the half-stepped law is not defined.
 * **The half-step on a finite lattice.** The measure statements are for a finite family of links with paths;
   `no_inner_plaquette_α₃` is combinatorics on `ℤ⁴` at the origin (other coarse sites by translation, not written);
   the finite torus that would join them is not set up.

@@ -15,6 +15,7 @@ import YMGap.LatticeClasses
 import YMGap.ClassField
 import YMGap.LetterCoupling
 import YMGap.ClassSplit
+import YMGap.HalfStep
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -85,3 +86,13 @@ import YMGap.ClassSplit
 #print axioms YangMills.FieldFamily.within_of_agree
 #print axioms YangMills.level167_totalVar_step_le
 #print axioms YangMills.level167_three_totalVar_step_le
+#print axioms YangMills.HalfBlock.transport_congr
+#print axioms YangMills.HalfBlock.halfStep_gauge
+#print axioms YangMills.HalfBlock.two_halfSteps
+#print axioms YangMills.HalfBlock.halfBlock_eq_halfStep
+#print axioms YangMills.HalfBlock.halfStep_periodic
+#print axioms YangMills.HalfBlock.coarsePeriod_mul
+#print axioms YangMills.HalfBlock.coarsePeriod_not_cubic
+#print axioms YangMills.HalfBlock.halfBlock_α₃_indicator
+#print axioms YangMills.HalfBlock.straight_not_determined
+#print axioms YangMills.HalfBlock.straight_not_determined_two

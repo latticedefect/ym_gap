@@ -92,6 +92,7 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/PhaseGap.lean` | on their copied library: **the gap inequality alone gives the mass gap of the selected phase**. Contraction off the ground space of the mixed theory makes `e^{−tH}` converge to the ground projection at the rate of the gap (`norm_E_sub_orth_le`); the compression of "word, time `t`, word" then differs from the product of the two compressions by a term of that size (`atom_sandwich_sub_le`); a phase is a continuous multiplicative character of the compression algebra, so every phase has diagonal decay (`diagonalDecay_of_off_ground`); **`jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap`**, with no `VacuumUnique`; no `sorry` |
 | `YMGap/LetterCoupling.lean` | on `PlaquetteDecay.lean`: **the coupling of the flip**. The letter is continuous and does not decrease in `β` (`letter_mono`, by two copies of the link), comes as close to `1` as one likes (`exists_letter_ge`), and is `0` at `β = 0` when the group holds a scalar `ω·1 ≠ 1` (`letter_zero_eq_zero`; `SU(d)`, `d ≥ 2`, and `U(d)`); so for every `q > 1` there is `β_q ≥ 0` with `letter⁴ = 1/q` (**`exists_letter_su`**), and `t` kinetic steps multiply every spatial plaquette by exactly `q^{−t}` relative to the vacuum with no hypothesis (**`plaquette_decay_flip_su`**). The loss of the plaquette word contracts by `letter⁴` at every step (**`plaqLoss_succ`**), by `1/q` at `β_q` (`plaqLoss_su`). Zero spatial coupling only; no `sorry` |
 | `YMGap/ClassSplit.lean` | on `ClassField.lean`: **the class part and the fluctuation within a class**. For an observable of a field over the classes, `totalVar = within + between` (`totalVar_eq`: the variance in each class, weighted by the masses, plus the variance over the classes of the class profile); in one half-step the class part contracts by `4q/(q+1)²` with the bound (`between_step_le`) and the fluctuation does not grow, with no hypothesis (**`within_step_le`**); **`totalVar_step_le`**; `level167_totalVar_step_le` (`8/9`), `level167_three_totalVar_step_le` (`3/4`); an observable on which the half-steps agree keeps its fluctuation exactly (**`within_of_agree`**). The bound reaches the class part and nothing else; no gauge field; no `sorry` |
+| `YMGap/HalfStep.lean` | Mathlib and `HalfBlockKernel.lean` only: **the half-step onto any sublattice, on the torus, and what it forgets**. The transport reads only the links of its path (`transport_congr`); the half-step onto the sublattice spanned by any four vectors `M μ` (`halfStep`, **`halfStep_gauge`**, `two_halfSteps`), of which the quaternion half-step is a case (`halfBlock_eq_halfStep`); the half-step of a field periodic under `Λ` is periodic under `{y : lin M y ∈ Λ}` (**`halfStep_periodic`**); for `N(α) = q` and fine period `qk ℤ⁴` the coarse period is `k ᾱ ℤ⁴` (**`coarsePeriod_mul`**), not cubic for `α = 1 + i + j` (`coarsePeriod_not_cubic`); for `α₃ = 1 + i + j` the fine link from `e₀` to `2e₀` is on the submission's straight coarse link `0 → 3e₀` and on no staircase (`halfBlock_α₃_indicator`), so no function of one half-step's field, or of two (`α₃` then `ᾱ₃`, landing on `3ℤ⁴`), gives the straight link (**`straight_not_determined`**, **`straight_not_determined_two`**); no measure; no `sorry` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -1889,6 +1890,39 @@ Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnin
 `Classical.choice`, `Quot.sound` for `totalVar_eq`, `between_step_le`, `classVar_step_le`, `within_step_le`,
 `totalVar_step_le`, `within_of_agree`, `level167_totalVar_step_le`, `level167_three_totalVar_step_le`. `dag/`
 regenerated. No `lake build` was run.
+
+## The half-step onto any sublattice, the torus, and what it forgets (2026-11-16)
+
+Items 2a, 2b and 2e of the same list. `HalfBlockKernel.lean` had the quaternion half-step on `ℤ⁴`, with no torus
+and no answer to whether two half-steps make the submission's step. `YMGap/HalfStep.lean`:
+
+- **Links of a path**: `stepLink`, `pathLinks`; **`transport_congr`** (the transport reads only the links of its
+  path); `pathLinks_add` (translation).
+- **Any sublattice** (2a): `lin M y = Σ y_μ M μ`; `halfStep M`, the coarse link `(y, μ)` the transport along the
+  staircase from `lin M y` by `M μ`; `halfStep_transporter`, **`halfStep_gauge`**, `Transporter.halfStep`,
+  `two_halfSteps` (two half-steps are a block map onto the sublattice of the composite basis);
+  `halfBlock_eq_halfStep` (`lin_mul`: the basis `α e_μ` spans `α ℤ⁴`). The lattices of the fifteen classes and
+  their half-steps as integer bases are not entered; `halfStep` takes any basis.
+- **The torus** (2b): `Periodic Λ U`; `transport_periodic`; **`halfStep_periodic`**: the half-step of a field periodic
+  under `Λ` is periodic under `{y | lin M y ∈ Λ}`. **`coarsePeriod_mul`**: for `N(α) = q ≠ 0` and fine period
+  `qk ℤ⁴`, `α y ∈ qk ℤ⁴ ↔ y ∈ k ᾱ ℤ⁴`. **`coarsePeriod_not_cubic`**: for `α = 1 + i + j`, `ᾱ ℤ⁴ ≠ m ℤ⁴` for every
+  `m`. The coarse torus of a half-step is `ℤ⁴/kᾱℤ⁴`.
+- **What it forgets** (2e): `pathLinks_α₃` (the four staircases of `α₃ = 1 + i + j`, computed); `spike g`, the
+  field `g` on the link from `e₀` to `2e₀` and `1` elsewhere; **`halfBlock_α₃_indicator`**: its half-step is the
+  half-step of the trivial field (`α₃ y` is never `e₀` or `2e₀`, `mul_α₃_ne`); `straight_spike`: its straight
+  coarse link from `0` to `3e₀` is `g`. **`straight_not_determined`**: for `g ≠ 1`, no function of the half-step's
+  coarse field gives the straight link; **`straight_not_determined_two`**: nor of the two half-steps `α₃`, `ᾱ₃`,
+  which land on `3 ℤ⁴`.
+
+What it means: the mechanisms note (§3.25) asked for a half-step kernel whose square is the submission's step at
+`L = q`. The submission's coarse link is built from the straight transport; the staircase half-step loses it. So
+the staircase half-step cannot be composed into their step. That their noise density depends on the straight
+transport in a way no frame removes is not formalised; what is proved is that its input is lost.
+
+Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms` gives at most
+`propext`, `Classical.choice`, `Quot.sound` for `transport_congr`, `halfStep_gauge`, `two_halfSteps`,
+`halfBlock_eq_halfStep`, `halfStep_periodic`, `coarsePeriod_mul`, `coarsePeriod_not_cubic`, `halfBlock_α₃_indicator`,
+`straight_not_determined`, `straight_not_determined_two`. `dag/` regenerated. No `lake build` was run.
 
 ## Build
 

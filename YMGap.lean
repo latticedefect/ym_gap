@@ -131,6 +131,7 @@ import YMGap.SpectralTriple
 import YMGap.TripleRatio
 import YMGap.TripleJoin
 import YMGap.RicciFlow
+import YMGap.LadderBridge
 import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster

@@ -68,7 +68,7 @@ AREAS = [
      "Flip167 Ramanujan167a Ramanujan167b"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
-     "HagedornGibbsBias"),
+     "HagedornGibbsBias LadderBridge"),
 ]
 
 

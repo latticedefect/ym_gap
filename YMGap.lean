@@ -97,3 +97,4 @@ import YMGap.LetterCoupling
 import YMGap.ClassSplit
 import YMGap.HalfStep
 import YMGap.HalfStepNoise
+import YMGap.HalfStepHaar

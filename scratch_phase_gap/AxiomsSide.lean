@@ -17,6 +17,7 @@ import YMGap.LetterCoupling
 import YMGap.ClassSplit
 import YMGap.HalfStep
 import YMGap.HalfStepNoise
+import YMGap.HalfStepHaar
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -103,3 +104,9 @@ import YMGap.HalfStepNoise
 #print axioms YangMills.HalfBlock.halfStepDensity_total
 #print axioms YangMills.HalfBlock.measurable_halfStepDensity
 #print axioms YangMills.HalfBlock.halfStepDensity_gauge
+#print axioms YangMills.HalfBlock.map_eq_pi_of_private
+#print axioms YangMills.HalfBlock.map_halfStepF
+#print axioms YangMills.HalfBlock.cert3
+#print axioms YangMills.HalfBlock.map_halfStep_three
+#print axioms YangMills.haarField
+#print axioms YangMills.haarField_gauge

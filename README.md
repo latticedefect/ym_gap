@@ -94,6 +94,7 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/ClassSplit.lean` | on `ClassField.lean`: **the class part and the fluctuation within a class**. For an observable of a field over the classes, `totalVar = within + between` (`totalVar_eq`: the variance in each class, weighted by the masses, plus the variance over the classes of the class profile); in one half-step the class part contracts by `4q/(q+1)²` with the bound (`between_step_le`) and the fluctuation does not grow, with no hypothesis (**`within_step_le`**); **`totalVar_step_le`**; `level167_totalVar_step_le` (`8/9`), `level167_three_totalVar_step_le` (`3/4`); an observable on which the half-steps agree keeps its fluctuation exactly (**`within_of_agree`**). The bound reaches the class part and nothing else; no gauge field; no `sorry` |
 | `YMGap/HalfStep.lean` | Mathlib and `HalfBlockKernel.lean` only: **the half-step onto any sublattice, on the torus, and what it forgets**. The transport reads only the links of its path (`transport_congr`); the half-step onto the sublattice spanned by any four vectors `M μ` (`halfStep`, **`halfStep_gauge`**, `two_halfSteps`), of which the quaternion half-step is a case (`halfBlock_eq_halfStep`); the half-step of a field periodic under `Λ` is periodic under `{y : lin M y ∈ Λ}` (**`halfStep_periodic`**); for `N(α) = q` and fine period `qk ℤ⁴` the coarse period is `k ᾱ ℤ⁴` (**`coarsePeriod_mul`**), not cubic for `α = 1 + i + j` (`coarsePeriod_not_cubic`); for `α₃ = 1 + i + j` the fine link from `e₀` to `2e₀` is on the submission's straight coarse link `0 → 3e₀` and on no staircase (`halfBlock_α₃_indicator`), so no function of one half-step's field, or of two (`α₃` then `ᾱ₃`, landing on `3ℤ⁴`), gives the straight link (**`straight_not_determined`**, **`straight_not_determined_two`**); no measure; no `sorry` |
 | `YMGap/HalfStepNoise.lean` | Mathlib and `HalfStep.lean` only: **the noise kernel around the half-step**, built as the submission's `StepData.noise`: `noise μ w Q V = ∏_b Z⁻¹ w(V_b Q_b⁻¹)` on a finite set of coarse links, a probability density against the Haar product for every prediction (**`integral_noise`**, right invariance) and unchanged by the same transformation of prediction and field for a class function `w` (`noise_conj`); the transport is measurable in the fine field (`measurable_transport`); the half-step kernel `halfStepDensity` (noise around the half-step's prediction) is a probability density for every fine field (**`halfStepDensity_total`**), jointly measurable, and gauge covariant (**`halfStepDensity_gauge`**); no frames; no `sorry` |
+| `YMGap/HalfStepHaar.lean` | on `HalfStepNoise.lean` and `ClassField.lean`: **the half-step carries Haar measure to Haar measure**. The private-link criterion on finitely many links (**`map_eq_pi_of_private`**: if each coarse link is `A_c · W_{p c}^{±1} · B_c` with distinct private fine links not read by any `A`, `B`, the image of the product of an invariant probability measure is the product); with `PrivateLinks M` the half-step carries the infinite Haar product over the links of `ℤ⁴` to itself (**`map_halfStepF`**); decidable certificates for the four half-step sublattices of norm 3 (`cert3`, by `decide`) and **`map_halfStep_three`**; the member of `FieldFamily` with a gauge field, law the Haar product at every depth, consistency proved (**`haarField`**, `haarField_gauge` for the submission's groups). Zero coupling, one class (the bound is empty); no `sorry` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -1950,6 +1951,41 @@ Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnin
 `Classical.choice`, `Quot.sound` for `integral_noise`, `noise_conj`, `measurable_transport`,
 `halfStepDensity_total`, `measurable_halfStepDensity`, `halfStepDensity_gauge`. `dag/` regenerated. No `lake build`
 was run.
+
+## The half-step carries Haar measure to Haar measure (2026-11-16)
+
+Item 2d of the same list. `ClassField.lean`'s `consistent` was a hypothesis, with only a member that the half-steps
+leave alone. `YMGap/HalfStepHaar.lean` proves it for a gauge field at zero coupling.
+
+- **Paths**: `transport_append`, `pathLinks_append`; **`split_of_count_eq_one`**: a path that reads a link exactly
+  once is (before) · (that step) · (after), neither part reading it.
+- **The criterion** (finite; any group with a probability measure invariant on both sides and under inversion):
+  `twist`, `measurePreserving_twist` (`x ↦ a x^{±1} b` keeps the measure); **`map_eq_pi_of_private`**: if each coarse
+  link `c` is `A_c · W_{p c}^{±1} · B_c`, the `p c` distinct and `A_c`, `B_c` reading none of them, the image of
+  the product measure is the product measure. Proof: split the fine links into the private ones and the rest
+  (`measurePreserving_piEquivPiSubtypeProd`, `Measure.prod_apply_symm`); with the rest frozen every slice is a box
+  of translated private links.
+- **The lattice**: `LinkField G` (fields as functions of links), `halfStepF`, `measurable_halfStepF`, `coarsePath`;
+  `PrivateLinks M` (each coarse link reads its private fine link once, no other coarse link reads it);
+  **`map_halfStepF`**: the half-step carries `Measure.infinitePi` of `μ` over the links of `ℤ⁴` to itself
+  (`Measure.eq_infinitePi`: on a finite set of coarse links, through the finite set of fine links their staircases
+  read, `Measure.infinitePi_map_restrict`, and the criterion).
+- **Norm 3**: `DivAll`, `divAll_of_mul` (a point of `αℤ⁴` times `ᾱ` is divisible by `N(α)`); `PrivCert α d ν`, a
+  decidable certificate; **`privateLinks_of_cert`**; `reps3 = 1+i+j, 1+i+k, 1+i−k, 1+i−j` (the four sublattices),
+  `d3`, `ν3` (private links found by search); **`cert3`** (by `decide`); **`map_halfStep_three`**.
+- **The member**: `oneClass3` (one class, four half-steps, `q = 3`); **`haarField μ`**: `FieldFamily oneClass3` with
+  field a gauge field on all the links of `ℤ⁴`, law the Haar product at every depth, block maps the four
+  half-steps, `consistent := map_halfStep_three`; `haarField_gauge G` with `G.probHaar` for the submission's groups.
+
+What it is: the first member of `FieldFamily` with a gauge field, its consistency proved rather than assumed. What it
+is not: a coupling (the law is the Wilson law at `β = 0`; at `β ≠ 0` a deterministic half-step does not carry Wilson
+to Wilson, which is the renormalisation group, and `consistent` is open); the fifteen classes at 167 (their bases
+and certificates are not entered); the noisy kernel at Haar measure (not stated); anything on `WordLossContraction`.
+For one class the bound of Ramanujan and Deligne is empty, so `ClassSplit.lean` gives only `within_step_le`.
+
+Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnings; `#print axioms` gives `propext`,
+`Classical.choice`, `Quot.sound` for `map_eq_pi_of_private`, `map_halfStepF`, `cert3`, `map_halfStep_three`,
+`haarField`. `dag/` regenerated. No `lake build` was run.
 
 ## Build
 

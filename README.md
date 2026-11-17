@@ -2140,6 +2140,14 @@ functions to every level.
 
 What it means: the families their theorem delivers start their renormalisation group above `6.5·10⁵` (threshold
 `896677.2`), more than `10⁸` times the coupling `0.0039` of the cluster bound here; `ReferenceGap` lives there.
+
+**On the route.** `ReferenceGapAbove` (closed statement, open): `ReferenceGap` asked only for histories whose
+reference coupling exceeds `6.5·10⁵`; weaker than `ReferenceGap` (`referenceGapAbove_of_referenceGap`).
+`constructedUniformClustering_of_referenceAbove`, `jointExistenceWithGap_of_referenceAbove`,
+**`jointExistenceWithGap_of_descentAbove`**: the level route to the terminal with it in place of `ReferenceGap`. The
+level route uses the reference-level gap only at the family `YangMills.constructed` returns, which carries a `Final`,
+so `final_bar_gt` supplies the bound. A proof of the reference-level gap need only work above `6.5·10⁵`. Line B of
+`PLAN.md` "The attack" now ends at this statement.
 Not here: the sharp threshold in Lean; `casimir = 2N²` in Lean.
 
 Checked 2026-11-17: `ReferenceCoupling.lean` compiled alone with `lake env lean -o`, no errors, no warnings;

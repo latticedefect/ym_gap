@@ -1,5 +1,6 @@
 import YM.Spec.Closed
 import YM.Shoot.Race
+import YMGap.ReferenceLevel
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
@@ -30,6 +31,16 @@ is `(√β)⁻¹ · exp((log log β)²) ≤ 1` at `β = hatBeta m = bar + slope 
 * `Levels.smallField_bar`: for any history (only `Fits`), `smallField bar ≤ 1`: the condition at level `0`, where
   `hatBeta 0 = bar` because `scale 0 = 0`. So `bar` lies on one of the two branches; the lower one is not excluded
   by `Fits` (a single block step can cross the gap; see the receipt's notes).
+
+## On the route
+
+* **`ReferenceGapAbove`** (closed statement, open): `ReferenceGap` asked only for histories whose reference coupling
+  exceeds `6.5·10⁵`. `referenceGapAbove_of_referenceGap`: it is weaker than `ReferenceGap`.
+* **`constructedUniformClustering_of_referenceAbove`**, **`jointExistenceWithGap_of_referenceAbove`**,
+  **`jointExistenceWithGap_of_descentAbove`**: the level route to the terminal with `ReferenceGapAbove` in place of
+  `ReferenceGap`. The level route uses the reference-level gap only at the family their theorem returns
+  (`YangMills.constructed`), which carries a `Final`, so `final_bar_gt` supplies the coupling bound. A proof of the
+  reference-level gap need only work above `6.5·10⁵`.
 
 ## What it means
 
@@ -165,3 +176,46 @@ theorem Levels.smallField_bar {G : YM.Gauge} (L : YM.RG.Levels G) : smallField L
   exact h
 
 end YangMills.ReferenceCoupling
+
+/-! ### The reference-level gap, asked where their families start -/
+
+namespace YangMills
+
+open YangMills.ReferenceCoupling
+
+/-- **The gap of the reference-level theory, above the coupling where their families start (physics; open).**
+`ReferenceGap` asked only for histories whose reference coupling exceeds `6.5·10⁵`. Every family their theorem
+delivers is of this kind (`ReferenceCoupling.final_bar_gt`), so the level route needs no more than this. -/
+def ReferenceGapAbove : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes → (650000 : ℝ) < C.path.levels.clock.bar →
+    ∃ Δ : ℝ, 0 < Δ ∧ C.path.ReferenceClusters Δ
+
+/-- `ReferenceGapAbove` is weaker than `ReferenceGap`. -/
+theorem referenceGapAbove_of_referenceGap (h : ReferenceGap) : ReferenceGapAbove :=
+  fun g hg C hm _ => h g hg C hm
+
+/-- **Their theorem, keeping the history it returns, with the reference-level gap asked only above `6.5·10⁵`.**
+The family `YangMills.constructed` returns carries a `Final` for every extraction, and `final_bar_gt` bounds its
+reference coupling. -/
+theorem constructedUniformClustering_of_referenceAbove (hA : ReferenceGapAbove) (hB : ReferenceBridge) :
+    ConstructedUniformClustering := by
+  intro g hg
+  obtain ⟨C, -, hmakes, hreg, orders⟩ := YangMills.constructed.{0, 0} g hg 1 zero_lt_one
+  obtain ⟨q₀, S₀, F₀, -⟩ := orders ⟨.full, ⟨id, strictMono_id⟩⟩
+  obtain ⟨Δ, hΔ, hcl⟩ := hA g hg C hmakes (final_bar_gt F₀)
+  obtain ⟨Δ', hΔ', hcl'⟩ := hB g hg C hmakes Δ hΔ hcl
+  refine ⟨C, hreg, Δ', hΔ', hcl', fun p hp => ?_⟩
+  obtain ⟨q, S, F, L, Q, M, X, core, -⟩ := orders ⟨.full, ⟨p, hp⟩⟩
+  exact ⟨q.per, q.per.monotone, _, S, F, Q, core⟩
+
+/-- **The terminal from the reference-level gap above `6.5·10⁵` and the bridge.** -/
+theorem jointExistenceWithGap_of_referenceAbove (hA : ReferenceGapAbove) (hB : ReferenceBridge) :
+    JointExistenceWithGap :=
+  jointExistenceWithGap_of_uniformClustering (constructedUniformClustering_of_referenceAbove hA hB)
+
+/-- **The terminal from the reference-level gap above `6.5·10⁵` and the two decay statements.** -/
+theorem jointExistenceWithGap_of_descentAbove (hA : ReferenceGapAbove) (h1 : ProjectedInputRef)
+    (h2 : ConditionalInput) : JointExistenceWithGap :=
+  jointExistenceWithGap_of_referenceAbove hA (referenceBridge_of_descent h1 h2)
+
+end YangMills

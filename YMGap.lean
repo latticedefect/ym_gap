@@ -103,6 +103,7 @@ import YMGap.FirstEigenvalue
 import YMGap.EigenRatio
 import YMGap.PositiveEigenfunction
 import YMGap.FiniteVolumeGap
+import YMGap.RepLetter
 import YMGap.ClassSplit
 import YMGap.HalfStep
 import YMGap.HalfStepNoise

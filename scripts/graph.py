@@ -9,8 +9,10 @@ The Lean reading is scripts/graph_body.lean, run on every module of YMGap/ with 
 reported and the run stops (compile it alone with `lake env lean -o .lake/build/lib/lean/YMGap/<M>.olean
 YMGap/<M>.lean`).
 
-Nothing in dag/ is written by hand except dag/README.md. Status (proved, open, hypothesis) is computed from the
-kernel environment: no status is ever typed in.
+It writes ROUTES.md, INVENTORY.md, THEOREMS.md, graph.jsonl and statements.jsonl. Nothing in dag/ is written by
+hand except dag/README.md. Status (proved, open, hypothesis) is computed from the kernel environment: no status is
+ever typed in. The one hand-written input is AREAS below (which area each module is filed under); titles, sizes
+and imports are read from the source text of YMGap/.
 """
 import collections
 import datetime
@@ -29,7 +31,40 @@ EXISTENCE = "YangMills.JointExistence"
 LEVEL_MODULES = ["YMGap.ReferenceLevel", "YMGap.LevelLatticeTransfer", "YMGap.LevelEntropy"]
 # the level of a quaternion order (11, 167) is not a level of the hierarchy: keep its theorems out of "The levels"
 NOT_HIERARCHY_LEVELS = ["YMGap.LatticeClasses", "YMGap.ClassField", "YMGap.PolyakovClasses", "YMGap.TwoPlaces"]
-LISTED_MODULES = ["YMGap.LevelEntropy", "YMGap.E8Block", "YMGap.LatticeClasses", "YMGap.ClassField", "YMGap.PolyakovClasses", "YMGap.HolonomyTrace", "YMGap.LinkHolonomy", "YMGap.TwoPlaces", "YMGap.WilsonSelection", "YMGap.RectangleSpans", "YMGap.ZeroMomentumGap", "YMGap.SliceGaussLaw", "YMGap.SliceGap", "YMGap.SliceDoubling", "YMGap.LatticeLetter", "YMGap.PlaquetteCell", "YMGap.NormTwo", "YMGap.PlaquetteLetter", "YMGap.UnitaryCommutant", "YMGap.SpecialUnitary", "YMGap.HorizonFlip", "YMGap.WindingCopies", "YMGap.PlaquetteDecay", "YMGap.ChargeConjugation", "YMGap.LetterFlip", "YMGap.TensorContraction", "YMGap.KineticDoeblin", "YMGap.SliceTensor", "YMGap.KineticSlice", "YMGap.FirstEigenvalue", "YMGap.EigenRatio"]   # every theorem is listed with its conclusion
+
+# The areas: every module of YMGap/ is filed under one. This table is the only hand-written input of dag/; the
+# pages say which modules it misses ("Unfiled") and which names in it have no file. A new module gets its line here
+# in the commit that adds it.
+AREAS = [
+    ("statement", "The statement: the mass gap on the public specification, and the open statement",
+     "MassGap PhaseUniqueness Challenge"),
+    ("reduction", "The reduction: from the terminal to named inputs, on the public axioms",
+     "GapSupport EnergyGap Reduction Boost LorentzGap EuclideanGap ComplexTime ZeroMomentumGap"),
+    ("construction", "On the submission's construction: the one-scale inequality and its forms",
+     "ConstructedVectors ConstructedTransfer ConstructedPhases BlockContraction LatticeContraction SmearedVectors "
+     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction KreinPencil ReplicaArea HeckeStep"),
+    ("levels", "The levels: the submission's renormalisation group, level by level",
+     "ReferenceLevel LevelLatticeTransfer LevelEntropy"),
+    ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
+     "WilsonLoop WilsonLaw ZeroCoupling ReflectionPositivity TimeReflection LinkClasses ReflectionSplit HalfEnergy "
+     "Translation KreinSquares CenterSymmetry TwistedTrace WilsonSelection RectangleSpans"),
+    ("strong-coupling", "Strong coupling: clustering, the infinite-volume limit and its gap at small β",
+     "HankelLattice HankelGap ChannelGap Replica Activity ClusterBound Clustering PlaquetteCount TimeClustering "
+     "SlabClustering SpectralGap HankelLimit VolumeComparison BoxPotential BoxEmbedding InfiniteVolume LimitGap "
+     "MomentOperator ChannelOperator PlaquetteActivity PlaquetteWeightClustering"),
+    ("transfer-kernel", "The submission's transfer kernel on a time slice: Gauss's law, the letter, the first two eigenvalues",
+     "SliceGaussLaw SliceGap SliceDoubling LatticeLetter PlaquetteLetter UnitaryCommutant SpecialUnitary "
+     "PlaquetteDecay LetterCoupling LetterFlip TensorContraction KineticDoeblin SliceTensor KineticSlice "
+     "FirstEigenvalue EigenRatio PositiveEigenfunction FiniteVolumeGap ChargeConjugation PlaquetteCell"),
+    ("trace", "The trace route: doubling, concentration, the holonomy trace",
+     "TraceDoubling TraceConcentration HolonomyTrace WindingCopies"),
+    ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
+     "HalfBlock HalfBlockKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
+     "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces"),
+    ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
+     "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
+     "HagedornGibbsBias"),
+]
 
 
 def modules():
@@ -57,6 +92,39 @@ def run_lean():
 
 def load(path):
     return [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+
+
+def source_info():
+    """Per module of YMGap/, read from the source text: title (first heading of the module docstring), lines,
+    imports. And the set of modules the root file YMGap.lean imports."""
+    info = {}
+    for p in sorted((ROOT / "YMGap").glob("*.lean")):
+        txt = p.read_text()
+        m = re.search(r"/-!\s*\n?#\s+(.+)", txt)
+        title = m.group(1).strip() if m else ""
+        title = re.sub(r"\s*\((?:\d{4}-\d{2}-\d{2})[^)]*\)\s*$", "", title)      # the date in the heading
+        title = re.sub(r"^`[A-Za-z0-9]+`\s+—\s+", "", title)                    # a repeated module name
+        imps = re.findall(r"^import (\S+)", txt, re.M)
+        info["YMGap." + p.stem] = {
+            "title": title, "lines": txt.count("\n") + 1,
+            "ours": [i for i in imps if i.startswith("YMGap.")],
+            "theirs": sorted(i for i in imps if not i.startswith("YMGap.") and not i.startswith("Mathlib")),
+            "mathlib": any(i.startswith("Mathlib") for i in imps)}
+    root = set(re.findall(r"^import (YMGap\.\S+)", (ROOT / "YMGap.lean").read_text(), re.M))
+    return info, root
+
+
+def areas(mods):
+    """module -> area key; the list of unfiled modules; the list of names in AREAS with no file."""
+    area_of, ghosts = {}, []
+    for key, _, names in AREAS:
+        for n in names.split():
+            m = "YMGap." + n
+            if m in mods:
+                area_of[m] = key
+            else:
+                ghosts.append(n)
+    return area_of, sorted(m for m in mods if m not in area_of), ghosts
 
 
 def short(name):
@@ -145,6 +213,33 @@ def derive():
         classes[find(n)].append(n)
     classes = [sorted(v) for v in classes.values() if len(v) > 1]
 
+    # what the routes use: the doors (theorems that conclude the terminal) and every theorem a door's proof reaches
+    deps = {t["name"]: t["deps"] for t in thms}
+    doors = [t for t in thms if t["concl_head"] == TERMINAL]
+    on_route, stack = set(), [d["name"] for d in doors]
+    while stack:
+        x = stack.pop()
+        if x not in on_route:
+            on_route.add(x)
+            stack += deps.get(x, [])
+    users = collections.Counter(d for t in thms for d in t["deps"])     # how many theorems of YMGap/ use it
+    info, root_imports = source_info()
+    mods = sorted(info)
+    area_of, unfiled, ghosts = areas(set(mods))
+    by_module = collections.defaultdict(list)
+    for t in thms:
+        by_module[t["module"]].append(t)
+    not_compiled = [m for m in mods if m not in by_module]
+
+    def mod_counts(m):
+        ts = by_module.get(m, [])
+        return (len(ts), sum(1 for t in ts if t["name"] in on_route),
+                sum(1 for t in ts if users[t["name"]] == 0 and t["name"] not in on_route))
+
+    area_list = [(k, title, [m for m in mods if area_of.get(m) == k]) for k, title, _ in AREAS]
+    if unfiled:
+        area_list.append(("unfiled", "Unfiled: modules with no area in scripts/graph.py", unfiled))
+
     DAG.mkdir(exist_ok=True)
     (DAG / "graph.jsonl").write_text("".join(json.dumps(t, ensure_ascii=False) + "\n" for t in thms))
     out = []
@@ -171,6 +266,11 @@ def derive():
              f"{len(closed)} closed statements; {len(stmts) - len(closed)} predicates.")
     L.append(f"- Theorems whose own proof is `sorry`: {', '.join('`' + short(x) + '`' for x in nsorry) or 'none'}.")
     L.append(f"- Terminal: `{short(TERMINAL)}` ({status(TERMINAL)}).")
+    n_route_mods = sum(1 for m in mods if mod_counts(m)[1])
+    L.append(f"- {len(doors)} theorems conclude the terminal (the doors). Their proofs use {len(on_route)} of the "
+             f"{len(thms)} theorems, in {n_route_mods} of the {len(mods)} modules. The other "
+             f"{len(mods) - n_route_mods} modules are proved and on no route: see the last section, "
+             "`INVENTORY.md` (modules by area) and `THEOREMS.md` (every theorem).")
     L.append("")
     L.append("Status is computed: **proved** = some theorem proves the statement with no hypothesis and reaches no "
              "`sorry`; **open: the sorry** = its only proof is a `sorry`; **from the sorry** = proved from the open "
@@ -187,6 +287,19 @@ def derive():
             extra = (" with " + ", ".join("`" + short(x) + "`" for x in w)) if w else ""
             steps.append(f"`{short(th)}`{extra} → `{short(d)}`")
         L.append(f"| `{short(n)}` | `{stmts[n]['module']}` | {status(n)} | {'; '.join(steps)} |")
+    L.append("")
+    L.append("## The doors")
+    L.append("")
+    L.append("Every theorem whose conclusion is the terminal, with the closed statements it assumes and the axioms "
+             "the kernel reports for it (`#print axioms`). A door with no hypothesis and `sorryAx` is the open "
+             "statement's own file.")
+    L.append("")
+    L.append("| door | module | assumes | axioms |")
+    L.append("|---|---|---|---|")
+    for t in sorted(doors, key=lambda t: (len(t["hyp_heads"]), t["name"])):
+        hy = ", ".join("`" + short(x) + "`" for x in sorted(set(t["hyp_heads"]) & closed)) or "—"
+        ax = ", ".join("`" + a + "`" for a in (t["axioms"] or [])) or "not read"
+        L.append(f"| `{short(t['name'])}` | `{t['module']}` | {hy} | {ax} |")
     L.append("")
     L.append("## The graph")
     L.append("")
@@ -310,25 +423,62 @@ def derive():
             L.append(f"- `{short(t['name'])}` (`{t['module']}`): {hy} ⟹ `{short(tgt)}`"
                      + (" (iff)" if t["iff"] else ""))
     L.append("")
-    L.append("## Modules listed in full")
+    L.append("## Proved, on no route to the terminal")
     L.append("")
-    L.append("Every theorem of these modules, with its conclusion as Lean prints it. They state identities and "
-             "inequalities, not routes: none has a statement above as hypothesis or conclusion.")
+    L.append("Modules none of whose theorems is used by a door. Each is proved (no `sorry`) and stands by itself: "
+             "an identity, an inequality, or a result about the lattice law that no theorem of this project yet "
+             "carries to the terminal. *End results* are its theorems that no other theorem of `YMGap/` uses. "
+             "Every theorem, with its conclusion, is in `THEOREMS.md`.")
     L.append("")
-    for m in LISTED_MODULES:
-        ts = [t for t in thms if t["module"] == m]
-        if not ts:
+    for key, title, ms in area_list:
+        off = [m for m in ms if mod_counts(m)[1] == 0 and m in by_module]
+        if not off:
             continue
-        L.append(f"### Every theorem of `{m}`")
+        on = len([m for m in ms if mod_counts(m)[1]])
+        L.append(f"### {title}")
         L.append("")
-        L.append("| theorem | hypotheses | conclusion |")
-        L.append("|---|---|---|")
-        for t in ts:
-            c = re.sub(r"\s+", " ", t["concl"]).replace("|", "¦")
-            c = c if len(c) <= 230 else c[:227] + "…"
-            L.append(f"| `{short(t['name'])}` | {len(t['hyps'])} | `{c}` |")
+        if on:
+            L.append(f"{on} other module{'s' if on != 1 else ''} of this area {'are' if on != 1 else 'is'} on a route.")
+            L.append("")
+        L.append("| module | what it is | theorems | end results | builds on |")
+        L.append("|---|---|---|---|---|")
+        for m in off:
+            n, _, ends = mod_counts(m)
+            on_what = ", ".join("`" + i[len("YMGap."):] + "`" for i in info[m]["ours"]) or \
+                ", ".join("`" + i + "`" for i in info[m]["theirs"]) or "Mathlib"
+            L.append(f"| `{m[len('YMGap.'):]}` | {info[m]['title'].replace('|', '¦')} | {n} | {ends} | {on_what} |")
         L.append("")
     (DAG / "ROUTES.md").write_text("\n".join(L) + "\n")
+
+    # ---------------------------------------------------------------- THEOREMS.md
+    Th = ["# THEOREMS — every theorem of ym_gap, by area and module", "",
+          f"Generated by `scripts/graph.py` on {today}. Do not edit; regenerate.", "",
+          f"{len(thms)} theorems. The conclusion is as Lean prints it, cut at 230 characters. *hyps* counts the "
+          "explicit hypotheses. *use*: **route** = a door's proof uses it; **end** = no theorem of `YMGap/` uses "
+          "it (an end result); blank = used inside the project, by no door.", ""]
+    for key, title, ms in area_list:
+        Th.append(f"## {title}")
+        Th.append("")
+        for m in ms:
+            ts = by_module.get(m, [])
+            n, r, ends = mod_counts(m)
+            Th.append(f"### `{m}` — {info[m]['title']}")
+            Th.append("")
+            Th.append(f"{n} theorems, {r} on a route, {ends} end results.")
+            Th.append("")
+            if not ts:
+                continue
+            Th.append("| theorem | hyps | use | conclusion |")
+            Th.append("|---|---|---|---|")
+            for t in ts:
+                c = re.sub(r"\s+", " ", t["concl"]).replace("|", "¦")
+                c = c if len(c) <= 230 else c[:227] + "…"
+                use = "route" if t["name"] in on_route else ("end" if users[t["name"]] == 0 else "")
+                if t["sorry"]:
+                    use = "**sorry**"
+                Th.append(f"| `{short(t['name'])}` | {len(t['hyps'])} | {use} | `{c}` |")
+            Th.append("")
+    (DAG / "THEOREMS.md").write_text("\n".join(Th) + "\n")
 
     # ---------------------------------------------------------------- INVENTORY.md
     by_mod = collections.defaultdict(lambda: {"thm": 0, "sorry": 0, "closed": 0, "pred": 0})
@@ -339,11 +489,41 @@ def derive():
         by_mod[s["module"]]["closed" if s["arity"] == 0 else "pred"] += 1
     I = ["# INVENTORY — the modules of ym_gap", "",
          f"Generated by `scripts/graph.py` on {today}. Do not edit; regenerate.", "",
-         "| module | theorems | closed statements | predicates | `sorry` |", "|---|---|---|---|---|"]
-    for m in sorted(by_mod):
-        b = by_mod[m]
-        I.append(f"| `{m}` | {b['thm']} | {b['closed']} | {b['pred']} | {b['sorry']} |")
+         f"{len(mods)} modules in `YMGap/`, {sum(info[m]['lines'] for m in mods)} lines, {len(thms)} theorems, "
+         f"{sum(1 for t in thms if t['sorry'])} `sorry`. Areas are assigned in `scripts/graph.py` (`AREAS`); "
+         "everything else on this page is read from the compiled project and the source text.", "",
+         "*on a route* = theorems a door's proof uses; *end results* = theorems no other theorem of `YMGap/` uses "
+         "and no door uses; *statements* = closed statements + predicates defined in the module; *builds on* = "
+         "the modules it imports (`YMGap/` first; otherwise the submission's or the vendored files; otherwise "
+         "Mathlib alone).", "",
+         "## Checks", ""]
+    outside = [m for m in mods if m not in root_imports]
+    I.append("- Not imported by the root `YMGap.lean` (outside the default target): "
+             + (", ".join("`" + m + "`" for m in outside) or "none") + ".")
+    I.append("- With a `sorry`: " + (", ".join("`" + m + "`" for m in mods if by_mod[m]["sorry"]) or "none") + ".")
+    I.append("- No area in `scripts/graph.py`: " + (", ".join("`" + m + "`" for m in unfiled) or "none") + ".")
+    I.append("- Named in `AREAS` with no file: " + (", ".join("`" + g + "`" for g in ghosts) or "none") + ".")
+    I.append("- In `YMGap/` and absent from the last Lean reading (not compiled): "
+             + (", ".join("`" + m + "`" for m in not_compiled) or "none") + ".")
     I.append("")
+    for key, title, ms in area_list:
+        tot = [mod_counts(m) for m in ms]
+        I.append(f"## {title}")
+        I.append("")
+        I.append(f"{len(ms)} modules, {sum(t[0] for t in tot)} theorems, {sum(t[1] for t in tot)} on a route.")
+        I.append("")
+        I.append("| module | what it is | lines | theorems | on a route | end results | statements | builds on |")
+        I.append("|---|---|---|---|---|---|---|---|")
+        for m in ms:
+            n, r, ends = mod_counts(m)
+            b = by_mod[m]
+            on_what = ", ".join("`" + i[len("YMGap."):] + "`" for i in info[m]["ours"]) or \
+                ", ".join("`" + i + "`" for i in info[m]["theirs"]) or "Mathlib"
+            stm = f"{b['closed']} + {b['pred']}" if b["closed"] or b["pred"] else "—"
+            sor = " (**sorry**)" if b["sorry"] else ""
+            I.append(f"| `{m[len('YMGap.'):]}`{sor} | {info[m]['title'].replace('|', '¦')} | {info[m]['lines']} | "
+                     f"{n} | {r or '—'} | {ends} | {stm} | {on_what} |")
+        I.append("")
     I.append("## Predicates (statements with parameters)")
     I.append("")
     I.append("| predicate | module | arity | what it says |")

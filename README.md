@@ -53,8 +53,8 @@ A new module gets, in the commit that adds it: its `import` in `YMGap.lean`, its
 
 ## Layout, file by file (written by hand; kept as the record)
 
-The generated table is `dag/INVENTORY.md`. This one was written as the files were added and stops at
-`EigenRatio.lean`; thirteen modules have no row here (`ChargeConjugation`, `HagedornGibbsBias`, `LinkHolonomy`,
+The generated table is `dag/INVENTORY.md`. This one is written as the files are added; thirteen
+modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`, `LinkHolonomy`,
 `NormTwo`, `PlaquetteCell`, `PolyakovClasses`, `RectangleSpans`, `SliceDoubling`, `SliceGap`, `TwoPlaces`,
 `WilsonSelection`, `WindingCopies`, `ZeroMomentumGap`).
 

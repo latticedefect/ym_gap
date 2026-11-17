@@ -1,0 +1,26 @@
+# CLAUDE.md — ym_gap
+
+Facts only, in the manner of the repository's own `CLAUDE.md`. Written 2026-11-17.
+
+- **What this is.** Additions to the OpenAI Yang–Mills Lean (submission of 2026-10-28), aiming at their existence
+  statement with a mass gap: `YangMills.JointExistenceWithGap` (`YMGap/MassGap.lean`). One `sorry`:
+  `YangMills.wordLossContraction` in `YMGap/Challenge.lean`, outside the default target.
+- **Read first.** `docs/OPENAI_SUBMISSION.md` (what their Lean proves and what is open), `dag/ROUTES.md` (the
+  routes, the doors, computed status), `dag/INVENTORY.md` (every module by area), `PLAN.md`.
+- **Pin.** Lean 4.32.0, Mathlib `81a5d25` (theirs). Not rh-lean's pin (4.33.1); a file from rh-lean is adapted and
+  its changes recorded in a `.pin.diff`.
+- **Not ours, never edited.** `YM/`, the eleven top-level files of the submission, `OAI/`, `Definitions/`: byte for
+  byte, hashes in `SPEC.sha256` and `OAI.sha256`. `shasum -a 256 -c SPEC.sha256 | grep -v ': OK$'` prints nothing.
+- **Checking Lean.** One module at a time: `lake env lean YMGap/<M>.lean`; to let later files import it,
+  `lake env lean -o .lake/build/lib/lean/YMGap/<M>.olean YMGap/<M>.lean`. The Lean MCP (`lean-lsp`) gives
+  diagnostics and goals. A whole `lake build YMGap` compiles their 9,467 modules first (about two and a half hours,
+  41 GB): only on Tom's ask.
+- **The graph is generated.** `python3 scripts/graph.py` reads the compiled project and writes `dag/`; no status is
+  typed by hand. `dag/THEIR_LIBRARY.md` comes from `python3 scripts/their_library.py`.
+- **A new module** gets, in the commit that adds it: its `import` in `YMGap.lean`, its area in `scripts/graph.py`
+  (`AREAS`), a regenerated `dag/`. `dag/INVENTORY.md` §Checks lists what is missing.
+- **Where prose goes.** Results in prose: the sections of `README.md`. The session log: the lettered entries of
+  `thesis_final/agents.md`. Experiments: `scratch_<name>/` in this folder, with the script and its receipts.
+- **Git.** This checkout is sparse; `git stash`, `git reset --hard` and `git checkout` of paths re-apply the sparse
+  patterns and have removed `ym_gap/` from disk before. Compare with `git show` and `git diff`.
+- **Not used anywhere.** `RHClose/` is in no library of `lakefile.toml` and no module imports it.

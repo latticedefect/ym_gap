@@ -110,6 +110,29 @@ These are restatements of the open gap inequality at particular values of `κ`, 
 `flip_is_level` is not a `Swap` of `YMGap/KreinPencil.lean` (it reverses time and defines the inner product; a
 `Swap` is a linear operator commuting with the transfer step), so `PLAN.md` item G5 is not addressed here.
 
+**The partial flip and the flattening** (Tom, 2026-11-16, from the viewer `dag/viewer/geometry.html` of rh-lean:
+the flip slider at `1/3` and `2/3` "seems to give a torus"; the loop is "more circular at d = 32" than at `d = 8`).
+
+* `flipAt u r = r + u (2M − 2r)`: the flip, a fraction `u` of the way. `flipAt_zero`, `flipAt_one`, `flipAt_half`
+  (everything lands on `M`), **`flipAt_sub_mass`**: it is a copy of the loop scaled by `1 − 2u` about `M`.
+* **`flipAt_third`**, **`flipAt_two_thirds`**: for rung 3, one third of the way sends the equator of the ergosphere
+  `2M` to `r₊` and the centre to `r₋`; two thirds of the way sends them to `r₋` and `r₊`. The scale is `±1/3`.
+* `foldFlipAt`, **`foldFlipAt_ergo`**, `foldFlipAt_centre`: for the rung `D` the fraction is `1/D`.
+* `foldErgoP`, `foldErgoP_pole`, `foldErgoP_equator`, **`fold_flattening`**: the outer ergosurface of rung `D` reaches
+  `(D − 1)/2` at the poles and `D/2` at the equator; the ratio is `1 − 1/D`, so its flattening is `1/D`, the same
+  number. `flattening_values`: `1/8` and `1/32`. `spin_values`: `a²/M²` is `7/16` at `D = 8` and `31/256` at
+  `D = 32`. `touch_lower`: the touching angle `½ log (D − 1)` is smaller at `D = 8` than at `D = 32`.
+
+**The horizons as drawn** (the viewer's coordinates `ρ = √(r² + a²) sin θ`, `z = r cos θ`, in which the sphere of
+radius `r` is an ellipse with squared axis ratio `r²/(r² + a²)`; its code puts the imaginary part of `ρ` on its own
+axis, which is the quarter turn of the bridges at imaginary angles).
+
+* **`axisRatioSq_rPlus`**, **`axisRatioSq_rMinus`**: for rung 3 the outer horizon has squared axis ratio `2/3` and
+  the inner `1/3` (the two cosines squared of the magic angle of `SpinAxisTimeGeometry` in the thesis).
+* `fold_axisRatioSq_outer`, `fold_axisRatioSq_inner`: for the rung `D` they are `1 − 1/D` and `1/D`; they add to
+  one. `axisRatioSq_eq_share`: each is the horizon's share `r±/(r₊ + r₋)` of `2M`, the same `1/D` as the flip
+  fraction and the flattening.
+
 ## The same statements in rh-lean
 
 The rh-lean repository (latticedefect/rh-lean, Lean 4.33.1, read on 2026-11-16) has these, proved against its
@@ -631,6 +654,146 @@ theorem inv_le_spin_sq {q : ℝ} (hq : 1 ≤ q) : q⁻¹ ≤ foldASq (q + 1) / f
 /-- At `q = 2` the two constants are `½` and `8/9`. -/
 theorem constants_two : (2 : ℝ)⁻¹ = 1 / 2 ∧ foldASq (2 + 1) / foldMass (2 + 1) ^ 2 = 8 / 9 := by
   unfold foldASq foldMass
+  refine ⟨by norm_num, by norm_num⟩
+
+/-! ### The partial flip and the flattening -/
+
+/-- The flip, a fraction `u` of the way. -/
+def flipAt (u r : ℝ) : ℝ := r + u * (2 * mass - 2 * r)
+
+theorem flipAt_zero (r : ℝ) : flipAt 0 r = r := by
+  unfold flipAt
+  ring
+
+theorem flipAt_one (r : ℝ) : flipAt 1 r = flip r := by
+  unfold flipAt flip
+  ring
+
+/-- Halfway, everything is at `M`. -/
+theorem flipAt_half (r : ℝ) : flipAt (1 / 2) r = mass := by
+  unfold flipAt
+  ring
+
+/-- **The partial flip is a copy scaled by `1 − 2u` about `M`.** -/
+theorem flipAt_sub_mass (u r : ℝ) : flipAt u r - mass = (1 - 2 * u) * (r - mass) := by
+  unfold flipAt
+  ring
+
+/-- **One third of the way, the ergosphere's equator is on the outer horizon and the centre on the inner.** -/
+theorem flipAt_third : flipAt (1 / 3) ergo = rPlus ∧ flipAt (1 / 3) 0 = rMinus := by
+  unfold flipAt ergo mass rPlus rMinus
+  refine ⟨by norm_num, by norm_num⟩
+
+/-- **Two thirds of the way, they are exchanged.** -/
+theorem flipAt_two_thirds : flipAt (2 / 3) ergo = rMinus ∧ flipAt (2 / 3) 0 = rPlus := by
+  unfold flipAt ergo mass rPlus rMinus
+  refine ⟨by norm_num, by norm_num⟩
+
+/-- At one third and two thirds the loop is a copy of scale `1/3` and `−1/3` about `M`. -/
+theorem flipAt_third_scale (r : ℝ) :
+    flipAt (1 / 3) r - mass = 1 / 3 * (r - mass) ∧ flipAt (2 / 3) r - mass = -(1 / 3) * (r - mass) := by
+  refine ⟨?_, ?_⟩ <;> rw [flipAt_sub_mass] <;> ring
+
+/-- The partial flip of the fold rung `D`. -/
+def foldFlipAt (D u r : ℝ) : ℝ := r + u * (2 * foldMass D - 2 * r)
+
+theorem foldFlipAt_three (u r : ℝ) : foldFlipAt 3 u r = flipAt u r := by
+  unfold foldFlipAt flipAt foldMass mass
+  ring
+
+/-- **For the rung `D` the fraction is `1/D`**: there the equator of the ergosphere is on the outer horizon. -/
+theorem foldFlipAt_ergo {D : ℝ} (hD : D ≠ 0) : foldFlipAt D (1 / D) (2 * foldMass D) = (D - 1) / 2 := by
+  unfold foldFlipAt foldMass
+  field_simp
+  ring
+
+/-- And the centre is on the inner horizon. -/
+theorem foldFlipAt_centre {D : ℝ} (hD : D ≠ 0) : foldFlipAt D (1 / D) 0 = 1 / 2 := by
+  unfold foldFlipAt foldMass
+  field_simp
+  ring
+
+/-- The outer ergosurface of the fold rung `D`. -/
+def foldErgoP (D θ : ℝ) : ℝ := foldMass D + Real.sqrt (foldMass D ^ 2 - foldASq D * Real.cos θ ^ 2)
+
+/-- At the poles it is the outer horizon `(D − 1)/2`. -/
+theorem foldErgoP_pole {D : ℝ} (hD : 2 ≤ D) : foldErgoP D 0 = (D - 1) / 2 := by
+  unfold foldErgoP
+  rw [Real.cos_zero, show foldMass D ^ 2 - foldASq D * 1 ^ 2 = ((D - 2) / 4) ^ 2 by
+    unfold foldMass foldASq; ring, Real.sqrt_sq (by linarith)]
+  unfold foldMass
+  ring
+
+/-- At the equator it is `2M = D/2`. -/
+theorem foldErgoP_equator {D : ℝ} (hD : 0 ≤ D) : foldErgoP D (Real.pi / 2) = D / 2 := by
+  unfold foldErgoP
+  rw [Real.cos_pi_div_two, show foldMass D ^ 2 - foldASq D * (0 : ℝ) ^ 2 = foldMass D ^ 2 by ring,
+    Real.sqrt_sq (by unfold foldMass; linarith)]
+  unfold foldMass
+  ring
+
+/-- **The flattening of the outer ergosphere is `1/D`**: its pole-to-equator ratio is `1 − 1/D`. -/
+theorem fold_flattening {D : ℝ} (hD : 2 ≤ D) :
+    foldErgoP D 0 / foldErgoP D (Real.pi / 2) = 1 - 1 / D := by
+  have hD0 : D ≠ 0 := by linarith
+  rw [foldErgoP_pole hD, foldErgoP_equator (by linarith)]
+  field_simp
+
+/-- The flattening is `1/8` at `D = 8` and `1/32` at `D = 32`. -/
+theorem flattening_values :
+    foldErgoP 8 0 / foldErgoP 8 (Real.pi / 2) = 1 - 1 / 8 ∧
+      foldErgoP 32 0 / foldErgoP 32 (Real.pi / 2) = 1 - 1 / 32 :=
+  ⟨fold_flattening (by norm_num), fold_flattening (by norm_num)⟩
+
+/-- The square of the spin is `7/16` at `D = 8` and `31/256` at `D = 32`. -/
+theorem spin_values :
+    foldASq 8 / foldMass 8 ^ 2 = 7 / 16 ∧ foldASq 32 / foldMass 32 ^ 2 = 31 / 256 := by
+  unfold foldASq foldMass
+  refine ⟨by norm_num, by norm_num⟩
+
+/-- The touching angle `½ log (D − 1)` is smaller at `D = 8` than at `D = 32`. -/
+theorem touch_lower : Real.log (8 - 1) / 2 < Real.log (32 - 1) / 2 := by
+  have h : Real.log (8 - 1) < Real.log (32 - 1) := Real.log_lt_log (by norm_num) (by norm_num)
+  exact div_lt_div_of_pos_right h (by norm_num)
+
+/-! ### The horizons as drawn -/
+
+/-- For rung 3 the outer horizon, drawn as an ellipse, has squared axis ratio `2/3`. -/
+theorem axisRatioSq_rPlus : rPlus ^ 2 / (rPlus ^ 2 + aSq) = 2 / 3 := by
+  unfold rPlus aSq
+  norm_num
+
+/-- And the inner horizon `1/3`. -/
+theorem axisRatioSq_rMinus : rMinus ^ 2 / (rMinus ^ 2 + aSq) = 1 / 3 := by
+  unfold rMinus aSq
+  norm_num
+
+/-- For the rung `D` the outer horizon has squared axis ratio `1 − 1/D`. -/
+theorem fold_axisRatioSq_outer {D : ℝ} (hD : 1 < D) :
+    ((D - 1) / 2) ^ 2 / (((D - 1) / 2) ^ 2 + foldASq D) = 1 - 1 / D := by
+  have h1 : D - 1 ≠ 0 := by linarith
+  have h0 : D ≠ 0 := by linarith
+  unfold foldASq
+  have hden : ((D - 1) / 2) ^ 2 + (D - 1) / 4 = (D - 1) * D / 4 := by ring
+  rw [hden]
+  field_simp
+  norm_num
+
+/-- And the inner horizon `1/D`. -/
+theorem fold_axisRatioSq_inner {D : ℝ} (hD : 0 < D) :
+    ((1 : ℝ) / 2) ^ 2 / ((1 / 2) ^ 2 + foldASq D) = 1 / D := by
+  have h0 : D ≠ 0 := hD.ne'
+  unfold foldASq
+  have hden : ((1 : ℝ) / 2) ^ 2 + (D - 1) / 4 = D / 4 := by ring
+  rw [hden]
+  field_simp
+  norm_num
+
+/-- Each squared axis ratio is the horizon's share of `2M`. -/
+theorem axisRatioSq_eq_share :
+    rPlus ^ 2 / (rPlus ^ 2 + aSq) = rPlus / (2 * mass) ∧
+      rMinus ^ 2 / (rMinus ^ 2 + aSq) = rMinus / (2 * mass) := by
+  unfold rPlus rMinus aSq mass
   refine ⟨by norm_num, by norm_num⟩
 
 end YangMills.HorizonFlip

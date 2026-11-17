@@ -39,6 +39,23 @@ the copies into the trace keeps only the configurations it fixes, and those are 
   An even number of copies folds completely under the flip; an odd number leaves the middle copy alone. The only
   prime that folds and flips completely is `2`.
 
+## The same statements in rh-lean
+
+rh-lean (`intake/raw/plans_2026-11-16/modular_bootstrap/Winding.lean`, namespace `RH.Bootstrap.Winding`, read on
+2026-11-16) has the winding statements for the prime loops of its kernel. This file cannot import them; it proves
+the corresponding identities for the finite spectrum of a transfer step.
+
+| rh-lean | what it says there | here |
+|---|---|---|
+| `winding_mul` | `k` windings on rung `D` are one winding on rung `kD` | `winding_trace`: `k` copies with the cyclic swap are `Z (k n)` |
+| `winding_rung`, `loop_boltzmann` | the `k`-th winding of a prime's loop is `p^{−k/2} cos(kτ log p)`, weight `e^{−½ k log p}`: energy `k log p` at inverse temperature `½` | `weight`: `Π_j λ_{x j}ⁿ`, with `λ = e^{−E}` and `n` the time period |
+| `prime_not_winding` | a prime is not a `k`-th power for `k ≥ 2` | `prime_no_fold`: for prime `k` a configuration fixed by a nontrivial power of the swap is constant |
+| `kerrRung_winding`, `kerrRung_pow` | the rung of `p` at winding `k` is `p^k + 1` | (no counterpart; the dimension here is the number of copies) |
+
+The two are not the same statement: rh-lean winds a prime's loop and the winding multiplies the rung; here the
+winding multiplies the time period of a trace and is compared with copies of the theory. They share the identity
+`(x^n)^k = x^{kn}` and the role of primes as the windings with no shorter period.
+
 ## What is not here
 
 * The flipped trace for general `k` (`Z (2n)^{k/2}` for even `k`, `Z n · Z (2n)^{(k−1)/2}` for odd `k`).

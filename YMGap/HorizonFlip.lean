@@ -110,6 +110,33 @@ These are restatements of the open gap inequality at particular values of `κ`, 
 `flip_is_level` is not a `Swap` of `YMGap/KreinPencil.lean` (it reverses time and defines the inner product; a
 `Swap` is a linear operator commuting with the transfer step), so `PLAN.md` item G5 is not addressed here.
 
+## The same statements in rh-lean
+
+The rh-lean repository (latticedefect/rh-lean, Lean 4.33.1, read on 2026-11-16) has these, proved against its
+certificate kernel, in `intake/raw/`. This file cannot import them (a different pin, and they rest on rh-lean's
+sealed vendor modules); it restates what the Yang–Mills side needs and adds the statements about the transfer step.
+
+| rh-lean | what it says there | here |
+|---|---|---|
+| `RH.KerrComplexTime.rp`, `rm`, `rp_add_rm`, `rp_mul_rm` (`plans_2026-11-07/kerr_complex_time`) | the horizons of a Kerr hole `(M, a)`, their sum `2M` and product `a²` | `rPlus`, `rMinus`, `rPlus_add_rMinus`, `rPlus_mul_rMinus`, at `M = 3/4`, `a² = 1/2` |
+| `ergo_mirror`, `ergo_touch`, `foldKerr_touch`, `foldKerr_horizons` (same file) | the ergosurfaces are mirror images about `M`; they touch at the imaginary angle `½ log (r₊/r₋)`; for the fold rung it is `½ log (D − 1)` | `flip_ergoP`, `ergoP_pole`, `ergo_touch`, `fold_horizon` |
+| `Thermo47.ihara_photon`, `norm_eq_inv_sqrt_iff`, `photon_gap` (`plans_2026-10-31/thermo_47/Core.lean`) | `qu² − λu + 1` at `λ = q + 1` has roots `1` and `1/q`; `\|u\| = 1/√q` is `Re s = ½` under `u = q^{−s}`; the gap `(√q − 1)²` | `two_mul_horizon_factor`, `spin_sq` (the spin `a` is `1/√q`), `heckeFactor_sq` |
+| `theta_D3_2 … theta_D3_8` (`thermo_47/Packing.lean`) | the shells of `D₃` have `12, 6, 24, 12` points | `shell_counts` |
+| `RH.Bootstrap.StepThree.euler_two_flip`, `inv_poissonK_two_flip` (`plans_2026-11-16/modular_bootstrap`) | at `p = 2` the prime's term of the certificate kernel is `(r₊ − r)/(r₊ + r₋ − r)` for this hole: its denominator is the flip | `flip`, `add_flip` |
+| `kerr_flip_term`, `kerr_one_add_poisson`, `kerr_flipped_term_pos`, `kerr_poisson_twist` (same file) | the kernel's term at the flipped radius; the product at `θ` and `θ + π` is `(M² − a²)/(M² − a² cos² θ)` | `horizon_flip`, `gap_radius_sq` (the same `M² − a²`) |
+| `RH.HawkingPage.rung_count`, `rung_logDeriv`, `shifted_prime_weight_norm` (`plans_2026-11-16/hawking_page`) | the rung is the count `(D − 2)/4`, the half-gap of the horizons; on rung `D` the primes come in two copies, the second on the line `Re w = (D − 1)/2` | `foldHorizon_factor` (horizons `½` and `(D − 1)/2`), `horizon_eq_squares` |
+| `twist_dual_rung` (same file) | the twist `y ↦ −y` exchanges the two horizons | `flip_rPlus`, `inv_rPlus` |
+
+Two conventions differ. The **rung**: here the fold rung is `D = q + 1` (`M = D/4`, `a² = (D − 1)/4`); in rh-lean's
+`Winding.lean`, `D` is the dimension of the line `Re w = D/4` and the rung of a prime is
+`kerrRung p D = 1 + p^{D/2}`, so the `D` of this file is `kerrRung p 2`. The **temperature**: rh-lean's
+`loop_boltzmann` puts the prime loops at inverse temperature `½` with energy `k log p`; in this file the radius is
+an eigenvalue of the transfer step, `r = q^{−s}` with the spin at `s = ½`.
+
+What rh-lean does not have and this file does: the gap inequality of the transfer step as the horizon function
+(`gapAbove_half_iff_horizon`, `gapAbove_iff_foldHorizon`, `gapAbove_of_heckeStep`), the flip as the submission's
+reflection through a link (`flip_is_level`), and the reversed Wilson loop (`loopTr_rev`).
+
 ## What is not here
 
 * The complex statement that the ergosurfaces coincide at `θ = i y` (it is `ergo_touch` in the rh-lean intake,

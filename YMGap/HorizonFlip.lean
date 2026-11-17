@@ -133,6 +133,53 @@ axis, which is the quarter turn of the bridges at imaginary angles).
   one. `axisRatioSq_eq_share`: each is the horizon's share `r±/(r₊ + r₋)` of `2M`, the same `1/D` as the flip
   fraction and the flattening.
 
+**Real and complex horizons: the electron, the muon and the tau** (Tom, 2026-11-16: "that's why tau and the
+third generation of particles are so unstable, the horizon reaches real"). The thesis records the identity as
+`insight:tree-parameter-is-a-horizon-radius` (Chapter 11 §11.2, addendum of 2026-11-16; Chapter 5 §5.5.5 items
+(xxiii), (xxvi)): the Hecke factor `1 − λt + 2t²` is the horizon equation of the black hole in AdS₅ at temperature
+`2πRT = λ`; the matter modes and the electron anchor (`λ = 1`) have `λ < 2√2` and complex horizons of modulus
+`1/√2`; the photon (`λ = 3`) is the Hawking–Page point with horizons `R` and `R/2`; the muon and the tau are black
+holes of horizon radius `103.38 R` and `1738.61 R`. There the tier is *identification*, and the orientation (hot or
+cold) against the fugacity reading of item (viii) is recorded as open.
+
+* `pencilTwo λ t = 1 − λt + 2t²`; `pencilTwo_three`: at the photon it is twice `horizon`.
+* **`real_horizon_iff`**: a real horizon exists exactly when `λ² ≥ 8`.
+* `pencilTwo_factor`: at `λ = 2ρ + 1/ρ` the horizons are `ρ` and `1/(2ρ)`.
+* **`electron_no_real_horizon`**, **`complex_horizon`**, `electron_complex_horizon`: at `λ = 1` there is none; for
+  `λ² < 8` the two complex horizons `(λ ± i√(8 − λ²))/4` have squared modulus `½ = a²`: they lie on the circle of
+  the spin.
+* **`muon_horizons`**, **`tau_horizons`**, `lepton_masses`: at `ρ = 103.38` and `1738.61` the horizons are real,
+  with small partners `1/(2ρ)`, and `λ = 2ρ + 1/ρ` is between `206.76` and `206.78`, and between `3477.2` and
+  `3477.3`: the masses in electron masses.
+
+That a real horizon makes the particle unstable is not a statement of this file or of the thesis passage; the
+passage says the muon and the tau are black holes above the Hawking–Page point.
+
+**The swap in the middle, the golden rung and the quartic** (Tom, 2026-11-16: "the root midpoint identity";
+"keep the swap in the middle … increase the D rung and the ellipse will get more circular, but it's when the
+quartic and the hexagonal cancel out exactly"; "it's the shells: the inner is cubic and the outer is hexagon but
+they swap, they change at that midpoint").
+
+* `normInner D = 1/D`, `normOuter D = 1 − 1/D`: the horizons of rung `D` in units of `2M`, where the flip is
+  `x ↦ 1 − x`. `norm_sum`, `norm_midpoint`, `norm_flip`: they add to one, their midpoint is `½`, the flip exchanges
+  them.
+* **`golden_rung`**: both are roots of `x² − x − 1` exactly when `D² + D − 1 = 0`. `root_midpoint`: the roots of
+  `x² − x − 1` add to one, midpoint `½`. So the golden pair is the pair of horizons of the rung `D = 1/φ`.
+* `quartic_factor`: `t⁴ − 3t² + 1 = (t² + t − 1)(t² − t − 1)` (the thesis's `A₄` walk determinant).
+  **`jitterbug_quartic`**: the degree-four moment of a jitterbug vertex `(1, t, 0)` on the unit sphere is
+  `(2/5)(t² + t − 1)(t² − t − 1)/(1 + t²)²` (Chapter 4 §4.3.2: `24/5` times it for the twelve vertices): the
+  quartic cancels exactly at the golden rung and its inverse.
+* `quartic v = 5(x⁴ + y⁴ + z⁴) − 3|v|⁴`, `shellQuartic N`; **`shell_quartic_sums`**: over the four shells of the
+  face-centred cubic lattice the sums are `−24, 192, −432, −384`, that is `−6, +12, −12, −6` in units of `|v|⁴/5`.
+  The cubic shell (the `6`) is positive and the shells with the hexagonal layers (the two `12`s and the `24`) are
+  negative.
+* **`cubic_hexagonal_cancel`**: the two shells of `12` and the cubic shell of `6` cancel exactly,
+  `−6 + 12 − 6 = 0`. They are the two shells the flip puts on the same twelve points of the inner horizon, and the
+  shell it puts inside them. `cubic_cancel_twentyfour`: the `6` and the `24` cancel as well.
+* `flipAt_reverses`, **`shells_swap`**: past the midpoint `u = ½` the partial flip reverses the order of the radii:
+  before the flip the shell of `12` is inside the cubic shell (`1 < √2`), after it the cubic shell is inside
+  (`flip √2 < flip 1`), and at `u = ½` both are at `M`.
+
 ## The same statements in rh-lean
 
 The rh-lean repository (latticedefect/rh-lean, Lean 4.33.1, read on 2026-11-16) has these, proved against its
@@ -795,5 +842,195 @@ theorem axisRatioSq_eq_share :
       rMinus ^ 2 / (rMinus ^ 2 + aSq) = rMinus / (2 * mass) := by
   unfold rPlus rMinus aSq mass
   refine ⟨by norm_num, by norm_num⟩
+
+/-! ### Real and complex horizons: the electron, the muon and the tau -/
+
+/-- The horizon equation at temperature `λ`: the Hecke factor at `2`. -/
+def pencilTwo (lam t : ℝ) : ℝ := 1 - lam * t + 2 * t ^ 2
+
+/-- At the photon, `λ = 3`, it is twice the horizon function of the rung-3 hole. -/
+theorem pencilTwo_three (t : ℝ) : pencilTwo 3 t = 2 * horizon t := by
+  unfold pencilTwo horizon mass aSq
+  ring
+
+/-- **A real horizon exists exactly when `λ² ≥ 8`**, that is `λ ≥ 2√2` for positive `λ`. -/
+theorem real_horizon_iff (lam : ℝ) : (∃ t : ℝ, pencilTwo lam t = 0) ↔ 8 ≤ lam ^ 2 := by
+  constructor
+  · rintro ⟨t, ht⟩
+    unfold pencilTwo at ht
+    nlinarith [sq_nonneg (4 * t - lam)]
+  · intro h
+    have hs := Real.sq_sqrt (show 0 ≤ lam ^ 2 - 8 by linarith)
+    refine ⟨(lam + Real.sqrt (lam ^ 2 - 8)) / 4, ?_⟩
+    unfold pencilTwo
+    linear_combination (1 / 8 : ℝ) * hs
+
+/-- At `λ = 2ρ + 1/ρ` the horizons are the large black hole `ρ` and the small one `1/(2ρ)`. -/
+theorem pencilTwo_factor {ρ : ℝ} (hρ : ρ ≠ 0) (t : ℝ) :
+    pencilTwo (2 * ρ + 1 / ρ) t = 2 * (t - ρ) * (t - 1 / (2 * ρ)) := by
+  unfold pencilTwo
+  field_simp
+  ring
+
+/-- **The electron anchor, `λ = 1`, has no real horizon.** -/
+theorem electron_no_real_horizon : ¬ ∃ t : ℝ, pencilTwo 1 t = 0 := by
+  rw [real_horizon_iff]
+  norm_num
+
+/-- **Below `λ² = 8` the horizons are complex and lie on the circle of the spin**: `(λ + i√(8 − λ²))/4` is a root,
+of squared modulus `½ = a²`. -/
+theorem complex_horizon {lam : ℝ} (h : lam ^ 2 < 8) :
+    (1 : ℂ) - lam * (⟨lam / 4, Real.sqrt (8 - lam ^ 2) / 4⟩ : ℂ) +
+        2 * (⟨lam / 4, Real.sqrt (8 - lam ^ 2) / 4⟩ : ℂ) ^ 2 = 0 ∧
+      Complex.normSq (⟨lam / 4, Real.sqrt (8 - lam ^ 2) / 4⟩ : ℂ) = aSq := by
+  have hs := Real.mul_self_sqrt (show 0 ≤ 8 - lam ^ 2 by linarith)
+  have hz : ∀ z : ℂ, z ^ 2 = z * z := fun z => sq z
+  constructor
+  · rw [hz]
+    apply Complex.ext
+    · simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.one_re, Complex.ofReal_re,
+        Complex.ofReal_im, Complex.re_ofNat, Complex.im_ofNat, Complex.zero_re]
+      linear_combination (-1 / 8 : ℝ) * hs
+    · simp only [Complex.add_im, Complex.sub_im, Complex.mul_im, Complex.mul_re, Complex.one_im,
+        Complex.ofReal_re, Complex.ofReal_im, Complex.re_ofNat, Complex.im_ofNat, Complex.zero_im]
+      ring
+  · rw [Complex.normSq_mk]
+    unfold aSq
+    linear_combination (1 / 16 : ℝ) * hs
+
+/-- The electron's complex horizon `(1 + i√7)/4` is on the circle of the spin. -/
+theorem electron_complex_horizon :
+    Complex.normSq (⟨(1 : ℝ) / 4, Real.sqrt (8 - (1 : ℝ) ^ 2) / 4⟩ : ℂ) = aSq :=
+  (complex_horizon (lam := 1) (by norm_num)).2
+
+/-- **The muon has real horizons**: the large black hole `103.38` and its small partner. -/
+theorem muon_horizons :
+    pencilTwo (2 * 103.38 + 1 / 103.38) 103.38 = 0 ∧
+      pencilTwo (2 * 103.38 + 1 / 103.38) (1 / (2 * 103.38)) = 0 := by
+  refine ⟨?_, ?_⟩ <;> rw [pencilTwo_factor (by norm_num)] <;> ring
+
+/-- **The tau has real horizons**: the large black hole `1738.61` and its small partner. -/
+theorem tau_horizons :
+    pencilTwo (2 * 1738.61 + 1 / 1738.61) 1738.61 = 0 ∧
+      pencilTwo (2 * 1738.61 + 1 / 1738.61) (1 / (2 * 1738.61)) = 0 := by
+  refine ⟨?_, ?_⟩ <;> rw [pencilTwo_factor (by norm_num)] <;> ring
+
+/-- Their temperatures `λ = 2ρ + 1/ρ` are the masses in electron masses, `206.77` and `3477.2`. -/
+theorem lepton_masses :
+    ((206.76 : ℝ) < 2 * 103.38 + 1 / 103.38 ∧ (2 * 103.38 + 1 / 103.38 : ℝ) < 206.78) ∧
+      ((3477.2 : ℝ) < 2 * 1738.61 + 1 / 1738.61 ∧ (2 * 1738.61 + 1 / 1738.61 : ℝ) < 3477.3) := by
+  refine ⟨⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩⟩
+
+/-! ### The swap in the middle and the golden rung -/
+
+/-- The inner horizon of rung `D` in units of `2M`. -/
+def normInner (D : ℝ) : ℝ := 1 / D
+
+/-- The outer horizon of rung `D` in units of `2M`. -/
+def normOuter (D : ℝ) : ℝ := 1 - 1 / D
+
+theorem norm_sum (D : ℝ) : normInner D + normOuter D = 1 := by
+  unfold normInner normOuter
+  ring
+
+/-- The swap is in the middle for every rung. -/
+theorem norm_midpoint (D : ℝ) : (normInner D + normOuter D) / 2 = 1 / 2 := by
+  rw [norm_sum]
+
+/-- In these units the flip is `x ↦ 1 − x`. -/
+theorem norm_flip (D : ℝ) : 1 - normInner D = normOuter D ∧ 1 - normOuter D = normInner D := by
+  unfold normInner normOuter
+  refine ⟨rfl, by ring⟩
+
+/-- They are the horizons of `foldHorizon` divided by `2M = D/2`. -/
+theorem norm_eq_fold {D : ℝ} (hD : D ≠ 0) :
+    normInner D = (1 / 2) / (2 * foldMass D) ∧ normOuter D = ((D - 1) / 2) / (2 * foldMass D) := by
+  unfold normInner normOuter foldMass
+  refine ⟨?_, ?_⟩ <;> field_simp <;> ring
+
+/-- **The golden rung**: the two horizons are roots of `x² − x − 1` exactly when `D² + D − 1 = 0`. -/
+theorem golden_rung {D : ℝ} (hD : D ≠ 0) :
+    (normInner D ^ 2 - normInner D - 1 = 0 ↔ D ^ 2 + D - 1 = 0) ∧
+      (normOuter D ^ 2 - normOuter D - 1 = 0 ↔ D ^ 2 + D - 1 = 0) := by
+  have hD2 : D ^ 2 ≠ 0 := pow_ne_zero 2 hD
+  have key : (1 / D) ^ 2 - 1 / D - 1 = -(D ^ 2 + D - 1) / D ^ 2 := by
+    field_simp
+    ring
+  have key2 : (1 - 1 / D) ^ 2 - (1 - 1 / D) - 1 = -(D ^ 2 + D - 1) / D ^ 2 := by
+    field_simp
+    ring
+  unfold normInner normOuter
+  rw [key, key2, div_eq_zero_iff, neg_eq_zero]
+  simp [hD]
+
+/-- **The root midpoint identity**: the roots of `x² − x − 1` add to one, so their midpoint is `½`. -/
+theorem root_midpoint :
+    Real.goldenRatio + Real.goldenConj = 1 ∧ (Real.goldenRatio + Real.goldenConj) / 2 = 1 / 2 := by
+  have h : Real.goldenRatio + Real.goldenConj = 1 := by
+    unfold Real.goldenRatio Real.goldenConj
+    ring
+  exact ⟨h, by rw [h]⟩
+
+/-- The quartic `t⁴ − 3t² + 1` is the product of the two golden quadratics. -/
+theorem quartic_factor (t : ℝ) : t ^ 4 - 3 * t ^ 2 + 1 = (t ^ 2 + t - 1) * (t ^ 2 - t - 1) := by
+  ring
+
+/-- **The degree-four moment of a jitterbug vertex** `(1, t, 0)`, on the unit sphere: it vanishes exactly on the
+golden quadratics. -/
+theorem jitterbug_quartic (t : ℝ) :
+    (1 + t ^ 4) / (1 + t ^ 2) ^ 2 - 3 / 5 =
+      2 / 5 * ((t ^ 2 + t - 1) * (t ^ 2 - t - 1)) / (1 + t ^ 2) ^ 2 := by
+  have h : (1 + t ^ 2) ^ 2 ≠ 0 := by positivity
+  field_simp
+  ring
+
+/-! ### The shells: the cubic one against the hexagonal ones -/
+
+/-- The cubic harmonic of degree four, `5(x⁴ + y⁴ + z⁴) − 3|v|⁴`. -/
+def quartic (v : ℤ × ℤ × ℤ) : ℤ :=
+  5 * (v.1 ^ 4 + v.2.1 ^ 4 + v.2.2 ^ 4) - 3 * (v.1 ^ 2 + v.2.1 ^ 2 + v.2.2 ^ 2) ^ 2
+
+/-- Its sum over the shell of norm `N`. -/
+def shellQuartic (N : ℤ) : ℤ := ((shell N).map quartic).sum
+
+set_option maxRecDepth 100000 in
+/-- **The quartic moments of the four shells**: `−24, 192, −432, −384`. In units of `|v|⁴ = N²` they are
+`−6, +12, −12, −6`: the cubic shell positive, the others negative. -/
+theorem shell_quartic_sums :
+    shellQuartic 2 = -24 ∧ shellQuartic 4 = 192 ∧ shellQuartic 6 = -432 ∧ shellQuartic 8 = -384 := by
+  decide
+
+/-- **The cubic shell and the two hexagonal shells cancel exactly**: on the unit sphere the degree-four moments of
+the shells of `12`, `6` and `12` add to zero. -/
+theorem cubic_hexagonal_cancel :
+    (shellQuartic 2 : ℚ) / 2 ^ 2 + (shellQuartic 4 : ℚ) / 4 ^ 2 + (shellQuartic 8 : ℚ) / 8 ^ 2 = 0 := by
+  obtain ⟨h2, h4, -, h8⟩ := shell_quartic_sums
+  rw [h2, h4, h8]
+  norm_num
+
+/-- The cubic shell and the shell of `24` cancel as well. -/
+theorem cubic_cancel_twentyfour :
+    (shellQuartic 4 : ℚ) / 4 ^ 2 + (shellQuartic 6 : ℚ) / 6 ^ 2 = 0 := by
+  obtain ⟨-, h4, h6, -⟩ := shell_quartic_sums
+  rw [h4, h6]
+  norm_num
+
+/-- Past the midpoint the partial flip reverses the order of the radii. -/
+theorem flipAt_reverses {u : ℝ} (hu : 1 / 2 < u) {r r' : ℝ} (h : r < r') : flipAt u r' < flipAt u r := by
+  have e : flipAt u r' - flipAt u r = (1 - 2 * u) * (r' - r) := by
+    unfold flipAt
+    ring
+  nlinarith
+
+/-- **The two shells swap at the midpoint.** Before the flip the shell of `12` (radius `1`) is inside the cubic
+shell (radius `√2`); at `u = ½` both are at `M`; after the flip the cubic shell is inside. -/
+theorem shells_swap :
+    (1 : ℝ) < Real.sqrt 2 ∧ flipAt (1 / 2) 1 = flipAt (1 / 2) (Real.sqrt 2) ∧ flip (Real.sqrt 2) < flip 1 := by
+  have h : (1 : ℝ) < Real.sqrt 2 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  refine ⟨h, by rw [flipAt_half, flipAt_half], ?_⟩
+  unfold flip
+  linarith
 
 end YangMills.HorizonFlip

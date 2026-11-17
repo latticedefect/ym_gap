@@ -56,8 +56,9 @@ AREAS = [
      "SliceGaussLaw SliceGap SliceDoubling LatticeLetter PlaquetteLetter UnitaryCommutant SpecialUnitary "
      "PlaquetteDecay LetterCoupling LetterFlip TensorContraction KineticDoeblin SliceTensor KineticSlice "
      "FirstEigenvalue EigenRatio PositiveEigenfunction FiniteVolumeGap RepLetter ChargeConjugation PlaquetteCell"),
-    ("trace", "The trace route: doubling, concentration, the holonomy trace",
-     "TraceDoubling TraceConcentration HolonomyTrace WindingCopies"),
+    ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
+     "TraceDoubling TraceConcentration HolonomyTrace WindingCopies TraceFamily TraceCountable "
+     "TraceDoublingFour EvenOddTrace"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
      "HalfBlock HalfBlockKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces"),

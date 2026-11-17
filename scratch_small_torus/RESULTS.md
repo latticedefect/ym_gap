@@ -105,3 +105,80 @@ is not the Haar letter: the open statement of the route (contraction off the vac
 * Larger tori: 5×5 (sector dimension 2²⁴) and 2×2×3 (2²²) are coded (`sage small_torus_transfer_2026_11_16.sage big`)
   but not run (about an hour of CPU).
 * Anisotropic couplings beyond the 2×2 check.
+
+# The doubling defect on the same tori (2026-11-17)
+
+Laboratory step of `PLAN.md`, "The attack", order item 2 (Tom: "and go"). Question, registered in the script before
+the run: the trace route reduces the gap to the doubling defect being below a threshold at one box (T8); how large is
+the three-direction defect at the smallest box, `Δ₃(2) = 8 log Z(2,2,2) − log Z(4,4,4)`, on these exact tori, against
+the two-direction yardstick `2⁻¹⁰` of `TraceDoubling.lean`?
+
+Receipt: `doubling_defect_2026_11_17.sage`; outputs `_out/doubling_defect_z2.txt`, `.json`. `Z = linkZ^(#links·n) ·
+S(slice, n)` with `S = Σ_flux Tr T_eⁿ`; the power of `linkZ` cancels in `Δ₃`.
+
+Checks. (B) traces from batched columns against dense spectra on 3×3: agree to `8.6·10⁻¹⁶`. (C) cycle bases: pass.
+(A) the formula for `Z` against a brute-force sum over the `2²⁴` fields of the 2×2×2 torus: **failed in the first
+run, through an error in the check itself** (Sage reads `^` as a power, so the plaquette masks were all zero and the
+brute-force mean was 1; first output kept as `_out/doubling_defect_z2_run1_checkA_bug.txt`). With `^^` the check
+passes to all twelve printed digits at β = 0.25 and 0.5 (`_out/doubling_defect_z2_checkA.txt`). The table code was
+not changed; the full script was rerun for a receipt with all checks in one file.
+
+## What it shows
+
+| β | `Δ₃(2)` | below `2⁻¹⁰ = 9.77·10⁻⁴` | `r₀` (4×4, no flux) | box side 2 in no-flux correlation lengths |
+|---|---|---|---|---|
+| 0.05 | `2.99·10⁻⁴` | yes | `6.2·10⁻⁶` | 24.0 |
+| 0.10 | `4.74·10⁻³` | no | `9.8·10⁻⁵` | 18.5 |
+| 0.15 | `2.38·10⁻²` | no | `4.8·10⁻⁴` | 15.3 |
+| 0.20 | `7.46·10⁻²` | no | `1.5·10⁻³` | 13.0 |
+| 0.25 | `0.183` | no | `3.5·10⁻³` | 11.3 |
+| 0.30 | `0.385` | no | `7.0·10⁻³` | 9.9 |
+| 0.40 | `1.32` | no | `2.1·10⁻²` | 7.7 |
+| 0.50 | `3.49` | no | `5.3·10⁻²` | 5.9 |
+| 0.76 | `9.91` | no | `0.30` | 2.4 |
+| 1.00 | `9.75` | no | `5.8·10⁻²` | 5.7 |
+
+**1. At the smallest box the input is not met at any coupling of the table.** `Δ₃(2) ≤ 2⁻¹⁰` at β = 0.05 and not
+from β = 0.10 on. But `2⁻¹⁰` is the two-direction number. The three-direction threshold was proved after the run was
+registered (`YMGap/TraceDoublingFour.lean`, `θ_d = 4^{−(d+3)}`): `2⁻¹² = 2.44·10⁻⁴`, and `Δ₃(2) = 2.99·10⁻⁴` at
+β = 0.05 is above it. The thresholds are sufficient ones; nothing says they are sharp.
+
+**2. The no-flux correlation length is the wrong yardstick here.** At β = 0.10 the box is 18.5 no-flux correlation
+lengths wide and the defect is still five times the yardstick, against 9.4 (two dimensions) and 12.4 (four) for the
+scalar calibrations of Chapter 14 §14.4. *[reading, not tested]* The defect at period 2 is carried by the flux
+sectors, whose top ratio is `ℓ^{period} = tanh(β)²` (0.0099 at β = 0.1), far above `r₀ ≈ 10⁻⁴`: the states "with flux
+round a period, which a scalar does not have" of the Chapter 14 addendum. A no-flux-only defect was not computed.
+
+**3. The time defects square, as proved, on the confined side.** `p(n) = 2 log S(n) − log S(2n)`:
+
+| β | 2×2: `p(1)`, `p(2)`, `p(4)` | 3×3: `p(1)`, `p(2)`, `p(4)` | 4×4: `p(1)`, `p(2)` |
+|---|---|---|---|
+| 0.10 | `8.2·10⁻²`, `7.9·10⁻⁴`, `7.8·10⁻⁸` | `1.4·10⁻²`, `1.2·10⁻⁵`, `1.2·10⁻¹¹` | `5.0·10⁻³`, `4.6·10⁻⁷` |
+| 0.25 | `0.54`, `3.0·10⁻²`, `1.2·10⁻⁴` | `0.32`, `3.0·10⁻³`, `6.2·10⁻⁷` | `0.24`, `6.1·10⁻⁴` |
+| 0.50 | `1.69`, `0.55`, `6.9·10⁻²` | `2.70`, `0.30`, `6.3·10⁻³` | `3.90`, `0.18` |
+| 0.76 | `1.80`, `1.30`, `1.00` | `3.34`, `1.54`, `1.23` | `5.72`, `2.01` |
+| 1.00 | `1.58`, `1.38`, `1.34` | `2.42`, `1.41`, `1.38` | `4.02`, `1.48` |
+
+Every `p(2n) ≤ 4 p(n)²` once `p(n) ≤ ¼`, as `SliceDoubling.defect_double_le` says. On the confined side the time
+defect falls with the spatial size at fixed period (β = 0.1, period 1: `8.2·10⁻²`, `1.4·10⁻²`, `5.0·10⁻³` on 2×2,
+3×3, 4×4); at β = 0.5 it rises with it.
+
+**4. On the deconfined side the defect counts the flux sectors.** At β = 1 the time defect does not fall: it sits at
+`1.34`–`1.38` on 2×2 and `1.38` on 3×3, and `log 4 = 1.3863`. The slice has `2² = 4` flux sectors, degenerate with
+the vacuum there (finding 4 above: flux ratio 0.92 to 0.999), so `Z(n) ≈ 4 λⁿ` and `p → log 4`. The defect is the
+logarithm of the number of degenerate vacua on the torus, and the criterion fails there as it must: the trace does
+not concentrate on one state.
+
+## What it means for the trace route
+
+The doubling criterion's input on a gauge torus is governed by the lightest state round a period, which is a flux
+state, with energy string tension times the period, and not by the no-flux gap. So T8 at a box of side `L` asks for
+`(number of flux directions) · e^{−σL·L}` small, not `e^{−L/ξ}` with the glueball's `ξ`: the scalar calibration
+(twelve correlation lengths) does not carry over. This is `ℤ₂` in three dimensions at the smallest box; it says
+nothing about the size of the defect for Yang–Mills in four.
+
+## Not done
+
+* The defect restricted to the no-flux sector (the test of reading 2).
+* The 3×3 → 6×6 doubling (a 6×6 slice has sector dimension `2³⁵`).
+* The four-direction defect: the 2×2×2 slice is coded, 4×4×4 is out of reach by this method.

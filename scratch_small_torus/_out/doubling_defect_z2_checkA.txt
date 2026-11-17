@@ -1,0 +1,4 @@
+PASS  (C) cycle bases of 2x2, 3x3, 4x4 are good
+PASS  (A) beta = 0.25: brute force over 2^24 fields of 2x2x2 (24 plaquettes) = linkZ^16 * S(2x2, 2): 5.336861806772e-03 vs 5.336861806772e-03
+PASS  (A) beta = 0.50: brute force over 2^24 fields of 2x2x2 (24 plaquettes) = linkZ^16 * S(2x2, 2): 1.853853094189e-04 vs 1.853853094189e-04
+checks (C), (A) pass: True

@@ -2105,6 +2105,47 @@ Checked 2026-11-16: compiled alone with `lake env lean -o`, no errors, no warnin
 `Classical.choice`, `Quot.sound` for `map_eq_pi_of_private`, `map_halfStepF`, `cert3`, `map_halfStep_three`,
 `haarField`. `dag/` regenerated. No `lake build` was run.
 
+## How large the reference coupling is, and positivity at a level (2026-11-17)
+
+Tom: "Plan order: F2, F3", "finish it up please properly". Facts F2 and F3 of `PLAN.md` "The attack", read in their
+Lean; receipt and notes in `scratch_reading_F2_F3/` (`F3_small_field_branches.sage`, `NOTES.md`).
+
+**F3, the reference coupling.** Their small-field condition (`Calendar.threshold`, asked by `Fits.smallField` at
+every level) is `(√β)⁻¹ · exp((log log β)²) ≤ 1` at `β = hatBeta m = bar + slope · scale m`, and `hatBeta 0 = bar`.
+In Sage, to 25 digits, it holds on `[1.7911…, 83.7689…]` and on `[896677.19…, ∞)` and fails in between and below
+`1.7911`. Their `Bar` (`YM/Price/Intent.lean`) asks it at every point above its value, and every `Final` carries a
+`Bar` through `Calibrated` and `Paid`. `YMGap/ReferenceCoupling.lean`:
+
+- `smallField x = (√x)⁻¹ · exp((log log x)²)`; **`smallField_fails`**: `1 < smallField (exp (exp (13/5)))` (there
+  `log log x = 13/5` exactly; `e < 2.7183` gives `exp(13/5) < 338/25`); `lt_of_threshold`.
+- `exp_exp_gt`: `6.5·10⁵ < exp (exp (13/5))` (from `e > 2.718`).
+- **`Bar.value_gt`**: every `Bar` of their library has value above `6.5·10⁵`.
+- **`calibrated_bar_gt`**, **`final_bar_gt`**: for every calibrated family, so every family their theorem delivers,
+  `6.5·10⁵ < C.path.levels.clock.bar` (`Calibrated` gives `C.path = B.bake.make F = ⟨B.a, F⟩`; `Paid.bar`).
+- `Levels.smallField_bar`: for any history (`Fits` only), the condition holds at `bar`.
+
+A history with `Makes` alone may have `bar` on the lower branch: `Fits.mesh` (`Gentle`) is a limit and lets one
+block step cross the gap, at the cost `log(block) ≥ (896677.2 − 83.77)/slope`. Their colours are orthonormal for
+`−(1/N) tr(XY)`, so `casimir = 2N²` for SU(N) and `slope = 11·2N²/(24π²)` (the one-loop coefficient for `β = 2N/g²`;
+derived from the definitions, not in Lean): `log(block) ≥ 2.41·10⁶` for SU(2), `1.07·10⁶` for SU(3); and by
+`sameFactor`, `monotoneL`, `mono` every later block is at least as large.
+
+**F2, positivity at a level.** Their block density is invariant under the time reflection about a coarse site
+(`BlockControl.symmetric`, over `Signed`, the signed permutations of the axes, asked of every history). Reflection
+positivity of a level's law does not follow and is not in their library: a coarse site's frame reads the fine field
+on `box ((J + 3)·L)` around it, half-width at least 21, which straddles every reflection plane through the site, so
+the density is not a product over the two half-spaces. This blocks transfer-operator arguments on a level's law. It
+does not block the doubling route: its positivity is on the fine tori (P1), and `partition_eq` carries the partition
+functions to every level.
+
+What it means: the families their theorem delivers start their renormalisation group above `6.5·10⁵` (threshold
+`896677.2`), more than `10⁸` times the coupling `0.0039` of the cluster bound here; `ReferenceGap` lives there.
+Not here: the sharp threshold in Lean; `casimir = 2N²` in Lean.
+
+Checked 2026-11-17: `ReferenceCoupling.lean` compiled alone with `lake env lean -o`, no errors, no warnings;
+`#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `smallField_fails`, `Bar.value_gt`,
+`calibrated_bar_gt`, `final_bar_gt`, `Levels.smallField_bar`. `dag/` regenerated. No `lake build` was run.
+
 ## Build
 
     lake exe cache get

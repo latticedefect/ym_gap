@@ -44,7 +44,7 @@ AREAS = [
      "ConstructedVectors ConstructedTransfer ConstructedPhases BlockContraction LatticeContraction SmearedVectors "
      "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction KreinPencil ReplicaArea HeckeStep"),
     ("levels", "The levels: the submission's renormalisation group, level by level",
-     "ReferenceLevel LevelLatticeTransfer LevelEntropy"),
+     "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
      "WilsonLoop WilsonLaw ZeroCoupling ReflectionPositivity TimeReflection LinkClasses ReflectionSplit HalfEnergy "
      "Translation KreinSquares CenterSymmetry TwistedTrace WilsonSelection RectangleSpans"),

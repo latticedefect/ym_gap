@@ -108,3 +108,4 @@ import YMGap.ClassSplit
 import YMGap.HalfStep
 import YMGap.HalfStepNoise
 import YMGap.HalfStepHaar
+import YMGap.ReferenceCoupling

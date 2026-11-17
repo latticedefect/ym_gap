@@ -27,8 +27,11 @@ What this adds to the PLAN row:
    at `1.7911`, not at `1`.
 2. **What stepping over the gap costs, and that it is permanent.** `hatBeta` grows by `slope · log(block m)` at the
    step `m`. A history whose `bar` is in the lower branch must cross `(83.77, 896677.2)` in one step, so some block
-   has `log(block) ≥ (896677.2 − 83.77)/slope`: `6.44·10⁶` for SU(3) and `9.65·10⁶` for SU(2), if their `casimir`
-   is `N` for SU(N) (their normalisation of `casimir` was not read). By `Fits.sameFactor`
+   has `log(block) ≥ (896677.2 − 83.77)/slope`. Their colours are orthonormal for `−(1/N) tr(XY)`
+   (`YM/Gauge/Colors.lean`), which is `1/(2N)` times the physics normalisation `tr(TₐT_b) = δ/2`, so their
+   `casimir` (`−(1/dim) Σ tr(ad(bᵢ)²)`) is `2N²` for SU(N), and `slope = 11·2N²/(24π²)`: the one-loop coefficient
+   for their Wilson coupling `β = 2N/g²` (derived from the definitions, not in Lean). So `log(block) ≥ 2.41·10⁶`
+   for SU(2) and `1.07·10⁶` for SU(3). By `Fits.sameFactor`
    (`factor (J (m+1)) = block m`), `Fits.monotoneL` and `Fits.mono`, the blocks never decrease, so every later block
    is at least that large. `Fits.mesh` (`Gentle`: `log(block m)/scale m → 0`) is a limit and allows this.
 3. **The calibrated families.** Their `Bar` (`YM/Price/Intent.lean`) asks the inequality at every `x ≥ value`, so a
@@ -54,9 +57,14 @@ What this adds to the PLAN row:
   `SliceGaussLaw`, `SliceDoubling` here), and `YM.RG.History.partition_eq` carries those numbers to every level
   without any positivity of the level law.
 
+## In Lean
+
+`YMGap/ReferenceCoupling.lean` (2026-11-17, Tom: "finish it up please properly"): `smallField_fails` (the condition
+fails at `exp(exp(13/5))`, where `log log x = 13/5`), `Bar.value_gt` (every `Bar` exceeds `6.5·10⁵`),
+**`calibrated_bar_gt`** and **`final_bar_gt`** (the reference coupling of every calibrated family, so of every family
+their theorem delivers, exceeds `6.5·10⁵`), `Levels.smallField_bar` (any history: the condition holds at `bar`).
+
 ## Not done
 
-* The numerical bound on `bar` as a Lean lemma next to `reference_weak` (the inequality fails at
-  `x = exp(exp(5/2))`, where `log log x = 5/2` exactly and `e⁵ < 156.25` gives `u/2 < 6.25`; so a calibrated
-  `bar` exceeds `exp(exp(5/2)) > e¹² ≈ 1.6·10⁵`).
-* Their `casimir` normalisation (it changes the block sizes in point 2, not the branches).
+* The sharp threshold `896677.2` in Lean; the Lean bound is `exp(exp(13/5)) ≈ 7.0·10⁵`, certified below `6.5·10⁵`.
+* `casimir = 2N²` for SU(N) in Lean.

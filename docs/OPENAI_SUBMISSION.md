@@ -137,7 +137,7 @@ The hypotheses fall in three families:
 |---|---|---|
 | the first reduction | `ClusteringInput`, `TransferInput`, `EuclideanInput`, `ReconstructionInput`, `SpectralInput`, … | the terminal from clustering of the lattice family, on the public axioms alone; later made unnecessary one by one for their construction |
 | the limit | `OneScaleInequality`, `OneScaleGap`, `VacuumUnique`, `MixedWordDecay`, `WordLossContraction`, `WordCompressionRate`, `Constructed{Block,Lattice}Contraction`, `Constructed{Area,LatticeArea,KreinIndexOne}`, `ConstructedUniformClustering` | one statement about the mixed limit in different forms: contraction of the transfer step off the vacuum, a gap inequality, Krein index one, area contraction on two copies, decay or loss of single words |
-| the levels | `ReferenceGap`, `ReferenceBridge`, `LevelTransfer`, `SourceBridge`, `ConditionalInput`, `ProjectedInput(Ref)` | the gap of the theory at their reference level (one lattice theory at unit spacing, at large `β`), and carrying its decay through the levels of their renormalisation group to the insertions |
+| the levels | `ReferenceGap`, `ReferenceBridge`, `LevelTransfer`, `SourceBridge`, `ConditionalInput`, `ProjectedInput(Ref)` | the gap of the theory at their reference level (one lattice theory at unit spacing, at the fixed coupling `clock.bar > 1`), and carrying its decay through the levels of their renormalisation group to the insertions |
 
 ## 6. Where our Lean meets theirs
 
@@ -170,14 +170,26 @@ that a door uses. The other six areas, 82 modules and 1,571 theorems, are proved
 | blocks and lattice classes | 14 / 274 | the half-step, E₈, the walk on lattice classes with Ramanujan at levels 11 and 167 by certificate | statements about class observables and block maps; not about the measure of the limit |
 | thesis mechanisms | 9 / 360 | the golden tree, the Wilson pencil, the (2,3,n) ladder, the flip | identities; `HeckeStep` (construction area) states the identification with `T_q` as a hypothesis |
 
-Recorded earlier and not rechecked today [rec]: the reference level sits at a large coupling
-(`YM.RG.History.reference_weak`; "β ≳ 10⁶"), the strong-coupling results reach `|β|` of order `10⁻³`
-(`heckeCoupling 3 ≈ 0.0034`), and nothing here works between the two (`docs/SUMMARY_2026-11-15.md` §4).
+On the reference coupling [L, `YMGap/ReferenceLevel.lean`]: `reference_weak` proves `1 < bar` and their small-field
+inequality `(√bar)⁻¹ exp((log log bar)²) ≤ 1`, and nothing else. The inequality holds on two branches,
+`1.7911 ≤ bar ≤ 83.769` and `bar ≥ 896677.2` (Sage, 25 digits, `scratch_reading_F2_F3/`); for the families their theorem delivers, `Spec.Calibrated` carries a `Bar` whose `threshold` asks the
+inequality at every `x ≥ bar` (`YM/Price/Intent.lean`), which forces the upper branch, `bar ≥ 8.9·10⁵` (read
+2026-11-17; in Lean, `YMGap/ReferenceCoupling.lean`: `final_bar_gt`, `bar > 6.5·10⁵` for every `Final`;
+`PLAN.md`, fact F3).
+The strong-coupling results here reach `|β| < 0.0039` (`heckeCoupling 3 ≈ 0.0034`), so the regimes are disjoint
+either way, and nothing here works between them (`docs/SUMMARY_2026-11-15.md` §4). The key points of their proof,
+with the track each one carries, are in `PLAN.md`, "The OpenAI proof, point by point".
 
 So the distance to the terminal, in one sentence: their construction controls the theory at every scale *above*
 the reference level and takes the volume to infinity by compactness, with no rate; a gap needs a rate of decay
 that is uniform in the volume at a coupling where no expansion of this project converges, for the mixed limit
 their compactness argument produces.
+
+**A theorem of theirs that separates the routes** [L, `YM/RG/History.lean`, read 2026-11-17]. `partition_eq`: for a
+selected history and `m ≤ N`, the integral of the level-`m` effective density is the Wilson partition function at
+the cutoff `N`. The partition function is the same number at every level of their renormalisation group, so a
+route stated on partition functions (the trace route, the holonomy trace) needs no transport through the levels;
+a route stated on correlations does. The plan of attack built on this is `PLAN.md`, "The attack".
 
 ## 8. What is not known here
 

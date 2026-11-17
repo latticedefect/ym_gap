@@ -15,7 +15,7 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | every module, by area, with what a route uses of it | [dag/INVENTORY.md](dag/INVENTORY.md) (generated) |
 | every theorem with its conclusion | [dag/THEOREMS.md](dag/THEOREMS.md) (generated) |
 | their library: folders, sizes, and the files of theirs that ours import | [dag/THEIR_LIBRARY.md](dag/THEIR_LIBRARY.md) (generated) |
-| the plan and the tracks | [PLAN.md](PLAN.md) |
+| **the plan of attack**: their proof point by point, what the gap is geometrically, the two arenas, the connections that are theorems, three lines of attack, the order; then the tracks, with the two Anthropic papers (§2 H, §2 I) | [PLAN.md](PLAN.md), "The attack" |
 | each result in prose, in the order it was proved | the sections of this file, below |
 | the session log (lettered entries) and the thesis-side account | `thesis_final/agents.md`; `thesis_final/09_strong_yangmills_qed_precision/OPENAI_YM_THESIS_MECHANISMS_2026-11-14.md` |
 

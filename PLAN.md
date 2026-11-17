@@ -14,6 +14,201 @@ rh-lean is changed only from a session rooted there; nothing is committed until 
 working in this folder (`LadderGap.lean`, `OAI/`), so shared files (`README.md`, `YMGap.lean`, `lakefile.toml`,
 the mechanisms note) get small edits only.
 
+## The OpenAI proof, point by point, and what this plan uses of it (2026-11-17)
+
+Tom, 2026-11-17: "we should seriously be updating the plan here with the proof, it's not being used or integrated,
+it's just lost when we work, the key points of the OpenAI proof". This section is that. Every track below stands
+on one of these points; a track is worked from its point, with the Lean names in hand.
+
+Sources: the assessment (`rh-lean/intake/raw/yangmills_ym/docs/assessment-1.pdf`, pages 1–18); their Lean as named
+in each row (each name checked to exist on 2026-11-17; bodies read only where an earlier session's record says
+so); the mechanisms note §1, §3A, §3.13–§3.18; `YMGap/ReferenceLevel.lean` (header); `docs/OPENAI_SUBMISSION.md`.
+
+| # | What they prove | Where, in their Lean | What is built on it here | What a gap still needs from it |
+|---|---|---|---|---|
+| P1 | **The lattice law and its transfer step.** Wilson's measure on a periodic lattice; reflection positivity through a link or a site; the transfer kernel on a time slice, `heat = D · kin · D`, positive for `β ≥ 0`; the partition function is the cyclic integral of `n` kernels | `YM/Wilson/Law.lean`, `Symmetry.lean`; `YM/Slice/Reflection.lean` (`reflected_positive`), `Mirror.lean` (`level`, `repaint`), `Positive.lean` (`heat`, `step_positive`), `Calendar.lean` (`partition_seen`); `YM/TimeKernel/` | the lattice-law area (reflection positivity of `wilsonLaw`, centre symmetry, twists); the transfer-kernel area (Gauss's law, the letter, `kineticContraction`, `finite_volume_gap`); T1–T2 of the trace route | a bound on the second eigenvalue against the first that does not tend to 1 with the volume. What is proved has the whole-slice floor `e^{−2β·#links}` |
+| P2 | **The renormalisation group.** An exact probability kernel from each level to the next coarser one; the coupling drops by the one-loop step up to a bounded drift; bounds on the effective action at every level, uniform in the cutoff and the volume; at level 0, a lattice of spacing one, the coupling is one fixed number `clock.bar` | `YM/RG/Block.lean` (`StepData.density`, `IsKernel`), `Activities.lean` (small-field `E`, large-field gas `K`, `Valid`), `History.lean` (`Selected`: `starts`, `steps`, `represents`, `reaches`); `YM/Source/Construction.lean` (`Family.Makes`); Ward closure at each step in `YM/AnalyticNext/CUBIC_MATCH/Ward.lean`, `QUARTIC_MATCH/Ward.lean`; the square in `YM/AnalyticBridge/VERIFIED_RESET_STEP/Squares.lean` | the levels area: `levelLaw`, `exists_blocked` (the level law is the blocked Wilson law), `reference_weak`, `covariance_descent` (truncated correlation = projected term + conditional term, exact), `two_point_formula`, `LevelEntropy.lean` | decay of the two terms: `ProjectedDecay`, `ConditionalDecay`; and `ReferenceGap`. Their exported multi-insertion bound (`Rolling.accepts`, an `Afield`) has no dependence on the distance between points; the decay is inside their proof, in `fare = exp(−2·coverNumber)` (`YM/Next/MULTISOURCE/Bulk.lean`) |
+| P3 | **Renormalised insertions.** Each local field is read at the level `C.ref d` and finer, never at level 0; one insertion is pushed exactly through the levels; several insertions by a sum over groupings when the points are spaced by the level's cover size | `YM/Source/Insertion.lean` (`TransferData.Based`), `Preservation.lean`; `YM/Next/MULTISOURCE/Journey.lean` (`YM.Multi.Rolling`) | `condC_readout`, `condC_modeReadout`, `cross_pair`, `clustersUniformly_of_descent` | `SourceBridge`: from decay at the level where an insertion is read to decay of the insertions |
+| P4 | **The ultraviolet limit at fixed volume.** Along the chosen spacings the renormalised correlations converge; `β / log(1/a) → 2b₀ > 0` | `WilsonRegularity.running` (`ChallengeSpec.lean`), proved in `HierarchyBridge.lean` (`regular`) from `YM/Pert/Asymptotics/RawAxis.lean` (`zeroUp_bound`); `YM/Extraction/Limits.lean` (`Ordered.reads` smeared limits, `PointLimits` pointwise limits at configurations with no coordinate ties); `YM/Dash/Regular.lean` (`full`); `YM/Euclid/RPPeak.lean` | `hierarchy_timeClusters` (uniform lattice clustering gives clustering of the mixed limit), `contractsAt_of_lattice` and its converse: the lattice-family form of the open statement is equivalent to the limit form | nothing more: this transport is done, in both directions |
+| P5 | **The infinite volume, by compactness.** Local bounds and equicontinuity uniform in the volume (reflection positivity, chessboard, transfer operator); a subsequence converges | `YM/Cells/Chess.lean`, `YM/Extraction/Equicontinuity.lean`, `Lipschitz.lean`, `YM/FullVolume/` (accumulation on compact patches; not exponential clustering) | nothing is built on this step; the terminal keeps their `∃ q` | **a rate.** This is the step where their proof has none |
+| P6 | **The Osterwalder–Schrader space of the mixed limit.** A self-adjoint contraction semigroup `E t`, its fixed space `ground`, the projection `orth`, and `emerges`: `E t x → orth x` as `t → ∞`, with no rate | `YM/OS/Core.lean` | every form of the open statement: `ContractsAt`, `GapAbove`, `UniqueHeat`, the pencil, the area form, the loss of a word are statements about `E t`; `hasMassGap_of_contractsAt` | "a mass gap is that convergence with a rate `e^{−Δt}`" (mechanisms note §1) |
+| P7 | **The phases.** The limit is a mixture over a compact space of characters of an algebra on the ground space; each phase clusters, with no rate, and has a unique vacuum; the mixed state is not shown to cluster | `YM/Phase/Mixture.lean` (`Spread.atom`, `Resolution.character`, `Selection.Certificate.chosen`); `YM/EveryPhase/` | `uniqueHeat_of_timeClusters`, `subsingleton_phases` (clustering of the mixed state leaves one phase); `PhaseGap.lean` (the gap inequality alone gives the terminal, by the characters) | nothing more once the gap inequality holds |
+| P8 | **Reconstruction.** A Wightman theory for each phase; spectrum condition; covariance | `YM/Paley/Half.lean` and the reconstruction folders; public axioms in `PublicTheory.lean` | `GapSupport`, `EnergyGap`, `LorentzGap` (`LorentzInput` proved), `ZeroMomentumGap` | nothing more |
+| P9 | **That it is Yang–Mills.** A conserved stress tensor and Ward identity; the trace law `r⁸ log²(1/r)⟨ΘΘ⟩ → 3 dim 𝔤/π⁴`; the operator product expansion; quarter turns of the lattice | `TraceTest` in `ChallengeSpec.lean`; `YM/Trace/`, `YM/OPE/`, `YM/Next/MAXWELL/Quarters.lean` | nothing on a route (track F is unscheduled) | short-distance statements; they do not bear on the gap |
+
+**In one line.** Their proof controls the theory from the finest lattice down to the level of spacing one (P2–P4),
+takes the volume to infinity by compactness (P5), and reconstructs a field theory from whatever comes out
+(P6–P8). The gap is a rate at P5/P6, and nothing in P1–P9 supplies one.
+
+**On the reference coupling.** `reference_weak` (ours, for a family with `Makes`) proves `1 < bar` and
+`(√bar)⁻¹ exp((log log bar)²) ≤ 1`, and nothing else; that inequality holds on two branches (about `1.8 ≤ bar ≤ 84`
+and `bar ≥ 8.9·10⁵`). For the families their theorem delivers, which carry `Spec.Calibrated`, their `Bar.threshold`
+asks the inequality at every `x ≥ bar`, which forces the upper branch: `bar ≥ 8.9·10⁵` (fact F3 of "The attack",
+read 2026-11-17; in Lean, `ReferenceCoupling.final_bar_gt`: `bar > 6.5·10⁵` for every `Final`). The
+strong-coupling theorems here need `|β| < 0.0039`.
+
+## What the record says the gap is, geometrically (2026-11-17; collected, nothing new)
+
+Tom, 2026-11-17: "we sort of know geometrically what the gap is". It is written down in several places, each with
+its own verdict on the Wilson theory. Collected here so that the tracks aim at it.
+
+| | The statement | Where | What the record says it gives for the Wilson theory |
+|---|---|---|---|
+| Γ1 | **The gap is an angle away from π/4.** On the `(q+1)`-regular tree the walk steps back with probability `cos²θ = 1/(q+1)`; the spectral radius is `sin 2θ = 2√q/(q+1)`; `(√q − 1)² = 2(q+1) sin²(θ − π/4)`. At `q = 2`, `θ` is the magic angle; at `q = 3`, `θ = π/3` and the gap is `2 tan(π/12)` | `WILSON_LOOP_RG_COMPARISON_2026-10-27.md` §7; rh-lean sealed `RH.WalkAngle.gap_eq_angle`, `gap_three` | `π/4` is the unbiased walk, spectral radius one, which by Kesten is every amenable graph. `ℤ⁴` is amenable. The angle "gives no reason … to stay away from π/4 on a lattice that approximates flat spacetime, which is where a Yang–Mills gap has to be generated by the interaction" |
+| Γ2 | **Rotation, Wick rotation, fold.** A rotation by `θ` costs `q + 1 − 2√q cos θ ≥ (√q − 1)²`; the gap is the end of the rotation ladder, `n = ∞`; the vacuum is the Wick rotation of that point by `½ log q`; the contraction off the vacuum is `1/cosh(½ log q)`. In the plane: `s(1 − s)`, fold `s ↦ 1 − s`, value `¼` on the fixed point. The decay rate is the Wick distance and the gap is its square in the scaling limit | mechanisms note §3.20; `YMGap/LadderGap.lean` (`gap_le_rotEnergy`, `wickEnergy_photon`, `contraction_eq_sech`, `tree_gap_scaling`) | a description of the gap on the tree and in the hyperbolic plane |
+| Γ3 | **Curvature.** On the `(2,3,n)` ladder the gap is `\|K\|/4` (`mckean_halfplane`, `ladder_massGap`), zero at `n = 6` only | mechanisms note §3.20 | four meeting points, as written there: (1) space-time `ℤ⁴` is flat, `n = 6`, "the geometry of space-time gives no gap", which is why weak coupling is hard: links near the identity see only the flat tangent space of the group; (2) the gauge group is on the sphere side (`SU(2) = S³`, `Ric = 2`), and that curvature is what the strong-coupling argument uses (`β < 1/12`); (3) Bolza and the Hurwitz units; (4) the hyperbolic side "would enter through a map from the Yang–Mills states off the vacuum to a space where a gapped operator of this kind acts and dominates their transfer operator", giving `ContractsAt V ℓ w` with `w = 2√q/(q+1)`: `0.866` at `q = 3`, gap `0.144/ℓ`. No such map exists in either repository |
+| Γ4 | **Extremality and the horizons.** `(√q − 1)² = 4(M − a)`; the spin `a/M` is the contraction factor; the gap is positive exactly when the horizons are distinct. The gap polynomial is the horizon function: `GapAbove V ℓ (1/q)` iff the fold rung's horizon function of `(q/2)T` is nonnegative. Two constants, not to be conflated: `κ = r₋/r₊ = 1/q` (no state between the horizons) and `κ = (a/M)² = 4q/(q+1)²` (what a Hecke step gives); the first is the stronger. The flip `r ↦ 2M − r` is their reflection through a link | `YMGap/HorizonFlip.lean` (`gapAbove_iff_foldHorizon`, `flip_is_level`, `spin_sq`); thesis `lean/Framework/Substrate/SpinlessBootstrap.lean` (`deligne_gap_is_extremality`, `gap_pos_iff_horizons_distinct`) | the open statement written on the eigenvalue of the transfer step as a radius: `r₊ = 1` the vacuum, `r₋` the edge of the excited spectrum |
+| Γ5 | **The Krein pencil.** The open statement is Ramanujan at one prime for the transfer step, term for term with the Brandt tower's `pen_cusp_nonneg`; it is "Krein index at most one"; it is the absence of spectrum between the two roots of the vacuum's own pencil | mechanisms note §3.23; `YMGap/KreinPencil.lean`, `WilsonPencil.lean` (`second_difference_eq`) | "In the thesis it is Deligne's theorem. For Yang–Mills it is open." The index and the swap are linear algebra on top |
+| Γ6 | **The window.** `d(q)` is the Perron value minus the Ramanujan bound; at `q = 2` and `3` it is the window between the Hawking–Page temperature and the minimum black-hole temperature of AdS₅ and AdS₄ | thesis Ch14 §14.4.3, first addendum of 2026-11-16 (Ch5 §5.5.5 item (xxiii)(g), not read for this section) | "At weak coupling the paper finds the corresponding window to be of order `λ²` and so to close in the free theory" |
+| Γ7 | **The slice is where the two halves touch.** The time slice is the fixed plane of the reflection, the counterpart of `r = M`. Reflection positivity makes the transfer step self-adjoint and positive, so "the angle is real for free. What is open for Yang–Mills is therefore not the reality but the size of the gap." The letter is the partial flip `1 − 2t₀`; as `β → ∞` the flip fraction goes to zero and the gap in lattice units closes, as a continuum limit requires | thesis Ch14 §14.4.3, addendum "the letter through the potential"; `YMGap/LetterFlip.lean` | the reality half, which for `ζ` is missing, is P1 here |
+| Γ8 | **The gap lives in the vacuum's frame.** The Haar letter bounds the second eigenvalue and misses the vacuum's free energy `e^{fP}`. What a gap needs is `r₀ = λ₂/λ₁`. On exact `ℤ₂` tori `r₀` is stable in the volume away from the transition, close to `ℓ⁴` at small coupling, above `ℓ⁴` from about `β = 0.4`, and rises to one at a transition | thesis Ch14 §14.4.3, addendum of 2026-11-17; `scratch_small_torus/RESULTS.md` | "A bound on it is a letter in the vacuum's law, with a constant that is not the Haar letter: that is the open statement of the programme's route (contraction off the vacuum), seen exactly on small tori" |
+| Γ9 | **The continuum limit is critical hopping.** `K = I − uB = (1 − 3u)I + uH`; the mass is the distance from `κ_c = 1/3`, which is the photon `x = 3`, where the lattice-unit gap closes | mechanisms note §3.11(d); thesis Ch5 §5.5.1, Ch10 §10.3.2 | "a gap fixed in lattice units is the wrong shape for a continuum theory" |
+| Γ10 | **Curvature summed along the flow.** An edge dies relative to another exactly when a sum of curvature terms along the flow diverges (Lemma B, Theorem P); strict negativity at each step is not enough | thesis Ch4 §4.6.7; mechanisms note §3.1 item 4, §3.2; `review_checks_2026-10-30/` | the recorded shape for a gap bound over blocking steps. The 30 October runs: curvature gets worse over the first blocking steps; Migdal–Kadanoff reaches strong coupling after 5 to 11 steps and is exact only in two dimensions |
+| Γ11 | **The prime is a blocking scale.** `T_q` sends a four-dimensional lattice to its `q + 1` coarser sublattices `αΛ`; Deligne is a uniform contraction of that half-step, by `2√q/(q+1)` off the photon | mechanisms note §3.25; status in the section below ("Where (1) and (2) stand") | their block step is the scalar one, the identity on lattice shapes; the bound reaches the class part of an observable and nothing within a class |
+| Γ12 | **The gap as confinement of the holonomy.** On a compact space Gauss's law admits only singlets, and the projection onto them is an integral over the holonomy of the gauge field round the time circle. With letter function `z_n`, `Z = ∏_n (1 − z_n)⁻¹` while every `z_n < 1` (confined); the first factor diverges at the Hagedorn point `z₁ = 1`; below it the trace sits on the vacuum, and the gap is the lowest letter energy. In the thesis's model, one Polyakov loop per curve with form `1 − zB`: the Hagedorn point is the Perron point `z = 1/3`, and there the Hessian of the effective action is the Brandt Laplacian `⅓(3 − B)`; past it, in the ordered phase, `H = 3I − B` is exactly the stiffness of the relative phases at every `z`, the centre rotation is its zero mode, and the other modes have a gap bounded below by Ramanujan | hexagon:2611.00175 §2; thesis Ch5 §5.5.5 "What the comparison changes" items (i), (ii), (viii), (xiii), (xxix), (xxx); `YMGap/HolonomyTrace.lean`, `SliceGaussLaw.lean`, `PolyakovClasses.lean`, `LinkHolonomy.lean` | in their Lean the temporal link is that holonomy integral (`heat_eq_gauge_average`), and only the singlet part of a function propagates (`transfer_gaugeAverage`). A trace `Dominated` by a confined holonomy integral has a small doubling defect and a gap (`ratio_le_of_dominated`, `ratio_le_z_one`). `Dominated` is not proved for the Wilson theory; "the paper's own statement is at zero coupling on a small sphere". The thesis's model places the holonomies on the classes by hand: "no plaquette term appears anywhere, and nothing here bears on the Yang–Mills mass-gap programme" (item (xxx)) |
+
+**What these have in common.** Each gives the value and the shape of the gap on the tree, in the hyperbolic plane
+or on the rung, and each records the same missing piece from a different side: the reason the Wilson theory on
+flat, amenable `ℤ⁴` is gapped at all (Γ1, Γ3). The record names three places where that reason could be carried:
+a map from the Yang–Mills states off the vacuum to a space with a gapped operator that dominates the transfer
+step (Γ3, point 4); the half-step of the blocking (Γ11); a letter in the vacuum's own law (Γ8).
+
+## Each track, on its point of the proof (2026-11-17)
+
+| Track | Stands on | Aims at | Its open input | Calibration on record |
+|---|---|---|---|---|
+| Trace route (§1) | P1: the transfer kernel in each direction; T6 is still construction | the doubling defect below `2⁻¹⁰` at one box (T8); the defect is the second Rényi entropy of the thermal state, "a central charge of the box" | T8 | it fails wherever the theory is scale invariant (`Δ ≥ (π/2)c`; `delta_scale_invariant`); in four dimensions a free massive scalar needs a box of `12.4` correlation lengths (Ch14 §14.4.3) |
+| Holonomy | P1: Gauss's law on the slice kernel (`heat_eq_gauge_average`, `transfer_gaugeAverage`); centre symmetry (`integral_polyakovLine_eq_zero`) | Γ12: the trace over singlets dominated by a confined holonomy integral, which gives the defect of the trace route and the gap together | `Dominated` for the Wilson transfer operator, uniformly along the family (T6, then an input of the kind of T8) | on exact `ℤ₂` tori the tops of the flux sectors fall with the shortest period on the confined side (a tension times a length) and tend to one on the deconfined side: "the states that close the gap of all sectors in a small box" (Ch14 §14.4.3, 2026-11-17, point 4) |
+| The limit forms (§2 A, G) | P6, P7 | `ContractsAt`: Γ4 and Γ5 are its forms | itself (`WordLossContraction` and its equivalents) | none; these are equivalences |
+| The levels | P2, P3 | decay at level 0 carried to the insertions | `ReferenceGap`; `ProjectedDecay`; `ConditionalDecay` | the exported bounds carry no distance; the decay sits in `fare` inside their proof |
+| The transfer kernel | P1 | Γ8: `r₀` in the vacuum's frame | a constant that does not tend to 1 with the volume | exact `ℤ₂` tori to 20 and 24 plaquettes (`scratch_small_torus/`) |
+| Blocks and lattice classes | P2: their block step (`StepData`, block side odd and at least 3) | Γ11 | the fluctuation within a class; a half-step kernel with a measure at `β ≠ 0` | the class part contracts by `4q/(q+1)²`; `within` does not increase |
+| Twists and loops (§2 C) | P1: centre symmetry, reflection positivity on tori | the free energy of a centre twist | the Tomboulis–Yaffe inequality (not formalised); C5 | none |
+| Entropy and curvature (§2 E) | P1, P2 | Γ3 point 2 and Γ10 | control of the Hessian term past `β < 1/12` | the 30 October blocking runs |
+| Certificates (§2 H) | P6: the gap form on the Osterwalder–Schrader space; P1 for the exact tori | a completion of the gap form on single words; a certified box for the trace route | an exact sum rule that words satisfy and a free massless field's words do not | rh-lean's certificates: `ℚ(i)` level 4 proved from one, golden level 4 found numerically |
+
+**The holonomy thread, in one place** (Tom, 2026-11-17: "what about holonomy stuff"). Eight files, none on a route:
+
+| File | What it has | Its limit, as the file says |
+|---|---|---|
+| `SliceGaussLaw.lean` | on their kernel: the temporal link is the gauge average; the transfer operator is gauge invariant and annihilates a function whose gauge average vanishes; finite spectra with `Z N = Tr Aᴺ` | no gap |
+| `HolonomyTrace.lean` | `Letters`, `z`, `confined`, `Dominated`; a dominated trace has defect at most `2 z/(1 − z)²` and gap at least the lowest letter energy | `Dominated` is a hypothesis |
+| `CenterSymmetry.lean`, `TwistedTrace.lean` | the twist of one sheet of links leaves the law unchanged at every `β`; the Polyakov loop has expectation zero; the twisted partition function modulo coboundaries | the expectation vanishes in both phases (the phase is integrated over), so it "cannot be used as a test of which phase one is in" (Ch5 item (ii)) |
+| `WilsonSelection.lean`, `RectangleSpans.lean` | the selection rule for Wilson loops; a rectangle needs its area in plaquettes, so the loop vanishes to the order of its area in `β` | the constant depends on the volume: not the area law |
+| `LinkHolonomy.lean` | flat links maximise every closed-walk sum (`re_trace_phased_pow_le`); the diamagnetic inequality; the index pair is nonnegative | abelian phases on a finite graph |
+| `PolyakovClasses.lean`, `TwoPlaces.lean` | the Polyakov phases on the lattice classes: centre rotation exact; stiffness `(√q − 1)²/(q + 1)` with Ramanujan, proved at 167 for norms 2 and 3; with letters at two norms the constant mode goes soft first, at `z = 1/7` | holonomies placed by hand; no gauge field, no transfer in time |
+
+Two uses of the holonomy are on record and they sit on opposite sides of the transition. In the Wilson theory in
+the time direction, a gap is the *confined* side: the trace sits on the vacuum below the Hagedorn point
+(`HolonomyTrace.lean`). In the thesis's model the working reading (Tom, 2026-11-16, Ch5 item (xiii)) is that the
+vacuum is the *ordered* phase past the pole, where `3I − B` is the phase stiffness and matter is the relative
+phases. Ch5 item (xxiii) records the open disagreement between the two orientations (hopping as fugacity, or as
+`β/2πR`); it is not resolved here. Also on record and not built: mechanisms note §2.1 item 3, the non-abelian
+form of the holonomy inequality for a massive matter field inducing the gauge action.
+
+**Read for these three sections.** In full: this plan; the mechanisms note; thesis Ch9 §9.1; Ch14 §14.4 with its
+addenda; `WILSON_LOOP_RG_COMPARISON_2026-10-27.md` §3–§7; `experiments/sage/ch13_engagements/THE_GAP_precise_2026-05-31.md`;
+the headers of `LadderGap.lean`, `HorizonFlip.lean`, `ReferenceLevel.lean`, `LetterFlip.lean`, `KineticSlice.lean`,
+`FirstEigenvalue.lean`, `EigenRatio.lean`, `FiniteVolumeGap.lean`. For the holonomy rows: Ch5 §5.5.5 "What the comparison changes", its opening and items
+(i)–(viii), (xiii), (xxvii)–(xxx), and the headers of `HolonomyTrace.lean`, `LinkHolonomy.lean`, `PolyakovClasses.lean`,
+`SliceGaussLaw.lean`. **Not read:** thesis Ch4 §4.6.7; Ch5 §5.5.5 items (ix)–(xii), (xiv)–(xxvi), (xxxi); (the paper
+hexagon:2611.00175 itself is read in §2 I); the 30 October review notes; rh-lean's
+`hawking_page` notes (the `modular_bootstrap` notes are read in §2 H); the bodies of their Lean files.
+
+## The attack (2026-11-17)
+
+Tom: "we need a plan of an attack and connections". This section is the plan. The three sections above are what
+it stands on; §1 and §2 below are the tracks in detail; §7 "Order" (2026-11-15) is superseded by "The order" here.
+
+### The object
+
+A rate. Their proof takes the volume to infinity by compactness (P5), and its semigroup converges to the vacuum
+projection with no rate (P6, `emerges`). Every open statement of this project is that rate in one form.
+
+### Two arenas, and a theorem of theirs that separates them
+
+| Arena | What crosses their renormalisation group for free | What has to be carried by hand | Routes that live there |
+|---|---|---|---|
+| **Partition functions** | everything: `YM.RG.History.partition_eq` (`YM/RG/History.lean`): for a selected history and `m ≤ N`, the integral of the level-`m` effective density is the Wilson partition function at the cutoff `N`. The partition function is one number at every level | nothing | the trace route (T8); the holonomy trace (`Dominated`); twisted partition functions; a certified box |
+| **Correlations** | one insertion, exactly (`condC_readout`); groups of insertions, exactly (`condC_modeReadout`); the split of a truncated correlation into a projected and a conditional term (`covariance_descent`) | the decay of those two terms: `ProjectedDecay`, `ConditionalDecay` | the levels; blocks and lattice classes; the letter in the vacuum's law; a certificate on words |
+
+`partition_eq` was read on 2026-11-17 for this section. It is why the trace route needs no bridge: it has no
+observables to transport.
+
+### The connections that are theorems
+
+Progress on any one form moves all the forms joined to it.
+
+| Between | The connection | Where |
+|---|---|---|
+| the forms of the limit statement | `OneScaleInequality ↔ OneScaleGap ∧ VacuumUnique`; `MixedWordDecay ↔ WordLossContraction ↔ WordCompressionRate`; `ContractsAt` ↔ no negative plane ↔ area contraction of every pair; lattice form ↔ limit form, both ways | `SecondDifference`, `LossContraction`, `KreinPencil`, `ReplicaArea`, `SmearedVectors` |
+| the trace route and the swap | the doubling defect is the swap-odd trace of two copies over the swap-twisted trace: `Z(n)² − Z(2n) = Σ_{i≠j} λ_iⁿ λ_jⁿ` | `TraceConcentration` (`Z_sq_sub_Z_two_mul`); mechanisms note §3.23(f) |
+| the holonomy and the trace route | a trace dominated by a confined holonomy integral has defect at most `2z/(1 − z)²`, hence a gap | `HolonomyTrace` (`p_le_of_dominated`, `ratio_le_of_dominated`) |
+| the holonomy and their kernel | the temporal link is the holonomy integral; only singlets propagate | `SliceGaussLaw` (`heat_eq_gauge_average`, `transfer_gaugeAverage`) |
+| their kernel and the letters | `heat = D · kin · D`; the kinetic step is a product of one-link steps whose eigenvalues are letters; the second eigenvalue is bounded by the letter for every potential | `LetterFlip`, `KineticSlice` (`heat_form_le`), `FiniteVolumeGap` |
+| the letter and the flip | the letter is the partial flip `1 − 2t₀`; the gap polynomial is the horizon function | `LetterFlip`, `HorizonFlip` (`gapAbove_iff_foldHorizon`) |
+| a gap and a Hecke step | being a Hecke step at `q` at some time is exactly having a gap, for every `q` | `HeckeStep` (`exists_isHeckeStep_iff`) |
+| the levels and the lattice classes | both split a variance into a part within and a part between: `covariance_descent` (conditional + projected) and `totalVar_eq` (within + between). Deligne contracts the part between classes; the part within "has to come from the field's own law" | `ReferenceLevel`, `ClassSplit`. That the two splits are one statement is a reading of 2026-11-17, not a theorem |
+| the time doubling and their kernel | along the slice spectra a defect below `1/4` squares when the time period is doubled | `SliceDoubling` |
+| the doubling and the winding (one side grows faster) | the same amplification on both sides. For `ζ`: the two roots of a prime have product `ℓ`; on the line both have size `√ℓ` and differ by an angle; off the line one exceeds `√ℓ` and its `k`-th winding outgrows every multiple of `(√ℓ)^k`, so a bound at every winding of one prime is RH; two copies minus winding two is `2ℓ`. Here: `k` copies with the cyclic swap are one copy wound `k` times, `Z(kn) ≤ Z(n)^k`; a decay rate that holds for large times holds from time zero with constant one (`φ(t)^{2ᵏ} ≤ φ(2ᵏt)`); a defect below the threshold squares at each doubling. **The mechanism is done on both sides. What it amplifies is not:** for `ζ` the bound at one prime, here the defect at one box (T8, row A5) and the construction that puts the Wilson tori under the recursion (A2–A4) | rh-lean `modular_bootstrap/Winding.lean` (`unbounded_winding`, `hecke_copies_two`, `riemannHypothesis_of_winding_bound`, `rh_iff_winding_bound`); here `WindingCopies` (`winding_trace`, `winding_le_copies`), `BlockContraction` (`norm_E_le_of_eventually`), `TraceDoubling` (`delta_iterate`, `gap_of_delta`), `SliceDoubling` (`defect_pow_two_le`) |
+
+### Three lines of attack
+
+Each line has construction steps (no new idea needed) and one input (where the rate has to come from).
+
+**Line A: partition functions.** Stands on P1 and `partition_eq`.
+
+| | Step | State |
+|---|---|---|
+| A1 | the recursion and the concentration of a trace | done (`TraceDoubling`, `TraceConcentration`); time direction on their kernel done (`SliceDoubling`) |
+| A2 | join them for a family of spectra in two directions; countably many eigenvalues (T3, T4) | next |
+| A3 | Wilson tori with unequal periods and the transfer operator in each direction; the four-direction defect (T5, T6) | construction; the largest piece |
+| A4 | from the gap of the transfer operators at every volume to `LatticeGapAbove`, then the terminal (T7) | construction |
+| A5 | **the input (T8):** the defect below the threshold at one box. Two sources on record: a trace `Dominated` by a confined holonomy integral (track I, I1); a certified box (track H, H2) | open |
+| lab | the exact `ℤ₂` tori: compute the defect against `2⁻¹⁰`; the calibration says a box of about twelve correlation lengths in four dimensions | not run |
+
+**Line B: correlations.** Stands on P2, P3.
+
+| | Step | State |
+|---|---|---|
+| B1 | `ConditionalDecay`: the fluctuation of one step given the coarser field. Their small-field bounds are the input; the tensorised contraction of `SliceTensor` is the shape of the estimate | open; "heavy, of a known kind" |
+| B2 | `ProjectedDecay` from `ReferenceGap`: locality of the conditional expectations up to tails | open |
+| B3 | with B1 and B2 the project's `sorry` is `ReferenceGap`: one lattice theory at unit spacing, no continuum limit | follows |
+| B4 | **the input (`ReferenceGap`):** two sources on record: Deligne on the part between classes (the fifteen classes at zero coupling are the first object to build) together with a contraction within a class; the letter in the vacuum's law (`r₀`) | open |
+| lab | the exact `ℤ₂` tori: `r₀` against the box and the coupling (done to 20 and 24 plaquettes) | partly run |
+
+**Line C: certificates.** Stands on P6. Tracks H and I.
+
+| | Step | State |
+|---|---|---|
+| C1 | the four abstract steps of the bootstrap paper, here (H0a) | not started; Mathlib only |
+| C2 | the lift, the approximate lift and slackness for a positive form (H0b) | not started |
+| C3 | the word-certificate door to the terminal (H1) | not started |
+| C4 | **the input:** an exact sum rule that words satisfy and a free massless field's words do not | open; the design question of track H |
+
+**Not steps: research questions**, each with the place it would enter. The method of the `O(n)` proof for plaquettes
+(C5; it would give `ReferenceGap` directly). Curvature summed along the flow (Γ10; it would enter at B1 and B4).
+The annulus identity (H3; flux sectors and the area law). Extremality of the transfer spectrum (H4).
+
+### Facts still to settle, each a reading of their Lean
+
+| | Question | Why it matters | State |
+|---|---|---|---|
+| F1 | Does the partition function cross the levels | whether Line A needs a bridge | **settled: yes**, `partition_eq` |
+| F2 | Is the law at a level reflection positive (does their block step commute with the time reflection) | whether transfer-operator arguments can run at the reference level, or only on the fine lattices | **partly read (2026-11-17).** The block density is covariant under the signed permutations of the axes about a coarse site (`YM/Branch/Covariant.lean`: `channel`, with `prediction_channel`, `noise_channel`) and under gauge transformations (`covary`), so a level law is invariant under the lattice reflections. Reflection *positivity* at a level was not found (searched `reflect` in `YM/RG`, `YM/Branch`, `YM/Pressure`, `YM/Lattice`), and it does not follow at once: the kernel's frames read a patch around each coarse site, which straddles a reflection plane through that site. Until it is shown, transfer-operator arguments run on the fine lattices (P1). **Second reading, same day (`scratch_reading_F2_F3/NOTES.md`, commit `21a39a3ff`), agrees and settles the use:** `BlockControl.symmetric` over `Signed` gives the invariance; the frames read boxes of half-width `(J+3)L ≥ 21` fine sites that straddle the plane, so positivity of a level law does not follow and is not in their library. It blocks a transfer step run on a level's law; it does not block Line A, whose positivity is on the fine tori and crosses the levels by `partition_eq` |
+| F3 | How large is the reference coupling | the distance between the proved window and the reference level | **settled for their construction (2026-11-17).** For a family with `Makes` alone, `Fits` gives `1 < hatBeta m` and the small-field inequality at each level, with `hatBeta m = bar + slope · scale m`, `slope = 11·casimir/(24π²)`; `schedule.Gentle` is an asymptotic condition and does not stop one block from stepping over the window where the inequality fails. For the families their theorem delivers it is stronger: `Spec.Calibrated` carries a `Bar` (`YM/Price/Intent.lean`) with `threshold : ∀ x, value ≤ x → (√x)⁻¹ exp((log log x)²) ≤ 1`, the inequality at **every** `x` above the value, and `Paid.bar : clock.bar = Y.value` (the calendar is `book`, `YM/Price/Waits.lean`). The inequality fails between about `84` and `e^{13.7} ≈ 8.9·10⁵` (it is `(log log x)² ≤ ½ log x`), so `bar ≥ 8.9·10⁵` for a calibrated family. Every `Final` carries `calibration`. **Receipt (`scratch_reading_F2_F3/`, Sage, 25 digits):** the inequality holds on `[1.7911, 83.769]` and on `[896677.2, ∞)` and nowhere else; a history whose `bar` is in the lower branch must cross the gap in one block and its blocks never decrease after (`sameFactor`, `monotoneL`, `mono`). Their colours are orthonormal for `−(1/N) tr(XY)` (`YM/Gauge/Colors.lean`), so `casimir = 2N²` for SU(N) and `slope = 11·2N²/(24π²)`, the one-loop coefficient for `β = 2N/g²` (derived from the definitions, not in Lean): the crossing block has `log(block) ≥ 2.41·10⁶` (SU(2)), `1.07·10⁶` (SU(3)). **In Lean (`YMGap/ReferenceCoupling.lean`, 2026-11-17):** `smallField_fails` (the inequality fails at `exp(exp(13/5))`), `Bar.value_gt` (every `Bar` exceeds `6.5·10⁵`), **`calibrated_bar_gt`**, **`final_bar_gt`**: the reference coupling of every family their theorem delivers exceeds `6.5·10⁵`, the chain traced in Lean (`Calibrated` gives `C.path = B.bake.make F`, which is `⟨B.a, F⟩` by `Recipe.make`; `B.valid.bar`); `Levels.smallField_bar` for any history. Not done: the sharp `896677.2` in Lean; `casimir = 2N²` in Lean |
+| F4 | The threshold of the four-direction recursion | the size of the box in T8 | open (T5) |
+
+### The order
+
+1. F2 and F3: two readings of their Lean. They fix the arena and the distances.
+2. The laboratory, on the `ℤ₂` code that exists: the doubling defect (Line A), and the extremality test.
+3. Line A construction: A2, then A3.
+4. Line C: C1 and C2 (short, Mathlib only), then C3.
+5. Line B: B1.
+6. The fifteen classes at zero coupling (B4's first object).
+7. The inputs A5, B4, C4 are the open mathematics. Whichever the laboratory favours goes first.
+
 ## Status, 2026-11-15 evening: progress and where we are
 
 **In one line.** The mass gap of the OpenAI theory rests on one open inequality. Nothing proves it. Today's work
@@ -331,6 +526,153 @@ The list, in order:
 | G7 | The Gram-matrix form of index one (the thesis's `gram_noNegPlane`, `card_negEigen_le_one`, stated for a general form) | to do |
 | G8 | rh-lean: the transfer-step forms as intake there | **done** as a copy (`rh-lean/intake/raw/plans_2026-11-15/ym_krein_pencil/`, commits `465cf2bf`, `04afd0a9`, not pushed): three Mathlib-only files compile there, two are copies only |
 
+### H. Certificates: the method of the bootstrap paper (2026-11-17)
+
+Tom: "we need some innovative attack angles for YM letters and words"; "read the new anthropic paper"; "look at rh
+repo for a lean file with a bunch of equations"; "is this in the plan or routes" (it was in neither).
+
+**Source.** *The spinless modular bootstrap at large central charge* (hexagon:2611.00174v1, 131 pages),
+`rh-lean/literature/papers/bootstrap.pdf`; written out page by page in
+`rh-lean/intake/raw/plans_2026-11-16/modular_bootstrap/paper/`. Lean there: `Paper.lean` (59 theorems of the
+paper's own statements, its main theorems as `Prop`s), `Bootstrap.lean` (the application; sealed there),
+`StepThree.lean`, `Winding.lean`, `FarDual.lean`, `Midpoint.lean`, `GoldenChain.lean`, and `NOTES.md`. Thesis
+record: Ch5 §5.5.5 item (xxxi); Ch14 §14.4.3, the addenda of 2026-11-16.
+
+**What the paper is.** An upper bound on a gap. One function (the torus partition function) has two expansions
+with nonnegative coefficients, and they agree. A functional with the right signs turns that into a contradiction
+if every state is heavy. The vacuum, the one term with no sign, is traded for a positive continuum (the Cardy
+density), so a feasible functional must carry half its weighted mass below its last sign change; potential theory
+on a strip shows that no functional has weight there below a threshold; an explicit functional, with finitely
+many inequalities certified by computer, attains it. The record's verdict (Ch14): "The paper proves an **upper**
+bound on a gap … [its] kind of argument therefore does not give this theorem or anything in its direction."
+
+**What rh-lean did with it: a certificate method.** This, not the bound, is what transfers.
+
+| Step there | Lean there (`RH.Bootstrap`) | The same step for a word here | State here |
+|---|---|---|---|
+| Define the class of certificates by what one does, not by a construction: a sum rule and a nonnegative lift of the kernel | `FarCompletion x`: `∫ ĝ² F = 0` on every window, and `Ex x + F ≥ 0` | a completion of the gap form: a function `F` of the transfer eigenvalue `r` with `∫ F dμ_W = 0` for every single word `W`, and `(1 − r)(κ − r) + F(r) ≥ 0` on `(0, 1)` | not written |
+| The door: a certificate gives the positivity, in two lines | `pfLevel_of_far`, `riemannHypothesis_of_far` | a completion gives the gap form on every single word, then the loss contraction of that word (`loss_contract_of_form`, `LossContraction.lean`), then the terminal | not written; to be checked against `loss_contract_of_form` |
+| Slackness: a null vector's spectral mass sits where the lift vanishes; analyticity then removes it | `slack`, `limit_slack`, `cosTransform_eq_zero_of_ae_ray`, `no_null_of_lift` | a word with no loss has its spectral measure where the lift vanishes | not written |
+| Approximate certificates are enough (Fatou) | `ApproxLift`, `no_null_of_approxLift` | the same | not written |
+| What a certificate gives beyond positivity, and a test that rules one out | `FarDual.lean`: `far_monotone`, `no_far_of_translation_fail` | the test here (a reading, not in the record): the words of a free massless field satisfy every sum rule that follows from positivity and locality alone, so a completion has to use a sum rule special to the gauge theory | not written |
+| Certificates found by linear programming and then checked by the kernel | `ℚ(i)` level 4 (496 pieces); golden level 4 (numerical so far); here `cert167` | exact `ℤ₂` tori (`scratch_small_torus/`) | not run |
+
+**The open design question.** Which exact sum rules do single words satisfy? There the sum rule comes from support
+(a window of bounded length kills the far cosines). On record here, none yet stated on the spectral measure of a
+word: the selection rule `∫ W_γ Eⁿ = 0` for `n` below the area (`integral_wilsonLoop_mul_energy_pow_eq_zero`,
+`WilsonSelection.lean`); Gauss's law, which kills the non-singlet part (`transfer_eq_zero_of_gaugeAverage_eq_zero`);
+and the winding inequalities `Z(kn) ≤ (Z n)^k` (`winding_le_copies`), which are inequalities, not sum rules.
+
+**The dictionary there that touches letters and words** (each a theorem there; rh-lean's pin, not importable here).
+
+| There | What it says | Here |
+|---|---|---|
+| `loop_boltzmann`, `winding_mul`, `kerrRung_pow`, `hecke_winding` | a loop of `k` turns at the prime `p` weighs `(1/√p)^k = e^{−½·k log p}`: energy `k log p` at inverse temperature `½`; `k` windings on rung `D` are one winding on rung `kD`; the Hecke value at the level `ℓ^k` is the winding-`k` trace of the two roots | `WindingCopies.lean` (read there end to end and reconciled); `HolonomyTrace.lean`, `z (k n) ≤ (z n)^k` |
+| `Ex_low_wick`, `pfLevel_four_of_wilson_loops` | at levels `3 ≤ y < 5` the certificate kernel is the continuous kernel, minus the flip, minus the Wilson loops of the primes up to 3; a certificate is weights on the loops beyond the level and a multiple of the photon kernel | no counterpart |
+| `euler_term_kerr`, `Ex_neg_inside_horizon` | each prime's term is `(r₋ − a cos θ)/(M − a cos θ)` for the Kerr hole of rung `p + 1`; it is negative exactly inside the inner-horizon window, so a far part is needed only there | the gap polynomial is negative exactly between the horizons (`gapAbove_iff_foldHorizon`, `HorizonFlip.lean`) |
+| `flip_is_half_period`, `kerr_range_flip_disjoint` | the flip is the shift by `i/2` in the paper's strip; it is not a symmetry of the zero condition, and what it fixes is the pole | `flip_is_level`: the flip is their reflection through a link |
+
+**The bootstrap Lean, file by file, and what is teed up to carry here** (Tom, 2026-11-17: "what about the
+bootstrap lean as well, is that teed up in the plan"). Two sets of files. Those in rh-lean are at its pin (Lean
+4.33.1) and cannot be imported; a file that imports only Mathlib can be copied and adapted, as `GoldenResidue.lean`
+was (ten lines). The thesis file is already checked at this pin.
+
+| File | Theorems | Imports | Can it come here | What of it serves the certificate track |
+|---|---|---|---|---|
+| rh-lean `Paper.lean` (`RH.Bootstrap.Paper`) | 59 | Mathlib only | yes, by copy and adaptation; not tried | the four abstract steps, none tied to the paper's kernel: `gap_of_feasible` (a sum rule with positive weights and a feasible functional forces a state below `T`), `no_bound_below_threshold`, `half_mass`, `optimality_of_concentration`. Also the constants and the fold (`unif_fold`, `foldMap_fixed_iff`, `spectral_curve`), and the paper's objects and Theorems 1–5 as `Prop`s |
+| rh-lean `Bootstrap.lean`, `RH.Bootstrap` and `RH.Bootstrap.NullWire` | 15 + 19 of its 69 | Mathlib and 22 sealed statements of rh-lean (the Weil form, the kernel `Ex`, the null-window door) | no. The statements are about the Weil form `W_n` | the pattern only: `FarCompletion`, `pfLevel_of_far`, `slack`, `Lift`, `ApproxLift`, `limit_slack`, `no_null_of_approxLift`. To use it here it has to be written again for a general positive form and then for the gap form |
+| rh-lean `Bootstrap.lean`, `RH.Bootstrap.Kerr` and `RH.Bootstrap.Duality` | 18 + 17 | the same file | the algebra, yes, once `poissonK` is written here (it is one formula); the doors, no | `kerr_poisson`, `kerr_one_sub_poisson`, `kerr_term_neg_iff`, `rung_horizons`, `rung_subextremal`: each prime's term as a Kerr hole, negative exactly inside the inner horizon. Counterpart here: `HorizonFlip.lean` |
+| rh-lean `StepThree.lean`, `Winding.lean` | 22, 19 | Mathlib and the sealed `Bootstrap` | the Mathlib-only identities, yes (`winding_mul`, `loop_boltzmann`, `kerrRung_pow`, `hecke_winding`, `prime_not_winding`); the doors, no | the loop weight as a Boltzmann factor and windings as rungs. Counterpart here: `WindingCopies.lean`, `HolonomyTrace.lean` |
+| rh-lean `FarDual.lean`, `Midpoint.lean`, `GoldenChain.lean` | 9, 30, 48 | sealed statements of rh-lean | no | `FarDual`: what a certificate gives beyond positivity and the test that rules one out. The pattern only |
+| thesis `lean/Framework/Substrate/SpinlessBootstrap.lean` | 96 | Mathlib only; checked from `ym_gap` | it is at this pin already | carried so far, under their own names here: `letter_through_potential` (`LetterFlip.lean`), the flip fraction and extremality (`LetterFlip.lean`: `letter_eq_flip`, `gap_is_extremality`), the flip and the shells (`HorizonFlip.lean`). Not carried: the paper's constants and band (`sinh_tip`, `band_edges`, `band_relation_is_hecke`, `sheet_exchange_is_functional_equation`), `holonomy_trace_at_best_slope`, `deligne_gap_is_extremality` in its own form, `gap_pos_iff_horizons_distinct`, `touching_is_spectral_angle` |
+
+Order of carrying, none started:
+
+| | What | From | Gives |
+|---|---|---|---|
+| H0a | the four abstract steps, as one Mathlib-only file here | `Paper.lean` | the base of H1: a sum rule and a sign give a bound; half mass; concentration gives optimality |
+| H0b | the lift, the approximate lift and slackness, stated for a positive form given by a spectral measure | written new, after `RH.Bootstrap.NullWire` | the certificate class with no reference to the Weil form |
+| H0c | `gap_pos_iff_horizons_distinct`, `holonomy_trace_at_best_slope`, the band relation | the thesis file | the horizon form of the gap and the holonomy trace on the paper's variable, next to `HorizonFlip.lean` and `HolonomyTrace.lean` |
+
+**Proposals from this reading** (Claude's, 2026-11-17; none is in the record and none is started).
+
+| | Proposal | First step | What it needs to become a theorem |
+|---|---|---|---|
+| H1 | The word-certificate door: the class, the door to the terminal, slackness, approximate certificates | H0a and H0b, then one Lean file on `LossContraction.lean` | a sum rule for words (the design question above) |
+| H2 | A certified box with the doubling recursion: the paper's pattern of finitely many certified inequalities, on the trace route | compute the doubling defect exactly on the `ℤ₂` tori already coded and compare with `2⁻¹⁰` | T3–T6 of §1; the four-direction threshold of T5 |
+| H3 | The annulus identity: two Polyakov loops expand in flux states one way and in states with two static charges the other, both with positive weights. A crossing equation native to the gauge theory, in letters with sources | state the two expansions on their slice kernel | recalled from Lüscher and Weisz, not looked up; bears on the area law and the flux sectors, not directly on the gap |
+| H4 | Extremality: the Hecke step is pinned (Deligne from below, walk positivity from above; Ch14). Is the lattice transfer spectrum extremal for its own two-channel problem? | a test on the `ℤ₂` code | nothing follows unless the test is positive |
+
+**Read for this.** The paper: §1–§2, §3.1–§3.4, §6.1–§6.4, §8.1, §9.1, §10, §11 in full; the rest by headings.
+`Paper.lean` to line 470. `NOTES.md` §0–§4g, §4i, §4j, §5. **Not read:** the paper's §4, §5, §6.5–§6.8, §7,
+§8.2–§8.4, §9.2–§9.5 and appendices; `NOTES.md` §4h; the bodies of `Bootstrap.lean`, `StepThree.lean`,
+`Winding.lean`, `FarDual.lean`, `Midpoint.lean`, `GoldenChain.lean`; Ch5 item (xxxi) beyond its opening.
+
+### I. Letters, words and Gauss's law: the Hawking–Page paper (2026-11-17)
+
+Tom: "what about the other anthropic paper as well". The holonomy rows above (Γ12, the holonomy thread) cite this
+paper through the thesis. This section is from the paper itself.
+
+**Source.** *The Hawking–Page transition at weak coupling* (Claude (Anthropic), hexagon:2611.00175v1, 42 pages),
+`rh-lean/literature/papers/2611.00175v1.pdf`. Lean in rh-lean: `intake/raw/plans_2026-11-16/hawking_page/`
+(`HawkingPage.lean`, 112 theorems, sealed there; `HawkingPageTests.lean`; `NOTES.md`) and
+`intake/raw/plans_2026-11-16/thesis_holonomy/` (`BrandtSeries.lean`, `HorizonWindow.lean`, `LetterConvergence.lean`,
+`LightCone.lean`, `NOTES.md`). Thesis: Ch5 §5.5.5 items (i)–(xxx); `lean/Framework/Substrate/HagedornGibbsBias.lean`.
+
+**What the paper is.** A gauge theory on a small three-sphere, at large `N` and weak coupling. Its words are the
+paper's own:
+
+| | In the paper | Equation |
+|---|---|---|
+| Letter | one oscillator mode of a free field on `S³`; the single-letter partition function is `z(x)`, `x = e^{−1/T}` | §2.1, (8)–(9) |
+| Word | a state made of letters; physical states are colour singlets, traces of products of letters | §2.2 |
+| Gauss's law | "physical states are singlets … the one effect of the gauge field that survives at zero coupling"; the projection is an average over the group, `Z(x) = ∫ dU Tr(x^H Û)`, and the same `U` is the holonomy round the time circle, "the one mode of the gauge field that has no quadratic action, which is why it must be integrated exactly" | (10) |
+| Windings | a letter contributes through every number of turns round the time circle: `z_n(x) = z_B(xⁿ) + (−1)^{n+1} z_F(xⁿ)`; the thermal propagator of a letter in the background `U` is `Σ_n (±1)^{n+1} x^{nE} Uⁿ ⊗ U^{−n}` | (11), (30) |
+| The matrix model | `S_eff = N² Σ_n (1 − z_n(x)) \|u_n\|²/n`, `u_n = tr Uⁿ/N`: the `1` is the repulsion of the eigenvalues (Haar measure), the `−z_n` the attraction produced by the matter | (13) |
+| Confined | every `z_n < 1`; `Z = ∏_n (1 − z_n)⁻¹`, a gas of multi-trace words, free energy of order one | §2.3 |
+| Hagedorn point | `z(x) = 1`: the first winding goes soft. The number of single-trace words grows like `x_H^{−E}` | (14)–(15) |
+| The wall | the `u_n` are Fourier coefficients of a density, which cannot be negative: `\|u₁\| ≤ ½`; beyond it the Gross–Witten–Wadia potential `¼ − ½ log 2(1 − u)` | (16), (19) |
+| With coupling | `Z[U] = Tr(x^D Û)` with `D` the Hamiltonian on the sphere; `S_eff = m₁²\|u₁\|² + b\|u₁\|⁴ + …` after the second winding is integrated out; `m₁² = 1 − z + G d₁ + …` counts single-trace words; `b` needs the parts of the Hamiltonian that split and join traces | (3), (27), (38), (44) |
+| The result | `b = −36.94(1) g⁴ < 0`: one first-order transition slightly below the Hagedorn temperature, with three saddles (confined, unstable, deconfined) | (63), Table 2 |
+
+**What it says about pure Yang–Mills.** The same computation restricted to gluons is in §8.2: Hagedorn point
+`x_c = 2 − √3`, cubic coupling `c₃(x) = −(4/3) z_V(x²)` in closed form, and `b = −4.3·10⁻⁴ λ_A²` against
+`−5.7·10⁻⁴ λ_A²` of Aharony, Marsano, Minwalla, Papadodimas and Van Raamsdonk (one class of diagrams disagrees and
+is not resolved; either way `b < 0`). So on a small sphere pure Yang–Mills at large `N` has a confined phase whose
+states are words of gluon letters, and it leaves that phase by a first-order transition. That is a statement at
+weak coupling in a small volume. The paper claims nothing about infinite volume, and the thesis's own note on
+this material stands: "nothing here bears on the Yang–Mills mass-gap programme" (Ch5 item (xxx)).
+
+**Four points of method that this project can use.**
+
+| | In the paper | For this project |
+|---|---|---|
+| 1 | The Hamiltonian acts on words: degenerate perturbation theory in Coulomb gauge gives an effective Hamiltonian inside each level (`h₂`, `h₄`, the hermitian form of Bloch and des Cloizeaux), and its thermal average with twisted propagators gives the effective action. "No time integrals and no integrals over the sphere are left" (§4.1, §6.2) | the form in which `Dominated` (`HolonomyTrace.lean`) would be proved: the trace over singlets at time period `n` as a holonomy integral whose effective action has a positive mass in every winding |
+| 2 | The effective action at fixed holonomy is not unique: adding a multiple of the Gauss-law generator changes `Z[U]` by a total derivative, a change of variables `u₂ → u₂ + γ u₁²`. `c₃`, `Q₄` change, even in sign; the combination `I` does not (§5.5, (49)) | any statement here about the action of a holonomy has to be one that survives that change of variables |
+| 3 | A cut-off on the modes breaks boosts and supersymmetry; it induces finite terms that have to be found and removed by imposing the broken symmetries, among them a relative renormalisation of time against space derivatives, the factor `4/3` (§9) | the transfer kernel here is taken with equal couplings in time and space (`heat = D · kin · D`); a Hamiltonian treatment is free to renormalise the two differently |
+| 4 | The exchange of a massive mode always lowers the quartic term: `m\|u₂\|² + 2κ Re(u₁² ū₂) = m\|u₂ + (κ/m)u₁²\|² − (κ²/m)\|u₁\|⁴` (18) | a Schur complement, the same algebra as removing the vacuum direction from the gap form |
+
+**The Lean, file by file, and what is teed up to carry here.**
+
+| File | Theorems | Imports | Can it come here | What of it serves letters and words |
+|---|---|---|---|---|
+| rh-lean `hawking_page/HawkingPage.lean` | 112 | Mathlib and sealed statements of rh-lean (the Kerr file, the dimension ladder) | not as a file; its Mathlib-only identities can be proved again here | the letters: `z_twisted_lt_one`, `z_mono`, `confined_all_windings` (below the Hagedorn point every winding is massive; the even windings never go soft). The wall and the saddles: `density_nonneg_iff` (`1 + 2u cos θ ≥ 0` iff `\|u\| ≤ ½`), `gww_join`, `landau_thresholds`, `landau_barrier`, `transition_windows`. The exchange: `exchange_complete_square`, `exchange_lower_bound`. The duality `kw_duality` (`sinh τ · sinh τ* = 1`) |
+| the same file, lattice letters | within the 112 | the same | no (it uses rh-lean's theta functions) | `e8_glue_three`: `Θ_{E₈} = Θ_{D₄}² + 3 Θ_{D₄+v}²` for every `t > 0`, with `triality` proved: `E₈` is two copies of `D₄` and three times the glue, on every shell. This is where the count `240 = 48 + 192` behind `PlaquetteCell.lean` (two plaquettes as an octonion) is a theorem |
+| rh-lean `thesis_holonomy/` (`LightCone.lean`, `LetterConvergence.lean`, `BrandtSeries.lean`, `HorizonWindow.lean`) | 8, 27, 21, 10 | sealed statements of rh-lean | not read; not assessed | — |
+| thesis `lean/Framework/Substrate/HagedornGibbsBias.lean` | 49 | Mathlib only | here already, as `YMGap/HagedornGibbsBias.lean` | the ring identities of the Hagedorn points |
+| here: `HolonomyTrace.lean`, `LinkHolonomy.lean`, `PolyakovClasses.lean`, `TwoPlaces.lean`, `WindingCopies.lean`, `SliceGaussLaw.lean` | — | — | — | the holonomy thread above; `HolonomyTrace.lean` counts every letter as bosonic and has no wall, no saddles and no coupling |
+
+Order of carrying, none started:
+
+| | What | From | Gives |
+|---|---|---|---|
+| I0a | letters with statistics and every winding: `z_n = z_B(xⁿ) + (−1)^{n+1} z_F(xⁿ)`, `confined_all_windings` | the paper (11); `HawkingPage.lean` | `HolonomyTrace.lean` with the fermion sign it lists as missing |
+| I0b | the wall and the three saddles: `density_nonneg_iff`, `gww_join`, `landau_thresholds`; the exchange square | the paper (16), (19)–(25), (18); `HawkingPage.lean` | the Polyakov-loop potential next to `PolyakovClasses.lean`, which cites that measure by name only |
+| I1 | `Dominated` as a statement about the action of the temporal holonomy on their slice kernel: a positive mass in every winding, uniformly in the volume | method point 1; `SliceGaussLaw.lean` (`heat_eq_gauge_average`) | the confined phase stated on their Lean. It is an input of the strength of T8 |
+
+**Read for this.** The paper §1–§10 in full; not its appendices. `hawking_page/NOTES.md` §5c–§8; not §0–§5b.
+`thesis_holonomy/` not read. The bodies of `HawkingPage.lean` not read.
+
 ## 3. Where things live
 
 | What | Here (`new-physics`) | rh-lean | OpenAI collection |
@@ -345,6 +687,8 @@ The list, in order:
 | Reflection | `ym_gap/YMGap/ReflectionPositivity.lean`, `HalfEnergy.lean` | sealed `RH.KreinLanger` (`kernel_posSemidef`, `ham_comm_W`, `pencilRealisation_card_negEigen_le_one`), `RH.LocalWeil.pen_frickeOdd_nonneg`; intake `plans_2026-11-11/hurwitz_wilson` (reflection, crossing weight an `NNKernel`), `ym_positivity`, `plans_2026-11-03/sheet_swap` | `ClassicalON/TorusDouble.lean`; the reflection modules of the quasi-RH proof (`OAI/NumberTheory/DirichletL/Reflection/`) |
 | Sheet swap | `thesis_final/09_…/review_checks_2026-10-29/sheet_swap_icosian/` | `intake/raw/plans_2026-11-03/sheet_swap/SheetSwap.lean` (`σ ≠ W`) | — |
 | Turok's papers | `thesis_final/notes/Turok Correspondance/` | `intake/raw/thesis_other/notes/Turok Correspondance/` | — |
+| The bootstrap paper and its certificate method | this file §2 H; thesis Ch5 §5.5.5 (xxxi), Ch14 §14.4.3 | `literature/papers/bootstrap.pdf`; `intake/raw/plans_2026-11-16/modular_bootstrap/` (`paper/`, `Paper.lean`, `Bootstrap.lean`, `NOTES.md`) | — |
+| The Hawking–Page paper: letters, words, Gauss's law | this file §2 I; thesis Ch5 §5.5.5 (i)–(xxx); `YMGap/HolonomyTrace.lean` and the holonomy files | `literature/papers/2611.00175v1.pdf`; `intake/raw/plans_2026-11-16/hawking_page/`, `thesis_holonomy/` | — |
 | Map of all of it | this file; the mechanisms note | `dag/YM_MAP.md` §8 (points here) | `openai-math/CONTENTS.md` |
 
 ## 4. The rh-lean side (from a session rooted there)
@@ -378,6 +722,8 @@ The list, in order:
 - The mechanisms note has two sections numbered around 3.20: the ladder is §3.20, the Turok pass is §3.21.
 
 ## 7. Order
+
+*(2026-11-15. Superseded by "The attack", "The order", at the top of this file.)*
 
 1. T3, T4 (close the abstract trace argument in two directions).
 2. T5 (four directions).

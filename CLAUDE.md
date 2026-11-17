@@ -5,8 +5,18 @@ Facts only, in the manner of the repository's own `CLAUDE.md`. Written 2026-11-1
 - **What this is.** Additions to the OpenAI Yang–Mills Lean (submission of 2026-10-28), aiming at their existence
   statement with a mass gap: `YangMills.JointExistenceWithGap` (`YMGap/MassGap.lean`). One `sorry`:
   `YangMills.wordLossContraction` in `YMGap/Challenge.lean`, outside the default target.
-- **Read first.** `docs/OPENAI_SUBMISSION.md` (what their Lean proves and what is open), `dag/ROUTES.md` (the
-  routes, the doors, computed status), `dag/INVENTORY.md` (every module by area), `PLAN.md`.
+- **Read first, in this order.** `PLAN.md`, its first four sections: their proof point by point (P1–P9), what the
+  record says the gap is (Γ1–Γ12), each track on its point of the proof, and **"The attack"** (the two arenas, the
+  connections that are theorems, three lines of attack, the facts still to settle, the order). Then
+  `docs/OPENAI_SUBMISSION.md` (what their Lean proves and what is open), `dag/ROUTES.md` (the routes, the doors,
+  computed status), `dag/INVENTORY.md` (every module by area), `dag/THEIR_LIBRARY.md` (their library indexed).
+- **Where things are.** The two Anthropic papers and their Lean: `PLAN.md` §2 H (bootstrap, certificates) and §2 I
+  (Hawking–Page, letters and words); the papers and the Lean are in `~/Developer/rh-lean` (`literature/papers/`,
+  `intake/raw/plans_2026-11-16/modular_bootstrap/`, `hawking_page/`, `thesis_holonomy/`), read-only from here. The
+  thesis-side account: `thesis_final/09_strong_yangmills_qed_precision/OPENAI_YM_THESIS_MECHANISMS_2026-11-14.md`
+  and `thesis_final/14_number_theory/chapter.md` §14.4. The assessment of their proof:
+  `~/Developer/rh-lean/intake/raw/yangmills_ym/docs/assessment-1.pdf`.
+- **When work lands.** Correct the line of `PLAN.md` it changes ("The attack" tables first), in the same commit.
 - **Pin.** Lean 4.32.0, Mathlib `81a5d25` (theirs). Not rh-lean's pin (4.33.1); a file from rh-lean is adapted and
   its changes recorded in a `.pin.diff`.
 - **Not ours, never edited.** `YM/`, the eleven top-level files of the submission, `OAI/`, `Definitions/`: byte for

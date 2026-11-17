@@ -30,6 +30,7 @@ For a finite family `ι` of links, with the product `law` of the Haar probabilit
   `prodStep β h X = ∫ ∏_p linkWeight β (X_p⁻¹ Y_p) h(Y) dY`.
 * **`norm_prodOp_le`**: for `β ≥ 0` and `h` of mean zero,
   `‖P h‖ ≤ linkZ^{#ι} (1 − e^{−2β}/linkZ) ‖h‖`, in every volume.
+* `integral_prodOp`: `∫ P h = linkZ^{#ι} ∫ h`.
 
 ## What is not here
 
@@ -680,5 +681,34 @@ theorem norm_prodOp_le {β : ℝ} (hβ : 0 ≤ β) (h : Fn G ι) (h0 : ∫ X, h 
   have h2 := (inv_mul_le_iff₀ hZN).mp h1
   unfold prodOp
   linarith
+
+/-! ## The integral of the product of the steps -/
+
+/-- The integral of the step on a link is `linkZ` times the integral. -/
+lemma integral_coordStep (v : ι) (β : ℝ) {h : (ι → G.El) → ℝ} (hh : Continuous h) :
+    ∫ X, coordStep G v β h X ∂(law G ι) = linkZ G β * ∫ X, h X ∂(law G ι) := by
+  rw [integral_resample G v (continuous_coordStep G v β hh), integral_resample G v hh,
+    ← integral_const_mul]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun X => ?_)
+  show ∫ g, coordStep G v β h (update X v g) ∂G.probHaar =
+    linkZ G β * ∫ g, h (update X v g) ∂G.probHaar
+  simp only [coordStep_update]
+  exact integral_linkStep G β (continuous_fiber G v hh X)
+
+lemma integral_list_step (β : ℝ) (l : List ι) (f : Fn G ι) :
+    ∫ X, (l.map fun v => step G v β).prod f X ∂(law G ι) =
+      linkZ G β ^ l.length * ∫ X, f X ∂(law G ι) := by
+  induction l with
+  | nil => simp
+  | cons v l ih =>
+    rw [List.map_cons, List.prod_cons, List.length_cons, pow_succ']
+    show ∫ X, coordStep G v β (fun Z => (l.map fun v => step G v β).prod f Z) X ∂(law G ι) = _
+    rw [integral_coordStep G v β (Fn.continuous G ((l.map fun v => step G v β).prod f)), ih, mul_assoc]
+
+/-- **The product of the steps over all the links multiplies the integral by `linkZ^{#links}`.** -/
+theorem integral_prodOp (β : ℝ) (f : Fn G ι) :
+    ∫ X, prodOp G β f X ∂(law G ι) = linkZ G β ^ Fintype.card ι * ∫ X, f X ∂(law G ι) := by
+  unfold prodOp
+  rw [integral_list_step, Finset.length_toList, Finset.card_univ]
 
 end YangMills.SliceTensor

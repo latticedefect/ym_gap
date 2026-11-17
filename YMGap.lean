@@ -99,6 +99,7 @@ import YMGap.TensorContraction
 import YMGap.KineticDoeblin
 import YMGap.SliceTensor
 import YMGap.KineticSlice
+import YMGap.FirstEigenvalue
 import YMGap.ClassSplit
 import YMGap.HalfStep
 import YMGap.HalfStepNoise

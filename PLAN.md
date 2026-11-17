@@ -88,6 +88,25 @@ stated that inequality in the thesis's terms and pinned down what is missing.
 - **Missing, in order of weight.** (1) Any statement that carries Deligne's bound from functions on the 15 lattice
   classes to functions of gauge fields on those lattices. This is the real gap in the idea. (2) A half-step kernel
   with a measure, on the tori a half-step lands on (`ℤ⁴/βℤ⁴`, not cubic).
+- **Where (1) and (2) stand, 2026-11-16 evening** (Tom: "All, 1a first"; commits `49c5ff474` to `98ccc9d89`).
+  - (1), the class route: the bound carries to the class part of every observable of a field over the classes and to
+    nothing else. `ClassSplit.lean`: `totalVar = within + between`; one half-step contracts `between` by
+    `4q/(q+1)²` and does not increase `within` (`within_step_le`, no hypothesis); an agreeing observable keeps
+    `within` exactly (`within_of_agree`). A contraction of the fluctuation within a class has to come from the
+    field's own law.
+  - (1), the letter route: the `q`-weight reaches a gauge-field observable in Euclidean time. `LetterCoupling.lean`:
+    for `SU(d)`, `d ≥ 2`, and `U(d)`, every `q > 1` has a coupling `β_q` with `letter⁴ = 1/q`; there `t` kinetic
+    steps multiply every spatial plaquette by exactly `q^{−t}` and the plaquette word's loss contracts by `1/q` at
+    every step. Zero spatial coupling only; the spatial coupling is the open piece of this route.
+  - (2): `HalfStep.lean` (any sublattice, gauge covariant; the torus, coarse period `kᾱℤ⁴`, not cubic),
+    `HalfStepNoise.lean` (the noise kernel around it, a gauge-covariant probability density),
+    `HalfStepHaar.lean` (the half-step carries the Haar product over the links of `ℤ⁴` to itself for the four
+    sublattices of norm 3; `haarField`, the first member of `FieldFamily` with a gauge field and consistency proved,
+    at `β = 0`).
+  - The factorisation asked for in the mechanisms note §3.25 fails for the staircase: `straight_not_determined_two`
+    (for `α = 1 + i + j` the submission's straight coarse link is not a function of two half-steps).
+  - Not done: the fifteen classes' lattices and half-step bases (from the Brandt module) and their certificates; the
+    noisy kernel at Haar measure; any coupling `β ≠ 0` for `consistent`. `WordLossContraction` is untouched.
 
 **Learned today, including what does not work.**
 

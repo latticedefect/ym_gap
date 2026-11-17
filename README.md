@@ -6,7 +6,57 @@ The OpenAI submission of 2026-10-28 proves `YangMills.JointExistence` (`Challeng
 statement files import only Mathlib, so statements about its conclusions can be written and checked without its
 9,477 source files. This project holds such statements.
 
-## Layout
+## Start here
+
+| To know | Read |
+|---|---|
+| what the OpenAI Lean proves, what it leaves open, and exactly what this project is trying to add | [docs/OPENAI_SUBMISSION.md](docs/OPENAI_SUBMISSION.md) |
+| the routes to the terminal: every closed statement with its computed status, the doors and their axioms, the modules on no route | [dag/ROUTES.md](dag/ROUTES.md) (generated) |
+| every module, by area, with what a route uses of it | [dag/INVENTORY.md](dag/INVENTORY.md) (generated) |
+| every theorem with its conclusion | [dag/THEOREMS.md](dag/THEOREMS.md) (generated) |
+| their library: folders, sizes, and the files of theirs that ours import | [dag/THEIR_LIBRARY.md](dag/THEIR_LIBRARY.md) (generated) |
+| the plan and the tracks | [PLAN.md](PLAN.md) |
+| each result in prose, in the order it was proved | the sections of this file, below |
+| the session log (lettered entries) and the thesis-side account | `thesis_final/agents.md`; `thesis_final/09_strong_yangmills_qed_precision/OPENAI_YM_THESIS_MECHANISMS_2026-11-14.md` |
+
+One `sorry` in the project: `YangMills.wordLossContraction` in `YMGap/Challenge.lean`, which no file imports and
+which is outside the default target. Status is never typed in: it is computed by `scripts/graph.py` and printed in
+`dag/`.
+
+## The folder
+
+| Path | What it is | Lake library |
+|---|---|---|
+| `PublicTheory.lean`, `PublicWilson.lean`, `ChallengeSpec.lean` | the submission's public statement files, byte for byte | `WilsonPublic` |
+| `YM/` (9,456 files), `PublicView.lean`, `WilsonBridge.lean`, `HierarchyBridge.lean`, `TraceBridge.lean`, `ContactSpec.lean`, `ContactBridge.lean`, `Construction.lean`, `Solution.lean` | the submission's library and final theorem, byte for byte from yang-mills-group/YM @ 55ba9fc; hashes in `SPEC.sha256`; licence and notice in `LICENSE.openai-ym`, `NOTICE.openai-ym` | `YMVendor` |
+| `OAI/` | three files of openai/math, byte for byte; hashes in `OAI.sha256` | `OAIVendor` |
+| `Definitions/`, `GoldenResidue.lean`, `GoldenResidue.pin.diff` | two files from rh-lean, the second adapted to this pin (the diff records the ten lines) | `RHVendor` |
+| `RHClose/` | rh-lean's half-step chain, adapted to this pin (`*.pin.diff`); each file checked alone | none: not in `lakefile.toml`, and no module imports it |
+| `YMGap/`, `YMGap.lean` | this project's modules and the root that imports them | `YMGap` (default target) |
+| `dag/` | the graph, generated from the compiled project; `dag/README.md` says how | — |
+| `docs/` | `OPENAI_SUBMISSION.md` (their Lean and the open statement); `SUMMARY_2026-11-15.md` (the reference-level session) | — |
+| `scripts/` | `graph.py` and `graph_body.lean` (the graph), `their_library.py` (the index of `YM/`), `cert167.sage` (the certificate at level 167) | — |
+| `scratch_phase_gap/` | `#print axioms` files for the route and for the side files | — |
+| `scratch_small_torus/` | the small-torus study of the transfer step: Sage script, receipts, `RESULTS.md` | — |
+
+## Checks
+
+    shasum -a 256 -c SPEC.sha256 | grep -v ': OK$'        # their files unchanged (prints nothing)
+    shasum -a 256 -c OAI.sha256
+    lake env lean YMGap/<Module>.lean                      # check one module (no whole build)
+    python3 scripts/graph.py                               # read the compiled project, rewrite dag/
+    python3 scripts/graph.py --derive                      # rewrite dag/ from the last reading
+    python3 scripts/their_library.py                       # rewrite dag/THEIR_LIBRARY.md
+
+A new module gets, in the commit that adds it: its `import` in `YMGap.lean`, its area in `scripts/graph.py`
+(`AREAS`), and a regenerated `dag/`. `dag/INVENTORY.md` §Checks names any module that misses one of these.
+
+## Layout, file by file (written by hand; kept as the record)
+
+The generated table is `dag/INVENTORY.md`. This one was written as the files were added and stops at
+`EigenRatio.lean`; thirteen modules have no row here (`ChargeConjugation`, `HagedornGibbsBias`, `LinkHolonomy`,
+`NormTwo`, `PlaquetteCell`, `PolyakovClasses`, `RectangleSpans`, `SliceDoubling`, `SliceGap`, `TwoPlaces`,
+`WilsonSelection`, `WindingCopies`, `ZeroMomentumGap`).
 
 | File | What it is |
 |---|---|
@@ -102,7 +152,9 @@ statement files import only Mathlib, so statements about its conclusions can be 
 | `YMGap/SliceTensor.lean` | on `KineticDoeblin.lean`, `TensorContraction.lean`: **the product of the one-link steps over a finite family of links contracts mean-zero functions, with the same constant in every volume**. Resampling one link preserves the product measure (`measurePreserving_update`, **`integral_resample`**). `coordStep v β` is the one-link step on the link `v` (at `β = 0` the average over `v`): it preserves continuity, has norm at most `linkZ` (`coordStep_sq_le_all`), contracts functions with zero average over `v` by `linkZ − e^{−2β}` (`coordStep_sq_le`), commutes with the steps on other links (`coordStep_comm`), and the average is symmetric (`integral_average_mul`). `Fn G ι` is the space of continuous functions with the `L²` form; the steps are bounded operators on it (`step`, `avg`, `nstep`) and satisfy the hypotheses of the tensorisation (**`norm_list_nstep_le`**). The product over all links is one integral against the product weight (**`list_step_apply`**, **`prodOp_apply`**), and **`norm_prodOp_le`**: `‖P h‖ ≤ linkZ^{#links} (1 − e^{−2β}/linkZ) ‖h‖` for `β ≥ 0` and `h` of mean zero; no `sorry` |
 | `YMGap/KineticSlice.lean` | on `LetterFlip.lean`, `SliceTensor.lean`, `SliceGaussLaw.lean`: **the kinetic contraction, proved**. The kinetic weight is the product of the one-link weights at the gauge-transformed earlier slice (`exp_transition_repaint`), so `∫ kin(X, Y) h(Y) dY = ∫ du (P h)(repaint X u⁻¹)` (**`integral_kinR_mul`**); a gauge transformation preserves the measure, and Cauchy–Schwarz gives **`kineticContraction`**: `LetterFlip.KineticContraction G a β (1 − e^{−2β}/linkZ β)` for every `β ≥ 0` and every volume. Hence **`heat_form_le`**: for continuous `f` whose dressed function `e^{−βV/2} f` has mean zero, `Re ∬ f heat f ≤ linkZ^{#links} (1 − e^{−2β}/linkZ) ∫ (e^{−βV/2} f)²`, with no hypothesis left. This bounds the second eigenvalue of the submission's kernel in units of the kinetic vacuum; the first eigenvalue is not bounded below, so it is not a gap; the constant tends to 1 as `β → ∞`; no `sorry` |
 | `YMGap/FirstEigenvalue.lean` | on `KineticSlice.lean`: **the first eigenvalue of the submission's kernel from below, the second from above, in units of the kinetic vacuum**. The kinetic kernel is nonnegative with mass `linkZ^{#links}` in each variable (`integral_kinR`, `integral_integral_kinR_mul`). **`heat_vacuum_ge`** (Jensen, by the tangent line of the exponential at the mean): `linkZ^{#links} · exp(−β ∫ V) ≤ Re ∬ heat` for every `β`; the right side is the form at the constant function. **`heat_second_le`** (min–max, no spectral theory): any two continuous functions have a combination, coefficients not both zero, on which the form is at most `linkZ^{#links} (1 − e^{−2β}/linkZ)` times the square norm. **`heat_gap_window`**, `heat_gap_of_small`: the two are separated when `1 − e^{−2β}/linkZ < exp(−β ∫ V)`, in particular when `< exp(−2β · #plaquettes)`. The window closes as the volume grows at fixed `β`: the first eigenvalue is exponentially smaller than `linkZ^{#links}`, so these units cannot give a volume-uniform gap; no `sorry` |
-| `YMGap/EigenRatio.lean` | on `FirstEigenvalue.lean`: **the second eigenvalue against the first, relative to a positive eigenfunction**. For `β ≥ 0` the kinetic kernel lies in `[e^{−2β·#links}, 1]` (`kinR_ge`, `kinR_le_one`), so the kernel `heat` lies between `c · D⊗D` and `D⊗D`, `c = e^{−2β·#links}` (`heatR_le`, `remR_nonneg`). The Schur test on a compact space with a positive test function (`schur_form_le`). **`heat_form_le_of_eigenfunction`**: if `Ω` is a positive continuous function with `transfer Ω = λ Ω`, then on every continuous `f` orthogonal to the half weight `Re ∬ f heat f ≤ (1 − e^{−2β·#links}) λ ∫ f²`; `eigenfunction_rayleigh`: the form at `Ω` is `λ ∫ Ω²`; **`heat_second_le_of_eigenfunction`**: the min–max form. So `λ₁ ≤ (1 − e^{−2β·#links}) λ₀` at every `β ≥ 0` in every finite volume. The eigenfunction is a hypothesis (its existence is not in the library); the constant tends to 1 as the volume grows; no `sorry` |
+| `YMGap/EigenRatio.lean` | on `FirstEigenvalue.lean`: **the second eigenvalue against the first, relative to a positive eigenfunction**. For `β ≥ 0` the kinetic kernel lies in `[e^{−2β·#links}, 1]` (`kinR_ge`, `kinR_le_one`), so the kernel `heat` lies between `c · D⊗D` and `D⊗D`, `c = e^{−2β·#links}` (`heatR_le`, `remR_nonneg`). The Schur test on a compact space with a positive test function (`schur_form_le`). **`heat_form_le_of_eigenfunction`**: if `Ω` is a positive continuous function with `transfer Ω = λ Ω`, then on every continuous `f` orthogonal to the half weight `Re ∬ f heat f ≤ (1 − e^{−2β·#links}) λ ∫ f²`; `eigenfunction_rayleigh`: the form at `Ω` is `λ ∫ Ω²`; **`heat_second_le_of_eigenfunction`**: the min–max form. So `λ₁ ≤ (1 − e^{−2β·#links}) λ₀` at every `β ≥ 0` in every finite volume. The eigenfunction is a hypothesis in this file; it is supplied by `PositiveEigenfunction.lean` and `FiniteVolumeGap.lean`; the constant tends to 1 as the volume grows; no `sorry` |
+| `YMGap/PositiveEigenfunction.lean` | on `SliceTensor.lean` (two helper lemmas), otherwise Mathlib only: **a positive kernel with a Doeblin floor has a positive continuous eigenfunction** (Jentzsch's theorem in that case, by power iteration; no spectral theory). On a compact space with a probability measure, for a continuous kernel with `c · d(x) d(y) ≤ k(x, y) ≤ d(x) d(y)`, `d > 0` continuous, `0 < c ≤ 1` (`Doeblin`): the iterates `w_{j+1} = T w_j` of `d` satisfy `lo j · w_j ≤ w_{j+1} ≤ hi j · w_j` with `hi j − lo j = (1 − c)^{j+1} ∫ d²` (**`invariant`**, `hi_sub_lo`); the normalised iterates are Cauchy in the supremum norm at a geometric rate (`dist_nw_le`); **`exists_pos_eigenfunction`**: there are a continuous `Ω > 0` and `λ > 0` with `∫ k(x, y) Ω(y) dν(y) = λ Ω(x)`; no `sorry` |
+| `YMGap/FiniteVolumeGap.lean` | on `EigenRatio.lean`, `PositiveEigenfunction.lean`: **the spectral gap of the submission's transfer kernel in finite volume, with no hypothesis**. `doeblin_heat`: for `β ≥ 0` the kernel has the Doeblin floor `e^{−2β·#links}`; **`exists_positive_eigenfunction`**: the transfer operator has a positive continuous eigenfunction with a positive eigenvalue; `heat_form_le_top`: that eigenvalue is the top of the form; **`finite_volume_gap`**: for `β ≥ 0` there are `Ω > 0` continuous and `λ > 0` with `transfer Ω = λ Ω`, form `≤ λ ∫ f²` on every continuous `f`, and form `≤ (1 − e^{−2β·#links}) λ ∫ f²` on every continuous `f` orthogonal to the half weight; **`second_eigenvalue_le`**: the min–max form. Not uniform in the volume: the constant tends to 1 as the number of links grows (the infinite-volume gap at strong coupling is `SpectralGap.lean`, a different statement); no `sorry` |
 | `YMGap/ClassSplit.lean` | on `ClassField.lean`: **the class part and the fluctuation within a class**. For an observable of a field over the classes, `totalVar = within + between` (`totalVar_eq`: the variance in each class, weighted by the masses, plus the variance over the classes of the class profile); in one half-step the class part contracts by `4q/(q+1)²` with the bound (`between_step_le`) and the fluctuation does not grow, with no hypothesis (**`within_step_le`**); **`totalVar_step_le`**; `level167_totalVar_step_le` (`8/9`), `level167_three_totalVar_step_le` (`3/4`); an observable on which the half-steps agree keeps its fluctuation exactly (**`within_of_agree`**). The bound reaches the class part and nothing else; no gauge field; no `sorry` |
 | `YMGap/HalfStep.lean` | Mathlib and `HalfBlockKernel.lean` only: **the half-step onto any sublattice, on the torus, and what it forgets**. The transport reads only the links of its path (`transport_congr`); the half-step onto the sublattice spanned by any four vectors `M μ` (`halfStep`, **`halfStep_gauge`**, `two_halfSteps`), of which the quaternion half-step is a case (`halfBlock_eq_halfStep`); the half-step of a field periodic under `Λ` is periodic under `{y : lin M y ∈ Λ}` (**`halfStep_periodic`**); for `N(α) = q` and fine period `qk ℤ⁴` the coarse period is `k ᾱ ℤ⁴` (**`coarsePeriod_mul`**), not cubic for `α = 1 + i + j` (`coarsePeriod_not_cubic`); for `α₃ = 1 + i + j` the fine link from `e₀` to `2e₀` is on the submission's straight coarse link `0 → 3e₀` and on no staircase (`halfBlock_α₃_indicator`), so no function of one half-step's field, or of two (`α₃` then `ᾱ₃`, landing on `3ℤ⁴`), gives the straight link (**`straight_not_determined`**, **`straight_not_determined_two`**); no measure; no `sorry` |
 | `YMGap/HalfStepNoise.lean` | Mathlib and `HalfStep.lean` only: **the noise kernel around the half-step**, built as the submission's `StepData.noise`: `noise μ w Q V = ∏_b Z⁻¹ w(V_b Q_b⁻¹)` on a finite set of coarse links, a probability density against the Haar product for every prediction (**`integral_noise`**, right invariance) and unchanged by the same transformation of prediction and field for a class function `w` (`noise_conj`); the transport is measurable in the fine field (`measurable_transport`); the half-step kernel `halfStepDensity` (noise around the half-step's prediction) is a probability density for every fine field (**`halfStepDensity_total`**), jointly measurable, and gauge covariant (**`halfStepDensity_gauge`**); no frames; no `sorry` |

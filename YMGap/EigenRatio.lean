@@ -29,8 +29,9 @@ functions orthogonal to `D` the forms of `T` and `R` agree.
 
 ## What is not here
 
-* The eigenfunction. The existence of a positive continuous `Ω` with `T Ω = λ Ω` (Jentzsch / Krein–Rutman for a
-  continuous positive kernel on a compact space) is a hypothesis; it is not in this library nor in Mathlib.
+* The eigenfunction. The existence of a positive continuous `Ω` with `T Ω = λ Ω` is a hypothesis in this file. It
+  is proved in `YMGap/PositiveEigenfunction.lean` (for any kernel with a Doeblin floor) and applied to the slice in
+  `YMGap/FiniteVolumeGap.lean`, where the statements of this file appear with no hypothesis.
 * A bound uniform in the volume. The constant `1 − e^{−2β·#links}` tends to 1 as the volume grows at fixed `β`.
   It is a gap at every `β ≥ 0` in every finite volume, relative to the true first eigenvalue.
 -/

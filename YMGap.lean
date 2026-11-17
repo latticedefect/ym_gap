@@ -101,6 +101,8 @@ import YMGap.SliceTensor
 import YMGap.KineticSlice
 import YMGap.FirstEigenvalue
 import YMGap.EigenRatio
+import YMGap.PositiveEigenfunction
+import YMGap.FiniteVolumeGap
 import YMGap.ClassSplit
 import YMGap.HalfStep
 import YMGap.HalfStepNoise

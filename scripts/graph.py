@@ -44,7 +44,7 @@ AREAS = [
      "ConstructedVectors ConstructedTransfer ConstructedPhases BlockContraction LatticeContraction SmearedVectors "
      "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction OpeningWord KreinPencil ReplicaArea HeckeStep"),
     ("levels", "The levels: the submission's renormalisation group, level by level",
-     "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling LevelRoute"),
+     "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling LevelRoute RicciFlow"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
      "WilsonLoop WilsonLaw ZeroCoupling ReflectionPositivity TimeReflection LinkClasses ReflectionSplit HalfEnergy "
      "Translation KreinSquares CenterSymmetry TwistedTrace WilsonSelection RectangleSpans"),
@@ -59,7 +59,8 @@ AREAS = [
      "WordHolonomy SpatialFirstOrder SpatialCluster SpatialClosedSet CoarseLoopPairs HalfStepPairs"),
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
      "TraceDoubling TraceConcentration HolonomyTrace WindingCopies TraceFamily TraceCountable "
-     "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace"),
+     "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace "
+     "OpeningGrowth OpeningSize KerrOrbits BlockRoute SpectralTriple TripleRatio TripleJoin"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
      "HalfBlock HalfBlockKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy WordHalfStep"),

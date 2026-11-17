@@ -220,7 +220,10 @@ reflection through a link (`flip_is_level`), and the reversed Wilson loop (`loop
 * The complex statement that the ergosurfaces coincide at `θ = i y` (it is `ergo_touch` in the rh-lean intake,
   with `Complex.cos`), the loop and the torus of the 2026-11-16 note, and any test of the flip against a statement
   of the Riemann hypothesis work.
-* The orbits. No orbital radii are computed here, so "the orbitals flip" is not stated.
+* The orbits. No orbital radii are computed here, so "the orbitals flip" is not stated. Since 2026-11-17 the
+  photon orbits are in `YMGap/KerrOrbits.lean` (the orbit cubic at a real angle, the tripled trace as the same
+  cubic at the imaginary angle, the horizon and an orbit meeting at `a = M`); a flip of the orbits is still not
+  stated.
 
 * The radii `√2` and `√3` are not half-integers: the reading is exact for the two shells of `12` and for the
   horizons, and says nothing about the shells of `6` and `24`.

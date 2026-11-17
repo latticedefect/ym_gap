@@ -162,6 +162,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/HalfStepHaar.lean` | on `HalfStepNoise.lean` and `ClassField.lean`: **the half-step carries Haar measure to Haar measure**. The private-link criterion on finitely many links (**`map_eq_pi_of_private`**: if each coarse link is `A_c · W_{p c}^{±1} · B_c` with distinct private fine links not read by any `A`, `B`, the image of the product of an invariant probability measure is the product); with `PrivateLinks M` the half-step carries the infinite Haar product over the links of `ℤ⁴` to itself (**`map_halfStepF`**); decidable certificates for the four half-step sublattices of norm 3 (`cert3`, by `decide`) and **`map_halfStep_three`**; the member of `FieldFamily` with a gauge field, law the Haar product at every depth, consistency proved (**`haarField`**, `haarField_gauge` for the submission's groups). Zero coupling, one class (the bound is empty); no `sorry` |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
+| `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -2243,6 +2244,36 @@ Checked 2026-11-17: `TransferTrace.lean` compiled alone with `lake env lean -o`,
 `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `trace_pair`, `QuadPairs.toPairRep`,
 `transferForm_of_quadrature`, `thermalVanishes_of_quadThermal`, `jointExistenceWithGap_of_timeDefect_quad`.
 No `lake build` was run.
+
+## The level route on the level lattices (2026-11-17)
+
+Tom: "go back to your list and get everything sorted". Item B2 of the wiring list. `ReferenceLevel.ClustersOnLevels`
+(uniform clustering for insertions on the lattice of a level `j`, every level from some `j₀` on, one constant) is
+what the descent gives from the decay statements restricted to the sites it covers (`clustersOnLevels_of_descent`);
+its passage to the terminal was recorded as not done. `YMGap/LevelRoute.lean` proves it.
+
+* **On-level sites.** `levelAt C p j z m` iterates their embedding from the level-`j` site `z`;
+  `onLevelAt_levelAt` (it is on the level lattice), `place_levelAt` (their `embeds_place`: the physical position
+  does not move), `gridPoint_lift_levelAt`.
+* **`read_clusters_level_generic`**: at a configuration with no coordinate ties all of whose points lie on the
+  lattice of a level `j ≥ j₀`, the approximants are those on-level sites, constant in physical position, and
+  `LevelLatticeTransfer.mesh_step_of_approximants` takes the cutoff to infinity, then the volume (`tendsto_volume`).
+  The second cluster's origin is the floor point (`near`), which `ClustersOnLevels` allows.
+* **`dense_levelGen`**: configurations with no ties on the lattice of some level `j ≥ j₀` are dense (no ties is open,
+  `isOpen_generic`, and dense, their `YM.Dash.full`; the lattice points below a configuration converge to it).
+  **`read_clusters_level`**: the bound at all separated configurations, by continuity (`smooth_read`).
+* **`hierarchy_timeClusters_level`**: time clustering of the mixed continuum state from `ClustersOnLevels`; the
+  phases agree by `phasesAgree_of_uniqueHeat` (`hierarchy_phasesAgree` used only the time clustering).
+* **Doors**: `jointExistenceWithGap_of_levelClustering` (`ConstructedLevelClustering`), and
+  **`jointExistenceWithGap_of_descentOn`** from `ReferenceGapAbove`, `ProjectedInputRefOn`, `ConditionalInputOn`:
+  the level route with both decay statements asked only at on-level sites. The "Not done" notes in the docstrings of
+  `clustersOnLevels_of_descent` (`ReferenceLevel.lean`) and `LevelLatticeTransfer.lean` are superseded by this file
+  (not edited, to avoid recompiling `ReferenceLevel.lean` and the modules on it).
+
+Checked 2026-11-17: `LevelRoute.lean` compiled alone with `lake env lean -o`, no errors, no warnings;
+`#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `read_clusters_level_generic`,
+`dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`, `jointExistenceWithGap_of_levelClustering`,
+`jointExistenceWithGap_of_descentOn`. No `lake build` was run.
 
 ## Build
 

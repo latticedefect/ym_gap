@@ -127,3 +127,4 @@ import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster
 import YMGap.SpatialClosedSet
+import YMGap.CoarseLoopPairs

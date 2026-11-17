@@ -24,6 +24,7 @@ import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster
 import YMGap.SpatialClosedSet
+import YMGap.CoarseLoopPairs
 
 /-! Scratch: axioms behind the main statements of the side files. -/
 
@@ -197,3 +198,16 @@ import YMGap.SpatialClosedSet
 #print axioms YangMills.SpatialClosedSet.seven_le_card_region
 #print axioms YangMills.SpatialClosedSet.tilt_coarseLoop_of_card_lt
 #print axioms YangMills.SpatialClosedSet.abs_tilt_coarseLoop_sub_le
+#print axioms YangMills.CoarseLoopPairs.steps_length
+#print axioms YangMills.CoarseLoopPairs.parallel_card
+#print axioms YangMills.CoarseLoopPairs.blocked_card
+#print axioms YangMills.CoarseLoopPairs.not_blocked_card
+#print axioms YangMills.CoarseLoopPairs.surface_spec
+#print axioms YangMills.CoarseLoopPairs.closedOn_surface
+#print axioms YangMills.CoarseLoopPairs.surface_smallest
+#print axioms YangMills.CoarseLoopPairs.mem_surface_iff
+#print axioms YangMills.CoarseLoopPairs.pairFace_injOn
+#print axioms YangMills.CoarseLoopPairs.pairs_area
+#print axioms YangMills.CoarseLoopPairs.area_seven
+#print axioms YangMills.CoarseLoopPairs.area_all_planes
+#print axioms YangMills.CoarseLoopPairs.surface_all_planes

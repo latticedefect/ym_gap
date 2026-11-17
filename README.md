@@ -166,6 +166,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/SpatialFirstOrder.lean` | on `WordHolonomy.lean` and `SliceTensor.lean`: **the spatial coupling to first order**. The kinetic step of the slice factorises over functions of different links, `P (f g) · linkZ^{#links} = P f · P g` (**`prodStep_mul`**; two words with no common link, **`prodStep_two_words`**). `kinStep = P / linkZ^{#links}` is a mean and `kinCov` its covariance; for a potential `V = Σ_p v_p` and a function `w`, `kinCov V w` is the sum over the `p` whose links meet those `w` reads (**`kinCov_potential`**), of size at most their number times `2 sup|v| sup|w|` in every volume (**`abs_kinCov_potential_le`**). `tilt β s V h X`: the mean of `h` on the next slice in the kinetic law tilted by `e^{−s V/2}`; its derivative at `s = 0` is `−½ kinCov V h` (**`hasDerivAt_tilt`**), so to first order only the plaquettes that share a link with a word act on it (**`hasDerivAt_tilt_potential`**, `hasDerivAt_tilt_words`). On a slice of the submission: their potential is a sum of plaquette words (`potential_eq`); `weight2` divided by its mass is `tilt` at the repainted slice, for each temporal gauge field (**`weight2_ratio`**); the derivative for their potential (**`hasDerivAt_tilt_slice`**); under their `kinR`, two plaquettes with no common link are independent (**`kinR_two_plaquettes`**). First order only: nothing at a fixed `s > 0`, no cluster expansion, no gap |
 | `YMGap/SpatialCluster.lean` | on `SpatialFirstOrder.lean`: **the coupling through the half-step at first order, and at all orders through the cluster of a word**. At zero temporal coupling the kinetic law is the Haar product; there a word that uses every link once is uncorrelated with every function that does not read one of its links (**`integral_word_mul`**, **`kinCov_zero_word`**), so to first order a function is moved only by the plaquettes all of whose links it reads (**`hasDerivAt_tilt_haar`**), the half-stepped field only by the fine plaquettes on its paths (**`hasDerivAt_tilt_haar_block`**), a coarse word only by the fine plaquettes inside its fine word, and not at all if there are none (**`hasDerivAt_tilt_haar_block_word_zero`**); for the half-step by `1 + i + j` the fine loop of the coarse plaquette at the origin contains no fine plaquette, in all six planes (**`no_inner_plaquette_α₃`**). All orders: a part of the potential on links that neither the word nor the rest of the potential reads drops out at every coupling (**`tilt_add_far`**); with a coupling `t_p` on every plaquette the mean of a word depends only on the couplings of a closed set of plaquettes around it (**`tilt_cluster_couplings`**, `tilt_cluster_congr`): connected clusters, without cumulants. In the Haar law, at every coupling, a plaquette with a link that nothing else reads drops out (**`tilt_haar_free_link`**, `tilt_haar_drop`): only sets of plaquettes with every link read twice move a word. No expansion written, no bound on its coefficients, no radius of convergence; the order at which a coarse plaquette first moves is not found |
 | `YMGap/SpatialClosedSet.lean` | on `SpatialCluster.lean`: **the smallest closed set of fine plaquettes on the coarse loop: seven**. `ClosedOn`: a set of plaquettes is closed on a word when every link of the word lies on one of them and every link of each lies on the word or on another of them. In the Haar law a set with no closed subset integrates to zero against the centred word (`integral_prod_mul_sub`), so couplings that contain no closed set leave the mean of the word at its Haar mean (`tilt_haar_of_no_closed`, `tilt_haar_of_card_lt`), and with one coupling `s` the word moves at the order of the smallest closed set or later (`abs_tilt_haar_sub_le`). On `ℤ⁴`, for the fine loop of the coarse plaquette of `1 + i + j` at the origin, in each of the six planes: every closed set has at least seven plaquettes, and there is one of seven (`seven_le_card`, `exists_closed_seven`; the lower bound is a search run by the kernel, `noClosed_sound`). On every finite region: `tilt_coarseLoop_of_card_lt`, `abs_tilt_coarseLoop_sub_le` (the mean of the coarse plaquette is within `K\|s\|⁷` of its Haar mean). Not here: that the seventh order is not zero; a constant uniform in the volume; a coarse law and its coupling; nonzero temporal coupling. |
+| `YMGap/CoarseLoopPairs.lean` | on `SpatialClosedSet.lean`: **the 144 pairs of links of the coarse loop, and the seven that are plaquettes**. The staircase loop of the coarse plaquette of `1 + i + j` has twelve steps (`steps_length`), 144 ordered pairs. Of the nine pairs (step of the first side, step of the second side) two are along a common axis (`parallel_card`); the other seven span plaquettes (`pairFace`, `blocked_card`), which are different, closed on the coarse loop and a smallest closed set, one to one with the seven pairs (`surface_spec`, `closedOn_surface`, `surface_smallest`, `mem_surface_iff`, `pairFace_injOn`); the other `144 − 7 = 137` pairs are not plaquettes (`not_blocked_card`). Over all pairs `i < j` of the steps `Σ s_i ∧ s_j = 2 (a ∧ b)` (`pairs_area`); the six components add to seven and none is zero (`area_seven`, `area_all_planes`); the surface has a plaquette in each of the six coordinate planes (`surface_all_planes`). Not here: that these are the blocked modes of the thesis's `144 − 7 = 137` (Tom's reading). |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
@@ -2470,6 +2471,58 @@ Checked 2026-11-17: `SpatialClosedSet.lean` (951 lines, 45 theorems and lemmas, 
 `lake env lean -o`, no errors, no warnings, 11.5 seconds, 2.1 GB at peak; `#print axioms` gives `propext`,
 `Classical.choice`, `Quot.sound` (or fewer) for its fourteen theorems listed in
 `scratch_phase_gap/AxiomsSide.lean`. No `lake build` was run.
+
+## The 144 pairs of links of the coarse loop: seven are plaquettes, 137 are not (2026-11-17)
+
+Tom, on the seven plaquettes of the section above: "okay that is really important because 12^2 - 144 modes and 7
+are blocked". Asked what the 144 modes are on this loop: "Pairs of its 12 links". `YMGap/CoarseLoopPairs.lean`, on
+`SpatialClosedSet.lean`.
+
+The staircase loop of the coarse plaquette of `1 + i + j` has twelve steps in every plane, three for each of its
+four sides (`steps_length`): `12² = 144` ordered pairs of steps.
+
+**The seven plaquettes are seven pairs.** The loop is a commutator: the first side, the second side, the first
+backwards, the second backwards. A step of the first side and a step of the second side along different axes span
+a plaquette (`pairFace`), and carried over the two sides these plaquettes fill the loop.
+
+- **`parallel_card`**: of the nine pairs (step of the first side, step of the second side), exactly two are along a
+  common axis and span nothing, in each of the six planes.
+- **`blocked_card`**, **`not_blocked_card`**: seven pairs span a plaquette; the other `144 − 7 = 137` pairs of
+  steps do not.
+- **`surface_spec`**, **`closedOn_surface`**, **`surface_smallest`**: the seven plaquettes are different and form
+  a set closed on the coarse loop, so one of the smallest closed sets. **`mem_surface_iff`**, **`pairFace_injOn`**:
+  they correspond one to one to the seven pairs.
+
+**All the pairs measure the same seven.**
+
+- **`pairs_area`**: summed over the pairs `i < j` of the twelve steps, `s_i ∧ s_j = 2 (a ∧ b)`, with `a`, `b` the
+  two sides.
+- **`area_seven`**, **`area_all_planes`**: the six components of `a ∧ b` have absolute values that add to seven,
+  and none is zero.
+- **`surface_all_planes`**: the surface has a plaquette in each of the six coordinate planes. A three-dimensional
+  sublattice has three.
+
+**Beside the thesis.** `thesis_final/lean/Framework/Bedrock/Constants.lean` has `Z_A = 12 = n_c (n_c + 1)`,
+`N_{B_6} = Z_A² = 144`, `b = 7` and `cavity_backbone : N_{B_6} − b = 137`; Chapter 8 reads it as the cavity "minus
+the modes that cannot close in 3D". On this loop: twelve is the four sides times the norm three; the pairs are
+144; seven of them are the plaquettes that close the loop, nine less the two that are parallel; and the closing
+surface needs all six coordinate planes. That the two are the same thing is Tom's reading. No statement here
+relates the kissing number of the FCC lattice or the walk count `N_{B_6}` to this loop, and the 137 other pairs
+do nothing yet: they are counted, not used.
+
+**From the script, not in Lean** (`scratch_closed_set/pairs.py`, in `receipt.txt`). In every plane the 144 ordered
+pairs are 12 of a step with itself, 8 parallel, 20 antiparallel and 104 along different axes. In the four planes
+where the loop has twelve different links, each smallest closed set has 7 plaquettes, 12 links on the loop, 8
+inside and 14 vertices; in the other two, 10, 9 and 13. Every smallest closed set uses all six coordinate planes.
+
+Not here: the identification with the thesis's blocked modes; a statement in which the 137 pairs act; the pairs
+between the other two sides (the same plaquettes; the set of pairs is a choice, the count is not); that every
+smallest closed set, and every spanning surface, needs all six planes; the count for another half-step.
+
+Checked 2026-11-17: `CoarseLoopPairs.lean` (217 lines, 16 theorems and lemmas, no `sorry`) compiled alone with
+`lake env lean -o`, no errors, no warnings, 1.7 GB at peak; `#print axioms` gives `propext`, `Classical.choice`,
+`Quot.sound` (or fewer) for its thirteen theorems listed in `scratch_phase_gap/AxiomsSide.lean`. No `lake build`
+was run.
 
 ## The time transfer spectra on the route: T7 stated, two inputs (2026-11-17)
 

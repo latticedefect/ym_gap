@@ -31,9 +31,9 @@ measure, and on functions of mean zero only the rest of the kernel, of total mas
 ## What is not here
 
 The slice. The kinetic kernel of a slice is the product over its links of this step, with the temporal links
-integrated; realising the coordinate operators on functions of a slice, checking the hypotheses of
-`TensorContraction.form_list_prod_le`, and identifying the result with `PlaquetteLetter.kin` are not done. So
-`LetterFlip.KineticContraction` is still a hypothesis.
+integrated. The coordinate operators on functions of a slice and the hypotheses of the tensorisation are in
+`YMGap/SliceTensor.lean`; the identification with `PlaquetteLetter.kin`, and with it the proof of
+`LetterFlip.KineticContraction`, is in `YMGap/KineticSlice.lean`.
 -/
 
 set_option autoImplicit false

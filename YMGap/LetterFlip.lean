@@ -214,9 +214,11 @@ theorem heat_form_eq_kin_form (β : ℝ) (f g : Leaf G a n → ℝ) :
 /-- **The kinetic contraction** with constant `ℓ`: on continuous real functions with mean zero the form of the
 kinetic kernel is at most `ℓ` times the vacuum's weight times the square norm. For a single link this is the
 statement that every nontrivial letter is at most `ℓ`; for the slice it is the same statement for the product over
-links. It is a hypothesis here: this project has the letters of the matrix entries of one link
-(`LatticeLetter.kinetic_entry`) and of a plaquette (`PlaquetteLetter.kin_plaquette`), not the whole complement of
-the constants. -/
+links. It is a hypothesis in this file. It is proved in `YMGap/KineticSlice.lean` (`kineticContraction`) with the
+Doeblin constant `ℓ = 1 − e^{−2β}/linkZ β`, for `β ≥ 0` and in every volume; the sharp constant, the largest
+nontrivial letter, is not proved (the project has the letters of the matrix entries of one link,
+`LatticeLetter.kinetic_entry`, and of a plaquette, `PlaquetteLetter.kin_plaquette`, not the whole complement of the
+constants). -/
 def KineticContraction (β ℓ : ℝ) : Prop :=
   ∀ h : Leaf G a n → ℝ, Continuous h → ∫ X, h X ∂(trans n G a) = 0 →
     (∫ X, ∫ Y, (h X : ℂ) * kin G a β X Y * (h Y : ℂ) ∂(trans n G a) ∂(trans n G a)).re ≤

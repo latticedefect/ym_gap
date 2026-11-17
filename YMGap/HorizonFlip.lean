@@ -180,6 +180,14 @@ they swap, they change at that midpoint").
   before the flip the shell of `12` is inside the cubic shell (`1 < √2`), after it the cubic shell is inside
   (`flip √2 < flip 1`), and at `u = ½` both are at `M`.
 
+**The four shells after the flip** (Tom's screenshots of the viewer, 2026-11-16).
+
+* **`after_flip_order`**: by distance from the centre the flipped shells are the cubic `6` at `3/2 − √2`, then the
+  `24` at `√3 − 3/2`, then the two `12`s together at `½`.
+* `running_before`, **`running_after`**: the degree-four moments summed from the inside out are `−6, +6, −6, −12`
+  before the flip and `+12, 0, −12` after it. No inner run of shells cancels before the flip; after it the two
+  innermost shells, the cubic `6` and the `24`, cancel exactly.
+
 ## The same statements in rh-lean
 
 The rh-lean repository (latticedefect/rh-lean, Lean 4.33.1, read on 2026-11-16) has these, proved against its
@@ -1032,5 +1040,63 @@ theorem shells_swap :
   refine ⟨h, by rw [flipAt_half, flipAt_half], ?_⟩
   unfold flip
   linarith
+
+/-! ### The four shells after the flip -/
+
+/-- **The order of the four shells after the flip**, by distance from the centre: the cubic `6`, then the `24`,
+then the two `12`s together. -/
+theorem after_flip_order :
+    |flip (Real.sqrt 2)| < |flip (Real.sqrt 3)| ∧ |flip (Real.sqrt 3)| < |flip 1| ∧ |flip 2| = |flip 1| := by
+  have h2 : (1.41 : ℝ) < Real.sqrt 2 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have h2' : Real.sqrt 2 < 3 / 2 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have h3 : (1.73 : ℝ) < Real.sqrt 3 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have h3' : Real.sqrt 3 < 2 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have e2 : |flip (Real.sqrt 2)| = 3 / 2 - Real.sqrt 2 := by
+    unfold flip mass
+    rw [abs_of_pos (by linarith)]
+    ring
+  have e3 : |flip (Real.sqrt 3)| = Real.sqrt 3 - 3 / 2 := by
+    unfold flip mass
+    rw [abs_of_neg (by linarith)]
+    ring
+  have e1 : |flip 1| = 1 / 2 := by
+    unfold flip mass
+    rw [abs_of_pos (by norm_num)]
+    norm_num
+  have e4 : |flip 2| = 1 / 2 := by
+    unfold flip mass
+    rw [abs_of_neg (by norm_num)]
+    norm_num
+  rw [e1, e2, e3, e4]
+  refine ⟨by linarith, by linarith, rfl⟩
+
+/-- The degree-four moments summed from the inside out, before the flip: `−6, +6, −6, −12`. -/
+theorem running_before :
+    (shellQuartic 2 : ℚ) / 2 ^ 2 = -6 ∧
+      (shellQuartic 2 : ℚ) / 2 ^ 2 + (shellQuartic 4 : ℚ) / 4 ^ 2 = 6 ∧
+      (shellQuartic 2 : ℚ) / 2 ^ 2 + (shellQuartic 4 : ℚ) / 4 ^ 2 + (shellQuartic 6 : ℚ) / 6 ^ 2 = -6 ∧
+      (shellQuartic 2 : ℚ) / 2 ^ 2 + (shellQuartic 4 : ℚ) / 4 ^ 2 + (shellQuartic 6 : ℚ) / 6 ^ 2 +
+        (shellQuartic 8 : ℚ) / 8 ^ 2 = -12 := by
+  obtain ⟨h2, h4, h6, h8⟩ := shell_quartic_sums
+  rw [h2, h4, h6, h8]
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+/-- **After the flip**, in the order of `after_flip_order`: `+12, 0, −12`. The two innermost shells cancel. -/
+theorem running_after :
+    (shellQuartic 4 : ℚ) / 4 ^ 2 = 12 ∧
+      (shellQuartic 4 : ℚ) / 4 ^ 2 + (shellQuartic 6 : ℚ) / 6 ^ 2 = 0 ∧
+      (shellQuartic 4 : ℚ) / 4 ^ 2 + (shellQuartic 6 : ℚ) / 6 ^ 2 +
+        ((shellQuartic 2 : ℚ) / 2 ^ 2 + (shellQuartic 8 : ℚ) / 8 ^ 2) = -12 := by
+  obtain ⟨h2, h4, h6, h8⟩ := shell_quartic_sums
+  rw [h2, h4, h6, h8]
+  refine ⟨by norm_num, by norm_num, by norm_num⟩
 
 end YangMills.HorizonFlip

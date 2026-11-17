@@ -26,18 +26,21 @@ the clock the real part is measured on: Euclidean time `t`, or the logarithm of 
   mean zero), `decay_of_clock` (the same with a clock `J` that grows linearly in the distance), and
   **`power_of_log_clock`**: on a logarithmic clock, `J(r) ≥ log r / log b − 1`, the contraction is only a power
   of the distance, `exp(−Δ J) ≤ e^{Δ} r^{−Δ/log b}`: a scaling dimension, not a mass gap.
-* **Reading A, the half-step is the time step.** `ClassTimeModel A`: a half-step family with the bound, a coupling
-  `β`, and an encoding of the bounded local observables of the level-`0` field such that the truncated two-point
+* **Reading A, the half-step is the time step.** `ClassTimeModel A F`, for a half-step family `F`: a coupling `β`
+  and an encoding of the bounded local observables of the level-`0` field such that the truncated two-point
   function of the reference-level law at time distance `t` is `⟨E Φ, Sᵗ E₀ Ψ⟩` (`E₀ Ψ` of mean zero), with sizes
-  `θ^{2|X|}`. **`referenceClusters_of_classTime`**: it gives `ReferenceClusters` at `Δ = −½ log max(ρ, ½)`.
-  `ClassTimeInput` (for every family with `Makes` and reference coupling above `6.5·10⁵`), **
+  `θ^{2|X|}`. **`referenceClusters_of_classTime`**: with the bound for `F` and `κ < 1` it gives `ReferenceClusters`
+  at `Δ = −½ log max(ρ, ½)`. `ClassTimeInput` (for every family with `Makes` and reference coupling above
+  `6.5·10⁵`, some half-step family with the bound and `κ < 1`, and a model on it), **
   `referenceGapAbove_of_classTime`**, door **`jointExistenceWithGap_of_classTime`** (with `ProjectedInputRef` and
   `ConditionalInput`).
-* **Reading B, the half-step is the blocking step.** `ClassBlockModel C`: the same family, and a clock `J` with
-  `J(r) ≥ c r − c₀`, such that the projected and the conditional terms of the descent of two groups of insertions at
-  distance `r` are at most `K |⟨f, S^{J(r)} h⟩|` for observables of bounded size. **`projectedDecay_of_classBlock`**,
+* **Reading B, the half-step is the blocking step.** `ClassBlockModel C F`: a clock `J` with `J(r) ≥ c r − c₀`,
+  such that the projected and the conditional terms of the descent of two groups of insertions at distance `r` are
+  at most `K |⟨f, S^{J(r)} h⟩|` for observables of bounded size. **`projectedDecay_of_classBlock`**,
   **`conditionalDecay_of_classBlock`**, `ClassBlockInput`, door **`jointExistenceWithGap_of_classBlock`** (no other
   input: the descent gives uniform clustering, `clustersUniformly_of_descent`).
+* The family is a parameter of both models, so a door can fix it: `Level23.lean` fixes it at level 23, where the
+  bound is proved and the classes are the supersingular curves mod 23.
 
 ## How the two readings compare
 
@@ -52,7 +55,8 @@ complex time asked about.
 
 * **One class.** Their level-`0` lattice is a `ℤ⁴` torus, which has one class, and on one class the bound is empty
   (`LatticeClasses.oneClass_ramanujan`). On their construction a model of either reading needs a map of their theory
-  onto a family of several classes (the fifteen at level 167); nothing in the construction gives one.
+  onto a family of several classes (the three at level 23, `Level23.lean`, or the fifteen at level 167); nothing in
+  the construction gives one.
 * **No spatial coupling.** The proved contraction is for the kinetic step alone (`ClassHolonomy`: "There is no
   plaquette"). The field `time` of A, or `proj`/`cond` of B, with their action is the whole difficulty.
 * **The rate within a class** is the Doeblin floor `1 − e^{−2β}/linkZ β`: at `β > 6.5·10⁵` positive but about
@@ -205,17 +209,12 @@ section readingA
 
 open YM.RG YM.RG.History YM.Wilson YM.Lattice
 
-/-- **A class model of the reference-level theory, the half-step read as the time step (open).** A half-step family
-with the bound of Ramanujan and Deligne and `κ < 1`, a coupling `β ≥ 0`, and two encodings of the bounded local
-observables of the level-`0` field into observables of the class and its holonomy (`E₀` of mean zero), of size
-`θ^{2|X|}` for an observable local on `X`, such that the truncated two-point function of the reference-level law at
-time distance `t` is `⟨E Φ, Sᵗ E₀ Ψ⟩`, `S` the half-step with a holonomy at `β`. -/
-structure ClassTimeModel {G : YM.Gauge} (A : History G) where
-  ι : Type
-  [fι : Fintype ι]
-  F : HalfStepFamily ι
-  ram : F.Ramanujan
-  kappa_lt : F.kappa < 1
+/-- **A class model of the reference-level theory on the half-step family `F`, the half-step read as the time step
+(open).** A coupling `β ≥ 0`, and two encodings of the bounded local observables of the level-`0` field into
+observables of the class and its holonomy (`E₀` of mean zero), of size `θ^{2|X|}` for an observable local on `X`,
+such that the truncated two-point function of the reference-level law at time distance `t` is `⟨E Φ, Sᵗ E₀ Ψ⟩`,
+`S` the half-step with a holonomy at `β`. -/
+structure ClassTimeModel {G : YM.Gauge} (A : History G) {ι : Type} [Fintype ι] (F : HalfStepFamily ι) where
   β : ℝ
   hβ : 0 ≤ β
   θ : ℝ
@@ -238,19 +237,19 @@ structure ClassTimeModel {G : YM.Gauge} (A : History G) where
     ∫ V, Φ V * Ψ V ∂A.levelLaw N p 0 - (∫ V, Φ V ∂A.levelLaw N p 0) * ∫ V, Ψ V ∂A.levelLaw N p 0
       = pair G F (enc N p Φ) ((holonomyStep G F β)^[t] (cen N p Ψ))
 
-attribute [instance] ClassTimeModel.fι
-
-/-- **Reading A gives clustering of the reference-level theory**, at `Δ₀ = −½ log max(ρ, ½)`, with `K = 1`. -/
-theorem referenceClusters_of_classTime {G : YM.Gauge} {A : History G} (M : ClassTimeModel A) :
+/-- **Reading A gives clustering of the reference-level theory**, at `Δ₀ = −½ log max(ρ, ½)`, with `K = 1`, for a
+family with the bound and `κ < 1`. -/
+theorem referenceClusters_of_classTime {G : YM.Gauge} {A : History G} {ι : Type} [Fintype ι]
+    {F : HalfStepFamily ι} (M : ClassTimeModel A F) (hR : F.Ramanujan) (hκ : F.kappa < 1) :
     ∃ Δ : ℝ, 0 < Δ ∧ A.ReferenceClusters Δ := by
-  refine ⟨decayRate G M.F M.β, decayRate_pos G M.F M.hβ M.kappa_lt, 1, M.θ, ?_⟩
+  refine ⟨decayRate G F M.β, decayRate_pos G F M.hβ hκ, 1, M.θ, ?_⟩
   intro N p X Y t Φ Ψ h1 h2 h3 h4 h5 h6 h7
   rw [M.time N p X Y t Φ Ψ h1 h2 h3 h4 h5 h6 h7]
-  have key := abs_pair_iterate_le G M.F M.hβ M.ram (M.enc_cont N p Φ) (M.cen_cont N p Ψ) (M.cen_mean N p Ψ) t
+  have key := abs_pair_iterate_le G F M.hβ hR (M.enc_cont N p Φ) (M.cen_cont N p Ψ) (M.cen_mean N p Ψ) t
     (pow_nonneg M.hθ _) (pow_nonneg M.hθ _) (M.enc_size N p X Φ h1 h3 h5) (M.cen_size N p Y Ψ h2 h4 h6)
-  calc |pair G M.F (M.enc N p Φ) ((holonomyStep G M.F M.β)^[t] (M.cen N p Ψ))|
-      ≤ M.θ ^ X.card * M.θ ^ Y.card * Real.exp (-decayRate G M.F M.β * t) := key
-    _ = 1 * M.θ ^ (X.card + Y.card) * Real.exp (-decayRate G M.F M.β * t) := by rw [pow_add]; ring
+  calc |pair G F (M.enc N p Φ) ((holonomyStep G F M.β)^[t] (M.cen N p Ψ))|
+      ≤ M.θ ^ X.card * M.θ ^ Y.card * Real.exp (-decayRate G F M.β * t) := key
+    _ = 1 * M.θ ^ (X.card + Y.card) * Real.exp (-decayRate G F M.β * t) := by rw [pow_add]; ring
 
 end readingA
 
@@ -261,16 +260,19 @@ namespace YangMills
 open ClassClock
 
 /-- **Reading A for the construction (open).** Every family with their history and reference coupling above
-`6.5·10⁵` has a class model of its reference-level theory with the half-step as the time step. -/
+`6.5·10⁵` has, on some half-step family with the bound and `κ < 1`, a class model of its reference-level theory with
+the half-step as the time step. -/
 def ClassTimeInput : Prop :=
   ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
-    (650000 : ℝ) < C.path.levels.clock.bar → Nonempty (ClassTimeModel C.path)
+    (650000 : ℝ) < C.path.levels.clock.bar →
+      ∃ (ι : Type) (_ : Fintype ι) (F : HalfStepFamily ι), F.Ramanujan ∧ F.kappa < 1 ∧
+        Nonempty (ClassTimeModel C.path F)
 
 /-- **Reading A gives the reference-level gap above `6.5·10⁵`.** -/
 theorem referenceGapAbove_of_classTime (h : ClassTimeInput) : ReferenceGapAbove := by
   intro g hg C hm hbar
-  obtain ⟨M⟩ := h g hg C hm hbar
-  exact referenceClusters_of_classTime M
+  obtain ⟨ι, _, F, hR, hκ, ⟨M⟩⟩ := h g hg C hm hbar
+  exact referenceClusters_of_classTime M hR hκ
 
 /-- **The terminal from reading A and the two decay statements of the descent.** -/
 theorem jointExistenceWithGap_of_classTime (hA : ClassTimeInput) (h1 : ProjectedInputRef)
@@ -288,17 +290,12 @@ open YangMills.ClassHolonomy YangMills.LatticeLetter
 
 variable {g : GaugeGroup}
 
-/-- **A class model of the descent, the half-step read as the blocking step (open).** A half-step family with the
-bound and `κ < 1`, a coupling `β ≥ 0`, a size `B`, and a clock `J` with `J(r) ≥ c r − c₀`, such that for two groups
-of insertions at distance `r` the projected and the conditional terms of the descent are at most
-`K |⟨f, S^{J(r)} h⟩|` for observables `f`, `h` (mean zero) of square norm at most `B²`. With the clock linear this is
-reading A in the distance; on a logarithmic clock the same contraction gives only a power (`power_of_log_clock`). -/
-structure ClassBlockModel (C : YM.Family g.core) where
-  ι : Type
-  [fι : Fintype ι]
-  F : HalfStepFamily ι
-  ram : F.Ramanujan
-  kappa_lt : F.kappa < 1
+/-- **A class model of the descent on the half-step family `F`, the half-step read as the blocking step (open).** A
+coupling `β ≥ 0`, a size `B`, and a clock `J` with `J(r) ≥ c r − c₀`, such that for two groups of insertions at
+distance `r` the projected and the conditional terms of the descent are at most `K |⟨f, S^{J(r)} h⟩|` for
+observables `f`, `h` (mean zero) of square norm at most `B²`. With the clock linear this is reading A in the
+distance; on a logarithmic clock the same contraction gives only a power (`power_of_log_clock`). -/
+structure ClassBlockModel (C : YM.Family g.core) {ι : Type} [Fintype ι] (F : HalfStepFamily ι) where
   β : ℝ
   hβ : 0 ≤ β
   B : ℝ
@@ -333,45 +330,46 @@ structure ClassBlockModel (C : YM.Family g.core) where
           ‖C.path.conditionalTerm (j + k) p j k (groupObs C (j + k) p v x) (groupObs C (j + k) p w y)‖
             ≤ K * |pair g.core F f ((holonomyStep g.core F β)^[J ‖(wilsonFamily C).place (j + k) p o‖] h)|
 
-attribute [instance] ClassBlockModel.fι
-
 /-- The bound of one term of the descent from the model. -/
-lemma ClassBlockModel.term_le {C : YM.Family g.core} (M : ClassBlockModel C) {K r T : ℝ} (hK : 0 ≤ K)
-    {f h : M.ι → g.core.El → ℝ} (hf : ∀ i, Continuous (f i)) (hh : ∀ i, Continuous (h i))
-    (h0 : wmean g.core M.F h = 0) (hfB : sqNorm g.core M.F f ≤ M.B ^ 2) (hhB : sqNorm g.core M.F h ≤ M.B ^ 2)
-    (hT : T ≤ K * |pair g.core M.F f ((holonomyStep g.core M.F M.β)^[M.J r] h)|) :
-    T ≤ K * M.B * M.B * Real.exp (decayRate g.core M.F M.β * M.c₀)
-      * Real.exp (-(decayRate g.core M.F M.β * M.c) * r) := by
-  have hΔ := (decayRate_pos g.core M.F M.hβ M.kappa_lt).le
-  have h1 := abs_pair_iterate_le g.core M.F M.hβ M.ram hf hh h0 (M.J r) M.hB M.hB hfB hhB
+lemma ClassBlockModel.term_le {C : YM.Family g.core} {ι : Type} [Fintype ι] {F : HalfStepFamily ι}
+    (M : ClassBlockModel C F) (hR : F.Ramanujan) (hκ : F.kappa < 1) {K r T : ℝ} (hK : 0 ≤ K)
+    {f h : ι → g.core.El → ℝ} (hf : ∀ i, Continuous (f i)) (hh : ∀ i, Continuous (h i))
+    (h0 : wmean g.core F h = 0) (hfB : sqNorm g.core F f ≤ M.B ^ 2) (hhB : sqNorm g.core F h ≤ M.B ^ 2)
+    (hT : T ≤ K * |pair g.core F f ((holonomyStep g.core F M.β)^[M.J r] h)|) :
+    T ≤ K * M.B * M.B * Real.exp (decayRate g.core F M.β * M.c₀)
+      * Real.exp (-(decayRate g.core F M.β * M.c) * r) := by
+  have hΔ := (decayRate_pos g.core F M.hβ hκ).le
+  have h1 := abs_pair_iterate_le g.core F M.hβ hR hf hh h0 (M.J r) M.hB M.hB hfB hhB
   have h2 := decay_of_clock (J := M.J r) hΔ (M.clock r)
-  calc T ≤ K * |pair g.core M.F f ((holonomyStep g.core M.F M.β)^[M.J r] h)| := hT
-    _ ≤ K * (M.B * M.B * Real.exp (-decayRate g.core M.F M.β * (M.J r))) := mul_le_mul_of_nonneg_left h1 hK
-    _ ≤ K * (M.B * M.B * (Real.exp (decayRate g.core M.F M.β * M.c₀)
-          * Real.exp (-(decayRate g.core M.F M.β * M.c) * r))) := by
+  calc T ≤ K * |pair g.core F f ((holonomyStep g.core F M.β)^[M.J r] h)| := hT
+    _ ≤ K * (M.B * M.B * Real.exp (-decayRate g.core F M.β * (M.J r))) := mul_le_mul_of_nonneg_left h1 hK
+    _ ≤ K * (M.B * M.B * (Real.exp (decayRate g.core F M.β * M.c₀)
+          * Real.exp (-(decayRate g.core F M.β * M.c) * r))) := by
         apply mul_le_mul_of_nonneg_left _ hK
         exact mul_le_mul_of_nonneg_left h2 (mul_nonneg M.hB M.hB)
     _ = _ := by ring
 
 /-- **Reading B gives the projected decay** at the rate `Δ₀ c`. -/
-theorem projectedDecay_of_classBlock {C : YM.Family g.core} (M : ClassBlockModel C) :
-    ProjectedDecay C (decayRate g.core M.F M.β * M.c) := by
+theorem projectedDecay_of_classBlock {C : YM.Family g.core} {ι : Type} [Fintype ι] {F : HalfStepFamily ι}
+    (M : ClassBlockModel C F) (hR : F.Ramanujan) (hκ : F.kappa < 1) :
+    ProjectedDecay C (decayRate g.core F M.β * M.c) := by
   intro n m hn hm v w Mr η hM hη
   obtain ⟨j, K, hK, hev⟩ := M.proj n m hn hm v w Mr η hM hη
-  refine ⟨j, K * M.B * M.B * Real.exp (decayRate g.core M.F M.β * M.c₀), hev.mono fun p hp => hp.mono
+  refine ⟨j, K * M.B * M.B * Real.exp (decayRate g.core F M.β * M.c₀), hev.mono fun p hp => hp.mono
     fun k hk x y o hx hy hsep => ?_⟩
   obtain ⟨f, h, hf, hh, h0, hfB, hhB, hT⟩ := hk x y o hx hy hsep
-  exact M.term_le hK hf hh h0 hfB hhB hT
+  exact M.term_le hR hκ hK hf hh h0 hfB hhB hT
 
 /-- **Reading B gives the conditional decay** at the rate `Δ₀ c`. -/
-theorem conditionalDecay_of_classBlock {C : YM.Family g.core} (M : ClassBlockModel C) :
-    ConditionalDecay C (decayRate g.core M.F M.β * M.c) := by
+theorem conditionalDecay_of_classBlock {C : YM.Family g.core} {ι : Type} [Fintype ι] {F : HalfStepFamily ι}
+    (M : ClassBlockModel C F) (hR : F.Ramanujan) (hκ : F.kappa < 1) :
+    ConditionalDecay C (decayRate g.core F M.β * M.c) := by
   intro n m hn hm v w Mr η hM hη j
   obtain ⟨K, hK, hev⟩ := M.cond n m hn hm v w Mr η hM hη j
-  refine ⟨K * M.B * M.B * Real.exp (decayRate g.core M.F M.β * M.c₀), hev.mono fun p hp => hp.mono
+  refine ⟨K * M.B * M.B * Real.exp (decayRate g.core F M.β * M.c₀), hev.mono fun p hp => hp.mono
     fun k hk x y o hx hy hsep => ?_⟩
   obtain ⟨f, h, hf, hh, h0, hfB, hhB, hT⟩ := hk x y o hx hy hsep
-  exact M.term_le hK hf hh h0 hfB hhB hT
+  exact M.term_le hR hκ hK hf hh h0 hfB hhB hT
 
 end YangMills.ClassClock
 
@@ -379,19 +377,22 @@ namespace YangMills
 
 open ClassClock
 
-/-- **Reading B for the construction (open).** Every family with their history has a class model of its descent
-with the half-step as the blocking step and a linear clock. -/
+/-- **Reading B for the construction (open).** Every family with their history has, on some half-step family with
+the bound and `κ < 1`, a class model of its descent with the half-step as the blocking step and a linear clock. -/
 def ClassBlockInput : Prop :=
-  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes → Nonempty (ClassBlockModel C)
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    ∃ (ι : Type) (_ : Fintype ι) (F : HalfStepFamily ι), F.Ramanujan ∧ F.kappa < 1 ∧
+      Nonempty (ClassBlockModel C F)
 
 /-- **Reading B gives uniform clustering for the construction**, by the descent (`clustersUniformly_of_descent`). -/
 theorem constructedUniformClustering_of_classBlock (h : ClassBlockInput) : ConstructedUniformClustering := by
   intro g hg
   obtain ⟨C, -, hmakes, hreg, orders⟩ := YangMills.constructed.{0, 0} g hg 1 zero_lt_one
-  obtain ⟨M⟩ := h g hg C hmakes
-  have hΔ : 0 < decayRate g.core M.F M.β * M.c := mul_pos (decayRate_pos g.core M.F M.hβ M.kappa_lt) M.hc
+  obtain ⟨ι, _, F, hR, hκ, ⟨M⟩⟩ := h g hg C hmakes
+  have hΔ : 0 < decayRate g.core F M.β * M.c := mul_pos (decayRate_pos g.core F M.hβ hκ) M.hc
   refine ⟨C, hreg, _, lt_min hΔ hΔ,
-    clustersUniformly_of_descent hmakes (projectedDecay_of_classBlock M) (conditionalDecay_of_classBlock M),
+    clustersUniformly_of_descent hmakes (projectedDecay_of_classBlock M hR hκ)
+      (conditionalDecay_of_classBlock M hR hκ),
     fun p hp => ?_⟩
   obtain ⟨q, S, F, L, Q, M', X, core, -⟩ := orders ⟨.full, ⟨p, hp⟩⟩
   exact ⟨q.per, q.per.monotone, _, S, F, Q, core⟩

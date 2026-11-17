@@ -169,6 +169,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
 | `YMGap/ClassClock.lean` | on `ClassHolonomy.lean` and `ReferenceCoupling.lean`: **the half-step on two clocks, time and blocking**. `sqNorm_iterate_le`, `abs_pair_iterate_le`, `decayRate`, `decay_of_clock`, `power_of_log_clock`; reading A: `ClassTimeModel`, `referenceClusters_of_classTime`, `ClassTimeInput`, `referenceGapAbove_of_classTime`, `jointExistenceWithGap_of_classTime`; reading B: `ClassBlockModel`, `projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `ClassBlockInput`, `jointExistenceWithGap_of_classBlock` |
+| `YMGap/Level23.lean` | on `ClassClock.lean`: **the Leech prime, the three supersingular curves mod 23**, ported from rh-lean `MonsterFlip.lean` with FLT's `Φ₂` restated. `ssJ23`, `fibrePoly_phiTwo_ssJ23` (`B₂(23)` is the `Φ₂`-correspondence), `level23_two`, `brandt23_golden`, `level23_two_contracts` (rate `(φ/3)²`), `level23_two_ramanujan`, `level23_two_sqLoss`, `level23_two_poincare`, `level23_two_holonomy`; doors `jointExistenceWithGap_of_classTime23`, `jointExistenceWithGap_of_classBlock23` | `YMGap` |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
 
 ## What `YMGap/MassGap.lean` proves
@@ -2551,6 +2552,41 @@ gives `propext`, `Classical.choice`, `Quot.sound` for `sqNorm_iterate_le`, `abs_
 `power_of_log_clock`, `referenceClusters_of_classTime`, `jointExistenceWithGap_of_classTime`,
 `projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `jointExistenceWithGap_of_classBlock`. No
 `lake build` was run.
+
+## The Leech prime: the three supersingular curves mod 23 (2026-11-17)
+
+Tom: "okay so at d-24 don't we have the monster leech and the invariants and the primes set", "and d8 as well",
+"Yes, port 23". `YMGap/Level23.lean` ports the section "p = 23, the Leech prime" of rh-lean
+`Vendor/Whole/Nov07/MonsterFlip.lean`, with FLT's `phiTwo`, `phiTwoC2/C1/C0`, `fibrePoly` and the Vieta lemmas of
+`Cert41.lean` restated at this pin (FLT is not a dependency here).
+
+* **The invariants.** The supersingular `j`'s mod 23 are `0`, `1728 = 3`, `19`, all in `𝔽₂₃`, so Frobenius fixes
+  each (`ssJ23_frobenius`): 23 is a Monster prime and the flip is trivial. **`fibrePoly_phiTwo_ssJ23`**: over `𝔽₂₃`,
+  `Φ₂(jᵢ, Y) = ∏ⱼ (Y − jⱼ)^{B₂(23) i j}`. The three classes are curves and the half-steps of norm 2 are their
+  2-isogenies; the table is no longer only a table.
+* **The family** `level23_two`: `B₂(23) = (0 0 3; 0 1 2; 1 1 1)`, masses `2, 3, 6` (`12/|Aut E|`, total `11`).
+  **`brandt23_golden`**: `B₂² + B₂ = 1 + 𝟙 mᵀ`, so off the constants the table is the golden pair `(−1 ± √5)/2`.
+* **The sharp rate, proved with no hypothesis.** **`level23_two_contracts`**: one averaged half-step contracts the
+  square norm off the constants by `(3 + √5)/18 = (φ/3)² ≈ 0.291` (`rate23_eq`), against Ramanujan's `8/9`; the
+  proof is the golden identity, self-adjointness and Cauchy–Schwarz (`golden_bound`). From it the bound of
+  Ramanujan and Deligne (`level23_two_ramanujan`), the loss contraction at every half-step (`level23_two_sqLoss`),
+  Poincaré and the entropy rate `(5 − √5)/6 ≈ 0.460` (`level23_two_poincare`, `level23_two_dissipation`), and
+  with a holonomy the rate `max (8/9) ℓ²` (`level23_two_holonomy`).
+* **On the route.** `ClassClock.lean` now takes the family as a parameter of both models (`ClassTimeModel A F`,
+  `ClassBlockModel C F`), and `ClassTimeInput`, `ClassBlockInput` ask for some family with the bound and `κ < 1`.
+  `ClassTimeInput23`, `ClassBlockInput23` fix it at 23; `classTimeInput_of_level23`, `classBlockInput_of_level23`
+  supply the bound; doors **`jointExistenceWithGap_of_classTime23`** (with `ProjectedInputRef`, `ConditionalInput`)
+  and **`jointExistenceWithGap_of_classBlock23`**.
+* **Not here.** Supersingularity of the three `j`'s in Lean (classical; Sage receipt `scratch_level23/`, where
+  `supersingular_j_polynomial(23) = j + 4` and `BrandtModule(23).hecke_matrix(2)` agree with the table up to the
+  order of the classes); Deuring's correspondence with the quaternion order; the map from their `ℤ⁴` to the three
+  curves, which is what either model needs.
+
+Checked 2026-11-17: `Level23.lean` and the changed `ClassClock.lean` compiled alone with `lake env lean -o`, no
+errors, no warnings; `#print axioms` (`scratch_level23/axioms.lean`, output `axioms.out`) gives `propext`,
+`Classical.choice`, `Quot.sound` for `fibrePoly_phiTwo_ssJ23`, `level23_two_contracts`, `level23_two_ramanujan`,
+`level23_two_sqLoss`, `level23_two_poincare`, `level23_two_dissipation`, `level23_two_holonomy`, `rate23_eq`, the two
+doors at 23 and the two doors of `ClassClock`. No `lake build` was run.
 
 ## Build
 

@@ -1,0 +1,3 @@
+'YangMills.WilsonAreaLaw.familyWilsonArea_of_vortexArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.WilsonAreaLaw.wilson_le_vortexDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.WilsonAreaLaw.vortexDeficit_eq_public' depends on axioms: [propext, Classical.choice, Quot.sound]

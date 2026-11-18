@@ -1,0 +1,5 @@
+L=2 beta=0.25: E[G]=1-E[F0]=0.0000154164  E[G W_fill]=0.0000616655  ratio=4.000000  closing FAILS
+L=2 beta=0.5: E[G]=1-E[F0]=0.0002539544  E[G W_fill]=0.0010158177  ratio=4.000000  closing FAILS
+L=2 beta=1.0: E[G]=1-E[F0]=0.0044549421  E[G W_fill]=0.0178197686  ratio=4.000000  closing FAILS
+L=2 beta=2.0: E[G]=1-E[F0]=0.0709533945  E[G W_fill]=0.2838135778  ratio=4.000000  closing FAILS
+L=2 beta=4.0: E[G]=1-E[F0]=0.1956014992  E[G W_fill]=0.7824059966  ratio=4.000000  closing FAILS

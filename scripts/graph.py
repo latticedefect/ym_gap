@@ -47,7 +47,7 @@ AREAS = [
      "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling LevelRoute RicciFlow"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
      "WilsonLoop WilsonLaw ZeroCoupling ReflectionPositivity TimeReflection LinkClasses ReflectionSplit HalfEnergy "
-     "Translation KreinSquares CenterSymmetry TwistedTrace FluxSectors TomboulisYaffe PinnedStiffness CornerTwist TwistCalculus TwoAxis CommutatorForm FourthWard CommutatorBound TwoSidedWard MixedWard CurrentMoment MixedObservable FamilyContraction RemainderBound PairTrade ModeGain StiffnessDoor StiffnessIteration MixingExponent FluxSplit SplitDoor VortexDecay FluxCost WilsonSelection RectangleSpans"),
+     "Translation KreinSquares CenterSymmetry TwistedTrace FluxSectors TomboulisYaffe LatticeBridge ReflectionSchwarz WilsonDoubling VortexMerge VortexChain KanazawaTheorem2 KanazawaEndgame PinnedStiffness CornerTwist TwistCalculus TwoAxis CommutatorForm FourthWard CommutatorBound TwoSidedWard MixedWard CurrentMoment MixedObservable FamilyContraction RemainderBound PairTrade ModeGain StiffnessDoor StiffnessIteration ReferenceStiffness MixingExponent FluxSplit SplitDoor VortexDecay WilsonAreaLaw BoxFromDirections FluxCost WilsonSelection RectangleSpans"),
     ("strong-coupling", "Strong coupling: clustering, the infinite-volume limit and its gap at small β",
      "HankelLattice HankelGap ChannelGap Replica Activity ClusterBound Clustering PlaquetteCount TimeClustering "
      "SlabClustering SpectralGap HankelLimit VolumeComparison BoxPotential BoxEmbedding InfiniteVolume LimitGap "
@@ -69,7 +69,7 @@ AREAS = [
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy WordHalfStep "
      "Flip167 Level167Curves Ramanujan167a Ramanujan167b QuaternionLadder BlockAndCurve "
      "HurwitzOrder FrobeniusPoints GoldenCurve HalfStepLetters HalfStepOperators "
-     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair E8Names E8Paths H4Fold TriangleLattice TriangleHodge"),
+     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair E8Names E8Paths H4Fold TriangleLattice TriangleHodge PlaquetteAngle"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
      "HagedornGibbsBias LadderBridge"),

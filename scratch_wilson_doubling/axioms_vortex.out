@@ -1,0 +1,8 @@
+'YangMills.VortexMerge.integral_vortexObs_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexMerge.integral_electric_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexMerge.integral_electric_mul_electric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexMerge.sheet_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexMerge.twistedEnergy_reflectConfig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexMerge.conj_electricObs_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexMerge.doubled_avoids_slabs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexMerge.vortex_doubling_step' depends on axioms: [propext, Classical.choice, Quot.sound]

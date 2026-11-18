@@ -1,0 +1,10 @@
+import YMGap.KanazawaTheorem2
+#print axioms YangMills.KanazawaTheorem2.deficit_chessboard_rpow
+#print axioms YangMills.KanazawaTheorem2.doubling_step_sep
+#print axioms YangMills.KanazawaTheorem2.integral_electric_move
+#print axioms YangMills.KanazawaTheorem2.sum_electricObs
+#print axioms YangMills.KanazawaTheorem2.re_electric_le_deficit
+#print axioms YangMills.KanazawaTheorem2.kanazawa_theorem2
+#print axioms YangMills.KanazawaTheorem2.deficitClosing_of_comm
+#print axioms YangMills.KanazawaTheorem2.kanazawa_theorem2_comm
+#print axioms YangMills.KanazawaTheorem2.kanazawa_theorem2_with

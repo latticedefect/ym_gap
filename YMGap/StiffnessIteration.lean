@@ -52,12 +52,16 @@ zero, because the slope of the running grows with the group (another session's `
 
 ## What this asks
 
-* **`CoupledLengthAt` fixes the rate `κ`.** Their library runs the coupling at one loop along every family:
+* **`CoupledLengthAt` leaves the rate no slack.** Their library runs the coupling at one loop along every family:
   `β = bar + slope_g · log(1/a) + o(log(1/a))`, `slope_g = 11 C_A/(24π²)` (`History.Selected.running`, read in
-  `MixingExponent.lean`), so `a · e^{κβ}` stays bounded exactly when `κ · slope_g ≤ 1` (strictly below, with `Y` and
-  `E` of lower order), that is `κ < 24π²/(11 C_A)`. For a Yang–Mills iteration to feed this door its rate must be at
-  most the one-loop rate of the running. The paper's own iteration has `κ = 4π`, twice the O(3) running in its
-  normalisation, which is why the paper runs its renormalisation group to one coupling first.
+  `MixingExponent.lean`). So `a · e^{κβ}` is unbounded along every family when `κ · slope_g > 1`, and bounded when
+  `κ · slope_g < 1` with `Y` and `E` of lower order. Below that rate the scale would be shorter than the correlation
+  length, which grows like `e^{(β − bar)/slope_g}` (`MixingExponent.lean`, *physics, not Lean*). This door can
+  therefore hold only at `κ = 24π²/(11 C_A)` exactly, where the `o(log(1/a))` of the running decides, and their
+  library does not pin it. (Corrected the same day: the first version of this note stopped at
+  `κ < 24π²/(11 C_A)`, without the lower bound.) `ReferenceStiffness.lean` reads the scale in the family's own
+  spacing and asks no rate. The paper's own iteration has `κ = 4π`, twice the O(3) running in its normalisation,
+  which is why the paper runs its renormalisation group to one coupling first.
 * **How the iteration would be proved** (the reading of the paper in the session record): condition on the
   boundaries of the cells of a larger cell, add Gaussian noise to the conditional current so that
   `H = v − Var J` exactly, and bound `Var J` below by integration by parts on the rotation coordinates of the

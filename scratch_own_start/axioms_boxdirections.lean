@@ -1,0 +1,7 @@
+import YMGap.BoxFromDirections
+#print axioms YangMills.BoxFromDirections.B_le_of_directional
+#print axioms YangMills.BoxFromDirections.delta_le_of_directional
+#print axioms YangMills.BoxFromDirections.delta_four_le
+#print axioms YangMills.BoxFromDirections.D_le_of_dominated
+#print axioms YangMills.BoxFromDirections.delta_four_le_letters
+#print axioms YangMills.BoxFromDirections.noFluxDecay_of_directions

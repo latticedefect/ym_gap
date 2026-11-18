@@ -1,0 +1,9 @@
+import YMGap.VortexMerge
+#print axioms YangMills.VortexMerge.integral_vortexObs_coboundary
+#print axioms YangMills.VortexMerge.integral_electric_coboundary
+#print axioms YangMills.VortexMerge.integral_electric_mul_electric
+#print axioms YangMills.VortexMerge.sheet_move
+#print axioms YangMills.VortexMerge.twistedEnergy_reflectConfig
+#print axioms YangMills.VortexMerge.conj_electricObs_reflect
+#print axioms YangMills.VortexMerge.doubled_avoids_slabs
+#print axioms YangMills.VortexMerge.vortex_doubling_step

@@ -1,0 +1,26 @@
+units closed under the product (halved): True
+rank 8 index in Z^8: 16
+norm 2 : 600 doubled icosians
+norm phi_sqrt5 : 720 doubled icosians
+norm 3+phi : 1440 doubled icosians
+n = 1 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 2 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 3 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 4 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 5 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 6 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 7 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 8 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 9 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 10 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 11 zero: {'1': True, '2': True, 'phi_sqrt5': True, '3+phi': True}
+n = 12 zero: {'1': False, '2': False, 'phi_sqrt5': False, '3+phi': False}
+  n = 12, norm 2 : T = -100 * P ? True
+  n = 12, norm phi_sqrt5 : T = -360*s - 810 * P ? True
+  n = 12, norm 3+phi : T = 9576*s + 21492 * P ? True
+norm 2 : 5 representatives
+norm phi_sqrt5 : 6 representatives
+norm 3+phi : 12 representatives
+Ramanujan 2 {'t': '-100', 'Npi': 4, 'c': '55536', 'c_phi': ['55536'], 'emb': [55536.0, 55536.0], 'c_in_phi_basis': ['55536', '0'], 't_in_phi_basis': ['-100', '0'], 'ratio': [1.5625, 1.5625], 'bound': 4.0}
+Ramanujan phi_sqrt5 {'t': '-360*s - 810', 'Npi': 5, 'c': '21916800*s + 49008400', 'c_phi': ['21916800*s + 49008400'], 'emb': [945.3507326096296, 98015854.64926739], 'c_in_phi_basis': ['27091600', '43833600'], 't_in_phi_basis': ['-450', '-720'], 'ratio': [0.7199999999999986, 0.72], 'bound': 4.47213595499958}
+Ramanujan 3+phi {'t': '9576*s + 21492', 'Npi': 11, 'c': '513656640*s + 1150032700', 'c_phi': ['513656640*s + 1150032700'], 'emb': [1461535.8658623695, 2298603864.1341376], 'c_in_phi_basis': ['636376060', '1027313280'], 't_in_phi_basis': ['11916', '19152'], 'ratio': [0.4347889532628207, 4.423448499469544], 'bound': 6.6332495807108}

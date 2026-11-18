@@ -1,0 +1,4 @@
+'YangMills.KanazawaEndgame.tomboulis_yaffe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.KanazawaEndgame.deficit_area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.KanazawaEndgame.half_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.KanazawaEndgame.re_deficit_poly_le' depends on axioms: [propext, Classical.choice, Quot.sound]

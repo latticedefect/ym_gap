@@ -1,0 +1,2 @@
+commuting 4-tuples N_flat = 736, twisted 4-tuples N_tw = 96, r = 0.130435
+limit beta -> inf: E[1 - F0] -> 0.434783, E[(1 - F0) W_fill] -> 0.565217, ratio -> 1.300000: closing FAILS

@@ -1,0 +1,5 @@
+'YangMills.VortexChain.vortex_time_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexChain.vortexLoop_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexChain.vortex_space_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexChain.vortex_chessboard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexChain.vortex_chessboard_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]

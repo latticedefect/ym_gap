@@ -172,6 +172,16 @@ import YMGap.PinnedStiffness
 import YMGap.ConfinedTrace
 import YMGap.BlockAndCurve
 import YMGap.SpaceTick
+import YMGap.TorusLeaf
+import YMGap.TorusLattice
+import YMGap.TorusExtension
+import YMGap.BoxWinding
+import YMGap.TorusWinding
+import YMGap.FactorChange
+import YMGap.TorusFactor
+import YMGap.BoxDoor
+import YMGap.FluxSectors
+import YMGap.TomboulisYaffe
 import YMGap.CornerTwist
 import YMGap.TwistCalculus
 import YMGap.PeriodRate
@@ -198,3 +208,4 @@ import YMGap.MixingExponent
 import YMGap.FluxSplit
 import YMGap.SplitDoor
 import YMGap.VortexDecay
+import YMGap.FluxCost

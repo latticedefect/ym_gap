@@ -47,7 +47,7 @@ AREAS = [
      "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling LevelRoute RicciFlow"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
      "WilsonLoop WilsonLaw ZeroCoupling ReflectionPositivity TimeReflection LinkClasses ReflectionSplit HalfEnergy "
-     "Translation KreinSquares CenterSymmetry TwistedTrace PinnedStiffness CornerTwist TwistCalculus TwoAxis CommutatorForm FourthWard CommutatorBound TwoSidedWard MixedWard CurrentMoment MixedObservable FamilyContraction RemainderBound PairTrade ModeGain StiffnessDoor StiffnessIteration MixingExponent FluxSplit SplitDoor VortexDecay WilsonSelection RectangleSpans"),
+     "Translation KreinSquares CenterSymmetry TwistedTrace FluxSectors TomboulisYaffe PinnedStiffness CornerTwist TwistCalculus TwoAxis CommutatorForm FourthWard CommutatorBound TwoSidedWard MixedWard CurrentMoment MixedObservable FamilyContraction RemainderBound PairTrade ModeGain StiffnessDoor StiffnessIteration MixingExponent FluxSplit SplitDoor VortexDecay FluxCost WilsonSelection RectangleSpans"),
     ("strong-coupling", "Strong coupling: clustering, the infinite-volume limit and its gap at small β",
      "HankelLattice HankelGap ChannelGap Replica Activity ClusterBound Clustering PlaquetteCount TimeClustering "
      "SlabClustering SpectralGap HankelLimit VolumeComparison BoxPotential BoxEmbedding InfiniteVolume LimitGap "
@@ -61,7 +61,7 @@ AREAS = [
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
      "TraceDoubling TraceConcentration HolonomyTrace WindingCopies TraceFamily TraceCountable "
      "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace BrickPairs SlabPairs "
-     "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate HodgeIndex ConfinedTrace SpaceTick "
+     "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate HodgeIndex ConfinedTrace SpaceTick TorusLeaf TorusLattice TorusExtension BoxWinding TorusWinding FactorChange TorusFactor BoxDoor "
      "OpeningGrowth OpeningSize KerrOrbits SurfaceGravity BlockRoute SpectralTriple TripleRatio TripleJoin "
      "TraceLadder CubicClock CubicRoute"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",

@@ -1,0 +1,42 @@
+PASS  (C) cycle bases of the slices 2x2, 2x3, 2x4, 3x3, 3x4, 2x6, 4x4 are good
+PASS  (B) 3x3, beta = 0.5: Tr T^4 and Tr T^8 from columns = from spectra
+
+(1) exchanging the time period with a space period: log S(slice, n), largest difference within each torus
+PASS  (1) the partition function is unchanged when time is exchanged with a space direction (7 tori, 4 couplings; largest difference of log S: 1.78e-14)
+
+(2) tall boxes (N; 2, 2): ladder value s = 2/(1 - exp(-p)) of the time defect p_t = 2 log S(2x2, N) - log S(2x2, 2N)
+    and of the space defect p_x = 2 log S(2x2, N) - log S(2x4, N). Past the cusp: s > 4.
+    beta |  N |      p_t       s_t |      p_x       s_x
+    0.25 |  2 | 3.042e-02    66.747 | 3.042e-02    66.747
+    0.25 |  4 | 1.211e-04 16510.991 | 3.014e-02    67.356
+    0.25 |  8 | 2.271e-09  8.81e+08 | 6.016e-02    34.255
+    0.25 | 16 | 0.000e+00       inf | 1.203e-01    17.643
+    0.25 | 32 | 0.000e+00       inf | 2.406e-01     9.351
+    0.50 |  2 | 5.502e-01     4.726 | 5.502e-01     4.726
+    0.50 |  4 | 6.901e-02    29.994 | 5.540e-01     4.702
+    0.50 |  8 | 1.144e-03  1749.359 | 1.033e+00     3.105
+    0.50 | 16 | 3.257e-07  6.14e+06 | 2.065e+00     2.290
+    0.50 | 32 | 2.842e-14  7.04e+13 | 4.130e+00     2.033
+    0.76 |  2 | 1.301e+00     2.748 | 1.301e+00     2.748
+    0.76 |  4 | 9.961e-01     3.171 | 1.352e+00     2.698
+    0.76 |  8 | 4.465e-01     5.554 | 1.643e+00     2.479
+    0.76 | 16 | 6.024e-02    34.213 | 3.088e+00     2.096
+    0.76 | 32 | 9.169e-04  2182.288 | 6.616e+00     2.003
+    1.00 |  2 | 1.378e+00     2.674 | 1.378e+00     2.674
+    1.00 |  4 | 1.337e+00     2.713 | 1.383e+00     2.670
+    1.00 |  8 | 1.201e+00     2.861 | 1.388e+00     2.665
+    1.00 | 16 | 8.189e-01     3.577 | 1.486e+00     2.585
+    1.00 | 32 | 2.685e-01     8.494 | 2.173e+00     2.257
+
+(3) cubic boxes: the defect d(L) of doubling one period of the L^3 torus (the same in the three directions)
+    d(2) = 2 log S(2x2, 2) - log S(2x2, 4), also = 2 log S(2x2, 2) - log S(2x4, 2) (space; a control);
+    d(3) = 2 log S(3x3, 3) - log S(3x3, 6);  d(4) = 2 log S(4x4, 4) - log S(4x4, 8) (columns).
+    beta |     d(2)     s(2) |     d(3)     s(3) |     d(4)     s(4) | d(2) by space
+    0.25 | 3.042e-02    66.747 | 4.165e-05 48023.215 | 7.471e-09  2.68e+08 | 3.042e-02
+    0.40 | 2.185e-01    10.192 | 3.388e-03   591.278 | 1.166e-05  1.72e+05 | 2.185e-01
+    0.50 | 5.502e-01     4.726 | 3.941e-02    51.759 | 6.718e-04  2978.151 | 5.502e-01
+    0.76 | 1.301e+00     2.748 | 1.315e+00     2.734 | 1.323e+00     2.726 | 1.301e+00
+    1.00 | 1.378e+00     2.674 | 1.385e+00     2.668 | 1.386e+00     2.667 | 1.378e+00
+PASS  (3) d(2) is the same by time and by space (largest difference 1.78e-15)
+
+all checks pass: True; wall time 1289 s

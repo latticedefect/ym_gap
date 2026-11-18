@@ -141,6 +141,7 @@ import YMGap.HalfStepLetters
 import YMGap.HalfStepOperators
 import YMGap.GoldenJacobian
 import YMGap.SupersingularCounts
+import YMGap.HalfStepClock
 import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster

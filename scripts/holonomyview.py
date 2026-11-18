@@ -152,19 +152,25 @@ def src_statement(module, name):
 
 
 def src_card(module, names, title, say=None):
-    """Statements of a module on disk that the Lean reading does not have: the badge says so, the text is the source's."""
+    """Statements of a module with their source text. The name is looked up as `module.name`, else as `name` alone (the
+    module's namespace need not be its file name: `Level167Curves` is `Level167`, the doors of `Level23` are at the root);
+    when the module is not in the Lean reading the badge says so."""
+    absent = ('YMGap.' + module) in V.lean()['absent']
     out = []
     for n in names:
-        line = f'<div class="ctx">{V.stmt(module + "." + n)}'
+        q = module + '.' + n
+        line = f'<div class="ctx">{V.stmt(q if V.resolve(q) else n)}'
         if say and n in say:
             line += f'<div class="say">{V.inline(say[n])}</div>'
         s = src_statement(module, n)
         line += (f'<pre class="cc">{V.html.escape(s)}</pre>' if s else
                  f'<p class="note">Not found in the source of YMGap/{module}.lean.</p>')
         out.append(line + '</div>')
+    note = ('the module is on disk and not in the Lean reading, so no status is shown' if absent else
+            'the statuses are the Lean reading\'s')
     return (f'<div class="card lean"><h4>{V.html.escape(title)}</h4>'
-            f'<p class="note" style="margin:0 0 6px">Source text of <code>YMGap/{module}.lean</code>; the module is on '
-            f'disk and not in the Lean reading, so no status is shown.</p>' + ''.join(out) + '</div>')
+            f'<p class="note" style="margin:0 0 6px">Source text of <code>YMGap/{module}.lean</code>; {note}.</p>'
+            + ''.join(out) + '</div>')
 
 
 # ---------------------------------------------------------------------------------------- tables parsed from the Lean
@@ -709,7 +715,7 @@ classical and Sage's, not Lean's; the map from their <span class="mono">ℤ⁴</
 {src_card('Level23', ['fibrePoly_phiTwo_ssJ23', 'brandt23_ward', 'brandt23_balance', 'brandt23_golden', 'rate23_eq',
                       'level23_two_contracts', 'level23_two_ramanujan', 'level23_two_sqLoss', 'level23_two_poincare',
                       'level23_two_holonomy'], 'YMGap/Level23.lean')}
-{src_card('Level167Curves', ['fibrePoly_phiTwo_ssJ167', 'frob167_is_frobenius', 'level167_two_flipOdd_contracts'],
+{src_card('Level167Curves', ['fibrePoly_phiTwo_ssJ167', 'flip167_is_frobenius', 'level167_two_flipOdd_iterate'],
           'YMGap/Level167Curves.lean')}
 <h3>The half-step itself</h3>
 <p class="lede">On <span class="mono">ℤ⁴</span> read as the integer quaternions, multiplying by <span class="mono">α</span>

@@ -248,7 +248,7 @@ dimension 2) the same with Haar measure on the class angle, <span class="mono">(
 classical, not a statement of this folder's Lean). In the lattice the plaquettes share links and the marginal of one
 plaquette is not this. U(1) is the abelian picture; the submission's statement asks a gauge group whose Lie algebra is simple (<code>G.Simple</code>).</p>
 {CARD(['isProbabilityMeasure_wilsonLaw', 'wilsonLaw_zero', 'norm_integral_wilsonLoop_le_one', 'holonomy_square',
-       'wilsonEnergy_eq_sum_wilsonLoop', 'wilsonEnergy_nonneg', 'wilsonEnergy_le', 'wilsonLoop_gaugeAct',
+       'wilsonEnergy_eq_sum_wilsonLoop', 'YangMills.wilsonEnergy_nonneg', 'wilsonEnergy_le', 'wilsonLoop_gaugeAct',
        'norm_wilsonLoop_le_one'], 'Lean: YMGap/WilsonLaw.lean and WilsonLoop.lean',
       {'isProbabilityMeasure_wilsonLaw': 'The law is a probability measure, at every real `β`.',
        'wilsonLaw_zero': 'At `β = 0` it is the product of Haar measure over the links.',

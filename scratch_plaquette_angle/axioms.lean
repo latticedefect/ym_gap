@@ -14,3 +14,8 @@ open YangMills YangMills.PlaquetteAngle
 #print axioms tensionLetter_tendsto
 #print axioms decayRate_eq_of_link
 #print axioms jointExistenceWithGap_of_area
+#print axioms coarseWord_α₃
+#print axioms coarseWalk_closed_α₃
+#print axioms coarseWalk_two
+#print axioms wilsonRect_eq_walkWilson
+#print axioms familyCoarseEuclidArea_of_lattice

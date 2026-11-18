@@ -12,3 +12,8 @@
 'YangMills.PlaquetteAngle.tensionLetter_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.PlaquetteAngle.decayRate_eq_of_link' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.jointExistenceWithGap_of_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteAngle.coarseWord_α₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteAngle.coarseWalk_closed_α₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteAngle.coarseWalk_two' depends on axioms: [propext, Quot.sound]
+'YangMills.PlaquetteAngle.wilsonRect_eq_walkWilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteAngle.familyCoarseEuclidArea_of_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]

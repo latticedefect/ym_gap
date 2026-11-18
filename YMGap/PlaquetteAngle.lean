@@ -92,6 +92,20 @@ statement that every such rectangle is bounded by `K` times its area letter. `te
 **`tension_block_gap`**: its block gap is at least `(√q − 1)²` at every spacing, as the plaquette letter's is at every
 coupling. For a rectangle in a coordinate plane the lattice area and the Euclidean area are both `R T`.
 
+**3″. The area law for the coarse plaquette's loop** (Tom: "Yes, state it"). `coarseWord a n k`: the coarse
+plaquette of `n` half-steps by `a` in the plane `k`, each coarse link read as the staircase of its side
+(`WordHalfStep.fineWord`, `stairWord`); `coarseWalk`: the same as a walk of the public lattice (`YM.Lattice.Walk`);
+`walkWilson`: `(1/d) tr` of its holonomy, `TomboulisYaffe.wilsonRect` for any walk (`wilsonRect_eq_walkWilson`).
+Tests: **`coarseWord_α₃`**, for `1 + i + j` and one half-step it is `CoarseLoopPairs.steps`, the loop whose smallest
+closed set is seven; `length_coarseWalk_α₃`, twelve steps; `coarseWalk_closed_α₃`, the walk closes after one and two
+half-steps; **`coarseWalk_two`**, the scalar half-step by `2` gives `TomboulisYaffe.rectWalk` of the `2 × 2` square in
+every plane, the loop of `FamilyWilsonArea`.
+
+* **`FamilyCoarseArea C o a`** (open): along the family, every such Wilson loop whose walk is shorter than the side is
+  at most `K` times the area letter of the tension letter on its lattice area, `K e^{−σa²·latticeArea}`: seven
+  plaquettes for one half-step by `1 + i + j`. `FamilyCoarseEuclidArea C o a q`: the same on the Euclidean area `qⁿ`.
+  **`familyCoarseEuclidArea_of_lattice`**: the first gives the second (`coarse_areaLetter_le`).
+
 **4. The class rate at the area coupling.** `linkTerm G β = 1 − e^{−2β}/linkZ β`. `linkZ_zero`, `linkTerm_zero`:
 at `β = 0` the link weight is one and the link term is `0`. **`rate_eq_kappa_iff`**: the class rate is the classes'
 own `F.kappa` exactly when the link term squared is at most `F.kappa`; `rate_zero`: so at `β = 0`.
@@ -116,6 +130,11 @@ family.
   `1 + i + j`), so the area law there does not give the coarse plaquette's letter.
 * **The closed set for every half-step.** That the smallest closed set is the lattice area is proved here for
   `1 + i + j` only (from `SpatialClosedSet`), and is false for `1 + i + j + k` by `HalfStepPairs`' script.
+* **`FamilyCoarseArea` is open**, and not derived from `FamilyWilsonArea` or from `VortexArea`: those are about
+  rectangles in one plane, and the coarse loop of `1 + i + j` has a projection in all six. No door takes it to the
+  terminal; on the vortex route the area law is a consequence (`WilsonAreaLaw.jointExistenceWithGap_and_wilsonArea`),
+  not an input. The length condition (the walk shorter than the side) is a sufficient condition for the loop not to
+  wind round the torus, not a necessary one. The staircase is one choice of path for a coarse link.
 * **`AreaClassInput` is stronger than `ClassBlockInput`** (`classBlockInput_of_area`; not the converse). What it
   adds is the coupling of the model; the model itself, the descent of their theory with its action bounded by the
   class walk (`proj`, `cond`), is still the whole difficulty (`ClassClock.lean`, "No spatial coupling").
@@ -500,5 +519,94 @@ theorem familyWilsonArea_iff_letter {g : GaugeGroup} (C : YM.Family g.core) (o :
           ≤ K * areaLetter (tensionLetter σ (C.S.a x.1)) (R * T) := by
   unfold FamilyWilsonArea
   simp_rw [exp_area_eq_areaLetter]
+
+end YangMills.PlaquetteAngle
+
+/-! ### 3″. The area law for the coarse plaquette's loop -/
+
+namespace YangMills.PlaquetteAngle
+
+open MeasureTheory Filter Topology
+open YangMills.FluxSectors YangMills.VortexMerge YangMills.WilsonDoubling YangMills.VortexChain
+  YangMills.KanazawaTheorem2 YangMills.KanazawaEndgame YangMills.WilsonAreaLaw
+
+/-- The fine word of the coarse plaquette in the plane `k` after `n` half-steps by `a`, at the origin: each of its four
+coarse links read as the staircase of its side (`WordHalfStep.stairWord`, `WordHalfStep.fineWord`). -/
+def coarseWord (a : HalfBlock.Q4) (n : ℕ) (k : Fin 6) : List ((HalfBlock.Q4 × Fin 4) × Bool) :=
+  WordHalfStep.fineWord (WordHalfStep.stairWord (side a n))
+    (WordHalfStep.plaquette 0 (SpatialClosedSet.plane k).1 (SpatialClosedSet.plane k).2)
+
+/-- **For `1 + i + j` and one half-step it is the staircase loop of `CoarseLoopPairs`**, whose smallest closed set is
+seven. -/
+theorem coarseWord_α₃ : ∀ k : Fin 6, coarseWord HalfBlock.α₃ 1 k = CoarseLoopPairs.steps k := by
+  intro k; fin_cases k <;> rfl
+
+/-- The coarse plaquette's loop as a walk of the public lattice (`YM.Lattice.Walk`): a forward link is a positive
+step along its axis, a backward link a negative one. -/
+def coarseWalk (a : HalfBlock.Q4) (n : ℕ) (k : Fin 6) : YM.Lattice.Walk :=
+  (coarseWord a n k).map fun r => ⟨r.1.2, !r.2⟩
+
+/-- The walk closes: its steps add to zero, for `1 + i + j` after one and two half-steps. -/
+theorem coarseWalk_closed_α₃ : ∀ n ∈ [1, 2], ∀ k : Fin 6,
+    ((coarseWalk HalfBlock.α₃ n k).map (YM.Lattice.Step.vec (R := ℤ))).sum = 0 := by
+  decide +kernel
+
+theorem length_coarseWalk_α₃ : ∀ k : Fin 6, (coarseWalk HalfBlock.α₃ 1 k).length = 12 := by
+  decide +kernel
+
+/-- **The scalar half-step by `2` gives the square of `FamilyWilsonArea`**: its coarse plaquette's walk is
+`TomboulisYaffe.rectWalk` of the `2 × 2` square, in every plane. -/
+theorem coarseWalk_two : ∀ k : Fin 6,
+    coarseWalk (2, 0, 0, 0) 1 k =
+      TomboulisYaffe.rectWalk (SpatialClosedSet.plane k).1 (SpatialClosedSet.plane k).2 2 2 := by
+  decide +kernel
+
+/-- The Wilson loop of a walk on the public lattice: `(1/d) tr` of its holonomy from `x`, as
+`TomboulisYaffe.wilsonRect` for the rectangle. -/
+def walkWilson {G : YM.Gauge} {n : YM.Lattice.Side} (U : YM.Wilson.Config G n) (x : YM.Lattice.Site n)
+    (w : YM.Lattice.Walk) : ℂ :=
+  (G.mat (YM.Lattice.travel U x w)).trace / G.repDim
+
+theorem wilsonRect_eq_walkWilson {G : YM.Gauge} {n : YM.Lattice.Side} (U : YM.Wilson.Config G n)
+    (x : YM.Lattice.Site n) (μ ν : Fin 4) (R T : ℕ) :
+    TomboulisYaffe.wilsonRect U x μ ν R T = walkWilson U x (TomboulisYaffe.rectWalk μ ν R T) := rfl
+
+theorem abs_tensionLetter_le {σ : ℝ} (hσ : 0 ≤ σ) (a : ℝ) : |tensionLetter σ a| ≤ 1 := by
+  unfold tensionLetter
+  rw [abs_of_pos (Real.exp_pos _), Real.exp_le_one_iff]
+  have h2 : 0 ≤ σ * a ^ 2 := mul_nonneg hσ (sq_nonneg a)
+  linarith
+
+/-- **The area law for the coarse plaquette's loop, on the lattice area (open).** Along the family, on its torus,
+the Wilson loop of the coarse plaquette of `n` half-steps by `a`, in every plane and at every site, whose walk is
+shorter than the side (so it does not wind), is at most `K` times the area letter of the tension letter on its
+lattice area: `K e^{−σ a² · latticeArea}`. Beside `FamilyWilsonArea`, which is the same bound for rectangles in
+one plane; the lattice area of `1 + i + j` is seven, its smallest closed set. -/
+def FamilyCoarseArea {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) (a : HalfBlock.Q4) :
+    Prop :=
+  ∃ σ K : ℝ, 0 < σ ∧ 0 < K ∧ ∀ᶠ x in o.fuse,
+    ∀ (y : Site (C.side x.1 x.2)) (n : ℕ) (k : Fin 6),
+      (coarseWalk a n k).length < ((C.side x.1 x.2 : ℕ+) : ℕ) →
+      ‖∫ U, walkWilson (G := g.core) (n := C.side x.1 x.2) U y (coarseWalk a n k)
+          ∂wilsonLaw g (C.side x.1 x.2) (C.beta x.1 x.2) (coreHaar g)‖
+        ≤ K * areaLetter (tensionLetter σ (C.S.a x.1)) (latticeArea a n k)
+
+/-- The same on the Euclidean area `qⁿ` (`N(a) = q`): the weaker form, the one a continuum area law gives. -/
+def FamilyCoarseEuclidArea {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) (a : HalfBlock.Q4)
+    (q : ℕ) : Prop :=
+  ∃ σ K : ℝ, 0 < σ ∧ 0 < K ∧ ∀ᶠ x in o.fuse,
+    ∀ (y : Site (C.side x.1 x.2)) (n : ℕ) (k : Fin 6),
+      (coarseWalk a n k).length < ((C.side x.1 x.2 : ℕ+) : ℕ) →
+      ‖∫ U, walkWilson (G := g.core) (n := C.side x.1 x.2) U y (coarseWalk a n k)
+          ∂wilsonLaw g (C.side x.1 x.2) (C.beta x.1 x.2) (coreHaar g)‖
+        ≤ K * areaLetter (tensionLetter σ (C.S.a x.1)) (q ^ n)
+
+/-- **The area law on the lattice area gives it on the Euclidean area** (`coarse_areaLetter_le`). -/
+theorem familyCoarseEuclidArea_of_lattice {g : GaugeGroup} {C : YM.Family g.core} {o : YM.Extraction.Order}
+    {a : HalfBlock.Q4} {q : ℕ} (hq : HalfBlock.normSq a = q) (h : FamilyCoarseArea C o a) :
+    FamilyCoarseEuclidArea C o a q := by
+  obtain ⟨σ, K, hσ, hK, hev⟩ := h
+  refine ⟨σ, K, hσ, hK, hev.mono fun x hx y n k hlen => (hx y n k hlen).trans ?_⟩
+  exact mul_le_mul_of_nonneg_left (coarse_areaLetter_le (abs_tensionLetter_le hσ.le _) hq n k) hK.le
 
 end YangMills.PlaquetteAngle

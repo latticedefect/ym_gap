@@ -70,7 +70,7 @@ Classical and not proved here. That these sums are Hecke traces (Eichler; Jacque
 numbers agree in every case computed. The bound of Ramanujan and Deligne on each eigenvalue: `ramanujan_checked`
 is three inequalities between numbers. That on spins up to `5/2` the half-step average is the zero operator, not
 only of trace zero (the half-steps of a norm are a design of strength five): proved here for the defining
-representation only.
+representation only; for every spin up to `5/2`, and the eigenvalues as operators, in `HalfStepOperators.lean`.
 
 Not established. The half-step weight is not Wilson's weight, and it is invariant under the twenty-four units
 only, not under the whole group: `RepLetter.repMatrix_eq` (a scalar on each irreducible representation) does not

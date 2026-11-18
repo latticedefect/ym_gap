@@ -1,6 +1,6 @@
 """The half-step walk on the gauge group, by spin, and the golden curve at 167 (2026-11-17).
 
-Receipt for YMGap/HalfStepLetters.lean and YMGap/GoldenCurve.lean. LMFDB's numbers are in lmfdb_rows.json (read
+Receipt for YMGap/HalfStepLetters.lean, GoldenCurve.lean, HalfStepOperators.lean and GoldenJacobian.lean. LMFDB's numbers are in lmfdb_rows.json (read
 through the MCP connector; the queries are recorded there). This script recomputes the other side from scratch.
 
 (1) Hurwitz quaternions a w + b i + c j + d k, w = (1+i+j+k)/2, norm a^2 + ab + b^2 + ac + c^2 + ad + d^2,
@@ -142,6 +142,85 @@ for q, quad in ((2, (1, 1)), (3, (0, 2))):
     ok &= good
     out(f"    q = {q}: {n1} points over F_{q}, {n2} over F_{q*q}; Euler factor {ef}, LMFDB {lm}; "
         f"traces: sum {s}, product {pr} (x^2 + x - 1): {good}")
+# (3) the half-steps as operators on Sym^n (YMGap/HalfStepOperators.lean), in doubled coordinates
+def pmul(u, v):
+    w = [0j] * (len(u) + len(v) - 1)
+    for i, a in enumerate(u):
+        for j, b in enumerate(v):
+            w[i + j] += a * b
+    return w
+
+
+def ppow(u, k):
+    r = [1 + 0j]
+    for _ in range(k):
+        r = pmul(r, u)
+    return r
+
+
+def sym(n, x):
+    a, b, c, d = x
+    x0, x1, x2, x3 = a, a + 2 * b, a + 2 * c, a + 2 * d
+    m11, m12, m21, m22 = complex(x0, x1), complex(x2, x3), complex(-x2, x3), complex(x0, -x1)
+    return [pmul(ppow([m11, m21], n - k), ppow([m12, m22], k)) for k in range(n + 1)]
+
+
+def msum(n, p):
+    S = [[0j] * (n + 1) for _ in range(n + 1)]
+    for x in H[p]:
+        M = sym(n, x)
+        for k in range(n + 1):
+            for j in range(n + 1):
+                S[k][j] += M[k][j]
+    return S
+
+
+iszero = lambda M: all(abs(v) < 1e-9 for row in M for v in row)
+eqs = lambda M, lam, N: all(abs(M[k][j] - lam * N[k][j]) < 1e-6 for k in range(len(M)) for j in range(len(M)))
+out("(3) the sums over the half-steps as matrices on Sym^n")
+z = all(iszero(msum(n, p)) for n in (1, 2, 3, 4, 5, 10) for p in (1, 2, 3))
+ok &= z
+out(f"    zero matrix for n = 1..5 and n = 10, at the norms 1, 2, 3: {z}")
+for n, ap in ((6, {2: -8, 3: 12}), (8, {2: 16, 3: -156}), (14, {2: -128, 3: 6252})):
+    M1 = msum(n, 1)
+    good = all(eqs(msum(n, pp), a, M1) for pp, a in ap.items())
+    ok &= good
+    out(f"    n = {n}: the sum at norm p is a_p times the sum over the units, a_2, a_3 = {ap[2]}, {ap[3]}: {good}")
+out()
+
+# (4) the curve over F_167 (YMGap/GoldenJacobian.lean)
+P = 167
+hh = [1, 1, 0, 1]
+ff = [-1, -1, -1, 0, 0, 1]
+ev = lambda poly, x: sum(c * pow(x, i, P) for i, c in enumerate(poly)) % P
+gg = lambda x: (4 * ev(ff, x) + ev(hh, x) ** 2) % P
+fact = all(gg(x) == ((x - 6) ** 2 * (x - 24) ** 2 * (x * x + 64 * x + 149)) % P for x in range(P))
+nonsq = all(pow((r * r + 64 * r + 149) % P, 83, P) == P - 1 for r in (6, 24))
+aff = sum(1 for x in range(P) for y in range(P) if (y * y + ev(hh, x) * y - ev(ff, x)) % P == 0)
+sing = [(x, y) for x in range(P) for y in range(P)
+        if (y * y + ev(hh, x) * y - ev(ff, x)) % P == 0 and (2 * y + ev(hh, x)) % P == 0
+        and ((3 * x * x + 1) * y - (5 * x ** 4 - 2 * x - 1)) % P == 0]
+good = fact and nonsq and aff == 168 and sing == [(6, 139), (24, 6)]
+ok &= good
+out("(4) the curve over F_167")
+out(f"    4f + h^2 = (x-6)^2 (x-24)^2 (x^2+64x+149): {fact}; the quadratic at 6 and 24 is not a square: {nonsq}")
+out(f"    singular points: {sing}; solutions: {aff}; points: {aff + 2} = 167 + 1 + 2: {good}")
+out()
+
+# (5) the curve over F_p and F_{p^2}, p = 5, 7, 11, 13
+out("(5) the curve at 5, 7, 11, 13 (quadratic fields i^2 = 2, -1, -1, 2)")
+lm = {5: [1, 2, 11, 10, 25], 7: [1, 5, 19, 35, 49], 11: [1, 0, 22, 0, 121], 13: [1, 5, 31, 65, 169]}
+want = {5: (-2, 1), 7: (-5, 5), 11: (0, 0), 13: (-5, 5)}
+for q, sq in ((5, 2), (7, -1), (11, -1), (13, 2)):
+    n1, n2 = count(q), count(q, (0, sq))
+    c1 = n1 - q - 1
+    c2 = (n2 - q * q - 1 + c1 * c1) // 2
+    sm = q + 1 - n1
+    pr = (sm * sm - (q * q + 1 - n2) - 4 * q) // 2
+    good = [1, c1, c2, q * c1, q * q] == lm[q] and (sm, pr) == want[q]
+    ok &= good
+    out(f"    q = {q}: {n1} and {n2} points; Euler factor {[1, c1, c2, q * c1, q * q]}, LMFDB {lm[q]}; "
+        f"traces: sum {sm}, product {pr}: {good}")
 out()
 out(f"all checks pass: {ok}")
 with open(os.path.join(HERE, "_out_half_step_letters.txt"), "w") as fh:

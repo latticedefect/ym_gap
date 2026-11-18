@@ -55,7 +55,7 @@ Not proved. That the curve's Jacobian is the factor of the Jacobian of the modul
 `167.2.a.a` (Eichler and Shimura; LMFDB's agreement of the Euler factors is data, and here it is checked at `2` and
 `3`). That the equation of the counts is the characteristic equation of the Frobenius (Weil; the formulas of
 `traceSum`, `traceProd` are the classical ones and are definitions here). Weil's bound itself: `golden_weil` is the
-inequality for the two numbers, not a proof from the curve. The primes above `3`. The other twelve dimensions
+inequality for the two numbers, not a proof from the curve. The primes above `3` (the primes `5, 7, 11, 13`, and the curve at 167: `GoldenJacobian.lean`). The other twelve dimensions
 (`167.2.a.b`): LMFDB has no curve or variety for them, only the form and its `L`-function; there the bound is
 the certificate of `level167_two_ramanujan`. Nothing about a gauge field. Not on a route.
 -/

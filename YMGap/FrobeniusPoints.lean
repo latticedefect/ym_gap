@@ -61,7 +61,8 @@ the corner `i` of `(2,3,∞)`: `π² = −167`.
 
 ## What is and is not established
 
-Exact: the numbers of points, the discriminants, the counts of half-steps, the invariants.
+Exact: the numbers of points, the discriminants, the counts of half-steps, the invariants. (The two counts over `𝔽₁₆₇` are
+proved without enumeration, for every field of the right size, in `SupersingularCounts.lean`.)
 
 Classical and not proved here: that the number of points is `N(π − 1)` for a Frobenius `π` in the endomorphism
 ring; that the Hurwitz order is the endomorphism ring of `E3` over the algebraic closure; that the curves of the

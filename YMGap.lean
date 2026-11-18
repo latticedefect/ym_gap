@@ -138,6 +138,9 @@ import YMGap.HurwitzOrder
 import YMGap.FrobeniusPoints
 import YMGap.GoldenCurve
 import YMGap.HalfStepLetters
+import YMGap.HalfStepOperators
+import YMGap.GoldenJacobian
+import YMGap.SupersingularCounts
 import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster

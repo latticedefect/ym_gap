@@ -19,3 +19,8 @@ open YangMills YangMills.CoarseFano
 #print axioms e8Roots_spec
 #print axioms e8Roots_norm
 #print axioms unitOf_e8
+#print axioms line_iso
+#print axioms q8_eq_stdQ8
+#print axioms q8_units
+#print axioms q8_design
+#print axioms q8_spin_two

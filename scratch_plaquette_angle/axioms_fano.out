@@ -17,3 +17,8 @@
 'YangMills.CoarseFano.e8Roots_spec' depends on axioms: [propext, Quot.sound]
 'YangMills.CoarseFano.e8Roots_norm' depends on axioms: [propext, Quot.sound]
 'YangMills.CoarseFano.unitOf_e8' depends on axioms: [propext, Quot.sound]
+'YangMills.CoarseFano.line_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CoarseFano.q8_eq_stdQ8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CoarseFano.q8_units' depends on axioms: [propext]
+'YangMills.CoarseFano.q8_design' does not depend on any axioms
+'YangMills.CoarseFano.q8_spin_two' depends on axioms: [propext]

@@ -25,12 +25,15 @@ along `a` times `b`) and **`xvortexDeficit_mul_i`** (along `i`, by the exchange 
 `Φ(x') ≤ Φ(x)^b · Z(x)^b / Z(x')`. Their blocks are odd; these are the steps their lattice takes.
 
 **3. Along the sheet.** `xnoFluxZ` (the no-flux trace `q⁻¹ Σ_k Z(z^k)`), `xvortexDeficit_eq_noFlux`
-(`Φ = 1 − Z₀/Z`), `xnoFluxZ_pos`, `xnoFluxZ_le`. **`xvortexDeficit_sheet_le`**: for any two tori,
+(`Φ = 1 − Z₀/Z`), `xnoFluxZ_pos`, `xnoFluxZ_le`, `xtwistZ_pos`. **`xvortexDeficit_sheet_le`**: for any two tori,
 `Φ(x') ≤ b Φ(x) + max 0 (W₀ − W)`, `W = b log Z(x) − log Z(x')` and `W₀ = b log Z₀(x) − log Z₀(x')` the defects of
 the full and the no-flux traces. Exact up to Bernoulli: `1 − Φ(x') = (1 − Φ(x))^b e^{W − W₀}` (`sheet_algebra`).
 In the dilute picture the twist is extensive along its sheet, `Φ(x') ≈ b Φ(x)`, which the exact `ℤ₂` tests show
 (`scratch_vortex_letter/`: `Φ / (T ℓ^A) → 1`, `T` the sheet's sites; in four dimensions, `z2_vortex_letter_4d.out`,
 on the `2 × 2 × 2` slice at `β = 0.1`, `Φ / (T ℓ^A) = 1.00`–`1.03` with `T = 4` and `ℓ = tanh β`).
+`twistDefect`, **`sheetDefect_le_of_twist`**: the sheet's defect is at most the largest defect of one twist,
+`ω_k = (b log Z_k(x) − log Z_k(x')) − (b log Z(x) − log Z(x'))` (the power mean over the twists); `SheetKernel`
+builds the twisted kernel along the sheet that `Z_k` is the trace of.
 
 **4. The recursion along blocks.** **`block_letter_chain`**: if `φ₀ ≤ e^{−λ₀}` and at each block
 `φ_{k+1} ≤ (b_k² φ_k + ε_k)^{b_k²} e^{d_k}` with `ε_k ≤ e^{−W_k² λ₀}` and `d_k ≥ 0`, then
@@ -59,10 +62,12 @@ of every Wilson rectangle (`WilsonAreaLaw.familyWilsonArea_of_vortexArea`).
 ## What is open
 
 * **The sheet's defects.** `ε_m ≤ e^{−W_m² λ₀}` asks that `W₀ − W` along the sheet be area-small: the no-flux trace
-  and the full trace have the same defect of winding along the sheet, up to the area letter. Positivity gives the
-  defect of each trace (`W ≥ 0`), not their difference; the twisted kernel along a direction of the sheet (the twist
-  inside its slices) is not built, and nothing here bounds `W₀ − W`. `BoxFromDirections.NoFluxDirections` asks `W₀`
-  small at the linear rate, which is not enough here: the linear part of `W₀` must cancel against `W`.
+  and the full trace have the same defect of winding along the sheet, up to the area letter. By
+  `sheetDefect_le_of_twist` it is enough that each twist's `ω_k` be; `SheetKernel` builds the twisted kernel along
+  the sheet and proves `−W ≤ ω_k ≤ W_k`, both at the linear rate; an area-small bound on `ω_k` is not proved. On the
+  exact `ℤ₂` tori `ω_k < 0` in the confined phase (`scratch_vortex_letter/analyse_sheet.out`).
+  `BoxFromDirections.NoFluxDirections` asks `W₀` small at the linear rate, which is not enough here: the linear part
+  of `W₀` must cancel against `W`.
 * **The start and the loss from `FamilyOwnStart`.** `FluxCost.FamilyVortexStart` gives `Φ(c₀) ≤ c e^{−Δ a c₀}` for
   every `c > 0`, so `λ₀ = log(1/c) + Δ a c₀`; the loss is `log(b₀² + 1)` plus terms bounded by the calendar
   (`BoxDoor.log_block_le`) and by the box defects (`crossDefect_le_box`, `TorusFactor.block_chain`). Written out, this
@@ -623,6 +628,92 @@ theorem crossDefect_le_box (a : Axis) (j k : Axis) (hjk : j ≠ k) {β : ℝ} (h
   nlinarith [mul_le_mul_of_nonneg_left hlog hb2]
 
 end Blocks
+
+/-! ### The sheet's defect, twist by twist -/
+
+section SheetTwist
+
+open YM.Lattice YM.Wilson YM.Slice YangMills.TorusLeaf YangMills.TorusLattice YangMills.TorusTwist
+
+variable {G : Gauge} {a : Axis} {q : ℕ} [NeZero q] {z : G.El}
+
+/-- Every twisted partition function of the torus is positive. -/
+lemma xtwistZ_pos (x : Axis → Side) (τ : XSite x × AxPair → G.El) (β : ℝ) : 0 < xtwistZ G x τ β := by
+  unfold xtwistZ
+  have hc : Continuous fun U : XConfig G x => -β * xtwEnergy τ U := by
+    unfold xtwEnergy xface
+    fun_prop
+  exact integral_exp_pos (hc.rexp.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
+
+/-- **The defect of one twist along the sheet**, less the trace's: for the twist `z^k`,
+`ω_k = (b log Z_k(x) − log Z_k(x')) − (b log Z(x) − log Z(x'))`, so that `Z_k(x')/Z(x') = (Z_k(x)/Z(x))^b e^{−ω_k}`. -/
+def twistDefect (G : Gauge) (q : ℕ) [NeZero q] (a : Axis) (β : ℝ) (z : G.El) (i : Flat a) (x x' : Axis → Side)
+    (b : ℕ) (k : ZMod q) : ℝ :=
+  (b * Real.log (xtwistZ G x (xsheetTwist a (z ^ k.val) i (-1)) β)
+      - Real.log (xtwistZ G x' (xsheetTwist a (z ^ k.val) i (-1)) β))
+    - (b * Real.log (boxZ G x β) - Real.log (boxZ G x' β))
+
+/-- **The sheet's defect is at most the largest defect of one twist**: if every `ω_k ≤ M` and `M ≥ 0`, then
+`sheetDefect ≤ M`. The mean of the `b`-th powers of the twisted ratios is at least the `b`-th power of their mean
+(the power mean), so averaging over the twists never costs. -/
+theorem sheetDefect_le_of_twist {β : ℝ} (hβ : 0 ≤ β) (i : Flat a) (x x' : Axis → Side) (b : ℕ) {M : ℝ}
+    (hM : 0 ≤ M) (h : ∀ k : ZMod q, twistDefect G q a β z i x x' b k ≤ M) :
+    sheetDefect G q a β z i x x' b ≤ M := by
+  unfold sheetDefect
+  refine max_le hM ?_
+  set Z := boxZ G x β
+  set Z' := boxZ G x' β
+  have hZ : 0 < Z := boxZ_pos (G := G) a hβ x
+  have hZ' : 0 < Z' := boxZ_pos (G := G) a hβ x'
+  set Zk : ZMod q → ℝ := fun k => xtwistZ G x (xsheetTwist a (z ^ k.val) i (-1)) β with hZk
+  set Zk' : ZMod q → ℝ := fun k => xtwistZ G x' (xsheetTwist a (z ^ k.val) i (-1)) β with hZk'
+  have hpos : ∀ k, 0 < Zk k := fun k => xtwistZ_pos x _ β
+  have hpos' : ∀ k, 0 < Zk' k := fun k => xtwistZ_pos x' _ β
+  have hq : (0 : ℝ) < q := Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+  -- each twist: `Z_k(x') ≥ e^{−M} Z(x') (Z_k(x)/Z(x))^b`
+  have hk : ∀ k, Real.exp (-M) * Z' * (Zk k / Z) ^ b ≤ Zk' k := by
+    intro k
+    have hω := h k
+    unfold twistDefect at hω
+    have hr : 0 < Zk k / Z := div_pos (hpos k) hZ
+    have hl : Real.log (Real.exp (-M) * Z' * (Zk k / Z) ^ b) ≤ Real.log (Zk' k) := by
+      rw [Real.log_mul (mul_pos (Real.exp_pos _) hZ').ne' (pow_pos hr b).ne',
+        Real.log_mul (Real.exp_pos _).ne' hZ'.ne', Real.log_exp, Real.log_pow, Real.log_div (hpos k).ne' hZ.ne']
+      simp only [hZk, hZk'] at hω ⊢
+      linarith
+    exact (Real.log_le_log_iff (mul_pos (mul_pos (Real.exp_pos _) hZ') (pow_pos hr b)) (hpos' k)).mp hl
+  -- the mean over the twists, and the power mean
+  have hmean : (∑ k : ZMod q, (q : ℝ)⁻¹ * (Zk k / Z)) ^ b ≤ ∑ k : ZMod q, (q : ℝ)⁻¹ * (Zk k / Z) ^ b :=
+    Real.pow_arith_mean_le_arith_mean_pow Finset.univ (fun _ => (q : ℝ)⁻¹) (fun k => Zk k / Z)
+      (fun _ _ => (inv_pos.mpr hq).le) (by simp [Finset.card_univ, ZMod.card])
+      (fun k _ => (div_pos (hpos k) hZ).le) b
+  have hY : xnoFluxZ (q := q) x a β z i (-1) / Z = ∑ k : ZMod q, (q : ℝ)⁻¹ * (Zk k / Z) := by
+    unfold xnoFluxZ
+    rw [Finset.mul_sum, Finset.sum_div]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    simp only [hZk]
+    ring
+  have hY' : Real.exp (-M) * Z' * (xnoFluxZ (q := q) x a β z i (-1) / Z) ^ b
+      ≤ xnoFluxZ (q := q) x' a β z i (-1) := by
+    rw [hY]
+    calc Real.exp (-M) * Z' * (∑ k : ZMod q, (q : ℝ)⁻¹ * (Zk k / Z)) ^ b
+        ≤ Real.exp (-M) * Z' * ∑ k : ZMod q, (q : ℝ)⁻¹ * (Zk k / Z) ^ b :=
+          mul_le_mul_of_nonneg_left hmean (by positivity)
+      _ = ∑ k : ZMod q, (q : ℝ)⁻¹ * (Real.exp (-M) * Z' * (Zk k / Z) ^ b) := by
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => ?_; ring
+      _ ≤ ∑ k : ZMod q, (q : ℝ)⁻¹ * Zk' k :=
+          Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (hk k) (inv_pos.mpr hq).le
+      _ = xnoFluxZ (q := q) x' a β z i (-1) := by
+          unfold xnoFluxZ; rw [Finset.mul_sum]
+  have hYpos := xnoFluxZ_pos (q := q) (z := z) hβ x i (-1)
+  have hYpos' := xnoFluxZ_pos (q := q) (z := z) hβ x' i (-1)
+  have hrY : 0 < xnoFluxZ (q := q) x a β z i (-1) / Z := div_pos hYpos hZ
+  have hl := Real.log_le_log (mul_pos (mul_pos (Real.exp_pos _) hZ') (pow_pos hrY b)) hY'
+  rw [Real.log_mul (mul_pos (Real.exp_pos _) hZ').ne' (pow_pos hrY b).ne',
+    Real.log_mul (Real.exp_pos _).ne' hZ'.ne', Real.log_exp, Real.log_pow, Real.log_div hYpos.ne' hZ.ne'] at hl
+  linarith
+
+end SheetTwist
 
 /-! ## 6. The cube is their torus, and the sheet may sit anywhere -/
 

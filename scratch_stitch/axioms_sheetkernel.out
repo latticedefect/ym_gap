@@ -1,0 +1,19 @@
+'YangMills.VortexBlock.xtwistZ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexBlock.sheetDefect_le_of_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.gtwHeat_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.xtwEnergy_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.xtwistZ_eq_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.xtwistZ_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.twistWind_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.twistDefect_le_twistWind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.neg_wind_le_twistDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.blockSheet_le_of_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.familyVortexBlocks_of_twists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.vortexArea_of_twists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetKernel.familyWilsonArea_of_twists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@YangMills.SheetKernel.xtwistZ_eq_sheet : ∀ {G : YM.Gauge} {x : YangMills.Axis → YM.Lattice.Side} {a j : YangMills.Axis}
+  (β : ℝ) (w : G.El) (i : YM.Slice.Flat a) (ha : a ≠ j) (hi : ↑i ≠ j)
+  (s : YM.Lattice.Per (YangMills.TorusLattice.rest a x i)),
+  ↑(YangMills.TorusTwist.xtwistZ G x (YangMills.TorusTwist.xsheetTwist a w i s) β) =
+    YM.TimeKernel.closed (YangMills.TorusLeaf.gtrans G j (YangMills.TorusLattice.rest j x))
+      (List.replicate (↑(x j)) (YangMills.SheetKernel.gtwHeat j (YangMills.SheetKernel.gsliceTwist j w i ha hi s) β))

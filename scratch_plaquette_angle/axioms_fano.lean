@@ -1,6 +1,6 @@
 import YMGap.CoarseFano
 open YangMills YangMills.CoarseFano
-#print axioms wedge_dbl
+#print axioms dbl_area
 #print axioms doubled_plane
 #print axioms surface_fano
 #print axioms label_nodup
@@ -9,3 +9,13 @@ open YangMills YangMills.CoarseFano
 #print axioms surface_code_eq_hamming_puncture
 #print axioms points_eq_spans
 #print axioms line_card_eq_normSq
+#print axioms tau_lines
+#print axioms unitOf_normSq
+#print axioms unitOf_extra
+#print axioms surface_lines_mul
+#print axioms line_quaternion
+#print axioms line_assoc
+#print axioms not_assoc_off_line
+#print axioms e8Roots_spec
+#print axioms e8Roots_norm
+#print axioms unitOf_e8

@@ -1,5 +1,7 @@
 import YMGap.CoarseSpans
 import YMGap.E8Names
+import YMGap.NormTwo
+import YMGap.ProjectedAreas
 
 /-!
 # The coarse plaquette is the Fano plane (2026-11-18)
@@ -24,8 +26,8 @@ The six coordinate planes of `ℤ⁴` are the six edges of the complete graph on
 are the Fano plane: the four triangles (the three planes of a three-dimensional sublattice) and the three
 perfect matchings (two complementary planes) with the extra point are its seven lines. The surface has exactly that:
 
-* `surface_length`: seven plaquettes. `dbl`, **`wedge_dbl`**: the coarse plaquette's projected area is two in one
-  plane and one in the five others (its own plane for `k = 0, 1, 4, 5`, the complementary one for `k = 2, 3`).
+* `surface_length`: seven plaquettes. `dbl`, `dbl_area`: the plane of `ProjectedAreas.seven_is_six_and_one`, where
+  the coarse plaquette's projected area is two (its own plane for `k = 0, 1, 4, 5`, the complement for `k = 2, 3`).
   **`doubled_plane`**: that plane carries two of the plaquettes, every other plane one, so the surface follows the
   projected areas. `IsExtra`: the second of the two.
 * `triLines`, `matchLines`, `surfaceLines`: the four triangles and the three matchings with the extra plaquette,
@@ -42,6 +44,27 @@ perfect matchings (two complementary planes) with the extra point are its seven 
   the order of its loop at strong coupling on their torus (`CoarseSpans.spans_coarse_latticeArea`).
 * `line_card_eq_normSq`: every line has three points, the norm of `1 + i + j` (its Euclidean area). The equality of
   the two numbers is recorded; no map takes one to the other.
+
+**The octonions: `S⁷`, `S³` and `E₈`** (Tom: "yes and we have e8 and s3 and the s7"). `PlaquetteCell` has the Fano
+plane on the seven links of two glued plaquettes by a code in `F₂³` (`line_iff_sum`), and `NormTwo` the seven
+imaginary octonion units on those links, whose products are the lines (`unit_product`), the shared link being the
+doubling unit `ℓ` of `𝕆 = ℍ ⊕ ℍℓ`.
+
+* `tau`, `tau_nodup`, **`tau_lines`**: the thesis's points to the links, lines to lines; the point `0` to the shared
+  link. `unitOf k i`: the octonion unit of the `i`-th plaquette. `unitOf_normSq`: each has norm one, on `S⁷`.
+  **`unitOf_extra`**: the extra plaquette, in the plane of projected area two, is `ℓ`; the three matchings are the
+  three lines through `ℓ`.
+* **`surface_lines_mul`**: two plaquettes of a line multiply, up to sign, to the third: the lines of the coarse
+  plaquette are the octonion products.
+* `lineUnits`, **`line_quaternion`**: the eight units `±1`, `±` the three of a line are closed under the product, a
+  quaternion group `Q₈` on an `S³` inside `S⁷`; **`line_assoc`**: the product is associative on `1` and the three
+  units of a line; **`not_assoc_off_line`**: and not on three plaquettes off a line.
+* `e8Roots`, **`e8Roots_spec`**, `e8Roots_norm`: the sixteen `±2e_c` and the 224 of `ProjectedAreas.roots` are the 240
+  roots of `E₈` in doubled coordinates, all different, of norm four. **`unitOf_e8`**: twice the unit of every
+  plaquette is one of them.
+
+So the seven plaquettes of the coarse plaquette are the seven imaginary units of the octonions, unit vectors on `S⁷`
+and roots of `E₈`; each of its seven lines is a quaternion algebra, an `S³`; the extra plaquette is the doubling unit.
 
 ## What is not here
 
@@ -72,9 +95,12 @@ def planeOf (k : Fin 6) (i : Fin 7) : Fin 6 := ((surface k)[i.val]!).2
 complementary one for `k = 2, 3`. -/
 def dbl : Fin 6 → Fin 6 := ![0, 1, 3, 2, 4, 5]
 
-/-- **The projected area of the coarse plaquette is two in the plane `dbl k` and one in every other plane.** -/
-theorem wedge_dbl : ∀ k c : Fin 6,
-    (wedge (sideA k) (sideB k) c).natAbs = if c = dbl k then 2 else 1 := by
+set_option maxRecDepth 100000 in
+/-- **`dbl k` is the plane of `ProjectedAreas.seven_is_six_and_one`**: the coarse plane or its complement, with
+projected area two, every other plane one. -/
+theorem dbl_area : ∀ k : Fin 6, (dbl k = k ∨ dbl k = ProjectedAreas.dual k) ∧
+    ProjectedAreas.areaAt HalfBlock.α₃ k (dbl k) = 2 ∧
+      ∀ c : Fin 6, c ≠ dbl k → ProjectedAreas.areaAt HalfBlock.α₃ k c = 1 := by
   decide +kernel
 
 /-- **That plane carries two of the seven plaquettes, every other plane one.** -/
@@ -146,5 +172,74 @@ theorem line_card_eq_normSq (k : Fin 6) : ∀ L ∈ surfaceLines k, (L.length : 
   intro L hL
   rw [(surface_fano k).2.1 L hL]
   decide
+
+/-! ### The octonions: each plaquette an imaginary unit on `S⁷`, each line a quaternion algebra on `S³` -/
+
+open YangMills.E8Block
+
+/-- The thesis's points to the seven links of two glued plaquettes (`PlaquetteCell`); the point `0`, where the extra
+plaquette goes, to the shared link `0`, the doubling unit `ℓ`. -/
+def tau : Fin 7 → Fin 7 := ![0, 1, 3, 2, 6, 4, 5]
+
+theorem tau_nodup : ((List.finRange 7).map tau).Nodup := by decide
+
+/-- **`tau` carries the thesis's lines to the Fano lines of the seven links**: their codes add to zero
+(`PlaquetteCell.line_iff_sum`). -/
+theorem tau_lines : ∀ L ∈ E8Names.thesisFano, (L.map fun p => PlaquetteCell.code (tau p)).sum = 0 := by decide
+
+/-- The octonion unit of the `i`-th plaquette of the surface (`NormTwo.unitO`). -/
+def unitOf (k : Fin 6) (i : Fin 7) : Oct ℤ := NormTwo.unitO (tau (label k i))
+
+/-- Each unit has norm one: on `S⁷`. -/
+theorem unitOf_normSq : ∀ k i, Oct.normSq (unitOf k i) = 1 := by decide
+
+/-- **The extra plaquette is the doubling unit `ℓ`.** -/
+theorem unitOf_extra : ∀ k i, IsExtra k i → unitOf k i = NormTwo.unitO 0 := by decide +kernel
+
+/-- **The lines of the coarse plaquette are the octonion products**: two plaquettes of a line multiply, up to sign, to
+the third. -/
+theorem surface_lines_mul : ∀ k : Fin 6, ∀ L ∈ surfaceLines k, ∀ i ∈ L, ∀ j ∈ L, i ≠ j →
+    ∃ m ∈ L, m ≠ i ∧ m ≠ j ∧ (Oct.mul (unitOf k i) (unitOf k j) = unitOf k m ∨
+      Oct.mul (unitOf k i) (unitOf k j) = Oct.smul (-1) (unitOf k m)) := by
+  decide +kernel
+
+/-- The octonion `1`. -/
+def one8 : Oct ℤ := ⟨1, 0, 0, 0, 0, 0, 0, 0⟩
+
+/-- `1` and the three units of a line. -/
+def lineBasis (k : Fin 6) (L : List (Fin 7)) : List (Oct ℤ) := one8 :: L.map (unitOf k)
+
+/-- The eight units `±1`, `±` the three of a line. -/
+def lineUnits (k : Fin 6) (L : List (Fin 7)) : List (Oct ℤ) :=
+  (lineBasis k L).flatMap fun u => [u, Oct.smul (-1) u]
+
+/-- **Each line is a quaternion group in the octonions**: its eight units are closed under the product, `Q₈` on an
+`S³` inside `S⁷`. -/
+theorem line_quaternion : ∀ k : Fin 6, ∀ L ∈ surfaceLines k, ∀ x ∈ lineUnits k L, ∀ y ∈ lineUnits k L,
+    Oct.mul x y ∈ lineUnits k L := by
+  decide +kernel
+
+/-- **On a line the product is associative.** -/
+theorem line_assoc : ∀ k : Fin 6, ∀ L ∈ surfaceLines k, ∀ x ∈ lineBasis k L, ∀ y ∈ lineBasis k L,
+    ∀ z ∈ lineBasis k L, Oct.mul (Oct.mul x y) z = Oct.mul x (Oct.mul y z) := by
+  decide +kernel
+
+/-- **Off a line it is not**: three plaquettes whose units do not associate. -/
+theorem not_assoc_off_line : ∀ k : Fin 6, ∃ i j m : Fin 7,
+    Oct.mul (Oct.mul (unitOf k i) (unitOf k j)) (unitOf k m) ≠
+      Oct.mul (unitOf k i) (Oct.mul (unitOf k j) (unitOf k m)) := by
+  decide +kernel
+
+/-- **The 240 roots of `E₈`** in doubled coordinates: the sixteen `±2e_c` and the 224 of `ProjectedAreas.roots`. -/
+def e8Roots : List (Oct ℤ) :=
+  ((List.finRange 8).flatMap fun c => [Oct.smul 2 (ProjectedAreas.unit8 c), Oct.smul (-2) (ProjectedAreas.unit8 c)])
+    ++ ProjectedAreas.roots
+
+theorem e8Roots_spec : e8Roots.length = 240 ∧ e8Roots.Nodup := by decide +kernel
+
+theorem e8Roots_norm : ∀ x ∈ e8Roots, Oct.normSq x = 4 := by decide +kernel
+
+/-- **Twice the unit of every plaquette is a root of `E₈`.** -/
+theorem unitOf_e8 : ∀ k i, Oct.smul 2 (unitOf k i) ∈ e8Roots := by decide +kernel
 
 end YangMills.CoarseFano

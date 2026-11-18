@@ -4,3 +4,4 @@
 'YangMills.ClosedSeven.closed_seven_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ClosedSeven.closedSeven_fano' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ClosedSeven.closed_seven_fano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClosedSeven.closedSeven_sphere' depends on axioms: [propext, Quot.sound]

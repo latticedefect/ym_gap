@@ -6,3 +6,4 @@ open YangMills YangMills.ClosedSeven
 #print axioms closed_seven_eq
 #print axioms closedSeven_fano
 #print axioms closed_seven_fano
+#print axioms closedSeven_sphere

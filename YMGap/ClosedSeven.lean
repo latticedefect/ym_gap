@@ -29,6 +29,10 @@ of `CoarseLoopPairs`, is the Fano plane. This file finds all of them.
   `CoarseFano`, lines built from the planes: the four three-dimensional sublattices and the three pairs of
   complementary planes with the extra plaquette.
 
+* `allLinks`, `linkEnds`, `euler`, **`closedSeven_sphere`**: each of them, with the loop, is a sphere: every link lies
+  on exactly two of the eight loops, and `V − E + F = 2`. The seven plaquettes are a disc bounded by the coarse loop,
+  with seven independent plaquette holonomies.
+
 So the closed sets through which `D` can move the coarse plaquette at the first order allowed are nineteen Fano
 surfaces, all with the same incidence.
 
@@ -207,5 +211,25 @@ theorem closed_seven_fano (k : Fin 6) (C : Finset Face) (h : ClosedOn faceWord (
       ((linesAt k L).map fun M => (M.map (labelAt k L)).insertionSort (· ≤ ·)).Perm E8Names.thesisFano := by
   obtain ⟨L, hL, hLC⟩ := closed_seven_eq k C h h7
   exact ⟨L, hL, hLC, (closedSeven_fano k L hL).2⟩
+
+/-! ### Each, with the loop, is a sphere -/
+
+/-- The links of the loop and of the seven plaquettes of `L`, with repetition. -/
+def allLinks (k : Fin 6) (L : List Face) : List Link := (coarseLoop k).map Prod.fst ++ L.flatMap faceLinks
+
+/-- The two ends of a link. -/
+def linkEnds (u : Link) : List HalfBlock.Q4 := [u.1, u.1 + HalfBlock.e u.2]
+
+/-- The vertices, the edges and the eight faces (the seven plaquettes and the loop). -/
+def euler (k : Fin 6) (L : List Face) : ℤ :=
+  ((allLinks k L).dedup.flatMap linkEnds).dedup.length - (allLinks k L).dedup.length + 8
+
+set_option maxRecDepth 1000000 in
+/-- **Each closed set of seven, with the loop, is a sphere**: every link lies on exactly two of the eight loops (the
+seven plaquettes and the coarse loop), and `V − E + F = 2`. So the plaquettes form a disc whose boundary is the
+coarse loop, and its seven plaquette holonomies are independent (`E − V + 1 = 7` after a spanning tree). -/
+theorem closedSeven_sphere : ∀ k : Fin 6, ∀ L ∈ closedSeven k,
+    (∀ u ∈ allLinks k L, (allLinks k L).count u = 2) ∧ euler k L = 2 := by
+  decide +kernel
 
 end YangMills.ClosedSeven

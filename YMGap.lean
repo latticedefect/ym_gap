@@ -226,4 +226,5 @@ import YMGap.TriangleLattice
 import YMGap.TriangleHodge
 import YMGap.PlaquetteAngle
 import YMGap.CoarseSpans
+import YMGap.CoarseFano
 import YMGap.VortexLetter

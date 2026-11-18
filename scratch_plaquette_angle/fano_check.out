@@ -1,0 +1,24 @@
+k=0 doubled plane (0, 1); common-corner triples: 21, Fano: False
+   K4+1 with extra = copy 1: Fano True; lines with a common corner: 5/7 [True, True, False, True, False, True, True]
+   K4+1 with extra = copy 0: Fano True; lines with a common corner: 5/7 [True, True, False, True, False, True, True]
+   shared-link pairs: 8
+k=1 doubled plane (0, 2); common-corner triples: 10, Fano: False
+   K4+1 with extra = copy 1: Fano True; lines with a common corner: 2/7 [True, False, False, True, False, False, False]
+   K4+1 with extra = copy 0: Fano True; lines with a common corner: 3/7 [True, False, False, True, False, False, True]
+   shared-link pairs: 8
+k=2 doubled plane (1, 2); common-corner triples: 10, Fano: False
+   K4+1 with extra = copy 1: Fano True; lines with a common corner: 2/7 [True, False, False, True, False, False, False]
+   K4+1 with extra = copy 0: Fano True; lines with a common corner: 2/7 [True, False, False, False, False, True, False]
+   shared-link pairs: 8
+k=3 doubled plane (0, 3); common-corner triples: 10, Fano: False
+   K4+1 with extra = copy 1: Fano True; lines with a common corner: 3/7 [True, False, False, True, True, False, False]
+   K4+1 with extra = copy 0: Fano True; lines with a common corner: 3/7 [True, False, False, True, False, True, False]
+   shared-link pairs: 9
+k=4 doubled plane (1, 3); common-corner triples: 10, Fano: False
+   K4+1 with extra = copy 1: Fano True; lines with a common corner: 2/7 [True, False, False, True, False, False, False]
+   K4+1 with extra = copy 0: Fano True; lines with a common corner: 3/7 [True, False, False, True, False, False, True]
+   shared-link pairs: 8
+k=5 doubled plane (2, 3); common-corner triples: 12, Fano: False
+   K4+1 with extra = copy 1: Fano True; lines with a common corner: 3/7 [True, False, True, False, True, False, False]
+   K4+1 with extra = copy 0: Fano True; lines with a common corner: 3/7 [True, False, False, True, True, False, False]
+   shared-link pairs: 9

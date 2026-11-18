@@ -1,1 +1,4 @@
-scratch_plaquette_angle/axioms_run.lean:1:0: error: object file '/Users/tomblackburn/Developer/new-physics/ym_gap/.lake/build/lib/lean/YMGap/SphereCerts.olean' of module YMGap.SphereCerts does not exist
+'YangMills.SphereRun.Step.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SphereRun.Chain.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SphereRun.Chain.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SphereCerts.sphere_certs' depends on axioms: [propext, Classical.choice, Quot.sound]

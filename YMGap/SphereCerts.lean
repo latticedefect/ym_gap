@@ -119,9 +119,38 @@ instance (k : Fin 6) (L : List Face) : Decidable (CertOk k L) := by
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+lemma sphere_certs_0 : ∀ L ∈ ClosedSeven.closedSeven 0, CertOk 0 L := by decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+lemma sphere_certs_1 : ∀ L ∈ ClosedSeven.closedSeven 1, CertOk 1 L := by decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+lemma sphere_certs_2 : ∀ L ∈ ClosedSeven.closedSeven 2, CertOk 2 L := by decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+lemma sphere_certs_3 : ∀ L ∈ ClosedSeven.closedSeven 3, CertOk 3 L := by decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+lemma sphere_certs_4 : ∀ L ∈ ClosedSeven.closedSeven 4, CertOk 4 L := by decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+lemma sphere_certs_5 : ∀ L ∈ ClosedSeven.closedSeven 5, CertOk 5 L := by decide +kernel
+
 /-- **The run of every Fano sphere is checked**: consistent orientation, a `Chain` to empty words, and six more links
 integrated than empty words left. -/
 theorem sphere_certs : ∀ k : Fin 6, ∀ L ∈ ClosedSeven.closedSeven k, CertOk k L := by
-  decide +kernel
+  intro k
+  fin_cases k
+  · exact sphere_certs_0
+  · exact sphere_certs_1
+  · exact sphere_certs_2
+  · exact sphere_certs_3
+  · exact sphere_certs_4
+  · exact sphere_certs_5
 
 end YangMills.SphereCerts

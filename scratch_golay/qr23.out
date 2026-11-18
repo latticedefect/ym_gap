@@ -1,0 +1,9 @@
+Q rank 12 extended: dim 12 min distance 8
+Q0 rank 11 extended: dim 11 min distance 8
+N rank 12 extended: dim 12 min distance 8
+N0 rank 11 extended: dim 11 min distance 8
+using Q [1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18]
+permutation equivalent: True
+sigma (g_k = ext(u)_{sigma(k)}): [0, 1, 2, 3, 4, 5, 12, 18, 13, 10, 7, 19, 6, 22, 15, 14, 17, 23, 8, 16, 20, 11, 21, 9]
+K: [[0, 2, 3, 4, 8, 9, 10], [0, 3, 6, 9, 10, 11], [3, 5, 7, 8, 10, 11], [0, 2, 9, 10, 11], [0, 2, 3, 5, 9, 11], [0, 1, 6], [0, 8, 9], [1, 5, 9, 10], [0, 1, 3, 5, 6, 7, 9], [0, 2, 3, 6, 9], [2, 4, 5, 6, 7, 8, 9], [0, 1, 4, 7, 9, 11]]
+Golay words 4096 QR words 4096 image equals Golay: True

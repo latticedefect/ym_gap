@@ -1,0 +1,7 @@
+'YangMills.GolayQR.golay_eq_extendedQR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayQR.isExtendedBinaryGolayCode_extQR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayQR.extQRCode_eq_golay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayQR.shift_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayQR.basis_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayQR.qrSet_eq_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayQR.sigma_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]

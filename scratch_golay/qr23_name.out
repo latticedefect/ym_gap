@@ -1,0 +1,9 @@
+/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/coding/code_constructions.py:667:
+********************************************************************************
+The function DuadicCodeOddPair has several issues which may cause wrong results
+This issue is being tracked at https://github.com/sagemath/sage/issues/25896.
+********************************************************************************
+equals QuadraticResidueCode(23, GF(2)): True
+dims of the odd pair: 12 12
+Sage QR generator polynomial: x^11 + x^9 + x^7 + x^6 + x^5 + x + 1
+x^23 - 1 = (x + 1) * (x^11 + x^9 + x^7 + x^6 + x^5 + x + 1) * (x^11 + x^10 + x^6 + x^5 + x^4 + x^2 + 1)

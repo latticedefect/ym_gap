@@ -47,7 +47,7 @@ AREAS = [
      "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling LevelRoute RicciFlow"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
      "WilsonLoop WilsonLaw ZeroCoupling ReflectionPositivity TimeReflection LinkClasses ReflectionSplit HalfEnergy "
-     "Translation KreinSquares CenterSymmetry TwistedTrace PinnedStiffness CornerTwist TwistCalculus TwoAxis CommutatorForm FourthWard CommutatorBound TwoSidedWard MixedWard CurrentMoment MixedObservable FamilyContraction RemainderBound PairTrade ModeGain StiffnessDoor MixingExponent WilsonSelection RectangleSpans"),
+     "Translation KreinSquares CenterSymmetry TwistedTrace PinnedStiffness CornerTwist TwistCalculus TwoAxis CommutatorForm FourthWard CommutatorBound TwoSidedWard MixedWard CurrentMoment MixedObservable FamilyContraction RemainderBound PairTrade ModeGain StiffnessDoor StiffnessIteration MixingExponent WilsonSelection RectangleSpans"),
     ("strong-coupling", "Strong coupling: clustering, the infinite-volume limit and its gap at small β",
      "HankelLattice HankelGap ChannelGap Replica Activity ClusterBound Clustering PlaquetteCount TimeClustering "
      "SlabClustering SpectralGap HankelLimit VolumeComparison BoxPotential BoxEmbedding InfiniteVolume LimitGap "

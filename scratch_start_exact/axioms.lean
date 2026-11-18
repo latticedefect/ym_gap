@@ -1,0 +1,5 @@
+import YMGap.StartExact
+#print axioms YangMills.ownStart_iff_splitStartEvery
+#print axioms YangMills.ownStart_iff_splitStart
+#print axioms YangMills.ownStart_iff_ownTorusStart
+#print axioms YangMills.jointExistenceWithGap_of_ownTorusStart

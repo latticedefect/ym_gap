@@ -216,6 +216,7 @@ import YMGap.BoxFromDirections
 import YMGap.DirectionalStart
 import YMGap.FamilyDoubling
 import YMGap.FluxCost
+import YMGap.StartExact
 import YMGap.E8Names
 import YMGap.E8Paths
 import YMGap.H4Fold

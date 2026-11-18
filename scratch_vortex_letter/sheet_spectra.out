@@ -1,0 +1,36 @@
+2x2 beta=0.10  u1=0.0101 u1'=0.0099  dominated=False (max u'-u = +2.01e-04, first at n=3)
+     L=1: r=0.999803 omega=+6.325e-07  L=2: r=0.999605 omega=-3.361e-07  L=3: r=0.999407 omega=-9.843e-09  L=4: r=0.999210 omega=-1.945e-10
+2x2 beta=0.20  u1=0.0425 u1'=0.0392  dominated=False (max u'-u = +3.26e-03, first at n=3)
+     L=1: r=0.996969 omega=+1.561e-04  L=2: r=0.993793 omega=-9.553e-05  L=3: r=0.990769 omega=-1.069e-05  L=4: r=0.987718 omega=-8.228e-07
+2x2 beta=0.30  u1=0.1040 u1'=0.0869  dominated=False (max u'-u = +1.66e-02, first at n=3)
+     L=1: r=0.985700 omega=+3.717e-03  L=2: r=0.967999 omega=-2.604e-03  L=3: r=0.953974 omega=-6.525e-04  L=4: r=0.939465 omega=-1.108e-04
+2x2 beta=0.50  u1=0.3605 u1'=0.2359  dominated=False (max u'-u = +1.18e-01, first at n=3)
+     L=1: r=0.912769 omega=+1.399e-01  L=2: r=0.724405 omega=-7.895e-02  L=3: r=0.636176 omega=-8.537e-02  L=4: r=0.567871 omega=-4.391e-02
+2x2 beta=0.76  u1=0.7696 u1'=0.4883  dominated=False (max u'-u = +4.02e-01, first at n=4)
+     L=1: r=0.711004 omega=+7.619e-01  L=2: r=0.235960 omega=+3.875e-01  L=3: r=0.086274 omega=-2.186e-01  L=4: r=0.037793 omega=-5.269e-01
+2x2 beta=1.00  u1=0.9209 u1'=0.6835  dominated=False (max u'-u = +6.51e-01, first at n=4)
+     L=1: r=0.496525 omega=+1.135e+00  L=2: r=0.079252 omega=+1.028e+00  L=3: r=0.012769 omega=+6.230e-01  L=4: r=0.002247 omega=+1.870e-01
+2x3 beta=0.10  u1=0.0101 u1'=0.0100  dominated=False (max u'-u = +2.01e-04, first at n=2)
+     L=1: r=0.999998 omega=+9.491e-09  L=2: r=0.999996 omega=-4.936e-09  L=3: r=0.999994 omega=-1.700e-10  L=4: r=0.999992 omega=-3.851e-12
+2x3 beta=0.20  u1=0.0426 u1'=0.0408  dominated=False (max u'-u = +3.28e-03, first at n=2)
+     L=1: r=0.999882 omega=+9.420e-06  L=2: r=0.999754 omega=-5.393e-06  L=3: r=0.999635 omega=-7.209e-07  L=4: r=0.999514 omega=-6.432e-08
+2x3 beta=0.30  u1=0.1055 u1'=0.0948  dominated=False (max u'-u = +1.70e-02, first at n=2)
+     L=1: r=0.998778 omega=+5.194e-04  L=2: r=0.997040 omega=-3.297e-04  L=3: r=0.995768 omega=-9.867e-05  L=4: r=0.994417 omega=-1.961e-05
+2x3 beta=0.50  u1=0.3986 u1'=0.2882  dominated=False (max u'-u = +1.06e-01, first at n=2)
+     L=1: r=0.980710 omega=+6.607e-02  L=2: r=0.900304 omega=-3.198e-02  L=3: r=0.863845 omega=-4.202e-02  L=4: r=0.836890 omega=-2.520e-02
+2x3 beta=0.76  u1=0.9004 u1'=0.6139  dominated=False (max u'-u = +2.70e-01, first at n=4)
+     L=1: r=0.870179 omega=+7.691e-01  L=2: r=0.350901 omega=+6.454e-01  L=3: r=0.137310 omega=+1.037e-02  L=4: r=0.064577 omega=-3.566e-01
+2x3 beta=1.00  u1=0.9860 u1'=0.8010  dominated=False (max u'-u = +6.06e-01, first at n=4)
+     L=1: r=0.673447 omega=+1.340e+00  L=2: r=0.118735 omega=+1.419e+00  L=3: r=0.019257 omega=+1.013e+00  L=4: r=0.003410 omega=+5.754e-01
+3x2 beta=0.10  u1=0.0101 u1'=0.0100  dominated=False (max u'-u = +2.01e-04, first at n=2)
+     L=1: r=0.999998 omega=+9.491e-09  L=2: r=0.999996 omega=-4.936e-09  L=3: r=0.999994 omega=-1.700e-10  L=4: r=0.999992 omega=-3.851e-12
+3x2 beta=0.20  u1=0.0426 u1'=0.0408  dominated=False (max u'-u = +3.28e-03, first at n=2)
+     L=1: r=0.999882 omega=+9.420e-06  L=2: r=0.999754 omega=-5.393e-06  L=3: r=0.999635 omega=-7.209e-07  L=4: r=0.999514 omega=-6.432e-08
+3x2 beta=0.30  u1=0.1055 u1'=0.0948  dominated=False (max u'-u = +1.70e-02, first at n=2)
+     L=1: r=0.998778 omega=+5.194e-04  L=2: r=0.997040 omega=-3.297e-04  L=3: r=0.995768 omega=-9.867e-05  L=4: r=0.994417 omega=-1.961e-05
+3x2 beta=0.50  u1=0.3986 u1'=0.2882  dominated=False (max u'-u = +1.06e-01, first at n=2)
+     L=1: r=0.980710 omega=+6.607e-02  L=2: r=0.900304 omega=-3.198e-02  L=3: r=0.863845 omega=-4.202e-02  L=4: r=0.836890 omega=-2.520e-02
+3x2 beta=0.76  u1=0.9004 u1'=0.6139  dominated=False (max u'-u = +2.70e-01, first at n=4)
+     L=1: r=0.870179 omega=+7.691e-01  L=2: r=0.350901 omega=+6.454e-01  L=3: r=0.137310 omega=+1.037e-02  L=4: r=0.064577 omega=-3.566e-01
+3x2 beta=1.00  u1=0.9860 u1'=0.8010  dominated=False (max u'-u = +6.06e-01, first at n=4)
+     L=1: r=0.673447 omega=+1.340e+00  L=2: r=0.118735 omega=+1.419e+00  L=3: r=0.019257 omega=+1.013e+00  L=4: r=0.003410 omega=+5.754e-01

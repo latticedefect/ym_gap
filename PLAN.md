@@ -934,6 +934,17 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   all but the thinnest cross-section at long periods), so `sheetDefect = 0` and `Φ(2L) ≤ 2Φ(L)` there; positive at and
   past the transition. Open: `ω_k` area-small (or `≤ 0`) along the family, a comparison of the two positive kernels
   `T_k` and `T` along the sheet.
+  **`ω ≤ 0` from the excited weight (same day, `SheetPurity`; Tom: "prove ω ≤ 0 take a look at the rh work"):** rh-lean's
+  Hawking–Page intake proves the twisted sector never goes soft (`polyakovMass_twisted`, `z_twisted_lt_one`). `ω`
+  compares the two kernels only through their own excited weights, `W = b log(1 + s(L)) − log(1 + s(bL))`
+  (`wb_eq_s`); `wb_le_of_weight`: `s′(L) ≤ s(L) − s(L)^b (1 + s(L))/b` gives `W′ ≤ W`; `wind_le_of_weightBelow` for
+  kernels (through their quadrature spectra); `twistDefect_nonpos`: `SheetWeightBelow` (the twisted kernel along
+  the sheet carries less excited weight) gives `ω_k ≤ 0`. **Tested on exact `ℤ₂` spectra along the sheet**
+  (`scratch_vortex_letter/sheet_spectra.py`, `sheet_weight.py`): `ω ≤ 0` is not unconditional — it fails at sheet
+  length `L = 1` even at `β = 0.1` (`s′(1) ≥ s(1)`) and past the transition; the level-by-level rh form
+  (`u′_n ≤ u_n`) fails past the first level; the trace form `s′(L) < s(L)` holds in the confined phase at `L ≥ 2`,
+  with `ω < 0` there, and the margin condition of `wb_le_of_weight` holds in most of those cases (every case at
+  `L ≥ 3` for `β ≤ 0.5`). Open: `SheetWeightBelow` for the Wilson kernels along the family.
   Not done: `VortexArea`; the whole plane `p = q' = 0`; `TYInequality` itself (its constant `2` is false for `Q8`).
 - To do: C4, `periodic_ode_ratio` (`openai-math/lean/OAI/Probability/ClassicalON/PeriodicODE.lean`): a positive
   periodic `F` with `F'' ≥ −δF` has `F(x)/F(y) ≥ 1 − δP²/2`. It is calculus only; copy it adapted to this pin

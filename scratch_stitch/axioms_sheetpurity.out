@@ -1,0 +1,5 @@
+'YangMills.SheetPurity.wb_eq_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetPurity.wb_le_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetPurity.wind_le_of_weightBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetPurity.gtwHeat_Zc_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetPurity.twistDefect_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]

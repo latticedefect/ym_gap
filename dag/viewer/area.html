@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ym_gap · area law, vortices and the start</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07); --c1:#2a5bd7; --c2:#c2410c; --c3:#2f7d4f; --c4:#7c3aed; --c5:#b7791f; --c6:#0f766e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 52px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:16px;margin:22px 0 6px;font-weight:650}
+h4{font-size:14px;margin:14px 0 4px;font-weight:650}
+p{margin:0 0 10px;max-width:920px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:920px}
+.eq{font-family:var(--mono);font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:8px 14px;margin:0 0 12px;max-width:920px;overflow-x:auto;white-space:pre-wrap}
+.open-note{border-left:3px solid var(--open);padding:2px 0 2px 12px;margin:0 0 12px;max-width:920px}
+.pic-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-route{color:var(--door);background:var(--door-bg)}
+.b-hyp{color:var(--equiv);background:var(--equiv-bg)} .b-stmt{color:var(--muted);border-color:var(--line)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0;margin:0 0 14px}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.grid2 .chart{margin:0}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:132px}
+.stat b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:currentColor}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px solid currentColor;vertical-align:3px;background:none}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.say{color:var(--ink);font-size:13.5px;margin:1px 0 2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.card.lean h4{margin:0 0 6px;font-size:12px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.pic .axis{stroke:var(--line);stroke-width:1} .pic .gridl{stroke:var(--grid);stroke-width:1}
+.written{margin:14px 0 0}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:none}
+p.li{padding-left:26px;text-indent:-26px}
+p.li2{margin-left:26px}
+p.quote{border-left:3px solid var(--line);padding-left:12px;color:var(--muted)}
+.mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ym_gap · area law, vortices and the start</h1>
+  <nav class="sec"><a href="#map">1 · How it comes together</a><a href="#twist">2 · The sheet and the sectors</a><a href="#loops">3 · The loop chain</a><a href="#closing">4 · The closing</a><a href="#family">5 · Area along the family</a><a href="#start">6 · The start split</a><a href="#measured">7 · Measured in 2D</a><a href="#noflux">8 · The no-flux half</a><a href="#plan">9 · Plan rows</a><a href="#not">What is not here</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="lab.html">Where the gap lives: a lab</a><a href="lfun.html">Characters and L-functions: a lab</a><a href="model.html">The model in 3D</a><a href="statement.html">The mass gap statement</a><a href="gap.html">The gap, geometrically</a><a href="kerr.html">Kerr</a><a href="plaquette.html">Plaquette action and E₈</a><a href="code.html">The code of E₈ (Moxness)</a><a href="trace.html">Trace route</a><a href="holonomy.html">Holonomy and classes</a><a href="attack.html">The attack</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+<section id="map">
+<h2>1 · How it comes together</h2>
+<p class="lede">One quantity runs through all of it: the <b>mean vortex deficit</b>
+<code>Φ = (1/q) Σ_k (1 − Z_twisted(z^k)/Z)</code>, the cost of the 't Hooft twist on a sheet of the torus
+(<code>TomboulisYaffe.vortexDeficit</code>, <code>FluxSplit.deficit</code>; the two are one number,
+<a class="mono" href="index.html#/node/YangMills.VortexDecay.deficit_eq_vortexDeficit">VortexDecay.deficit_eq_vortexDeficit</a> <span class="badge b-sealed">proved</span>, and the public lattice's deficit is theirs,
+<a class="mono" href="index.html#/node/YangMills.WilsonAreaLaw.vortexDeficit_eq_public">WilsonAreaLaw.vortexDeficit_eq_public</a> <span class="badge b-sealed">proved</span>). If <code>Φ</code> falls with the <b>area</b> of the sheet's cross-section,
+<code>Φ ≤ K e^(−ρL²)</code> (<code>VortexArea</code>), two things follow, each proved in Lean from it: the area law for Wilson
+loops along the family (upward branch), and, with the no-flux half, the flux half of the start of line A and so the terminal
+(the chain to the right). The start also <b>needs</b> the flux half: any proof of <code>FamilyOwnStart</code> bounds <code>Φ</code>
+at the start cubes (lower right). The two open inputs are the left column.</p>
+<div class="chart"><h4>The routes among these statements, read from the theorems of the Lean reading</h4>
+<div class="cap">A box is a statement with its status as Lean's output gives it (hover for its docstring's title). A solid arrow
+is one or more theorems with a hypothesis headed by the source and a conclusion headed by the target (hover for their
+names); blue arrows conclude the terminal (doors). A dashed arrow: the target's statement names the source (a part of
+it, not a theorem). Arrows into <code>FamilyOwnStart</code> from the stiffness line are on the attack page.</div>
+<div id="map-svg"></div>
+<div class="legend"><span style="color:var(--equiv)"><i></i>hypothesis (nothing proves it)</span>
+<span style="color:var(--muted)"><i></i>predicate or defined (docstring says open where it does)</span>
+<span style="color:var(--live)"><i></i>from the sorry</span><span style="color:var(--sealed)"><i class="ln"></i>theorem, proved</span>
+<span style="color:var(--door)"><i class="ln"></i>door</span></div></div>
+<div class="card lean"><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.VortexDecay.VortexArea">VortexDecay.VortexArea</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><div class="say">The confinement criterion along the family (open)</div></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.BoxFromDirections.NoFluxDirections">BoxFromDirections.NoFluxDirections</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><div class="say">The no-flux half by one-direction defects (open)</div></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.WilsonAreaLaw.FamilyWilsonArea">WilsonAreaLaw.FamilyWilsonArea</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><div class="say">The area law for Wilson loops along the family</div></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.VortexDecay.NoFluxDecay">VortexDecay.NoFluxDecay</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><div class="say">The no-flux half along the family (open)</div></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.WilsonAreaLaw.FamilyScalarCentreHalves">WilsonAreaLaw.FamilyScalarCentreHalves</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span><div class="say">The two halves with scalar centre data in the time axis (open)</div></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.VortexDecay.FamilyCentreHalves">VortexDecay.FamilyCentreHalves</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span><div class="say">The two halves, with one choice of centre data (open).</div></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.SplitDoor.FamilySplitStart">SplitDoor.FamilySplitStart</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span><div class="say">The two halves of the start, on the family's own torus (open).</div></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.FamilyOwnStart">FamilyOwnStart</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span><div class="say">The start along the family, with their own blocks (open).</div></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span><div class="say">Existence and mass gap, in the submission's language.</div></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.FamilyVortexStart">FamilyVortexStart</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">defined</span><div class="say">The vortex deficit at the start cubes, along the family.</div></div></div>
+<h3>Proved at every coupling, on every torus (no family, no open input)</h3>
+<div class="card lean"><div class="ctx"><a class="mono" href="index.html#/node/YangMills.KanazawaEndgame.tomboulis_yaffe">KanazawaEndgame.tomboulis_yaffe</a> <span class="badge b-sealed">proved</span><div class="say"><code>|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (1 − ⟨F⁰⟩)^{RT/n²}</code>, every gauge group with a scalar centre element of order <code>q ≥ 2</code>, every <code>β</code>.</div></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FluxSplit.excited_wilson">FluxSplit.excited_wilson</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><div class="say"><code>Z − Z₀ = Z · Φ</code>: the excited flux sectors carry exactly the mean vortex deficit.</div></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FluxSplit.doublingDefect_split">FluxSplit.doublingDefect_split</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><div class="say">the start defect is the no-flux defect, up to <code>Φ(n)/(1 − Φ(n))</code> above and <code>Φ(2n)/(16(1 − Φ(2n)))</code> below.</div></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FluxCost.vortexDeficit_le">FluxCost.vortexDeficit_le</a> <span class="badge b-sealed">proved</span><div class="say"><code>Φ(n) ≤ 2 (log Z(n) − log Z(2n)/16)</code>: the start defect bounds the vortex deficit.</div></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FluxSectors.wilson_flux_nonneg">FluxSectors.wilson_flux_nonneg</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><div class="say">the flux sectors of their transfer kernel are nonnegative at every even time period.</div></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeBridge.twistedPartition_sheet_eq_twTrace">LatticeBridge.twistedPartition_sheet_eq_twTrace</a> <span class="badge b-sealed">proved</span><div class="say">the public twisted partition function is the twisted trace <code>Tr(κᵏ K^{N+1})</code> of their kernel.</div></div></div>
+</section>
+<section id="twist">
+<h2>2 · The sheet, the twist and the flux sectors</h2>
+<p class="lede">The twist lives on a <b>sheet</b>: the plaquettes of the plane (time, <code>i</code>) at one time step and one value
+<code>xᵢ = s</code>, wound round the two other directions (<code>FluxSectors.sheetTwist</code>). In space the sheet is the plane
+<code>xᵢ = s</code>, an <code>L × L</code> cross-section of the torus. A central twist on it is a symmetry of their transfer kernel
+(<a class="mono" href="index.html#/node/YangMills.FluxSectors.heat_sheet">FluxSectors.heat_sheet</a> <span class="badge b-sealed">proved</span>); twisting one time step inserts it (<a class="mono" href="index.html#/node/YangMills.FluxSectors.heat_sheet_right">FluxSectors.heat_sheet_right</a> <span class="badge b-sealed">proved</span>). The
+electric flux sectors are the finite Fourier transform of the twisted partition functions, and both sides are nonnegative:
+<a class="mono" href="index.html#/node/YangMills.FluxSectors.sum_flux">FluxSectors.sum_flux</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>, <a class="mono" href="index.html#/node/YangMills.FluxSectors.twTrace_eq_sum_flux">FluxSectors.twTrace_eq_sum_flux</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>, <a class="mono" href="index.html#/node/YangMills.FluxSectors.flux_nonneg">FluxSectors.flux_nonneg</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>.
+The sectors with flux carry exactly <code>Φ</code>: <a class="mono" href="index.html#/node/YangMills.FluxSplit.excited_eq">FluxSplit.excited_eq</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>.</p>
+<div class="grid2">
+<div class="chart"><h4>The sheet in space</h4><div class="cap">The spatial torus (side <code>L</code>, three directions); the twist's sheet is the
+plane <code>xᵢ = s</code>, of area <code>L²</code>. Drag the slider to move it.</div>
+<div class="controls"><div class="ctl"><label>sheet position <b id="sv">s</b></label><input type="range" id="s" min="0" max="7" step="1" value="3"></div></div>
+<div id="cube"></div></div>
+<div class="chart"><h4>Sectors and twisted values (a model)</h4><div class="cap">A model, chosen with the sliders: every sector with nonzero flux costs
+<code>e^(−σA)</code> against the sector with none. From it the page computes the twisted values <code>Z(κᵏ)/Z = Σₑ χ(ke) Zₑ/Z</code>
+(<code>twisted_eq_sum</code>), <code>Φ</code>, and both sides of <code>excited_eq</code>.</div>
+<div class="controls"><div class="ctl"><label>centre of order <b id="Nv">N</b> (SU(N))</label><input type="range" id="N" min="2" max="6" step="1" value="3"></div>
+<div class="ctl"><label>cost of a unit of flux <b id="sav">σA</b></label><input type="range" id="sa" min="0" max="10" step="0.05" value="2"></div></div>
+<div id="sect"></div><div class="stats" id="st-sect"></div></div>
+</div>
+<p class="note">Why this is the surface area: in the model, a flux sector's weight <code>e^(−σA)</code> is a string tension times the area its flux
+sweeps (a length <code>L</code> round the torus for a time <code>L</code>). The Lean does not say this; it says the sectors are
+nonnegative, add up to <code>Z</code>, and carry <code>Φ</code>. Section 7 shows a case where the area is measured.</p>
+<div class="card lean"><h4>The sectors in Lean</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FluxSplit.excited_eq">FluxSplit.excited_eq</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(s : ZMod q → ℝ)
+(w : ZMod q → ℝ)
+(hw : ∀ (r : ZMod q), ↑(w r) = ∑ e, (YangMills.FluxSectors.chi q) (r * e) * ↑(s e))
+(hS : ∑ e, s e ≠ 0)
+⊢ ∑ e, s e - s 0 = (∑ e, s e) * YangMills.FluxSplit.deficit (∑ e, s e) w</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FluxSectors.twistZ_eq_twTrace">FluxSectors.twistZ_eq_twTrace</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(a : YM.Axis)
+(β : ℝ)
+(hz : ∀ (h : G.El), z * h = h * z)
+(hzq : z ^ q = 1)
+(i : YM.Slice.Flat a)
+(s : YM.Lattice.Per n)
+(k : ZMod q)
+(hN : ↑n = N + 1)
+⊢ ↑(YangMills.FluxSectors.twistZ (YangMills.FluxSectors.sheetTwist a (z ^ k.val) i s) β) =
+  YangMills.FluxSectors.twTrace (YM.Slice.trans n G a) (YM.Slice.heat a β)
+    ((YangMills.FluxSectors.centreTwists a hzq i s).act k) N</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeBridge.twistedPartition_eq_twistZ">LatticeBridge.twistedPartition_eq_twistZ</a> <span class="badge b-sealed">proved</span><pre class="cc">(β : ℝ)
+(hz : YangMills.IsScalar z ω)
+(n : YangMills.Site l × YangMills.Directions → ℤ)
+⊢ YangMills.twistedPartition β g.core.probHaar ω n = YangMills.FluxSectors.twistZ (fun p =&gt; z ^ n p) β</pre></div></div>
+</section>
+<section id="loops">
+<h2>3 · Wilson loops: the doubling chain</h2>
+<p class="lede">The Tomboulis–Yaffe chain bounds a Wilson loop by the vortex deficit. Each step is one Schwarz inequality of reflection
+positivity across a plane through an edge of the rectangle (<a class="mono" href="index.html#/node/YangMills.WilsonDoubling.doubling_step">WilsonDoubling.doubling_step</a> <span class="badge b-sealed">proved</span>,
+<a class="mono" href="index.html#/node/YangMills.VortexMerge.vortex_doubling_step">VortexMerge.vortex_doubling_step</a> <span class="badge b-sealed">proved</span>): the rectangle doubles, the bound takes a square root, and the vortex inserted
+in the rectangle is carried along (<a class="mono" href="index.html#/node/YangMills.VortexChain.vortex_time_step">VortexChain.vortex_time_step</a> <span class="badge b-sealed">proved</span>, <a class="mono" href="index.html#/node/YangMills.VortexChain.vortex_space_step">VortexChain.vortex_space_step</a> <span class="badge b-sealed">proved</span>). The
+endgame stops at the half-filled plane <code>n × L</code>, where one more Schwarz step closes on the Polyakov loop
+(<a class="mono" href="index.html#/node/YangMills.KanazawaEndgame.rect_half">KanazawaEndgame.rect_half</a> <span class="badge b-sealed">proved</span>, <a class="mono" href="index.html#/node/YangMills.KanazawaEndgame.half_schwarz">KanazawaEndgame.half_schwarz</a> <span class="badge b-sealed">proved</span>, <a class="mono" href="index.html#/node/YangMills.KanazawaEndgame.re_deficit_poly_le">KanazawaEndgame.re_deficit_poly_le</a> <span class="badge b-sealed">proved</span>).
+The result is <a class="mono" href="index.html#/node/YangMills.KanazawaEndgame.tomboulis_yaffe">KanazawaEndgame.tomboulis_yaffe</a> <span class="badge b-sealed">proved</span>.</p>
+<div class="grid2">
+<div class="chart"><h4>The chain on the plane (<code>i</code>, time), torus of side n = 16</h4>
+<div class="cap">The rectangle <code>R × T</code> with its corner at the origin and the vortex <code>V</code> (the marked plaquette) inside it. Step through
+the doublings: time first, up to <code>T = L = 8</code>, then space up to <code>R = n</code>.</div>
+<div class="controls"><span>R</span><span id="Rb"></span><span>T</span><span id="Tb"></span></div>
+<div class="controls"><button class="btn" id="step">double</button><button class="btn" id="reset">back to R × T</button></div>
+<div id="plane"></div><div id="chain-text" class="eq"></div></div>
+<div class="chart"><h4>The bound against the area fraction</h4>
+<div class="cap"><code>((d²)^a + 1) Φ^a</code> with <code>a = RT/n²</code>, the right side of <code>tomboulis_yaffe</code>; the marked point is the rectangle on the left.
+It is an area law, <code>e^(−σ·RT)</code> with <code>σ = −log Φ / n²</code>, exactly when <code>Φ</code> is small; nothing proves that.</div>
+<div class="controls"><div class="ctl"><label>log₁₀ Φ <b id="phv"></b></label><input type="range" id="ph" min="-12" max="0" step="0.1" value="-4"></div>
+<div class="ctl"><label>d (representation dimension) <b id="dv"></b></label><input type="range" id="d" min="2" max="5" step="1" value="3"></div></div>
+<div id="tyb"></div><div class="stats" id="st-ty"></div></div>
+</div>
+<div class="card lean"><h4>The chain in Lean</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.KanazawaEndgame.tomboulis_yaffe">KanazawaEndgame.tomboulis_yaffe</a> <span class="badge b-sealed">proved</span><pre class="cc">(hL : ↑l = 2 * L)
+(β : ℝ)
+(hz : YangMills.IsScalar z ω)
+(hq : 1 &lt; q)
+(hωχ : ω = (YangMills.FluxSectors.chi q) 1)
+(hi : i ≠ YangMills.timeAxis)
+(p : ℕ)
+(q&#x27; : ℕ)
+(R : ℕ)
+(T : ℕ)
+(hR : 2 ^ p * R = ↑l)
+(hT : 2 ^ q&#x27; * T = ↑l)
+(hq&#x27; : 1 ≤ q&#x27;)
+⊢ ‖∫ (U : YangMills.Configuration g l),
+      YangMills.WilsonDoubling.rect U 0 i YangMills.timeAxis R
+        T ∂YangMills.wilsonLaw g l β (YangMills.WilsonDoubling.coreHaar g)‖ ≤
+  ((↑g.core.repDim ^ 2) ^ (↑R * ↑T / (↑↑l * ↑↑l)) + 1) *
+    (1 -
+        (∫ (U : YangMills.Configuration g l),
+            YangMills.VortexMerge.electricObs β ω q (YangMills.VortexMerge.sheet i 0 0) 0
+              U ∂YangMills.wilsonLaw g l β (YangMills.WilsonDoubling.coreHaar g)).re) ^
+      (↑R * ↑T / (↑↑l * ↑↑l))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonDoubling.chessboard_rpow">WilsonDoubling.chessboard_rpow</a> <span class="badge b-sealed">proved</span><pre class="cc">(hL : ↑l = 2 * L)
+(β : ℝ)
+(hi : i ≠ YangMills.timeAxis)
+(p : ℕ)
+(q : ℕ)
+(R : ℕ)
+(T : ℕ)
+(hR : 2 ^ p * R = ↑l)
+(hT : 2 ^ q * T = ↑l)
+⊢ YangMills.WilsonDoubling.loopValue l (YangMills.WilsonDoubling.coreHaar g) β i YangMills.timeAxis R T ≤
+  YangMills.WilsonDoubling.loopValue l (YangMills.WilsonDoubling.coreHaar g) β i YangMills.timeAxis ↑l ↑l ^
+    (↑R * ↑T / (↑↑l * ↑↑l))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.VortexChain.vortex_chessboard_rpow">VortexChain.vortex_chessboard_rpow</a> <span class="badge b-sealed">proved</span><pre class="cc">(hL : ↑l = 2 * L)
+(β : ℝ)
+(hz : YangMills.IsScalar z ω)
+(hωq : ω ^ q = 1)
+(hi : i ≠ YangMills.timeAxis)
+(p : ℕ)
+(q&#x27; : ℕ)
+(R : ℕ)
+(T : ℕ)
+(a : ℕ)
+(b : ℕ)
+(hR : 2 ^ p * R = ↑l)
+(hT : 2 ^ q&#x27; * T = ↑l)
+(haT : a &lt; T)
+(hbR : b &lt; R)
+(m : ZMod q)
+⊢ YangMills.VortexChain.vortexLoop l (YangMills.WilsonDoubling.coreHaar g) β ω q m i R T ↑b ↑a ≤
+  YangMills.VortexChain.vortexLoop l (YangMills.WilsonDoubling.coreHaar g) β ω q m i ↑l ↑l ↑(b + (↑l - R))
+      ↑(a + (↑l - T)) ^
+    (↑R * ↑T / (↑↑l * ↑↑l))</pre></div></div>
+</section>
+<section id="closing">
+<h2>4 · The closing at the filled plane, and its repair</h2>
+<p class="lede">Kanazawa's proof runs the chain to the filled plane <code>n × n</code>, where the loop is the commutator of the two
+winding loops through a point (<a class="mono" href="index.html#/node/YangMills.WilsonDoubling.rect_filled">WilsonDoubling.rect_filled</a> <span class="badge b-sealed">proved</span>), and closes with constant 1
+(<a class="mono" href="index.html#/stmt/YangMills.KanazawaTheorem2.DeficitClosing">KanazawaTheorem2.DeficitClosing</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span>). For an abelian group the commutator is <code>1</code> and the inequality holds
+outright (<a class="mono" href="index.html#/node/YangMills.KanazawaTheorem2.kanazawa_theorem2_comm">KanazawaTheorem2.kanazawa_theorem2_comm</a> <span class="badge b-sealed">proved</span>). For <code>Q8 ⊂ SU(2)</code> the closing with constant 1 is
+false: the runs below. The endgame avoids it: it stops at the half-filled plane, where the constant is <code>d²</code>.</p>
+<div class="grid2">
+<div class="chart"><h4>2D, Q8 on the 2 × 2 torus, exact (scratch_wilson_doubling/closing_2d_q8.out)</h4>
+<div class="cap"><code>E[1 − F⁰]</code> and <code>E[(1 − F⁰) W_fill]</code> at each β, read from the run. The closing asks the second to be at most the first.</div>
+<div id="cl2"></div></div>
+<div class="chart"><h4>The ratio, 2D at every β and 4D as β → ∞ (closing_4d_q8_limit.out)</h4>
+<div class="cap">The ratio <code>E[(1 − F⁰) W_fill] / E[1 − F⁰]</code>; the closing with constant 1 needs it at most 1 (the dashed line).</div>
+<div id="clr"></div><div class="stats" id="st-cl"></div></div>
+</div>
+<p class="note">Read from the runs: 2D, 5 couplings, ratio 4.0, 4.0, 4.0, 4.0, 4.0; 4D limit: flat 4-tuples 736, twisted 96, r = 0.130435, ratio 1.3.
+Both models have every property the chain uses (reflection positivity, the merge, the moves), so no argument from those properties alone
+proves the closing with constant 1 (the docstring of <code>DeficitClosing</code>).</p>
+<div class="card lean"><h4>With a constant, and the repair</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.KanazawaTheorem2.kanazawa_theorem2_with">KanazawaTheorem2.kanazawa_theorem2_with</a> <span class="badge b-sealed">proved</span><pre class="cc">(hL : ↑l = 2 * L)
+(β : ℝ)
+(hz : YangMills.IsScalar z ω)
+(hq : 1 &lt; q)
+(hωχ : ω = (YangMills.FluxSectors.chi q) 1)
+(hi : i ≠ YangMills.timeAxis)
+(p : ℕ)
+(q&#x27; : ℕ)
+(R : ℕ)
+(T : ℕ)
+(hR : 2 ^ p * R = ↑l)
+(hT : 2 ^ q&#x27; * T = ↑l)
+(hq&#x27; : 1 ≤ q&#x27;)
+(hC : 1 ≤ C)
+(hclose : YangMills.KanazawaTheorem2.DeficitClosingWith g l β ω q i C)
+⊢ ‖∫ (U : YangMills.Configuration g l),
+      YangMills.WilsonDoubling.rect U 0 i YangMills.timeAxis R
+        T ∂YangMills.wilsonLaw g l β (YangMills.WilsonDoubling.coreHaar g)‖ ≤
+  (C ^ (↑R * ↑T / (↑↑l * ↑↑l)) + 1) *
+    (1 -
+        (∫ (U : YangMills.Configuration g l),
+            YangMills.VortexMerge.electricObs β ω q (YangMills.VortexMerge.sheet i 0 0) 0
+              U ∂YangMills.wilsonLaw g l β (YangMills.WilsonDoubling.coreHaar g)).re) ^
+      (↑R * ↑T / (↑↑l * ↑↑l))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.KanazawaEndgame.deficit_area_law">KanazawaEndgame.deficit_area_law</a> <span class="badge b-sealed">proved</span><pre class="cc">(hL : ↑l = 2 * L)
+(β : ℝ)
+(hz : YangMills.IsScalar z ω)
+(hωq : ω ^ q = 1)
+(hi : i ≠ YangMills.timeAxis)
+(p : ℕ)
+(k : ℕ)
+(R : ℕ)
+(T : ℕ)
+(a : ℕ)
+(b : ℕ)
+(hR : 2 ^ p * R = ↑l)
+(hT : 2 ^ (k + 1) * T = ↑l)
+(haT : a &lt; T)
+(hbR : b &lt; R)
+⊢ YangMills.KanazawaTheorem2.deficitLoop l (YangMills.WilsonDoubling.coreHaar g) β ω q i R T ↑b ↑a ≤
+  (↑g.core.repDim ^ 2 *
+      (1 -
+        (∫ (U : YangMills.Configuration g l),
+            YangMills.VortexMerge.electricObs β ω q (YangMills.VortexMerge.sheet i 0 0) 0
+              U ∂YangMills.wilsonLaw g l β (YangMills.WilsonDoubling.coreHaar g)).re)) ^
+    (↑R * ↑T / (↑↑l * ↑↑l))</pre></div></div>
+</section>
+<section id="family">
+<h2>5 · Surface area along the family</h2>
+<p class="lede">Along their family the physical side <code>L = a·n</code> grows without bound. The open input
+<a class="mono" href="index.html#/stmt/YangMills.VortexDecay.VortexArea">VortexDecay.VortexArea</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span> asks the deficit to fall with the area of the cross-section, <code>Φ ≤ K e^(−ρL²)</code>, on the
+family's own torus and its double, every sheet. From it, <a class="mono" href="index.html#/node/YangMills.WilsonAreaLaw.familyWilsonArea_of_vortexArea">WilsonAreaLaw.familyWilsonArea_of_vortexArea</a> <span class="badge b-sealed">proved</span> gives the area
+law for Wilson loops, <code>|⟨W(R × T)⟩| ≤ (d + 1) max(1, K) e^(−ρ (aR)(aT))</code> (the string tension is <code>ρ</code>). The start
+needs much less: <code>Φ ≤ min(½, (c/4) e^(−ΔL))</code>, decay <b>linear</b> in <code>L</code>, and the area decay gives it once
+<code>L</code> is large (<a class="mono" href="index.html#/node/YangMills.VortexDecay.area_le_min">VortexDecay.area_le_min</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>).</p>
+<div class="controls"><div class="ctl"><label>ρ <b id="rhov"></b></label><input type="range" id="rho" min="0.02" max="1.5" step="0.01" value="0.375"></div>
+<div class="ctl"><label>log₁₀ K <b id="Kv"></b></label><input type="range" id="K" min="-2" max="3" step="0.1" value="0"></div>
+<div class="ctl"><label>log₁₀ c <b id="cv"></b></label><input type="range" id="c" min="-8" max="0" step="0.1" value="-3"></div>
+<div class="ctl"><label>Δ as a fraction of ρ <b id="Dv"></b></label><input type="range" id="Dl" min="0.05" max="1" step="0.01" value="1"></div></div>
+<div class="grid2">
+<div class="chart"><h4>The vortex deficit the input allows, against what the start needs</h4>
+<div class="cap"><code>K e^(−ρL²)</code> (area) and <code>min(½, (c/4) e^(−ΔL))</code> (linear) against the physical side <code>L</code>. The dashed line is the
+side from which <code>area_le_min</code> proves the first below the second: <code>ρ(L − 1) ≥ max(log(4K/c), log(2K))</code>, <code>Δ ≤ ρ</code>.</div>
+<div id="fam1"></div></div>
+<div class="chart"><h4>The Wilson-loop area law it gives</h4>
+<div class="cap"><code>(d + 1) max(1, K) e^(−ρ·A)</code> against the physical area <code>A = (aR)(aT)</code> of the loop (<code>familyWilsonArea_of_vortexArea</code>, scalar centre
+in the time axis); <code>d</code> from the slider of section 3.</div>
+<div id="fam2"></div></div>
+</div>
+<div class="stats" id="st-fam"></div>
+<p class="note">The default <code>ρ = 0.375</code> is the rate measured in two dimensions (section 7), put here for scale; the four-dimensional
+<code>ρ</code>, if there is one, is not known.</p>
+<div class="card lean"><h4>The family statements</h4><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.VortexDecay.VortexArea">VortexDecay.VortexArea</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {g} C o D =&gt;
+  ∃ ρ K,
+    0 &lt; ρ ∧
+      0 &lt; K ∧
+        ∀ᶠ (x : ℕ × ℕ) in o.fuse,
+          ∀ (s₁ : YM.Lattice.Per (C.side x.1 x.2)) (s₂ : YM.Lattice.Per (2 * C.side x.1 x.2)),
+            YangMills.VortexDecay.phiAt D (C.side x.1 x.2) (C.beta x.1 x.2) s₁ ≤
+                K * Real.exp (-(ρ * YangMills.VortexDecay.physSide C x ^ 2)) ∧
+              YangMills.VortexDecay.phiAt D (2 * C.side x.1 x.2) (C.beta x.1 x.2) s₂ ≤
+                K * Real.exp (-(ρ * YangMills.VortexDecay.physSide C x ^ 2))</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.WilsonAreaLaw.FamilyWilsonArea">WilsonAreaLaw.FamilyWilsonArea</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {g} C o i =&gt;
+  ∃ σ K,
+    0 &lt; σ ∧
+      0 &lt; K ∧
+        ∀ᶠ (x : ℕ × ℕ) in o.fuse,
+          ∀ (y : YangMills.Site (C.side x.1 x.2)) (p q&#x27; R T : ℕ),
+            2 ^ p * R = ↑(C.side x.1 x.2) →
+              2 ^ q&#x27; * T = ↑(C.side x.1 x.2) →
+                1 ≤ p + q&#x27; →
+                  ‖∫ (U : YangMills.Configuration g (C.side x.1 x.2)),
+                        YangMills.WilsonDoubling.rect U y i YangMills.timeAxis R
+                          T ∂YangMills.wilsonLaw g (C.side x.1 x.2) (C.beta x.1 x.2)
+                          (YangMills.WilsonDoubling.coreHaar g)‖ ≤
+                    K * Real.exp (-(σ * (C.S.a x.1 * ↑R * (C.S.a x.1 * ↑T))))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.VortexDecay.area_le_min">VortexDecay.area_le_min</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hρ : 0 &lt; ρ)
+(hK : 0 &lt; K)
+(hc : 0 &lt; c)
+(hL : 1 ≤ L)
+(hT : T ≤ ρ * (L - 1))
+(hT1 : Real.log (4 * K / c) ≤ T)
+(hT2 : Real.log (2 * K) ≤ T)
+(_hΔ0 : 0 ≤ Δ)
+(hΔ : Δ ≤ ρ)
+⊢ K * Real.exp (-(ρ * L ^ 2)) ≤ min (1 / 2) (c / 4 * Real.exp (-(Δ * L)))</pre></div></div>
+<details class="wr"><summary><code>YMGap/WilsonAreaLaw.lean</code>: What it means</summary><p class="">The vortex area law is one input with two consequences: the area law for Wilson loops (confinement, proved from it here) and, with the no-flux half, the mass gap (<code>VortexDecay</code>). The rate it needs for the gap is much weaker than the one it gives for the loops (linear decay in <code>L</code> would do there).</p></details>
+</section>
+<section id="start">
+<h2>6 · The start, split by the centre</h2>
+<p class="lede">The start of line A is the doubling defect <code>D = log Z(n) − log Z(2n)/16</code> at the family's own torus. Split along the
+flux sectors it is the no-flux defect <code>D₀</code> plus the flux part, bounded both ways: from above
+<a class="mono" href="index.html#/node/YangMills.FluxSplit.doublingDefect_split">FluxSplit.doublingDefect_split</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span> (<code>D ≤ D₀ + Φ(n)/(1 − Φ(n))</code>, and <code>D ≥ D₀ − Φ(2n)/(16(1 − Φ(2n)))</code>), and from
+below by the flux alone, <a class="mono" href="index.html#/node/YangMills.FluxCost.vortexDeficit_le">FluxCost.vortexDeficit_le</a> <span class="badge b-sealed">proved</span> (<code>D ≥ Φ(n)/2</code>, no hypothesis). So the start is, up to constants,
+both halves: confinement of the centre flux and the defect of the sector with no flux. The door from the two halves is
+<a class="mono" href="index.html#/door/YangMills.SplitDoor.jointExistenceWithGap_of_split">SplitDoor.jointExistenceWithGap_of_split</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span>.</p>
+<div class="controls"><div class="ctl"><label>log₁₀ Φ(n) <b id="p1v"></b></label><input type="range" id="p1" min="-12" max="-0.31" step="0.05" value="-5"></div>
+<div class="ctl"><label>log₁₀ Φ(2n) <b id="p2v"></b></label><input type="range" id="p2" min="-14" max="-0.31" step="0.05" value="-9"></div>
+<div class="ctl"><label>log₁₀ D₀(n) <b id="d0v"></b></label><input type="range" id="d0" min="-12" max="0" step="0.05" value="-6"></div></div>
+<div class="chart"><h4>Where the start defect D can lie</h4><div class="cap">The interval for <code>D</code> that the three proved inequalities leave, for the values on the sliders
+(log scale). Green: the interval; the ticks are <code>Φ(n)/2</code> (<code>vortexDeficit_le</code>), <code>D₀</code>, and <code>D₀ + Φ/(1 − Φ)</code>
+(<code>doublingDefect_split</code>).</div><div id="split"></div></div>
+<div class="stats" id="st-split"></div>
+<div class="card lean"><h4>The doors and the necessity</h4><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.SplitDoor.FamilySplitStart">SplitDoor.FamilySplitStart</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span><pre class="cc">∀ (g : YangMills.GaugeGroup),
+  g.IsSimple →
+    ∀ (C : YM.Family g.core),
+      C.Makes →
+        ∀ (o : YM.Extraction.Order) (S : YM.Table C.book) (a : YM.Spec.Final C o S) (c : ℝ),
+          0 &lt; c →
+            ∃ Δ,
+              0 &lt; Δ ∧
+                ∀ᶠ (x : ℕ × ℕ) in o.fuse,
+                  ∃ a i q z,
+                    ∃ (_ : ∀ (h : g.core.El), z * h = h * z) (hzq : z ^ (q + 1) = 1),
+                      ∃ s₁ s₂ m,
+                        ↑(C.side x.1 x.2) = 2 * m + 1 + 1 ∧
+                          YangMills.FluxSplit.deficit (YM.Wilson.partition g.core (C.side x.1 x.2) (C.beta x.1 x.2))
+                                (YangMills.FluxSplit.twisted a (C.beta x.1 x.2) z i s₁) ≤
+                              min (1 / 2) (c / 4 * Real.exp (-(Δ * (C.S.a x.1 * ↑↑(C.side x.1 x.2))))) ∧
+                            YangMills.FluxSplit.deficit
+                                  (YM.Wil …</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.SplitDoor.ownStart_of_split">SplitDoor.ownStart_of_split</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h : YangMills.SplitDoor.FamilySplitStart)
+⊢ YangMills.FamilyOwnStart</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.VortexDecay.splitStart_of_halves">VortexDecay.splitStart_of_halves</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h : YangMills.VortexDecay.FamilyCentreHalves)
+⊢ YangMills.SplitDoor.FamilySplitStart</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.familyVortexStart_of_ownStart">familyVortexStart_of_ownStart</a> <span class="badge b-sealed">proved</span><pre class="cc">(h : YangMills.FamilyOwnStart)
+⊢ YangMills.FamilyVortexStart</pre></div></div>
+</section>
+<section id="measured">
+<h2>7 · Measured: the start defect in two dimensions, exactly</h2>
+<p class="lede">The one case where the start defect can be followed exactly along a continuum family: SU(2) on an <code>n × n</code> torus, <code>g² = 1</code>,
+spacing <code>a = L/n</code>, <code>β = 4n²/L²</code> (scratch_own_start/RESULTS.md; the numbers are read from <code>own_start_2d.json</code>). At fixed physical
+side the lattice defect converges as the spacing goes to zero, and the continuum defect falls like the exponential of an <b>area</b>,
+<code>−log D / L²</code> settling at a constant. Two-dimensional Yang–Mills has no glueballs; this checks the form of the start statement, not the
+four-dimensional inequality.</p>
+<div class="grid2"><div class="chart"><h4>D(n) along the family, at each physical side L</h4><div class="cap">Two dimensions: <code>D = log Z(n) − log Z(2n)/4</code> (four copies in place of sixteen); log scale; one series per lattice size, and the continuum.</div><div id="m1"></div></div>
+<div class="chart"><h4>−log D / L² in the continuum</h4><div class="cap">The rate of the area decay; the dashed line is <code>C₂(½) g²/2</code> with <code>g² = 1</code>, the reading of RESULTS.md.</div><div id="m2"></div></div></div>
+<div class="stats" id="st-m"></div>
+</section>
+<section id="noflux">
+<h2>8 · The no-flux half, by one-direction defects and letters</h2>
+<p class="lede">The other open input is the no-flux defect <code>D₀</code>, a four-direction doubling defect. <a class="mono" href="index.html#/node/YangMills.BoxFromDirections.delta_four_le">BoxFromDirections.delta_four_le</a> <span class="badge b-sealed">proved</span>
+bounds the four-direction defect by fifteen times the largest one-direction defect, with no positivity; <a class="mono" href="index.html#/node/YangMills.BoxFromDirections.D_le_of_dominated">BoxFromDirections.D_le_of_dominated</a> <span class="badge b-sealed">proved</span>
+bounds a one-direction defect of a spectrum dominated by a confined holonomy integral by <code>2B</code>, <code>B = z/(1 − z)²</code> from the letter
+<code>z</code>; together <a class="mono" href="index.html#/node/YangMills.BoxFromDirections.delta_four_le_letters">BoxFromDirections.delta_four_le_letters</a> <span class="badge b-sealed">proved</span>. In that form the no-flux half is <a class="mono" href="index.html#/stmt/YangMills.BoxFromDirections.NoFluxDirections">BoxFromDirections.NoFluxDirections</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span>,
+and <a class="mono" href="index.html#/node/YangMills.BoxFromDirections.noFluxDecay_of_directions">BoxFromDirections.noFluxDecay_of_directions</a> <span class="badge b-sealed">proved</span> gives <code>NoFluxDecay</code>.</p>
+<div class="controls"><div class="ctl"><label>letter z <b id="zv"></b></label><input type="range" id="z" min="0.001" max="0.9" step="0.001" value="0.05"></div></div>
+<div class="chart"><h4>One direction 2B, four directions 30B, against the letter</h4><div class="cap">The right sides of <code>D_le_of_dominated</code> and
+<code>delta_four_le_letters</code>, <code>B = z/(1 − z)²</code>. The domination itself (every winding of the no-flux sector massive, uniformly
+along the family) is the open physics.</div><div id="lt"></div><div class="stats" id="st-lt"></div></div>
+</section>
+<section id="plan">
+<h2>9 · The plan's rows, as written</h2>
+<p class="lede">Row R7 of "Routes to the terminal" and the rows of line A that these modules changed (PLAN.md, "The attack").</p>
+<h3>Row R7</h3><div class="tbl"><table><tbody><tr><th style="width:150px">#</th><td>R7</td></tr><tr><th style="width:150px">route</th><td><b>Vortices and the area law</b> (§2 C; not a route to the gap)</td></tr><tr><th style="width:150px">door (proved)</th><td>none</td></tr><tr><th style="width:150px">open input</th><td>the decay of the vortex free energy <code>Z(κ)/Z</code> in the cross-section; the Tomboulis–Yaffe closing</td></tr><tr><th style="width:150px">proved toward it</th><td>C1 done: the twisted trace on their lattice, flux sectors nonnegative, <code>|Z_twisted| ≤ Z</code>, the lattice identity (<code>FluxSectors</code>); C3: Kanazawa's Lemma 2 and the statement (<code>TomboulisYaffe</code>)</td></tr><tr><th style="width:150px">next</th><td>the doubling is built (2026-11-18, <code>ReflectionSchwarz</code>, <code>WilsonDoubling</code>): the Schwarz inequality of our time reflection positivity with shared coefficients, the doubling step with an insertion, space through the axis symmetry, the chessboard <code>|⟨W(R×T)⟩| ≤ |⟨W(n×n)⟩|^{RT/n²}</code>, and <code>TYInequality ⟺ TYFilled</code> (<code>tyInequality_iff_filled</code>). The vortex merge is built (same day, <code>VortexMerge</code>): Lemma 1 with an observable inserted (<code>integral_electric_mul_electric</code>, <code>integral_electric_coboundary</code>), the sheet's moves and reflection, and <code>vortex_doubling_step</code> (<code>|E[F^{[m]}[V] W(R×T)]|² ≤ Re E[F^{[m]}[V] W(R×2T)]</code>). The chain with the vortex is built (same day, <code>VortexChain</code>): <code>vortex_time_step</code>, <code>vortexLoop_symm</code>, <code>vortex_space_step</code>, <code>vortex_chessboard_rpow</code> (<code>|⟨F^{[m]}[V] W(R×T)⟩| ≤ |⟨F^{[m]}[V′] W(n×n)⟩|^{RT/n²}</code>, vortex inside the rectangle). Theorem 2 is assembled (same day, <code>KanazawaTheorem2</code>): <code>kanazawa_theorem2</code> gives (27) for every rectangle with <code>q' ≥ 1</code> from one open input, <code>DeficitClosing</code> (the filled-plane loop with <code>1 − F⁰</code> inserted); for an abelian group that input is proved (<code>deficitClosing_of_comm</code>) and the Tomboulis–Yaffe inequality holds outright (<code>kanazawa_theorem2_comm</code>). Kanazawa's unlinked term does not go through the chain; one Schwarz step replaces it (<code>doubling_step_sep</code>). <b>Attack on the closing (same day): <code>DeficitClosing</code> is false in general</b> — for <code>Q8 ⊂ SU(2)</code> in 4D (side 2) the left side tends to <code>1.3</code> × the right as <code>β → ∞</code> (flat configurations against twist eaters), and its 2D form fails by <code>4</code> at every <code>β</code> (exact); both models have every property the chain uses, so the closing is a dynamical input. <code>kanazawa_theorem2_with</code> takes a closing with a constant <code>C</code>. <b>The endgame repaired (same day, <code>KanazawaEndgame</code>; Tom: "keep pushing"): the inequality holds for every gauge group with no closing input.</b> The chain stops at the half-filled plane <code>n × L</code>, whose two horizontal legs are shared links and serve as the coefficients of one Schwarz step (<code>half_schwarz</code>); the time segment and its mirror image close to the Polyakov loop, the axis swap turns it into the winding loop at time <code>0</code>, and that loop's <code>‖tr‖² ∈ [0, d²]</code> is a weight on the shared links (<code>re_deficit_poly_le</code>). <code>tomboulis_yaffe</code>: <code>|⟨W(R×T)⟩| ≤ ((d²)^{RT/n²} + 1)(1 − ⟨F⁰⟩)^{RT/n²}</code> for <code>n = 2^p R = 2^{q'} T</code>, <code>q' ≥ 1</code>, standard axioms. <b>Joined to the vortex area law (same day, <code>WilsonAreaLaw</code>; Tom: "we have the area law join it"):</b> our deficit is theirs (<code>vortexDeficit_eq_public</code>: <code>TomboulisYaffe.vortexDeficit</code> = <code>1 − Re ⟨F⁰⟩</code>), the inequality holds at every corner and for <code>q' = 0 &lt; p</code> (<code>wilson_le_vortexDeficit</code>), and <code>VortexDecay.VortexArea</code> (<code>Φ ≤ Ke^{−ρL²}</code> along the family) gives <code>FamilyWilsonArea</code> (<code>familyWilsonArea_of_vortexArea</code>): <code>|⟨W(R×T)⟩| ≤ (d + 1) max(1, K) e^{−ρ (aR)(aT)}</code>, the area law with string tension <code>ρ</code>, for scalar centre data in the time axis. So <code>VortexArea</code> is the one input of both the area law and the flux half of the gap; joined to the terminal (Tom: "join and keep looking we have this"): <code>jointExistenceWithGap_and_wilsonArea</code>, from <code>FamilyScalarCentreHalves</code> (the two halves with scalar centre data in the time axis), the terminal and the area law along every family. Searched for a proof of <code>VortexArea</code> in ym_gap, their <code>YM/</code>, rh-lean and the thesis: none; what exists is strong coupling only (Schultz's Theorem 4.3, Cao–Nissim–Sheffield, Chatterjee; the thesis's <code>Cha21AreaLawComposition</code> concludes <code>True</code>), the necessity (<code>FluxCost</code>), and numbers (<code>scratch_own_start</code>, <code>scratch_small_torus</code>); the record is in the header of <code>WilsonAreaLaw</code>. <b>Stitched to line A (same day; Tom: "this where we stitch it all together", by a type search of the compiled environment):</b> <code>wilson_le_doublingDefect</code>, the doubling defect bounds every Wilson loop, <code>|⟨W(R×T)⟩| ≤ ((d²)^{RT/n²} + 1)(2D(n))^{RT/n²}</code> (with <code>FluxCost.vortexDeficit_le</code>); <code>wilson_at_start_of_ownStart</code>: <code>FamilyOwnStart ⟹ FamilyStartWilson</code>, the loops decay at the start cubes as <code>(c e^{−Δ a n₀})^{RT/n₀²}</code>. The linear-rate form of the halves is <code>SplitDoor.FamilySplitStart</code> already. Open on this line: <code>VortexArea</code> itself; the whole plane <code>p = q' = 0</code>; <code>TYInequality</code> with its constant <code>2</code> (false for <code>Q8</code>, the constant here is <code>(d²)^{RT/n²} + 1</code>)</td></tr></tbody></table></div>
+<h3>Row A4ᶠ</h3><div class="tbl"><table><tbody><tr><th style="width:150px">&nbsp;</th><td>A4ᶠ</td></tr><tr><th style="width:150px">Step</th><td><b>the start split by the centre (2026-11-18, <code>FluxSplit</code>; Tom: "…/bootstrap.md has the anwer", "read more of the paper and try and solve", "Yes, write the split").</b> The spinless modular bootstrap (hexagon:2611.00174; read §1–§2.5, §6.1–§6.2, §11, appendix A's opening) runs on a crossing equation with nonnegative weights through a Fourier transform. The lattice's axis exchange with reflection positivity is such a structure, but abelian <code>U(1)</code> at weak coupling satisfies it and has no gap (Guth; Fröhlich–Spencer; recalled), so it cannot give the start alone. The non-abelian crossing is 't Hooft's, already proved on their kernel in <code>FluxSectors</code> (electric sectors = finite Fourier transform of the twisted partition functions, both nonnegative). Along it: the excited flux sectors carry exactly the mean vortex deficit, <code>Z − Z₀ = Z·Φ</code>, <code>Φ = (1/q)Σ_k (1 − Z_twisted(z^k)/Z)</code> (<code>excited_eq</code>, <code>excited_wilson</code>), and the start's defect is the no-flux defect up to <code>Φ(n)/(1 − Φ(n))</code> above and <code>Φ(2n)/(16(1 − Φ(2n)))</code> below (<code>doublingDefect_split</code>, <code>doublingDefect_le_split</code>, for <code>StiffnessDoor.doublingDefect</code>). So the start = (decay of the vortex free energies, the Tomboulis–Yaffe line) + (the no-flux defect, the glueball gap). One flux direction only; neither half bounded; <code>Φ &lt; 1</code> assumed</td></tr><tr><th style="width:150px">State</th><td><b>the split is proved; both halves open</b></td></tr></tbody></table></div><h3>Row A4ˢ</h3><div class="tbl"><table><tbody><tr><th style="width:150px">&nbsp;</th><td>A4ˢ</td></tr><tr><th style="width:150px">Step</th><td><b>the door from the two halves of the start (2026-11-18, <code>SplitDoor</code>; Tom: "…/2611.00175v1.pdf").</b> The Hawking–Page paper (hexagon:2611.00175; §2, §3.1, §8.2, §10 read again for this) on <code>S³</code>: every state a singlet ("flux lines … have nowhere to end"), the trace an average over the holonomy, confinement as every winding massive (<code>1 − z_n &gt; 0</code>), the confined gas <code>∏(1 − z_n)⁻¹</code> falling with the lowest letter. The two halves of <code>FluxSplit</code> are its two things on a torus: the flux half <code>Φ</code> (absent on <code>S³</code>; small when the windings round space are massive, the centre-symmetric phase, the Tomboulis–Yaffe line) and the no-flux half <code>D₀</code> (the gas of words; row I1, <code>TimeDefectRoute.FamilyDominated</code>). <code>FamilySplitStart</code> (open): on the family's own torus <code>Φ(n) ≤ min(½, (c/4)e^{−ΔL})</code>, <code>Φ(2n) &lt; 1</code>, <code>D₀(n) ≤ (c/2)e^{−ΔL}</code>; <b><code>ownStart_of_split</code></b> gives <code>FamilyOwnStart</code>, <b><code>jointExistenceWithGap_of_split</code></b> the terminal. One flux direction; the central element of order <code>q + 1</code> is asked, not derived</td></tr><tr><th style="width:150px">State</th><td><b>door proved; both halves open</b></td></tr></tbody></table></div><h3>Row A4ᵛ</h3><div class="tbl"><table><tbody><tr><th style="width:150px">&nbsp;</th><td>A4ᵛ</td></tr><tr><th style="width:150px">Step</th><td><b>the vortex deficit: the confinement criterion gives the flux half (2026-11-18, <code>VortexDecay</code>; Tom: "attack the vortex deficit").</b> The flux half <code>Φ</code> of <code>FluxSplit</code> is <code>TomboulisYaffe.vortexDeficit</code> (<code>deficit_eq_vortexDeficit</code>), the base that <code>KanazawaTheorem2</code> turns into an area law. Its decay at the family's coupling is the confinement problem; nothing proves it at weak coupling, and the properties the Tomboulis–Yaffe chain uses cannot alone close it (the <code>Q8</code> model, <code>KanazawaTheorem2</code>). What is proved: the start needs less. <code>FamilySplitStart</code> asks decay linear in the physical side, <code>Φ ≤ min(½, (c/4)e^{−ΔL})</code>; the Tomboulis–Yaffe criterion is decay with the cross-section, <code>Φ ≤ K e^{−ρL²}</code> (<code>VortexArea</code>), and gives it along the family (<code>area_le_min</code>, the physical side unbounded). <b><code>splitStart_of_halves</code></b>, <b><code>jointExistenceWithGap_of_halves</code></b>: <code>VortexArea</code> and <code>NoFluxDecay</code> with one choice of centre data (<code>CentreData</code>) give the terminal. One input, the vortex free energy growing like <code>ρL²</code>, feeds both the area law and the flux half of the gap; what the gap needs beyond confinement is <code>NoFluxDecay</code></td></tr><tr><th style="width:150px">State</th><td><b>the door proved; <code>VortexArea</code> (confinement) and <code>NoFluxDecay</code> open</b></td></tr></tbody></table></div><h3>Row A4ʳ</h3><div class="tbl"><table><tbody><tr><th style="width:150px">&nbsp;</th><td>A4ʳ</td></tr><tr><th style="width:150px">Step</th><td><b>the flux half is necessary: the start pays for the flux (2026-11-18, <code>FluxCost</code>; Tom: "you should solve some new math to prove this", "Start inequality").</b> Rows A4ᶠ, A4ˢ, A4ᵛ have the flux half as sufficient (with the no-flux half). It is also necessary, with no hypothesis. For a positive kernel whose twists are symmetries, each flux sector is the cyclic integral of its own kernel <code>T_e(x, y) = (1/q) Σ_k χ(−ke) T(x, κᵏy)</code> (<code>closed_sector</code>, from <code>closedF_twisted</code>: the twists of a cycle add up), which is continuous and positive (<code>sector_cont</code>, <code>sector_nn</code>), so each sector squares, <code>Z_e(2N) ≤ Z_e(N)²</code>; when the twisted traces are nonnegative the no-flux sector is the largest, and <b><code>Z(2N) ≤ Z₀(N) · Z(N)</code></b> (<code>double_le_noFlux</code>). On their cubic torus (the twisted traces are the twisted partition functions, <code>twistZ_eq_twTrace</code>, positive): <code>Z(n; 2n) ≤ Z₀(n) Z(n)</code> (<code>periodZ_double_le</code>), the time defect is at least <code>log Z − log Z₀ = −log(1 − Φ)</code> (<code>timeDefect_ge</code>), the box defect at least half the time defect (<code>doublingDefect_ge_time</code>, through <code>TorusExtension.torus_positivity</code>), so <b><code>Φ(n) ≤ 2 (log Z(n) − log Z(2n)/16)</code></b> (<code>vortexDeficit_le</code>) at every <code>β ≥ 0</code>, every side, every central <code>z</code> of finite order, every sheet. Along the family: <b><code>familyVortexStart_of_ownStart : FamilyOwnStart → FamilyVortexStart</code></b> (at the start cubes, every centre twist costs at most <code>c e^{−Δ n₀ a}</code>). With <code>SplitDoor</code>/<code>VortexDecay</code>: the start needs exactly the linear decay <code>Φ ≤ c e^{−ΔL}</code> of the vortex deficit at bounded physical size, and <code>VortexArea</code> (decay with the cross-section) gives it with room. A torus with degenerate flux sectors (<code>Z₀ = Z/q</code>) has defect at least <code>½ log q</code>. Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></td></tr><tr><th style="width:150px">State</th><td><b>proved; not a door: no proof of the start avoids the confinement of the centre flux</b></td></tr></tbody></table></div>
+</section>
+<section id="not">
+<h2>What is not here</h2>
+<div class="open-note"><b>Neither open input is proved.</b> <code>VortexArea</code> (the decay of the vortex free energy with the cross-section)
+is the Tomboulis–Yaffe open problem of confinement; <code>NoFluxDecay</code> (the defect of the sector with no flux) is the glueball gap. The
+terminal <code>JointExistenceWithGap</code> rests on the project's one <code>sorry</code>; nothing on this page is a step on
+<code>WordLossContraction</code>. The flux is along one direction (one sheet); the area law is for rectangles in the plane of the vortex,
+not the whole plane.</div>
+<div class="written"><details class="wr"><summary><code>YMGap/WilsonAreaLaw.lean</code>: What it does not do</summary><p class=""><code>VortexArea</code> is not proved. The plane is the plane of the vortex (<code>i</code>, time), and the rectangles have sides <code>n/2^p</code>, <code>n/2^{q'}</code>, not the whole plane. The centre data must be scalar and in the time axis; <code>VortexDecay.CentreData</code> asks only a central element. Nothing here is a step on <code>WordLossContraction</code>.</p></details><details class="wr"><summary><code>YMGap/VortexDecay.lean</code>: What it does not do</summary><p class="">Neither <code>VortexArea</code> nor <code>NoFluxDecay</code> is proved. The flux is along one direction. Nothing here is a step on <code>WordLossContraction</code>.</p></details><details class="wr"><summary><code>YMGap/FluxSplit.lean</code>: What it does not do</summary><p class="li"><span class="mk">•</span> <b>One direction.</b> The sectors are those of the electric flux along one direction <code>i</code> (one sheet, <code>ZMod q</code>). The no-flux sector here still contains the flux along the other two spatial directions; the split by all three needs the action of <code>(ZMod q)³</code>, not written.</p><p class="li"><span class="mk">•</span> <b>Neither part is bounded.</b> The decay of the vortex deficit (confinement) and the decay of the no-flux defect (the glueball gap) are both open. This is a split of <code>PinnedMixingAt</code>, not a proof of either half.</p><p class="li"><span class="mk">•</span> The hypothesis <code>Φ &lt; 1</code> is the regime where the flux part is a correction; nothing here proves it.</p></details><details class="wr"><summary><code>YMGap/SplitDoor.lean</code>: What it does not do</summary><p class="">Neither half is proved. The flux half is along one direction (one sheet); the no-flux sector of <code>FluxSplit</code> still holds the flux along the other spatial directions. The existence of a central element of order <code>q + 1</code> is asked in the statement (for <code>SU(N)</code> it is <code>e^{2πi/N}</code>), not derived from <code>g.IsSimple</code>. Nothing here is a step on <code>WordLossContraction</code>.</p></details><details class="wr"><summary><code>YMGap/FluxCost.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> The decay itself: neither half of the start is proved. This is a necessary condition, not a door.</p><p class="li"><span class="mk">•</span> The equivalence as a theorem: <code>FluxSplit</code>'s upper bound is in another session's module and is not imported.</p><p class="li"><span class="mk">•</span> All flux directions at once (the action of <code>(ZMod q)³</code>); one direction is enough for the necessity.</p></details><details class="wr"><summary><code>YMGap/BoxFromDirections.lean</code>: What it does not do</summary><p class="">The four-period extension of the no-flux sector is not constructed: <code>FluxSectors</code> defines the sectors on cubic spatial slices only; the tori with four periods exist (<code>TorusLattice</code>, <code>TorusExtension</code>), the 't Hooft twist on them does not. The domination itself (every winding of the no-flux sector massive, uniformly along the family) is the open physics; nothing here proves it. Not a step on <code>WordLossContraction</code>.</p></details><details class="wr"><summary><code>YMGap/KanazawaTheorem2.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> <code>DeficitClosing</code> for a nonabelian group: <code>|⟨(1 − F⁰[V]) (1/d) tr(Q P Q⁻¹ P⁻¹)⟩| ≤ 1 − ⟨F⁰[V]⟩</code>. Kanazawa ((40)) says the rectangle "finally vanishes away"; that is true when the commutator is <code>1</code>, which is the abelian case. <b>It is false in general</b> (the attack of 2026-11-18): for <code>Q8 ⊂ SU(2)</code> on the 4D torus of side <code>2</code> the left side tends to <code>1.3</code> times the right as <code>β → ∞</code> (flat configurations against twist eaters, <code>r = 96/736</code>), and in 2D it is <code>4</code> times the right at every <code>β</code> (exact). Both models have every property the chain uses (reflection positivity, the merge, the moves), so no argument from those properties alone proves the closing; for <code>SU(N)</code> it is a dynamical question. <code>DeficitClosingWith C</code> and <b><code>kanazawa_theorem2_with</code></b> take a constant: a closing <code>≤ C (1 − ⟨F⁰⟩)</code> gives <code>|⟨W⟩| ≤ (C^{RT/n²} + 1)(1 − ⟨F⁰⟩)^{RT/n²}</code>, still an area law when <code>C</code> does not grow with the torus.</p><p class="li"><span class="mk">•</span> The filled plane itself (<code>p = q' = 0</code>), and <code>q' = 0 &lt; p</code> (by the symmetry of the bare loop, <code>loopValue_symm</code>, it is the case <code>q' ≥ 1</code> with the legs exchanged; not stated).</p><p class="li"><span class="mk">•</span> The link to <code>TomboulisYaffe.TYInequality</code>, whose <code>vortexDeficit</code> is the same quantity on their lattice (<code>LatticeBridge.twistedPartition_sheet_eq_twTrace</code>); not joined.</p><p class="li"><span class="mk">•</span> <code>WordLossContraction</code>: this is confinement (an area law from the vortex free energy), not the mass gap.</p></details><details class="wr"><summary><code>YMGap/VortexChain.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> The closing: <code>|⟨F^{[m]}[V′] W(n × n)⟩|</code> against <code>⟨F^{[m]}[V′]⟩</code>, the filled-plane loop being the commutator <code>(1/d) tr(Q P Q⁻¹ P⁻¹)</code> (<code>WilsonDoubling.rect_filled</code>).</p><p class="li"><span class="mk">•</span> The rest of Kanazawa's Theorem 2 around the chain: the split <code>⟨W⟩ = ⟨(1 − F^{[0]}) W⟩ + ⟨F^{[0]} W⟩</code>, the chain for the projection <code>1 − F^{[0]} = Σ_{m ≠ 0} F^{[m]}</code> (a sum of the projections here; the merge holds for it by linearity, not written), and the move of <code>V</code> across the loop in the second term.</p></details><details class="wr"><summary><code>YMGap/TomboulisYaffe.lean</code>: What is not here</summary><p class="">Theorem 2 itself. What it needs on their lattice, and what exists:</p><p class="li"><span class="mk">•</span> reflection positivity in a plane perpendicular to either axis of the rectangle, as a Schwarz inequality for observables of a closed half-space: their <code>YM.Slice.reflected_positive</code> gives the positivity for any <code>Cut</code>; the Schwarz form, and the reflection of the vortex operators and of a Wilson line through the plane, are not written;</p><p class="li"><span class="mk">•</span> the projection identities of Lemma 1 with a Wilson loop inserted, when the change of variables does not touch the loop (on the public specification's lattice <code>TwistedTrace.twistedPartition_add_coboundary</code> and <code>twistedLoop_add_coboundary</code> are the two identities without and with a loop);</p><p class="li"><span class="mk">•</span> the doubling of the rectangle and its closing when it fills the plane.</p><p class=""><b>The closing, checked 2026-11-18 (before building the doubling).</b> One doubling step is sound: with the plane <code>π</code> through a leg <code>CD</code> of the loop, <code>W(C) = (1/d) Σ_{αβ} Z_{αβ} (U_{CD})_{βα}</code> with <code>Z</code> the rest of the loop, and the Schwarz inequality plus <code>Σ_β |U_{βα}|² = 1</code> give <code>|⟨G W(C)⟩| ≤ ⟨G θG · (1/d) tr(Z θZ†)⟩^{1/2}</code>, where <code>(1/d) tr(Z θZ†)</code> is the Wilson loop of the doubled rectangle. Followed to the end, the doubled loop fills the plane and becomes <code>(1/d) tr(P Q P⁻¹ Q⁻¹)</code>, the commutator of the two Polyakov loops through one point, not <code>1</code>. Kanazawa (§2.2) and Kovács–Tomboulis (hep-lat/0108017, §2, read) state that the loop factors are "completely eliminated by virtue of the lattice periodicity" and cite Tomboulis–Yaffe, Commun. Math. Phys. 100 (1985) 313, which was not available here. The step <code>⟨(1 − F^{[0]}) (1/d) tr(P Q P⁻¹ Q⁻¹)⟩ ≤ ⟨1 − F^{[0]}⟩</code> is therefore not checked: the commutator loop is invariant under every central change of variables, but <code>1 − F^{[0]}</code> is not pointwise nonnegative, so no pointwise bound closes it.</p><p class=""><code>WordLossContraction</code> is not reduced by this file.</p></details><details class="wr"><summary><code>YMGap/FluxSectors.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> <b>The other lattice.</b> <code>TwistedTrace.twistedPartition</code> is on the lattice of the public specification (<code>YangMills.Configuration</code>), with the twist given by an integer function; the bridge between that lattice and theirs (<code>YM.Wilson.Config</code>) is not written. The statements here are on their lattice.</p><p class="li"><span class="mk">•</span> <b>Odd periods.</b> The positivity is proved at an even number of kernels; at odd periods it would need the positivity of the kernel as an operator, which holds (<code>step_positive</code>) but is not used here.</p><p class="li"><span class="mk">•</span> <b>The vortex free energy.</b> <code>Z(κ)/Z = Σₑ χ(e) Z_e / Σₑ Z_e</code> is a weighted mean of characters over the flux sectors. Tomboulis–Yaffe bound a Wilson loop by a power of <code>1 − Re Z(κ)/Z</code>; that inequality (C3) and the decay of the vortex free energy are not proved. Nothing here is a step on <code>WordLossContraction</code> or on <code>FamilyOwnStart</code>.</p></details></div>
+</section>
+<footer>The pictures are computed in the browser (float64) from the formulas of the Lean statements named beside them, or are models chosen with sliders and called that: pictures, not receipts and not statuses. The routes map takes its arrows from the theorems of the reading. The Q8 and two-dimensional numbers are read from the runs' files. Every status on this page is read from <code>dag/graph.jsonl</code> and <code>dag/statements.jsonl</code>, written by <code>scripts/graph.py</code> from the compiled project on 2026-11-18: 5358 theorems, 240 statements, 83 doors, one <code>sorry</code> (<code>wordLossContraction</code>). Modules of <code>YMGap/</code> on disk with no theorem in that reading: none. The terminal <code>JointExistenceWithGap</code> is proved from the <code>sorry</code>; nothing here says the gap is proved. Regenerate: <code>python3 scripts/graph.py</code>, then this page's script.</footer>
+</main>
+<div id="tip"></div>
+<script>
+'use strict';
+const D = {"nodes":[{"n":"YangMills.VortexDecay.VortexArea","s":"VortexDecay.VortexArea","col":0,"y":170,"sub":"Φ ≤ K e^(−ρL²)","st":"predicate","cls":"v-inc","doc":"The confinement criterion along the family (open)","open":true},{"n":"YangMills.BoxFromDirections.NoFluxDirections","s":"BoxFromDirections.NoFluxDirections","col":0,"y":400,"sub":"one direction at a time","st":"predicate","cls":"v-inc","doc":"The no-flux half by one-direction defects (open)","open":true},{"n":"YangMills.WilsonAreaLaw.FamilyWilsonArea","s":"WilsonAreaLaw.FamilyWilsonArea","col":1,"y":58,"sub":"|W| ≤ K′ e^(−σ·area)","st":"predicate","cls":"v-inc","doc":"The area law for Wilson loops along the family","open":false},{"n":"YangMills.VortexDecay.NoFluxDecay","s":"VortexDecay.NoFluxDecay","col":1,"y":400,"sub":"D₀ ≤ c e^(−ΔL)","st":"predicate","cls":"v-inc","doc":"The no-flux half along the family (open)","open":true},{"n":"YangMills.WilsonAreaLaw.FamilyScalarCentreHalves","s":"WilsonAreaLaw.FamilyScalarCentreHalves","col":2,"y":150,"sub":"the halves, scalar centre","st":"hypothesis","cls":"b-hyp","doc":"The two halves with scalar centre data in the time axis (open)","open":true},{"n":"YangMills.VortexDecay.FamilyCentreHalves","s":"VortexDecay.FamilyCentreHalves","col":2,"y":290,"sub":"flux half ∧ no-flux half","st":"hypothesis","cls":"b-hyp","doc":"The two halves, with one choice of centre data (open).","open":true},{"n":"YangMills.SplitDoor.FamilySplitStart","s":"SplitDoor.FamilySplitStart","col":3,"y":200,"sub":"Φ ≤ c e^(−ΔL), D₀ ≤ c e^(−ΔL)","st":"hypothesis","cls":"b-hyp","doc":"The two halves of the start, on the family's own torus (open).","open":true},{"n":"YangMills.FamilyOwnStart","s":"FamilyOwnStart","col":3,"y":400,"sub":"the start of line A","st":"hypothesis","cls":"b-hyp","doc":"The start along the family, with their own blocks (open).","open":true},{"n":"YangMills.JointExistenceWithGap","s":"JointExistenceWithGap","col":4,"y":290,"sub":"the terminal","st":"from the sorry","cls":"b-live","doc":"Existence and mass gap, in the submission's language.","open":false},{"n":"YangMills.FamilyVortexStart","s":"FamilyVortexStart","col":4,"y":480,"sub":"Φ at the start cubes","st":"defined","cls":"v-inc","doc":"The vortex deficit at the start cubes, along the family.","open":false}],"edges":[{"a":"YangMills.BoxFromDirections.NoFluxDirections","b":"YangMills.VortexDecay.NoFluxDecay","kind":"thm","door":false,"st":"proved","by":["BoxFromDirections.noFluxDecay_of_directions"]},{"a":"YangMills.FamilyOwnStart","b":"YangMills.FamilyVortexStart","kind":"thm","door":false,"st":"proved","by":["familyVortexStart_of_ownStart"]},{"a":"YangMills.FamilyOwnStart","b":"YangMills.JointExistenceWithGap","kind":"thm","door":true,"st":"proved","by":["jointExistenceWithGap_of_ownStart"]},{"a":"YangMills.SplitDoor.FamilySplitStart","b":"YangMills.FamilyOwnStart","kind":"thm","door":false,"st":"proved","by":["SplitDoor.ownStart_of_split"]},{"a":"YangMills.SplitDoor.FamilySplitStart","b":"YangMills.JointExistenceWithGap","kind":"thm","door":true,"st":"proved","by":["SplitDoor.jointExistenceWithGap_of_split"]},{"a":"YangMills.VortexDecay.FamilyCentreHalves","b":"YangMills.JointExistenceWithGap","kind":"thm","door":true,"st":"proved","by":["VortexDecay.jointExistenceWithGap_of_halves"]},{"a":"YangMills.VortexDecay.FamilyCentreHalves","b":"YangMills.SplitDoor.FamilySplitStart","kind":"thm","door":false,"st":"proved","by":["VortexDecay.splitStart_of_halves"]},{"a":"YangMills.VortexDecay.VortexArea","b":"YangMills.WilsonAreaLaw.FamilyWilsonArea","kind":"thm","door":false,"st":"proved","by":["WilsonAreaLaw.familyWilsonArea_of_vortexArea"]},{"a":"YangMills.WilsonAreaLaw.FamilyScalarCentreHalves","b":"YangMills.VortexDecay.FamilyCentreHalves","kind":"thm","door":false,"st":"proved","by":["WilsonAreaLaw.familyCentreHalves_of_scalar"]},{"a":"YangMills.VortexDecay.VortexArea","b":"YangMills.WilsonAreaLaw.FamilyScalarCentreHalves","kind":"in","door":false,"st":"","by":[]},{"a":"YangMills.VortexDecay.NoFluxDecay","b":"YangMills.WilsonAreaLaw.FamilyScalarCentreHalves","kind":"in","door":false,"st":"","by":[]},{"a":"YangMills.VortexDecay.VortexArea","b":"YangMills.VortexDecay.FamilyCentreHalves","kind":"in","door":false,"st":"","by":[]},{"a":"YangMills.VortexDecay.NoFluxDecay","b":"YangMills.VortexDecay.FamilyCentreHalves","kind":"in","door":false,"st":"","by":[]}],"runs":{"two":[{"L":2,"beta":0.25,"g":1.54164e-05,"gw":6.16655e-05,"ratio":4.0},{"L":2,"beta":0.5,"g":0.0002539544,"gw":0.0010158177,"ratio":4.0},{"L":2,"beta":1.0,"g":0.0044549421,"gw":0.0178197686,"ratio":4.0},{"L":2,"beta":2.0,"g":0.0709533945,"gw":0.2838135778,"ratio":4.0},{"L":2,"beta":4.0,"g":0.1956014992,"gw":0.7824059966,"ratio":4.0}],"four":{"flat":736,"tw":96,"r":0.130435,"g":0.434783,"gw":0.565217,"ratio":1.3}},"own":{"family":{"1":{"2":0.7560318520154463,"4":0.7641198482771001,"8":0.7664664890844352,"16":0.7670710276568247,"32":0.7672232420314542},"2":{"2":0.1833745941987953,"4":0.20610794969615234,"8":0.2135581200052121,"16":0.21546799930762317,"32":0.21594792071289945},"3":{"2":0.02430986318895192,"4":0.026641341897714547,"8":0.03182597591400547,"16":0.033271944700844484,"32":0.03364104238512023},"4":{"2":0.0033253179653477062,"4":0.0012355416653706582,"8":0.0020483111513880355,"16":0.0023621375479910413,"32":0.002446958959768957},"6":{"2":0.00014751273903255784,"4":3.57959416767636e-07,"8":5.257018828309585e-07,"16":1.0793585894235195e-06,"32":1.2918262591554461e-06},"8":{"2":1.5101007903631581e-05,"4":1.2274010356652222e-10,"8":2.33589737928391e-12,"16":1.7672738471424228e-11,"32":3.127518059026067e-11}},"continuum":{"1":0.7672740752874689,"2":0.21610810240507589,"3":0.03376472215054378,"4":0.0024757973852972976,"6":1.3709581468524869e-06,"8":3.7751345442078393e-11}}};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : !isFinite(v) ? String(v) : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open, w}],
+//   hlines: [{y, label, color}], vlines: [{x, label, color}], bands: [{y0, y1, label}], xbands: [{x0, x1, label}], marks: [{x, y, label, color}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label || '')}</text>`; });
+  (o.xbands || []).forEach(b => { const x0 = fx(Math.max(b.x0, o.x.min)), x1 = fx(Math.min(b.x1, o.x.max));
+    s += `<rect class="bandr" x="${x0}" y="${m.t}" width="${x1 - x0}" height="${H - m.t - m.b}"/><text x="${(x0 + x1) / 2}" y="${m.t + 13}" text-anchor="middle">${esc(b.label || '')}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { if (h.y < o.y.min || h.y > o.y.max) return; const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.vlines || []).forEach(h => { if (h.x < o.x.min || h.x > o.x.max) return; const x = fx(h.x); s += `<line class="hl" x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${x + 5}" y="${m.t + 12}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', inb = p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max && isFinite(p[1]);
+    if (q.line && q.pts.length > 1){ let d = '', pen = false; q.pts.forEach(p => { if (inb(p)){ d += (pen ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1); pen = true; } else pen = false; });
+      s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${q.w || 1.8}"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`; }
+    if (q.r !== 0 && !(q.line && q.r === undefined)) q.pts.filter(inb).forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  (o.marks || []).forEach(k => { if (k.x < o.x.min || k.x > o.x.max || k.y < o.y.min || k.y > o.y.max) return; const c = k.color || 'var(--ink)';
+    s += `<circle cx="${fx(k.x).toFixed(1)}" cy="${fy(k.y).toFixed(1)}" r="4.5" fill="${c}" stroke="var(--panel)" stroke-width="1.5"/><text class="hl-t" x="${(fx(k.x) + 8).toFixed(1)}" y="${(fy(k.y) - 7).toFixed(1)}" fill="${c}">${esc(k.label || '')}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || (Number.isInteger(b.v) ? String(b.v) : fmt(b.v, 3)))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+// a free drawing: frame(W, H, x0, x1, y0, y1) gives {X, Y, s} maps from data to pixels with equal or free scales
+function frame(W, H, x0, x1, y0, y1, pad = 14){ const X = v => pad + (v - x0) / (x1 - x0) * (W - 2 * pad), Y = v => H - pad - (v - y0) / (y1 - y0) * (H - 2 * pad); return {X, Y, W, H}; }
+const pathOf = (pts, F) => pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ',' + F.Y(p[1]).toFixed(1)).join('');
+// a slider bound to a readout: slider(id, v => {...}) calls back with the number now and on every input
+function slider(id, cb){ const el = $(id), run = () => cb(+el.value); el.addEventListener('input', run); run(); }
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+// a link to a place on this page scrolls by script, so it also works where the page is shown as a snapshot (a data: URL has no fragment navigation)
+document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+  let id = a.getAttribute('href').slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (!el) return;
+  ev.preventDefault(); el.scrollIntoView({block: 'start'}); if (location.protocol !== 'data:'){ try { history.pushState(null, '', '#' + encodeURIComponent(id)); } catch (e) {} } });
+addEventListener('popstate', () => { let id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (el) el.scrollIntoView({block: 'start'}); else if (!id) scrollTo(0, 0); });
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const C = k => 'var(--c' + k + ')';
+const lfmt = v => { const e = Math.round(Math.log10(v)); return Math.abs(e) <= 2 ? fmt(v) : '1e' + e; };
+const lticks = (lo, hi) => { const a = Math.ceil(Math.log10(lo) - 1e-9), b = Math.floor(Math.log10(hi) + 1e-9), st = b - a > 16 ? 4 : b - a > 8 ? 2 : 1, t = []; for (let e = b; e >= a; e -= st) t.push(Math.pow(10, e)); return t; };
+const stat = (v, l) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+const stCol = s => s === 'proved' ? 'var(--sealed)' : s === 'hypothesis' ? 'var(--equiv)' : s === 'from the sorry' ? 'var(--live)' : s === 'the sorry' || s === 'open: the sorry' ? 'var(--open)' : 'var(--muted)';
+const stBg = s => s === 'proved' ? 'var(--sealed-bg)' : s === 'hypothesis' ? 'var(--equiv-bg)' : s === 'from the sorry' ? 'var(--live-bg)' : 'var(--soft)';
+
+// ---------------------------------------------------------------------------------------------- 1 · the map
+function drawMap(){
+  const W = 1140, H = 530, BW = 204, BH = 60, cx = c => 110 + c * 230;
+  const pos = {}; D.nodes.forEach(n => { pos[n.n] = {x: cx(n.col), y: n.y}; });
+  let s = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>`;
+  D.edges.forEach(e => { const a = pos[e.a], b = pos[e.b]; if (!a || !b) return;
+    let x1, y1, x2, y2;
+    if (Math.abs(a.x - b.x) < 5){ x1 = a.x; x2 = b.x; y1 = a.y + (b.y > a.y ? BH / 2 : -BH / 2); y2 = b.y + (b.y > a.y ? -BH / 2 : BH / 2); }
+    else { x1 = a.x + (b.x > a.x ? BW / 2 : -BW / 2); x2 = b.x + (b.x > a.x ? -BW / 2 : BW / 2); y1 = a.y; y2 = b.y; }
+    const mx = (x1 + x2) / 2, d = Math.abs(a.x - b.x) < 5 ? `M${x1},${y1}L${x2},${y2 - Math.sign(y2 - y1) * 2}` : `M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2 - Math.sign(x2 - x1) * 2},${y2}`;
+    const col = e.kind === 'in' ? 'var(--muted)' : e.door ? 'var(--door)' : stCol(e.st);
+    const tipT = e.kind === 'in' ? `the statement <code>${esc(e.b.replace('YangMills.', ''))}</code> names <code>${esc(e.a.replace('YangMills.', ''))}</code>` : `${e.door ? 'door' : 'theorem'} (${esc(e.st)}): ` + e.by.map(x => '<code>' + esc(x) + '</code>').join(', ');
+    s += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${e.door ? 2.2 : 1.6}"${e.kind === 'in' ? ' stroke-dasharray="5 4"' : ''} marker-end="url(#ah)"/>`;
+    s += `<path d="${d}" fill="none" stroke="transparent" stroke-width="12" data-tip="${esc(tipT)}"/>`; });
+  D.nodes.forEach(n => { const p = pos[n.n], c = stCol(n.st), nm = n.s.split('.').pop();
+    const tipT = `<b>${esc(n.s)}</b><br>${esc(n.st)}${n.doc ? '<br>' + esc(n.doc) : ''}`;
+    s += `<a href="index.html#/stmt/${esc(n.n)}"><g data-tip="${esc(tipT)}"><rect x="${p.x - BW / 2}" y="${p.y - BH / 2}" width="${BW}" height="${BH}" rx="9" fill="${stBg(n.st)}" stroke="${c}" stroke-width="${n.n.endsWith('JointExistenceWithGap') ? 2 : 1.2}"/>`;
+    s += `<text class="ink" x="${p.x}" y="${p.y - 9}" text-anchor="middle" style="font-size:12.5px;font-weight:650">${esc(nm)}</text>`;
+    s += `<text x="${p.x}" y="${p.y + 7}" text-anchor="middle" style="font-size:11px">${esc(n.sub)}</text>`;
+    s += `<text x="${p.x}" y="${p.y + 22}" text-anchor="middle" style="font-size:10.5px;fill:${c}">${esc(n.st)}${n.open && n.st !== 'hypothesis' ? ' · docstring: open' : ''}</text></g></a>`; });
+  $('map-svg').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}" role="img" aria-label="Routes among the area-law and start statements">${s}</svg>`;
+}
+
+// ----------------------------------------------------------------------------------------- 2 · sheet and sectors
+function drawCube(){
+  const s = +$('s').value, n = 8, W = 420, H = 300, u = 22;
+  $('sv').textContent = s;
+  const P = (x, y, z) => [150 + u * x - u * 0.55 * z, 250 - u * y + u * 0.42 * z].map(v => v.toFixed(1));
+  const L = (a, b, st) => { const p = P(...a), q = P(...b); return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" ${st}/>`; };
+  let g = '';
+  const E = [[[0,0,0],[n,0,0]],[[0,n,0],[n,n,0]],[[0,0,n],[n,0,n]],[[0,n,n],[n,n,n]],[[0,0,0],[0,n,0]],[[n,0,0],[n,n,0]],[[0,0,n],[0,n,n]],[[n,0,n],[n,n,n]],[[0,0,0],[0,0,n]],[[n,0,0],[n,0,n]],[[0,n,0],[0,n,n]],[[n,n,0],[n,n,n]]];
+  E.forEach(e => { g += L(e[0], e[1], 'class="axis"'); });
+  for (let k = 1; k < n; k++){ g += L([s, k, 0], [s, k, n], 'class="gridl"') + L([s, 0, k], [s, n, k], 'class="gridl"'); }
+  const q = [P(s, 0, 0), P(s, n, 0), P(s, n, n), P(s, 0, n)];
+  g += `<polygon points="${q.map(p => p.join(',')).join(' ')}" fill="${C(2)}" fill-opacity="0.22" stroke="${C(2)}" stroke-width="1.6"/>`;
+  const t = (x, y, z, str, extra = '') => { const p = P(x, y, z); return `<text x="${p[0]}" y="${p[1]}" ${extra}>${str}</text>`; };
+  g += t(n + 0.3, -0.6, 0, 'i →') + t(-0.9, n + 0.4, 0, 'j') + t(-0.4, -0.5, n + 0.6, 'k');
+  g += `<text x="14" y="22" fill="${C(2)}">the sheet xᵢ = ${s}: a plane of area L², wound round j and k</text>`;
+  $('cube').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}" role="img" aria-label="The sheet of the twist in the spatial torus">${g}</svg>`;
+}
+function drawSect(){
+  const N = +$('N').value, sa = +$('sa').value, x = Math.exp(-sa); $('Nv').textContent = N; $('sav').textContent = fmt(sa, 3);
+  const s = []; for (let e = 0; e < N; e++) s.push(e === 0 ? 1 : x); const S = s.reduce((a, b) => a + b, 0);
+  const w = []; for (let k = 0; k < N; k++){ let re = 0; for (let e = 0; e < N; e++) re += Math.cos(2 * Math.PI * k * e / N) * s[e]; w.push(re); }
+  const phi = w.reduce((a, v) => a + (1 - v / S), 0) / N;
+  const cats = []; for (let e = 0; e < N; e++) cats.push({label: 'e = ' + e + '\nk = ' + e, bars: [{v: s[e] / S, color: C(1), tip: 'sector e = ' + e + ': Zₑ/Z = ' + fmt(s[e] / S)}, {v: w[e] / S, color: C(2), tip: 'twist k = ' + e + ': Z(κᵏ)/Z = ' + fmt(w[e] / S)}]});
+  bars($('sect'), {w: 560, h: 250, y: {max: 1, label: 'fraction of Z'}, cats, b: 52});
+  $('st-sect').innerHTML = stat(fmt(phi), 'Φ = mean of 1 − Z(κᵏ)/Z') + stat(fmt(1 - s[0] / S), '(Z − Z₀)/Z') + stat(fmt(Math.abs((S - s[0]) - S * phi), 2), '|(Z − Z₀) − Z·Φ| (excited_eq)')
+    + stat(fmt(Math.min(...s) / S), 'smallest sector (≥ 0)');
+}
+
+// ---------------------------------------------------------------------------------------------- 3 · loop chain
+const n16 = 16, L8 = 8;
+let R0 = 2, T0 = 2, R = 2, T = 2, va = 0, vb = 0, steps = [];
+function btns(id, vals, cur, cb){ $(id).innerHTML = vals.map(v => `<button class="btn${v === cur ? ' on' : ''}" data-v="${v}">${v}</button>`).join(' ');
+  $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => cb(+b.dataset.v))); }
+function resetChain(){ R = R0; T = T0; va = 0; vb = 0; steps = [`|⟨G W(${R} × ${T})⟩|`]; drawPlane(); drawTY(); }
+function stepChain(){
+  if (T < L8){ steps.push(`≤ |⟨G W(${R} × ${2 * T})⟩|^(1/2)   time step: the vortex from time ${va} to ${va + T}`); va += T; T *= 2; }
+  else if (R < n16){ steps.push(`≤ |⟨G W(${2 * R} × ${T})⟩|^(1/2)   space step: the vortex from xᵢ = ${vb} to ${vb + R}`); vb += R; R *= 2; }
+  else if (steps[steps.length - 1].indexOf('Polyakov') < 0){ steps.push(`half-filled plane n × L: one Schwarz step, ‖tr P‖² ≤ d²: |⟨G W(n × L)⟩|² ≤ d² (1 − ⟨F⁰⟩)   (re_deficit_poly_le, the Polyakov loop P)`); }
+  drawPlane();
+}
+function drawPlane(){
+  btns('Rb', [1, 2, 4, 8, 16], R0, v => { R0 = v; resetChain(); }); btns('Tb', [1, 2, 4, 8], T0, v => { T0 = v; resetChain(); });
+  const W = 420, H = 420, u = 24, ox = 12, oy = H - 12, X = i => ox + i * u, Y = t => oy - t * u;
+  let g = '';
+  for (let k = 0; k <= n16; k++){ g += `<line class="gridl" x1="${X(k)}" y1="${Y(0)}" x2="${X(k)}" y2="${Y(n16)}"/><line class="gridl" x1="${X(0)}" y1="${Y(k)}" x2="${X(n16)}" y2="${Y(k)}"/>`; }
+  g += `<rect x="${X(0)}" y="${Y(L8)}" width="${n16 * u}" height="${L8 * u}" fill="var(--band)"/>`;
+  g += `<rect x="${X(0)}" y="${Y(T0)}" width="${R0 * u}" height="${T0 * u}" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+  g += `<rect x="${X(0)}" y="${Y(T)}" width="${R * u}" height="${T * u}" fill="${C(1)}" fill-opacity="0.12" stroke="${C(1)}" stroke-width="2.2"/>`;
+  g += `<rect x="${X(vb) + 3}" y="${Y(va + 1) + 3}" width="${u - 6}" height="${u - 6}" fill="${C(2)}" rx="3"/>`;
+  g += `<text x="${X(n16) - 4}" y="${Y(L8) + 14}" text-anchor="end">the half-filled plane n × L</text><text x="${X(vb) + u + 4}" y="${Y(va + 1) + 16}" fill="${C(2)}">V</text>`;
+  g += `<text x="${X(n16)}" y="${Y(0) + 0}" text-anchor="end" dy="-3">i →</text><text x="${X(0) + 4}" y="${Y(n16) + 12}">time</text>`;
+  $('plane').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}" role="img" aria-label="The doubling chain on the plane">${g}</svg>`;
+  const a = R0 * T0 / (n16 * n16);
+  $('chain-text').textContent = steps.join('\n') + `\n\nexponent after the whole chain: RT/n² = ${R0}·${T0}/256 = ${fmt(a, 4)}   (G = 1 − F⁰[V])`;
+}
+function drawTY(){
+  const lp = +$('ph').value, phi = Math.pow(10, lp), d = +$('d').value; $('phv').textContent = fmt(lp, 3); $('dv').textContent = d;
+  const f = a => (Math.pow(d * d, a) + 1) * Math.pow(phi, a), pts = [];
+  for (let k = 1; k <= 200; k++){ const a = k / 400; pts.push([a, f(a)]); }
+  const a0 = R0 * T0 / 256, marks = [];
+  const dy = []; [1, 2, 4, 8, 16].forEach(r => [1, 2, 4, 8].forEach(t => { const a = r * t / 256; if (a <= 0.5) dy.push([a, f(a), r + ' × ' + t + ': a = ' + fmt(a) + ', bound ' + fmt(f(a))]); }));
+  plot($('tyb'), {w: 560, h: 290, x: {min: 0, max: 0.5, label: 'a = RT/n²'}, y: {min: Math.max(1e-14, f(0.5) / 10), max: 10, log: true, label: 'bound on |⟨W(R × T)⟩|', fmt: lfmt, ticks: lticks(Math.max(1e-14, f(0.5) / 10), 10)},
+    hlines: [{y: 1, label: '', color: 'var(--muted)'}], series: [{pts, line: true, color: C(1)}, {pts: dy, color: C(1), r: 2.6, open: true}],
+    marks: [{x: a0, y: f(a0), label: R0 + ' × ' + T0, color: C(2)}]});
+  $('st-ty').innerHTML = stat(fmt(f(a0)), 'bound for ' + R0 + ' × ' + T0) + stat(fmt(-Math.log(phi) / 256, 3), 'σ = −log Φ / n² per lattice area') + stat(fmt(Math.pow(d * d, a0), 3), '(d²)^a, the twist-eater cost');
+}
+
+// ------------------------------------------------------------------------------------------------ 4 · closing
+function drawClosing(){
+  const two = D.runs.two, four = D.runs.four;
+  if (!two.length){ $('cl2').innerHTML = '<p class="note">The run file was not found.</p>'; }
+  else bars($('cl2'), {w: 560, h: 270, y: {min: 1e-5, max: 2, log: true, label: 'expectation', ticks: [1e-5, 1e-4, 1e-3, 1e-2, 0.1, 1]}, cats: two.map(r => ({label: 'β = ' + r.beta, bars: [
+    {v: r.g, color: C(3), text: '', tip: 'β = ' + r.beta + ': E[1 − F⁰] = ' + fmt(r.g, 6)}, {v: r.gw, color: C(2), text: '', tip: 'β = ' + r.beta + ': E[(1 − F⁰) W_fill] = ' + fmt(r.gw, 6)}]}))});
+  const cats = two.map(r => ({label: '2D\nβ = ' + r.beta, bars: [{v: r.ratio, color: C(2), tip: 'ratio ' + r.ratio}]}));
+  if (four) cats.push({label: '4D\nβ → ∞', bars: [{v: four.ratio, color: C(4), tip: 'flat ' + four.flat + ', twisted ' + four.tw + ', r = ' + four.r + ': ratio ' + four.ratio}]});
+  bars($('clr'), {w: 560, h: 270, y: {max: 4.6, label: 'ratio', ticks: [0, 1, 2, 3, 4]}, cats, b: 50});
+  { const svg = $('clr').querySelector('svg'), Hh = 270, m = {t: 16, b: 50}, y1 = Hh - m.b - (1 / 4.6) * (Hh - m.t - m.b);
+    svg.insertAdjacentHTML('beforeend', `<line class="hl" x1="58" x2="546" y1="${y1}" y2="${y1}" stroke="var(--open)"/>`); }
+  $('st-cl').innerHTML = (two.length ? stat(String(two[0].ratio), '2D ratio, every β') : '') + (four ? stat(String(four.ratio), '4D ratio as β → ∞') + stat(four.tw + ' / ' + four.flat, 'twist eaters / flat 4-tuples') : '');
+}
+
+// ---------------------------------------------------------------------------------------------- 5 · the family
+function drawFamily(){
+  const rho = +$('rho').value, K = Math.pow(10, +$('K').value), c = Math.pow(10, +$('c').value), Dl = +$('Dl').value * rho, d = +$('d').value;
+  $('rhov').textContent = fmt(rho, 3); $('Kv').textContent = fmt(+$('K').value, 2); $('cv').textContent = fmt(+$('c').value, 2); $('Dv').textContent = fmt(+$('Dl').value, 2) + ' (Δ = ' + fmt(Dl, 3) + ')';
+  const T = Math.max(Math.log(4 * K / c), Math.log(2 * K), 0), Lstar = Math.max(1, 1 + T / rho), Lmax = Math.max(16, Math.ceil(Lstar * 1.15));
+  const area = [], need = [];
+  for (let k = 0; k <= 600; k++){ const L = k * Lmax / 600; area.push([L, K * Math.exp(-rho * L * L)]); need.push([L, Math.min(0.5, c / 4 * Math.exp(-Dl * L))]); }
+  let cross = null; for (let k = 1; k < area.length; k++) if (area[k][1] <= need[k][1] && area[k - 1][1] > need[k - 1][1]) cross = area[k][0];
+  if (cross === null && area[0][1] <= need[0][1]) cross = 0;
+  const ymin = Math.max(1e-40, Math.min(need[need.length - 1][1], 1e-6) / 1e4), ymax = Math.max(10, K * 2);
+  plot($('fam1'), {w: 560, h: 300, x: {min: 0, max: Lmax, label: 'physical side L'}, y: {min: ymin, max: ymax, log: true, label: 'vortex deficit Φ', fmt: lfmt, ticks: lticks(ymin, ymax)},
+    vlines: [{x: Lstar, label: 'area_le_min from here', color: 'var(--sealed)'}], series: [{pts: area, line: true, color: C(2)}, {pts: need, line: true, color: C(1), dash: true}],
+    marks: cross !== null ? [{x: cross, y: Math.min(0.5, c / 4 * Math.exp(-Dl * cross)), label: 'the curves cross', color: 'var(--ink)'}] : []});
+  const Kp = (d + 1) * Math.max(1, K), wl = []; for (let k = 0; k <= 300; k++){ const A = k * 0.1; wl.push([A, Kp * Math.exp(-rho * A)]); }
+  plot($('fam2'), {w: 560, h: 300, x: {min: 0, max: 30, label: 'physical area A = (aR)(aT)'}, y: {min: Math.max(1e-30, Kp * Math.exp(-rho * 30) / 10), max: Kp * 3, log: true, label: 'bound on |⟨W⟩|', fmt: lfmt, ticks: lticks(Math.max(1e-30, Kp * Math.exp(-rho * 30) / 10), Kp * 3)},
+    hlines: [{y: 1, label: '', color: 'var(--muted)'}], series: [{pts: wl, line: true, color: C(3)}]});
+  $('st-fam').innerHTML = stat(fmt(Lstar, 3), 'side from which area_le_min applies') + stat(cross === null ? 'beyond ' + Lmax : fmt(cross, 3), 'where the curves actually cross')
+    + stat(fmt(rho, 3), 'string tension σ = ρ (physical units)') + stat(fmt(Kp, 3), 'K′ = (d + 1) max(1, K)');
+}
+
+// ------------------------------------------------------------------------------------------------- 6 · the split
+function drawSplit(){
+  const p1 = Math.pow(10, +$('p1').value), p2 = Math.pow(10, +$('p2').value), d0 = Math.pow(10, +$('d0').value);
+  $('p1v').textContent = fmt(+$('p1').value, 3); $('p2v').textContent = fmt(+$('p2').value, 3); $('d0v').textContent = fmt(+$('d0').value, 3);
+  const up = d0 + p1 / (1 - p1), loS = d0 - p2 / (16 * (1 - p2)), loC = p1 / 2, lo = Math.max(loS, loC);
+  const W = 1100, H = 150, x0 = 60, x1 = 1080, lmin = -14, lmax = 1, X = v => x0 + (Math.log10(Math.max(v, Math.pow(10, lmin))) - lmin) / (lmax - lmin) * (x1 - x0);
+  let g = `<line class="axis" x1="${x0}" x2="${x1}" y1="80" y2="80"/>`;
+  for (let k = lmin; k <= lmax; k++) g += `<line class="gridl" x1="${X(Math.pow(10, k))}" x2="${X(Math.pow(10, k))}" y1="70" y2="90"/><text x="${X(Math.pow(10, k))}" y="108" text-anchor="middle">1e${k}</text>`;
+  if (lo <= up) g += `<rect x="${X(Math.max(lo, 1e-14))}" y="68" width="${Math.max(2, X(up) - X(Math.max(lo, 1e-14)))}" height="24" rx="4" fill="var(--sealed-bg)" stroke="var(--sealed)"/>`;
+  const tick = (v, lab, col, dy) => `<line x1="${X(v)}" x2="${X(v)}" y1="58" y2="102" stroke="${col}" stroke-width="2"/><text x="${X(v)}" y="${dy}" text-anchor="middle" fill="${col}">${lab}</text>`;
+  g += tick(loC, 'Φ(n)/2', C(2), 50) + tick(d0, 'D₀', C(4), 32) + tick(up, 'D₀ + Φ/(1 − Φ)', C(1), 130);
+  if (loS > 1e-14) g += tick(loS, 'D₀ − Φ(2n)/(16(1 − Φ(2n)))', C(5), 145);
+  $('split').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H + 5}" role="img" aria-label="The interval for the start defect">${g}</svg>`;
+  $('st-split').innerHTML = stat(fmt(lo), 'lowest D allowed') + stat(fmt(up), 'highest D allowed') + stat(loC >= loS ? 'the flux, Φ(n)/2' : 'the no-flux defect', 'which lower bound binds')
+    + stat(fmt(p1 / (1 - p1)), 'flux part Φ/(1 − Φ)');
+}
+
+// --------------------------------------------------------------------------------------------- 7 · measured, 2D
+function drawMeasured(){
+  if (!D.own){ $('m1').innerHTML = '<p class="note">own_start_2d.json was not found.</p>'; return; }
+  const fam = D.own.family, cont = D.own.continuum, Ls = Object.keys(cont).map(Number).sort((a, b) => a - b), ns = Object.keys(fam[Ls[0]]).map(Number).sort((a, b) => a - b);
+  const series = ns.map((n, k) => ({pts: Ls.map(L => [L, fam[L][n], 'n = ' + n + ', L = ' + L + ': D = ' + fmt(fam[L][n])]).filter(p => p[1] > 0), line: true, r: 2.8, color: C(1 + (k % 5)), w: 1.2}));
+  series.push({pts: Ls.map(L => [L, cont[L], 'continuum, L = ' + L + ': D = ' + fmt(cont[L])]), line: true, r: 3.6, color: 'var(--ink)', w: 2.2});
+  plot($('m1'), {w: 560, h: 300, x: {min: 0.5, max: 8.5, label: 'physical side L'}, y: {min: 1e-13, max: 3, log: true, label: 'D', fmt: lfmt, ticks: lticks(1e-13, 3)}, series});
+  const rate = Ls.map(L => [L, -Math.log(cont[L]) / (L * L), 'L = ' + L + ': −log D / L² = ' + fmt(-Math.log(cont[L]) / (L * L), 5)]);
+  plot($('m2'), {w: 560, h: 300, x: {min: 0.5, max: 8.5, label: 'physical side L'}, y: {min: 0, max: 0.5, label: '−log D / L²'}, hlines: [{y: 0.75 * 1 / 2, label: 'C₂(½) g²/2 = 3/8', color: C(2)}], series: [{pts: rate, line: true, color: 'var(--ink)', r: 3.6}]});
+  $('st-m').innerHTML = stat(Ls.length + ' × ' + (ns.length + 1), 'sides × (lattice sizes + continuum) read') + stat(fmt(rate[rate.length - 1][1], 5), '−log D / L² at L = ' + Ls[Ls.length - 1]) + stat(fmt(cont[Ls[0]], 3), 'D at L = ' + Ls[0] + ' (small cube: not small)');
+  const lg = ns.map((n, k) => `<span style="color:${C(1 + (k % 5))}"><i class="ln"></i>n = ${n}</span>`).join('') + '<span style="color:var(--ink)"><i class="ln"></i>continuum</span>';
+  $('m1').insertAdjacentHTML('beforeend', `<div class="legend">${lg}</div>`);
+}
+
+// ------------------------------------------------------------------------------------------ 8 · the no-flux half
+function drawLetters(){
+  const z = +$('z').value, B = z => z / ((1 - z) * (1 - z)); $('zv').textContent = fmt(z, 3);
+  const one = [], four = []; for (let k = 1; k <= 300; k++){ const t = k * 0.003; one.push([t, 2 * B(t)]); four.push([t, 30 * B(t)]); }
+  plot($('lt'), {w: 1100, h: 280, x: {min: 0, max: 0.9, label: 'letter z'}, y: {min: 1e-3, max: 1e4, log: true, label: 'defect bound', fmt: lfmt},
+    series: [{pts: one, line: true, color: C(1)}, {pts: four, line: true, color: C(2)}], marks: [{x: z, y: 2 * B(z), label: '2B', color: C(1)}, {x: z, y: 30 * B(z), label: '30B', color: C(2)}]});
+  $('st-lt').innerHTML = stat(fmt(B(z)), 'B = z/(1 − z)²') + stat(fmt(2 * B(z)), 'one-direction defect ≤ 2B') + stat(fmt(30 * B(z)), 'four-direction defect ≤ 30B');
+}
+
+drawMap(); slider('s', drawCube); ['N', 'sa'].forEach(id => $(id).addEventListener('input', drawSect)); drawSect();
+$('step').addEventListener('click', stepChain); $('reset').addEventListener('click', resetChain);
+['ph', 'd'].forEach(id => $(id).addEventListener('input', () => { drawTY(); drawFamily(); })); resetChain();
+drawClosing();
+['rho', 'K', 'c', 'Dl'].forEach(id => $(id).addEventListener('input', drawFamily)); drawFamily();
+['p1', 'p2', 'd0'].forEach(id => $(id).addEventListener('input', drawSplit)); drawSplit();
+drawMeasured(); slider('z', drawLetters);
+
+</script>
+</body>
+</html>

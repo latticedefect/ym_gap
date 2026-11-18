@@ -79,6 +79,7 @@ every page has the others in its Pages menu.
 | `plaquette.html` | Wilson's plaquette action (the letter, the plaquette as `letter⁴`, the cluster recursion at strong coupling) and the quaternion, octonion and E₈ side | `scripts/plaquetteview.py` |
 | `trace.html` | the trace route: the doubling defect, the even and the odd trace, the recursion, the two inputs, the runs | `scripts/traceview.py` |
 | `holonomy.html` | the holonomy and the lattice classes: Gauss's law, letters, words, the walk on classes, the two clocks | `scripts/holonomyview.py` |
+| `area.html` | the vortex sheet, the Wilson-loop area law and the start of line A along the family: the routes among `VortexArea`, `NoFluxDecay`, the centre halves, the split start, `FamilyOwnStart` and the terminal, drawn from the theorems of the reading; the flux sectors; the Tomboulis–Yaffe doubling chain with its bound; the Q8 closing runs (`scratch_wilson_doubling/`); area against linear decay along the family; the start split both ways; the two-dimensional exact start defect (`scratch_own_start/`); the no-flux half by letters | `scripts/areaview.py` |
 | `attack.html` | `PLAN.md`'s map joined to the reading: their proof point by point, the three lines, the connections, the doors | `scripts/attackview.py` |
 
 - **Statuses.** A Lean name on a page is looked up in `graph.jsonl` and `statements.jsonl` when the page is written

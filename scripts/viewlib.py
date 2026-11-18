@@ -41,7 +41,8 @@ PAGES = [('lab.html', 'Where the gap lives: a lab'), ('lfun.html', 'Characters a
          ('statement.html', 'The mass gap statement'),
          ('gap.html', 'The gap, geometrically'), ('kerr.html', 'Kerr'), ('plaquette.html', 'Plaquette action and E₈'),
          ('code.html', 'The code of E₈ (Moxness)'),
-         ('trace.html', 'Trace route'), ('holonomy.html', 'Holonomy and classes'), ('attack.html', 'The attack'),
+         ('trace.html', 'Trace route'), ('holonomy.html', 'Holonomy and classes'),
+         ('area.html', 'Area law, vortices and the start'), ('attack.html', 'The attack'),
          ('index.html#/live', 'Statement graph →')]
 
 

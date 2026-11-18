@@ -1,0 +1,3 @@
+import YMGap.BoxDoor
+#check @YangMills.jointExistenceWithGap_of_ownStart
+#print axioms YangMills.jointExistenceWithGap_of_ownStart

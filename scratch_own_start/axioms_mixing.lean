@@ -1,0 +1,10 @@
+import YMGap.MixingExponent
+#print axioms YangMills.MixingExponent.bounded_below_exponent
+#print axioms YangMills.MixingExponent.unbounded_above_exponent
+#print axioms YangMills.MixingExponent.not_bounded_above_exponent
+#print axioms YangMills.MixingExponent.ownStart_of_mixingByGroup
+#print axioms YangMills.MixingExponent.jointExistenceWithGap_of_mixingByGroup
+#print axioms YangMills.MixingExponent.mixingLengthAt_exp
+#print axioms YangMills.MixingExponent.not_mixingLengthAt_exp
+#print axioms YangMills.MixingExponent.slope_le_of_uniform
+#print axioms YangMills.MixingExponent.mixingByGroup_of_uniform

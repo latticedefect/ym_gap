@@ -191,3 +191,4 @@ import YMGap.RemainderBound
 import YMGap.PairTrade
 import YMGap.ModeGain
 import YMGap.StiffnessDoor
+import YMGap.MixingExponent

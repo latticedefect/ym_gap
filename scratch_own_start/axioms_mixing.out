@@ -1,0 +1,11 @@
+'YangMills.MixingExponent.bounded_below_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MixingExponent.unbounded_above_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MixingExponent.not_bounded_above_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MixingExponent.ownStart_of_mixingByGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MixingExponent.jointExistenceWithGap_of_mixingByGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.MixingExponent.mixingLengthAt_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MixingExponent.not_mixingLengthAt_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MixingExponent.slope_le_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MixingExponent.mixingByGroup_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -200,6 +200,7 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/PairTrade.lean` | on `RemainderBound.lean`: **the trade for the pair terms**. `gS`, `reC`, `imC`, `reC_adjust`, `imC_adjust`, `reC_adjust'`, `imC_adjust'`, `speedSq_le_of`, `pair_bound_left`, `pair_bound_right`, **`pair_bound`** (their `commutatorForm_bound`, for a complex pair), `quarter_pair`, **`family_response_min`** (their `rotation_family_bound`, with the minimum). The gain from a family is in `ModeGain.lean`; no door |
 | `YMGap/ModeGain.lean` | on `PairTrade.lean`: **the gain from a family of modes, and why their modes give none in four dimensions**. `familyCost`, **`gain_of_family`** (the family-independent part of their `profile_response_bound`: commutator forms adding up to `r · P` give `−secondResp P ≤ familyCost / r²`). The docstring has the scale count of their family in `d` dimensions: the ratio of cost to trivial bound is at least `β L^{d−2}/Σ_{j<k} 2^{(d−2)j}`, `β/k` in two dimensions, of order `β` in four. No family with a gain is written; no door |
 | `YMGap/StiffnessDoor.lean` | on `BoxDoor.lean` and `PinnedStiffness.lean`: **the door from the stiffness of a pinned cell to the start**. `StiffnessBound`, **`stiffnessBound_two_beta`** (the hypothesis of the O(3) paper's preliminary mixing, a theorem with `b = 2β`), `doublingDefect`, `PinnedMixing` (open: the doubling defect beyond the mixing length `X(b)` decays on that scale), `MixingLength` (open: `a · X(2β)` bounded along the family), `exp_chain`, **`ownStart_of_mixing`** (gives `FamilyOwnStart`), **`jointExistenceWithGap_of_pinnedMixing`**. Of the stiffness line only `PinnedStiffness` enters; the pair factors `FamilyOwnStart`, it does not reduce it |
+| `YMGap/MixingExponent.lean` | on `StiffnessDoor.lean`: **the mixing length against their running coupling**. `eventually_cutoff_ge`, **`running_at_cutoff`** (the family's coupling runs: `|β − hatBeta(N)| ≤ ε·scale N` at all large lattices), `hatBeta_eq`, `a_eq_exp`, `scale_nonneg`, `eventually_scale_ge`; `expLength` (`C₀e^{κb}`); **`bounded_below_exponent`**, **`unbounded_above_exponent`**, `not_bounded_above_exponent` (`a·X(2β)` bounded iff `2κ·slope ≤ 1`, sharp up to the boundary: `κ* = 12π²/(11 C_A)`); `PinnedMixingAt`, `MixingLengthAt`, `MixingByGroup` (the stiffness door with the mixing length chosen per gauge group), **`ownStart_of_mixingByGroup`**, **`jointExistenceWithGap_of_mixingByGroup`**, `mixingByGroup_of_uniform`, `mixingLengthAt_exp`, `not_mixingLengthAt_exp`, **`slope_le_of_uniform`** (one mixing length for all groups forces `2κ·slope_g ≤ 1` for every group with a family). Door: `MixingByGroup` |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
 | `YMGap/ClassClock.lean` | on `ClassHolonomy.lean` and `ReferenceCoupling.lean`: **the half-step on two clocks, time and blocking**. `sqNorm_iterate_le`, `abs_pair_iterate_le`, `decayRate`, `decay_of_clock`, `power_of_log_clock`; reading A: `ClassTimeModel`, `referenceClusters_of_classTime`, `ClassTimeInput`, `referenceGapAbove_of_classTime`, `jointExistenceWithGap_of_classTime`; reading B: `ClassBlockModel`, `projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `ClassBlockInput`, `jointExistenceWithGap_of_classBlock` |
 | `YMGap/Level23.lean` | on `ClassClock.lean`: **the Leech prime, the three supersingular curves mod 23**, ported from rh-lean `MonsterFlip.lean` with FLT's `Φ₂` restated. `ssJ23`, `fibrePoly_phiTwo_ssJ23` (`B₂(23)` is the `Φ₂`-correspondence), `level23_two`, `brandt23_golden`, `level23_two_contracts` (rate `(φ/3)²`), `level23_two_ramanujan`, `level23_two_sqLoss`, `level23_two_poincare`, `level23_two_holonomy`; doors `jointExistenceWithGap_of_classTime23`, `jointExistenceWithGap_of_classBlock23` | `YMGap` |
@@ -4032,6 +4033,51 @@ not proved here. The appendix's particle assignments (Lisi's model) are not used
 
 Checked 2026-11-18: the three files compiled alone with `lake env lean -o`, no errors, no `sorry`; `#print axioms`
 (`scratch_e8_appendix/axioms.out`) gives only `propext`, `Classical.choice`, `Quot.sound`; the same for the fifteen statements of the paper's projection and of Pascal's triangle, added the same day (`E8Names`, `H4Fold` and `E8Paths` recompiled alone).
+
+## The mixing length against their running coupling (2026-11-18)
+
+Tom: "try it and attack family start"; "are you … reading the … dag we have a lot more to work with". The start
+`FamilyOwnStart` (`BoxDoor.lean`) is factored by `StiffnessDoor.lean` into `PinnedMixing X K` (at every coupling the
+doubling defect of every cubic torus of side `n ≥ X(b)` is at most `K e^{−n/X(b)}`, `b` the stiffness bound, `2β`) and
+`MixingLength X` (along every family `a · X(2β)` stays bounded). The second is about the family's couplings and
+spacings only, and their library pins those: `History.Selected.running` says that for every `ε > 0`, eventually,
+`|β − hatBeta| ≤ ε · scale`, with `hatBeta = bar + slope · log(1/a)` and `slope = 11 C_A/(24π²)`, the one-loop running
+of asymptotic freedom (`YM/RG/History.lean`, `YM/PertExtension/Running.lean`).
+
+**The exponent** (`MixingExponent.lean`). For a mixing length `X(b) = C₀ e^{κb}`, along every family `a · X(2β)` stays
+at most `C₀ e^{2κ·bar}` when `2κ · slope < 1` (`bounded_below_exponent`) and exceeds every bound when `2κ · slope > 1`
+(`unbounded_above_exponent`). The threshold `κ* = 1/(2 slope) = 12π²/(11 C_A)` is sharp.
+
+**One mixing length for all gauge groups is too much.** `StiffnessDoor`'s pair uses one `X` for every simple group. In
+the exponential form `MixingLength` then forces `2κ · slope_g ≤ 1` for every group with a family
+(`slope_le_of_uniform`), and `slope_g` is proportional to the Casimir, which grows with the group. The door is
+restated with the mixing length chosen after the group: `MixingByGroup` gives `FamilyOwnStart` and the terminal
+(`ownStart_of_mixingByGroup`, `jointExistenceWithGap_of_mixingByGroup`); `StiffnessDoor`'s pair implies it
+(`mixingByGroup_of_uniform`); `MixingLengthAt g (C₀e^{κb})` is a theorem whenever `2κ · slope_g < 1`
+(`mixingLengthAt_exp`) and false above (`not_mixingLengthAt_exp`).
+
+**What it means for the start.** A mixing length is at least a correlation length, and the family's correlation
+length in lattice units grows like `1/a ≈ e^{(β − bar)/slope}`: so `κ ≥ κ*` *[physics, not Lean]*. With the sharp
+threshold the start sits exactly at the asymptotic-freedom exponent: `PinnedMixingAt` has to give decay on the scale
+of the true correlation length, up to a factor `e^{o(β)}`, and whether that factor is allowed is decided by the
+subleading running, which their library does not pin. In the stiffness variable the number to reach is
+`κ* = 12π²/(11 C_A)`; the O(3) paper's mixing length `C e^{(4π − η)b}` is the exponential form, about a factor two
+off against the O(3) running (`StiffnessDoor`, header).
+
+**The laboratory** (`scratch_own_start/`). Four dimensions cannot be measured by exact transfer matrices (the method
+stops at a 2×2×2 slice) or by a Monte Carlo (the defect is an exponentially small difference of free energies).
+Two dimensions, SU(2), exactly (Migdal's character expansion), along a continuum family with the physical side `L`
+fixed as the spacing goes to zero: the defect converges to the continuum one and falls as `e^{−(3/8)L²}`, the
+fundamental string tension, so the two-dimensional start holds with any rate once the cube is a few `1/g` wide; at
+`L = 1` it is `0.77` at every spacing. The statement is not mis-stated; two-dimensional Yang–Mills has no propagating
+gluons, so nothing four-dimensional is tested.
+
+**What it does not do.** `PinnedMixingAt` is proved for no mixing length; nothing here bounds a partition function.
+The lower bound "a mixing length is at least a correlation length" is in words.
+
+Checked 2026-11-18: `MixingExponent.lean` compiled alone with `lake env lean -M 20000 -o`, no errors, no `sorry`;
+`#print axioms` (`scratch_own_start/axioms_mixing.out`) gives only `propext`, `Classical.choice`, `Quot.sound`. The
+conditional terminal `jointExistenceWithGap_of_ownStart` checks the same (`scratch_own_start/axioms_ownstart.out`).
 
 ## Build
 

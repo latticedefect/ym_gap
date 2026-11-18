@@ -1,0 +1,3 @@
+YangMills.jointExistenceWithGap_of_ownStart : YangMills.FamilyOwnStart → YangMills.JointExistenceWithGap
+'YangMills.jointExistenceWithGap_of_ownStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean -M 30000 scratch_own_start/axioms_ownstart.lean  2.30s user 2.89s system 89% cpu 5.788 total

@@ -179,6 +179,7 @@ import YMGap.E8Names
 import YMGap.E8Paths
 import YMGap.H4Fold
 import YMGap.TriangleLattice
+import YMGap.TriangleHodge
 import YMGap.TwoAxis
 import YMGap.CommutatorForm
 import YMGap.FourthWard

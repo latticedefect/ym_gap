@@ -626,6 +626,14 @@ Néron–Severi form <span class="mono">U ⊕ E₈(−1)</span> of <code>E8Hodge
 <span class="mono">E₁₀ = T_{{2,3,7}} ≅ U ⊕ E₈</span>. The model's ample class <span class="mono">H = e + f</span> is
 <span class="mono">2δ + α</span>, of square <span class="mono">−2</span> on the star (<code>e10_ample</code>): the one
 negative direction of the hyperbolic rung is the Hodge index's ample class.</p>
+<p class="lede">And the transfer form. The Hodge index of the transfer form, line A's open input
+(<code>HodgeIndex.HasIndex</code>, which is the gap), is rh-lean's Hodge hypothesis with the top state of the transfer
+step as the class (<code>hasIndex_iff_hodgeHyp</code>): the photon stands where the ample class stands. An isometry of the
+transfer form into a Hodge lattice, for instance minus the <span class="mono">(2, 3, 7)</span> star, sending the top state
+to the ample class gives the index and so the gap (<code>hasIndex_of_isometry</code>, <code>hasIndex_of_star7</code>), and
+along the family it is a door to the terminal (<code>jointExistenceWithGap_of_isometry</code>). Over the reals the
+isometry is the index and no more (<code>hasIndex_iff_isometry</code>, <code>familyIsometry_iff_familyHodge</code>): the
+door restates <code>FamilyHodge</code>, which stays open.</p>
 <div class="controls"><div class="ctl"><label>the triangle <span class="mono">(2, 3, n)</span>: <b id="tnn"></b></label><input type="range" id="tn3" min="1" max="12" step="1" value="5"></div>
 <button class="btn" data-tn="5">n = 5, the code's E₈</button><button class="btn" data-tn="6">n = 6, flat</button><button class="btn" data-tn="7">n = 7, Klein's</button></div>
 <div class="grid2">
@@ -641,7 +649,9 @@ each vertex carries its mark <span class="mono">(k + 1)/(m + 1)</span> on an arm
        T + 'star_affine_null', T + 'star_lorentzian', T + 'star_dimension', T + 'e8_star', T + 'code_klein',
        'LadderGap.excess_pos_iff', 'LadderGap.excess_eq_zero_iff', 'LadderGap.excess_neg_iff',
        T + 'toStar_fromStar', T + 'fromStar_toStar', T + 'toStar_cast', T + 'e10_hodge', T + 'toStar_ample',
-       T + 'e10_ample', T + 'e10_shioda'],
+       T + 'e10_ample', T + 'e10_shioda', 'TriangleHodge.hasIndex_iff_hodgeHyp', 'TriangleHodge.star7_hodgeHyp',
+       'TriangleHodge.hasIndex_of_isometry', 'TriangleHodge.hasIndex_iff_isometry', 'familyIsometry_iff_familyHodge',
+       'jointExistenceWithGap_of_isometry', 'HodgeIndex.hasIndex_iff_gap'],
       'Lean: the star of the triangle (TriangleLattice) and the curvature (LadderGap)',
       {T + 'starForm_eq': "For every triangle, the star's form is the squares plus `(1/p + 1/q + 1/r − 1) c²`.",
        T + 'star_23n': 'For `(2, 3, n)` the weight on the centre is the excess of the triangle over `π`.',

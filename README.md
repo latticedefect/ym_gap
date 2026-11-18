@@ -4059,6 +4059,24 @@ of the `(2, 3, 7)` rung, `E₁₀`, is `U ⊕ E₈`, the model up to sign. The m
 sub-star (`e10_shioda`). The hyperbolic rung's negative direction is the Hodge index's ample class; the Hodge index of the
 Wilson transfer form (`HodgeIndex.FamilyHodge`) stays open.
 
+**The Hodge index of the transfer form** (2026-11-18; Tom: "now connect it to the hodge index for the transfer form";
+`YMGap/TriangleHodge.lean`). The transfer form of a finite spectrum, `B(u, v) = Σ (μᵢ − κ) uᵢ vᵢ`, as a bilinear form
+(`shiftBilin`): for `κ < 1` its Hodge index (`HodgeIndex.HasIndex`, which is the gap, `hasIndex_iff_gap`) is rh-lean's
+`HodgeHyp` with the top state as the class (`hasIndex_iff_hodgeHyp`), the predicate of the Hodge model. The transfer
+form's index and the lattice's are one statement, the top state of the transfer step (the photon) in the place of the
+ample class. The `(2, 3, 7)` star, as a bilinear form carried from the model (`starBilin`, `starBilin_self`), has
+`HodgeHyp` with the ample class (`star7_hodgeHyp`). An isometry of the transfer form into any form with the Hodge
+hypothesis, sending the top state to the class, gives the transfer form's index and so its gap
+(`hasIndex_of_isometry`; into the `(2, 3, 7)` star, `hasIndex_of_star7`). Along the family: `SliceIsometry`,
+`FamilyIsometry`, and the door `jointExistenceWithGap_of_isometry : FamilyIsometry → FamilyPeriodDefect →
+JointExistenceWithGap` (through `jointExistenceWithGap_of_hodge`). What it does not do: over `ℝ` an isometry exists
+exactly when the index holds (`hasIndex_iff_isometry`), so `FamilyIsometry` is `FamilyHodge`
+(`familyIsometry_iff_familyHodge`), line A's open input; content could only come from an isometry built from the
+gauge theory, for example an integral one into a lattice. Minus the `(2, 3, 7)` star has nine negative directions, so it
+receives transfer forms with at most nine; for the growing spectra of a family the stars of `(2, 3, n)` with large `n`
+would be the targets, and their bilinear forms are not written. Axioms: `propext`, `Classical.choice`, `Quot.sound`
+only.
+
 **What it does not do.** Nothing here is about gauge fields or a step on `WordLossContraction`. The compression proved
 is of lattice vectors; the holonomy's compression of a word (`WordHalfStep.hol_halfStepF`) is a different one, and
 the two are not joined. The 600-cell's letters are traces; the operator statement needs the 120 units to be a group,

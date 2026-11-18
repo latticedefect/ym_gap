@@ -1,3 +1,4 @@
+import YMGap.TriangleHodge
 import YMGap.TriangleLattice
 import YMGap.E8Names
 import YMGap.E8Paths
@@ -97,3 +98,13 @@ import YMGap.H4Fold
 #print axioms YangMills.TriangleLattice.toStar_ample
 #print axioms YangMills.TriangleLattice.e10_ample
 #print axioms YangMills.TriangleLattice.e10_shioda
+#print axioms YangMills.TriangleHodge.shiftBilin_apply
+#print axioms YangMills.TriangleHodge.hasIndex_iff_hodgeHyp
+#print axioms YangMills.TriangleHodge.hasIndex_of_isometry
+#print axioms YangMills.TriangleHodge.hasIndex_iff_isometry
+#print axioms YangMills.TriangleHodge.starBilin_self
+#print axioms YangMills.TriangleHodge.star7_hodgeHyp
+#print axioms YangMills.TriangleHodge.hasIndex_of_star7
+#print axioms YangMills.sliceIsometry_iff_sliceHodge
+#print axioms YangMills.familyIsometry_iff_familyHodge
+#print axioms YangMills.jointExistenceWithGap_of_isometry

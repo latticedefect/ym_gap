@@ -1,0 +1,654 @@
+{
+ "source": "scratch_lmfdb/newform_levels_model.py on scratch_lmfdb/newform_levels_ap.json",
+ "controls": [
+  {
+   "name": "the Sage run: the characteristic polynomials agree with LMFDB at 25 primes, four orbits",
+   "got": 100.0,
+   "want": 100.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "name": "the Sage run: the zeros from PARI agree with the ones LMFDB lists to 1e-8",
+   "got": 4.989205923400242e-11,
+   "want": 0.0,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "name": "classes = L-functions + 1 at every level (the constants and the eigen-observables off them)",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "name": "primes -> zeros: a zero with no peak of its own has a neighbour closer than the resolution",
+   "got": 0.5469135440999988,
+   "want": 0.0,
+   "tol": 0.6344416826747625,
+   "pass": true
+  },
+  {
+   "name": "primes -> zeros: rms difference at most 5 percent of the rms signal, every L-function",
+   "got": 0.011869346493320334,
+   "want": 0.0,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "name": "every local pair is inside the bound",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "name": "the number of zeros below height 32 is within 2.5 of the formula, every L-function",
+   "got": 0.6357414959334307,
+   "want": 0.0,
+   "tol": 2.5,
+   "pass": true
+  },
+  {
+   "name": "the lowest zero comes down as the level goes up (11, 23, 167)",
+   "got": 1.0,
+   "want": 1.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "name": "kept + given up = 1 at every norm (spin^2 + velocity^2)",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-12,
+   "pass": true
+  }
+ ],
+ "levels": [
+  {
+   "level": 11,
+   "classes": 2,
+   "rows": [
+    {
+     "label": "2-11-1.1-c1-0-0",
+     "orbit": "a",
+     "a2": -2.0,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 19,
+     "lowest": 6.3626138947,
+     "rms_signal": 1.6407081291797696,
+     "rms_diff": 0.019020853661142246,
+     "below": 12,
+     "found": 12,
+     "max_miss": 0.013901465457486495,
+     "moments": [
+      0.9850601459606558,
+      1.9457833366632753
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.9940195124656578
+    }
+   ],
+   "formula": 18.60769793387069,
+   "lowest": 6.3626138947,
+   "counts": [
+    19
+   ],
+   "pairs": 2261,
+   "nearest": 0.9940195124656578,
+   "signs": [
+    1
+   ]
+  },
+  {
+   "level": 13,
+   "classes": 1,
+   "rows": [],
+   "formula": 19.458497400681406,
+   "lowest": null,
+   "counts": [],
+   "pairs": 0,
+   "nearest": null,
+   "signs": []
+  },
+  {
+   "level": 23,
+   "classes": 3,
+   "rows": [
+    {
+     "label": "2-23-1.1-c1-0-0",
+     "orbit": "a",
+     "a2": -1.618033988749895,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 23,
+     "lowest": 3.6752174864,
+     "rms_signal": 1.7587966184082378,
+     "rms_diff": 0.019392834033487245,
+     "below": 15,
+     "found": 15,
+     "max_miss": 0.025040017305117956,
+     "moments": [
+      0.9887542196227004,
+      1.95064797323526
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.9974746769702384
+    },
+    {
+     "label": "2-23-1.1-c1-0-1",
+     "orbit": "a",
+     "a2": 0.6180339887498949,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 23,
+     "lowest": 4.8764524291,
+     "rms_signal": 1.7893029210087357,
+     "rms_diff": 0.019379061055809655,
+     "below": 16,
+     "found": 16,
+     "max_miss": 0.22161149596280794,
+     "moments": [
+      0.9935087280175524,
+      1.9463764896924785
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.9968046463099863
+    }
+   ],
+   "formula": 22.36425850406657,
+   "lowest": 3.6752174864,
+   "counts": [
+    23,
+    23
+   ],
+   "pairs": 4522,
+   "nearest": 0.9974746769702384,
+   "signs": [
+    1
+   ]
+  },
+  {
+   "level": 167,
+   "classes": 15,
+   "rows": [
+    {
+     "label": "2-167-1.1-c1-0-0",
+     "orbit": "b",
+     "a2": -1.1892874644911386,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 0.7757470921,
+     "rms_signal": 2.1304689905155603,
+     "rms_diff": 0.0207715278366261,
+     "below": 24,
+     "found": 23,
+     "max_miss": 0.44752524423398654,
+     "moments": [
+      0.9931855843367144,
+      1.9517194707615968
+     ],
+     "unresolved_gap": 0.41128188639999763,
+     "nearest": 0.9960670404224312
+    },
+    {
+     "label": "2-167-1.1-c1-0-1",
+     "orbit": "b",
+     "a2": -2.430347565249797,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 1.2090449398,
+     "rms_signal": 1.9241316631689405,
+     "rms_diff": 0.020776602713617334,
+     "below": 23,
+     "found": 23,
+     "max_miss": 0.3089423676734171,
+     "moments": [
+      1.008747278505719,
+      2.0481581839430354
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.9947003390757635
+    },
+    {
+     "label": "2-167-1.1-c1-0-2",
+     "orbit": "b",
+     "a2": -0.977398417841586,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 32,
+     "lowest": 1.2741776724,
+     "rms_signal": 2.0914468602085368,
+     "rms_diff": 0.02124986018210543,
+     "below": 23,
+     "found": 23,
+     "max_miss": 0.25776303304120773,
+     "moments": [
+      0.9844623228203082,
+      1.9550816479922188
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.9984291735256167
+    },
+    {
+     "label": "2-167-1.1-c1-0-3",
+     "orbit": "b",
+     "a2": -2.5489155212917116,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 1.845957793,
+     "rms_signal": 1.9360863421677834,
+     "rms_diff": 0.02077455258105047,
+     "below": 23,
+     "found": 22,
+     "max_miss": 0.36727762783846174,
+     "moments": [
+      0.9921952620849819,
+      1.996262587982839
+     ],
+     "unresolved_gap": 0.5263935138999969,
+     "nearest": 0.9959313250501048
+    },
+    {
+     "label": "2-167-1.1-c1-0-4",
+     "orbit": "b",
+     "a2": -0.068249583355414,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 1.8528118026,
+     "rms_signal": 1.8246459299232223,
+     "rms_diff": 0.020947201409804043,
+     "below": 23,
+     "found": 23,
+     "max_miss": 0.29018425302894535,
+     "moments": [
+      0.9892723002960583,
+      1.9696816502033598
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.9914215105071008
+    },
+    {
+     "label": "2-167-1.1-c1-0-5",
+     "orbit": "b",
+     "a2": 1.6042376069788198,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 32,
+     "lowest": 1.8775037894,
+     "rms_signal": 2.026525992837525,
+     "rms_diff": 0.021367172984071273,
+     "below": 24,
+     "found": 23,
+     "max_miss": 0.3660993817970848,
+     "moments": [
+      0.9966299690902901,
+      1.9770818164673845
+     ],
+     "unresolved_gap": 0.509264491499998,
+     "nearest": 0.9963985194253818
+    },
+    {
+     "label": "2-167-1.1-c1-0-6",
+     "orbit": "b",
+     "a2": -1.3263163144791887,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 1.8780089825,
+     "rms_signal": 1.7916141840907072,
+     "rms_diff": 0.02083114868756883,
+     "below": 23,
+     "found": 20,
+     "max_miss": 0.34836150795943155,
+     "moments": [
+      0.9890442151185683,
+      1.975694354140333
+     ],
+     "unresolved_gap": 0.5205303892999993,
+     "nearest": 0.9940029839254914
+    },
+    {
+     "label": "2-167-1.1-c1-0-7",
+     "orbit": "b",
+     "a2": 0.46629107680305143,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 2.3945288604,
+     "rms_signal": 2.1253855673852007,
+     "rms_diff": 0.02086854629877913,
+     "below": 23,
+     "found": 22,
+     "max_miss": 0.40718155491207497,
+     "moments": [
+      1.004215263165033,
+      1.9917893522357828
+     ],
+     "unresolved_gap": 0.5469135440999988,
+     "nearest": 0.9949258217246582
+    },
+    {
+     "label": "2-167-1.1-c1-0-8",
+     "orbit": "b",
+     "a2": 2.6393266794914267,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 2.5573303544,
+     "rms_signal": 1.9895008122597717,
+     "rms_diff": 0.020923916013155207,
+     "below": 24,
+     "found": 24,
+     "max_miss": 0.24781726552066807,
+     "moments": [
+      0.982741692826576,
+      1.9763740050368641
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.998175862703381
+    },
+    {
+     "label": "2-167-1.1-c1-0-9",
+     "orbit": "b",
+     "a2": 1.5593526768272634,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 2.6030533238,
+     "rms_signal": 2.0775547600075983,
+     "rms_diff": 0.02095553369244848,
+     "below": 24,
+     "found": 24,
+     "max_miss": 0.22692819377595086,
+     "moments": [
+      0.9582223545254378,
+      1.9135846044214617
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.9982395850595199
+    },
+    {
+     "label": "2-167-1.1-c1-0-10",
+     "orbit": "a",
+     "a2": -1.618033988749895,
+     "sign": -1,
+     "rank": 1,
+     "lmfdb": 9,
+     "zeros_32": 32,
+     "lowest": 2.687487494,
+     "rms_signal": 1.9026467240381124,
+     "rms_diff": 0.02104871085929275,
+     "below": 23,
+     "found": 21,
+     "max_miss": 0.573578970678799,
+     "moments": [
+      0.9859085950844966,
+      1.9479079648004927
+     ],
+     "unresolved_gap": 0.5160443871999973,
+     "nearest": 0.9954107194126409
+    },
+    {
+     "label": "2-167-1.1-c1-0-11",
+     "orbit": "b",
+     "a2": 2.4115993337810004,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 2.6936842116,
+     "rms_signal": 1.9342422899178593,
+     "rms_diff": 0.020857355489819058,
+     "below": 24,
+     "found": 23,
+     "max_miss": 0.3326748421640886,
+     "moments": [
+      0.9735379309434639,
+      1.9264434004107098
+     ],
+     "unresolved_gap": 0.5033735545999996,
+     "nearest": 0.9968976109164813
+    },
+    {
+     "label": "2-167-1.1-c1-0-12",
+     "orbit": "b",
+     "a2": 1.859707492827274,
+     "sign": 1,
+     "rank": 0,
+     "lmfdb": 10,
+     "zeros_32": 33,
+     "lowest": 2.9278336598,
+     "rms_signal": 1.8557110642356853,
+     "rms_diff": 0.020882963494615443,
+     "below": 24,
+     "found": 24,
+     "max_miss": 0.2643907283627165,
+     "moments": [
+      0.9843659312642798,
+      1.9683240973266964
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.9933058425106963
+    },
+    {
+     "label": "2-167-1.1-c1-0-13",
+     "orbit": "a",
+     "a2": 0.6180339887498949,
+     "sign": -1,
+     "rank": 1,
+     "lmfdb": 9,
+     "zeros_32": 32,
+     "lowest": 3.2903596035,
+     "rms_signal": 1.77831648799034,
+     "rms_diff": 0.02110745457074187,
+     "below": 23,
+     "found": 23,
+     "max_miss": 0.1928625486814468,
+     "moments": [
+      1.0050651911890776,
+      2.008056578365374
+     ],
+     "unresolved_gap": 0.0,
+     "nearest": 0.9957453771956494
+    }
+   ],
+   "formula": 32.46104603874466,
+   "lowest": 0.7757470921,
+   "counts": [
+    33,
+    33,
+    32,
+    33,
+    33,
+    32,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33
+   ],
+   "pairs": 31654,
+   "nearest": 0.9984291735256167,
+   "signs": [
+    -1,
+    1
+   ]
+  }
+ ],
+ "resolved": {
+  "below": 371,
+  "found": 361,
+  "largest_gap": 0.5469135440999988,
+  "resolution": 0.6344416826747625
+ },
+ "pairs": {
+  "values": 38437,
+  "inside": 38437,
+  "nearest": [
+   0.9984291735256167,
+   1373,
+   "2-167-1.1-c1-0-2"
+  ],
+  "pmax": 20000
+ },
+ "closure": {
+  "pairs": 38437,
+  "closed": 32,
+  "by_level": {
+   "11": 24,
+   "23": 6,
+   "167": 2
+  },
+  "orbit_b": 0,
+  "rows": [
+   {
+    "level": 11,
+    "label": "2-11-1.1-c1-0-0",
+    "hits": {
+     "eighth, a_p^2 = 2p (closes in 8)": [
+      2
+     ],
+     "quarter turn, a_p = 0 (closes in 4)": [
+      19,
+      29,
+      199,
+      569,
+      809,
+      1289,
+      1439,
+      2539,
+      3319,
+      3559,
+      3919,
+      5519,
+      9419,
+      9539,
+      9929,
+      11279,
+      11549,
+      13229,
+      14489,
+      17239,
+      18149,
+      18959,
+      19319
+     ]
+    }
+   },
+   {
+    "level": 23,
+    "label": "2-23-1.1-c1-0-0",
+    "hits": {
+     "quarter turn, a_p = 0 (closes in 4)": [
+      43,
+      109,
+      1033
+     ]
+    }
+   },
+   {
+    "level": 23,
+    "label": "2-23-1.1-c1-0-1",
+    "hits": {
+     "quarter turn, a_p = 0 (closes in 4)": [
+      43,
+      109,
+      1033
+     ]
+    }
+   },
+   {
+    "level": 167,
+    "label": "2-167-1.1-c1-0-10",
+    "hits": {
+     "quarter turn, a_p = 0 (closes in 4)": [
+      11
+     ]
+    }
+   },
+   {
+    "level": 167,
+    "label": "2-167-1.1-c1-0-13",
+    "hits": {
+     "quarter turn, a_p = 0 (closes in 4)": [
+      11
+     ]
+    }
+   }
+  ]
+ },
+ "flips": [
+  {
+   "q": 2,
+   "kept": 0.8888888888888888,
+   "lost": 0.1111111111111111,
+   "velocity": 0.3333333333333333,
+   "kappa_out": 0.16666666666666666,
+   "temperature": 0.02652582384864922
+  },
+  {
+   "q": 3,
+   "kept": 0.75,
+   "lost": 0.25,
+   "velocity": 0.5,
+   "kappa_out": 0.16666666666666666,
+   "temperature": 0.02652582384864922
+  },
+  {
+   "q": 5,
+   "kept": 0.5555555555555556,
+   "lost": 0.4444444444444444,
+   "velocity": 0.6666666666666666,
+   "kappa_out": 0.13333333333333333,
+   "temperature": 0.021220659078919377
+  },
+  {
+   "q": 7,
+   "kept": 0.4375,
+   "lost": 0.5625,
+   "velocity": 0.75,
+   "kappa_out": 0.10714285714285714,
+   "temperature": 0.0170523153312745
+  },
+  {
+   "q": 97,
+   "kept": 0.04039983340274885,
+   "lost": 0.9596001665972511,
+   "velocity": 0.9795918367346939,
+   "kappa_out": 0.010098884914790659,
+   "temperature": 0.0016072874539051077
+  }
+ ],
+ "grid": {
+  "X": 20000,
+  "u0": 0.25,
+  "u1": 30.0,
+  "step": 0.05,
+  "top": 26.0
+ },
+ "height": 32,
+ "controls_pass": true
+}

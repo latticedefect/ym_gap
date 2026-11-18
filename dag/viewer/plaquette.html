@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ym_gap · plaquette action and E₈</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07); --c1:#2a5bd7; --c2:#c2410c; --c3:#2f7d4f; --c4:#7c3aed; --c5:#b7791f; --c6:#0f766e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 52px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:16px;margin:22px 0 6px;font-weight:650}
+h4{font-size:14px;margin:14px 0 4px;font-weight:650}
+p{margin:0 0 10px;max-width:920px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:920px}
+.eq{font-family:var(--mono);font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:8px 14px;margin:0 0 12px;max-width:920px;overflow-x:auto;white-space:pre-wrap}
+.open-note{border-left:3px solid var(--open);padding:2px 0 2px 12px;margin:0 0 12px;max-width:920px}
+.pic-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-route{color:var(--door);background:var(--door-bg)}
+.b-hyp{color:var(--equiv);background:var(--equiv-bg)} .b-stmt{color:var(--muted);border-color:var(--line)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0;margin:0 0 14px}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.grid2 .chart{margin:0}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:132px}
+.stat b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:currentColor}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px solid currentColor;vertical-align:3px;background:none}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.say{color:var(--ink);font-size:13.5px;margin:1px 0 2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.card.lean h4{margin:0 0 6px;font-size:12px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.pic .axis{stroke:var(--line);stroke-width:1} .pic .gridl{stroke:var(--grid);stroke-width:1}
+.written{margin:14px 0 0}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:none}
+p.li{padding-left:26px;text-indent:-26px}
+p.li2{margin-left:26px}
+p.quote{border-left:3px solid var(--line);padding-left:12px;color:var(--muted)}
+.mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ym_gap · plaquette action and E₈</h1>
+  <nav class="sec"><a href="#law">1 · The law</a><a href="#letter">2 · The letter</a><a href="#bessel">3 · Bessel</a><a href="#cluster">4 · Strong coupling</a><a href="#cell">5 · The cell</a><a href="#e8">6 · E₈ side</a><a href="#rung">7 · The rung D</a><a href="#not">What is not here</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="lab.html">Where the gap lives: a lab</a><a href="lfun.html">Characters and L-functions: a lab</a><a href="model.html">The model in 3D</a><a href="statement.html">The mass gap statement</a><a href="gap.html">The gap, geometrically</a><a href="kerr.html">Kerr</a><a href="trace.html">Trace route</a><a href="holonomy.html">Holonomy and classes</a><a href="attack.html">The attack</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+
+<section id="top">
+<h2>Wilson's plaquette action, and the E₈ side next to it</h2>
+<p class="lede">The submission's lattice measure is Wilson's: every elementary square of the four-dimensional periodic
+lattice (a plaquette) carries the product of its four link variables, and the weight of a configuration is
+<span class="mono">exp(−β · wilsonEnergy)</span>, a product over the plaquettes. This page draws what this folder has
+proved about that measure: that it is a probability measure; that one unit of flux on one link, and one plaquette,
+decay under the kinetic step by a fixed weight, the letter; the Bessel coefficients of the one-link weight; and the
+strong-coupling clustering, whose recursion is the recursion of a tree. Next to it stands the quaternion, octonion and
+icosian structure the folder has: a plaquette's counts as a cell with the Fano plane, the half-steps of norm
+<span class="mono">q</span> on <span class="mono">ℤ⁴</span> and in eight dimensions, and the shells of the lattices
+involved. The pages <a href="kerr.html">Kerr</a>, <a href="lab.html">the lab</a>,
+<a href="gap.html">the gap, geometrically</a>, <a href="trace.html">the trace route</a> and
+<a href="holonomy.html">holonomy</a> draw the rest.</p>
+<div class="open-note"><b>What is and is not proved.</b> Every statement in the cards below is read from Lean, with its
+status. None of them is a mass gap of the Wilson theory along the submission's family: the letter statements are at
+zero spatial coupling, the clustering statements at <span class="mono">|β|</span> below a few thousandths, and the
+E₈ statements are about lattices and rings, not gauge fields. The project's one <code>sorry</code> is
+<a class="mono" href="index.html#/node/YangMills.wordLossContraction">wordLossContraction</a> <span class="badge b-open">the sorry</span><span class="badge b-route">on a route</span>; the terminal <a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span> is proved from it.</div>
+<h3>The row of the plan on the lattice law (PLAN.md, P1, as written)</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">#</th><td>P1</td></tr><tr><th style="width:190px">What they prove</th><td><b>The lattice law and its transfer step.</b> Wilson's measure on a periodic lattice; reflection positivity through a link or a site; the transfer kernel on a time slice, <code>heat = D · kin · D</code>, positive for <code>β ≥ 0</code>; the partition function is the cyclic integral of <code>n</code> kernels</td></tr><tr><th style="width:190px">Where, in their Lean</th><td><code>YM/Wilson/Law.lean</code>, <code>Symmetry.lean</code>; <code>YM/Slice/Reflection.lean</code> (<code>reflected_positive</code>), <code>Mirror.lean</code> (<code>level</code>, <code>repaint</code>), <code>Positive.lean</code> (<code>heat</code>, <code>step_positive</code>), <code>Calendar.lean</code> (<code>partition_seen</code>); <code>YM/TimeKernel/</code></td></tr><tr><th style="width:190px">What is built on it here</th><td>the lattice-law area (reflection positivity of <code>wilsonLaw</code>, centre symmetry, twists); the transfer-kernel area (Gauss's law, the letter, <code>kineticContraction</code>, <code>finite_volume_gap</code>); T1–T2 of the trace route</td></tr><tr><th style="width:190px">What a gap still needs from it</th><td>a bound on the second eigenvalue against the first that does not tend to 1 with the volume. What is proved has the whole-slice floor <code>e^{−2β·#links}</code></td></tr></tbody></table></div>
+</section>
+
+<section id="law">
+<h2>1 · Wilson's plaquette action</h2>
+<p class="lede">A configuration puts a group element on every link <span class="mono">(x, i)</span> of the periodic
+lattice. The plaquette at <span class="mono">x</span> in the plane <span class="mono">(i, j)</span> is the product of
+the four links round the square, <span class="mono">U(x,i) · U(x+eᵢ,j) · U(x+eⱼ,i)⁻¹ · U(x,j)⁻¹</span>: its holonomy.
+The energy is the sum over sites and the six planes <span class="mono">i &lt; j</span> of
+<span class="mono">1 − Re tr(plaquette)/(n + 1)</span>, where <span class="mono">n + 1</span> is the dimension of the
+matrices; so each term lies in <span class="mono">[0, 2]</span> and vanishes at the identity. The law is the product of
+Haar measure over the links with density <span class="mono">exp(−β · wilsonEnergy)</span>, divided by its integral.
+This is in the submission's file, which this folder reads and never edits.</p>
+<div class="card"><h4 style="margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">The submission (definitions, as written in <code>PublicWilson.lean</code>; a definition has no status)</h4><pre class="cc">def plaquette {g : GaugeGroup} {l : ℕ+} (U : Configuration g l) (x : Site l)
+    (i j : Axis) : g.image :=
+  U (x,i) * (U (x + Pi.single i 1,j) *
+    ((U (x + Pi.single j 1,i))⁻¹ * (U (x,j))⁻¹))
+
+def wilsonEnergy {g : GaugeGroup} {l : ℕ+} (U : Configuration g l) : ℝ :=
+  ∑ p : Site l × Directions,
+    (1 - ((plaquette U p.1 p.2.val.1 p.2.val.2).val.val.trace).re / ((g.n+1 : ℕ) : ℝ))
+
+def wilsonLaw (g : GaugeGroup) (l : ℕ+) (β : ℝ) (haar : Measure g.image) :
+    Measure (Configuration g l) :=
+  let prior : Measure (Configuration g l) := Measure.pi fun _ =&gt; haar
+  let density := fun U : Configuration g l =&gt; Real.exp (-β * wilsonEnergy U)
+  prior.withDensity fun U =&gt; ENNReal.ofReal (density U / ∫ V, density V ∂prior)</pre></div>
+<div class="controls"><div class="ctl"><label>coupling <span class="mono">β</span> = <b id="b1v"></b></label><input type="range" id="b1" min="0" max="30" step="0.05" value="2"></div>
+<button class="btn on" data-g1="u1">U(1): weight e^(β cos θ) on the circle</button><button class="btn" data-g1="su2">SU(2): with the Haar factor sin² θ</button></div>
+<div class="stats" id="st1"></div>
+<div class="grid2">
+<div class="chart"><h4>One plaquette and the weight of its holonomy angle</h4><div class="cap">The four links of the
+plaquette, in the order of the definition, and round the circle of holonomy angles the normalised weight of one plaquette
+factor: the radius is one plus the density.</div><div id="c1a"></div></div>
+<div class="chart"><h4>The weight concentrates at the identity as β grows</h4><div class="cap">The density of the
+holonomy angle θ under the weight of one plaquette, normalised by quadrature in the browser.</div><div id="c1b"></div></div>
+</div>
+<p class="pic-note">A picture for one plaquette alone, of the formula of <code>wilsonEnergy</code>: for U(1) the factor
+of one plaquette is <span class="mono">e^{−β(1 − cos θ)}</span>, for SU(2) (trace <span class="mono">2 cos θ</span>,
+dimension 2) the same with Haar measure on the class angle, <span class="mono">(2/π) sin² θ dθ</span> (Weyl's formula,
+classical, not a statement of this folder's Lean). In the lattice the plaquettes share links and the marginal of one
+plaquette is not this. U(1) is the abelian picture; the submission's statement asks a gauge group whose Lie algebra is simple (<code>G.Simple</code>).</p>
+<div class="card lean"><h4>Lean: YMGap/WilsonLaw.lean and WilsonLoop.lean</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.isProbabilityMeasure_wilsonLaw">isProbabilityMeasure_wilsonLaw</a> <span class="badge b-sealed">proved</span><div class="say">The law is a probability measure, at every real <code>β</code>.</div><pre class="cc">(β : ℝ)
+(haar : MeasureTheory.Measure ↥g.image)
+⊢ MeasureTheory.IsProbabilityMeasure (YangMills.wilsonLaw g l β haar)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wilsonLaw_zero">wilsonLaw_zero</a> <span class="badge b-sealed">proved</span><div class="say">At <code>β = 0</code> it is the product of Haar measure over the links.</div><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+⊢ YangMills.wilsonLaw g l 0 haar = MeasureTheory.Measure.pi fun x =&gt; haar</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.norm_integral_wilsonLoop_le_one">norm_integral_wilsonLoop_le_one</a> <span class="badge b-sealed">proved</span><div class="say">The expectation of every Wilson loop has norm at most one, at every <code>β</code>.</div><pre class="cc">(β : ℝ)
+(haar : MeasureTheory.Measure ↥g.image)
+(γ : List (YangMills.Step l))
+⊢ ‖∫ (U : YangMills.Configuration g l), YangMills.wilsonLoop U γ ∂YangMills.wilsonLaw g l β haar‖ ≤ 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.holonomy_square">holonomy_square</a> <span class="badge b-sealed">proved</span><div class="say">The holonomy of the elementary square is the submission’s <code>plaquette</code>.</div><pre class="cc">(U : YangMills.Configuration g l)
+(x : YangMills.Site l)
+(i : YangMills.Axis)
+(j : YangMills.Axis)
+⊢ YangMills.holonomy U (YangMills.square x i j) = YangMills.plaquette U x i j</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wilsonEnergy_eq_sum_wilsonLoop">wilsonEnergy_eq_sum_wilsonLoop</a> <span class="badge b-sealed">proved</span><div class="say">The energy is <code>Σ (1 − Re W(square))</code>.</div><pre class="cc">(U : YangMills.Configuration g l)
+⊢ YangMills.wilsonEnergy U = ∑ p, (1 - (YangMills.wilsonLoop U (YangMills.square p.1 (↑p.2).1 (↑p.2).2)).re)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wilsonEnergy_nonneg">wilsonEnergy_nonneg</a> <span class="badge b-sealed">proved</span><pre class="cc">(U : YangMills.Configuration g l)
+⊢ 0 ≤ YangMills.wilsonEnergy U</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wilsonEnergy_le">wilsonEnergy_le</a> <span class="badge b-sealed">proved</span><div class="say"><code>wilsonEnergy ≤ 2 · (number of plaquettes)</code>.</div><pre class="cc">(U : YangMills.Configuration g l)
+⊢ YangMills.wilsonEnergy U ≤ 2 * ↑(Fintype.card (YangMills.Site l × YangMills.Directions))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wilsonLoop_gaugeAct">wilsonLoop_gaugeAct</a> <span class="badge b-sealed">proved</span><pre class="cc">(t : YangMills.Site l → ↥g.image)
+(U : YangMills.Configuration g l)
+(hγ : YangMills.IsLoop γ)
+⊢ YangMills.wilsonLoop (YangMills.gaugeAct t U) γ = YangMills.wilsonLoop U γ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.norm_wilsonLoop_le_one">norm_wilsonLoop_le_one</a> <span class="badge b-sealed">proved</span><pre class="cc">(U : YangMills.Configuration g l)
+(γ : List (YangMills.Step l))
+⊢ ‖YangMills.wilsonLoop U γ‖ ≤ 1</pre></div></div>
+<details class="wr"><summary><code>YMGap/WilsonLaw.lean</code>: What is not here</summary><p class="">No decay of the expectation with the size of the loop: no perimeter bound, no area law. Those are statements about <code>β</code> (the area law is a theorem at small <code>β</code>, by Osterwalder–Seiler and by Cao–Nissim–Sheffield, and is open at the couplings the continuum limit uses). No gauge invariance of the law itself.</p></details>
+</section>
+
+<section id="letter">
+<h2>2 · The letter, and a plaquette as letter⁴</h2>
+<p class="lede">In the transfer kernel every spatial link of a slice carries one kinetic factor
+<span class="mono">exp(−β · price g)</span>, <span class="mono">price g = 1 − Re tr g / d</span>. Its integral over the
+group is the vacuum weight <span class="mono">linkZ β</span>; the mean of the normalised trace in that one-link measure is
+the <b>letter</b>. Under the one-link kinetic step every matrix entry of a link is an eigenfunction, with eigenvalue
+<span class="mono">letter β</span> relative to the vacuum: one unit of fundamental flux on one link survives one time
+step with weight <span class="mono">letter β</span>. The trace of a spatial plaquette (four links) is an eigenfunction of
+the kinetic part of the kernel with eigenvalue <span class="mono">linkZ^{#links} · letter⁴</span>, so
+<span class="mono">t</span> steps give <span class="mono">letter^{4t}</span> relative to the vacuum, in every volume.
+The letter is the partial flip <span class="mono">1 − 2t₀</span>, <span class="mono">t₀ = ⟨price⟩/2</span>.</p>
+<div class="card"><h4 style="margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">The letter (definitions, as written in <code>YMGap/LatticeLetter.lean</code>; a definition has no status)</h4><pre class="cc">/-- The kinetic weight of one link: `exp(−β · price g)`. -/
+def linkWeight (β : ℝ) (g : G.El) : ℝ := Real.exp (-β * G.price g)
+
+/-- The vacuum weight of one link. -/
+def linkZ (β : ℝ) : ℝ := ∫ g, linkWeight G β g ∂G.probHaar
+
+/-- **The lattice letter**: the mean of the normalised trace in the one-link measure, `1 − ⟨price⟩_β`. -/
+def letter (β : ℝ) : ℝ := (∫ g, ret G g * linkWeight G β g ∂G.probHaar) / linkZ G β</pre></div>
+<div class="controls"><div class="ctl"><label>coupling <span class="mono">β</span> = <b id="b2v"></b></label><input type="range" id="b2" min="0" max="40" step="0.05" value="4"></div>
+<div class="ctl"><label>SU(2) representation, spin <span class="mono">j</span> = <b id="jv"></b></label><input type="range" id="j" min="0.5" max="3" step="0.5" value="0.5"></div>
+<div class="ctl"><label>Born weight <span class="mono">1/q</span> per step, <span class="mono">q</span> = <b id="qv"></b></label><input type="range" id="q" min="1.1" max="12" step="0.1" value="3"></div></div>
+<div class="stats" id="st2"></div>
+<div class="grid2">
+<div class="chart"><h4>The letter against the coupling</h4><div class="cap">U(1): I₁(β)/I₀(β). SU(2), spin j:
+I₂ⱼ₊₁(β)/I₁(β) (j = ½ is the defining representation, I₂/I₁). Dots: the coupling β_q at which letter⁴ = 1/q, found by
+bisection in the browser.</div><div id="c2a"></div>
+<div class="legend"><span style="color:var(--c1)"><i class="ln"></i>U(1) letter</span><span style="color:var(--c2)"><i class="ln"></i>SU(2) spin ½ letter</span><span style="color:var(--c4)"><i class="ln"></i>SU(2) spin j</span><span style="color:var(--c3)"><i class="ln"></i>letter⁴ (SU(2), ½)</span></div></div>
+<div class="chart"><h4>The energy per time step, −4 log letter</h4><div class="cap">The plaquette's decay rate relative
+to the vacuum at zero spatial coupling. It goes to zero as β → ∞: the gap in lattice units closes.</div><div id="c2b"></div>
+<div class="legend"><span style="color:var(--c1)"><i class="ln"></i>U(1)</span><span style="color:var(--c2)"><i class="ln"></i>SU(2), spin ½</span><span style="color:var(--c5)"><i class="ln"></i>log q at β_q</span></div></div>
+</div>
+<p class="pic-note">Two normalisations, both the Lean's own <span class="mono">β</span>: for U(1), <span class="mono">d = 1</span>
+and <span class="mono">price = 1 − cos θ</span>, so the one-link weight is <span class="mono">e^{−β} e^{β cos θ}</span>
+and the letter is <span class="mono">I₁(β)/I₀(β)</span>; for SU(2), <span class="mono">d = 2</span>,
+<span class="mono">Re tr g/2 = cos θ</span>, the weight is <span class="mono">e^{−β} e^{(β/2) tr g}</span>, which is
+<code>WilsonBessel</code>'s weight <span class="mono">e^{(β/2) tr U}</span> with the same <span class="mono">β</span>; the
+constant <span class="mono">e^{−β}</span> cancels in the ratio. The identification of <code>letter</code> with these
+Bessel ratios is not proved in Lean (<code>LatticeLetter</code> and <code>WilsonBessel</code> say so); the tiles also give
+the letter by quadrature of its definition, in the browser, against the Bessel ratio. The couplings β_q are found here;
+the Lean proves that they exist and does not compute them.</p>
+<div class="open-note">Limits, in the files' words: "The spatial coupling. With <code>βs &gt; 0</code> the plaquette is
+not an exact eigenfunction; <code>letter⁴</code> is the leading term of its decay rate. No bound on the correction is
+proved." The statements are at zero spatial coupling, in the kinetic kernel. The letter tends to one as β grows; the
+row Γ7 of the plan, as written:</div>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ7</td></tr><tr><th style="width:190px">The statement</th><td><b>The slice is where the two halves touch.</b> The time slice is the fixed plane of the reflection, the counterpart of <code>r = M</code>. Reflection positivity makes the transfer step self-adjoint and positive, so "the angle is real for free. What is open for Yang–Mills is therefore not the reality but the size of the gap." The letter is the partial flip <code>1 − 2t₀</code>; as <code>β → ∞</code> the flip fraction goes to zero and the gap in lattice units closes, as a continuum limit requires</td></tr><tr><th style="width:190px">Where</th><td>thesis Ch14 §14.4.3, addendum "the letter through the potential"; <code>YMGap/LetterFlip.lean</code></td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>the reality half, which for <code>ζ</code> is missing, is P1 here</td></tr></tbody></table></div>
+<div class="card lean"><h4>Lean: YMGap/LatticeLetter.lean (one link)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.letter_mem">LatticeLetter.letter_mem</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(hβ : 0 ≤ β)
+⊢ -1 ≤ YangMills.LatticeLetter.letter G β ∧ YangMills.LatticeLetter.letter G β ≤ 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.kinetic_one">LatticeLetter.kinetic_one</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+(h : G.El)
+⊢ ∫ (g : G.El), YangMills.LatticeLetter.linkWeight G β (h * g⁻¹) ∂G.probHaar = YangMills.LatticeLetter.linkZ G β</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.kinetic_entry">LatticeLetter.kinetic_entry</a> <span class="badge b-sealed">proved</span><div class="say">Every matrix entry of a link is an eigenfunction of the one-link step, eigenvalue <code>linkZ · letter</code>.</div><pre class="cc">(G : YM.Gauge)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(h : G.El)
+(i : Fin G.repDim)
+(j : Fin G.repDim)
+⊢ ∫ (g : G.El), ↑(YangMills.LatticeLetter.linkWeight G β (h * g⁻¹)) * G.mat g i j ∂G.probHaar =
+  ↑(YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β) * G.mat h i j</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.linkMatrix_eq">LatticeLetter.linkMatrix_eq</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+⊢ YangMills.LatticeLetter.linkMatrix G β = ↑(YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β) • 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.trace_linkMatrix">LatticeLetter.trace_linkMatrix</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(hβ : 0 ≤ β)
+⊢ Matrix.trace (YangMills.LatticeLetter.linkMatrix G β) =
+  ↑(↑G.repDim * (YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.exp_le_linkZ">LatticeLetter.exp_le_linkZ</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(G : YM.Gauge)
+(hβ : 0 ≤ β)
+⊢ Real.exp (-(2 * β)) ≤ YangMills.LatticeLetter.linkZ G β</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.abs_letter_sub_le">LatticeLetter.abs_letter_sub_le</a> <span class="badge b-sealed">proved</span><div class="say"><code>|letter β − letter 0| ≤ 2(e^{2β} − 1)</code> for <code>β ≥ 0</code>.</div><pre class="cc">(G : YM.Gauge)
+(hβ : 0 ≤ β)
+⊢ |YangMills.LatticeLetter.letter G β - YangMills.LatticeLetter.letter G 0| ≤ 2 * (Real.exp (2 * β) - 1)</pre></div></div>
+<div class="card lean"><h4>Lean: YMGap/PlaquetteLetter.lean and PlaquetteDecay.lean (the plaquette)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteLetter.kinetic_monomial">PlaquetteLetter.kinetic_monomial</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+(S : Finset ι)
+(v : ι → G.El → ℂ)
+(h : ι → G.El)
+⊢ (∫ (Y : ι → G.El),
+    (∏ p, ↑(YangMills.LatticeLetter.linkWeight G β (h p * (Y p)⁻¹))) *
+      ∏ p ∈ S, v p (Y p) ∂MeasureTheory.Measure.pi fun x =&gt; G.probHaar) =
+  ↑(YangMills.LatticeLetter.linkZ G β) ^ (Fintype.card ι - S.card) *
+    ∏ p ∈ S, ∫ (g : G.El), ↑(YangMills.LatticeLetter.linkWeight G β (h p * g⁻¹)) * v p g ∂G.probHaar</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteLetter.kinetic_loop">PlaquetteLetter.kinetic_loop</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(h12 : l₁ ≠ l₂)
+(h13 : l₁ ≠ l₃)
+(h14 : l₁ ≠ l₄)
+(h23 : l₂ ≠ l₃)
+(h24 : l₂ ≠ l₄)
+(h34 : l₃ ≠ l₄)
+(h : ι → G.El)
+⊢ (∫ (Y : ι → G.El),
+    (∏ p, ↑(YangMills.LatticeLetter.linkWeight G β (h p * (Y p)⁻¹))) *
+      YangMills.PlaquetteLetter.loopTr G l₁ l₂ l₃ l₄ Y ∂MeasureTheory.Measure.pi fun x =&gt; G.probHaar) =
+  ↑(YangMills.LatticeLetter.linkZ G β) ^ Fintype.card ι * ↑(YangMills.LatticeLetter.letter G β) ^ 4 *
+    YangMills.PlaquetteLetter.loopTr G l₁ l₂ l₃ l₄ h</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteLetter.kinetic_plaquette">PlaquetteLetter.kinetic_plaquette</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YM.Axis)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(hn : 1 &lt; ↑n)
+(X : YM.Slice.Leaf G a n)
+(u : YM.Slice.Thread G a n)
+(f : YM.Slice.SmallFace a n)
+⊢ ∫ (Y : YM.Slice.Tile a n → G.El),
+    ↑(Real.exp (-β * YM.Slice.transition a X Y u)) *
+      Matrix.trace (G.mat (YM.Slice.smallLoop a Y f)) ∂YM.Slice.trans n G a =
+  ↑(YangMills.LatticeLetter.linkZ G β) ^ Fintype.card (YM.Slice.Tile a n) * ↑(YangMills.LatticeLetter.letter G β) ^ 4 *
+    Matrix.trace (G.mat (YM.Slice.smallLoop a X f))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteLetter.kin_plaquette">PlaquetteLetter.kin_plaquette</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YM.Axis)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(hn : 1 &lt; ↑n)
+(X : YM.Slice.Leaf G a n)
+(f : YM.Slice.SmallFace a n)
+⊢ ∫ (Y : YM.Slice.Tile a n → G.El),
+    YangMills.PlaquetteLetter.kin G a β X Y * Matrix.trace (G.mat (YM.Slice.smallLoop a Y f)) ∂YM.Slice.trans n G a =
+  ↑(YangMills.LatticeLetter.linkZ G β) ^ Fintype.card (YM.Slice.Tile a n) * ↑(YangMills.LatticeLetter.letter G β) ^ 4 *
+    Matrix.trace (G.mat (YM.Slice.smallLoop a X f))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteDecay.kinStep_iterate_plaq">PlaquetteDecay.kinStep_iterate_plaq</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YM.Axis)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(hn : 1 &lt; ↑n)
+(f : YM.Slice.SmallFace a n)
+(t : ℕ)
+⊢ (YangMills.PlaquetteDecay.kinStep G a β)^[t] (YangMills.PlaquetteDecay.plaq G a f) = fun X =&gt;
+  (YangMills.PlaquetteDecay.vacuumWeight G a n β * ↑(YangMills.LatticeLetter.letter G β) ^ 4) ^ t *
+    YangMills.PlaquetteDecay.plaq G a f X</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteDecay.plaquette_decay">PlaquetteDecay.plaquette_decay</a> <span class="badge b-sealed">proved</span><div class="say">After <code>t</code> kinetic steps the plaquette is <code>letter^{4t}</code> times what the vacuum is, times itself; the rate does not depend on the size of the slice.</div><pre class="cc">(G : YM.Gauge)
+(a : YM.Axis)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(hn : 1 &lt; ↑n)
+(f : YM.Slice.SmallFace a n)
+(t : ℕ)
+(X : YM.Slice.Leaf G a n)
+⊢ (YangMills.PlaquetteDecay.kinStep G a β)^[t] (YangMills.PlaquetteDecay.plaq G a f) X =
+  (YangMills.PlaquetteDecay.kinStep G a β)^[t] (fun x =&gt; 1) X * ↑(YangMills.LatticeLetter.letter G β) ^ (4 * t) *
+    YangMills.PlaquetteDecay.plaq G a f X</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteDecay.plaquette_decay_flip">PlaquetteDecay.plaquette_decay_flip</a> <span class="badge b-sealed">proved</span><div class="say">Conditional on <code>letter β ^ 4 = 1/q</code>: <code>t</code> steps give <code>q^{−t}</code>.</div><pre class="cc">(G : YM.Gauge)
+(a : YM.Axis)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(hn : 1 &lt; ↑n)
+(f : YM.Slice.SmallFace a n)
+(t : ℕ)
+(X : YM.Slice.Leaf G a n)
+(hq : YangMills.LatticeLetter.letter G β ^ 4 = q⁻¹)
+⊢ (YangMills.PlaquetteDecay.kinStep G a β)^[t] (YangMills.PlaquetteDecay.plaq G a f) X =
+  (YangMills.PlaquetteDecay.kinStep G a β)^[t] (fun x =&gt; 1) X * ↑q⁻¹ ^ t * YangMills.PlaquetteDecay.plaq G a f X</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteDecay.plaquette_decay_su">PlaquetteDecay.plaquette_decay_su</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YM.Axis)
+(d : ℕ)
+(hβ : 0 ≤ β)
+(hn : 1 &lt; ↑n)
+(f : YM.Slice.SmallFace a n)
+(t : ℕ)
+(X : YM.Slice.Leaf (YangMills.SpecialUnitary.suGauge d) a n)
+⊢ (YangMills.PlaquetteDecay.kinStep (YangMills.SpecialUnitary.suGauge d) a β)^[t]
+    (YangMills.PlaquetteDecay.plaq (YangMills.SpecialUnitary.suGauge d) a f) X =
+  (YangMills.PlaquetteDecay.kinStep (YangMills.SpecialUnitary.suGauge d) a β)^[t] (fun x =&gt; 1) X *
+      ↑(YangMills.LatticeLetter.letter (YangMills.SpecialUnitary.suGauge d) β) ^ (4 * t) *
+    YangMills.PlaquetteDecay.plaq (YangMills.SpecialUnitary.suGauge d) a f X</pre></div></div>
+<div class="card lean"><h4>Lean: YMGap/LetterFlip.lean (the letter as a flip)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.letter_eq_flip">LetterFlip.letter_eq_flip</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+⊢ YangMills.LatticeLetter.letter G β = 1 - 2 * YangMills.LetterFlip.flipFraction G β</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.flipFraction_mem">LetterFlip.flipFraction_mem</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(hβ : 0 ≤ β)
+⊢ 0 ≤ YangMills.LetterFlip.flipFraction G β ∧ YangMills.LetterFlip.flipFraction G β ≤ 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.letter_scales_flipAt">LetterFlip.letter_scales_flipAt</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+(r : ℝ)
+⊢ YangMills.HorizonFlip.flipAt (YangMills.LetterFlip.flipFraction G β) r - YangMills.HorizonFlip.mass =
+  YangMills.LatticeLetter.letter G β * (r - YangMills.HorizonFlip.mass)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.flipFraction_anti">LetterFlip.flipFraction_anti</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(h0 : 0 ≤ β₁)
+(h : β₁ ≤ β₂)
+⊢ YangMills.LetterFlip.flipFraction G β₂ ≤ YangMills.LetterFlip.flipFraction G β₁</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.abs_letter_lt_one_iff">LetterFlip.abs_letter_lt_one_iff</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+⊢ |YangMills.LatticeLetter.letter G β| &lt; 1 ↔
+  0 &lt; YangMills.LetterFlip.flipFraction G β ∧ YangMills.LetterFlip.flipFraction G β &lt; 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.plaquette_decay_flip_fraction">LetterFlip.plaquette_decay_flip_fraction</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(hn : 1 &lt; ↑n)
+(f : YM.Slice.SmallFace a n)
+(t : ℕ)
+(X : YM.Slice.Leaf G a n)
+⊢ (YangMills.PlaquetteDecay.kinStep G a β)^[t] (YangMills.PlaquetteDecay.plaq G a f) X =
+  (YangMills.PlaquetteDecay.kinStep G a β)^[t] (fun x =&gt; 1) X *
+      ↑(1 - 2 * YangMills.LetterFlip.flipFraction G β) ^ (4 * t) *
+    YangMills.PlaquetteDecay.plaq G a f X</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.flip_fraction_real_angle">LetterFlip.flip_fraction_real_angle</a> <span class="badge b-sealed">proved</span><pre class="cc">(θ : ℝ)
+⊢ (1 - Real.cos θ) / 2 = Real.sin (θ / 2) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.letter_imaginary_angle">LetterFlip.letter_imaginary_angle</a> <span class="badge b-sealed">proved</span><pre class="cc">(hℓ : 0 &lt; ℓ)
+(t : ℕ)
+⊢ ℓ ^ (4 * t) = Real.exp (-(4 * ↑t) * -Real.log ℓ)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.heat_eq_evenPart_mul_kin">LetterFlip.heat_eq_evenPart_mul_kin</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(β : ℝ)
+(X : YM.Slice.Leaf G a n)
+(Y : YM.Slice.Leaf G a n)
+⊢ YM.Slice.heat a β X Y =
+  ↑(YM.Slice.evenPart a β X) * YangMills.PlaquetteLetter.kin G a β X Y * ↑(YM.Slice.evenPart a β Y)</pre></div></div>
+<div class="card lean"><h4>Lean: YMGap/LetterCoupling.lean (the coupling of the flip; the condition of plaquette_decay_flip removed)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.letter_mono">LetterCoupling.letter_mono</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(h0 : 0 ≤ β₁)
+(h : β₁ ≤ β₂)
+⊢ YangMills.LatticeLetter.letter G β₁ ≤ YangMills.LatticeLetter.letter G β₂</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.exists_letter_ge">LetterCoupling.exists_letter_ge</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(ht : t &lt; 1)
+⊢ ∃ β, 0 ≤ β ∧ t ≤ YangMills.LatticeLetter.letter G β</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.letter_zero_su">LetterCoupling.letter_zero_su</a> <span class="badge b-sealed">proved</span><pre class="cc">(n : ℕ)
+(hn : 1 ≤ n)
+⊢ YangMills.LatticeLetter.letter (YangMills.SpecialUnitary.suGauge n) 0 = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.letter_zero_unitary">LetterCoupling.letter_zero_unitary</a> <span class="badge b-sealed">proved</span><pre class="cc">(n : ℕ)
+⊢ YangMills.LatticeLetter.letter (YangMills.UnitaryCommutant.unitaryGauge n) 0 = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.exists_letter_eq">LetterCoupling.exists_letter_eq</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(h0 : YangMills.LatticeLetter.letter G 0 ≤ t)
+(ht : t &lt; 1)
+⊢ ∃ β, 0 ≤ β ∧ YangMills.LatticeLetter.letter G β = t</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.exists_letter_pow_four_eq_inv">LetterCoupling.exists_letter_pow_four_eq_inv</a> <span class="badge b-sealed">proved</span><div class="say">If <code>letter 0 = 0</code>, for every <code>q &gt; 1</code> some <code>β_q ≥ 0</code> has <code>letter β_q ^ 4 = 1/q</code>.</div><pre class="cc">(G : YM.Gauge)
+(h0 : YangMills.LatticeLetter.letter G 0 = 0)
+(hq : 1 &lt; q)
+⊢ ∃ β, 0 ≤ β ∧ YangMills.LatticeLetter.letter G β ^ 4 = q⁻¹</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.plaquette_decay_flip_su">LetterCoupling.plaquette_decay_flip_su</a> <span class="badge b-sealed">proved</span><pre class="cc">(d : ℕ)
+(hd : 1 ≤ d)
+(hq : 1 &lt; q)
+⊢ ∃ β,
+  0 ≤ β ∧
+    ∀ {n : YM.Lattice.Side} (a : YM.Axis),
+      1 &lt; ↑n →
+        ∀ (f : YM.Slice.SmallFace a n) (t : ℕ) (X : YM.Slice.Leaf (YangMills.SpecialUnitary.suGauge d) a n),
+          (YangMills.PlaquetteDecay.kinStep (YangMills.SpecialUnitary.suGauge d) a β)^[t]
+              (YangMills.PlaquetteDecay.plaq (YangMills.SpecialUnitary.suGauge d) a f) X =
+            (YangMills.PlaquetteDecay.kinStep (YangMills.SpecialUnitary.suGauge d) a β)^[t] (fun x =&gt; 1) X * ↑q⁻¹ ^ t *
+              YangMills.PlaquetteDecay.plaq (YangMills.SpecialUnitary.suGauge d) a f X</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.plaquette_decay_flip_unitary">LetterCoupling.plaquette_decay_flip_unitary</a> <span class="badge b-sealed">proved</span><pre class="cc">(d : ℕ)
+(hq : 1 &lt; q)
+⊢ ∃ β,
+  0 ≤ β ∧
+    ∀ {n : YM.Lattice.Side} (a : YM.Axis),
+      1 &lt; ↑n →
+        ∀ (f : YM.Slice.SmallFace a n) (t : ℕ) (X : YM.Slice.Leaf (YangMills.UnitaryCommutant.unitaryGauge d) a n),
+          (YangMills.PlaquetteDecay.kinStep (YangMills.UnitaryCommutant.unitaryGauge d) a β)^[t]
+              (YangMills.PlaquetteDecay.plaq (YangMills.UnitaryCommutant.unitaryGauge d) a f) X =
+            (YangMills.PlaquetteDecay.kinStep (YangMills.UnitaryCommutant.unitaryGauge d) a β)^[t] (fun x =&gt; 1) X *
+                ↑q⁻¹ ^ t *
+              YangMills.PlaquetteDecay.plaq (YangMills.UnitaryCommutant.unitaryGauge d) a f X</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.plaqLoss_succ">LetterCoupling.plaqLoss_succ</a> <span class="badge b-sealed">proved</span><pre class="cc">(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(a : YM.Axis)
+(hn : 1 &lt; ↑n)
+(f : YM.Slice.SmallFace a n)
+(X : YM.Slice.Leaf G a n)
+(k : ℕ)
+⊢ YangMills.LetterCoupling.plaqLoss a β f X (k + 1) =
+  YangMills.LatticeLetter.letter G β ^ 4 * YangMills.LetterCoupling.plaqLoss a β f X k</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterCoupling.plaqLoss_su">LetterCoupling.plaqLoss_su</a> <span class="badge b-sealed">proved</span><div class="say">For <code>SU(d)</code>, <code>d ≥ 2</code>, and every <code>q &gt; 1</code>: a coupling at which the loss of the plaquette word contracts by exactly <code>1/q</code> at every step.</div><pre class="cc">(d : ℕ)
+(hd : 1 ≤ d)
+(hq : 1 &lt; q)
+⊢ ∃ β,
+  0 ≤ β ∧
+    ∀ {n : YM.Lattice.Side} (a : YM.Axis),
+      1 &lt; ↑n →
+        ∀ (f : YM.Slice.SmallFace a n) (X : YM.Slice.Leaf (YangMills.SpecialUnitary.suGauge d) a n) (k : ℕ),
+          YangMills.LetterCoupling.plaqLoss a β f X (k + 1) = q⁻¹ * YangMills.LetterCoupling.plaqLoss a β f X k</pre></div></div>
+<div class="card lean"><h4>Lean: YMGap/RepLetter.lean (every irreducible representation) and KineticSlice.lean (the Doeblin constant)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.RepLetter.repMatrix_eq">RepLetter.repMatrix_eq</a> <span class="badge b-sealed">proved</span><pre class="cc">(R : YangMills.RepLetter.Rep G d)
+(hd : d ≠ 0)
+(hirr : YangMills.RepLetter.Irreducible R)
+(β : ℝ)
+⊢ YangMills.RepLetter.repMatrix R β = YangMills.RepLetter.numC R β • 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.RepLetter.kinetic_rep_entry">RepLetter.kinetic_rep_entry</a> <span class="badge b-sealed">proved</span><pre class="cc">(R : YangMills.RepLetter.Rep G d)
+(hd : d ≠ 0)
+(hirr : YangMills.RepLetter.Irreducible R)
+(β : ℝ)
+(h : G.El)
+(i : Fin d)
+(j : Fin d)
+⊢ ∫ (g : G.El), ↑(YangMills.LatticeLetter.linkWeight G β (h * g⁻¹)) * R.mat g i j ∂G.probHaar =
+  YangMills.RepLetter.numC R β * R.mat h i j</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.RepLetter.numC_defining">RepLetter.numC_defining</a> <span class="badge b-sealed">proved</span><pre class="cc">(hβ : 0 ≤ β)
+⊢ YangMills.RepLetter.numC YangMills.RepLetter.defining β =
+  ↑(YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.RepLetter.kinetic_rep_monomial">RepLetter.kinetic_rep_monomial</a> <span class="badge b-sealed">proved</span><pre class="cc">(β : ℝ)
+(S : Finset ι)
+(dim : ι → ℕ)
+(hdim : ∀ (p : ι), dim p ≠ 0)
+(R : (p : ι) → YangMills.RepLetter.Rep G (dim p))
+(hirr : ∀ (p : ι), YangMills.RepLetter.Irreducible (R p))
+(i : (p : ι) → Fin (dim p))
+(j : (p : ι) → Fin (dim p))
+(h : ι → G.El)
+⊢ (∫ (Y : ι → G.El),
+    (∏ p, ↑(YangMills.LatticeLetter.linkWeight G β (h p * (Y p)⁻¹))) *
+      ∏ p ∈ S, (R p).mat (Y p) (i p) (j p) ∂MeasureTheory.Measure.pi fun x =&gt; G.probHaar) =
+  (↑(YangMills.LatticeLetter.linkZ G β) ^ (Fintype.card ι - S.card) * ∏ p ∈ S, YangMills.RepLetter.numC (R p) β) *
+    ∏ p ∈ S, (R p).mat (h p) (i p) (j p)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.RepLetter.abs_num_le_doeblin">RepLetter.abs_num_le_doeblin</a> <span class="badge b-sealed">proved</span><div class="say">Every nontrivial irreducible numerator is at most <code>linkZ − e^{−2β}</code>: the Doeblin constant <code>1 − e^{−2β}/linkZ</code> bounds every letter.</div><pre class="cc">(R : YangMills.RepLetter.Rep G d)
+(hd : d ≠ 0)
+(hirr : YangMills.RepLetter.Irreducible R)
+(hne : R.mat h₀ ≠ 1)
+(hβ : 0 ≤ β)
+⊢ |YangMills.RepLetter.num R β| ≤ YangMills.LatticeLetter.linkZ G β - Real.exp (-(2 * β))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.KineticSlice.kineticContraction">KineticSlice.kineticContraction</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+⊢ YangMills.LetterFlip.KineticContraction G a β (1 - Real.exp (-(2 * β)) / YangMills.LatticeLetter.linkZ G β)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.KineticSlice.heat_form_le">KineticSlice.heat_form_le</a> <span class="badge b-sealed">proved</span><div class="say">The letter bound on the submission’s kernel with no hypothesis left, in units of the kinetic vacuum; not a ratio to the first eigenvalue.</div><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+(f : YM.Slice.Leaf G a n → ℝ)
+(hf : Continuous f)
+(h0 : ∫ (X : YM.Slice.Tile a n → G.El), YM.Slice.evenPart a β X * f X ∂YM.Slice.trans n G a = 0)
+⊢ (∫ (X : YM.Slice.Tile a n → G.El),
+      ∫ (Y : YM.Slice.Tile a n → G.El),
+        ↑(f X) * YM.Slice.heat a β X Y * ↑(f Y) ∂YM.Slice.trans n G a ∂YM.Slice.trans n G a).re ≤
+  YangMills.LatticeLetter.linkZ G β ^ Fintype.card (YM.Slice.Tile a n) *
+      (1 - Real.exp (-(2 * β)) / YangMills.LatticeLetter.linkZ G β) *
+    ∫ (X : YM.Slice.Tile a n → G.El), (YM.Slice.evenPart a β X * f X) ^ 2 ∂YM.Slice.trans n G a</pre></div></div>
+</section>
+
+<section id="bessel">
+<h2>3 · Bessel coefficients and the half-step in spin</h2>
+<p class="lede">In the expansion <span class="mono">e^{(x/2)(z + 1/z)} = Σ Iₙ(x) zⁿ</span> the coefficient is the
+modified Bessel function, defined in the file by its series. Term by term <span class="mono">I_{n+1}</span> is
+<span class="mono">Iₙ</span> times <span class="mono">(x/2)/(k + n + 1)</span>, so going up one half-step in spin
+multiplies by at most <span class="mono">x/(2(n + 1))</span>. At the first half-step of SU(2), for
+<span class="mono">0 ≤ x ≤ 2√3</span>, the ratio <span class="mono">I₂/I₁</span> is within the Hecke factor at
+<span class="mono">q = 3</span>, <span class="mono">√3/2</span>.</p>
+<div class="card"><h4 style="margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">The series (definitions, as written in <code>YMGap/WilsonBessel.lean</code>; a definition has no status)</h4><pre class="cc">/-- The `k`-th term of the series of `I_n(x)`. -/
+noncomputable def term (n : ℕ) (x : ℝ) (k : ℕ) : ℝ := (x / 2) ^ (2 * k + n) / ((k ! : ℝ) * ((k + n)! : ℝ))
+
+/-- The modified Bessel function `I_n(x) = Σ_k (x/2)^{2k+n}/(k!(k+n)!)`. -/
+noncomputable def besselI (n : ℕ) (x : ℝ) : ℝ := ∑&#x27; k, term n x k</pre></div>
+<div class="controls"><div class="ctl"><label><span class="mono">x</span> = <b id="xv"></b></label><input type="range" id="x" min="0" max="14" step="0.02" value="2"></div></div>
+<div class="stats" id="st3"></div>
+<div class="chart"><h4>The ratios I_{n+1}(x)/Iₙ(x), n = 0 … 5, and the bound x/(2(n + 1))</h4><div class="cap">Solid:
+the ratio, the series summed in the browser. Dashed, same colour: the bound of <code>besselI_succ_le</code>. Horizontal:
+the Hecke factor √3/2; vertical: x = 2√3, the end of the range of <code>besselI_two_le_hecke</code>.</div><div id="c3"></div>
+<div class="legend" id="lg3"></div></div>
+<div class="card lean"><h4>Lean: YMGap/WilsonBessel.lean</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonBessel.term_succ">WilsonBessel.term_succ</a> <span class="badge b-sealed">proved</span><pre class="cc">(n : ℕ)
+(x : ℝ)
+(k : ℕ)
+⊢ YangMills.WilsonBessel.term (n + 1) x k = YangMills.WilsonBessel.term n x k * (x / 2 / (↑k + ↑n + 1))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonBessel.besselI_succ_le">WilsonBessel.besselI_succ_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(n : ℕ)
+(hx : 0 ≤ x)
+⊢ YangMills.WilsonBessel.besselI (n + 1) x ≤ x / (2 * (↑n + 1)) * YangMills.WilsonBessel.besselI n x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonBessel.besselI_pos">WilsonBessel.besselI_pos</a> <span class="badge b-sealed">proved</span><pre class="cc">(n : ℕ)
+(hx : 0 &lt; x)
+⊢ 0 &lt; YangMills.WilsonBessel.besselI n x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonBessel.besselI_le">WilsonBessel.besselI_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(n : ℕ)
+(hx : 0 ≤ x)
+⊢ YangMills.WilsonBessel.besselI n x ≤ (x / 2) ^ n / ↑n.factorial * YangMills.WilsonBessel.besselI 0 x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonBessel.besselI_two_le_hecke">WilsonBessel.besselI_two_le_hecke</a> <span class="badge b-sealed">proved</span><pre class="cc">(hx0 : 0 ≤ x)
+(hx : x ≤ 2 * √3)
+⊢ YangMills.WilsonBessel.besselI 2 x ≤ √3 / 2 * YangMills.WilsonBessel.besselI 1 x</pre></div></div>
+<details class="wr" open><summary><code>YMGap/WilsonBessel.lean</code>: What this is and is not</summary><p class="li"><span class="mk">•</span> Both sides are the regime of large order against the argument: <code>x &lt; 2(n + 1)</code> here, <code>Re ν</code> large there. At large coupling <code>I_{n+1}(x)/I_n(x)</code> tends to one, and the bound says nothing; the rh-lean chain does not change that.</p><p class="li"><span class="mk">•</span> It is a statement about one link. The transfer operator of the four-dimensional theory also has the plaquette term between links, and nothing here bounds it.</p><p class="li"><span class="mk">•</span> The identification of <code>besselI</code> with the coefficients of the Wilson weight is not proved in Lean.</p></details>
+</section>
+
+<section id="cluster">
+<h2>4 · Strong coupling: the cluster recursion is a tree</h2>
+<p class="lede">The Wilson weight is a product over plaquettes. Dividing each factor by its minimum gives an activity in
+<span class="mono">[1, e^{2|β|}]</span>, and in two copies a weight in <span class="mono">[1, e^{4|β|}]</span>. The
+cluster induction removes one plaquette touching the observable at a time: the term <span class="mono">dw − 1 ≤
+e^{4|β|} − 1</span> enlarges the set by four links and brings it at most one step closer. Through a link pass at most 6
+plaquettes; at most 21 share a link with a given plaquette. The recursion closes with weight per lattice step
+<span class="mono">63 (e^{4|β|} − 1)</span>, <span class="mono">63 = 3 · 21</span>: plaquette activity times the
+branching of the plaquette adjacency, the recursion of a tree. Where the weight is below one, connected correlations in
+the time direction decay exponentially at a rate that does not depend on the size of the lattice, and the infinite-volume
+limit exists. At and below the coupling where the weight is the golden weight <span class="mono">φ⁻²</span>, the
+transfer operator of the limit has norm at most <span class="mono">φ⁻²</span> in every channel.</p>
+<div class="grid2">
+<div class="chart"><h4>The plaquettes of ℤ⁴ that share a link with one plaquette</h4><div class="cap">The plaquette at
+the origin in the plane (0, 1) (dark) and every plaquette of ℤ⁴ with a link in common, found in the browser from the four
+links of a plaquette as Lean lists them (<code>plaqLinks</code>). Drawn by a projection of ℤ⁴ to the page, so planes
+overlap: a schematic of the count <span class="mono">21 = 1 + 4 · 5</span>. Hover a plaquette for its plane.</div><div id="c4a"></div></div>
+<div class="chart"><h4>The weight per lattice step, 63 (e^{4β} − 1)</h4><div class="cap">Shaded: where it is below one
+and the bounds decay. Marked: the coupling where it is one, and <code>goldenCoupling</code>, where it is φ⁻², each
+computed in the browser from the formula.</div><div id="c4b"></div></div>
+</div>
+<div class="controls"><div class="ctl"><label><span class="mono">β</span> = <b id="b4v"></b></label><input type="range" id="b4" min="0" max="0.0045" step="0.00001" value="0.001"></div></div>
+<div class="stats" id="st4"></div>
+<div class="chart"><h4>The decay rate of the bound, −log(63 (e^{4β} − 1)) per lattice step</h4><div class="cap">The rate
+in <code>time_clustering</code>'s bound, <span class="mono">(63δ)ᵐ</span>. At <code>goldenCoupling</code> it is
+2 log φ, twice the regulator of ℚ(√5) (<code>golden_plaquette_gap_regulator</code>).</div><div id="c4c"></div></div>
+<div class="card lean"><h4>Lean: PlaquetteCount, ClusterBound, Clustering, TimeClustering</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.card_through_le">card_through_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(e : YangMills.Site l × YangMills.Axis)
+⊢ {q | e ∈ YangMills.plaqLinks q}.card ≤ 6</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.card_meeting_le">card_meeting_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : YangMills.Site l × YangMills.Directions)
+⊢ {q | ∃ e ∈ YangMills.plaqLinks q, e ∈ YangMills.plaqLinks p}.card ≤ 21</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.card_touch_univ_le">card_touch_univ_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(X : Finset (YangMills.Site l × YangMills.Axis))
+⊢ (YangMills.touch Finset.univ X).card ≤ 6 * X.card</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.cluster_bound">cluster_bound</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(d : YangMills.Site l × YangMills.Axis → ℕ)
+(hd : ∀ (p : YangMills.Site l × YangMills.Directions),
+  ∀ e ∈ YangMills.plaqLinks p, ∀ e&#x27; ∈ YangMills.plaqLinks p, d e ≤ d e&#x27; + 1)
+(κ : ℕ)
+(hκ : ∀ (p : YangMills.Site l × YangMills.Directions), {q | ∃ e ∈ YangMills.plaqLinks q, e ∈ YangMills.plaqLinks p}.card ≤ κ)
+(θ : ℝ)
+(lam : ℝ)
+(hθ : 1 ≤ θ)
+(hlam : 0 ≤ lam)
+(hrec : lam + (Real.exp (4 * |β|) - 1) * θ ^ κ ≤ lam * θ)
+(ℬ : YangMills.Doubled g l → ℂ)
+(hℬm : Measurable ℬ)
+(b : ℝ)
+(hℬb : ∀ (z : YangMills.Doubled g l), ‖ℬ z‖ ≤ b)
+(hℬdep : YangMills.DependsOn₂ {e | d e = 0} ℬ)
+(Q : Finset (YangMills.Site l × YangMills.Directions))
+(X : Finset (YangMills.Site l × YangMills.Axis))
+(m : ℕ)
+(𝒜 : YangMills.Doubled g l → ℂ)
+(α : ℝ)
+(_ : Measurable 𝒜)
+(_ : ∀ (z : YangMills.Doubled g l), ‖𝒜 z‖ ≤ α)
+(_ : YangMills.DependsOn₂ (↑X) 𝒜)
+(_ : ∀ (z : YangMills.Doubled g l), 𝒜 (Prod.swap z) = -𝒜 z)
+(_ : ∀ e ∈ X, m ≤ d e)
+⊢ ‖∫ (z : YangMills.Doubled g l), 𝒜 z * ℬ z * ↑(YangMills.clusterWeight β Q z) ∂YangMills.doubledPrior g l haar‖ ≤
+  α * b * YangMills.clusterNorm β haar Q * lam ^ m * θ ^ (YangMills.touch Q X).card</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.covariance_bound">covariance_bound</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(d : YangMills.Site l × YangMills.Axis → ℕ)
+(hd : ∀ (p : YangMills.Site l × YangMills.Directions),
+  ∀ e ∈ YangMills.plaqLinks p, ∀ e&#x27; ∈ YangMills.plaqLinks p, d e ≤ d e&#x27; + 1)
+(κ : ℕ)
+(hκ : ∀ (p : YangMills.Site l × YangMills.Directions), {q | ∃ e ∈ YangMills.plaqLinks q, e ∈ YangMills.plaqLinks p}.card ≤ κ)
+(θ : ℝ)
+(lam : ℝ)
+(hθ : 1 ≤ θ)
+(hlam : 0 ≤ lam)
+(hrec : lam + (Real.exp (4 * |β|) - 1) * θ ^ κ ≤ lam * θ)
+(X : Finset (YangMills.Site l × YangMills.Axis))
+(m : ℕ)
+(hX : ∀ e ∈ X, m ≤ d e)
+(A : YangMills.Configuration g l → ℂ)
+(B : YangMills.Configuration g l → ℂ)
+(hA : Measurable A)
+(hB : Measurable B)
+(cA : ℝ)
+(cB : ℝ)
+(hAb : ∀ (U : YangMills.Configuration g l), ‖A U‖ ≤ cA)
+(hBb : ∀ (U : YangMills.Configuration g l), ‖B U‖ ≤ cB)
+(hAdep : ∀ (U V : YangMills.Configuration g l), (∀ e ∈ X, U e = V e) → A U = A V)
+(hBdep : ∀ (U V : YangMills.Configuration g l), (∀ (e : YangMills.Site l × YangMills.Axis), d e = 0 → U e = V e) → B U = B V)
+⊢ ‖∫ (U : YangMills.Configuration g l), A U * B U ∂YangMills.wilsonLaw g l β haar -
+      (∫ (U : YangMills.Configuration g l), A U ∂YangMills.wilsonLaw g l β haar) *
+        ∫ (U : YangMills.Configuration g l), B U ∂YangMills.wilsonLaw g l β haar‖ ≤
+  2 * cA * cB * lam ^ m * θ ^ (YangMills.touch Finset.univ X).card</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.time_clustering">time_clustering</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(X : Finset (YangMills.Site l × YangMills.Axis))
+(m : ℕ)
+(hX : ∀ e ∈ X, m ≤ YangMills.timeDist e)
+(A : YangMills.Configuration g l → ℂ)
+(B : YangMills.Configuration g l → ℂ)
+(hA : Measurable A)
+(hB : Measurable B)
+(cA : ℝ)
+(cB : ℝ)
+(hAb : ∀ (U : YangMills.Configuration g l), ‖A U‖ ≤ cA)
+(hBb : ∀ (U : YangMills.Configuration g l), ‖B U‖ ≤ cB)
+(hAdep : ∀ (U V : YangMills.Configuration g l), (∀ e ∈ X, U e = V e) → A U = A V)
+(hBdep : ∀ (U V : YangMills.Configuration g l),
+  (∀ (e : YangMills.Site l × YangMills.Axis), YangMills.timeVal e.1 = 0 → U e = V e) → B U = B V)
+⊢ ‖∫ (U : YangMills.Configuration g l), A U * B U ∂YangMills.wilsonLaw g l β haar -
+      (∫ (U : YangMills.Configuration g l), A U ∂YangMills.wilsonLaw g l β haar) *
+        ∫ (U : YangMills.Configuration g l), B U ∂YangMills.wilsonLaw g l β haar‖ ≤
+  2 * cA * cB * (63 * (Real.exp (4 * |β|) - 1)) ^ m * (1 + 1 / 21) ^ (6 * X.card)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.timeCorrelator_connected_bound">timeCorrelator_connected_bound</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(X₀ : Finset (YangMills.Site l × YangMills.Axis))
+(hX₀ : ∀ e ∈ X₀, YangMills.timeVal e.1 = 0 ∧ e.2 ≠ YangMills.timeAxis)
+(F : YangMills.Configuration g l → ℂ)
+(hF : Measurable F)
+(C : ℝ)
+(hC : ∀ (U : YangMills.Configuration g l), ‖F U‖ ≤ C)
+(hdep : ∀ (U V : YangMills.Configuration g l), (∀ e ∈ X₀, U e = V e) → F U = F V)
+(n : ℕ)
+(hn : n &lt; ↑l)
+⊢ ‖YangMills.timeCorrelator β haar F n -
+      (∫ (U : YangMills.Configuration g l), F U ∂YangMills.wilsonLaw g l β haar) *
+        (starRingEnd ℂ) (∫ (U : YangMills.Configuration g l), F U ∂YangMills.wilsonLaw g l β haar)‖ ≤
+  2 * C * C * (63 * (Real.exp (4 * |β|) - 1)) ^ min n (↑l - n) * (1 + 1 / 21) ^ (6 * X₀.card)</pre></div></div>
+<div class="card lean"><h4>Lean: PlaquetteActivity and PlaquetteWeightClustering (any plaquette weight)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaqActivity.time_clustering">PlaqActivity.time_clustering</a> <span class="badge b-sealed">proved</span><pre class="cc">(K : YangMills.PlaqActivity g l)
+(haar : MeasureTheory.Measure ↥g.image)
+(X : Finset (YangMills.Site l × YangMills.Axis))
+(m : ℕ)
+(hX : ∀ e ∈ X, m ≤ YangMills.timeDist e)
+(A : YangMills.Configuration g l → ℂ)
+(B : YangMills.Configuration g l → ℂ)
+(hA : Measurable A)
+(hB : Measurable B)
+(cA : ℝ)
+(cB : ℝ)
+(hAb : ∀ (U : YangMills.Configuration g l), ‖A U‖ ≤ cA)
+(hBb : ∀ (U : YangMills.Configuration g l), ‖B U‖ ≤ cB)
+(hAdep : ∀ (U V : YangMills.Configuration g l), (∀ e ∈ X, U e = V e) → A U = A V)
+(hBdep : ∀ (U V : YangMills.Configuration g l),
+  (∀ (e : YangMills.Site l × YangMills.Axis), YangMills.timeVal e.1 = 0 → U e = V e) → B U = B V)
+⊢ ‖∫ (U : YangMills.Configuration g l), A U * B U ∂K.law haar -
+      (∫ (U : YangMills.Configuration g l), A U ∂K.law haar) * ∫ (U : YangMills.Configuration g l), B U ∂K.law haar‖ ≤
+  2 * cA * cB * (63 * (K.bound ^ 2 - 1)) ^ m * (1 + 1 / 21) ^ (6 * X.card)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteWeight.time_clustering">PlaquetteWeight.time_clustering</a> <span class="badge b-sealed">proved</span><div class="say">For any plaquette weight with <code>0 &lt; lower ≤ w ≤ upper</code>, weight per step <code>63((upper/lower)² − 1)</code>: it decays when <code>upper/lower &lt; √(64/63)</code>.</div><pre class="cc">(W : YangMills.PlaquetteWeight g)
+(haar : MeasureTheory.Measure ↥g.image)
+(X : Finset (YangMills.Site l × YangMills.Axis))
+(m : ℕ)
+(hX : ∀ e ∈ X, m ≤ YangMills.timeDist e)
+(A : YangMills.Configuration g l → ℂ)
+(B : YangMills.Configuration g l → ℂ)
+(hA : Measurable A)
+(hB : Measurable B)
+(cA : ℝ)
+(cB : ℝ)
+(hAb : ∀ (U : YangMills.Configuration g l), ‖A U‖ ≤ cA)
+(hBb : ∀ (U : YangMills.Configuration g l), ‖B U‖ ≤ cB)
+(hAdep : ∀ (U V : YangMills.Configuration g l), (∀ e ∈ X, U e = V e) → A U = A V)
+(hBdep : ∀ (U V : YangMills.Configuration g l),
+  (∀ (e : YangMills.Site l × YangMills.Axis), YangMills.timeVal e.1 = 0 → U e = V e) → B U = B V)
+⊢ ‖∫ (U : YangMills.Configuration g l), A U * B U ∂YangMills.plaquetteLaw g l W haar -
+      (∫ (U : YangMills.Configuration g l), A U ∂YangMills.plaquetteLaw g l W haar) *
+        ∫ (U : YangMills.Configuration g l), B U ∂YangMills.plaquetteLaw g l W haar‖ ≤
+  2 * cA * cB * (63 * ((W.upper / W.lower) ^ 2 - 1)) ^ m * (1 + 1 / 21) ^ (6 * X.card)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.time_clustering_of_activity">time_clustering_of_activity</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(X : Finset (YangMills.Site l × YangMills.Axis))
+(m : ℕ)
+(hX : ∀ e ∈ X, m ≤ YangMills.timeDist e)
+(A : YangMills.Configuration g l → ℂ)
+(B : YangMills.Configuration g l → ℂ)
+(hA : Measurable A)
+(hB : Measurable B)
+(cA : ℝ)
+(cB : ℝ)
+(hAb : ∀ (U : YangMills.Configuration g l), ‖A U‖ ≤ cA)
+(hBb : ∀ (U : YangMills.Configuration g l), ‖B U‖ ≤ cB)
+(hAdep : ∀ (U V : YangMills.Configuration g l), (∀ e ∈ X, U e = V e) → A U = A V)
+(hBdep : ∀ (U V : YangMills.Configuration g l),
+  (∀ (e : YangMills.Site l × YangMills.Axis), YangMills.timeVal e.1 = 0 → U e = V e) → B U = B V)
+⊢ ‖∫ (U : YangMills.Configuration g l), A U * B U ∂YangMills.wilsonLaw g l β haar -
+      (∫ (U : YangMills.Configuration g l), A U ∂YangMills.wilsonLaw g l β haar) *
+        ∫ (U : YangMills.Configuration g l), B U ∂YangMills.wilsonLaw g l β haar‖ ≤
+  2 * cA * cB * (63 * (Real.exp (4 * |β|) - 1)) ^ m * (1 + 1 / 21) ^ (6 * X.card)</pre></div></div>
+<div class="card"><h4 style="margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">The weight and the golden coupling (definitions, as written in <code>YMGap/PlaquetteTree.lean</code>; a definition has no status)</h4><pre class="cc">/-- The weight per step of the Wilson plaquette action in the clustering bound of `TimeClustering.lean`:
+`63 (e^{4|β|} − 1)`, the plaquette activity times three times the number of plaquettes meeting a plaquette. -/
+def plaquetteWeight (β : ℝ) : ℝ := 63 * (Real.exp (4 * |β|) - 1)
+
+/-- The coupling at which the plaquette weight per step is the golden weight: `63 (e^{4β} − 1) = φ⁻²`. -/
+def goldenCoupling : ℝ := Real.log (1 + goldenWeight / 63) / 4</pre></div>
+<div class="card lean"><h4>Lean: PlaquetteTree, GoldenTree, InfiniteVolume, LimitGap</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.time_clustering_tree">time_clustering_tree</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(c : Fin q)
+(X : Finset (YangMills.Site l × YangMills.Axis))
+(m : ℕ)
+(hX : ∀ e ∈ X, m ≤ YangMills.timeDist e)
+(A : YangMills.Configuration g l → ℂ)
+(B : YangMills.Configuration g l → ℂ)
+(hA : Measurable A)
+(hB : Measurable B)
+(cA : ℝ)
+(cB : ℝ)
+(hAb : ∀ (U : YangMills.Configuration g l), ‖A U‖ ≤ cA)
+(hBb : ∀ (U : YangMills.Configuration g l), ‖B U‖ ≤ cB)
+(hAdep : ∀ (U V : YangMills.Configuration g l), (∀ e ∈ X, U e = V e) → A U = A V)
+(hBdep : ∀ (U V : YangMills.Configuration g l),
+  (∀ (e : YangMills.Site l × YangMills.Axis), YangMills.timeVal e.1 = 0 → U e = V e) → B U = B V)
+⊢ ‖∫ (U : YangMills.Configuration g l), A U * B U ∂YangMills.wilsonLaw g l β haar -
+      (∫ (U : YangMills.Configuration g l), A U ∂YangMills.wilsonLaw g l β haar) *
+        ∫ (U : YangMills.Configuration g l), B U ∂YangMills.wilsonLaw g l β haar‖ ≤
+  2 * cA * cB * (1 + 1 / 21) ^ (6 * X.card) *
+    YangMills.GoldenTree.kernel 1 (YangMills.plaquetteWeight β) (YangMills.GoldenTree.future [])
+      (YangMills.GoldenTree.future ((YangMills.GoldenTree.shift c)^[m] []))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.time_clustering_golden">time_clustering_golden</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(hβ : |β| ≤ YangMills.goldenCoupling)
+(X : Finset (YangMills.Site l × YangMills.Axis))
+(m : ℕ)
+(hX : ∀ e ∈ X, m ≤ YangMills.timeDist e)
+(A : YangMills.Configuration g l → ℂ)
+(B : YangMills.Configuration g l → ℂ)
+(hA : Measurable A)
+(hB : Measurable B)
+(cA : ℝ)
+(cB : ℝ)
+(hAb : ∀ (U : YangMills.Configuration g l), ‖A U‖ ≤ cA)
+(hBb : ∀ (U : YangMills.Configuration g l), ‖B U‖ ≤ cB)
+(hAdep : ∀ (U V : YangMills.Configuration g l), (∀ e ∈ X, U e = V e) → A U = A V)
+(hBdep : ∀ (U V : YangMills.Configuration g l),
+  (∀ (e : YangMills.Site l × YangMills.Axis), YangMills.timeVal e.1 = 0 → U e = V e) → B U = B V)
+⊢ ‖∫ (U : YangMills.Configuration g l), A U * B U ∂YangMills.wilsonLaw g l β haar -
+      (∫ (U : YangMills.Configuration g l), A U ∂YangMills.wilsonLaw g l β haar) *
+        ∫ (U : YangMills.Configuration g l), B U ∂YangMills.wilsonLaw g l β haar‖ ≤
+  2 * cA * cB * (Real.goldenRatio ^ 2)⁻¹ ^ m * (1 + 1 / 21) ^ (6 * X.card)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.golden_plaquette_gap">golden_plaquette_gap</a> <span class="badge b-sealed">proved</span><div class="say">For <code>|β| ≤ goldenCoupling</code>: the connected time correlators of a box observable converge along the even sides, and are the moments of a self-adjoint <code>T</code> with <code>‖T‖ ≤ φ⁻²</code>.</div><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(hβ : |β| ≤ YangMills.goldenCoupling)
+(R₀ : ℕ)
+(a : (YangMills.BoxLink R₀ → ↥g.image) → ℂ)
+(ha : Measurable a)
+(c : ℝ)
+(hc : ∀ (V : YangMills.BoxLink R₀ → ↥g.image), ‖a V‖ ≤ c)
+⊢ ∃ cor H x x_1,
+  ∃ (x_2 : CompleteSpace H),
+    ∃ v T,
+      (∀ (t : ℕ),
+          Filter.Tendsto
+            (fun k =&gt;
+              YangMills.timeCorrelator β haar
+                (fun U =&gt;
+                  YangMills.placed (YangMills.evenSide k) R₀ 0 a U -
+                    YangMills.torusMean β haar R₀ a (YangMills.evenSide k))
+                t)
+            Filter.atTop (nhds (cor t))) ∧
+        IsSelfAdjoint T ∧
+          ‖T‖ ≤ (Real.goldenRatio ^ 2)⁻¹ ∧ ∀ (m n : ℕ), inner ℝ ((T ^ m) v) ((T ^ n) v) = (cor (m + n)).re</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.golden_plaquette_gap_regulator">golden_plaquette_gap_regulator</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ -Real.log (Real.goldenRatio ^ 2)⁻¹ = 2 * NumberField.Units.regulator RH.GoldenResidue.K</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.greens_function">GoldenTree.greens_function</a> <span class="badge b-sealed">proved</span><pre class="cc">(hu0 : 0 &lt; u)
+(hu1 : u &lt; 1)
+(x : YangMills.GoldenTree.Vertex q)
+(y : YangMills.GoldenTree.Vertex q)
+⊢ (u⁻¹ + ↑q * u) * YangMills.GoldenTree.kernel (u / (1 - u ^ 2)) u x y -
+    YangMills.GoldenTree.adj (fun z =&gt; YangMills.GoldenTree.kernel (u / (1 - u ^ 2)) u z y) x =
+  if x = y then 1 else 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.golden_gap">GoldenTree.golden_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ -Real.log YangMills.GoldenTree.goldenWeight = 2 * Real.log Real.goldenRatio</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.exists_infiniteVolume_limit">exists_infiniteVolume_limit</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(hβ : 63 * (Real.exp (4 * |β|) - 1) &lt; 1)
+(R₀ : ℕ)
+(a : (YangMills.BoxLink R₀ → ↥g.image) → ℂ)
+(ha : Measurable a)
+(c : ℝ)
+(hc : ∀ (V : YangMills.BoxLink R₀ → ↥g.image), ‖a V‖ ≤ c)
+⊢ ∃ ω, Filter.Tendsto (YangMills.torusMean β haar R₀ a) Filter.atTop (nhds ω)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.torusMean_sub_limit_le">torusMean_sub_limit_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(R₀ : ℕ)
+(a : (YangMills.BoxLink R₀ → ↥g.image) → ℂ)
+(ha : Measurable a)
+(c : ℝ)
+(hc : ∀ (V : YangMills.BoxLink R₀ → ↥g.image), ‖a V‖ ≤ c)
+(hω : Filter.Tendsto (YangMills.torusMean β haar R₀ a) Filter.atTop (nhds ω))
+(m : ℕ)
+(l : ℕ+)
+(hl : R₀ + 2 * m ≤ ↑l)
+⊢ ‖YangMills.torusMean β haar R₀ a l - ω‖ ≤
+  4 * c * (63 * (Real.exp (4 * |β|) - 1)) ^ (m - 1) * (1 + 1 / 21) ^ (6 * Fintype.card (YangMills.BoxLink R₀))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.limit_has_gap">limit_has_gap</a> <span class="badge b-sealed">proved</span><div class="say">For <code>63(e^{4|β|} − 1) &lt; 1</code>: the limit correlators satisfy the Hankel gap inequality with that number.</div><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(hβ : 63 * (Real.exp (4 * |β|) - 1) &lt; 1)
+(R₀ : ℕ)
+(a : (YangMills.BoxLink R₀ → ↥g.image) → ℂ)
+(ha : Measurable a)
+(c : ℝ)
+(hc : ∀ (V : YangMills.BoxLink R₀ → ↥g.image), ‖a V‖ ≤ c)
+⊢ ∃ cor,
+  (∀ (t : ℕ),
+      Filter.Tendsto
+        (fun k =&gt;
+          YangMills.timeCorrelator β haar
+            (fun U =&gt;
+              YangMills.placed (YangMills.evenSide k) R₀ 0 a U - YangMills.torusMean β haar R₀ a (YangMills.evenSide k))
+            t)
+        Filter.atTop (nhds (cor t))) ∧
+    ∀ (m : ℕ) (n : Fin m → ℕ) (x : Fin m → ℂ),
+      (∑ i, ∑ j, x i * (starRingEnd ℂ) (x j) * cor (n i + n j + 2)).re ≤
+        (63 * (Real.exp (4 * |β|) - 1)) ^ 2 * (∑ i, ∑ j, x i * (starRingEnd ℂ) (x j) * cor (n i + n j)).re</pre></div></div>
+<details class="wr" open><summary><code>YMGap/PlaquetteTree.lean</code>: What this is and is not</summary><p class="li"><span class="mk">•</span> It is a statement about the submission's own lattice measure with the plaquette action, at strong coupling.</p><p class="li"><span class="mk">•</span> The constant <code>63</code> uses the true plaquette counts of four dimensions, 6 and 21 (<code>PlaquetteCount.lean</code>), and the factor <code>3 ≥ e</code>. It is still an upper bound from a one-plaquette-at-a-time recursion, so <code>goldenCoupling ≈ 1.5 · 10⁻³</code> is below the coupling at which the true weight per step of the plaquette action equals <code>φ⁻²</code>. The theorems are upper bounds on the weight, not an identification of it.</p><p class="li"><span class="mk">•</span> The continuum sequence of the submission has <code>β → ∞</code>. Nothing here applies along it.</p></details>
+<h3>The distance to the reference level</h3>
+<p class="lede">The plan's sentence on the distance between the window of these theorems and the coupling at which
+the submission's renormalisation group starts, read from PLAN.md when this page was written:</p>
+<p class="quote">The strong-coupling theorems here need <code>|β| &lt; 0.0039</code>.</p>
+<p class="lede">and the paragraph it closes, as written:</p>
+<div class="card"><p class=""><b>On the reference coupling.</b> <code>reference_weak</code> (ours, for a family with <code>Makes</code>) proves <code>1 &lt; bar</code> and <code>(√bar)⁻¹ exp((log log bar)²) ≤ 1</code>, and nothing else; that inequality holds on two branches (about <code>1.8 ≤ bar ≤ 84</code> and <code>bar ≥ 8.9·10⁵</code>). For the families their theorem delivers, which carry <code>Spec.Calibrated</code>, their <code>Bar.threshold</code> asks the inequality at every <code>x ≥ bar</code>, which forces the upper branch: <code>bar ≥ 8.9·10⁵</code> (fact F3 of "The attack", read 2026-11-17; in Lean, <code>ReferenceCoupling.final_bar_gt</code>: <code>bar &gt; 6.5·10⁵</code> for every <code>Final</code>). The strong-coupling theorems here need <code>|β| &lt; 0.0039</code>.</p></div>
+<div class="chart"><h4>One logarithmic axis of β</h4><div class="cap">The window of the strong-coupling theorems and the
+golden coupling at the left; the reference coupling of every family their theorem delivers at the right (the two numbers
+of PLAN.md's text, and its sharp threshold); nothing proved in this folder covers the band between.</div><div id="c4d"></div></div>
+<div class="stats" id="st4d"></div>
+<div class="card lean"><h4>Lean: the reference coupling</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.ReferenceCoupling.final_bar_gt">ReferenceCoupling.final_bar_gt</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C f S)
+⊢ 650000 &lt; C.path.levels.clock.bar</pre></div></div>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>B4</td></tr><tr><th style="width:190px">Step</th><td><b>the input (<code>ReferenceGapAbove</code>; weaker than <code>ReferenceGap</code>, <code>referenceGapAbove_of_referenceGap</code>):</b> the gap of the reference-level theory at a coupling above <code>6.5·10⁵</code> (sharp threshold <code>896677.2</code>), more than <code>10⁸</code> times the window of the cluster bound, and without reflection positivity of the level law (F2). Two sources on record: Deligne on the part between classes (the fifteen classes at zero coupling are the first object to build) together with a contraction within a class (both proved for one holonomy per class with no spatial plaquette, <code>ClassHolonomy.lean</code>; for words of a gauge field on a lattice of each class, the square norm but not the loss, <code>WordHalfStep.lean</code>, with no spatial plaquette and no lattices entered); the letter in the vacuum's law (<code>r₀</code>)</td></tr><tr><th style="width:190px">State</th><td>open</td></tr></tbody></table></div>
+</section>
+
+<section id="cell">
+<h2>5 · A plaquette as a cell: quaternion, octonion, Fano</h2>
+<p class="lede">On the slice of the transfer kernel (time axis <span class="mono">a</span>) there are four axes, three of
+them transverse, and three pairs of transverse axes: the three orientations of a spatial plaquette. That three is the
+spin count <span class="mono">⌊7/2⌋</span> of the eight-dimensional cell of the thesis, and the axes are those three
+planes and one line. Two plaquettes glued along a link have seven links. On seven points the Fano plane is
+<span class="mono">fanoLine i = {i, i+1, i+3}</span> in <span class="mono">Fin 7</span>; with the shared link as the
+centre <span class="mono">0</span>, the three lines through it pair the links of one plaquette with those of the other
+(the mirror pairs), and of the two plaquettes' own triples exactly one is a line, for every choice. In the doubling
+<span class="mono">𝕆 = ℍ ⊕ ℍℓ</span> three points are on a line exactly when their indices add to zero.</p>
+<div class="open-note">In the file's words: "The counts are proved; the identification is Tom's proposal and is not a
+theorem here." That a plaquette is the eight-dimensional cell is the proposal; the counts are below.</div>
+<div class="card"><h4 style="margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">The Fano plane and the doubling (definitions, as written in <code>YMGap/PlaquetteCell.lean</code>; a definition has no status)</h4><pre class="cc">/-- The lines of the Fano plane on `Fin 7`. -/
+def fanoLine (i : Fin 7) : Finset (Fin 7) := {i, i + 1, i + 3}
+
+/-- The involution that exchanges the two other points of each line through `0`. -/
+def mirror : Fin 7 → Fin 7 := ![0, 3, 6, 1, 5, 4, 2]
+
+/-- One link from each of the three pairs `{1,3}`, `{2,6}`, `{4,5}`. -/
+def choice (x y z : Bool) : Finset (Fin 7) :=
+  {if x then 1 else 3, if y then 2 else 6, if z then 4 else 5}
+
+/-- The index of an imaginary octonion unit in the Cayley–Dickson doubling `𝕆 = ℍ ⊕ ℍℓ`, up to sign: the first two
+bits are the quaternion unit (`i = (1,0)`, `j = (0,1)`, `k = (1,1)`, and `(0,0)` for the real unit), the third bit
+says whether it is multiplied by `ℓ`. Units multiply, up to sign, by adding indices.
+
+  `0 ↦ ℓ`,  `1 ↦ i`,  `2 ↦ j`,  `4 ↦ k`,  `3 ↦ iℓ`,  `6 ↦ jℓ`,  `5 ↦ kℓ`. -/
+def code : Fin 7 → Fin 2 × Fin 2 × Fin 2 :=
+  ![(0, 0, 1), (1, 0, 0), (0, 1, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1), (0, 1, 1)]</pre></div>
+<div class="controls"><span class="mono" style="font-size:13px;color:var(--muted)">choose from each mirror pair the link of the first plaquette:</span>
+<button class="btn on" data-ch="0">1 (else 3)</button><button class="btn on" data-ch="1">2 (else 6)</button><button class="btn on" data-ch="2">4 (else 5)</button></div>
+<div class="grid2">
+<div class="chart"><h4>The Fano plane of fanoLine</h4><div class="cap">Laid out from the definition: the centre 0, the
+mirror pairs on the three lines through it, and the triple <code>choice true true true</code> on the circle. Every line is
+drawn from <code>fanoLine i</code>. Highlighted: the two triples of the chosen split; labels: the octonion unit of
+<code>code</code>.</div><div id="c5a"></div></div>
+<div class="chart"><h4>Two plaquettes glued on a link</h4><div class="cap">Seven links: the shared one (0) and the three
+own links of each plaquette, in the split chosen above. The plaquette whose triple is a Fano line is marked.</div><div id="c5b"></div>
+<div class="stats" id="st5"></div></div>
+</div>
+<div class="tbl" id="t5"></div>
+<div class="card lean"><h4>Lean: YMGap/PlaquetteCell.lean</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.card_pair_eq_spinCount">PlaquetteCell.card_pair_eq_spinCount</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YM.Axis)
+⊢ Fintype.card (YM.Slice.Pair a) = YangMills.PlaquetteCell.mpSpinCount 8</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.card_axis_eq">PlaquetteCell.card_axis_eq</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YM.Axis)
+⊢ Fintype.card YM.Axis = Fintype.card (YM.Slice.Flat a) + 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.mpSpinCount_eight">PlaquetteCell.mpSpinCount_eight</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.PlaquetteCell.mpSpinCount 8 = 3</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.spatial_split">PlaquetteCell.spatial_split</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ 8 - 1 = 1 + 2 * YangMills.PlaquetteCell.mpSpinCount 8</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.card_union_two_plaquettes">PlaquetteCell.card_union_two_plaquettes</a> <span class="badge b-sealed">proved</span><pre class="cc">(A : Finset α)
+(B : Finset α)
+(hA : A.card = 4)
+(hB : B.card = 4)
+(hAB : (A ∩ B).card = 1)
+⊢ (A ∪ B).card = 7</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.fanoLine_card">PlaquetteCell.fanoLine_card</a> <span class="badge b-sealed">proved</span><pre class="cc">(i : Fin 7)
+⊢ (YangMills.PlaquetteCell.fanoLine i).card = 3</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.lines_through">PlaquetteCell.lines_through</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : Fin 7)
+⊢ {i | p ∈ YangMills.PlaquetteCell.fanoLine i}.card = 3</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.two_points_one_line">PlaquetteCell.two_points_one_line</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : Fin 7)
+(q : Fin 7)
+(_ : p ≠ q)
+⊢ {i | p ∈ YangMills.PlaquetteCell.fanoLine i ∧ q ∈ YangMills.PlaquetteCell.fanoLine i}.card = 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.flags">PlaquetteCell.flags</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ {x | x.1 ∈ YangMills.PlaquetteCell.fanoLine x.2}.card = 21</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.lines_through_centre">PlaquetteCell.lines_through_centre</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ {i | 0 ∈ YangMills.PlaquetteCell.fanoLine i}.card = 3</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.lines_off_centre">PlaquetteCell.lines_off_centre</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ {i | 0 ∉ YangMills.PlaquetteCell.fanoLine i}.card = 4</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.mirror_line_through">PlaquetteCell.mirror_line_through</a> <span class="badge b-sealed">proved</span><pre class="cc">(i : Fin 7)
+(_ : 0 ∈ YangMills.PlaquetteCell.fanoLine i)
+⊢ Finset.image YangMills.PlaquetteCell.mirror (YangMills.PlaquetteCell.fanoLine i) = YangMills.PlaquetteCell.fanoLine i</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.one_of_two_plaquettes_is_a_line">PlaquetteCell.one_of_two_plaquettes_is_a_line</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : Bool)
+(y : Bool)
+(z : Bool)
+⊢ ((∃ i, YangMills.PlaquetteCell.fanoLine i = YangMills.PlaquetteCell.choice x y z) ∧
+    ¬∃ j, YangMills.PlaquetteCell.fanoLine j = YangMills.PlaquetteCell.choice (!x) (!y) !z) ∨
+  (¬∃ i, YangMills.PlaquetteCell.fanoLine i = YangMills.PlaquetteCell.choice x y z) ∧
+    ∃ j, YangMills.PlaquetteCell.fanoLine j = YangMills.PlaquetteCell.choice (!x) (!y) !z</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.line_iff_sum">PlaquetteCell.line_iff_sum</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : Fin 7)
+(q : Fin 7)
+(r : Fin 7)
+(_ : p ≠ q)
+(_ : q ≠ r)
+(_ : p ≠ r)
+⊢ (∃ i, YangMills.PlaquetteCell.fanoLine i = {p, q, r}) ↔
+  YangMills.PlaquetteCell.code p + YangMills.PlaquetteCell.code q + YangMills.PlaquetteCell.code r = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.code_centre">PlaquetteCell.code_centre</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.PlaquetteCell.code 0 = (0, 0, 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.code_mirror">PlaquetteCell.code_mirror</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : Fin 7)
+(_ : p ≠ 0)
+⊢ YangMills.PlaquetteCell.code (YangMills.PlaquetteCell.mirror p) = YangMills.PlaquetteCell.code p + (0, 0, 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.quaternion_is_line">PlaquetteCell.quaternion_is_line</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ ∃ i, YangMills.PlaquetteCell.fanoLine i = {1, 2, 4}</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.doubled_is_not_line">PlaquetteCell.doubled_is_not_line</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ ¬∃ i, YangMills.PlaquetteCell.fanoLine i = {3, 5, 6}</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteCell.doubled_product">PlaquetteCell.doubled_product</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : Fin 7)
+(q : Fin 7)
+(_ : p ≠ 0)
+(_ : q ≠ 0)
+(_ : (YangMills.PlaquetteCell.code p).2.2 = 1)
+(_ : (YangMills.PlaquetteCell.code q).2.2 = 1)
+⊢ (YangMills.PlaquetteCell.code p + YangMills.PlaquetteCell.code q).2.2 = 0</pre></div></div>
+<details class="wr"><summary><code>YMGap/PlaquetteCell.lean</code>: What the last statement says</summary><p class="">With the shared link as the centre, the three lines through the centre pair the links of one plaquette with those of the other, and that part is symmetric in the two plaquettes. The four other lines are not: of the two plaquettes, exactly one has its three own links on a Fano line. So the seven links of two glued plaquettes carry a Fano plane only together with a choice of which plaquette is the line: an orientation. In the doubling that choice is which copy is <code>ℍ</code>: one plaquette is a quaternion (four links: the real unit and <code>i, j, k</code>; three planes and one line), two glued plaquettes are an octonion with the shared link as <code>ℓ</code>, and the lattice form of the gluing is <code>E₈ ⊃ D₄ ⊕ D₄</code> (<code>240 = 48 + 192</code>; not proved here).</p></details>
+</section>
+
+<section id="e8">
+<h2>6 · The E₈ side: quaternions, octonions, icosians</h2>
+<p class="lede">Read <span class="mono">ℤ⁴</span> as the integer quaternions. Multiplying by <span class="mono">α</span>
+of norm <span class="mono">q</span> multiplies every squared length by <span class="mono">q</span>, a similarity of scale
+<span class="mono">√q</span>, and multiplying again by the conjugate gives the integer <span class="mono">q</span>: the
+submission's scalar block <span class="mono">q · ℤ⁴</span> is two half-steps. There are
+<span class="mono">8(q + 1)</span> integer quaternions of norm <span class="mono">q = 3, 5, 7</span>, the three
+smallest block sides the submission allows. At norm two there are 24, the roots of <span class="mono">D₄</span>, in three
+classes of eight, one for each way to split the four coordinates into two planes. The octonion product (eight squares)
+has the same two identities in eight dimensions, and its seven imaginary units multiply along the Fano lines of
+the plaquette cell. Norm two in the integer octonions is <span class="mono">24 + 24 + 8 · 8 = 112</span>. The icosian
+step on <span class="mono">ℤ[φ]⁴</span> stretches one four-dimensional space by φ and shrinks the other by 1/φ, keeps
+their product, and makes the <span class="mono">E₈</span> form satisfy a three-term recursion along the levels.</p>
+<div class="open-note">What is not here, in <code>NormTwo.lean</code>'s own words: "<code>E₈</code> itself and its
+<code>240 = 48 + 192</code>: the other <code>128</code> roots have half-integer coordinates, and <code>E8Block.lean</code>
+has only the ambient rings. Barnes–Wall and any theta series." The series drawn below are counted in the browser; only
+the bars marked as Lean are statements of this folder.</div>
+<h3>The series: shell counts by norm</h3>
+<div class="controls"><button class="btn on" data-ser="z4">ℤ⁴, the integer quaternions</button><button class="btn" data-ser="fcc">face-centred cubic (D₃)</button><button class="btn" data-ser="d4">D₄</button><button class="btn" data-ser="z8">ℤ⁸, the integer octonions</button><button class="btn" data-ser="e8">E₈ = D₈ ∪ (D₈ + ½)</button>
+<div class="ctl"><label>shells shown: <b id="nsv"></b></label><input type="range" id="ns" min="3" max="10" step="1" value="8"></div></div>
+<div class="chart"><h4 id="h6a"></h4><div class="cap" id="cap6a"></div><div id="c6a"></div>
+<div class="legend"><span style="color:var(--c3)"><i></i>a statement of this folder's Lean (named in the tooltip)</span><span style="color:var(--c1)"><i></i>counted here in the browser; not a statement of this folder's Lean</span><span style="color:var(--c5)"><i></i>a classical formula, computed here; not a statement of this folder's Lean</span></div></div>
+<p class="pic-note" id="note6a"></p>
+<div class="card lean"><h4>Lean: the counts (HalfBlock, NormTwo, HorizonFlip)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.count_zero">NormTwo.count_zero</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ (YangMills.HalfBlock.ofNorm 0).length = 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.count_one">NormTwo.count_one</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ (YangMills.HalfBlock.ofNorm 1).length = 8</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.count_two">NormTwo.count_two</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ (YangMills.HalfBlock.ofNorm 2).length = 24</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.count_three">HalfBlock.count_three</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ (YangMills.HalfBlock.ofNorm 3).length = 32</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.count_five">HalfBlock.count_five</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ (YangMills.HalfBlock.ofNorm 5).length = 48</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.count_seven">HalfBlock.count_seven</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ (YangMills.HalfBlock.ofNorm 7).length = 64</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.three_classes">NormTwo.three_classes</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ (YangMills.NormTwo.classOf YangMills.NormTwo.r₁ ++ YangMills.NormTwo.classOf YangMills.NormTwo.r₂ ++
+      YangMills.NormTwo.classOf YangMills.NormTwo.r₃).Nodup ∧
+  (YangMills.NormTwo.classOf YangMills.NormTwo.r₁ ++ YangMills.NormTwo.classOf YangMills.NormTwo.r₂ ++
+          YangMills.NormTwo.classOf YangMills.NormTwo.r₃).length =
+      24 ∧
+    ∀ x ∈ YangMills.HalfBlock.ofNorm 2,
+      x ∈
+        YangMills.NormTwo.classOf YangMills.NormTwo.r₁ ++ YangMills.NormTwo.classOf YangMills.NormTwo.r₂ ++
+          YangMills.NormTwo.classOf YangMills.NormTwo.r₃</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.class_planes">NormTwo.class_planes</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ (∀ x ∈ YangMills.NormTwo.classOf YangMills.NormTwo.r₁, x.2.2.1 = 0 ∧ x.2.2.2 = 0 ∨ x.1 = 0 ∧ x.2.1 = 0) ∧
+  (∀ x ∈ YangMills.NormTwo.classOf YangMills.NormTwo.r₂, x.2.1 = 0 ∧ x.2.2.2 = 0 ∨ x.1 = 0 ∧ x.2.2.1 = 0) ∧
+    ∀ x ∈ YangMills.NormTwo.classOf YangMills.NormTwo.r₃, x.2.1 = 0 ∧ x.2.2.1 = 0 ∨ x.1 = 0 ∧ x.2.2.2 = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.shell_counts">HorizonFlip.shell_counts</a> <span class="badge b-sealed">proved</span><div class="say">The face-centred cubic lattice (integer points of even coordinate sum, in three dimensions) has <code>12, 6, 24, 12</code> points at norms <code>2, 4, 6, 8</code>.</div><pre class="cc">⊢ (YangMills.HorizonFlip.shell 2).length = 12 ∧
+  (YangMills.HorizonFlip.shell 4).length = 6 ∧
+    (YangMills.HorizonFlip.shell 6).length = 24 ∧ (YangMills.HorizonFlip.shell 8).length = 12</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.shell_quartic_sums">HorizonFlip.shell_quartic_sums</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.shellQuartic 2 = -24 ∧
+  YangMills.HorizonFlip.shellQuartic 4 = 192 ∧
+    YangMills.HorizonFlip.shellQuartic 6 = -432 ∧ YangMills.HorizonFlip.shellQuartic 8 = -384</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.cubic_hexagonal_cancel">HorizonFlip.cubic_hexagonal_cancel</a> <span class="badge b-sealed">proved</span><div class="say">The degree-four moments of the shells of 12, 6 and 12, on the unit sphere, add to zero.</div><pre class="cc">⊢ ↑(YangMills.HorizonFlip.shellQuartic 2) / 2 ^ 2 + ↑(YangMills.HorizonFlip.shellQuartic 4) / 4 ^ 2 +
+    ↑(YangMills.HorizonFlip.shellQuartic 8) / 8 ^ 2 =
+  0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.normSq_join">NormTwo.normSq_join</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YangMills.HalfBlock.Q4)
+(b : YangMills.HalfBlock.Q4)
+⊢ (YangMills.NormTwo.join a b).normSq = YangMills.HalfBlock.normSq a + YangMills.HalfBlock.normSq b</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.norm_two_split">NormTwo.norm_two_split</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YangMills.HalfBlock.Q4)
+(b : YangMills.HalfBlock.Q4)
+(h : (YangMills.NormTwo.join a b).normSq = 2)
+⊢ YangMills.HalfBlock.normSq a = 2 ∧ YangMills.HalfBlock.normSq b = 0 ∨
+  YangMills.HalfBlock.normSq a = 0 ∧ YangMills.HalfBlock.normSq b = 2 ∨
+    YangMills.HalfBlock.normSq a = 1 ∧ YangMills.HalfBlock.normSq b = 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.count_oct_two">NormTwo.count_oct_two</a> <span class="badge b-sealed">proved</span><div class="say">Stated as <code>24·1 + 1·24 + 8·8 = 48 + 64</code>, the count that <code>norm_two_split</code> makes of the norm-two integer octonions.</div><pre class="cc">⊢ (YangMills.HalfBlock.ofNorm 2).length * (YangMills.HalfBlock.ofNorm 0).length +
+      (YangMills.HalfBlock.ofNorm 0).length * (YangMills.HalfBlock.ofNorm 2).length +
+    (YangMills.HalfBlock.ofNorm 1).length * (YangMills.HalfBlock.ofNorm 1).length =
+  48 + 64</pre></div></div>
+<h3>The half-step of norm two, drawn</h3>
+<p class="lede">Multiplication by a quaternion of norm two maps the plane of <span class="mono">1</span> and its imaginary
+unit to itself (<code>class_planes</code>). On that plane <span class="mono">1 + i</span> is a rotation by 45° and a
+scaling by √2. Each image is computed with the quaternion product of <code>HalfBlock.mul</code>, coordinate by
+coordinate, on the points of a window of the plane.</p>
+<div class="controls"><button class="btn on" data-al="1">α = 1 + i</button><button class="btn" data-al="2">α = 1 + j</button><button class="btn" data-al="3">α = 1 + k</button>
+<div class="ctl"><label>half-steps applied, <span class="mono">k</span> = <b id="kv"></b></label><input type="range" id="k" min="0" max="4" step="1" value="1"></div>
+<button class="btn" id="back">then multiply by ᾱ</button></div>
+<div class="grid2">
+<div class="chart"><h4>The fine lattice and its image αᵏ ℤ²</h4><div class="cap">Small dots: the plane's points of
+<span class="mono">ℤ⁴</span>. Large dots: their images. Arrows: the images of 1 and of the unit of α.</div><div id="c6b"></div></div>
+<div class="chart"><h4>The icosian step along the levels</h4><div class="cap">For a point x of ℤ[φ]⁴ (buttons), the
+<span class="mono">E₈</span> form <span class="mono">A(φⁿx)</span> and the two squared lengths <code>par</code>,
+<code>perp</code> along the levels n, computed from <code>Ico.up</code> and <code>Ico.down</code>; logarithmic axis.</div><div id="c6c"></div>
+<div class="controls" style="margin-top:6px"><button class="btn on" data-ico="0">x = (1, 0, 0, 0)</button><button class="btn" data-ico="1">x = (1 + φ, 1, 0, 0)</button><button class="btn" data-ico="2">x = (2, −φ, 1, φ)</button></div>
+<div class="legend"><span style="color:var(--c1)"><i class="ln"></i>A(φⁿx)</span><span style="color:var(--c2)"><i class="ln"></i>par</span><span style="color:var(--c3)"><i class="ln"></i>perp</span></div></div>
+</div>
+<div class="stats" id="st6"></div>
+<div class="card"><h4 style="margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">The quaternion product on ℤ⁴ (definitions, as written in <code>YMGap/HalfBlock.lean</code>; a definition has no status)</h4><pre class="cc">/-- The quaternion product. -/
+def mul (a x : Q4) : Q4 :=
+  (a.1 * x.1 - a.2.1 * x.2.1 - a.2.2.1 * x.2.2.1 - a.2.2.2 * x.2.2.2,
+   a.1 * x.2.1 + a.2.1 * x.1 + a.2.2.1 * x.2.2.2 - a.2.2.2 * x.2.2.1,
+   a.1 * x.2.2.1 - a.2.1 * x.2.2.2 + a.2.2.1 * x.1 + a.2.2.2 * x.2.1,
+   a.1 * x.2.2.2 + a.2.1 * x.2.2.1 - a.2.2.1 * x.2.1 + a.2.2.2 * x.1)
+
+/-- The conjugate. -/
+def conj (a : Q4) : Q4 := (a.1, -a.2.1, -a.2.2.1, -a.2.2.2)
+
+/-- The norm `a² + b² + c² + d²`. -/
+def normSq (x : Q4) : ℤ := x.1 ^ 2 + x.2.1 ^ 2 + x.2.2.1 ^ 2 + x.2.2.2 ^ 2</pre></div>
+<div class="card lean"><h4>Lean: HalfBlock, HalfBlockKernel, HalfStep (the quaternion half-step)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.normSq_mul">HalfBlock.normSq_mul</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YangMills.HalfBlock.Q4)
+(x : YangMills.HalfBlock.Q4)
+⊢ YangMills.HalfBlock.normSq (YangMills.HalfBlock.mul a x) = YangMills.HalfBlock.normSq a * YangMills.HalfBlock.normSq x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.conj_mul_mul">HalfBlock.conj_mul_mul</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YangMills.HalfBlock.Q4)
+(x : YangMills.HalfBlock.Q4)
+⊢ YangMills.HalfBlock.mul (YangMills.HalfBlock.conj a) (YangMills.HalfBlock.mul a x) =
+  (YangMills.HalfBlock.normSq a * x.1, YangMills.HalfBlock.normSq a * x.2.1, YangMills.HalfBlock.normSq a * x.2.2.1,
+    YangMills.HalfBlock.normSq a * x.2.2.2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.halfBlock_transporter">HalfBlock.halfBlock_transporter</a> <span class="badge b-sealed">proved</span><pre class="cc">(α : YangMills.HalfBlock.Q4)
+(y : YangMills.HalfBlock.Q4)
+(μ : Fin 4)
+⊢ YangMills.HalfBlock.Transporter (YangMills.HalfBlock.mul α y) (YangMills.HalfBlock.mul α (y + YangMills.HalfBlock.e μ))
+  fun U =&gt; YangMills.HalfBlock.halfBlock α U y μ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.halfBlock_gauge">HalfBlock.halfBlock_gauge</a> <span class="badge b-sealed">proved</span><pre class="cc">(α : YangMills.HalfBlock.Q4)
+(g : YangMills.HalfBlock.Q4 → G)
+(U : YangMills.HalfBlock.Config G)
+⊢ YangMills.HalfBlock.halfBlock α (YangMills.HalfBlock.gauge g U) =
+  YangMills.HalfBlock.gauge (fun y =&gt; g (YangMills.HalfBlock.mul α y)) (YangMills.HalfBlock.halfBlock α U)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.two_halfBlocks">HalfBlock.two_halfBlocks</a> <span class="badge b-sealed">proved</span><pre class="cc">(α : YangMills.HalfBlock.Q4)
+(y : YangMills.HalfBlock.Q4)
+(μ : Fin 4)
+⊢ YangMills.HalfBlock.Transporter (YangMills.HalfBlock.scale (YangMills.HalfBlock.normSq α) y)
+  (YangMills.HalfBlock.scale (YangMills.HalfBlock.normSq α) (y + YangMills.HalfBlock.e μ)) fun U =&gt;
+  YangMills.HalfBlock.halfBlock (YangMills.HalfBlock.conj α) (YangMills.HalfBlock.halfBlock α U) y μ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.two_halfBlocks_loop">HalfBlock.two_halfBlocks_loop</a> <span class="badge b-sealed">proved</span><pre class="cc">(α : YangMills.HalfBlock.Q4)
+(y : YangMills.HalfBlock.Q4)
+(μ : Fin 4)
+⊢ YangMills.HalfBlock.Transporter (YangMills.HalfBlock.scale (YangMills.HalfBlock.normSq α) y)
+  (YangMills.HalfBlock.scale (YangMills.HalfBlock.normSq α) y) fun U =&gt;
+  YangMills.HalfBlock.halfBlock (YangMills.HalfBlock.conj α) (YangMills.HalfBlock.halfBlock α U) y μ *
+    (YangMills.HalfBlock.straight (YangMills.HalfBlock.normSq α) U y μ)⁻¹</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.halfStep_transporter">HalfBlock.halfStep_transporter</a> <span class="badge b-sealed">proved</span><pre class="cc">(M : Fin 4 → YangMills.HalfBlock.Q4)
+(y : YangMills.HalfBlock.Q4)
+(μ : Fin 4)
+⊢ YangMills.HalfBlock.Transporter (YangMills.HalfBlock.lin M y) (YangMills.HalfBlock.lin M (y + YangMills.HalfBlock.e μ))
+  fun U =&gt; YangMills.HalfBlock.halfStep M U y μ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.coarsePeriod_not_cubic">HalfBlock.coarsePeriod_not_cubic</a> <span class="badge b-sealed">proved</span><pre class="cc">(m : ℤ)
+⊢ {y |
+    ∃ z,
+      y = YangMills.HalfBlock.scale 1 (YangMills.HalfBlock.mul (YangMills.HalfBlock.conj YangMills.HalfBlock.α₃) z)} ≠
+  YangMills.HalfBlock.cubic m</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfBlock.straight_not_determined_two">HalfBlock.straight_not_determined_two</a> <span class="badge b-sealed">proved</span><div class="say">The submission’s straight coarse link is not a function of two staircase half-steps: the staircase half-step cannot be composed into the submission’s step.</div><pre class="cc">(hg : g ≠ 1)
+⊢ ¬∃ Fn,
+    ∀ (U : YangMills.HalfBlock.Config G),
+      YangMills.HalfBlock.straight 3 U 0 0 =
+        Fn
+          (YangMills.HalfBlock.halfBlock (YangMills.HalfBlock.conj YangMills.HalfBlock.α₃)
+            (YangMills.HalfBlock.halfBlock YangMills.HalfBlock.α₃ U))</pre></div></div>
+<div class="card lean"><h4>Lean: NormTwo and E8Block (the octonion and the icosian steps)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.unit_product">NormTwo.unit_product</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : Fin 7)
+(q : Fin 7)
+(r : Fin 7)
+(_ : p ≠ q)
+(_ : YangMills.PlaquetteCell.code p + YangMills.PlaquetteCell.code q = YangMills.PlaquetteCell.code r)
+⊢ (YangMills.NormTwo.unitO p).mul (YangMills.NormTwo.unitO q) = YangMills.NormTwo.unitO r ∨
+  (YangMills.NormTwo.unitO p).mul (YangMills.NormTwo.unitO q) =
+    YangMills.E8Block.Oct.smul (-1) (YangMills.NormTwo.unitO r)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.unit_sq">NormTwo.unit_sq</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : Fin 7)
+⊢ (YangMills.NormTwo.unitO p).mul (YangMills.NormTwo.unitO p) =
+  { x0 := -1, x1 := 0, x2 := 0, x3 := 0, x4 := 0, x5 := 0, x6 := 0, x7 := 0 }</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.mul_ell">NormTwo.mul_ell</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : Fin 7)
+(_ : p ≠ 0)
+⊢ (YangMills.NormTwo.unitO p).mul (YangMills.NormTwo.unitO 0) =
+    YangMills.NormTwo.unitO (YangMills.PlaquetteCell.mirror p) ∨
+  (YangMills.NormTwo.unitO p).mul (YangMills.NormTwo.unitO 0) =
+    YangMills.E8Block.Oct.smul (-1) (YangMills.NormTwo.unitO (YangMills.PlaquetteCell.mirror p))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.NormTwo.first_plaquette_ofQ4">NormTwo.first_plaquette_ofQ4</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.NormTwo.unitO 1 = YangMills.E8Block.ofQ4 (0, 1, 0, 0) ∧
+  YangMills.NormTwo.unitO 2 = YangMills.E8Block.ofQ4 (0, 0, 1, 0) ∧
+    YangMills.NormTwo.unitO 4 = YangMills.E8Block.ofQ4 (0, 0, 0, 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Oct.normSq_mul">E8Block.Oct.normSq_mul</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YangMills.E8Block.Oct R)
+(x : YangMills.E8Block.Oct R)
+⊢ (a.mul x).normSq = a.normSq * x.normSq</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Oct.conj_mul_mul">E8Block.Oct.conj_mul_mul</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YangMills.E8Block.Oct R)
+(x : YangMills.E8Block.Oct R)
+⊢ a.conj.mul (a.mul x) = YangMills.E8Block.Oct.smul a.normSq x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Oct.mul_conj_mul">E8Block.Oct.mul_conj_mul</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : YangMills.E8Block.Oct R)
+(x : YangMills.E8Block.Oct R)
+⊢ a.mul (a.conj.mul x) = YangMills.E8Block.Oct.smul a.normSq x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.ofQ4_mul">E8Block.ofQ4_mul</a> <span class="badge b-sealed">proved</span><pre class="cc">(p : YangMills.HalfBlock.Q4)
+(q : YangMills.HalfBlock.Q4)
+⊢ YangMills.E8Block.ofQ4 (YangMills.HalfBlock.mul p q) = (YangMills.E8Block.ofQ4 p).mul (YangMills.E8Block.ofQ4 q)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.normSq_ofQ4">E8Block.normSq_ofQ4</a> <span class="badge b-sealed">proved</span><pre class="cc">(q : YangMills.HalfBlock.Q4)
+⊢ (YangMills.E8Block.ofQ4 q).normSq = YangMills.HalfBlock.normSq q</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.par_up">E8Block.Ico.par_up</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.up.par = Real.goldenRatio ^ 2 * x.par</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.perp_up">E8Block.Ico.perp_up</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.up.perp = Real.goldenConj ^ 2 * x.perp</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.N_up">E8Block.Ico.N_up</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.up.N = x.N</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.N_eq_sq">E8Block.Ico.N_eq_sq</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.N =
+  (x.a0 ^ 2 + x.a0 * x.b0 - x.b0 ^ 2 + (x.a1 ^ 2 + x.a1 * x.b1 - x.b1 ^ 2) + (x.a2 ^ 2 + x.a2 * x.b2 - x.b2 ^ 2) +
+        (x.a3 ^ 2 + x.a3 * x.b3 - x.b3 ^ 2)) ^
+      2 +
+    5 *
+      ((x.a0 * x.b1 - x.a1 * x.b0) ^ 2 + (x.a0 * x.b2 - x.a2 * x.b0) ^ 2 + (x.a0 * x.b3 - x.a3 * x.b0) ^ 2 +
+            (x.a1 * x.b2 - x.a2 * x.b1) ^ 2 +
+          (x.a1 * x.b3 - x.a3 * x.b1) ^ 2 +
+        (x.a2 * x.b3 - x.a3 * x.b2) ^ 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.three_term">E8Block.Ico.three_term</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.up.A + x.down.A = 3 * x.A</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.A_up_mul_A_down">E8Block.Ico.A_up_mul_A_down</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.up.A * x.down.A - x.A ^ 2 = x.N</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.A_sq_le">E8Block.Ico.A_sq_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.A ^ 2 ≤ x.up.A * x.down.A</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.conj_mul_mul">E8Block.Ico.conj_mul_mul</a> <span class="badge b-sealed">proved</span><pre class="cc">(α : YangMills.E8Block.Ico)
+(x : YangMills.E8Block.Ico)
+⊢ α.conj.mul (α.mul x) = YangMills.E8Block.Ico.gsmul α.A α.B x</pre></div></div>
+<div class="card"><h4 style="margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">The icosian step (definitions, as written in <code>YMGap/E8Block.lean</code>; a definition has no status)</h4><pre class="cc">/-- **The `E₈` form**, in these coordinates the sum of the eight squares. It is the rational part of the reduced
+norm `Σ (a_i + b_i φ)² = A + B φ`. -/
+def A (x : Ico) : ℤ :=
+  x.a0 ^ 2 + x.a1 ^ 2 + x.a2 ^ 2 + x.a3 ^ 2 + x.b0 ^ 2 + x.b1 ^ 2 + x.b2 ^ 2 + x.b3 ^ 2
+
+/-- **The step up a level**: multiplication by `φ`. `(a + bφ) φ = b + (a + b) φ`. -/
+def up (x : Ico) : Ico :=
+  ⟨x.b0, x.b1, x.b2, x.b3, x.a0 + x.b0, x.a1 + x.b1, x.a2 + x.b2, x.a3 + x.b3⟩
+
+/-- **The step down a level**: multiplication by `φ⁻¹ = φ − 1`. -/
+def down (x : Ico) : Ico :=
+  ⟨x.b0 - x.a0, x.b1 - x.a1, x.b2 - x.a2, x.b3 - x.a3, x.a0, x.a1, x.a2, x.a3⟩</pre></div>
+<h3>Where the E₈ Lean is</h3>
+<p class="lede">Not in this folder. <code>E8Block.lean</code> names three files of rh-lean as its sources; they are
+intake files there, read-only from here and not built in this folder. Their headers say what they prove:</p>
+<details class="wr"><summary>rh-lean <code>intake/raw/plans_2026-11-01/connect_groups/Octavians.lean</code>: its header, as written</summary><p class="">Tom: "we have all the cayley dixon algebra as well", "so not what was copied, what is in the thesis".</p><p class=""><b>Source.</b> The thesis's octonion Lean is the 7-dimensional cross product on <code>Im 𝕆</code> built from the seven oriented Fano triples: <code>new-physics/thesis_final/16_riemann_hypothesis/external/sphere_eversion_s6_2026_09_12/SphereEversion/Global/ OctonionicCrossProduct.lean</code> (Lean 4.28; bilinear, alternating, orthogonal, Lagrange identity <code>‖x×y‖² = ‖x‖²‖y‖² − ⟪x,y⟫²</code>), used for the S⁶ eversion (<code>16_riemann_hypothesis/S6_OCTONIONIC_EVERSION_LEAN_2026-09-13.md</code>); and the integer dimension tables in <code>thesis_final/lean/Framework/Substrate/{FanoOctonion,G2AsOctonionAutomorphism,MagicSquareColumn}.lean</code>, <code>Cascade/E8H4GoldenFold.lean</code> (identities among numerals: <code>168 = 8·3·7</code>, <code>[1,2,4,8]</code>, <code>[24,48,120]</code>, <code>7·H₄ mod 30</code>), which build no algebra. The octavian <i>ring</i> appears only in Sage (<code>11_qm_brandt_arithmetic/sage/78*_octavian*.sage</code>), not in Lean.</p><p class=""><b>This file</b> makes the algebra: <code>Oct R</code> with the product <code>(a, x)(b, y) = (ab − x·y, a y + b x + x × y)</code> using exactly the thesis's <code>cross</code> (coordinates <code>x₁..x₇</code> = its <code>0..6</code>), and proves</p><p class="li"><span class="mk">•</span> <code>normSq_mul</code>: <code>N(xy) = N(x) N(y)</code> over any commutative ring (the 8-square identity, from the Lagrange identity);</p><p class="li"><span class="mk">•</span> the Fano plane of <code>cross</code> (7 lines, every pair on one line) and <code>|Aut| = 168</code> of its automorphism group (kernel);</p><p class="li"><span class="mk">•</span> <code>not_assoc</code>: not associative; a quaternion line <code>{x₁,x₂,x₃}</code> embeds Mathlib's <code>ℍ[R]</code> multiplicatively (<code>ofQuat_mul</code>);</p><p class="li"><span class="mk">•</span> <code>Omega</code>: <b>240 unit octavians</b> (doubled coordinates; found by closing <code>±eᵢ</code> and <code>½(1+x₁+x₂+x₄)</code> under the product): all of norm 1 (closure under the product of all 57 600 pairs was verified in Python only: the kernel check exceeds the heartbeat limit; Lean proves instead that their <code>ℤ</code>-span <code>L</code> is a ring, <code>lattice_ring</code>), inner products <code>2⟨u,v⟩ ∈ ℤ</code> with distribution <code>1, 56, 126, 56, 1</code> for every <code>u</code> (the E₈ root system), three of the seven quaternion lines carry 24 of them (the Hurwitz units, <code>2T</code>), the others 8 (<code>Q₈</code>);</p><p class="li"><span class="mk">•</span> simple roots <code>b₀..b₇ ∈ Ω</code> with Gram matrix exactly the E₈ Cartan matrix; every element of <code>Ω</code> has integral coordinates; and <b>the Coxeter element <code>coxE8</code> permutes <code>Ω</code> with every orbit of size exactly 30</b> (8 orbits). Mathlib only; kernel certificates; no <code>sorry</code>. Intake (not built).</p></details>
+<details class="wr"><summary>rh-lean <code>intake/raw/plans_2026-11-01/e8fold/E8Fold.lean</code>: its header, as written</summary><p class="">Tom: "so order 5 is when the e8 nodes bunch together", "yes can you prove that", "yeah but it should be in the cubic/hexagonal", "e8 is the static roots, its not the motion, the projection, fold action".</p><p class="">This is the <b>E₈ → H₄ folding</b> (Moody–Patera; the Elser–Sloane quasicrystal): a classical fact, here kernel-checked on our sealed <code>coxE8</code> / <code>goldE8</code> (<code>Definitions/Def_RH_Thesis_GoldenFive</code>; the definitions are copied verbatim, as in the other intake files).  Three parts:</p><p class="li"><span class="mk">1.</span> <b>Static</b>: the 240 roots as an explicit set (norm 2, closed under the simple reflections, closed under <code>±</code>).</p><p class="li"><span class="mk">2.</span> <b>Motion</b>: <code>C</code> of order 30; <code>C⁶</code> has order 5 (<code>1 + C⁶ + … + C²⁴ = 0</code>, no fixed vector, every orbit on ℚ⁸ \ {0} has exactly 5 points; on the roots: 48 orbits of 5); the crystallographic parts <code>C⁵</code> (order 6, 40 hexagons) and <code>C¹⁰</code> (order 3, 80 triangles); <code>C = C²⁵·C⁶</code>; <code>C¹⁵ = −1</code>.</p><p class="li"><span class="mk">3.</span> <b>Fold</b>: with <code>G = C⁶ + C²⁴</code>, <code>P = G + ½</code> has <code>P² = (5/4)·1</code> and <code>trace P = 0</code>; over ℝ the <code>1/φ</code>- and <code>(−φ)</code>- eigenspaces of <code>G</code> each have <code>finrank 4</code> and are complementary (<code>golden_split</code>); the projection of the roots onto the <code>1/φ</code>-eigenspace has squared length <code>1 ± √5/5</code>, 120 roots each, in ratio <code>φ²</code> (<code>two_shells</code>).</p><p class="">Mathlib only; kernel certificates (<code>decide +kernel</code>); no <code>sorry</code>. Intake (not built).</p></details>
+<details class="wr"><summary>rh-lean <code>intake/raw/plans_2026-10-31/golden_icosian/IcosianGroup.lean</code>: its header, as written</summary><p class="">golden_icosian / IcosianGroup.lean  (2026-10-31).  Scratch for the notes; not built by <code>lake build</code>. The 120 unit icosians (binary icosahedral group 2I = the 600-cell / H4 roots) as an explicit finite list of <code>Q8</code> = quaternions with coordinates in (1/2)Z[phi], a pair (a,b) standing for (a + b*phi)/2, and the exact statements: 120 distinct, reduced norm 1 (exact in Z[phi]), closed under quaternion multiplication and conjugation (inside Mathlib's <code>Quaternion R</code>, with phi = Real.goldenRatio).  Kernel checks use <code>decide +kernel</code> (no native code, no extra axiom).  Closure of the 14400 products is reduced to 2 generators x 120 products plus 120 word certificates (gen_words.py).</p></details>
+<p class="note">None of these names is in this folder's Lean reading, so none carries a status here.</p>
+</section>
+
+<section id="rung">
+<h2>7 · The rung D = 8</h2>
+<p class="lede">For the fold rung <span class="mono">D</span> the hole has <span class="mono">M = D/4</span>,
+<span class="mono">a² = (D − 1)/4</span>, horizons <span class="mono">½</span> and <span class="mono">(D − 1)/2</span>. Its
+outer ergosurface <span class="mono">M + √(M² − a² cos² θ)</span> reaches <span class="mono">(D − 1)/2</span> at the poles
+and <span class="mono">D/2</span> at the equator: the ratio is <span class="mono">1 − 1/D</span>, the flattening
+<span class="mono">1/D</span>. The square of the spin is <span class="mono">a²/M² = 4(D − 1)/D²</span>:
+<span class="mono">7/16</span> at <span class="mono">D = 8</span>, <span class="mono">31/256</span> at
+<span class="mono">D = 32</span>. The rest of the Kerr reading is on <a href="kerr.html#rung">the Kerr page</a>.</p>
+<div class="controls"><div class="ctl"><label>rung <span class="mono">D</span> = <b id="dv"></b></label><input type="range" id="D" min="2" max="40" step="1" value="8"></div>
+<button class="btn" data-d="8">D = 8</button><button class="btn" data-d="32">D = 32</button></div>
+<div class="stats" id="st7"></div>
+<div class="grid2">
+<div class="chart"><h4>The outer ergosurface and the horizons, in units of the equator D/2</h4><div class="cap">Plain
+polar coordinates, radius r(θ) at angle θ from the axis (not the Kerr page's coordinates). Dashed: D = 8 and D = 32.</div><div id="c7a"></div></div>
+<div class="chart"><h4>Flattening and spin against the rung</h4><div class="cap">1/D and a²/M² = 4(D − 1)/D², the formulas
+of <code>fold_flattening</code> and of <code>foldASq</code>/<code>foldMass</code>.</div><div id="c7b"></div>
+<div class="legend"><span style="color:var(--c1)"><i class="ln"></i>flattening 1/D</span><span style="color:var(--c2)"><i class="ln"></i>a²/M²</span></div></div>
+</div>
+<div class="card"><h4 style="margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">The rung (definitions, as written in <code>YMGap/HorizonFlip.lean</code>; a definition has no status)</h4><pre class="cc">/-- The mass of the fold rung `D`. -/
+def foldMass (D : ℝ) : ℝ := D / 4
+
+/-- The square of the spin parameter of the fold rung `D`. -/
+def foldASq (D : ℝ) : ℝ := (D - 1) / 4
+
+/-- The outer ergosurface of the fold rung `D`. -/
+def foldErgoP (D θ : ℝ) : ℝ := foldMass D + Real.sqrt (foldMass D ^ 2 - foldASq D * Real.cos θ ^ 2)</pre></div>
+<div class="card lean"><h4>Lean: YMGap/HorizonFlip.lean (the rung D)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.foldErgoP_pole">HorizonFlip.foldErgoP_pole</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : 2 ≤ D)
+⊢ YangMills.HorizonFlip.foldErgoP D 0 = (D - 1) / 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.foldErgoP_equator">HorizonFlip.foldErgoP_equator</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : 0 ≤ D)
+⊢ YangMills.HorizonFlip.foldErgoP D (Real.pi / 2) = D / 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.fold_flattening">HorizonFlip.fold_flattening</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : 2 ≤ D)
+⊢ YangMills.HorizonFlip.foldErgoP D 0 / YangMills.HorizonFlip.foldErgoP D (Real.pi / 2) = 1 - 1 / D</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flattening_values">HorizonFlip.flattening_values</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.foldErgoP 8 0 / YangMills.HorizonFlip.foldErgoP 8 (Real.pi / 2) = 1 - 1 / 8 ∧
+  YangMills.HorizonFlip.foldErgoP 32 0 / YangMills.HorizonFlip.foldErgoP 32 (Real.pi / 2) = 1 - 1 / 32</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.spin_values">HorizonFlip.spin_values</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.foldASq 8 / YangMills.HorizonFlip.foldMass 8 ^ 2 = 7 / 16 ∧
+  YangMills.HorizonFlip.foldASq 32 / YangMills.HorizonFlip.foldMass 32 ^ 2 = 31 / 256</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.touch_lower">HorizonFlip.touch_lower</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ Real.log (8 - 1) / 2 &lt; Real.log (32 - 1) / 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.fold_horizon">HorizonFlip.fold_horizon</a> <span class="badge b-sealed">proved</span><pre class="cc">(D : ℝ)
+(r : ℝ)
+⊢ 4 * (r ^ 2 - 2 * (D / 4) * r + (D - 1) / 4) = (2 * r - 1) * (2 * r - (D - 1))</pre></div></div>
+</section>
+
+<section id="not">
+<h2>What is not here</h2>
+<p class="lede">The modules drawn on this page say what they do not prove. Their words, as written.</p>
+<details class="wr"><summary><code>YMGap/WilsonLoop.lean</code>: What is not here</summary><p class="">Nothing about expectations; see <code>YMGap/WilsonLaw.lean</code>. No area law and no continuum limit of loops.</p></details>
+<details class="wr"><summary><code>YMGap/LatticeLetter.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> <code>HolonomyTrace.Dominated</code>. By Gauss's law flux must close into loops, so the smallest excitation of the full kernel is a plaquette of four links, of weight <code>letter⁴</code> per time step; the count of such loops over the spatial lattice (a polymer expansion) is not here.</p><p class="li"><span class="mk">•</span> The sharp small-<code>β</code> constant (<code>β/(2N²)</code> for <code>SU(N)</code>): it needs <code>∫ |tr g|²</code>, which a general group does not give. The bound here is of order <code>β</code>.</p><p class="li"><span class="mk">•</span> The identification of <code>letter</code> with a ratio of Bessel functions (<code>I₂/I₁</code> for <code>SU(2)</code>, <code>I₁/I₀</code> for <code>U(1)</code>; <code>YMGap/WilsonBessel.lean</code> has the series).</p></details>
+<details class="wr"><summary><code>YMGap/PlaquetteLetter.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> The spatial coupling. With <code>βs &gt; 0</code> the plaquette is not an exact eigenfunction; <code>letter⁴</code> is the leading term of its decay rate. No bound on the correction is proved.</p><p class="li"><span class="mk">•</span> The use of this rate in <code>YMGap/TimeClustering.lean</code>, whose strong-coupling clustering has the cruder rate <code>63 (e^{4|β|} − 1)</code> per time step.</p><p class="li"><span class="mk">•</span> <code>ScalarCommutant</code> for the gauge groups of the submission (<code>G.Simple</code>); it is proved in dimension one in <code>LatticeLetter.lean</code>.</p><p class="li"><span class="mk">•</span> Larger loops and other representations (the rest of the letters), and any step on <code>wordLossContraction</code>.</p></details>
+<details class="wr"><summary><code>YMGap/PlaquetteDecay.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> The spatial plaquettes. With a spatial coupling the plaquette is not an eigenfunction and <code>letter⁴</code> is the leading term of its decay; no bound on the correction is proved, and the volume-uniform clustering of <code>YMGap/TimeClustering.lean</code> keeps its own cruder rate.</p><p class="li"><span class="mk">•</span> A coupling <code>β</code> with <code>letter β ^ 4 = 1/q</code>: <code>plaquette_decay_flip</code> is conditional on it. Nothing here shows that one exists or what it is (<code>letter</code> is not shown to be continuous or monotone).</p><p class="li"><span class="mk">•</span> That one time step of the lattice <i>is</i> the thesis's flip. The statement is that both multiply by a fixed weight per step; the equation <code>letter⁴ = 1/q</code> is what would identify them.</p></details>
+<details class="wr"><summary><code>YMGap/LetterFlip.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> <code>KineticContraction</code> is not proved. It is the kinetic step's contraction on the whole complement of the constants (the letters of every representation, tensorised over the links); this project has the letters of matrix entries of one link and of a plaquette only. With it, <code>heat_form_le_of_kineticContraction</code> is the concrete form of <code>letter_through_potential</code> for <code>YM.Slice.heat</code>.</p><p class="li"><span class="mk">•</span> The bound controls the second eigenvalue and not its ratio to the first. The first eigenvalue is bounded below only by <code>⟪D e, e⟫²</code>, which is the square of a partition function of the slice and falls exponentially with the volume. So this is not a gap and not <code>WordLossContraction</code>.</p><p class="li"><span class="mk">•</span> <code>delta_scale_invariant</code> is an identity about a function <code>L</code>; no theory in this project is scale invariant. It records why the doubling criterion's input can only hold past the scaling regime.</p></details>
+<details class="wr"><summary><code>YMGap/LetterCoupling.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> Uniqueness of <code>β_q</code>. The letter is shown monotone, not strictly monotone.</p><p class="li"><span class="mk">•</span> The value of <code>β_q</code>. Nothing here computes it (for <code>SU(2)</code> and <code>U(1)</code> the letter is a ratio of Bessel functions, <code>LatticeLetter.lean</code>; not formalised).</p><p class="li"><span class="mk">•</span> The spatial coupling. Everything about the plaquette is at zero spatial coupling, in the kinetic kernel of <code>PlaquetteLetter.lean</code>. With a spatial coupling the plaquette is not an eigenfunction and <code>letter⁴</code> is only the leading term of its decay.</p><p class="li"><span class="mk">•</span> Any step on <code>wordLossContraction</code>. <code>plaqLoss_succ</code> has its form for one word (the plaquette) and one kernel (the kinetic step at zero spatial coupling). The open statement is for every word, in the mixed state of the submission's family, with the spatial plaquettes in the action. No theorem here reaches the terminal.</p></details>
+<details class="wr"><summary><code>YMGap/RepLetter.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> Completeness. That the entries of the irreducible representations span the square-integrable functions (Peter–Weyl) is not in Mathlib and not proved here, so this file gives eigenvalues of the kinetic step, not the statement that there are no others.</p><p class="li"><span class="mk">•</span> The representations themselves. <code>Rep</code> is a structure; the defining representation is the only instance built.</p><p class="li"><span class="mk">•</span> The potential. These are numerators of the kinetic step. The eigenvalues of the full step <code>D K D</code> are not products of one-link numbers, and nothing here bounds them.</p></details>
+<details class="wr"><summary><code>YMGap/KineticSlice.lean</code>: What is not here</summary><p class="">A mass gap. The bound is on the second eigenvalue of the full step in units of the kinetic vacuum <code>linkZ^{#links}</code>; the first eigenvalue of the full step is not bounded below here, so the ratio is not controlled. The constant is the Doeblin one, which tends to 1 as <code>β → ∞</code>.</p></details>
+<details class="wr"><summary><code>YMGap/PlaquetteWeightClustering.lean</code>: What is not here</summary><p class="">Reflection positivity and the transfer operator for a general plaquette weight. The files after <code>TimeClustering.lean</code> (the Hankel inequalities, the infinite-volume limit, <code>limit_channel_operator</code>) are still stated for the Wilson weight only. No statement about a blocking map: this file says what a plaquette weight has to satisfy, not that blocking the Wilson weight produces one that does.</p></details>
+<details class="wr"><summary><code>YMGap/GoldenTree.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> The Gaussian measure with this covariance and reflection positivity of all its cylinder observables (the note's §3, second half). Only the two-point statement is proved.</p><p class="li"><span class="mk">•</span> That <code>2 log φ/√5</code> is the residue of <code>ζ_{ℚ(√5)}</code> at <code>s = 1</code> and equals <code>L(1, χ₅)</code>, and that <code>log φ</code> is the regulator of <code>ℚ(√5)</code>. <code>golden_residue</code> here is the identity between real numbers only; the identification is in <code>YMGap/GoldenArithmetic.lean</code>, on a copy of <code>GoldenResidue.lean</code> from the rh-lean repository adapted to this pin.</p><p class="li"><span class="mk">•</span> Any statement about a lattice in four dimensions. On an amenable graph the parameter <code>6 − √5 &lt; 4</code> is inside the spectrum of the adjacency operator.</p></details>
+<details class="wr"><summary><code>YMGap/InfiniteVolume.lean</code>: What is not here</summary><p class="">Uniqueness is among the periodic lattices of the submission. Other boundary conditions are not treated, so this is not uniqueness of the Gibbs state in the sense of Dobrushin, Lanford and Ruelle. Strong coupling only.</p></details>
+<details class="wr"><summary><code>YMGap/PlaquetteCell.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> That the four links of a lattice plaquette are distinct and that two neighbouring plaquettes share exactly one link (true for side at least three; <code>YMGap/PlaquetteCount.lean</code> has the upper bounds 6 and 21, and <code>21</code> is also the number of incidences of the Fano plane).</p><p class="li"><span class="mk">•</span> Any statement that the transfer kernel or the letter (<code>YMGap/LatticeLetter.lean</code>) sees the Fano structure.</p></details>
+<details class="wr"><summary><code>YMGap/NormTwo.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> <code>E₈</code> itself and its <code>240 = 48 + 192</code>: the other <code>128</code> roots have half-integer coordinates, and <code>E8Block.lean</code> has only the ambient rings. Barnes–Wall and any theta series.</p><p class="li"><span class="mk">•</span> Any statement about gauge fields. <code>HalfBlockKernel.lean</code> has a deterministic half-step block map; the submission's blocks have odd side, so the norm-two step is not one of its levels.</p></details>
+<details class="wr"><summary><code>YMGap/HalfBlockKernel.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> <b>No measure and no noise.</b> The map is deterministic. The submission's kernel averages over frames and adds noise around the straight transport, which its estimates need; nothing of that kind is built for the half-step.</p><p class="li"><span class="mk">•</span> <b>No periodic lattice.</b> On the submission's cubic tori a half-step does not land on a cubic torus: the coarse torus is <code>ℤ⁴/β ℤ⁴</code> for a quaternion <code>β</code>. The family of such tori is where the level enters; it is not set up.</p><p class="li"><span class="mk">•</span> <b>No contraction.</b> Nothing here says the half-step contracts anything. The thesis's bound is for functions on the classes of lattices, and no statement carries it to functions of gauge fields.</p><p class="li"><span class="mk">•</span> The two-half-step link is not the submission's link: it follows a different path between the same points.</p></details>
+<details class="wr"><summary><code>YMGap/HalfStep.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> A measure. The noise kernel is <code>YMGap/HalfStepNoise.lean</code>; Haar measure carried to Haar measure is <code>YMGap/HalfStepHaar.lean</code>.</p><p class="li"><span class="mk">•</span> The lattices of the fifteen classes at level 167 and their half-steps as integer matrices <code>M</code> (from the Brandt module); <code>halfStep</code> takes any <code>M</code>, and none of those is entered here.</p><p class="li"><span class="mk">•</span> Any contraction.</p></details>
+<details class="wr"><summary><code>YMGap/E8Block.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> <b><code>E₈</code> itself.</b> The identities are proved for every point of the ambient rings (<code>Oct ℤ</code>, or any commutative ring, and <code>ℤ[φ]⁴</code>). <code>E₈</code> is a sublattice of each in doubled coordinates: the octavians, and the icosians. That those sublattices are closed under the products is in the rh-lean files above and is not ported.</p><p class="li"><span class="mk">•</span> The closed form <code>A(φⁿ x) = h₁ φ²ⁿ + h₂ φ⁻²ⁿ</code>. It follows from <code>three_term</code>; it is not written.</p><p class="li"><span class="mk">•</span> <b>A gauge field, a measure, a block kernel.</b> Nothing here is about fields on these lattices. The only block map for gauge fields in this project is the deterministic quaternion half-step on <code>ℤ⁴</code> (<code>YMGap/HalfBlockKernel.lean</code>); the submission's levels are scalar blocks of odd side on <code>ℤ⁴</code>.</p><p class="li"><span class="mk">•</span> <b>A contraction.</b> Nothing here bounds anything of the Yang–Mills construction. The file states the geometry of two block steps.</p><p class="li"><span class="mk">•</span> A count of the half-steps of a given norm (<code>240 σ₃(n)</code> octavians; <code>120 σ_K(ν)</code> icosians, a computation in rh-lean's <code>golden_icosian/check_theta.out</code>).</p></details>
+<h3>The row Γ3 of the plan (as written): why flat ℤ⁴ is the difficulty</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ3</td></tr><tr><th style="width:190px">The statement</th><td><b>Curvature.</b> On the <code>(2,3,n)</code> ladder the gap is <code>\|K\|/4</code> (<code>mckean_halfplane</code>, <code>ladder_massGap</code>), zero at <code>n = 6</code> only</td></tr><tr><th style="width:190px">Where</th><td>mechanisms note §3.20</td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>four meeting points, as written there: (1) space-time <code>ℤ⁴</code> is flat, <code>n = 6</code>, "the geometry of space-time gives no gap", which is why weak coupling is hard: links near the identity see only the flat tangent space of the group; (2) the gauge group is on the sphere side (<code>SU(2) = S³</code>, <code>Ric = 2</code>), and that curvature is what the strong-coupling argument uses (<code>β &lt; 1/12</code>); (3) Bolza and the Hurwitz units; (4) the hyperbolic side "would enter through a map from the Yang–Mills states off the vacuum to a space where a gapped operator of this kind acts and dominates their transfer operator", giving <code>ContractsAt V ℓ w</code> with <code>w = 2√q/(q+1)</code>: <code>0.866</code> at <code>q = 3</code>, gap <code>0.144/ℓ</code>. No such map exists in either repository</td></tr></tbody></table></div>
+</section>
+
+<footer>The pictures are computed in the browser (float64, or exact integer counts) from the formulas of the Lean statements and definitions named beside them: pictures, not receipts and not statuses. Where the browser computes what this folder's Lean does not state, the page says so beside it. Every status on this page is read from <code>dag/graph.jsonl</code> and <code>dag/statements.jsonl</code>, written by <code>scripts/graph.py</code> from the compiled project on 2026-11-18: 3897 theorems, 187 statements, 70 doors, one <code>sorry</code> (<code>wordLossContraction</code>). Modules of <code>YMGap/</code> on disk with no theorem in that reading: none. The terminal <code>JointExistenceWithGap</code> is proved from the <code>sorry</code>; nothing here says the gap is proved. Regenerate: <code>python3 scripts/graph.py</code>, then this page's script.</footer>
+</main>
+<div id="tip"></div>
+<script>
+'use strict';
+const D = {"window":0.0039,"bar":650000.0,"sharp":896677.2};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : !isFinite(v) ? String(v) : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open, w}],
+//   hlines: [{y, label, color}], vlines: [{x, label, color}], bands: [{y0, y1, label}], xbands: [{x0, x1, label}], marks: [{x, y, label, color}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label || '')}</text>`; });
+  (o.xbands || []).forEach(b => { const x0 = fx(Math.max(b.x0, o.x.min)), x1 = fx(Math.min(b.x1, o.x.max));
+    s += `<rect class="bandr" x="${x0}" y="${m.t}" width="${x1 - x0}" height="${H - m.t - m.b}"/><text x="${(x0 + x1) / 2}" y="${m.t + 13}" text-anchor="middle">${esc(b.label || '')}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { if (h.y < o.y.min || h.y > o.y.max) return; const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.vlines || []).forEach(h => { if (h.x < o.x.min || h.x > o.x.max) return; const x = fx(h.x); s += `<line class="hl" x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${x + 5}" y="${m.t + 12}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', inb = p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max && isFinite(p[1]);
+    if (q.line && q.pts.length > 1){ let d = '', pen = false; q.pts.forEach(p => { if (inb(p)){ d += (pen ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1); pen = true; } else pen = false; });
+      s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${q.w || 1.8}"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`; }
+    if (q.r !== 0 && !(q.line && q.r === undefined)) q.pts.filter(inb).forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  (o.marks || []).forEach(k => { if (k.x < o.x.min || k.x > o.x.max || k.y < o.y.min || k.y > o.y.max) return; const c = k.color || 'var(--ink)';
+    s += `<circle cx="${fx(k.x).toFixed(1)}" cy="${fy(k.y).toFixed(1)}" r="4.5" fill="${c}" stroke="var(--panel)" stroke-width="1.5"/><text class="hl-t" x="${(fx(k.x) + 8).toFixed(1)}" y="${(fy(k.y) - 7).toFixed(1)}" fill="${c}">${esc(k.label || '')}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || (Number.isInteger(b.v) ? String(b.v) : fmt(b.v, 3)))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+// a free drawing: frame(W, H, x0, x1, y0, y1) gives {X, Y, s} maps from data to pixels with equal or free scales
+function frame(W, H, x0, x1, y0, y1, pad = 14){ const X = v => pad + (v - x0) / (x1 - x0) * (W - 2 * pad), Y = v => H - pad - (v - y0) / (y1 - y0) * (H - 2 * pad); return {X, Y, W, H}; }
+const pathOf = (pts, F) => pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ',' + F.Y(p[1]).toFixed(1)).join('');
+// a slider bound to a readout: slider(id, v => {...}) calls back with the number now and on every input
+function slider(id, cb){ const el = $(id), run = () => cb(+el.value); el.addEventListener('input', run); run(); }
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+// a link to a place on this page scrolls by script, so it also works where the page is shown as a snapshot (a data: URL has no fragment navigation)
+document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+  let id = a.getAttribute('href').slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (!el) return;
+  ev.preventDefault(); el.scrollIntoView({block: 'start'}); if (location.protocol !== 'data:'){ try { history.pushState(null, '', '#' + encodeURIComponent(id)); } catch (e) {} } });
+addEventListener('popstate', () => { let id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (el) el.scrollIntoView({block: 'start'}); else if (!id) scrollTo(0, 0); });
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const C = k => 'var(--c' + k + ')';
+const stat = (b, s) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`;
+const PHI = (1 + Math.sqrt(5)) / 2;
+function eqFrame(W, x0, x1, y0, y1, pad = 12){ const s = (W - 2 * pad) / (x1 - x0), Hh = s * (y1 - y0) + 2 * pad;
+  return {W, H: Hh, s, X: v => pad + (v - x0) * s, Y: v => Hh - pad - (v - y0) * s}; }
+const svgWrap = (F, s, aria) => `<svg class="pic" viewBox="0 0 ${F.W} ${F.H.toFixed(0)}" role="img" aria-label="${esc(aria)}">${s}</svg>`;
+// the series of WilsonBessel.besselI: I_n(x) = Σ_k (x/2)^{2k+n} / (k! (k+n)!), summed term by term (term_succ)
+function besselI(n, x){ let t = 1; for (let i = 1; i <= n; i++) t *= (x / 2) / i; let s = t;
+  for (let k = 0; k < 2000; k++){ t *= (x / 2) * (x / 2) / ((k + 1) * (k + 1 + n)); s += t; if (t < s * 1e-17 && k > x) break; } return s; }
+const ratioI = (m, n, x) => x === 0 ? (m === n ? 1 : 0) : besselI(m, x) / besselI(n, x);
+// quadrature of the definition of the letter: ∫ ret · w / ∫ w, Haar on the class angle
+function letterQuad(group, beta){ const N = 2000; let num = 0, den = 0;
+  for (let k = 0; k <= N; k++){ const th = Math.PI * k / N, wq = (k === 0 || k === N) ? 0.5 : 1;
+    const haar = group === 'u1' ? 1 : Math.sin(th) ** 2, w = Math.exp(-beta * (1 - Math.cos(th)));
+    num += wq * haar * w * Math.cos(th); den += wq * haar * w; } return num / den; }
+const letterU1 = b => ratioI(1, 0, b), letterSU2 = (b, j = 0.5) => ratioI(Math.round(2 * j + 1), 1, b);
+function bisect(f, lo, hi){ for (let i = 0; i < 100; i++){ const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; } return (lo + hi) / 2; }
+
+// ---------------------------------------------------------------- 1 · the law
+let G1 = 'u1';
+function drawLaw(){
+  const b = +$('b1').value; $('b1v').textContent = fmt(b);
+  const N = 720, dens = [], th0 = G1 === 'u1' ? -Math.PI : 0;
+  let Z = 0; const f = th => (G1 === 'u1' ? 1 : Math.sin(th) ** 2) * Math.exp(-b * (1 - Math.cos(th)));
+  for (let k = 0; k <= N; k++){ const th = th0 + (Math.PI - th0) * k / N; dens.push([th, f(th)]); Z += f(th) * (Math.PI - th0) / N * ((k === 0 || k === N) ? 0.5 : 1); }
+  dens.forEach(p => p[1] /= Z);
+  const pmax = Math.max(...dens.map(p => p[1]));
+  // the plaquette, its four links, and the polar weight
+  const F = eqFrame(560, -2.6, 2.6, -1.55, 1.55);
+  let s = '';
+  const sq = [[-2.35, -1.05], [-0.95, -1.05], [-0.95, 0.35], [-2.35, 0.35]];
+  const lab = ['U(x,i)', 'U(x+eᵢ,j)', 'U(x+eⱼ,i)⁻¹', 'U(x,j)⁻¹'];
+  for (let k = 0; k < 4; k++){ const a = sq[k], c = sq[(k + 1) % 4], mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
+    s += `<line x1="${F.X(a[0])}" y1="${F.Y(a[1])}" x2="${F.X(c[0])}" y2="${F.Y(c[1])}" stroke="${C(1)}" stroke-width="2.4"/>`;
+    const dx = c[0] - a[0], dy = c[1] - a[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, hx = mx + 0.08 * ux, hy = my + 0.08 * uy;
+    s += `<path d="M${F.X(hx)},${F.Y(hy)}L${F.X(hx - 0.14 * ux + 0.07 * uy)},${F.Y(hy - 0.14 * uy - 0.07 * ux)}L${F.X(hx - 0.14 * ux - 0.07 * uy)},${F.Y(hy - 0.14 * uy + 0.07 * ux)}Z" fill="${C(1)}"/>`;
+    const ox = k === 1 ? 0.12 : k === 3 ? -0.12 : 0, oy = k === 0 ? -0.2 : k === 2 ? 0.14 : 0;
+    s += `<text x="${F.X(mx + ox)}" y="${F.Y(my + oy)}" text-anchor="${k === 1 ? 'start' : k === 3 ? 'end' : 'middle'}" class="ink">${lab[k]}</text>`; }
+  s += `<text x="${F.X(-1.65)}" y="${F.Y(-0.38)}" text-anchor="middle">plaquette U x i j</text><text x="${F.X(-2.35)}" y="${F.Y(-1.05) + 14}" text-anchor="middle">x</text>`;
+  const cx = 1.25, R0 = 0.62;
+  s += `<circle cx="${F.X(cx)}" cy="${F.Y(0)}" r="${(R0 * F.s).toFixed(1)}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+  const pts = []; const full = G1 === 'u1' ? dens : dens.concat(dens.slice().reverse().map(p => [-p[0], p[1]]));
+  full.forEach(p => { const r = R0 * (1 + 0.85 * p[1] / pmax); pts.push([cx + r * Math.cos(p[0]), r * Math.sin(p[0])]); });
+  s += `<path d="${pathOf(pts, F)}Z" fill="none" stroke="${C(2)}" stroke-width="2"/>`;
+  s += `<circle cx="${F.X(cx + R0)}" cy="${F.Y(0)}" r="4" fill="${C(3)}"/><text x="${F.X(cx + R0) + 6}" y="${F.Y(0) + 14}">θ = 0, the identity</text><text x="${F.X(cx - R0) - 4}" y="${F.Y(0) + 4}" text-anchor="end">θ = π</text>`;
+  $('c1a').innerHTML = svgWrap(F, s, 'A plaquette and the weight of its holonomy angle');
+  plot($('c1b'), {x: {min: th0, max: Math.PI, label: 'holonomy angle θ' + (G1 === 'u1' ? '' : ' (class angle)')}, y: {min: 0, max: pmax * 1.08, label: 'density'},
+    series: [{pts: dens, line: true, color: C(2)}], vlines: [{x: 0, label: 'identity', color: C(3)}]});
+  let m1 = 0, m2 = 0; for (let k = 0; k <= N; k++){ const p = dens[k], wq = ((k === 0 || k === N) ? 0.5 : 1) * (Math.PI - th0) / N; m1 += wq * p[1] * Math.cos(p[0]); m2 += wq * p[1] * (1 - Math.cos(p[0])); }
+  $('st1').innerHTML = stat(fmt(m1), '⟨cos θ⟩ of one plaquette factor') + stat(fmt(m2), '⟨1 − cos θ⟩: the mean energy of the term')
+    + stat(fmt(G1 === 'u1' ? letterU1(b) : letterSU2(b)), G1 === 'u1' ? 'I₁(β)/I₀(β)' : 'I₂(β)/I₁(β)') + stat(b > 0 ? fmt(1 / Math.sqrt(b)) : '∞', '1/√β, the width at large β');
+}
+
+// ---------------------------------------------------------------- 2 · the letter
+function drawLetter(){
+  const b = +$('b2').value, j = +$('j').value, q = +$('q').value; $('b2v').textContent = fmt(b); $('jv').textContent = j === 0.5 ? '½' : (Number.isInteger(j) ? j : (2 * j) + '/2'); $('qv').textContent = fmt(q);
+  const U = [], S = [], Sj = [], S4 = [], EU = [], ES = [];
+  for (let x = 0; x <= 40.0001; x += 0.2){ const u = letterU1(x), s = letterSU2(x), sj = letterSU2(x, j); U.push([x, u]); S.push([x, s]); Sj.push([x, sj]); S4.push([x, s ** 4]);
+    if (x > 0){ EU.push([x, -4 * Math.log(u)]); ES.push([x, -4 * Math.log(s)]); } }
+  const target = Math.pow(q, -0.25), bqU = bisect(x => letterU1(x) - target, 0, 400), bqS = bisect(x => letterSU2(x) - target, 0, 400);
+  plot($('c2a'), {x: {min: 0, max: 40, label: 'β (the Lean\'s normalisation: price = 1 − Re tr g / d)'}, y: {min: 0, max: 1.02, label: 'letter'},
+    hlines: [{y: 1, label: 'letter → 1 as β → ∞', color: 'var(--muted)'}, {y: target, label: 'q^(−1/4)', color: C(5)}], vlines: [{x: b, label: 'β', color: 'var(--muted)'}],
+    series: [{pts: U, line: true, color: C(1)}, {pts: S, line: true, color: C(2)}, {pts: Sj, line: true, color: C(4), dash: true}, {pts: S4, line: true, color: C(3)}],
+    marks: [{x: bqU, y: target, label: 'β_q U(1)', color: C(1)}, {x: bqS, y: target, label: 'β_q SU(2)', color: C(2)}]});
+  plot($('c2b'), {x: {min: 0.2, max: 40, log: true, label: 'β'}, y: {min: 0.02, max: 40, log: true, label: '−4 log letter, per time step'},
+    series: [{pts: EU, line: true, color: C(1)}, {pts: ES, line: true, color: C(2)}], vlines: [{x: Math.max(0.2, b), label: 'β', color: 'var(--muted)'}],
+    marks: [{x: bqS, y: Math.log(q), label: 'log q', color: C(5)}, {x: bqU, y: Math.log(q), label: '', color: C(5)}]});
+  const lu = letterU1(b), ls = letterSU2(b), lj = letterSU2(b, j);
+  $('st2').innerHTML = stat(fmt(lu, 6), 'U(1): I₁/I₀') + stat(fmt(letterQuad('u1', b), 6), 'U(1): the definition by quadrature')
+    + stat(fmt(ls, 6), 'SU(2): I₂/I₁') + stat(fmt(letterQuad('su2', b), 6), 'SU(2): the definition by quadrature')
+    + stat(fmt(lj, 5), 'SU(2) spin j: I₂ⱼ₊₁/I₁') + stat(fmt(ls ** 4, 5), 'letter⁴, one plaquette step (SU(2))')
+    + stat(fmt((1 - ls) / 2, 5), 'flip fraction t₀ = (1 − letter)/2') + stat(b > 0 ? fmt(-4 * Math.log(ls), 5) : '∞', 'energy −4 log letter (SU(2))')
+    + stat(fmt(bqU, 5) + ' , ' + fmt(bqS, 5), 'β_q for U(1), SU(2): letter⁴ = 1/q') + stat(fmt(1 - Math.exp(-2 * b) / (b === 0 ? 1 : Math.exp(-b) * besselI(1, b) * 2 / b), 5), 'Doeblin constant 1 − e^(−2β)/linkZ (SU(2), linkZ = 2e^(−β)I₁(β)/β by the Bessel formula)');
+}
+
+// ---------------------------------------------------------------- 3 · Bessel ratios
+function drawBessel(){
+  const x0 = +$('x').value; $('xv').textContent = fmt(x0);
+  const series = [], cols = [1, 2, 3, 4, 5, 6];
+  for (let n = 0; n <= 5; n++){ const r = [], bd = []; for (let x = 0; x <= 14.0001; x += 0.05){ r.push([x, ratioI(n + 1, n, x)]); bd.push([x, x / (2 * (n + 1))]); }
+    series.push({pts: r, line: true, color: C(cols[n])}, {pts: bd, line: true, dash: true, w: 1.1, color: C(cols[n])}); }
+  plot($('c3'), {w: 1100, h: 340, x: {min: 0, max: 14, label: 'x'}, y: {min: 0, max: 1.05, label: 'I_{n+1}(x) / I_n(x)'}, series,
+    hlines: [{y: Math.sqrt(3) / 2, label: '√3/2: the Hecke factor at q = 3', color: 'var(--ink)'}], vlines: [{x: 2 * Math.sqrt(3), label: 'x = 2√3', color: 'var(--ink)'}, {x: x0, label: 'x', color: 'var(--muted)'}],
+    marks: [{x: x0, y: ratioI(2, 1, x0), label: 'I₂/I₁', color: C(2)}]});
+  $('lg3').innerHTML = [0, 1, 2, 3, 4, 5].map(n => `<span style="color:${C(cols[n])}"><i class="ln"></i>n = ${n}</span>`).join('');
+  const r21 = ratioI(2, 1, x0);
+  $('st3').innerHTML = stat(fmt(r21, 6), 'I₂(x)/I₁(x)') + stat(fmt(x0 / 4, 6), 'the bound x/4') + stat(fmt(Math.sqrt(3) / 2, 6), '√3/2')
+    + stat(r21 <= Math.sqrt(3) / 2 ? 'within' : 'above', 'I₂/I₁ against √3/2 at this x') + stat(fmt(2 * Math.sqrt(3), 6), '2√3')
+    + stat(fmt(besselI(3, x0) / besselI(0, x0), 5) + ' ≤ ' + fmt((x0 / 2) ** 3 / 6, 5), 'I₃/I₀ ≤ (x/2)³/3! (besselI_le)');
+}
+
+// ---------------------------------------------------------------- 4 · the cluster recursion
+function plaqLinks(x, i, j){ const e = k => [0, 1, 2, 3].map(t => t === k ? 1 : 0), add = (a, b) => a.map((v, t) => v + b[t]);
+  return [[x, i], [add(x, e(i)), j], [add(x, e(j)), i], [x, j]].map(l => l[0].join(',') + '|' + l[1]); }
+const MEET = (() => { const c = plaqLinks([0, 0, 0, 0], 0, 1), out = [];
+  for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c2 = -1; c2 <= 1; c2++) for (let d = -1; d <= 1; d++)
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++){ const L = plaqLinks([a, b, c2, d], i, j); if (L.some(l => c.includes(l))) out.push({x: [a, b, c2, d], i, j}); }
+  const through = []; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c2 = -1; c2 <= 1; c2++) for (let d = -1; d <= 1; d++)
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++){ if (plaqLinks([a, b, c2, d], i, j).includes('0,0,0,0|0')) through.push(1); }
+  return {out, through: through.length}; })();
+function drawPlaquettes(){
+  const P = [[1, 0], [0, 1], [0.42, 0.3], [-0.36, 0.42]], pr = v => [v[0] * P[0][0] + v[1] * P[1][0] + v[2] * P[2][0] + v[3] * P[3][0], v[0] * P[0][1] + v[1] * P[1][1] + v[2] * P[2][1] + v[3] * P[3][1]];
+  const F = eqFrame(560, -1.9, 2.5, -1.6, 2.3); let s = '';
+  const items = MEET.out.map(p => { const e = k => [0, 1, 2, 3].map(t => t === k ? 1 : 0), add = (a, b) => a.map((v, t) => v + b[t]);
+    const cs = [p.x, add(p.x, e(p.i)), add(add(p.x, e(p.i)), e(p.j)), add(p.x, e(p.j))].map(pr); const centre = p.x.every(v => v === 0) && p.i === 0 && p.j === 1;
+    return {cs, centre, tip: `plaquette at (${p.x.join(', ')}), plane (${p.i}, ${p.j})`, depth: p.x[2] * 0.3 + p.x[3] * 0.4}; }).sort((a, b) => a.depth - b.depth);
+  items.forEach(t => { if (t.centre) return; s += `<path d="${pathOf(t.cs, F)}Z" fill="${C(1)}" fill-opacity="0.07" stroke="${C(1)}" stroke-width="1.1" data-tip="${esc(t.tip)}"/>`; });
+  items.filter(t => t.centre).forEach(t => { s += `<path d="${pathOf(t.cs, F)}Z" fill="var(--ink)" fill-opacity="0.35" stroke="var(--ink)" stroke-width="2.2" data-tip="${esc(t.tip + ': the given plaquette')}"/>`; });
+  const ax = ['0', '1', '2', '3']; P.forEach((v, k) => { s += `<line x1="${F.X(-1.75)}" y1="${F.Y(-1.45)}" x2="${F.X(-1.75 + 0.35 * v[0])}" y2="${F.Y(-1.45 + 0.35 * v[1])}" stroke="var(--muted)" stroke-width="1.2"/><text x="${F.X(-1.75 + 0.42 * v[0])}" y="${F.Y(-1.45 + 0.42 * v[1]) + 4}" text-anchor="middle">${ax[k]}</text>`; });
+  $('c4a').innerHTML = svgWrap(F, s, 'Plaquettes sharing a link with one plaquette');
+  return MEET;
+}
+const W = b => 63 * (Math.exp(4 * Math.abs(b)) - 1);
+const BSTAR = Math.log(1 + 1 / 63) / 4, GOLDW = 1 / (PHI * PHI), GOLDC = Math.log(1 + GOLDW / 63) / 4;
+function drawCluster(){
+  const b = +$('b4').value; $('b4v').textContent = fmt(b, 3);
+  const pts = [], rate = []; for (let x = 0; x <= 0.0045; x += 0.00002){ pts.push([x, W(x)]); if (x > 0 && W(x) < 1) rate.push([x, -Math.log(W(x))]); }
+  plot($('c4b'), {x: {min: 0, max: 0.0045, label: '|β|', fmt: v => v === 0 ? '0' : v.toExponential(0)}, y: {min: 0, max: 1.3, label: 'weight per step'}, xbands: [{x0: 0, x1: BSTAR, label: 'weight < 1'}],
+    hlines: [{y: 1, label: '1', color: 'var(--open)'}, {y: GOLDW, label: 'φ⁻²', color: C(5)}], vlines: [{x: b, label: 'β', color: 'var(--muted)'}],
+    series: [{pts, line: true, color: C(1)}], marks: [{x: BSTAR, y: 1, label: 'log(1 + 1/63)/4', color: 'var(--open)'}, {x: GOLDC, y: GOLDW, label: 'goldenCoupling', color: C(5)}, {x: b, y: W(b), label: '', color: C(1)}]});
+  plot($('c4c'), {w: 1100, h: 300, x: {min: 0.00002, max: 0.0045, log: true, label: '|β|'}, y: {min: 0, max: 12, label: 'rate per lattice step'},
+    series: [{pts: rate.filter(p => p[0] >= 0.00002), line: true, color: C(1)}], hlines: [{y: 2 * Math.log(PHI), label: '2 log φ', color: C(5)}],
+    vlines: [{x: GOLDC, label: 'goldenCoupling', color: C(5)}, {x: BSTAR, label: 'weight = 1', color: 'var(--open)'}, {x: Math.max(b, 0.00002), label: 'β', color: 'var(--muted)'}]});
+  const w = W(b), M = drawPlaquettes();
+  $('st4').innerHTML = stat(M.through, 'plaquettes of ℤ⁴ through a link (counted here; card_through_le: ≤ 6)') + stat(M.out.length, 'plaquettes meeting the given one, itself included (counted here; card_meeting_le: ≤ 21)')
+    + stat(fmt(w, 5), 'weight 63(e^(4β) − 1) at this β') + stat(w < 1 ? fmt(-Math.log(w), 5) : 'none', 'decay rate −log weight per step')
+    + stat(fmt(BSTAR, 4), 'β where the weight is 1') + stat(fmt(GOLDC, 4), 'goldenCoupling = log(1 + φ⁻²/63)/4') + stat(fmt(2 * Math.log(PHI), 6), '2 log φ');
+  // the distance
+  const lo = 1e-4, hi = 1e7, vl = [{x: GOLDC, label: 'golden', color: C(5)}];
+  if (D.window) vl.push({x: D.window, label: '|β| < ' + D.window + ' (PLAN.md)', color: C(3)});
+  if (D.bar) vl.push({x: D.bar, label: 'bar > ' + fmt(D.bar) + ' (PLAN.md)', color: 'var(--open)'});
+  if (D.sharp) vl.push({x: D.sharp, label: '', color: 'var(--open)'});
+  plot($('c4d'), {w: 1100, h: 170, x: {min: lo, max: hi, log: true, label: 'β (logarithmic)'}, y: {min: 0, max: 1, label: '', ticks: []},
+    xbands: D.window && D.bar ? [{x0: D.window, x1: D.bar, label: 'no theorem of this folder covers this band'}] : [], vlines: vl});
+  $('st4d').innerHTML = (D.window ? stat(D.window, 'the window, read from PLAN.md') + stat(fmt(BSTAR, 4), 'log(1 + 1/63)/4, from the formula') : '')
+    + (D.bar ? stat(fmt(D.bar), 'the reference coupling, read from PLAN.md') : '') + (D.sharp ? stat(fmt(D.sharp, 7), 'the sharp threshold, read from PLAN.md') : '')
+    + (D.window && D.bar ? stat(fmt(D.bar / D.window, 3), 'their ratio') : '');
+}
+
+// ---------------------------------------------------------------- 5 · the cell
+const fanoLine = i => [i % 7, (i + 1) % 7, (i + 3) % 7];
+const mirror = [0, 3, 6, 1, 5, 4, 2];
+const choice = (x, y, z) => [x ? 1 : 3, y ? 2 : 6, z ? 4 : 5];
+const code = [[0, 0, 1], [1, 0, 0], [0, 1, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1], [0, 1, 1]];
+const unitName = p => { const c = code[p], q = ['', 'i', 'j', 'k'][c[0] + 2 * c[1]]; return q === '' ? 'ℓ' : q + (c[2] ? 'ℓ' : ''); };
+const isLine = T => [0, 1, 2, 3, 4, 5, 6].some(i => { const L = fanoLine(i); return T.every(t => L.includes(t)); });
+let CH = [true, true, true];
+function drawCell(){
+  const circ = choice(true, true, true), verts = circ.map(m => mirror[m]);
+  const Vp = {}; [[0, 1.0], [-0.866, -0.5], [0.866, -0.5]].forEach((p, k) => { Vp[verts[k]] = p; });
+  circ.forEach((m, k) => { const others = verts.filter((_, t) => t !== k); Vp[m] = [(Vp[others[0]][0] + Vp[others[1]][0]) / 2, (Vp[others[0]][1] + Vp[others[1]][1]) / 2]; });
+  Vp[0] = [0, 0];
+  const F = eqFrame(560, -1.25, 1.25, -0.95, 1.25); let s = '';
+  const A = choice(...CH), B = choice(...CH.map(v => !v)), lineA = isLine(A), lineB = isLine(B);
+  for (let i = 0; i < 7; i++){ const L = fanoLine(i), p = L.map(t => Vp[t]);
+    const col = (a, b, c) => Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-9;
+    const hiA = L.every(t => A.includes(t)), hiB = L.every(t => B.includes(t)), st = hiA ? C(2) : hiB ? C(4) : 'var(--muted)', sw = hiA || hiB ? 3 : 1.3;
+    const tipL = `fanoLine ${i} = {${L.join(', ')}}`;
+    if (col(...p)){ const xs = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); s += `<line x1="${F.X(xs[0][0])}" y1="${F.Y(xs[0][1])}" x2="${F.X(xs[2][0])}" y2="${F.Y(xs[2][1])}" stroke="${st}" stroke-width="${sw}" data-tip="${esc(tipL)}"/>`; }
+    else s += `<circle cx="${F.X(0)}" cy="${F.Y(0)}" r="${(0.5 * F.s).toFixed(1)}" fill="none" stroke="${st}" stroke-width="${sw}" data-tip="${esc(tipL)}"/>`; }
+  for (let pnt = 0; pnt < 7; pnt++){ const p = Vp[pnt], inA = A.includes(pnt), inB = B.includes(pnt), c = pnt === 0 ? 'var(--ink)' : inA ? C(2) : C(4);
+    s += `<circle cx="${F.X(p[0])}" cy="${F.Y(p[1])}" r="9" fill="${c}" stroke="var(--panel)" stroke-width="1.5" data-tip="${esc('point ' + pnt + ', code ' + code[pnt].join('') + ': ' + unitName(pnt))}"/><text x="${F.X(p[0])}" y="${F.Y(p[1]) + 4}" text-anchor="middle" style="fill:var(--panel);font-weight:650">${pnt}</text>`;
+    s += `<text x="${F.X(p[0]) + 12}" y="${F.Y(p[1]) - 9}" class="ink">${unitName(pnt)}</text>`; }
+  $('c5a').innerHTML = svgWrap(F, s, 'The Fano plane');
+  // two plaquettes glued along a link
+  const G = eqFrame(560, -2.3, 2.3, -1.25, 1.35); let t = '';
+  const sqA = [[0, -1], [0, 1], [-2, 1], [-2, -1]], sqB = [[0, -1], [0, 1], [2, 1], [2, -1]];
+  const seg = (a, b, c, lab, tip) => { t += `<line x1="${G.X(a[0])}" y1="${G.Y(a[1])}" x2="${G.X(b[0])}" y2="${G.Y(b[1])}" stroke="${c}" stroke-width="3" data-tip="${esc(tip)}"/>`;
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; t += `<circle cx="${G.X(mx)}" cy="${G.Y(my)}" r="11" fill="var(--panel)" stroke="${c}" stroke-width="1.5"/><text x="${G.X(mx)}" y="${G.Y(my) + 4}" text-anchor="middle" class="ink">${lab}</text>`; };
+  seg(sqA[0], sqA[1], 'var(--ink)', '0', 'the shared link: ℓ');
+  [[sqA[1], sqA[2]], [sqA[2], sqA[3]], [sqA[3], sqA[0]]].forEach((e, k) => seg(e[0], e[1], C(2), A[k], 'first plaquette: link ' + A[k] + ' = ' + unitName(A[k])));
+  [[sqB[1], sqB[2]], [sqB[2], sqB[3]], [sqB[3], sqB[0]]].forEach((e, k) => seg(e[0], e[1], C(4), B[k], 'second plaquette: link ' + B[k] + ' = ' + unitName(B[k])));
+  t += `<text x="${G.X(-1)}" y="${G.Y(0) + 4}" text-anchor="middle" style="fill:${C(2)}">{${A.join(', ')}}${lineA ? ': a Fano line' : ''}</text><text x="${G.X(1)}" y="${G.Y(0) + 4}" text-anchor="middle" style="fill:${C(4)}">{${B.join(', ')}}${lineB ? ': a Fano line' : ''}</text>`;
+  $('c5b').innerHTML = svgWrap(G, t, 'Two plaquettes glued on a link');
+  const xorZero = T => T.reduce((acc, p) => acc.map((v, k) => v ^ code[p][k]), [0, 0, 0]).every(v => v === 0);
+  $('st5').innerHTML = stat(new Set([0].concat(A, B)).size, 'links of the two plaquettes') + stat((lineA ? 1 : 0) + (lineB ? 1 : 0), 'of the two triples, Fano lines')
+    + stat(A.map(unitName).join(' ') + ' | ' + B.map(unitName).join(' '), 'the units of the two triples');
+  let rows = '<table><thead><tr><th>line i</th><th>fanoLine i</th><th>units (code)</th><th>through the centre 0</th><th>codes add to zero</th></tr></thead><tbody>';
+  for (let i = 0; i < 7; i++){ const L = fanoLine(i); rows += `<tr><td class="n">${i}</td><td class="n">{${L.join(', ')}}</td><td class="n">${L.map(unitName).join(', ')}</td><td>${L.includes(0) ? 'yes: a mirror pair' : 'no'}</td><td>${xorZero(L) ? 'yes' : 'no'}</td></tr>`; }
+  let triples = 0, sums = 0; for (let p = 0; p < 7; p++) for (let q = p + 1; q < 7; q++) for (let r = q + 1; r < 7; r++){ if (isLine([p, q, r])) triples++; if (xorZero([p, q, r])) sums++; }
+  rows += `</tbody></table><p class="note" style="padding:0 12px 8px">Computed here from the definitions: of the 35 triples of points, ${triples} are lines and ${sums} have codes adding to zero; the two sets agree (line_iff_sum states it).</p>`;
+  $('t5').innerHTML = rows;
+}
+
+// ---------------------------------------------------------------- 6 · the series
+// counts of integer vectors by squared length, by dynamic programming over the coordinates
+function countDP(dim, vals, scale, mod, maxN){ const top = maxN * scale; let dp = new Map(); dp.set('0|0', 1);
+  for (let c = 0; c < dim; c++){ const nd = new Map(); dp.forEach((cnt, key) => { const [n, r] = key.split('|').map(Number);
+      vals.forEach(v => { const n2 = n + v * v; if (n2 > top) return; const k2 = n2 + '|' + (((r + v) % mod) + mod) % mod; nd.set(k2, (nd.get(k2) || 0) + cnt); }); }); dp = nd; }
+  const out = new Array(maxN + 1).fill(0); dp.forEach((cnt, key) => { const [n, r] = key.split('|').map(Number); if (r === 0 && n % scale === 0) out[n / scale] += cnt; }); return out; }
+const rng = k => { const a = []; for (let v = -k; v <= k; v++) a.push(v); return a; };
+const sigma = (n, k) => { let s = 0; for (let d = 1; d <= n; d++) if (n % d === 0) s += Math.pow(d, k); return s; };
+let SER = 'z4';
+function drawSeries(){
+  const ns = +$('ns').value; $('nsv').textContent = ns;
+  const cats = [], lean = {}; let head = '', cap = '', note = '';
+  if (SER === 'z4'){
+    const r = countDP(4, rng(Math.ceil(Math.sqrt(ns))), 1, 1, ns);
+    Object.assign(lean, {0: 'NormTwo.count_zero: 1', 1: 'NormTwo.count_one: 8', 2: 'NormTwo.count_two: 24', 3: 'HalfBlock.count_three: 32', 5: 'HalfBlock.count_five: 48', 7: 'HalfBlock.count_seven: 64'});
+    for (let n = 1; n <= ns; n++){ const odd = n % 2 === 1, m = n; let o = m; while (o % 2 === 0) o /= 2; const jac = odd ? 8 * sigma(n, 1) : 24 * sigma(o, 1);
+      cats.push({label: 'n = ' + n, bars: [{v: r[n], color: lean[n] ? C(3) : C(1), tip: lean[n] ? 'a statement of this folder: ' + lean[n] : 'counted in the browser: ' + r[n]}, {v: jac, color: C(5), tip: odd ? '8σ(n), Jacobi (classical)' : '24σ(odd part of n), Jacobi (classical)'}]}); }
+    head = 'ℤ⁴: integer quaternions of norm n'; cap = 'Left bar of each pair: the count (green where this folder\'s Lean states it); right bar: Jacobi\'s four-square formula, 8σ(n) for odd n and 24σ(odd part) for even n.';
+    note = 'At n = 3, 5, 7 the Lean states 8(q + 1) = 32, 48, 64: the degree q + 1 of T_q times the eight units. At n = 2 the 24 are the roots of D₄ (three classes of eight, three_classes). The formula is classical and not a statement of this folder.';
+  } else if (SER === 'fcc'){
+    const r = countDP(3, rng(Math.ceil(Math.sqrt(2 * ns))), 1, 2, 2 * ns);
+    Object.assign(lean, {2: 'HorizonFlip.shell_counts: 12', 4: 'HorizonFlip.shell_counts: 6', 6: 'HorizonFlip.shell_counts: 24', 8: 'HorizonFlip.shell_counts: 12'});
+    for (let n = 2; n <= 2 * ns; n += 2) cats.push({label: 'N = ' + n + '\nr = √' + (n / 2), bars: [{v: r[n], color: lean[n] ? C(3) : C(1), tip: lean[n] ? 'a statement of this folder: ' + lean[n] : 'counted in the browser: ' + r[n]}]});
+    head = 'The face-centred cubic lattice D₃: points of even coordinate sum, by norm N'; cap = 'The Lean\'s norm N = x² + y² + z², radius √(N/2) in units of the nearest neighbour.';
+    note = 'The first four shells, 12, 6, 24, 12, are HorizonFlip.shell_counts (a kernel decision). The further shells are counted here.';
+  } else if (SER === 'd4'){
+    const r = countDP(4, rng(Math.ceil(Math.sqrt(2 * ns))), 1, 2, 2 * ns);
+    for (let n = 2; n <= 2 * ns; n += 2) cats.push({label: 'N = ' + n, bars: [{v: r[n], color: n === 2 ? C(3) : C(1), tip: n === 2 ? 'a statement of this folder: NormTwo.count_two: 24 (every quaternion of norm 2 has even coordinate sum)' : 'counted in the browser: ' + r[n]}]});
+    head = 'D₄: integer quaternions of even coordinate sum, by norm N'; cap = 'The 24 of norm 2 are the roots of D₄, the integer quaternions of norm two.';
+    note = 'Only the first shell is a statement of this folder (count_two counts all integer quaternions of norm two; all of them have even coordinate sum). The rest is counted here.';
+  } else if (SER === 'z8'){
+    const r = countDP(8, rng(Math.ceil(Math.sqrt(ns))), 1, 1, ns), r4 = countDP(4, rng(Math.ceil(Math.sqrt(ns))), 1, 1, ns);
+    for (let n = 1; n <= ns; n++){ let jac = 0; for (let d = 1; d <= n; d++) if (n % d === 0) jac += ((n + d) % 2 === 0 ? 1 : -1) * d * d * d; jac *= 16;
+      const bars = [{v: r[n], color: C(1), tip: 'counted in the browser: ' + r[n]}, {v: jac, color: C(5), tip: '16 Σ (−1)^(n+d) d³, Jacobi (classical)'}];
+      if (n === 2){ const inHalf = 2 * r4[2] * r4[0], each = r4[1] * r4[1]; bars.push({v: inHalf, color: C(3), tip: 'NormTwo.count_oct_two: 24 + 24 = 48 inside one quaternion half'}, {v: each, color: C(3), tip: 'NormTwo.count_oct_two: 8 · 8 = 64 with a unit in each half'}); }
+      cats.push({label: 'n = ' + n, bars}); }
+    head = 'ℤ⁸: integer octonions of norm n'; cap = 'Count; Jacobi\'s eight-square formula; at n = 2 the split of count_oct_two, 48 + 64.';
+    note = 'The Lean states the norm-two split 24 + 24 + 8 · 8 = 48 + 64 (count_oct_two, with norm_two_split); the enumeration of ℤ⁸ and the formula are the browser\'s.';
+  } else {
+    const kk = Math.floor(Math.sqrt(4 * 2 * ns)), ev = [], od = []; for (let v = -kk; v <= kk; v++) (Math.abs(v) % 2 === 0 ? ev : od).push(v);
+    const a = countDP(8, ev, 4, 4, 2 * ns), b = countDP(8, od, 4, 4, 2 * ns);
+    for (let n = 1; n <= ns; n++){ const N = 2 * n; cats.push({label: 'N = ' + N, bars: [{v: a[N] + b[N], color: C(1), tip: 'counted in the browser: ' + a[N] + ' integer + ' + b[N] + ' half-integer'}, {v: 240 * sigma(n, 3), color: C(5), tip: '240 σ₃(n), classical'}]}); }
+    head = 'E₈ = D₈ ∪ (D₈ + ½(1, …, 1)), by norm N = 2n'; cap = 'Count (integer and half-integer points of even coordinate sum); 240 σ₃(n).';
+    note = 'Not a statement of this folder\'s Lean: NormTwo.lean says that E₈ itself, its 240 = 48 + 192 and any theta series are not here. Computed here in the browser. The rh-lean file Octavians.lean states 240 unit octavians (its header, below).';
+  }
+  const vmax = Math.max(...cats.flatMap(c => c.bars.map(b => b.v)));
+  $('h6a').textContent = head; $('cap6a').textContent = cap; $('note6a').textContent = note;
+  bars($('c6a'), {w: 1100, h: 330, y: {log: true, min: 1, max: vmax * 3, label: 'points on the shell'}, cats, b: 58});
+}
+let AL = 1, KK = 1, BACK = false;
+// HalfBlock.mul, as written
+const qmul = (a, x) => [a[0] * x[0] - a[1] * x[1] - a[2] * x[2] - a[3] * x[3], a[0] * x[1] + a[1] * x[0] + a[2] * x[3] - a[3] * x[2],
+  a[0] * x[2] - a[1] * x[3] + a[2] * x[0] + a[3] * x[1], a[0] * x[3] + a[1] * x[2] - a[2] * x[1] + a[3] * x[0]];
+const qconj = a => [a[0], -a[1], -a[2], -a[3]], qn = a => a.reduce((s, v) => s + v * v, 0);
+let ICO = 0;
+const ICOS = [[[1, 0], [0, 0], [0, 0], [0, 0]], [[1, 1], [1, 0], [0, 0], [0, 0]], [[2, 0], [0, -1], [1, 0], [0, 1]]];
+function drawHalf(){
+  $('kv').textContent = KK;
+  const alpha = [1, 0, 0, 0]; alpha[AL] = 1; const plane = p => [p[0], p[AL]];
+  const R = 4, F = eqFrame(560, -6.2, 6.2, -6.2, 6.2); let s = '';
+  for (let v = -6; v <= 6; v++){ s += `<line class="gridl" x1="${F.X(v)}" y1="${F.Y(-6.2)}" x2="${F.X(v)}" y2="${F.Y(6.2)}"/><line class="gridl" x1="${F.X(-6.2)}" y1="${F.Y(v)}" x2="${F.X(6.2)}" y2="${F.Y(v)}"/>`; }
+  const img = x => { let y = x; for (let t = 0; t < KK; t++) y = qmul(alpha, y); if (BACK) y = qmul(qconj(alpha), y); return y; };
+  let off = 0;
+  for (let a = -6; a <= 6; a++) for (let b = -6; b <= 6; b++){ s += `<circle cx="${F.X(a)}" cy="${F.Y(b)}" r="1.6" fill="var(--muted)"/>`; }
+  for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++){ const x = [0, 0, 0, 0]; x[0] = a; x[AL] = b; const y = img(x);
+    off += y.reduce((acc, v, t) => acc + ((t === 0 || t === AL) ? 0 : Math.abs(v)), 0); const p = plane(y);
+    if (Math.abs(p[0]) <= 6.2 && Math.abs(p[1]) <= 6.2) s += `<circle cx="${F.X(p[0])}" cy="${F.Y(p[1])}" r="4.2" fill="${C(1)}" fill-opacity="0.75" data-tip="${esc('image of (' + a + ', ' + b + ') = (' + p[0] + ', ' + p[1] + ')')}"/>`; }
+  const e0 = [1, 0, 0, 0], eu = [0, 0, 0, 0]; eu[AL] = 1;
+  [[e0, C(2)], [eu, C(3)]].forEach(([e, c]) => { const p = plane(img(e)); s += `<line x1="${F.X(0)}" y1="${F.Y(0)}" x2="${F.X(p[0])}" y2="${F.Y(p[1])}" stroke="${c}" stroke-width="2.6"/><circle cx="${F.X(p[0])}" cy="${F.Y(p[1])}" r="5" fill="${c}"/>`; });
+  const un = ['1', 'i', 'j', 'k'][AL];
+  s += `<text x="${F.X(6.0)}" y="${F.Y(0) - 6}" text-anchor="end">1</text><text x="${F.X(0) + 6}" y="${F.Y(6.0)}">${un}</text>`;
+  $('c6b').innerHTML = svgWrap(F, s, 'The half-step of norm two');
+  const p0 = plane(img(e0)), ang = Math.atan2(p0[1], p0[0]) * 180 / Math.PI, len = Math.hypot(p0[0], p0[1]);
+  // the icosian step along the levels: up (a, b) ↦ (b, a + b), down (a, b) ↦ (b − a, a), per coordinate
+  const up = x => x.map(([a, b]) => [b, a + b]), down = x => x.map(([a, b]) => [b - a, a]);
+  const Af = x => x.reduce((s2, [a, b]) => s2 + a * a + b * b, 0), par = x => x.reduce((s2, [a, b]) => s2 + (a + b * PHI) ** 2, 0), perp = x => x.reduce((s2, [a, b]) => s2 + (a + b * (1 - PHI)) ** 2, 0);
+  const x0 = ICOS[ICO], As = [], Ps = [], Qs = []; let tt = '';
+  const lev = n => { let y = x0; if (n > 0) for (let t = 0; t < n; t++) y = up(y); else for (let t = 0; t < -n; t++) y = down(y); return y; };
+  let maxdef = 0, minN = Infinity, maxN = -Infinity;
+  for (let n = -6; n <= 6; n++){ const y = lev(n); As.push([n, Af(y)]); Ps.push([n, par(y)]); Qs.push([n, perp(y)]);
+    const t3 = Af(up(y)) + Af(down(y)) - 3 * Af(y); maxdef = Math.max(maxdef, Math.abs(t3));
+    const Nn = Af(up(y)) * Af(down(y)) - Af(y) ** 2; minN = Math.min(minN, Nn); maxN = Math.max(maxN, Nn); }
+  const ymax = Math.max(...As.map(p => p[1]), ...Ps.map(p => p[1]), ...Qs.map(p => p[1])), ymin = Math.min(...As.map(p => p[1]), ...Ps.map(p => p[1]), ...Qs.map(p => p[1]));
+  plot($('c6c'), {x: {min: -6, max: 6, label: 'level n'}, y: {min: Math.max(1e-8, ymin / 2), max: ymax * 2, log: true, label: 'squared length'},
+    series: [{pts: As, line: true, color: C(1), r: 3}, {pts: Ps, line: true, color: C(2), r: 0}, {pts: Qs, line: true, color: C(3), r: 0}]});
+  $('st6').innerHTML = stat(fmt(ang, 4) + '°', 'angle of the image of 1') + stat(fmt(len, 5), 'its length (√2)ᵏ') + stat(qn(alpha), 'N(α)')
+    + stat(off, 'off-plane coordinates of the images (class_planes: 0)') + stat(BACK ? 'ᾱ αᵏ' : 'αᵏ', 'the map drawn')
+    + stat(maxdef, 'max |A(φx) + A(φ⁻¹x) − 3A(x)| over the levels (three_term: 0)') + stat(minN === maxN ? String(minN) : minN + ' … ' + maxN, 'A(φx)A(φ⁻¹x) − A(x)² (A_up_mul_A_down: N(x), the same at every level)');
+}
+
+// ---------------------------------------------------------------- 7 · the rung
+function drawRung(){
+  const Dd = +$('D').value; $('dv').textContent = Dd;
+  const shape = D => { const M = D / 4, a2 = (D - 1) / 4, pts = []; for (let k = 0; k <= 360; k++){ const th = 2 * Math.PI * k / 360, r = (M + Math.sqrt(Math.max(0, M * M - a2 * Math.cos(th) ** 2))) / (D / 2); pts.push([r * Math.sin(th), r * Math.cos(th)]); } return pts; };
+  const circ = r => { const p = []; for (let k = 0; k <= 120; k++){ const th = 2 * Math.PI * k / 120; p.push([r * Math.sin(th), r * Math.cos(th)]); } return p; };
+  const F = eqFrame(560, -1.15, 1.15, -1.15, 1.15); let s = `<line class="axis" x1="${F.X(-1.15)}" y1="${F.Y(0)}" x2="${F.X(1.15)}" y2="${F.Y(0)}"/><line class="axis" x1="${F.X(0)}" y1="${F.Y(-1.15)}" x2="${F.X(0)}" y2="${F.Y(1.15)}"/>`;
+  [8, 32].forEach((D, k) => { s += `<path d="${pathOf(shape(D), F)}Z" fill="none" stroke="${C(k ? 6 : 4)}" stroke-width="1.2" stroke-dasharray="5 4"/>`; });
+  s += `<path d="${pathOf(shape(Dd), F)}Z" fill="none" stroke="${C(5)}" stroke-width="2.4"/>`;
+  s += `<path d="${pathOf(circ((Dd - 1) / Dd), F)}Z" fill="none" stroke="${C(1)}" stroke-width="2"/><path d="${pathOf(circ(1 / Dd), F)}Z" fill="none" stroke="${C(2)}" stroke-width="2"/>`;
+  s += `<text x="${F.X(0) + 6}" y="${F.Y(1.08)}">pole</text><text x="${F.X(1.1)}" y="${F.Y(0) - 6}" text-anchor="end">equator</text><text x="${F.X(0.05)}" y="${F.Y(-0.45)}" style="fill:${C(4)}">D = 8</text><text x="${F.X(0.05)}" y="${F.Y(-0.6)}" style="fill:${C(6)}">D = 32</text>`;
+  $('c7a').innerHTML = svgWrap(F, s, 'The outer ergosurface of the rung');
+  const fl = [], sp = []; for (let D = 2; D <= 40.001; D += 0.25){ fl.push([D, 1 / D]); sp.push([D, 4 * (D - 1) / (D * D)]); }
+  plot($('c7b'), {x: {min: 2, max: 40, label: 'rung D'}, y: {min: 0, max: 1.02, label: ''}, series: [{pts: fl, line: true, color: C(1)}, {pts: sp, line: true, color: C(2)}],
+    vlines: [{x: 8, label: 'D = 8', color: 'var(--muted)'}, {x: 32, label: 'D = 32', color: 'var(--muted)'}],
+    marks: [{x: Dd, y: 1 / Dd, label: fmt(1 / Dd, 3), color: C(1)}, {x: Dd, y: 4 * (Dd - 1) / (Dd * Dd), label: fmt(4 * (Dd - 1) / (Dd * Dd), 3), color: C(2)}]});
+  const M = Dd / 4, a2 = (Dd - 1) / 4, pole = M + Math.sqrt(M * M - a2), eq = 2 * M;
+  $('st7').innerHTML = stat(fmt(M), 'M = D/4') + stat(fmt(a2), 'a² = (D − 1)/4') + stat(fmt(pole) + ' / ' + fmt(eq), 'ergosurface at pole / equator')
+    + stat(fmt(pole / eq, 6), 'ratio, 1 − 1/D = ' + fmt(1 - 1 / Dd, 6)) + stat(fmt(1 / Dd, 6), 'flattening 1/D') + stat(fmt(a2 / (M * M), 6), 'a²/M² = 4(D − 1)/D²')
+    + stat(fmt(Math.log(Dd - 1) / 2, 5), 'touching angle ½ log(D − 1)');
+}
+
+// ---------------------------------------------------------------- wiring
+const pick = (attr, cb) => document.querySelectorAll('[data-' + attr + ']').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-' + attr + ']').forEach(o => o.classList.remove('on')); b.classList.add('on'); cb(b.dataset[attr]); }));
+pick('g1', v => { G1 = v; drawLaw(); });
+$('b1').addEventListener('input', drawLaw);
+['b2', 'j', 'q'].forEach(id => $(id).addEventListener('input', drawLetter));
+$('x').addEventListener('input', drawBessel);
+$('b4').addEventListener('input', drawCluster);
+document.querySelectorAll('[data-ch]').forEach(b => b.addEventListener('click', () => { const k = +b.dataset.ch; CH[k] = !CH[k]; b.classList.toggle('on', CH[k]); drawCell(); }));
+pick('ser', v => { SER = v; drawSeries(); });
+$('ns').addEventListener('input', drawSeries);
+pick('al', v => { AL = +v; drawHalf(); });
+$('k').addEventListener('input', () => { KK = +$('k').value; drawHalf(); });
+$('back').addEventListener('click', () => { BACK = !BACK; $('back').classList.toggle('on', BACK); drawHalf(); });
+pick('ico', v => { ICO = +v; drawHalf(); });
+$('D').addEventListener('input', drawRung);
+document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { $('D').value = b.dataset.d; drawRung(); }));
+drawLaw(); drawLetter(); drawBessel(); drawCluster(); drawCell(); drawSeries(); drawHalf(); drawRung();
+
+</script>
+</body>
+</html>

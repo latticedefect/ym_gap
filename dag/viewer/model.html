@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ym_gap · the model in three dimensions</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07); --c1:#2a5bd7; --c2:#c2410c; --c3:#2f7d4f; --c4:#7c3aed; --c5:#b7791f; --c6:#0f766e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 52px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:16px;margin:22px 0 6px;font-weight:650}
+h4{font-size:14px;margin:14px 0 4px;font-weight:650}
+p{margin:0 0 10px;max-width:920px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:920px}
+.eq{font-family:var(--mono);font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:8px 14px;margin:0 0 12px;max-width:920px;overflow-x:auto;white-space:pre-wrap}
+.open-note{border-left:3px solid var(--open);padding:2px 0 2px 12px;margin:0 0 12px;max-width:920px}
+.pic-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-route{color:var(--door);background:var(--door-bg)}
+.b-hyp{color:var(--equiv);background:var(--equiv-bg)} .b-stmt{color:var(--muted);border-color:var(--line)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0;margin:0 0 14px}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.grid2 .chart{margin:0}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:132px}
+.stat b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:currentColor}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px solid currentColor;vertical-align:3px;background:none}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.say{color:var(--ink);font-size:13.5px;margin:1px 0 2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.card.lean h4{margin:0 0 6px;font-size:12px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.pic .axis{stroke:var(--line);stroke-width:1} .pic .gridl{stroke:var(--grid);stroke-width:1}
+.written{margin:14px 0 0}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:none}
+p.li{padding-left:26px;text-indent:-26px}
+p.li2{margin-left:26px}
+p.quote{border-left:3px solid var(--line);padding-left:12px;color:var(--muted)}
+.mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ym_gap · the model in three dimensions</h1>
+  <nav class="sec"><a href="#hole">1 · The hole, the shells, the flip</a><a href="#jitterbug">2 · Eight triangles</a><a href="#picture">3 · What is going on</a><a href="#not">What is not here</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="lab.html">Where the gap lives: a lab</a><a href="lfun.html">Characters and L-functions: a lab</a><a href="statement.html">The mass gap statement</a><a href="gap.html">The gap, geometrically</a><a href="kerr.html">Kerr</a><a href="plaquette.html">Plaquette action and E₈</a><a href="trace.html">Trace route</a><a href="holonomy.html">Holonomy and classes</a><a href="attack.html">The attack</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+
+<section id="top">
+<h2>The model in three dimensions</h2>
+<p class="lede">Two models made of flat triangles, shaded by their tilt like a model cut from sheet. Drag a model to
+turn it. The first is the hole of the Kerr page with its surfaces and the shells of points round it, and its motion
+is the flip. The second is the twelve nearest neighbours carried by eight triangles that keep their shape. What moves
+on this page is a drawing of definitions and identities that are proved; what it is a reading of is said at the
+end.</p>
+<div class="open-note"><b>What is and is not proved.</b> The cards list each statement with its status, read from
+Lean. They are identities about one hole and one lattice. None of them proves the gap for the Wilson theory: the
+project's one <code>sorry</code> is <a class="mono" href="index.html#/node/YangMills.wordLossContraction">wordLossContraction</a> <span class="badge b-open">the sorry</span><span class="badge b-route">on a route</span> and the terminal <a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span>
+is proved from it.</div>
+</section>
+
+<section id="hole">
+<h2>1 · The hole, the shells and the flip</h2>
+<p class="lede">The fold rung <span class="mono">D</span> has <span class="mono">M = D/4</span>,
+<span class="mono">a² = (D − 1)/4</span>, horizons <span class="mono">½</span> and
+<span class="mono">(D − 1)/2</span>. The radius is read as an eigenvalue of the transfer step: the outer horizon is
+the vacuum, the inner horizon the edge of the excited spectrum, and the empty shell between them is the gap. The two
+ergosurfaces meet the horizons at the poles; at the equator the outer one is at <span class="mono">2M</span> and the
+inner one at the centre. The flip <span class="mono">r ↦ 2M − r</span> exchanges the horizons and exchanges the
+ergosurfaces; a fraction <span class="mono">u</span> of it is a copy scaled by <span class="mono">1 − 2u</span>
+about the sphere <span class="mono">r = M</span>, which the flip fixes. At rung 3 the shells of the face-centred
+cubic lattice stand at radii <span class="mono">1, √2, √3, 2</span>. Lengths are drawn in units of
+<span class="mono">2M</span>.</p>
+<div class="controls">
+<div class="ctl"><label>fraction of the flip, <span class="mono">u</span> = <b id="uv"></b></label><input type="range" id="u" min="0" max="1" step="0.005" value="0"></div>
+<div class="ctl"><label>rung <span class="mono">D</span> = <b id="dv"></b> (level <span class="mono">q = D − 1</span>)</label><input type="range" id="D" min="3" max="32" step="1" value="3"></div>
+</div>
+<div class="controls">
+<button class="btn" id="play">▶ play the flip</button><button class="btn" id="spin">turn about the spin axis</button>
+<button class="btn" data-u="0">u = 0</button><button class="btn" data-u="0.3333">⅓</button><button class="btn" data-u="0.5">½: all on r = M</button><button class="btn" data-u="0.6667">⅔</button><button class="btn" data-u="1">1: flipped</button>
+<button class="btn on" id="cut">cut a quarter away</button><button class="btn on" id="showH">horizons</button><button class="btn on" id="showE">ergosurfaces</button><button class="btn on" id="showS">shells (rung 3)</button><button class="btn" id="showT">triangles of the first shell</button>
+</div>
+<div class="grid2">
+<div class="chart"><h4>The model</h4><div class="cap">Coordinates ρ = √(r² + a²) sin θ, z = r cos θ, turned about the axis of the spin. The dashed ring is the equator of the fixed sphere r = M. Faint lines: the path of each shell point under the flip so far.</div><canvas id="cv1" style="display:block;width:100%;touch-action:none;cursor:grab;border-radius:8px" role="img" aria-label="The hole, its surfaces and the shells, in three dimensions"></canvas>
+<div class="legend"><span style="color:var(--c1)"><i></i>outer horizon; shell of 12 at radius 1</span><span style="color:var(--c2)"><i></i>inner horizon</span><span style="color:var(--c5)"><i></i>ergosurfaces</span><span style="color:var(--c3)"><i></i>shell of 6 (√2)</span><span style="color:var(--c4)"><i></i>shell of 24 (√3)</span><span style="color:var(--c6)"><i></i>shell of 12 (2)</span></div></div>
+<div class="chart"><h4>Every radius against the fraction of the flip</h4><div class="cap">Straight lines through (½, M). A negative radius is a point carried through the centre to the other side.</div><div id="c1"></div><div class="stats" id="st1" style="margin-top:10px"></div></div>
+</div>
+<div class="card lean"><h4>Lean: YMGap/HorizonFlip.lean (the surfaces, the shells, the flip)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.shell_counts">HorizonFlip.shell_counts</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ (YangMills.HorizonFlip.shell 2).length = 12 ∧
+  (YangMills.HorizonFlip.shell 4).length = 6 ∧
+    (YangMills.HorizonFlip.shell 6).length = 24 ∧ (YangMills.HorizonFlip.shell 8).length = 12</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flip_one">HorizonFlip.flip_one</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.flip 1 = YangMills.HorizonFlip.rMinus</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flip_two">HorizonFlip.flip_two</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.flip 2 = -YangMills.HorizonFlip.rMinus</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flip_sqrt_two">HorizonFlip.flip_sqrt_two</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.flip √2 = (3 - 2 * √2) / 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flip_sqrt_three_neg">HorizonFlip.flip_sqrt_three_neg</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.flip √3 &lt; 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.shell_eight_eq_two_mul">HorizonFlip.shell_eight_eq_two_mul</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : ℤ × ℤ × ℤ)
+(_ : x ∈ YangMills.HorizonFlip.shell 8)
+⊢ ∃ v ∈ YangMills.HorizonFlip.shell 2, x = (2 * v.1, 2 * v.2.1, 2 * v.2.2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.shell_two_neg">HorizonFlip.shell_two_neg</a> <span class="badge b-sealed">proved</span><pre class="cc">(v : ℤ × ℤ × ℤ)
+(_ : v ∈ YangMills.HorizonFlip.shell 2)
+⊢ (-v.1, -v.2.1, -v.2.2) ∈ YangMills.HorizonFlip.shell 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flipAt_sub_mass">HorizonFlip.flipAt_sub_mass</a> <span class="badge b-sealed">proved</span><pre class="cc">(u : ℝ)
+(r : ℝ)
+⊢ YangMills.HorizonFlip.flipAt u r - YangMills.HorizonFlip.mass = (1 - 2 * u) * (r - YangMills.HorizonFlip.mass)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flipAt_half">HorizonFlip.flipAt_half</a> <span class="badge b-sealed">proved</span><pre class="cc">(r : ℝ)
+⊢ YangMills.HorizonFlip.flipAt (1 / 2) r = YangMills.HorizonFlip.mass</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flipAt_third">HorizonFlip.flipAt_third</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.flipAt (1 / 3) YangMills.HorizonFlip.ergo = YangMills.HorizonFlip.rPlus ∧
+  YangMills.HorizonFlip.flipAt (1 / 3) 0 = YangMills.HorizonFlip.rMinus</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flipAt_two_thirds">HorizonFlip.flipAt_two_thirds</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.flipAt (2 / 3) YangMills.HorizonFlip.ergo = YangMills.HorizonFlip.rMinus ∧
+  YangMills.HorizonFlip.flipAt (2 / 3) 0 = YangMills.HorizonFlip.rPlus</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.shells_swap">HorizonFlip.shells_swap</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ 1 &lt; √2 ∧
+  YangMills.HorizonFlip.flipAt (1 / 2) 1 = YangMills.HorizonFlip.flipAt (1 / 2) √2 ∧
+    YangMills.HorizonFlip.flip √2 &lt; YangMills.HorizonFlip.flip 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.after_flip_order">HorizonFlip.after_flip_order</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ |YangMills.HorizonFlip.flip √2| &lt; |YangMills.HorizonFlip.flip √3| ∧
+  |YangMills.HorizonFlip.flip √3| &lt; |YangMills.HorizonFlip.flip 1| ∧
+    |YangMills.HorizonFlip.flip 2| = |YangMills.HorizonFlip.flip 1|</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.flip_ergoP">HorizonFlip.flip_ergoP</a> <span class="badge b-sealed">proved</span><pre class="cc">(θ : ℝ)
+⊢ YangMills.HorizonFlip.flip (YangMills.HorizonFlip.ergoP θ) = YangMills.HorizonFlip.ergoM θ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.ergoP_pole">HorizonFlip.ergoP_pole</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.ergoP 0 = YangMills.HorizonFlip.rPlus</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.ergoM_pole">HorizonFlip.ergoM_pole</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.ergoM 0 = YangMills.HorizonFlip.rMinus</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.ergoP_equator">HorizonFlip.ergoP_equator</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.ergoP (Real.pi / 2) = YangMills.HorizonFlip.ergo</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.ergoM_equator">HorizonFlip.ergoM_equator</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.ergoM (Real.pi / 2) = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.axisRatioSq_rPlus">HorizonFlip.axisRatioSq_rPlus</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.rPlus ^ 2 / (YangMills.HorizonFlip.rPlus ^ 2 + YangMills.HorizonFlip.aSq) = 2 / 3</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.axisRatioSq_rMinus">HorizonFlip.axisRatioSq_rMinus</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.rMinus ^ 2 / (YangMills.HorizonFlip.rMinus ^ 2 + YangMills.HorizonFlip.aSq) = 1 / 3</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.omegaH_sq">HorizonFlip.omegaH_sq</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.omegaH ^ 2 = 2 / 9</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.fold_flattening">HorizonFlip.fold_flattening</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : 2 ≤ D)
+⊢ YangMills.HorizonFlip.foldErgoP D 0 / YangMills.HorizonFlip.foldErgoP D (Real.pi / 2) = 1 - 1 / D</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.foldErgoP_pole">HorizonFlip.foldErgoP_pole</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : 2 ≤ D)
+⊢ YangMills.HorizonFlip.foldErgoP D 0 = (D - 1) / 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.foldErgoP_equator">HorizonFlip.foldErgoP_equator</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : 0 ≤ D)
+⊢ YangMills.HorizonFlip.foldErgoP D (Real.pi / 2) = D / 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.fold_axisRatioSq_outer">HorizonFlip.fold_axisRatioSq_outer</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : 1 &lt; D)
+⊢ ((D - 1) / 2) ^ 2 / (((D - 1) / 2) ^ 2 + YangMills.HorizonFlip.foldASq D) = 1 - 1 / D</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.fold_axisRatioSq_inner">HorizonFlip.fold_axisRatioSq_inner</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : 0 &lt; D)
+⊢ (1 / 2) ^ 2 / ((1 / 2) ^ 2 + YangMills.HorizonFlip.foldASq D) = 1 / D</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.foldFlipAt_ergo">HorizonFlip.foldFlipAt_ergo</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : D ≠ 0)
+⊢ YangMills.HorizonFlip.foldFlipAt D (1 / D) (2 * YangMills.HorizonFlip.foldMass D) = (D - 1) / 2</pre></div></div>
+</section>
+
+<section id="jitterbug">
+<h2>2 · The twelve nearest neighbours as eight triangles</h2>
+<p class="lede">The twelve points <span class="mono">(±1, ±t, 0)</span>, <span class="mono">(0, ±1, ±t)</span>,
+<span class="mono">(±t, 0, ±1)</span>. At <span class="mono">t = 1</span> they are the first shell of the
+face-centred cubic lattice, the twelve points that sit on the outer horizon and that the flip carries to the inner
+one. They carry eight triangles, one in each octant. Here the model is scaled so that the triangles have side one:
+they turn and slide and keep their shape while the six square gaps between them close. The Lean statement is about
+one vertex: its degree-four moment on the unit sphere is
+<span class="mono">(2/5)(t² + t − 1)(t² − t − 1)/(1 + t²)²</span>, which vanishes at the golden value
+<span class="mono">t = 1/φ</span>.</p>
+<div class="controls">
+<div class="ctl"><label><span class="mono">t</span> = <b id="tv"></b> <span id="tname" class="note" style="margin:0"></span></label><input type="range" id="t" min="0" max="1.2" step="0.002" value="1"></div>
+<button class="btn" id="jplay">▶ play</button><button class="btn" id="jspin">turn</button>
+<button class="btn" data-t="1">t = 1: first shell</button><button class="btn" data-t="0.6180339887">t = 1/φ</button><button class="btn" data-t="0">t = 0</button><button class="btn on" id="gaps">the twelve triangles of the gaps</button>
+</div>
+<div class="grid2">
+<div class="chart"><h4>The model</h4><div class="cap">Solid: the eight triangles. Pale: the two triangles of each of the six gaps. The strut across each gap is drawn dashed until its length is the side of a triangle.</div><canvas id="cv2" style="display:block;width:100%;touch-action:none;cursor:grab;border-radius:8px" role="img" aria-label="Twelve points carried by eight triangles, in three dimensions"></canvas></div>
+<div class="chart"><h4>The degree-four moment of a vertex against t</h4><div class="cap">(1 + t⁴)/(1 + t²)² − 3/5, the two sides of the Lean identity. It is zero where t² + t − 1 = 0 and where t² − t − 1 = 0.</div><div id="c2"></div><div class="stats" id="st2" style="margin-top:10px"></div></div>
+</div>
+<p class="pic-note">Computed here and not a Lean statement: that the eight triangles are equilateral with the same side for every <span class="mono">t</span> (side² = 2 − 2t + 2t² in the coordinates above), and that the strut across a gap has the length of a side exactly when <span class="mono">t² + t − 1 = 0</span>, the same factor as in the moment. The Lean has the moment identity, its factorisation, and the sums over the shells.</p>
+<div class="card lean"><h4>Lean: YMGap/HorizonFlip.lean (the degree-four moments)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.jitterbug_quartic">HorizonFlip.jitterbug_quartic</a> <span class="badge b-sealed">proved</span><pre class="cc">(t : ℝ)
+⊢ (1 + t ^ 4) / (1 + t ^ 2) ^ 2 - 3 / 5 = 2 / 5 * ((t ^ 2 + t - 1) * (t ^ 2 - t - 1)) / (1 + t ^ 2) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.quartic_factor">HorizonFlip.quartic_factor</a> <span class="badge b-sealed">proved</span><pre class="cc">(t : ℝ)
+⊢ t ^ 4 - 3 * t ^ 2 + 1 = (t ^ 2 + t - 1) * (t ^ 2 - t - 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.golden_rung">HorizonFlip.golden_rung</a> <span class="badge b-sealed">proved</span><pre class="cc">(hD : D ≠ 0)
+⊢ (YangMills.HorizonFlip.normInner D ^ 2 - YangMills.HorizonFlip.normInner D - 1 = 0 ↔ D ^ 2 + D - 1 = 0) ∧
+  (YangMills.HorizonFlip.normOuter D ^ 2 - YangMills.HorizonFlip.normOuter D - 1 = 0 ↔ D ^ 2 + D - 1 = 0)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.shell_quartic_sums">HorizonFlip.shell_quartic_sums</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.HorizonFlip.shellQuartic 2 = -24 ∧
+  YangMills.HorizonFlip.shellQuartic 4 = 192 ∧
+    YangMills.HorizonFlip.shellQuartic 6 = -432 ∧ YangMills.HorizonFlip.shellQuartic 8 = -384</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.cubic_hexagonal_cancel">HorizonFlip.cubic_hexagonal_cancel</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ ↑(YangMills.HorizonFlip.shellQuartic 2) / 2 ^ 2 + ↑(YangMills.HorizonFlip.shellQuartic 4) / 4 ^ 2 +
+    ↑(YangMills.HorizonFlip.shellQuartic 8) / 8 ^ 2 =
+  0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.cubic_cancel_twentyfour">HorizonFlip.cubic_cancel_twentyfour</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ ↑(YangMills.HorizonFlip.shellQuartic 4) / 4 ^ 2 + ↑(YangMills.HorizonFlip.shellQuartic 6) / 6 ^ 2 = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.running_before">HorizonFlip.running_before</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ ↑(YangMills.HorizonFlip.shellQuartic 2) / 2 ^ 2 = -6 ∧
+  ↑(YangMills.HorizonFlip.shellQuartic 2) / 2 ^ 2 + ↑(YangMills.HorizonFlip.shellQuartic 4) / 4 ^ 2 = 6 ∧
+    ↑(YangMills.HorizonFlip.shellQuartic 2) / 2 ^ 2 + ↑(YangMills.HorizonFlip.shellQuartic 4) / 4 ^ 2 +
+          ↑(YangMills.HorizonFlip.shellQuartic 6) / 6 ^ 2 =
+        -6 ∧
+      ↑(YangMills.HorizonFlip.shellQuartic 2) / 2 ^ 2 + ↑(YangMills.HorizonFlip.shellQuartic 4) / 4 ^ 2 +
+            ↑(YangMills.HorizonFlip.shellQuartic 6) / 6 ^ 2 +
+          ↑(YangMills.HorizonFlip.shellQuartic 8) / 8 ^ 2 =
+        -12</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HorizonFlip.running_after">HorizonFlip.running_after</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ ↑(YangMills.HorizonFlip.shellQuartic 4) / 4 ^ 2 = 12 ∧
+  ↑(YangMills.HorizonFlip.shellQuartic 4) / 4 ^ 2 + ↑(YangMills.HorizonFlip.shellQuartic 6) / 6 ^ 2 = 0 ∧
+    ↑(YangMills.HorizonFlip.shellQuartic 4) / 4 ^ 2 + ↑(YangMills.HorizonFlip.shellQuartic 6) / 6 ^ 2 +
+        (↑(YangMills.HorizonFlip.shellQuartic 2) / 2 ^ 2 + ↑(YangMills.HorizonFlip.shellQuartic 8) / 8 ^ 2) =
+      -12</pre></div></div>
+</section>
+
+<section id="picture">
+<h2>3 · What is going on, in words</h2>
+<p class="li"><span class="mk">1</span> <b>The radius is an eigenvalue.</b> Read the radius of the hole as an eigenvalue of the transfer step. The outer horizon is the vacuum and the inner horizon is the edge of everything else. A gap with ratio <span class="mono">1/q</span> says exactly that no state sits in the shell between them (<a class="mono" href="index.html#/node/YangMills.HorizonFlip.gapAbove_iff_foldHorizon">HorizonFlip.gapAbove_iff_foldHorizon</a> <span class="badge b-sealed">proved</span>). That is a restatement of the open inequality, not a proof of it.</p>
+<p class="li"><span class="mk">2</span> <b>The flip is the reflection through the time slice.</b> On half-integer radii the flip is the same map as the submission's reflection through a link (<a class="mono" href="index.html#/node/YangMills.HorizonFlip.flip_is_level">HorizonFlip.flip_is_level</a> <span class="badge b-sealed">proved</span>), the reflection of their proof of reflection positivity. The sphere <span class="mono">r = M</span> is what it fixes; halfway through, every surface and every shell is on it (<a class="mono" href="index.html#/node/YangMills.HorizonFlip.flipAt_half">HorizonFlip.flipAt_half</a> <span class="badge b-sealed">proved</span>).</p>
+<p class="li"><span class="mk">3</span> <b>The twelve neighbours go from the vacuum to the edge.</b> The first shell sits on the outer horizon and lands on the inner one (<a class="mono" href="index.html#/node/YangMills.HorizonFlip.flip_one">HorizonFlip.flip_one</a> <span class="badge b-sealed">proved</span>); the fourth shell lands on the same twelve points from the other side (<a class="mono" href="index.html#/node/YangMills.HorizonFlip.flip_two">HorizonFlip.flip_two</a> <span class="badge b-sealed">proved</span>, <a class="mono" href="index.html#/node/YangMills.HorizonFlip.shell_eight_eq_two_mul">HorizonFlip.shell_eight_eq_two_mul</a> <span class="badge b-sealed">proved</span>). Past the midpoint the order of the shells is reversed (<a class="mono" href="index.html#/node/YangMills.HorizonFlip.shells_swap">HorizonFlip.shells_swap</a> <span class="badge b-sealed">proved</span>).</p>
+<p class="li"><span class="mk">4</span> <b>The cubic and the hexagonal shells cancel.</b> The degree-four moments of the shells have opposite signs, the cubic shell of 6 against the shells of 12 and 24, and after the flip the two innermost shells cancel exactly (<a class="mono" href="index.html#/node/YangMills.HorizonFlip.cubic_hexagonal_cancel">HorizonFlip.cubic_hexagonal_cancel</a> <span class="badge b-sealed">proved</span>, <a class="mono" href="index.html#/node/YangMills.HorizonFlip.running_after">HorizonFlip.running_after</a> <span class="badge b-sealed">proved</span>).</p>
+<p class="li"><span class="mk">5</span> <b>The hole gets rounder up the ladder.</b> The outer ergosurface reaches <span class="mono">(D − 1)/2</span> at the poles and <span class="mono">D/2</span> at the equator, so its flattening is <span class="mono">1/D</span> (<a class="mono" href="index.html#/node/YangMills.HorizonFlip.fold_flattening">HorizonFlip.fold_flattening</a> <span class="badge b-sealed">proved</span>); the same <span class="mono">1/D</span> is the inner horizon's share of <span class="mono">2M</span> and the fraction of the flip that puts the ergosphere on a horizon (<a class="mono" href="index.html#/node/YangMills.HorizonFlip.foldFlipAt_ergo">HorizonFlip.foldFlipAt_ergo</a> <span class="badge b-sealed">proved</span>).</p>
+<p class="li"><span class="mk">6</span> <b>What is a reading.</b> That this hole is the transfer step of the Wilson theory for a physical reason is not proved anywhere; the module says so in its own words, below. The pictures show where the gap would sit and how the reflection moves things across it. They do not show why the shell between the horizons is empty for Yang–Mills.</p>
+</section>
+
+<section id="not">
+<h2>What is not here</h2>
+<details class="wr"><summary><code>YMGap/HorizonFlip.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> The complex statement that the ergosurfaces coincide at <code>θ = i y</code> (it is <code>ergo_touch</code> in the rh-lean intake, with <code>Complex.cos</code>), the loop and the torus of the 2026-11-16 note, and any test of the flip against a statement of the Riemann hypothesis work.</p><p class="li"><span class="mk">•</span> The orbits. No orbital radii are computed here, so "the orbitals flip" is not stated. Since 2026-11-17 the photon orbits are in <code>YMGap/KerrOrbits.lean</code> (the orbit cubic at a real angle, the tripled trace as the same cubic at the imaginary angle, the horizon and an orbit meeting at <code>a = M</code>); a flip of the orbits is still not stated.</p><p class="li"><span class="mk">•</span> The radii <code>√2</code> and <code>√3</code> are not half-integers: the reading is exact for the two shells of <code>12</code> and for the horizons, and says nothing about the shells of <code>6</code> and <code>24</code>.</p><p class="li"><span class="mk">•</span> No Kerr geometry: the horizon function and the angular velocity are the formulas, with these numbers.</p><p class="li"><span class="mk">•</span> That the flip of the picture <i>is</i> the reflection of reflection positivity for a physical reason. The two maps have the same form on the lattice of half-integer radii; that is what is proved. The open item G5 of <code>PLAN.md</code> (a swap of the chamber from a lattice symmetry) is not closed by this.</p></details>
+</section>
+
+<footer>The models are computed in the browser (float64) from the definitions of <code>YMGap/HorizonFlip.lean</code>: pictures of the definitions, not receipts and not statuses. Every status on this page is read from <code>dag/graph.jsonl</code> and <code>dag/statements.jsonl</code>, written by <code>scripts/graph.py</code> from the compiled project on 2026-11-18: 3897 theorems, 187 statements, 70 doors, one <code>sorry</code> (<code>wordLossContraction</code>). Modules of <code>YMGap/</code> on disk with no theorem in that reading: none. The terminal <code>JointExistenceWithGap</code> is proved from the <code>sorry</code>; nothing here says the gap is proved. Regenerate: <code>python3 scripts/graph.py</code>, then this page's script.</footer>
+</main>
+<div id="tip"></div>
+<script>
+'use strict';
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : !isFinite(v) ? String(v) : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open, w}],
+//   hlines: [{y, label, color}], vlines: [{x, label, color}], bands: [{y0, y1, label}], xbands: [{x0, x1, label}], marks: [{x, y, label, color}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label || '')}</text>`; });
+  (o.xbands || []).forEach(b => { const x0 = fx(Math.max(b.x0, o.x.min)), x1 = fx(Math.min(b.x1, o.x.max));
+    s += `<rect class="bandr" x="${x0}" y="${m.t}" width="${x1 - x0}" height="${H - m.t - m.b}"/><text x="${(x0 + x1) / 2}" y="${m.t + 13}" text-anchor="middle">${esc(b.label || '')}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { if (h.y < o.y.min || h.y > o.y.max) return; const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.vlines || []).forEach(h => { if (h.x < o.x.min || h.x > o.x.max) return; const x = fx(h.x); s += `<line class="hl" x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${x + 5}" y="${m.t + 12}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', inb = p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max && isFinite(p[1]);
+    if (q.line && q.pts.length > 1){ let d = '', pen = false; q.pts.forEach(p => { if (inb(p)){ d += (pen ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1); pen = true; } else pen = false; });
+      s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${q.w || 1.8}"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`; }
+    if (q.r !== 0 && !(q.line && q.r === undefined)) q.pts.filter(inb).forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  (o.marks || []).forEach(k => { if (k.x < o.x.min || k.x > o.x.max || k.y < o.y.min || k.y > o.y.max) return; const c = k.color || 'var(--ink)';
+    s += `<circle cx="${fx(k.x).toFixed(1)}" cy="${fy(k.y).toFixed(1)}" r="4.5" fill="${c}" stroke="var(--panel)" stroke-width="1.5"/><text class="hl-t" x="${(fx(k.x) + 8).toFixed(1)}" y="${(fy(k.y) - 7).toFixed(1)}" fill="${c}">${esc(k.label || '')}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || (Number.isInteger(b.v) ? String(b.v) : fmt(b.v, 3)))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+// a free drawing: frame(W, H, x0, x1, y0, y1) gives {X, Y, s} maps from data to pixels with equal or free scales
+function frame(W, H, x0, x1, y0, y1, pad = 14){ const X = v => pad + (v - x0) / (x1 - x0) * (W - 2 * pad), Y = v => H - pad - (v - y0) / (y1 - y0) * (H - 2 * pad); return {X, Y, W, H}; }
+const pathOf = (pts, F) => pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ',' + F.Y(p[1]).toFixed(1)).join('');
+// a slider bound to a readout: slider(id, v => {...}) calls back with the number now and on every input
+function slider(id, cb){ const el = $(id), run = () => cb(+el.value); el.addEventListener('input', run); run(); }
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+// a link to a place on this page scrolls by script, so it also works where the page is shown as a snapshot (a data: URL has no fragment navigation)
+document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+  let id = a.getAttribute('href').slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (!el) return;
+  ev.preventDefault(); el.scrollIntoView({block: 'start'}); if (location.protocol !== 'data:'){ try { history.pushState(null, '', '#' + encodeURIComponent(id)); } catch (e) {} } });
+addEventListener('popstate', () => { let id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (el) el.scrollIntoView({block: 'start'}); else if (!id) scrollTo(0, 0); });
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// ------------------------------------------------------------------ a small canvas renderer: flat triangles, painter's order
+const cssRGB = name => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(), m = /^#([0-9a-f]{6})$/i.exec(v); if (!m) return [128, 128, 128]; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+const rgba = (c, a) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a})`;
+function scene(canvas, o){
+  const S = {az: o.az, el: o.el, scale: o.scale, raf: 0, last: 0};
+  let drag = null;
+  canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, S.az, S.el]; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; S.az = drag[2] + (e.clientX - drag[0]) * 0.01; S.el = Math.max(-1.55, Math.min(1.55, drag[3] + (e.clientY - drag[1]) * 0.01)); if (S.redraw) S.redraw(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => canvas.addEventListener(n, () => { drag = null; canvas.style.cursor = 'grab'; }));
+  S.render = items => {
+    const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth || 600, Hh = Math.round(W * 0.86);
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(Hh * dpr)){ canvas.width = Math.round(W * dpr); canvas.height = Math.round(Hh * dpr); canvas.style.height = Hh + 'px'; }
+    const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, Hh);
+    const ca = Math.cos(S.az), sa = Math.sin(S.az), ce = Math.cos(S.el), se = Math.sin(S.el), k = Math.min(W, Hh) / 2 / S.scale, cx = W / 2, cy = Hh / 2;
+    // the model's z axis is up. Turn about it by az, then tilt by el. Returns [right, up, depth]; a larger depth is farther away.
+    const tr = p => { const x = p[0] * ca - p[1] * sa, y = p[0] * sa + p[1] * ca; return [x, p[2] * ce + y * se, y * ce - p[2] * se]; };
+    const px = q => [cx + q[0] * k, cy - q[1] * k];
+    const Lx = -0.42, Ly = 0.68, Lz = -0.6, edge = cssRGB('--ink'), panel = cssRGB('--panel');
+    const list = items.map(it => { const q = it.p.length && typeof it.p[0] === 'number' ? [tr(it.p)] : it.p.map(tr); return {it, q, d: q.reduce((s, v) => s + v[2], 0) / q.length}; });
+    list.sort((a, b) => b.d - a.d);
+    for (const {it, q} of list){
+      if (it.t === 'f'){
+        const a = q[0], b = q[1], c = q[2], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+        let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const nn = Math.hypot(nx, ny, nz) || 1;
+        const sh = 0.42 + 0.58 * Math.abs((nx * Lx + ny * Ly + nz * Lz) / nn), col = mix(panel, it.c, 0.25 + 0.75 * sh);
+        g.beginPath(); q.forEach((v, i) => { const s = px(v); if (i) g.lineTo(s[0], s[1]); else g.moveTo(s[0], s[1]); }); g.closePath();
+        g.fillStyle = rgba(col, it.a === undefined ? 1 : it.a); g.fill();
+        if (it.e !== 0){ g.strokeStyle = rgba(mix(it.c, edge, 0.45), (it.e === undefined ? 0.35 : it.e) * (it.a === undefined ? 1 : Math.min(1, it.a + 0.3))); g.lineWidth = it.w || 0.6; g.stroke(); }
+      } else if (it.t === 'l'){
+        const s0 = px(q[0]), s1 = px(q[1]); g.beginPath(); g.moveTo(s0[0], s0[1]); g.lineTo(s1[0], s1[1]); g.setLineDash(it.dash || []); g.strokeStyle = rgba(it.c, it.a === undefined ? 1 : it.a); g.lineWidth = it.w || 1; g.stroke(); g.setLineDash([]);
+      } else { const s0 = px(q[0]); g.beginPath(); g.arc(s0[0], s0[1], it.r || 4, 0, 6.2832); g.fillStyle = rgba(it.c, 1); g.fill(); g.strokeStyle = rgba(panel, 0.9); g.lineWidth = 1; g.stroke(); }
+    }
+  };
+  S.run = step => { if (S.raf) return; const tick = ts => { S.raf = 0; const dt = S.last ? Math.min(0.05, (ts - S.last) / 1000) : 0.016; S.last = ts; if (step(dt)) S.raf = requestAnimationFrame(tick); else S.last = 0; }; S.raf = requestAnimationFrame(tick); };
+  return S;
+}
+const stat = (b, s) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`;
+const C = k => 'var(--c' + k + ')';
+
+// ------------------------------------------------------------------ 1. the hole, the shells, the flip
+// the shells of the face-centred cubic lattice, from the definition of `shell N`: integer triples in [−2, 2]³ of even sum and norm N
+const SHELLS = [2, 4, 6, 8].map(N => { const pts = []; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) if ((((a + b + c) % 2) + 2) % 2 === 0 && a * a + b * b + c * c === N) pts.push([a, b, c]);
+  return {N, r: Math.sqrt(N / 2), pts, quartic: pts.reduce((s, v) => s + 5 * (v[0] ** 4 + v[1] ** 4 + v[2] ** 4) - 3 * (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) ** 2, 0)}; });
+const Hs = {u: 0, D: 3, cut: true, hor: true, ergo: true, shells: true, tris: false, play: false, spin: false, dir: 1};
+const S1 = scene($('cv1'), {az: -0.62, el: 0.36, scale: 1.55});   // the quarter cut away faces the viewer
+function holeItems(){
+  const D = Hs.D, M = D / 4, a2 = (D - 1) / 4, unit = 2 * M, sq = Math.sqrt(Math.max(0, M * M - a2)), rp = M + sq, rm = M - sq;
+  const pos = (r, th, ph, uu) => { const rr = r + uu * (2 * M - 2 * r), R = Math.sqrt(rr * rr + a2) * Math.sin(th); return [R * Math.cos(ph) / unit, R * Math.sin(ph) / unit, rr * Math.cos(th) / unit]; };
+  const items = [], u = Hs.u, ink = cssRGB('--ink'), muted = cssRGB('--muted');
+  const surf = (rf, col, alpha) => { const nt = 14, np = Hs.cut ? 21 : 28, p1 = (Hs.cut ? 1.5 : 2) * Math.PI;
+    for (let i = 0; i < nt; i++) for (let j = 0; j < np; j++){ const t0 = i * Math.PI / nt, t1 = (i + 1) * Math.PI / nt, f0 = j * p1 / np, f1 = (j + 1) * p1 / np;
+      const A = pos(rf(t0), t0, f0, u), B = pos(rf(t1), t1, f0, u), Cc = pos(rf(t1), t1, f1, u), Dd = pos(rf(t0), t0, f1, u);
+      if (i < nt - 1) items.push({t: 'f', p: [A, B, Cc], c: col, a: alpha}); if (i > 0) items.push({t: 'f', p: [A, Cc, Dd], c: col, a: alpha}); } };
+  if (Hs.ergo){ const ce = cssRGB('--c5'); surf(th => M + Math.sqrt(Math.max(0, M * M - a2 * Math.cos(th) ** 2)), ce, 0.34); surf(th => M - Math.sqrt(Math.max(0, M * M - a2 * Math.cos(th) ** 2)), ce, 0.5); }
+  if (Hs.hor){ surf(() => rp, cssRGB('--c1'), Hs.cut ? 0.93 : 0.6); surf(() => rm, cssRGB('--c2'), 0.97); }
+  // the spin axis and the equator of the fixed sphere r = M
+  items.push({t: 'l', p: [[0, 0, -1.45], [0, 0, 1.45]], c: muted, a: 0.7, w: 1});
+  for (let j = 0; j < 48; j++){ const f0 = j * Math.PI / 24, f1 = (j + 1) * Math.PI / 24; if (j % 2 === 0) items.push({t: 'l', p: [pos(M, Math.PI / 2, f0, 0), pos(M, Math.PI / 2, f1, 0)], c: ink, a: 0.75, w: 1.2}); }
+  if (D === 3 && (Hs.shells || Hs.tris)){
+    const cols = [cssRGB('--c1'), cssRGB('--c3'), cssRGB('--c4'), cssRGB('--c6')];
+    const place = (v, uu) => { const n = Math.hypot(v[0], v[1], v[2]); return pos(n / Math.SQRT2, Math.acos(v[2] / n), Math.atan2(v[1], v[0]), uu); };
+    if (Hs.shells) SHELLS.forEach((sh, k) => sh.pts.forEach(v => { items.push({t: 'p', p: place(v, u), r: k === 0 ? 5 : 4, c: cols[k]});
+      if (u > 0.01){ const n = 6; for (let i = 0; i < n; i++) items.push({t: 'l', p: [place(v, u * i / n), place(v, u * (i + 1) / n)], c: cols[k], a: 0.35, w: 1}); } }));
+    if (Hs.tris) for (const sx of [1, -1]) for (const sy of [1, -1]) for (const sz of [1, -1]) items.push({t: 'f', p: [place([sx, sy, 0], u), place([0, sy, sz], u), place([sx, 0, sz], u)], c: cssRGB('--c5'), a: 0.9, e: 0.9, w: 1});
+  }
+  return items;
+}
+function drawHole(){
+  const D = Hs.D, M = D / 4, u = Hs.u, F = r => r + u * (2 * M - 2 * r);
+  $('uv').textContent = fmt(u, 3); $('dv').textContent = D; $('u').value = u;
+  S1.scale = D === 3 && Hs.shells ? 1.62 : 1.25;
+  S1.render(holeItems());
+  const obj = [{r: 0, n: 'centre', c: C(5)}, {r: 0.5, n: 'r₋ = ½', c: C(2)}, {r: (D - 1) / 2, n: 'r₊ = (D − 1)/2', c: C(1)}, {r: 2 * M, n: 'ergosphere at the equator, 2M', c: C(5)}];
+  if (D === 3) SHELLS.forEach((sh, k) => obj.push({r: sh.r, n: 'shell of ' + sh.pts.length + ' (radius ' + fmt(sh.r, 4) + ')', c: C([1, 3, 4, 6][k])}));
+  const top = Math.max(2 * M, D === 3 ? 2 : 0) * 1.05;
+  plot($('c1'), {x: {min: 0, max: 1, label: 'fraction of the flip, u'}, y: {min: Math.min(-0.6, 2 * M - top), max: top, label: 'radius'}, vlines: [{x: u, label: 'u', color: 'var(--muted)'}],
+    hlines: [{y: 0, label: 'the centre', color: 'var(--muted)'}], series: obj.map(o => ({pts: [[0, o.r], [1, 2 * M - o.r]], line: true, color: o.c})),
+    marks: [{x: 0.5, y: M, label: 'M = D/4', color: 'var(--ink)'}].concat(obj.map(o => ({x: u, y: F(o.r), label: '', color: o.c})))});
+  let h = stat(fmt(1 - 2 * u, 3), 'scale about r = M: 1 − 2u') + stat(fmt(F((D - 1) / 2), 4), 'outer horizon now') + stat(fmt(F(0.5), 4), 'inner horizon now') + stat(fmt(1 / D, 4), 'flattening 1/D');
+  if (D === 3) h += SHELLS.map(sh => stat(fmt(F(sh.r), 4), sh.pts.length + ' points, from ' + fmt(sh.r, 4))).join('') + stat(SHELLS.map(sh => sh.quartic).join(', '), 'degree-four sums of the shells (shell_quartic_sums)');
+  $('st1').innerHTML = h;
+  ['cut', 'showH', 'showE', 'showS', 'showT', 'play', 'spin'].forEach((id, i) => $(id).classList.toggle('on', [Hs.cut, Hs.hor, Hs.ergo, Hs.shells, Hs.tris, Hs.play, Hs.spin][i]));
+  $('play').textContent = Hs.play ? '❚❚ pause' : '▶ play the flip';
+}
+S1.redraw = drawHole;
+const stepHole = dt => { if (Hs.play){ Hs.u += Hs.dir * dt * 0.28; if (Hs.u >= 1){ Hs.u = 1; Hs.dir = -1; } if (Hs.u <= 0){ Hs.u = 0; Hs.dir = 1; } } if (Hs.spin) S1.az += dt * 0.45; drawHole(); return Hs.play || Hs.spin; };
+$('u').addEventListener('input', () => { Hs.u = +$('u').value; drawHole(); });
+$('D').addEventListener('input', () => { Hs.D = +$('D').value; drawHole(); });
+document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { Hs.u = +b.dataset.u; Hs.play = false; drawHole(); }));
+[['cut', 'cut'], ['showH', 'hor'], ['showE', 'ergo'], ['showS', 'shells'], ['showT', 'tris']].forEach(([id, k]) => $(id).addEventListener('click', () => { Hs[k] = !Hs[k]; drawHole(); }));
+$('play').addEventListener('click', () => { Hs.play = !Hs.play; drawHole(); S1.run(stepHole); });
+$('spin').addEventListener('click', () => { Hs.spin = !Hs.spin; drawHole(); S1.run(stepHole); });
+
+// ------------------------------------------------------------------ 2. the twelve points and their eight triangles
+const PHI = (1 + Math.sqrt(5)) / 2;
+const Js = {t: 1, gaps: true, play: false, spin: false, dir: -1};
+const S2 = scene($('cv2'), {az: 0.55, el: 0.38, scale: 1.25});
+const side2 = t => 2 - 2 * t + 2 * t * t;
+function jitItems(){
+  const t = Js.t, L = Math.sqrt(side2(t)), items = [], wood = cssRGB('--c5'), pale = cssRGB('--c1'), V = (x, y, z) => [x / L, y / L, z / L];
+  for (const sx of [1, -1]) for (const sy of [1, -1]) for (const sz of [1, -1]) items.push({t: 'f', p: [V(sx, sy * t, 0), V(0, sy, sz * t), V(sx * t, 0, sz)], c: wood, a: 0.97, e: 0.9, w: 1});
+  const closed = Math.abs(2 * t - L) < 0.004 * L, strut = closed ? cssRGB('--sealed') : cssRGB('--open');
+  const cyc = (p, k) => k === 0 ? p : k === 1 ? [p[2], p[0], p[1]] : [p[1], p[2], p[0]];
+  for (let k = 0; k < 3; k++) for (const s of [1, -1]){
+    const P1 = cyc([s, t, 0], k), P2 = cyc([s, -t, 0], k), Q1 = cyc([s * t, 0, 1], k), Q2 = cyc([s * t, 0, -1], k), v = p => V(p[0], p[1], p[2]);
+    if (Js.gaps){ items.push({t: 'f', p: [v(P1), v(P2), v(Q1)], c: pale, a: 0.3, e: 0.25}); items.push({t: 'f', p: [v(P1), v(P2), v(Q2)], c: pale, a: 0.3, e: 0.25}); }
+    items.push({t: 'l', p: [v(P1), v(P2)], c: strut, w: 2, dash: closed ? [] : [5, 4]});
+    [P1, P2, Q1, Q2].forEach(p => items.push({t: 'p', p: v(p), r: 3.2, c: cssRGB('--ink')}));
+  }
+  return items;
+}
+function drawJit(){
+  const t = Js.t, L = Math.sqrt(side2(t)), lhs = (1 + t ** 4) / (1 + t * t) ** 2 - 3 / 5, rhs = 2 / 5 * ((t * t + t - 1) * (t * t - t - 1)) / (1 + t * t) ** 2;
+  $('tv').textContent = fmt(t, 4); $('t').value = t;
+  $('tname').textContent = Math.abs(t - 1) < 0.004 ? 'the first shell: a cuboctahedron' : Math.abs(t - 1 / PHI) < 0.004 ? 'an icosahedron: twenty equal triangles' : Math.abs(t) < 0.004 ? 'an octahedron: the triangles meet in pairs' : '';
+  S2.render(jitItems());
+  const p = []; for (let x = 0; x <= 1.2001; x += 0.01) p.push([x, (1 + x ** 4) / (1 + x * x) ** 2 - 3 / 5]);
+  plot($('c2'), {x: {min: 0, max: 1.2, label: 't'}, y: {min: -0.12, max: 0.42, label: 'moment'}, hlines: [{y: 0, label: '', color: 'var(--muted)'}], vlines: [{x: 1 / PHI, label: '1/φ', color: C(3)}, {x: 1, label: 't = 1', color: 'var(--muted)'}],
+    series: [{pts: p, line: true, color: C(1)}], marks: [{x: t, y: lhs, label: fmt(lhs, 3), color: C(2)}]});
+  $('st2').innerHTML = stat(fmt(lhs, 5), '(1 + t⁴)/(1 + t²)² − 3/5') + stat(fmt(rhs, 5), '(2/5)(t² + t − 1)(t² − t − 1)/(1 + t²)²') + stat(fmt(t * t + t - 1, 4), 't² + t − 1')
+    + stat(fmt(Math.sqrt(1 + t * t) / L, 4), 'radius of the twelve points, side 1') + stat(fmt(2 * t / L, 4), 'strut across a gap / side') + stat(fmt(2 / L, 4), 'long diagonal of a gap / side');
+  ['gaps', 'jplay', 'jspin'].forEach((id, i) => $(id).classList.toggle('on', [Js.gaps, Js.play, Js.spin][i]));
+  $('jplay').textContent = Js.play ? '❚❚ pause' : '▶ play';
+}
+S2.redraw = drawJit;
+const stepJit = dt => { if (Js.play){ Js.t += Js.dir * dt * 0.22; if (Js.t >= 1){ Js.t = 1; Js.dir = -1; } if (Js.t <= 0){ Js.t = 0; Js.dir = 1; } } if (Js.spin) S2.az += dt * 0.45; drawJit(); return Js.play || Js.spin; };
+$('t').addEventListener('input', () => { Js.t = +$('t').value; drawJit(); });
+document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { Js.t = +b.dataset.t; Js.play = false; drawJit(); }));
+$('gaps').addEventListener('click', () => { Js.gaps = !Js.gaps; drawJit(); });
+$('jplay').addEventListener('click', () => { Js.play = !Js.play; drawJit(); S2.run(stepJit); });
+$('jspin').addEventListener('click', () => { Js.spin = !Js.spin; drawJit(); S2.run(stepJit); });
+addEventListener('resize', () => { drawHole(); drawJit(); });
+drawHole(); drawJit();
+
+</script>
+</body>
+</html>

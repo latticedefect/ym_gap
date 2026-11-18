@@ -11,8 +11,10 @@ here". This folder is that graph. It is read from the compiled Lean, in the way 
 | `INVENTORY.md` | every module by area: what it is, its size, how many of its theorems a door uses, its end results, what it builds on; the checks (modules outside the root, without an area, not compiled, with a `sorry`); every predicate | `scripts/graph.py` |
 | `THEOREMS.md` | every theorem of every module with its conclusion as Lean prints it, marked *route* (a door uses it) or *end* (nothing uses it) | `scripts/graph.py` |
 | `THEIR_LIBRARY.md` | the submission's library indexed from its source text: the files of theirs that ours import, the folders with their sizes and imports, the named result folders, the docstring titles of the small folders | `scripts/their_library.py` |
+| `THEIR_WIRING.md` | the submission's own proof as a graph, read from the compiled Lean: how many of their theorems the proof of `YangMills.jointExistence` uses, section by section, and which sections feed which; where their time-slice kernel is used and which sections never reach it; which of their sections `YMGap/` uses; what the statements of `YMGap/` are about; every line of their source with the words of a gap | `scripts/their_wiring.py` (Lean reading in `scripts/their_wiring_body.lean`) |
 | `graph.jsonl` | one line per theorem of `YMGap/`: `name`, `module`, `deps` (the theorems of `YMGap/` its type or proof reaches first), `sorry`, `reaches_sorry`, `hyps`, `concl`, `hyp_heads`, `hyp_stmts`, `concl_head`, `iff`, `iff_left`, `iff_right`, `concl_stmts`, `axioms` (for theorems that conclude a terminal statement) | `scripts/graph.py` |
 | `statements.jsonl` | one line per statement: `name`, `module`, `arity`, `doc`, `value`; for a closed statement also `status`, `proved_by`, `implies`, `implied_by`, `route` | `scripts/graph.py` |
+| `viewer/` | the pages to open in a browser: `index.html` (the statement graph) and one page per subject, each one self-contained file | `scripts/viewer.py` and `scripts/<name>view.py`, on `scripts/viewlib.py` |
 | `README.md` | this page | by hand |
 
 ## Words
@@ -48,6 +50,7 @@ here". This folder is that graph. It is read from the compiled Lean, in the way 
     python3 scripts/graph.py            # reads the compiled project with Lean (one file, under a minute), writes dag/
     python3 scripts/graph.py --derive   # recompute the pages from the last reading
     python3 scripts/their_library.py    # dag/THEIR_LIBRARY.md, from the source text of YM/ (no Lean)
+    python3 scripts/their_wiring.py     # dag/THEIR_WIRING.md, from the compiled Lean (about a minute; --reuse skips the Lean pass)
 
 It runs `lake env lean` on one generated file (`.lake/ymgap_graph/G.lean`: an import of every module of `YMGap/`
 followed by `scripts/graph_body.lean`). It does not run `lake build`. Every module of `YMGap/` needs a compiled
@@ -58,12 +61,52 @@ output in `.lake/build/lib/lean/YMGap/`; the script names any that is missing, a
 A module whose source changed after its output was written is read as it was compiled. Recompile it before
 regenerating.
 
+## The viewer
+
+Tom, 2026-11-17: "build the same vissizuliation tool we have in RH lean". `dag/viewer/` is that tool: the pages of
+rh-lean's `dag/viewer/`, made in the same way, on this folder's reading. Open `dag/viewer/index.html` in a browser;
+every page has the others in its Pages menu.
+
+| page | what it draws | written by |
+|---|---|---|
+| `index.html` | the statement graph: every theorem and statement, the doors, the routes to the terminal, the areas, the modules, search | `scripts/viewer.py` |
+| `lab.html` | where the gap lives: the readings of the gap on one spectrum, computed in the browser for ℤ₂ gauge theory on a small torus (the model of `scratch_small_torus/`), with sliders, checked on the page against that run's table; the mechanism of `PLAN.md` (rapidity per link, live and from `scratch_rapidity/`) | `scripts/labview.py` |
+| `lfun.html` | the primes by character, on LMFDB's Dirichlet L-functions (`scratch_lmfdb/dirichlet_zeros.json`): the characters mod `q` as sectors, the primes in a class rebuilt from the zeros, the zeros found from the primes, the pair of a zero and its mirror as the hole of two eigenvalues; one degree up, the `L`-functions of the class walk level by level (11, 13, 23, 167: `scratch_lmfdb/newform_levels.sage`); balance and mass (what each observable off the constants pays, against the floor `(√q − 1)²`); the square of the pair as an `L`-function (`scratch_lmfdb/golden_square.sage`); with sliders; checked on the page against the runs `scratch_lmfdb/dirichlet_model.py` and `newform_levels_model.py` | `scripts/lfunview.py` |
+| `model.html` | the model in three dimensions, drawn as flat triangles on a canvas and turned by dragging: the hole of the fold rung with its horizons and ergosurfaces, the shells of the face-centred cubic lattice round it, the flip as motion; the twelve nearest neighbours carried by eight triangles | `scripts/modelview.py` |
+| `statement.html` | the mass gap statement: the terminal, the gap in momentum space and in Euclidean time, the forms of the open statement, what is proved in finite volume | `scripts/statementview.py` |
+| `gap.html` | what the record says the gap is, geometrically: the rows Γ1–Γ12 of `PLAN.md` | `scripts/gapview.py` |
+| `kerr.html` | the Kerr reading: two eigenvalues as two horizons, the orbits, the gap inequality as the horizon function, the flip (`KerrOrbits`, `HorizonFlip`) | `scripts/kerrview.py` |
+| `plaquette.html` | Wilson's plaquette action (the letter, the plaquette as `letter⁴`, the cluster recursion at strong coupling) and the quaternion, octonion and E₈ side | `scripts/plaquetteview.py` |
+| `trace.html` | the trace route: the doubling defect, the even and the odd trace, the recursion, the two inputs, the runs | `scripts/traceview.py` |
+| `holonomy.html` | the holonomy and the lattice classes: Gauss's law, letters, words, the walk on classes, the two clocks | `scripts/holonomyview.py` |
+| `attack.html` | `PLAN.md`'s map joined to the reading: their proof point by point, the three lines, the connections, the doors | `scripts/attackview.py` |
+
+- **Statuses.** A Lean name on a page is looked up in `graph.jsonl` and `statements.jsonl` when the page is written
+  (`scripts/viewlib.py`: `stmt`, `lean_card`). A name that is not in the reading is shown as "not in the Lean
+  reading". No page carries a status typed by hand.
+- **Pictures.** What a page computes in the browser is a drawing of the formula of a named Lean statement, in
+  float64: not a receipt and not a status. Numbers of a run are read from its `scratch_<name>/` files when the
+  script runs.
+- **Regenerate**, after `scripts/graph.py`, from this folder (standard library only, no Lean):
+
+      for s in scripts/viewer.py scripts/*view.py; do /usr/bin/python3 $s; done
+
+  A page links to the pages that are on disk when it is written, so run all of them.
+- **Opening the pages.** In a browser, from the files (`open dag/viewer/lab.html`): every link works there. The
+  preview pane of the Claude desktop app shows a file as a static snapshot, so links from one page to another do
+  nothing in it (links to a section of the same page scroll by script and do work), and it does not open
+  `index.html`, which is too large for it.
+- **A new page**: `scripts/VIEWER_BRIEF.md` has the rules; add its line to `PAGES` in `scripts/viewlib.py` and its
+  row to the table above.
+
 ## What it does not have
 
 - A registry of nodes in prose with tiers and sources (`rh-lean/dag/nodes.yaml`). The docstrings are the prose.
-- A viewer.
-- The submission's own library (`YM/`) as a graph. Only `YMGap/` is read by Lean; a theorem's `deps` stop at the
-  first theorems of `YMGap/` and do not list what it uses from `YM/`. `THEIR_LIBRARY.md` is an index of their
-  source text, with the files of theirs that ours import; it is not a dependency graph.
+- The submission's own library (`YM/`) theorem by theorem in `graph.jsonl`: a theorem's `deps` stop at the first
+  theorems of `YMGap/` and do not list what it uses from `YM/`. Since 2026-11-17 their side is read from Lean too,
+  by `scripts/their_wiring.py`: `THEIR_WIRING.md` gives it section by section (what their proof uses, which
+  sections feed which, where their slice kernel is used, what ours touches). The constant-by-constant reading
+  behind it (257,610 lines, 70 MB) is the work file `.lake/ymgap_graph/their_consts.jsonl`, not kept in the
+  repository. `THEIR_LIBRARY.md` is an index of their source text; it is not a dependency graph.
 - The axioms of every theorem. They are read for the doors only.
 - The thesis side (`brandt_bridge/`, `thesis_final/lean/`). No statement of this project is about a Brandt object.

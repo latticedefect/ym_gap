@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ym_gap · the gap, geometrically</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07); --c1:#2a5bd7; --c2:#c2410c; --c3:#2f7d4f; --c4:#7c3aed; --c5:#b7791f; --c6:#0f766e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 52px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:16px;margin:22px 0 6px;font-weight:650}
+h4{font-size:14px;margin:14px 0 4px;font-weight:650}
+p{margin:0 0 10px;max-width:920px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:920px}
+.eq{font-family:var(--mono);font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:8px 14px;margin:0 0 12px;max-width:920px;overflow-x:auto;white-space:pre-wrap}
+.open-note{border-left:3px solid var(--open);padding:2px 0 2px 12px;margin:0 0 12px;max-width:920px}
+.pic-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-route{color:var(--door);background:var(--door-bg)}
+.b-hyp{color:var(--equiv);background:var(--equiv-bg)} .b-stmt{color:var(--muted);border-color:var(--line)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0;margin:0 0 14px}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.grid2 .chart{margin:0}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:132px}
+.stat b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:currentColor}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px solid currentColor;vertical-align:3px;background:none}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.say{color:var(--ink);font-size:13.5px;margin:1px 0 2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.card.lean h4{margin:0 0 6px;font-size:12px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.pic .axis{stroke:var(--line);stroke-width:1} .pic .gridl{stroke:var(--grid);stroke-width:1}
+.written{margin:14px 0 0}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:none}
+p.li{padding-left:26px;text-indent:-26px}
+p.li2{margin-left:26px}
+p.quote{border-left:3px solid var(--line);padding-left:12px;color:var(--muted)}
+.mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ym_gap · the gap, geometrically</h1>
+  <nav class="sec"><a href="#top">0 · The rows</a><a href="#g1">1 · Γ1 angle</a><a href="#g2">2 · Γ2 Wick</a><a href="#g3">3 · Γ3 curvature</a><a href="#g4">Γ4</a><a href="#g5">4 · Γ5 Krein</a><a href="#g6">5 · Γ6–Γ10</a><a href="#poincare">6 · Poincaré</a><a href="#not">7 · Not here</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="lab.html">Where the gap lives: a lab</a><a href="lfun.html">Characters and L-functions: a lab</a><a href="model.html">The model in 3D</a><a href="statement.html">The mass gap statement</a><a href="kerr.html">Kerr</a><a href="plaquette.html">Plaquette action and E₈</a><a href="trace.html">Trace route</a><a href="holonomy.html">Holonomy and classes</a><a href="attack.html">The attack</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+
+<section id="top">
+<h2>The gap, geometrically</h2>
+<p class="lede">The mass gap is the distance from the vacuum to the rest of the spectrum of the transfer step. The
+record writes down what that distance is in several geometries: an angle on a tree, a rotation and its Wick
+rotation, the curvature of a tiled plane, a pair of horizons, a pencil with one negative direction, a partial flip,
+a Poincaré inequality. In each it gives the value and the shape of the gap, and in each it records the same missing
+piece. This page shows the twelve rows of PLAN.md as written, and draws the rows whose statements are in this
+folder's Lean.</p>
+<div class="open-note"><b>What is and is not proved.</b> The geometric statements drawn here are theorems about the
+tree, the plane, the triangle and a pencil; the cards list each with its status, read from Lean. None of them proves
+the gap of the Wilson theory. The project's one <code>sorry</code> is <a class="mono" href="index.html#/node/YangMills.wordLossContraction">wordLossContraction</a> <span class="badge b-open">the sorry</span><span class="badge b-route">on a route</span>; the terminal
+<a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span> is proved from it.</div>
+<h3>0 · The twelve rows (PLAN.md, as written)</h3>
+<p class="lede">Γ4 is drawn on <a href="kerr.html">the Kerr page</a>; Γ11 and Γ12 on the holonomy page; the trace
+route on its own page; the statement of the gap on the statement page.</p>
+<div class="tbl"><table><thead><tr><th></th><th>The statement</th><th>Where</th><th>What the record says it gives for the Wilson theory</th><th>On this page</th></tr></thead><tbody><tr><td>Γ1</td><td><b>The gap is an angle away from π/4.</b> On the <code>(q+1)</code>-regular tree the walk steps back with probability <code>cos²θ = 1/(q+1)</code>; the spectral radius is <code>sin 2θ = 2√q/(q+1)</code>; <code>(√q − 1)² = 2(q+1) sin²(θ − π/4)</code>. At <code>q = 2</code>, <code>θ</code> is the magic angle; at <code>q = 3</code>, <code>θ = π/3</code> and the gap is <code>2 tan(π/12)</code></td><td><code>WILSON_LOOP_RG_COMPARISON_2026-10-27.md</code> §7; rh-lean sealed <code>RH.WalkAngle.gap_eq_angle</code>, <code>gap_three</code></td><td><code>π/4</code> is the unbiased walk, spectral radius one, which by Kesten is every amenable graph. <code>ℤ⁴</code> is amenable. The angle "gives no reason … to stay away from π/4 on a lattice that approximates flat spacetime, which is where a Yang–Mills gap has to be generated by the interaction"</td><td><a href="#g1">drawn below</a></td></tr><tr><td>Γ2</td><td><b>Rotation, Wick rotation, fold.</b> A rotation by <code>θ</code> costs <code>q + 1 − 2√q cos θ ≥ (√q − 1)²</code>; the gap is the end of the rotation ladder, <code>n = ∞</code>; the vacuum is the Wick rotation of that point by <code>½ log q</code>; the contraction off the vacuum is <code>1/cosh(½ log q)</code>. In the plane: <code>s(1 − s)</code>, fold <code>s ↦ 1 − s</code>, value <code>¼</code> on the fixed point. The decay rate is the Wick distance and the gap is its square in the scaling limit</td><td>mechanisms note §3.20; <code>YMGap/LadderGap.lean</code> (<code>gap_le_rotEnergy</code>, <code>wickEnergy_photon</code>, <code>contraction_eq_sech</code>, <code>tree_gap_scaling</code>)</td><td>a description of the gap on the tree and in the hyperbolic plane</td><td><a href="#g2">drawn below</a></td></tr><tr><td>Γ3</td><td><b>Curvature.</b> On the <code>(2,3,n)</code> ladder the gap is <code>\|K\|/4</code> (<code>mckean_halfplane</code>, <code>ladder_massGap</code>), zero at <code>n = 6</code> only</td><td>mechanisms note §3.20</td><td>four meeting points, as written there: (1) space-time <code>ℤ⁴</code> is flat, <code>n = 6</code>, "the geometry of space-time gives no gap", which is why weak coupling is hard: links near the identity see only the flat tangent space of the group; (2) the gauge group is on the sphere side (<code>SU(2) = S³</code>, <code>Ric = 2</code>), and that curvature is what the strong-coupling argument uses (<code>β &lt; 1/12</code>); (3) Bolza and the Hurwitz units; (4) the hyperbolic side "would enter through a map from the Yang–Mills states off the vacuum to a space where a gapped operator of this kind acts and dominates their transfer operator", giving <code>ContractsAt V ℓ w</code> with <code>w = 2√q/(q+1)</code>: <code>0.866</code> at <code>q = 3</code>, gap <code>0.144/ℓ</code>. No such map exists in either repository</td><td><a href="#g3">drawn below</a></td></tr><tr><td>Γ4</td><td><b>Extremality and the horizons.</b> <code>(√q − 1)² = 4(M − a)</code>; the spin <code>a/M</code> is the contraction factor; the gap is positive exactly when the horizons are distinct. The gap polynomial is the horizon function: <code>GapAbove V ℓ (1/q)</code> iff the fold rung's horizon function of <code>(q/2)T</code> is nonnegative. Two constants, not to be conflated: <code>κ = r₋/r₊ = 1/q</code> (no state between the horizons) and <code>κ = (a/M)² = 4q/(q+1)²</code> (what a Hecke step gives); the first is the stronger. The flip <code>r ↦ 2M − r</code> is their reflection through a link</td><td><code>YMGap/HorizonFlip.lean</code> (<code>gapAbove_iff_foldHorizon</code>, <code>flip_is_level</code>, <code>spin_sq</code>); thesis <code>lean/Framework/Substrate/SpinlessBootstrap.lean</code> (<code>deligne_gap_is_extremality</code>, <code>gap_pos_iff_horizons_distinct</code>)</td><td>the open statement written on the eigenvalue of the transfer step as a radius: <code>r₊ = 1</code> the vacuum, <code>r₋</code> the edge of the excited spectrum</td><td><a href="kerr.html">kerr.html</a></td></tr><tr><td>Γ5</td><td><b>The Krein pencil.</b> The open statement is Ramanujan at one prime for the transfer step, term for term with the Brandt tower's <code>pen_cusp_nonneg</code>; it is "Krein index at most one"; it is the absence of spectrum between the two roots of the vacuum's own pencil</td><td>mechanisms note §3.23; <code>YMGap/KreinPencil.lean</code>, <code>WilsonPencil.lean</code> (<code>second_difference_eq</code>)</td><td>"In the thesis it is Deligne's theorem. For Yang–Mills it is open." The index and the swap are linear algebra on top</td><td><a href="#g5">drawn below</a></td></tr><tr><td>Γ6</td><td><b>The window.</b> <code>d(q)</code> is the Perron value minus the Ramanujan bound; at <code>q = 2</code> and <code>3</code> it is the window between the Hawking–Page temperature and the minimum black-hole temperature of AdS₅ and AdS₄</td><td>thesis Ch14 §14.4.3, first addendum of 2026-11-16 (Ch5 §5.5.5 item (xxiii)(g), not read for this section)</td><td>"At weak coupling the paper finds the corresponding window to be of order <code>λ²</code> and so to close in the free theory"</td><td><a href="#g6">drawn below</a></td></tr><tr><td>Γ7</td><td><b>The slice is where the two halves touch.</b> The time slice is the fixed plane of the reflection, the counterpart of <code>r = M</code>. Reflection positivity makes the transfer step self-adjoint and positive, so "the angle is real for free. What is open for Yang–Mills is therefore not the reality but the size of the gap." The letter is the partial flip <code>1 − 2t₀</code>; as <code>β → ∞</code> the flip fraction goes to zero and the gap in lattice units closes, as a continuum limit requires</td><td>thesis Ch14 §14.4.3, addendum "the letter through the potential"; <code>YMGap/LetterFlip.lean</code></td><td>the reality half, which for <code>ζ</code> is missing, is P1 here</td><td><a href="#g7">drawn below</a></td></tr><tr><td>Γ8</td><td><b>The gap lives in the vacuum's frame.</b> The Haar letter bounds the second eigenvalue and misses the vacuum's free energy <code>e^{fP}</code>. What a gap needs is <code>r₀ = λ₂/λ₁</code>. On exact <code>ℤ₂</code> tori <code>r₀</code> is stable in the volume away from the transition, close to <code>ℓ⁴</code> at small coupling, above <code>ℓ⁴</code> from about <code>β = 0.4</code>, and rises to one at a transition</td><td>thesis Ch14 §14.4.3, addendum of 2026-11-17; <code>scratch_small_torus/RESULTS.md</code></td><td>"A bound on it is a letter in the vacuum's law, with a constant that is not the Haar letter: that is the open statement of the programme's route (contraction off the vacuum), seen exactly on small tori"</td><td><a href="#g8">drawn below</a></td></tr><tr><td>Γ9</td><td><b>The continuum limit is critical hopping.</b> <code>K = I − uB = (1 − 3u)I + uH</code>; the mass is the distance from <code>κ_c = 1/3</code>, which is the photon <code>x = 3</code>, where the lattice-unit gap closes</td><td>mechanisms note §3.11(d); thesis Ch5 §5.5.1, Ch10 §10.3.2</td><td>"a gap fixed in lattice units is the wrong shape for a continuum theory"</td><td><a href="#g9">drawn below</a></td></tr><tr><td>Γ10</td><td><b>Curvature summed along the flow.</b> An edge dies relative to another exactly when a sum of curvature terms along the flow diverges (Lemma B, Theorem P); strict negativity at each step is not enough</td><td>thesis Ch4 §4.6.7; mechanisms note §3.1 item 4, §3.2; <code>review_checks_2026-10-30/</code></td><td>the recorded shape for a gap bound over blocking steps. The 30 October runs: curvature gets worse over the first blocking steps; Migdal–Kadanoff reaches strong coupling after 5 to 11 steps and is exact only in two dimensions</td><td><a href="#g10">drawn below</a></td></tr><tr><td>Γ11</td><td><b>The prime is a blocking scale.</b> <code>T_q</code> sends a four-dimensional lattice to its <code>q + 1</code> coarser sublattices <code>αΛ</code>; Deligne is a uniform contraction of that half-step, by <code>2√q/(q+1)</code> off the photon</td><td>mechanisms note §3.25; status in the section below ("Where (1) and (2) stand")</td><td>their block step is the scalar one, the identity on lattice shapes; the bound reaches the class part of an observable and nothing within a class</td><td><a href="holonomy.html">holonomy.html</a></td></tr><tr><td>Γ12</td><td><b>The gap as confinement of the holonomy.</b> On a compact space Gauss's law admits only singlets, and the projection onto them is an integral over the holonomy of the gauge field round the time circle. With letter function <code>z_n</code>, <code>Z = ∏_n (1 − z_n)⁻¹</code> while every <code>z_n &lt; 1</code> (confined); the first factor diverges at the Hagedorn point <code>z₁ = 1</code>; below it the trace sits on the vacuum, and the gap is the lowest letter energy. In the thesis's model, one Polyakov loop per curve with form <code>1 − zB</code>: the Hagedorn point is the Perron point <code>z = 1/3</code>, and there the Hessian of the effective action is the Brandt Laplacian <code>⅓(3 − B)</code>; past it, in the ordered phase, <code>H = 3I − B</code> is exactly the stiffness of the relative phases at every <code>z</code>, the centre rotation is its zero mode, and the other modes have a gap bounded below by Ramanujan</td><td>hexagon:2611.00175 §2; thesis Ch5 §5.5.5 "What the comparison changes" items (i), (ii), (viii), (xiii), (xxix), (xxx); <code>YMGap/HolonomyTrace.lean</code>, <code>SliceGaussLaw.lean</code>, <code>PolyakovClasses.lean</code>, <code>LinkHolonomy.lean</code></td><td>in their Lean the temporal link is that holonomy integral (<code>heat_eq_gauge_average</code>), and only the singlet part of a function propagates (<code>transfer_gaugeAverage</code>). A trace <code>Dominated</code> by a confined holonomy integral has a small doubling defect and a gap (<code>ratio_le_of_dominated</code>, <code>ratio_le_z_one</code>). <code>Dominated</code> is not proved for the Wilson theory; "the paper's own statement is at zero coupling on a small sphere". The thesis's model places the holonomies on the classes by hand: "no plaquette term appears anywhere, and nothing here bears on the Yang–Mills mass-gap programme" (item (xxx))</td><td><a href="holonomy.html">holonomy.html</a></td></tr></tbody></table></div>
+<div class="card"><p class=""><b>What these have in common.</b> Each gives the value and the shape of the gap on the tree, in the hyperbolic plane or on the rung, and each records the same missing piece from a different side: the reason the Wilson theory on flat, amenable <code>ℤ⁴</code> is gapped at all (Γ1, Γ3). The record names three places where that reason could be carried: a map from the Yang–Mills states off the vacuum to a space with a gapped operator that dominates the transfer step (Γ3, point 4); the half-step of the blocking (Γ11); a letter in the vacuum's own law (Γ8).</p></div>
+</section>
+
+<section id="g1">
+<h2>1 · Γ1 · The gap is an angle away from π/4</h2>
+<p class="lede">On the <span class="mono">(q+1)</span>-regular tree a walker at a vertex has one neighbour one step
+closer to any fixed vertex and <span class="mono">q</span> neighbours one step farther (in this folder,
+<code>neighbours_ne</code>). Write the probability of the backward step as <span class="mono">cos²θ = 1/(q+1)</span>.
+Then the spectral radius of the walk, the band edge <span class="mono">2√q</span> over the Perron value
+<span class="mono">q + 1</span>, is <span class="mono">sin 2θ</span>, and the gap is
+<span class="mono">(√q − 1)² = 2(q + 1) sin²(θ − π/4)</span>: the squared sine of the distance of θ from
+<span class="mono">π/4</span>, the angle of the unbiased walk. At <span class="mono">q = 2</span> θ is the magic angle
+(<span class="mono">cos²θ = 1/3</span>); at <span class="mono">q = 3</span>, <span class="mono">θ = π/3</span>.</p>
+<div class="controls"><div class="ctl"><label>branching <span class="mono">q</span> = <b id="qv1"></b> (degree <span class="mono">q + 1</span>)</label><input type="range" id="q1" min="1" max="9" step="1" value="3"></div>
+<div class="ctl"><label>spectral parameter <span class="mono">s</span> = <b id="sv1"></b>: eigenvalue <span class="mono">q^s + q^(1−s)</span>, weight per step <span class="mono">q^(−s)</span></label><input type="range" id="s1" min="0.5" max="1" step="0.0005" value="0.876"></div>
+<button class="btn" data-s1="0.5">s = ½: the band edge</button><button class="btn" data-s1="1">s = 1: the photon</button><button class="btn" data-s1="gold">golden point (q = 3)</button></div>
+<div class="stats" id="st1"></div>
+<div class="grid2">
+<div class="chart"><h4>The walk angle</h4><div class="cap">θ on the quarter circle; the dashed ray is π/4. The gap is 2(q + 1) times the squared sine of the shaded angle.</div><div id="c1a"></div></div>
+<div class="chart"><h4>The tree, to a few generations</h4><div class="cap">From the marked vertex: one step back (orange) and q steps forward (blue), each with probability 1/(q + 1).</div><div id="c1b"></div></div>
+</div>
+<div class="chart"><h4>The spectrum of the adjacency operator of the tree, against the Perron value</h4><div class="cap">Shaded: the band [−2√q, 2√q]. The Perron value q + 1 is the photon (the vacuum). The gap (√q − 1)² is the distance from the band edge to it. The dot is the eigenvalue q^s + q^(1−s) of the kernel of spectral parameter s, which lies between them for ½ &lt; s &lt; 1.</div><div id="c1c"></div></div>
+<div class="open-note">The angle form of the gap, <span class="mono">(√q − 1)² = 2(q + 1) sin²(θ − π/4)</span>, is
+<span class="mono">RH.WalkAngle.gap_eq_angle</span> <span class="badge v-inc">not in the Lean reading of 2026-11-18</span> and <span class="mono">RH.WalkAngle.gap_three</span> <span class="badge v-inc">not in the Lean reading of 2026-11-18</span> in rh-lean (the row's word is "sealed");
+it is not in this folder's reading. What this folder's Lean has is the gap, the contraction factor, the Perron point
+and the kernels of the tree, in the card below; the angle on this page is computed from
+<span class="mono">cos²θ = 1/(q + 1)</span>.</div>
+<div class="card lean"><h4>Lean: the tree&#x27;s gap in this folder (HeckeStep, LadderGap, GoldenTree, PrimeTrees, WilsonPencil)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.gap_floor">gap_floor</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ (q + 1) * (1 - YangMills.heckeFactor q) = (√q - 1) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.heckeFactor_lt_one">heckeFactor_lt_one</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hq : 0 &lt; q)
+(hq1 : q ≠ 1)
+⊢ YangMills.heckeFactor q &lt; 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.contraction_eq_sech">LadderGap.contraction_eq_sech</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ 2 * √q / (q + 1) = 1 / Real.cosh (Real.log q / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.gap_le_rotEnergy">LadderGap.gap_le_rotEnergy</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 ≤ q)
+(θ : ℝ)
+⊢ (√q - 1) ^ 2 ≤ LadderGap.rotEnergy q θ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.neighbours_ne">GoldenTree.neighbours_ne</a> <span class="badge b-sealed">proved</span><pre class="cc">(u : ℝ)
+(v : List (Fin q))
+(w : List (Fin q))
+(_ : v ≠ w)
+⊢ u * (u ^ YangMills.GoldenTree.pdist v w + ∑ a, u ^ YangMills.GoldenTree.wdist (v ++ [a]) w) =
+  (1 + ↑q * u ^ 2) * u ^ YangMills.GoldenTree.wdist v w</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.photon_greens_function">GoldenTree.photon_greens_function</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 2 ≤ q)
+(x : YangMills.GoldenTree.Vertex q)
+(y : YangMills.GoldenTree.Vertex q)
+⊢ (↑q + 1) * YangMills.GoldenTree.photonKernel q x y -
+    YangMills.GoldenTree.adj (fun z =&gt; YangMills.GoldenTree.photonKernel q z y) x =
+  if x = y then 1 else 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.spectral_greens_function">GoldenTree.spectral_greens_function</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 2 ≤ q)
+(hs : 0 &lt; s)
+(x : YangMills.GoldenTree.Vertex q)
+(y : YangMills.GoldenTree.Vertex q)
+⊢ (↑q ^ s + ↑q ^ (1 - s)) *
+      YangMills.GoldenTree.kernel (YangMills.GoldenTree.weightAt q s / (1 - YangMills.GoldenTree.weightAt q s ^ 2))
+        (YangMills.GoldenTree.weightAt q s) x y -
+    YangMills.GoldenTree.adj
+      (fun z =&gt;
+        YangMills.GoldenTree.kernel (YangMills.GoldenTree.weightAt q s / (1 - YangMills.GoldenTree.weightAt q s ^ 2))
+          (YangMills.GoldenTree.weightAt q s) z y)
+      x =
+  if x = y then 1 else 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.golden_spectral_parameter">GoldenTree.golden_spectral_parameter</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ 3 ^ YangMills.GoldenTree.goldenSigma + 3 ^ (1 - YangMills.GoldenTree.goldenSigma) = 6 - √5</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonPencil.det_metric_nonneg_iff">WilsonPencil.det_metric_nonneg_iff</a> <span class="badge b-sealed">proved</span><pre class="cc">(l : ℝ)
+(q : ℝ)
+⊢ 0 ≤ (YangMills.WilsonPencil.M l q).det ↔ l ^ 2 ≤ 4 * q</pre></div></div>
+<h3>The tree's transfer step, and the one place the Wilson theory meets it</h3>
+<p class="lede">Cut the tree at an edge. The kernel <span class="mono">C u^d</span> is the Green's function of
+<span class="mono">(u⁻¹ + qu) − A</span>; reflected across the edge it has rank one, and moving one argument
+<span class="mono">n</span> steps deeper multiplies it by <span class="mono">uⁿ</span>: the transfer step of the
+tree is multiplication by <span class="mono">u</span>, its gap is <span class="mono">−log u</span> per step. At the
+golden weight <span class="mono">u = φ⁻²</span> on the 4-regular tree the gap is <span class="mono">2 log φ</span>,
+twice the regulator of <span class="mono">ℚ(√5)</span>. The Wilson plaquette action is dominated by the tree kernel
+with weight <span class="mono">63(e^{4|β|} − 1)</span> per step: this is strong coupling, and only there.</p>
+<div class="stats" id="st1b"></div>
+<div class="card lean"><h4>Lean: GoldenTree, GoldenArithmetic, PrimeTrees, PlaquetteTree, HeckeStep</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.greens_function">GoldenTree.greens_function</a> <span class="badge b-sealed">proved</span><pre class="cc">(hu0 : 0 &lt; u)
+(hu1 : u &lt; 1)
+(x : YangMills.GoldenTree.Vertex q)
+(y : YangMills.GoldenTree.Vertex q)
+⊢ (u⁻¹ + ↑q * u) * YangMills.GoldenTree.kernel (u / (1 - u ^ 2)) u x y -
+    YangMills.GoldenTree.adj (fun z =&gt; YangMills.GoldenTree.kernel (u / (1 - u ^ 2)) u z y) x =
+  if x = y then 1 else 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.transfer_eigenvalue">GoldenTree.transfer_eigenvalue</a> <span class="badge b-sealed">proved</span><pre class="cc">(C : ℝ)
+(u : ℝ)
+(c : Fin q)
+(n : ℕ)
+(S : Finset (List (Fin q)))
+(f : List (Fin q) → ℂ)
+(g : List (Fin q) → ℂ)
+⊢ ∑ v ∈ S,
+    ∑ w ∈ S,
+      (starRingEnd ℂ) (f v) *
+          ↑(YangMills.GoldenTree.kernel C u (YangMills.GoldenTree.reflect (YangMills.GoldenTree.future v))
+              (YangMills.GoldenTree.future ((YangMills.GoldenTree.shift c)^[n] w))) *
+        g w =
+  ↑u ^ n *
+    ∑ v ∈ S,
+      ∑ w ∈ S,
+        (starRingEnd ℂ) (f v) *
+            ↑(YangMills.GoldenTree.kernel C u (YangMills.GoldenTree.reflect (YangMills.GoldenTree.future v))
+                (YangMills.GoldenTree.future w)) *
+          g w</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.reflection_positive">GoldenTree.reflection_positive</a> <span class="badge b-sealed">proved</span><pre class="cc">(C : ℝ)
+(u : ℝ)
+(S : Finset (List (Fin q)))
+(f : List (Fin q) → ℂ)
+⊢ ∑ v ∈ S,
+    ∑ w ∈ S,
+      (starRingEnd ℂ) (f v) *
+          ↑(YangMills.GoldenTree.kernel C u (YangMills.GoldenTree.reflect (YangMills.GoldenTree.future v))
+              (YangMills.GoldenTree.future w)) *
+        f w =
+  ↑(C * u) * ↑(Complex.normSq (∑ v ∈ S, f v * ↑u ^ v.length))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.golden_fold">GoldenTree.golden_fold</a> <span class="badge b-sealed">proved</span><pre class="cc">(S : Finset (List (Fin q)))
+(f : List (Fin q) → ℂ)
+⊢ (∀ (z : ℂ), ‖(YangMills.GoldenTree.internal YangMills.GoldenTree.goldenWeight) z‖ = Real.goldenRatio⁻¹ * ‖z‖) ∧
+  ‖(YangMills.GoldenTree.physical (1 / √5) YangMills.GoldenTree.goldenWeight S) f‖ ^ 2 -
+      ‖(YangMills.GoldenTree.internal YangMills.GoldenTree.goldenWeight)
+            ((YangMills.GoldenTree.physical (1 / √5) YangMills.GoldenTree.goldenWeight S) f)‖ ^
+        2 =
+    Real.goldenRatio⁻¹ * ‖(YangMills.GoldenTree.physical (1 / √5) YangMills.GoldenTree.goldenWeight S) f‖ ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.exists_golden_transfer">GoldenTree.exists_golden_transfer</a> <span class="badge b-sealed">proved</span><pre class="cc">(c : Fin q)
+⊢ ∃ H x x_1,
+  ∃ (x_2 : CompleteSpace H),
+    ∃ v T,
+      IsSelfAdjoint T ∧
+        ‖T‖ ≤ (Real.goldenRatio ^ 2)⁻¹ ∧
+          ∀ (m n : ℕ),
+            inner ℝ ((T ^ m) v) ((T ^ n) v) =
+              YangMills.GoldenTree.kernel (1 / √5) YangMills.GoldenTree.goldenWeight (YangMills.GoldenTree.future [])
+                (YangMills.GoldenTree.future ((YangMills.GoldenTree.shift c)^[m + n] []))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.golden_gap_eq_regulator">GoldenTree.golden_gap_eq_regulator</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ -Real.log YangMills.GoldenTree.goldenWeight = 2 * NumberField.Units.regulator RH.GoldenResidue.K</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.GoldenTree.photon_transfer">GoldenTree.photon_transfer</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 2 ≤ q)
+(c : Fin q)
+(n : ℕ)
+(v : List (Fin q))
+(w : List (Fin q))
+⊢ YangMills.GoldenTree.photonKernel q (YangMills.GoldenTree.reflect (YangMills.GoldenTree.future v))
+    (YangMills.GoldenTree.future ((YangMills.GoldenTree.shift c)^[n] w)) =
+  Real.exp (-(↑n * Real.log ↑q)) *
+    YangMills.GoldenTree.photonKernel q (YangMills.GoldenTree.reflect (YangMills.GoldenTree.future v))
+      (YangMills.GoldenTree.future w)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.time_clustering_tree">time_clustering_tree</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(c : Fin q)
+(X : Finset (YangMills.Site l × YangMills.Axis))
+(m : ℕ)
+(hX : ∀ e ∈ X, m ≤ YangMills.timeDist e)
+(A : YangMills.Configuration g l → ℂ)
+(B : YangMills.Configuration g l → ℂ)
+(hA : Measurable A)
+(hB : Measurable B)
+(cA : ℝ)
+(cB : ℝ)
+(hAb : ∀ (U : YangMills.Configuration g l), ‖A U‖ ≤ cA)
+(hBb : ∀ (U : YangMills.Configuration g l), ‖B U‖ ≤ cB)
+(hAdep : ∀ (U V : YangMills.Configuration g l), (∀ e ∈ X, U e = V e) → A U = A V)
+(hBdep : ∀ (U V : YangMills.Configuration g l),
+  (∀ (e : YangMills.Site l × YangMills.Axis), YangMills.timeVal e.1 = 0 → U e = V e) → B U = B V)
+⊢ ‖∫ (U : YangMills.Configuration g l), A U * B U ∂YangMills.wilsonLaw g l β haar -
+      (∫ (U : YangMills.Configuration g l), A U ∂YangMills.wilsonLaw g l β haar) *
+        ∫ (U : YangMills.Configuration g l), B U ∂YangMills.wilsonLaw g l β haar‖ ≤
+  2 * cA * cB * (1 + 1 / 21) ^ (6 * X.card) *
+    YangMills.GoldenTree.kernel 1 (YangMills.plaquetteWeight β) (YangMills.GoldenTree.future [])
+      (YangMills.GoldenTree.future ((YangMills.GoldenTree.shift c)^[m] []))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.golden_plaquette_gap">golden_plaquette_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(hβ : |β| ≤ YangMills.goldenCoupling)
+(R₀ : ℕ)
+(a : (YangMills.BoxLink R₀ → ↥g.image) → ℂ)
+(ha : Measurable a)
+(c : ℝ)
+(hc : ∀ (V : YangMills.BoxLink R₀ → ↥g.image), ‖a V‖ ≤ c)
+⊢ ∃ cor H x x_1,
+  ∃ (x_2 : CompleteSpace H),
+    ∃ v T,
+      (∀ (t : ℕ),
+          Filter.Tendsto
+            (fun k =&gt;
+              YangMills.timeCorrelator β haar
+                (fun U =&gt;
+                  YangMills.placed (YangMills.evenSide k) R₀ 0 a U -
+                    YangMills.torusMean β haar R₀ a (YangMills.evenSide k))
+                t)
+            Filter.atTop (nhds (cor t))) ∧
+        IsSelfAdjoint T ∧
+          ‖T‖ ≤ (Real.goldenRatio ^ 2)⁻¹ ∧ ∀ (m n : ℕ), inner ℝ ((T ^ m) v) ((T ^ n) v) = (cor (m + n)).re</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.hecke_plaquette_gap">hecke_plaquette_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(hq : 0 &lt; q)
+(hq1 : q ≠ 1)
+(hβ : |β| ≤ YangMills.heckeCoupling q)
+(R₀ : ℕ)
+(a : (YangMills.BoxLink R₀ → ↥g.image) → ℂ)
+(ha : Measurable a)
+(c : ℝ)
+(hc : ∀ (V : YangMills.BoxLink R₀ → ↥g.image), ‖a V‖ ≤ c)
+⊢ ∃ cor H x x_1,
+  ∃ (x_2 : CompleteSpace H),
+    ∃ v T,
+      (∀ (t : ℕ),
+          Filter.Tendsto
+            (fun k =&gt;
+              YangMills.timeCorrelator β haar
+                (fun U =&gt;
+                  YangMills.placed (YangMills.evenSide k) R₀ 0 a U -
+                    YangMills.torusMean β haar R₀ a (YangMills.evenSide k))
+                t)
+            Filter.atTop (nhds (cor t))) ∧
+        IsSelfAdjoint T ∧
+          ‖T‖ ≤ YangMills.heckeFactor q ∧ ∀ (m n : ℕ), inner ℝ ((T ^ m) v) ((T ^ n) v) = (cor (m + n)).re</pre></div></div>
+<h3>The row (PLAN.md, Γ1, as written)</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ1</td></tr><tr><th style="width:190px">The statement</th><td><b>The gap is an angle away from π/4.</b> On the <code>(q+1)</code>-regular tree the walk steps back with probability <code>cos²θ = 1/(q+1)</code>; the spectral radius is <code>sin 2θ = 2√q/(q+1)</code>; <code>(√q − 1)² = 2(q+1) sin²(θ − π/4)</code>. At <code>q = 2</code>, <code>θ</code> is the magic angle; at <code>q = 3</code>, <code>θ = π/3</code> and the gap is <code>2 tan(π/12)</code></td></tr><tr><th style="width:190px">Where</th><td><code>WILSON_LOOP_RG_COMPARISON_2026-10-27.md</code> §7; rh-lean sealed <code>RH.WalkAngle.gap_eq_angle</code>, <code>gap_three</code></td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td><code>π/4</code> is the unbiased walk, spectral radius one, which by Kesten is every amenable graph. <code>ℤ⁴</code> is amenable. The angle "gives no reason … to stay away from π/4 on a lattice that approximates flat spacetime, which is where a Yang–Mills gap has to be generated by the interaction"</td></tr></tbody></table></div>
+</section>
+
+<section id="g2">
+<h2>2 · Γ2 · Rotation, Wick rotation, fold</h2>
+<p class="lede">A corner of order <span class="mono">n</span> of the triangle ladder is a rotation by
+<span class="mono">π/n</span>. On the tree a rotation by θ costs <span class="mono">q + 1 − 2√q cos θ</span>, at least
+<span class="mono">(√q − 1)²</span>, and the corners tend to exactly that value as <span class="mono">n → ∞</span>: the
+gap is the end of the rotation ladder. Turn the angle to <span class="mono">θ = iy</span> and the cosine becomes a
+hyperbolic cosine; the energy <span class="mono">q + 1 − 2√q cosh y</span> is zero at <span class="mono">y = ½ log q</span>:
+the vacuum is the Wick rotation of the end of the ladder by <span class="mono">½ log q</span>, and the contraction
+off it is <span class="mono">2√q/(q + 1) = 1/cosh(½ log q)</span>. In the plane the same thing is
+<span class="mono">s(1 − s)</span>: the fold <span class="mono">s ↦ 1 − s</span> keeps it, on the fold's fixed line
+<span class="mono">s = ½ + ir</span> it is <span class="mono">¼ + r²</span>, Wick-rotated it is
+<span class="mono">¼ − u²</span>, zero at <span class="mono">u = ½</span>.</p>
+<div class="controls"><div class="ctl"><label><span class="mono">q</span> = <b id="qv2"></b></label><input type="range" id="q2" min="1.05" max="12" step="0.05" value="3"></div>
+<div class="ctl"><label>a point <span class="mono">s</span> on the real axis = <b id="sv2"></b> (and its fold <span class="mono">1 − s</span>)</label><input type="range" id="s2" min="-0.4" max="1.4" step="0.005" value="0.15"></div></div>
+<div class="stats" id="st2"></div>
+<div class="grid2">
+<div class="chart"><h4>On the tree: real angle (right) and imaginary angle (left)</h4><div class="cap">Right of zero, θ real: q + 1 − 2√q cos θ, with the corners θ = π/n as dots. Left of zero, θ = iy plotted at −y: q + 1 − 2√q cosh y. They meet at θ = 0 at the gap; the left branch vanishes at the vacuum, y = ½ log q.</div><div id="c2a"></div></div>
+<div class="chart"><h4>In the plane: the fold's fixed line (right) and its Wick rotation (left)</h4><div class="cap">Right: s = ½ + ir, s(1 − s) = ¼ + r². Left, at −u: r = iu, s(1 − s) = ¼ − u², zero at u = ½. The same picture with q + 1 − 2√q cos replaced by the Casimir.</div><div id="c2b"></div></div>
+</div>
+<div class="grid2">
+<div class="chart"><h4>The fold on the real axis</h4><div class="cap">s(1 − s) for real s is at most ¼, with equality only at the fixed point s = ½. The fold sends s to 1 − s at the same value.</div><div id="c2c"></div></div>
+<div class="chart"><h4>The tree's gap scaled to the plane's</h4><div class="cap">(√(e^h) − 1)²/h² → ¼ as h → 0. At h = log q it is (√q − 1)²/(log q)², the dot.</div><div id="c2d"></div></div>
+</div>
+<div class="card lean"><h4>Lean: YMGap/LadderGap.lean, parts 2–4</h4><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.rotEnergy_zero">LadderGap.rotEnergy_zero</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 ≤ q)
+⊢ LadderGap.rotEnergy q 0 = (√q - 1) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.gap_le_rotEnergy">LadderGap.gap_le_rotEnergy</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 ≤ q)
+(θ : ℝ)
+⊢ (√q - 1) ^ 2 ≤ LadderGap.rotEnergy q θ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.rotEnergy_tendsto">LadderGap.rotEnergy_tendsto</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 ≤ q)
+⊢ Filter.Tendsto (fun n =&gt; LadderGap.rotEnergy q (Real.pi / ↑n)) Filter.atTop (nhds ((√q - 1) ^ 2))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.rotEnergy_wick">LadderGap.rotEnergy_wick</a> <span class="badge b-sealed">proved</span><pre class="cc">(q : ℝ)
+(u : ℝ)
+⊢ ↑q + 1 - 2 * ↑√q * Complex.cos (↑u * Complex.I) = ↑(LadderGap.wickEnergy q u)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.wickEnergy_photon">LadderGap.wickEnergy_photon</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ LadderGap.wickEnergy q (Real.log q / 2) = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.gap_eq_rot_sub_wick">LadderGap.gap_eq_rot_sub_wick</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ (√q - 1) ^ 2 = LadderGap.rotEnergy q 0 - LadderGap.wickEnergy q (Real.log q / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.contraction_eq_sech">LadderGap.contraction_eq_sech</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ 2 * √q / (q + 1) = 1 / Real.cosh (Real.log q / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.casimir_fold">LadderGap.casimir_fold</a> <span class="badge b-sealed">proved</span><pre class="cc">(s : ℂ)
+⊢ LadderGap.casimir (1 - s) = LadderGap.casimir s</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.casimir_line">LadderGap.casimir_line</a> <span class="badge b-sealed">proved</span><pre class="cc">(r : ℝ)
+⊢ LadderGap.casimir (1 / 2 + ↑r * Complex.I) = ↑(1 / 4 + r ^ 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.casimir_wick">LadderGap.casimir_wick</a> <span class="badge b-sealed">proved</span><pre class="cc">(u : ℝ)
+⊢ LadderGap.casimir (1 / 2 + ↑u * Complex.I * Complex.I) = ↑(1 / 4 - u ^ 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.casimir_vacuum">LadderGap.casimir_vacuum</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ LadderGap.casimir (1 / 2 + ↑(1 / 2) * Complex.I * Complex.I) = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.quarter_sub_casimir_real">LadderGap.quarter_sub_casimir_real</a> <span class="badge b-sealed">proved</span><pre class="cc">(s : ℝ)
+⊢ 1 / 4 - s * (1 - s) = (s - 1 / 2) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.sphere_wick">LadderGap.sphere_wick</a> <span class="badge b-sealed">proved</span><pre class="cc">(κ : ℂ)
+(s : ℂ)
+⊢ -κ * (-s * (-s + 1)) = κ * LadderGap.casimir s</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.rpow_eigen">LadderGap.rpow_eigen</a> <span class="badge b-sealed">proved</span><pre class="cc">(s : ℝ)
+(y : ℝ)
+(hy : 0 &lt; y)
+⊢ HasDerivAt (fun t =&gt; t ^ s) (s * y ^ (s - 1)) y ∧
+  HasDerivAt (fun t =&gt; s * t ^ (s - 1)) (s * ((s - 1) * y ^ (s - 1 - 1))) y ∧
+    -y ^ 2 * (s * ((s - 1) * y ^ (s - 1 - 1))) = s * (1 - s) * y ^ s</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.tree_gap_scaling">LadderGap.tree_gap_scaling</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ Filter.Tendsto (fun h =&gt; (√(Real.exp h) - 1) ^ 2 / h ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds (1 / 4))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.hardy_halfline">LadderGap.hardy_halfline</a> <span class="badge b-sealed">proved</span><pre class="cc">(g : ℝ → ℝ)
+(g&#x27; : ℝ → ℝ)
+(hd : ∀ (t : ℝ), HasDerivAt g (g&#x27; t) t)
+(hg&#x27; : Continuous g&#x27;)
+(hc : HasCompactSupport g)
+(h0 : tsupport g ⊆ Set.Ioi 0)
+⊢ 1 / 4 * ∫ (t : ℝ), g t ^ 2 / t ^ 2 ≤ ∫ (t : ℝ), g&#x27; t ^ 2</pre></div></div>
+<h3>The row (PLAN.md, Γ2, as written)</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ2</td></tr><tr><th style="width:190px">The statement</th><td><b>Rotation, Wick rotation, fold.</b> A rotation by <code>θ</code> costs <code>q + 1 − 2√q cos θ ≥ (√q − 1)²</code>; the gap is the end of the rotation ladder, <code>n = ∞</code>; the vacuum is the Wick rotation of that point by <code>½ log q</code>; the contraction off the vacuum is <code>1/cosh(½ log q)</code>. In the plane: <code>s(1 − s)</code>, fold <code>s ↦ 1 − s</code>, value <code>¼</code> on the fixed point. The decay rate is the Wick distance and the gap is its square in the scaling limit</td></tr><tr><th style="width:190px">Where</th><td>mechanisms note §3.20; <code>YMGap/LadderGap.lean</code> (<code>gap_le_rotEnergy</code>, <code>wickEnergy_photon</code>, <code>contraction_eq_sech</code>, <code>tree_gap_scaling</code>)</td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>a description of the gap on the tree and in the hyperbolic plane</td></tr></tbody></table></div>
+</section>
+
+<section id="g3">
+<h2>3 · Γ3 · Curvature: the (2,3,n) ladder</h2>
+<p class="lede">The triangle with angles <span class="mono">π/2, π/3, π/n</span> tiles a sphere for
+<span class="mono">n &lt; 6</span>, the plane at <span class="mono">n = 6</span> and the hyperbolic plane for
+<span class="mono">n &gt; 6</span>. Gauss–Bonnet fixes the curvature against the area,
+<span class="mono">K·A = π(1/n − 1/6)</span>. On the hyperbolic side the bottom of the spectrum of
+<span class="mono">−Δ</span> is <span class="mono">|K|/4</span> (McKean): the gap is
+<span class="mono">π(1/6 − 1/n)/(4A)</span>, zero at <span class="mono">n = 6</span> only, increasing along the ladder,
+and largest at the cusp, <span class="mono">π/(24A)</span>. In the ladder variable <span class="mono">s = 4cos²(π/n)</span>
+the corners stay below the edge 4: 2 at <span class="mono">n = 4</span>, 3 at <span class="mono">n = 6</span>, 4 at the
+cusp.</p>
+<div class="controls"><div class="ctl"><label><span class="mono">n</span> = <b id="nv3"></b></label><input type="range" id="n3" min="2" max="41" step="1" value="7"></div>
+<button class="btn" data-n3="5">n = 5 (E8)</button><button class="btn" data-n3="6">n = 6: flat</button><button class="btn" data-n3="7">n = 7 (Klein)</button><button class="btn" data-n3="8">n = 8 (Bolza)</button><button class="btn" data-n3="41">n = ∞: the cusp</button></div>
+<div class="stats" id="st3"></div>
+<div class="grid2">
+<div class="chart"><h4 id="h3a">The triangle</h4><div class="cap" id="cap3a"></div><div id="c3a"></div></div>
+<div class="chart"><h4>The gap against n, at area A = 1</h4><div class="cap">Filled: ladderGap n 1 = π(1/6 − 1/n)/4 on the hyperbolic side (Lean). Open: the sphere's first harmonic 2K = 2π(1/n − 1/6), from the record's table (not in Lean). Dashed: the cusp value π/24.</div><div id="c3b"></div></div>
+</div>
+<div class="chart"><h4>The ladder variable s = 4cos²(π/n)</h4><div class="cap">Below the edge 4 at every rung, and tending to it. The photon of the tree at q sits beyond the edge, at (q + 1)²/q (dashed, for q = 2 and 3).</div><div id="c3c"></div></div>
+<p class="pic-note">The hyperbolic triangle is the one of the Lean file (vertices <code>(0, 1)</code>, <code>(0, triRad θ · sin θ)</code>,
+<code>(cos φ, sin φ)</code>, with <code>triPhi</code>, <code>triRad</code>, <code>triCen</code> computed in the browser).
+The sphere side and the flat triangle are drawings of the usual triangles; the module says the sphere side is not in
+Lean. At curvature <span class="mono">−1</span> the area is <span class="mono">π/6 − π/n</span> and the gap is
+<span class="mono">¼</span> at every rung; the record's normalisation fixes the area instead, and then the curvature
+and the gap move with <span class="mono">n</span>.</p>
+<div class="card lean"><h4>Lean: YMGap/LadderGap.lean, part 1: the ladder</h4><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.excess_eq">LadderGap.excess_eq</a> <span class="badge b-sealed">proved</span><pre class="cc">(hn : n ≠ 0)
+⊢ LadderGap.excess n = Real.pi * (6 - ↑n) / (6 * ↑n)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.excess_pos_iff">LadderGap.excess_pos_iff</a> <span class="badge b-sealed">proved</span><pre class="cc">(hn : 0 &lt; n)
+⊢ 0 &lt; LadderGap.excess n ↔ n &lt; 6</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.excess_eq_zero_iff">LadderGap.excess_eq_zero_iff</a> <span class="badge b-sealed">proved</span><pre class="cc">(hn : 0 &lt; n)
+⊢ LadderGap.excess n = 0 ↔ n = 6</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.excess_neg_iff">LadderGap.excess_neg_iff</a> <span class="badge b-sealed">proved</span><pre class="cc">(hn : 0 &lt; n)
+⊢ LadderGap.excess n &lt; 0 ↔ 6 &lt; n</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladderGap_eq">LadderGap.ladderGap_eq</a> <span class="badge b-sealed">proved</span><pre class="cc">(n : ℕ)
+(A : ℝ)
+⊢ LadderGap.ladderGap n A = -LadderGap.excess n / (4 * A)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladderGap_six">LadderGap.ladderGap_six</a> <span class="badge b-sealed">proved</span><pre class="cc">(A : ℝ)
+⊢ LadderGap.ladderGap 6 A = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladderGap_pos">LadderGap.ladderGap_pos</a> <span class="badge b-sealed">proved</span><pre class="cc">(hn : 6 &lt; n)
+(hA : 0 &lt; A)
+⊢ 0 &lt; LadderGap.ladderGap n A</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladderGap_lt">LadderGap.ladderGap_lt</a> <span class="badge b-sealed">proved</span><pre class="cc">(hm : 0 &lt; m)
+(hmn : m &lt; n)
+(hA : 0 &lt; A)
+⊢ LadderGap.ladderGap m A &lt; LadderGap.ladderGap n A</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladderGap_lt_cusp">LadderGap.ladderGap_lt_cusp</a> <span class="badge b-sealed">proved</span><pre class="cc">(hn : 0 &lt; n)
+(hA : 0 &lt; A)
+⊢ LadderGap.ladderGap n A &lt; Real.pi / (24 * A)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladderGap_tendsto">LadderGap.ladderGap_tendsto</a> <span class="badge b-sealed">proved</span><pre class="cc">(A : ℝ)
+⊢ Filter.Tendsto (fun n =&gt; LadderGap.ladderGap n A) Filter.atTop (nhds (Real.pi / (24 * A)))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladderS_le_four">LadderGap.ladderS_le_four</a> <span class="badge b-sealed">proved</span><pre class="cc">(n : ℕ)
+⊢ LadderGap.ladderS n ≤ 4</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladderS_tendsto">LadderGap.ladderS_tendsto</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ Filter.Tendsto LadderGap.ladderS Filter.atTop (nhds 4)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.four_lt_photonS">LadderGap.four_lt_photonS</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+(h1 : q ≠ 1)
+⊢ 4 &lt; LadderGap.photonS q</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.photonS_sub_four">LadderGap.photonS_sub_four</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ LadderGap.photonS q - 4 = (q - 1) ^ 2 / q</pre></div></div>
+<div class="card lean"><h4>Lean: YMGap/LadderGap.lean, parts 5–11: the bound, the curvature, Gauss–Bonnet</h4><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.mckean_halfplane">LadderGap.mckean_halfplane</a> <span class="badge b-sealed">proved</span><pre class="cc">(f : ℝ × ℝ → ℝ)
+(hf : ContDiff ℝ 1 f)
+(hc : HasCompactSupport f)
+(h0 : tsupport f ⊆ {p | 0 &lt; p.2})
+⊢ 1 / 4 * ∫ (p : ℝ × ℝ), f p ^ 2 / p.2 ^ 2 ≤ ∫ (p : ℝ × ℝ), (fderiv ℝ f p) (1, 0) ^ 2 + (fderiv ℝ f p) (0, 1) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladder_massGap">LadderGap.ladder_massGap</a> <span class="badge b-sealed">proved</span><pre class="cc">(hn : 6 &lt; n)
+(hA : 0 &lt; A)
+(hκ : κ * A = -LadderGap.excess n)
+(f : ℝ × ℝ → ℝ)
+(hf : ContDiff ℝ 1 f)
+(hc : HasCompactSupport f)
+(h0 : tsupport f ⊆ {p | 0 &lt; p.2})
+⊢ LadderGap.ladderGap n A * ∫ (p : ℝ × ℝ), f p ^ 2 / (κ * p.2 ^ 2) ≤
+  ∫ (p : ℝ × ℝ), (fderiv ℝ f p) (1, 0) ^ 2 + (fderiv ℝ f p) (0, 1) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.halfPlane_curvature">LadderGap.halfPlane_curvature</a> <span class="badge b-sealed">proved</span><pre class="cc">(hκ : 0 &lt; κ)
+(p : ℝ × ℝ)
+(hp : 0 &lt; p.2)
+⊢ LadderGap.conformalCurvature (LadderGap.halfPlaneFactor κ) p = -κ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.gaussianCurvature_hyperbolic">LadderGap.gaussianCurvature_hyperbolic</a> <span class="badge b-sealed">proved</span><pre class="cc">(hκ : 0 &lt; κ)
+(p : OAI.SmoothLocal.Geometry.Coord)
+⊢ OAI.SmoothLocal.Geometry.gaussianCurvature (OAI.SmoothLocal.Geometry.warpedMetric (LadderGap.hyperbolicWarp κ)) p = -κ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.halfPlane_pullback">LadderGap.halfPlane_pullback</a> <span class="badge b-sealed">proved</span><pre class="cc">(hκ : 0 &lt; κ)
+(p : OAI.SmoothLocal.Geometry.Coord)
+(v : OAI.SmoothLocal.Geometry.Coord)
+(w : OAI.SmoothLocal.Geometry.Coord)
+⊢ LadderGap.halfPlaneFactor κ (LadderGap.toHalfPlane κ p) *
+    (((fderiv ℝ (LadderGap.toHalfPlane κ) p) v).1 * ((fderiv ℝ (LadderGap.toHalfPlane κ) p) w).1 +
+      ((fderiv ℝ (LadderGap.toHalfPlane κ) p) v).2 * ((fderiv ℝ (LadderGap.toHalfPlane κ) p) w).2) =
+  v ⬝ᵥ (OAI.SmoothLocal.Geometry.warpedMetric (LadderGap.hyperbolicWarp κ) p).mulVec w</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.gaussBonnet_triangle">LadderGap.gaussBonnet_triangle</a> <span class="badge b-sealed">proved</span><pre class="cc">(hθ : 0 &lt; θ)
+(hθ6 : θ &lt; Real.pi / 6)
+⊢ LadderGap.triArea θ = Real.pi / 6 - θ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.tri_vertices">LadderGap.tri_vertices</a> <span class="badge b-sealed">proved</span><pre class="cc">(hθ : 0 &lt; θ)
+(hθ6 : θ &lt; Real.pi / 6)
+⊢ √(1 - 0 ^ 2) = 1 ∧
+  √(LadderGap.triRad θ ^ 2 - (0 - LadderGap.triCen θ) ^ 2) = LadderGap.triRad θ * Real.sin θ ∧
+    √(1 - Real.cos (LadderGap.triPhi θ) ^ 2) = Real.sin (LadderGap.triPhi θ) ∧
+      √(LadderGap.triRad θ ^ 2 - (Real.cos (LadderGap.triPhi θ) - LadderGap.triCen θ) ^ 2) =
+        Real.sin (LadderGap.triPhi θ)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.tri_angles">LadderGap.tri_angles</a> <span class="badge b-sealed">proved</span><pre class="cc">(θ : ℝ)
+⊢ 0 * 1 + 1 * 0 = Real.cos (Real.pi / 2) ∧
+  0 * -Real.sin θ + 1 * Real.cos θ = Real.cos θ ∧
+    -Real.sin (LadderGap.triPhi θ) * -Real.sin (LadderGap.triPsi θ) +
+        Real.cos (LadderGap.triPhi θ) * Real.cos (LadderGap.triPsi θ) =
+      Real.cos (Real.pi / 3)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.triArea_metric">LadderGap.triArea_metric</a> <span class="badge b-sealed">proved</span><pre class="cc">(κ : ℝ)
+(θ : ℝ)
+⊢ ∫ (x : ℝ) in 0..Real.cos (LadderGap.triPhi θ),
+    ∫ (y : ℝ) in √(1 - x ^ 2)..√(LadderGap.triRad θ ^ 2 - (x - LadderGap.triCen θ) ^ 2),
+      LadderGap.halfPlaneFactor κ (x, y) =
+  LadderGap.triArea θ / κ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.triArea_ladder">LadderGap.triArea_ladder</a> <span class="badge b-sealed">proved</span><pre class="cc">(hn : 6 &lt; n)
+⊢ LadderGap.triArea (Real.pi / ↑n) = -LadderGap.excess n</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.ladder_gap_of_triangle">LadderGap.ladder_gap_of_triangle</a> <span class="badge b-sealed">proved</span><pre class="cc">(hn : 6 &lt; n)
+(hκ : 0 &lt; κ)
+(f : ℝ × ℝ → ℝ)
+(hf : ContDiff ℝ 1 f)
+(hc : HasCompactSupport f)
+(h0 : tsupport f ⊆ {p | 0 &lt; p.2})
+⊢ κ * (LadderGap.triArea (Real.pi / ↑n) / κ) = -LadderGap.excess n ∧
+  LadderGap.ladderGap n (LadderGap.triArea (Real.pi / ↑n) / κ) *
+      ∫ (p : ℝ × ℝ), f p ^ 2 * LadderGap.halfPlaneFactor κ p ≤
+    ∫ (p : ℝ × ℝ), (fderiv ℝ f p) (1, 0) ^ 2 + (fderiv ℝ f p) (0, 1) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.triArea_eq_setIntegral">LadderGap.triArea_eq_setIntegral</a> <span class="badge b-sealed">proved</span><pre class="cc">(hθ : 0 &lt; θ)
+(hθ6 : θ &lt; Real.pi / 6)
+⊢ LadderGap.triArea θ = ∫ (p : ℝ × ℝ) in LadderGap.triRegion θ, 1 / p.2 ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.tri_sides_geodesic">LadderGap.tri_sides_geodesic</a> <span class="badge b-sealed">proved</span><pre class="cc">(hθ : 0 &lt; θ)
+(hθ6 : θ &lt; Real.pi / 6)
+(hr : 0 &lt; LadderGap.triRad θ)
+⊢ (∃ u v,
+    ↑(LadderGap.verticalPoint 0 u) = { re := 0, im := 1 } ∧
+      ↑(LadderGap.verticalPoint 0 v) = { re := 0, im := LadderGap.triRad θ * Real.sin θ }) ∧
+  (∃ u v,
+      ↑(LadderGap.circlePoint 0 1 ⋯ u) = { re := 0, im := 1 } ∧
+        ↑(LadderGap.circlePoint 0 1 ⋯ v) =
+          { re := Real.cos (LadderGap.triPhi θ), im := Real.sin (LadderGap.triPhi θ) }) ∧
+    ∃ u v,
+      ↑(LadderGap.circlePoint (LadderGap.triCen θ) (LadderGap.triRad θ) hr u) =
+          { re := 0, im := LadderGap.triRad θ * Real.sin θ } ∧
+        ↑(LadderGap.circlePoint (LadderGap.triCen θ) (LadderGap.triRad θ) hr v) =
+          { re := Real.cos (LadderGap.triPhi θ), im := Real.sin (LadderGap.triPhi θ) }</pre></div></div>
+<h3>The row, with its four meeting points (PLAN.md, Γ3, as written)</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ3</td></tr><tr><th style="width:190px">The statement</th><td><b>Curvature.</b> On the <code>(2,3,n)</code> ladder the gap is <code>\|K\|/4</code> (<code>mckean_halfplane</code>, <code>ladder_massGap</code>), zero at <code>n = 6</code> only</td></tr><tr><th style="width:190px">Where</th><td>mechanisms note §3.20</td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>four meeting points, as written there: (1) space-time <code>ℤ⁴</code> is flat, <code>n = 6</code>, "the geometry of space-time gives no gap", which is why weak coupling is hard: links near the identity see only the flat tangent space of the group; (2) the gauge group is on the sphere side (<code>SU(2) = S³</code>, <code>Ric = 2</code>), and that curvature is what the strong-coupling argument uses (<code>β &lt; 1/12</code>); (3) Bolza and the Hurwitz units; (4) the hyperbolic side "would enter through a map from the Yang–Mills states off the vacuum to a space where a gapped operator of this kind acts and dominates their transfer operator", giving <code>ContractsAt V ℓ w</code> with <code>w = 2√q/(q+1)</code>: <code>0.866</code> at <code>q = 3</code>, gap <code>0.144/ℓ</code>. No such map exists in either repository</td></tr></tbody></table></div>
+</section>
+
+<section id="g4">
+<h2>Γ4 · Extremality and the horizons</h2>
+<p class="lede">Drawn on <a href="kerr.html">the Kerr page</a>. The row, as written:</p>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ4</td></tr><tr><th style="width:190px">The statement</th><td><b>Extremality and the horizons.</b> <code>(√q − 1)² = 4(M − a)</code>; the spin <code>a/M</code> is the contraction factor; the gap is positive exactly when the horizons are distinct. The gap polynomial is the horizon function: <code>GapAbove V ℓ (1/q)</code> iff the fold rung's horizon function of <code>(q/2)T</code> is nonnegative. Two constants, not to be conflated: <code>κ = r₋/r₊ = 1/q</code> (no state between the horizons) and <code>κ = (a/M)² = 4q/(q+1)²</code> (what a Hecke step gives); the first is the stronger. The flip <code>r ↦ 2M − r</code> is their reflection through a link</td></tr><tr><th style="width:190px">Where</th><td><code>YMGap/HorizonFlip.lean</code> (<code>gapAbove_iff_foldHorizon</code>, <code>flip_is_level</code>, <code>spin_sq</code>); thesis <code>lean/Framework/Substrate/SpinlessBootstrap.lean</code> (<code>deligne_gap_is_extremality</code>, <code>gap_pos_iff_horizons_distinct</code>)</td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>the open statement written on the eigenvalue of the transfer step as a radius: <code>r₊ = 1</code> the vacuum, <code>r₋</code> the edge of the excited spectrum</td></tr></tbody></table></div>
+</section>
+
+<section id="g5">
+<h2>4 · Γ5 · The Krein pencil</h2>
+<p class="lede">The pencil of the transfer step is <span class="mono">w²‖u‖² − ‖e^{−ℓH}u‖²</span>. On the vacuum it is
+<span class="mono">w² − 1 &lt; 0</span>: one negative direction. The open statement (contraction by
+<span class="mono">w</span> off the vacuum) holds exactly when there is no second one: no negative-definite plane,
+"Krein index at most one". A second vacuum, or a state with energy below the gap, would be a second negative
+direction. On one eigenvalue the same is the Hecke pencil <span class="mono">1 − λz + qz²</span>: its companion
+transfer keeps a metric of determinant <span class="mono">(4q − λ²)/4</span>, positive exactly in the Ramanujan range
+<span class="mono">λ² ≤ 4q</span> and indefinite at the vacuum's <span class="mono">λ = q + 1</span>, whose roots are
+<span class="mono">1/q</span> and <span class="mono">1</span>. The gap form <span class="mono">κ − (1 + κ)T + T²</span> is
+<span class="mono">κ</span> times that pencil at <span class="mono">q = 1/κ</span>: a gap is the absence of spectrum
+between the two roots.</p>
+<div class="controls"><div class="ctl"><label><span class="mono">q</span> = <b id="qv4"></b></label><input type="range" id="q4" min="1.1" max="9" step="0.05" value="3"></div>
+<div class="ctl"><label><span class="mono">λ</span> = <b id="lv4"></b></label><input type="range" id="l4" min="0" max="10" step="0.005" value="4"></div>
+<button class="btn" data-l4="edge">λ = 2√q: the edge</button><button class="btn" data-l4="vac">λ = q + 1: the vacuum</button></div>
+<div class="stats" id="st4"></div>
+<div class="grid2">
+<div class="chart"><h4>The pencil 1 − λz + qz²</h4><div class="cap">Real roots when λ² ≥ 4q. At λ = q + 1 they are 1/q and 1 (dashed lines).</div><div id="c4a"></div></div>
+<div class="chart"><h4>The metric M = [[1, −λ/2], [−λ/2, q]] in the plane of the companion</h4><div class="cap">Solid: x² − λxy + qy² = 1. Dashed: = −1. Shaded: the directions where the form is negative. Positive definite (an ellipse) exactly when λ² &lt; 4q.</div><div id="c4b"></div></div>
+</div>
+<h3>One negative direction, and what a negative plane would be</h3>
+<p class="lede">Take the vacuum Ω and one excited state e with eigenvalue μ of the step (a model spectrum chosen with
+the slider). On their span the pencil is <span class="mono">(w² − 1)a² + (w² − μ²)b²</span>. With
+<span class="mono">w = 2√q/(q + 1)</span> (a Hecke step at <span class="mono">q</span>): for
+<span class="mono">μ ≤ w</span> the negative directions are a cone round Ω, one negative direction; for
+<span class="mono">μ &gt; w</span> the whole plane is negative, a negative-definite plane, and the inequality fails.</p>
+<div class="controls"><div class="ctl"><label>the excited eigenvalue <span class="mono">μ</span> = <b id="mv4"></b></label><input type="range" id="m4" min="0" max="1" step="0.002" value="0.6"></div></div>
+<div class="stats" id="st4b"></div>
+<div class="grid2">
+<div class="chart"><h4>The pencil on the plane of Ω and e</h4><div class="cap">Shaded: where the pencil is negative. Axes: the vacuum component a and the excited component b.</div><div id="c4c"></div></div>
+<div class="chart"><h4>The metric of one eigenvalue against μ</h4><div class="cap">det M((q + 1)μ, q) ≥ 0 exactly when |μ| ≤ 2√q/(q + 1): a positive metric is contraction by the Hecke factor.</div><div id="c4d"></div></div>
+</div>
+<div class="open-note">These are forms of the open statement, every implication reversible; none proves it (the
+module's words: "Nothing here proves the one-scale inequality"). <a class="mono" href="index.html#/stmt/YangMills.ConstructedKreinIndexOne">ConstructedKreinIndexOne</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> is the open
+statement in this form.</div>
+<div class="card lean"><h4>Lean: YMGap/KreinPencil.lean</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_pencil_nonneg">contractsAt_iff_pencil_nonneg</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hw : 0 ≤ w)
+⊢ YangMills.ContractsAt V ℓ w ↔ ∀ (u : V.H.space), inner ℂ V.omega u = 0 → 0 ≤ YangMills.pencil V ℓ w u</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.pencil_omega">pencil_omega</a> <span class="badge b-sealed">proved</span><pre class="cc">(hb : S.Basic)
+(ℓ : NNReal)
+(w : ℝ)
+⊢ YangMills.pencil V ℓ w V.omega = w ^ 2 - 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_pencil_paid">contractsAt_iff_pencil_paid</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hb : S.Basic)
+(hw : 0 ≤ w)
+⊢ YangMills.ContractsAt V ℓ w ↔ ∀ (u : V.H.space), 0 ≤ YangMills.pencil V ℓ w u + (1 - w ^ 2) * ‖inner ℂ V.omega u‖ ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_no_negPlane">contractsAt_iff_no_negPlane</a> <span class="badge b-sealed">proved</span><pre class="cc">(hb : S.Basic)
+(hw0 : 0 ≤ w)
+(hw1 : w &lt; 1)
+⊢ YangMills.ContractsAt V ℓ w ↔ ∀ (u v : V.H.space), ¬YangMills.NegPlane V ℓ w u v</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.Swap.pencil_odd_nonneg">Swap.pencil_odd_nonneg</a> <span class="badge b-sealed">proved</span><pre class="cc">(σ : YangMills.Swap V)
+(hw : 0 ≤ w)
+(hc : YangMills.ContractsAt V ℓ w)
+(hu : σ.W u = -u)
+⊢ 0 ≤ YangMills.pencil V ℓ w u</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_area">contractsAt_iff_area</a> <span class="badge b-sealed">proved</span><pre class="cc">(hb : S.Basic)
+(hw0 : 0 ≤ w)
+(hw1 : w ≤ 1)
+⊢ YangMills.ContractsAt V ℓ w ↔
+  ∀ (u v : V.H.space), YangMills.gramDet ((V.flow.E ℓ) u) ((V.flow.E ℓ) v) ≤ w ^ 2 * YangMills.gramDet u v</pre></div><div class="ctx"><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_kreinIndexOne">jointExistenceWithGap_of_kreinIndexOne</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span><pre class="cc">(h : YangMills.ConstructedKreinIndexOne)
+⊢ YangMills.JointExistenceWithGap</pre></div></div>
+<div class="card lean"><h4>Lean: WilsonPencil, KreinSquares, SecondDifference</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonPencil.transfer_metric">WilsonPencil.transfer_metric</a> <span class="badge b-sealed">proved</span><pre class="cc">(l : ℝ)
+(q : ℝ)
+⊢ (YangMills.WilsonPencil.T l q).transpose * YangMills.WilsonPencil.M l q * YangMills.WilsonPencil.T l q =
+  q • YangMills.WilsonPencil.M l q</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonPencil.det_metric">WilsonPencil.det_metric</a> <span class="badge b-sealed">proved</span><pre class="cc">(l : ℝ)
+(q : ℝ)
+⊢ (YangMills.WilsonPencil.M l q).det = (4 * q - l ^ 2) / 4</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonPencil.det_metric_nonneg_iff">WilsonPencil.det_metric_nonneg_iff</a> <span class="badge b-sealed">proved</span><pre class="cc">(l : ℝ)
+(q : ℝ)
+⊢ 0 ≤ (YangMills.WilsonPencil.M l q).det ↔ l ^ 2 ≤ 4 * q</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonPencil.vacuum_metric">WilsonPencil.vacuum_metric</a> <span class="badge b-sealed">proved</span><pre class="cc">(q : ℝ)
+⊢ (YangMills.WilsonPencil.M (q + 1) q).det = -(q - 1) ^ 2 / 4</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonPencil.vacuum_metric_neg">WilsonPencil.vacuum_metric_neg</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : q ≠ 1)
+⊢ (YangMills.WilsonPencil.M (q + 1) q).det &lt; 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonPencil.metric_nonneg_iff_contract">WilsonPencil.metric_nonneg_iff_contract</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+(μ : ℝ)
+⊢ 0 ≤ (YangMills.WilsonPencil.M ((q + 1) * μ) q).det ↔ |μ| ≤ 2 * √q / (q + 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonPencil.second_difference_eq">WilsonPencil.second_difference_eq</a> <span class="badge b-sealed">proved</span><pre class="cc">(hκ : κ ≠ 0)
+(t : ℝ)
+⊢ κ - (1 + κ) * t + t ^ 2 = κ * ((1 - t) * (1 - κ⁻¹ * t))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonReflection.odd_le_even">WilsonReflection.odd_le_even</a> <span class="badge b-sealed">proved</span><pre class="cc">(R : YangMills.WilsonReflection g l haar)
+(β : ℝ)
+(φ : R.Shared × R.Half → ℂ)
+(hφ : Measurable φ)
+(C : ℝ)
+(hC : ∀ (z : R.Shared × R.Half), ‖φ z‖ ≤ C)
+⊢ ∫ (U : YangMills.Configuration g l), ‖φ (R.pos U) - φ (R.neg U)‖ ^ 2 ∂YangMills.wilsonLaw g l β haar ≤
+  ∫ (U : YangMills.Configuration g l), ‖φ (R.pos U) + φ (R.neg U)‖ ^ 2 ∂YangMills.wilsonLaw g l β haar</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.GapAbove">GapAbove</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {G} {C} {S} V ℓ κ =&gt;
+  ∀ (u : V.H.space), 0 ≤ κ * ‖u‖ ^ 2 - (1 + κ) * ‖(V.flow.E ℓ) u‖ ^ 2 + ‖(V.flow.E (ℓ + ℓ)) u‖ ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.gapAbove_iff_squares">gapAbove_iff_squares</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.GapAbove V ℓ κ ↔
+  ∀ (u : V.H.space),
+    ((1 - κ) / 2) ^ 2 * ‖u‖ ^ 2 ≤
+      ‖(V.flow.E (ℓ + ℓ)) u‖ ^ 2 - 2 * ((1 + κ) / 2) * ‖(V.flow.E ℓ) u‖ ^ 2 + ((1 + κ) / 2) ^ 2 * ‖u‖ ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_gapAbove_and_uniqueHeat">contractsAt_iff_gapAbove_and_uniqueHeat</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hb : S.Basic)
+(hℓ : 0 &lt; ℓ)
+(hw0 : 0 ≤ w)
+(hw1 : w &lt; 1)
+⊢ YangMills.ContractsAt V ℓ w ↔ YangMills.GapAbove V ℓ (w ^ 2) ∧ V.UniqueHeat</pre></div></div>
+<h3>The row (PLAN.md, Γ5, as written)</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ5</td></tr><tr><th style="width:190px">The statement</th><td><b>The Krein pencil.</b> The open statement is Ramanujan at one prime for the transfer step, term for term with the Brandt tower's <code>pen_cusp_nonneg</code>; it is "Krein index at most one"; it is the absence of spectrum between the two roots of the vacuum's own pencil</td></tr><tr><th style="width:190px">Where</th><td>mechanisms note §3.23; <code>YMGap/KreinPencil.lean</code>, <code>WilsonPencil.lean</code> (<code>second_difference_eq</code>)</td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>"In the thesis it is Deligne's theorem. For Yang–Mills it is open." The index and the swap are linear algebra on top</td></tr></tbody></table></div>
+</section>
+
+<section id="g6">
+<h2>5 · Γ6–Γ10, in brief</h2>
+<h3>Γ6 · The window</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ6</td></tr><tr><th style="width:190px">The statement</th><td><b>The window.</b> <code>d(q)</code> is the Perron value minus the Ramanujan bound; at <code>q = 2</code> and <code>3</code> it is the window between the Hawking–Page temperature and the minimum black-hole temperature of AdS₅ and AdS₄</td></tr><tr><th style="width:190px">Where</th><td>thesis Ch14 §14.4.3, first addendum of 2026-11-16 (Ch5 §5.5.5 item (xxiii)(g), not read for this section)</td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>"At weak coupling the paper finds the corresponding window to be of order <code>λ²</code> and so to close in the free theory"</td></tr></tbody></table></div>
+<p class="lede">The Perron value minus the Ramanujan bound is the gap floor of the Hecke step; that identity is in
+this folder's Lean. The reading of it as a window between two temperatures is the thesis's, with no statement here.</p>
+<div class="card lean"><h4>Lean: the number d(q) (HeckeStep, LetterFlip)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.gap_floor">gap_floor</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ (q + 1) * (1 - YangMills.heckeFactor q) = (√q - 1) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.gap_is_extremality">LetterFlip.gap_is_extremality</a> <span class="badge b-sealed">proved</span><pre class="cc">(q : ℝ)
+(hq : 0 ≤ q)
+⊢ (√q - 1) ^ 2 = 4 * ((q + 1) / 4 - √q / 2) ∧
+  (√q + 1) ^ 2 = 4 * ((q + 1) / 4 + √q / 2) ∧ ((q + 1) / 4) ^ 2 - (√q / 2) ^ 2 = ((q - 1) / 4) ^ 2</pre></div></div>
+</section>
+
+<section id="g7">
+<h3>Γ7 · The slice is where the two halves touch; the letter is a partial flip</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ7</td></tr><tr><th style="width:190px">The statement</th><td><b>The slice is where the two halves touch.</b> The time slice is the fixed plane of the reflection, the counterpart of <code>r = M</code>. Reflection positivity makes the transfer step self-adjoint and positive, so "the angle is real for free. What is open for Yang–Mills is therefore not the reality but the size of the gap." The letter is the partial flip <code>1 − 2t₀</code>; as <code>β → ∞</code> the flip fraction goes to zero and the gap in lattice units closes, as a continuum limit requires</td></tr><tr><th style="width:190px">Where</th><td>thesis Ch14 §14.4.3, addendum "the letter through the potential"; <code>YMGap/LetterFlip.lean</code></td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>the reality half, which for <code>ζ</code> is missing, is P1 here</td></tr></tbody></table></div>
+<p class="lede">The letter of one link is the mean of the normalised trace in the one-link measure
+<span class="mono">e^{−β·price g}</span>, <span class="mono">price g = 1 − Re tr g/d</span>. The flip fraction is
+<span class="mono">t₀ = (1 − letter)/2</span>, so the letter is <span class="mono">1 − 2t₀</span>, and a plaquette
+decays as <span class="mono">(1 − 2t₀)^{4t}</span> over <span class="mono">t</span> steps at zero spatial coupling. At
+<span class="mono">β = 0</span> the flip is the half flip for <span class="mono">SU(d)</span>; the flip fraction does not
+increase with <span class="mono">β</span>.</p>
+<div class="controls"><div class="ctl"><label>coupling <span class="mono">β</span> = <b id="bv7"></b></label><input type="range" id="b7" min="0" max="3" step="0.005" value="0.7"></div></div>
+<div class="stats" id="st7"></div>
+<div class="grid2">
+<div class="chart"><h4>The letter against the coupling</h4><div class="cap">Computed in the browser by quadrature of the definition, with the Haar measure on the class angle of each group: two points for ℤ₂, uniform for U(1), the Weyl density (2/π) sin²θ for SU(2). Log scale in β.</div><div id="c7a"></div>
+<div class="legend"><span style="color:var(--c1)"><i class="ln"></i>ℤ₂</span><span style="color:var(--c2)"><i class="ln"></i>U(1)</span><span style="color:var(--c3)"><i class="ln"></i>SU(2)</span></div></div>
+<div class="chart"><h4>The flip fraction t₀ = (1 − letter)/2</h4><div class="cap">½ at β = 0, the half flip; it goes to zero as β grows, and with it the plaquette's rate −4 log(1 − 2t₀) per step (the gap in lattice units).</div><div id="c7b"></div>
+<div class="legend"><span style="color:var(--c1)"><i class="ln"></i>ℤ₂</span><span style="color:var(--c2)"><i class="ln"></i>U(1)</span><span style="color:var(--c3)"><i class="ln"></i>SU(2)</span></div></div>
+</div>
+<div class="chart"><h4>The partial flip of the rung-3 horizons, at the SU(2) letter of this β</h4><div class="cap">The flip r ↦ 2M − r about M = ¾ exchanges r₋ = ½ and r₊ = 1. A fraction t₀ of it scales every distance from M by 1 − 2t₀, the letter (letter_scales_flipAt). Grey: the horizons; coloured: their images.</div><div id="c7c"></div></div>
+<p class="pic-note">That the letter is a ratio of Bessel functions (<span class="mono">I₂/I₁</span> for SU(2),
+<span class="mono">I₁/I₀</span> for U(1)) is not proved in Lean; the curves are quadratures of the definition, and the
+Weyl densities are the usual ones, not statements of the Lean. That the flip fraction tends to zero as
+<span class="mono">β → ∞</span> is the thesis's sentence; the Lean has that it does not increase
+(<code>flipFraction_anti</code>).</p>
+<div class="card lean"><h4>Lean: LetterFlip, LatticeLetter, PlaquetteLetter, WilsonBessel</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.letter_eq_flip">LetterFlip.letter_eq_flip</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+⊢ YangMills.LatticeLetter.letter G β = 1 - 2 * YangMills.LetterFlip.flipFraction G β</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.flipFraction_mem">LetterFlip.flipFraction_mem</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(hβ : 0 ≤ β)
+⊢ 0 ≤ YangMills.LetterFlip.flipFraction G β ∧ YangMills.LetterFlip.flipFraction G β ≤ 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.letter_scales_flipAt">LetterFlip.letter_scales_flipAt</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+(r : ℝ)
+⊢ YangMills.HorizonFlip.flipAt (YangMills.LetterFlip.flipFraction G β) r - YangMills.HorizonFlip.mass =
+  YangMills.LatticeLetter.letter G β * (r - YangMills.HorizonFlip.mass)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.flipFraction_anti">LetterFlip.flipFraction_anti</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(h0 : 0 ≤ β₁)
+(h : β₁ ≤ β₂)
+⊢ YangMills.LetterFlip.flipFraction G β₂ ≤ YangMills.LetterFlip.flipFraction G β₁</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.flipFraction_zero_su">LetterFlip.flipFraction_zero_su</a> <span class="badge b-sealed">proved</span><pre class="cc">(d : ℕ)
+(hd : 1 ≤ d)
+⊢ YangMills.LetterFlip.flipFraction (YangMills.SpecialUnitary.suGauge d) 0 = 1 / 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.abs_letter_lt_one_iff">LetterFlip.abs_letter_lt_one_iff</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+⊢ |YangMills.LatticeLetter.letter G β| &lt; 1 ↔
+  0 &lt; YangMills.LetterFlip.flipFraction G β ∧ YangMills.LetterFlip.flipFraction G β &lt; 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.plaquette_decay_flip_fraction">LetterFlip.plaquette_decay_flip_fraction</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(hn : 1 &lt; ↑n)
+(f : YM.Slice.SmallFace a n)
+(t : ℕ)
+(X : YM.Slice.Leaf G a n)
+⊢ (YangMills.PlaquetteDecay.kinStep G a β)^[t] (YangMills.PlaquetteDecay.plaq G a f) X =
+  (YangMills.PlaquetteDecay.kinStep G a β)^[t] (fun x =&gt; 1) X *
+      ↑(1 - 2 * YangMills.LetterFlip.flipFraction G β) ^ (4 * t) *
+    YangMills.PlaquetteDecay.plaq G a f X</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.flip_fraction_real_angle">LetterFlip.flip_fraction_real_angle</a> <span class="badge b-sealed">proved</span><pre class="cc">(θ : ℝ)
+⊢ (1 - Real.cos θ) / 2 = Real.sin (θ / 2) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.letter_imaginary_angle">LetterFlip.letter_imaginary_angle</a> <span class="badge b-sealed">proved</span><pre class="cc">(hℓ : 0 &lt; ℓ)
+(t : ℕ)
+⊢ ℓ ^ (4 * t) = Real.exp (-(4 * ↑t) * -Real.log ℓ)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.letter_mem">LatticeLetter.letter_mem</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(hβ : 0 ≤ β)
+⊢ -1 ≤ YangMills.LatticeLetter.letter G β ∧ YangMills.LatticeLetter.letter G β ≤ 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.abs_letter_sub_le">LatticeLetter.abs_letter_sub_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(hβ : 0 ≤ β)
+⊢ |YangMills.LatticeLetter.letter G β - YangMills.LatticeLetter.letter G 0| ≤ 2 * (Real.exp (2 * β) - 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LatticeLetter.kinetic_entry">LatticeLetter.kinetic_entry</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(h : G.El)
+(i : Fin G.repDim)
+(j : Fin G.repDim)
+⊢ ∫ (g : G.El), ↑(YangMills.LatticeLetter.linkWeight G β (h * g⁻¹)) * G.mat g i j ∂G.probHaar =
+  ↑(YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β) * G.mat h i j</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteLetter.kin_plaquette">PlaquetteLetter.kin_plaquette</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YM.Axis)
+(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(hn : 1 &lt; ↑n)
+(X : YM.Slice.Leaf G a n)
+(f : YM.Slice.SmallFace a n)
+⊢ ∫ (Y : YM.Slice.Tile a n → G.El),
+    YangMills.PlaquetteLetter.kin G a β X Y * Matrix.trace (G.mat (YM.Slice.smallLoop a Y f)) ∂YM.Slice.trans n G a =
+  ↑(YangMills.LatticeLetter.linkZ G β) ^ Fintype.card (YM.Slice.Tile a n) * ↑(YangMills.LatticeLetter.letter G β) ^ 4 *
+    Matrix.trace (G.mat (YM.Slice.smallLoop a X f))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonBessel.besselI_two_le_hecke">WilsonBessel.besselI_two_le_hecke</a> <span class="badge b-sealed">proved</span><pre class="cc">(hx0 : 0 ≤ x)
+(hx : x ≤ 2 * √3)
+⊢ YangMills.WilsonBessel.besselI 2 x ≤ √3 / 2 * YangMills.WilsonBessel.besselI 1 x</pre></div></div>
+</section>
+
+<section id="g8">
+<h3>Γ8 · The gap lives in the vacuum's frame</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ8</td></tr><tr><th style="width:190px">The statement</th><td><b>The gap lives in the vacuum's frame.</b> The Haar letter bounds the second eigenvalue and misses the vacuum's free energy <code>e^{fP}</code>. What a gap needs is <code>r₀ = λ₂/λ₁</code>. On exact <code>ℤ₂</code> tori <code>r₀</code> is stable in the volume away from the transition, close to <code>ℓ⁴</code> at small coupling, above <code>ℓ⁴</code> from about <code>β = 0.4</code>, and rises to one at a transition</td></tr><tr><th style="width:190px">Where</th><td>thesis Ch14 §14.4.3, addendum of 2026-11-17; <code>scratch_small_torus/RESULTS.md</code></td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>"A bound on it is a letter in the vacuum's law, with a constant that is not the Haar letter: that is the open statement of the programme's route (contraction off the vacuum), seen exactly on small tori"</td></tr></tbody></table></div>
+<p class="lede">The letter passes through the potential as an absolute bound on the second eigenvalue; the first
+eigenvalue carries the vacuum's free energy, which the letter does not see. What a gap needs is the ratio
+<span class="mono">r₀ = λ₂/λ₁</span>. The run on exact <span class="mono">ℤ₂</span> tori, as written in its
+RESULTS.md (read when this page was generated):</p>
+<div class="card"><p class=""><b>1. The true gap is stable in volume away from the transition.</b> No-flux ratio <code>r₀ = λ₂/λ₁</code>:</p><div class="tbl"><table><thead><tr><th>β</th><th>2×2</th><th>2×3</th><th>3×3</th><th>3×4</th><th>4×4</th><th>4×5</th></tr></thead><tbody><tr><td>0.25</td><td>0.0062</td><td>0.0052</td><td>0.0035</td><td>0.0035</td><td>0.0035</td><td>0.0035</td></tr><tr><td>0.50</td><td>0.079</td><td>0.099</td><td>0.066</td><td>0.059</td><td>0.053</td><td>0.053</td></tr><tr><td>0.76</td><td>0.086</td><td>0.138</td><td>0.197</td><td>0.250</td><td>0.302</td><td>0.347</td></tr><tr><td>1.00</td><td>0.032</td><td>0.042</td><td>0.050</td><td>0.055</td><td>0.058</td><td>0.061</td></tr></tbody></table></div></div>
+<div class="chart"><h4>r₀ against the slice, read from RESULTS.md</h4><div class="cap">One line per coupling of the table. Stable in the volume away from β = 0.76, climbing with it at 0.76.</div><div id="c8"></div><div class="legend" id="lg8"></div></div>
+<div class="card"><p class=""><b>3. In the vacuum's own law the letter is about right at small coupling, and too small above it.</b> In the ground-state frame (<code>T/λ₁</code> conjugated by the vacuum <code>Ω</code>, a Markov step for the law <code>Ω²</code>), the mean-zero plaquette has Rayleigh quotient (its "vacuum letter") 0.0446, 0.0420, 0.0416, 0.0416 at β = 0.5 on 2×2, 3×3, 4×4, 4×5: stable, and close to the Haar letter <code>ℓ⁴ = 0.0456</code>. But the gap is not the plaquette's: on 4×5, <code>r₀</code> against <code>ℓ⁴</code> is 9.78e−5 &lt; 9.87e−5 (β = 0.1), 3.48e−3 &lt; 3.60e−3 (0.25), <b>0.0309 &gt; 0.0293 (0.44)</b>, <b>0.0528 &gt; 0.0456 (0.5)</b>, and 0.347 against 0.169 at the transition. So "<code>λ₂/λ₁ ≤ ℓ⁴</code>", the Haar letter used as the constant in the vacuum's law, is true at small β and false from about β = 0.4. A vacuum-law bound needs a coupling-dependent constant above the letter, reaching 1 at the transition.</p></div>
+<div class="card lean"><h4>Lean: the letter through the potential (LetterFlip, KineticSlice, FiniteVolumeGap)</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.letter_through_potential">LetterFlip.letter_through_potential</a> <span class="badge b-sealed">proved</span><pre class="cc">(K : E →L[ℝ] E)
+(D : E →L[ℝ] E)
+(e : E)
+(ℓ : ℝ)
+(hℓ : 0 ≤ ℓ)
+(hD_sa : ∀ (u v : E), inner ℝ (D u) v = inner ℝ u (D v))
+(hD_le : ∀ (v : E), ‖D v‖ ≤ ‖v‖)
+(hK_up : ∀ (v : E), inner ℝ v (K v) ≤ inner ℝ v e ^ 2 + ℓ * (‖v‖ ^ 2 - inner ℝ v e ^ 2))
+(hK_lo : ∀ (v : E), inner ℝ v e ^ 2 ≤ inner ℝ v (K v))
+⊢ (∀ (f : E), inner ℝ (D f) e = 0 → inner ℝ f (D (K (D f))) ≤ ℓ * ‖f‖ ^ 2) ∧ inner ℝ (D e) e ^ 2 ≤ inner ℝ e (D (K (D e)))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.heat_eq_evenPart_mul_kin">LetterFlip.heat_eq_evenPart_mul_kin</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(β : ℝ)
+(X : YM.Slice.Leaf G a n)
+(Y : YM.Slice.Leaf G a n)
+⊢ YM.Slice.heat a β X Y =
+  ↑(YM.Slice.evenPart a β X) * YangMills.PlaquetteLetter.kin G a β X Y * ↑(YM.Slice.evenPart a β Y)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.KineticSlice.heat_form_le">KineticSlice.heat_form_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+(f : YM.Slice.Leaf G a n → ℝ)
+(hf : Continuous f)
+(h0 : ∫ (X : YM.Slice.Tile a n → G.El), YM.Slice.evenPart a β X * f X ∂YM.Slice.trans n G a = 0)
+⊢ (∫ (X : YM.Slice.Tile a n → G.El),
+      ∫ (Y : YM.Slice.Tile a n → G.El),
+        ↑(f X) * YM.Slice.heat a β X Y * ↑(f Y) ∂YM.Slice.trans n G a ∂YM.Slice.trans n G a).re ≤
+  YangMills.LatticeLetter.linkZ G β ^ Fintype.card (YM.Slice.Tile a n) *
+      (1 - Real.exp (-(2 * β)) / YangMills.LatticeLetter.linkZ G β) *
+    ∫ (X : YM.Slice.Tile a n → G.El), (YM.Slice.evenPart a β X * f X) ^ 2 ∂YM.Slice.trans n G a</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.LetterFlip.KineticContraction">LetterFlip.KineticContraction</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun G {n} a β ℓ =&gt;
+  ∀ (h : YM.Slice.Leaf G a n → ℝ),
+    Continuous h →
+      ∫ (X : YM.Slice.Tile a n → G.El), h X ∂YM.Slice.trans n G a = 0 →
+        (∫ (X : YM.Slice.Tile a n → G.El),
+              ∫ (Y : YM.Slice.Tile a n → G.El),
+                ↑(h X) * YangMills.PlaquetteLetter.kin G a β X Y *
+                  ↑(h Y) ∂YM.Slice.trans n G a ∂YM.Slice.trans n G a).re ≤
+          YangMills.LatticeLetter.linkZ G β ^ Fintype.card (YM.Slice.Tile a n) * ℓ *
+            ∫ (X : YM.Slice.Tile a n → G.El), h X ^ 2 ∂YM.Slice.trans n G a</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FiniteVolumeGap.finite_volume_gap">FiniteVolumeGap.finite_volume_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+⊢ ∃ Ω lam,
+  Continuous Ω ∧
+    (∀ (X : YM.Slice.Leaf G a n), 0 &lt; Ω X) ∧
+      0 &lt; lam ∧
+        (∀ (X : YM.Slice.Leaf G a n), YangMills.SliceGaussLaw.transfer a β (fun Y =&gt; ↑(Ω Y)) X = ↑(lam * Ω X)) ∧
+          (∫ (X : YM.Slice.Tile a n → G.El),
+                  ∫ (Y : YM.Slice.Tile a n → G.El),
+                    ↑(Ω X) * YM.Slice.heat a β X Y * ↑(Ω Y) ∂YM.Slice.trans n G a ∂YM.Slice.trans n G a).re =
+              lam * ∫ (X : YM.Slice.Tile a n → G.El), Ω X ^ 2 ∂YM.Slice.trans n G a ∧
+            (∀ (f : YM.Slice.Leaf G a n → ℝ),
+                Continuous f →
+                  (∫ (X : YM.Slice.Tile a n → G.El),
+                        ∫ (Y : YM.Slice.Tile a n → G.El),
+                    …</pre></div></div>
+</section>
+
+<section id="g9">
+<h3>Γ9 · The continuum limit is critical hopping</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ9</td></tr><tr><th style="width:190px">The statement</th><td><b>The continuum limit is critical hopping.</b> <code>K = I − uB = (1 − 3u)I + uH</code>; the mass is the distance from <code>κ_c = 1/3</code>, which is the photon <code>x = 3</code>, where the lattice-unit gap closes</td></tr><tr><th style="width:190px">Where</th><td>mechanisms note §3.11(d); thesis Ch5 §5.5.1, Ch10 §10.3.2</td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>"a gap fixed in lattice units is the wrong shape for a continuum theory"</td></tr></tbody></table></div>
+<p class="lede">In the record (mechanisms note §3.11(d)): <span class="mono">K = I − uB = (1 − 3u)I + uH</span> with
+<span class="mono">H = 3I − B</span>; the critical hopping is <span class="mono">κ_c = 1/3</span>, and the Wilson bare
+mass is <span class="mono">a·m_W = ½(κ⁻¹ − κ_c⁻¹)</span>, zero exactly at the photon. The mass is the distance from
+the critical hopping, and a continuum limit is the approach to it.</p>
+<div class="chart"><h4>The bare mass against the hopping</h4><div class="cap">a·m_W = ½(1/κ − 3). A picture of the record's formula; no statement of this folder's Lean names it.</div><div id="c9"></div></div>
+</section>
+
+<section id="g10">
+<h3>Γ10 · Curvature summed along the flow</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ10</td></tr><tr><th style="width:190px">The statement</th><td><b>Curvature summed along the flow.</b> An edge dies relative to another exactly when a sum of curvature terms along the flow diverges (Lemma B, Theorem P); strict negativity at each step is not enough</td></tr><tr><th style="width:190px">Where</th><td>thesis Ch4 §4.6.7; mechanisms note §3.1 item 4, §3.2; <code>review_checks_2026-10-30/</code></td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>the recorded shape for a gap bound over blocking steps. The 30 October runs: curvature gets worse over the first blocking steps; Migdal–Kadanoff reaches strong coupling after 5 to 11 steps and is exact only in two dimensions</td></tr></tbody></table></div>
+<p class="lede">No statement of this folder's Lean; nothing is drawn.</p>
+</section>
+
+<section id="g11">
+<h3>Γ11, Γ12 · The prime as a blocking scale; the holonomy</h3>
+<p class="lede">Drawn on the holonomy page: <a href="holonomy.html">holonomy.html</a>.</p>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ11</td></tr><tr><th style="width:190px">The statement</th><td><b>The prime is a blocking scale.</b> <code>T_q</code> sends a four-dimensional lattice to its <code>q + 1</code> coarser sublattices <code>αΛ</code>; Deligne is a uniform contraction of that half-step, by <code>2√q/(q+1)</code> off the photon</td></tr><tr><th style="width:190px">Where</th><td>mechanisms note §3.25; status in the section below ("Where (1) and (2) stand")</td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>their block step is the scalar one, the identity on lattice shapes; the bound reaches the class part of an observable and nothing within a class</td></tr></tbody></table></div><div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ12</td></tr><tr><th style="width:190px">The statement</th><td><b>The gap as confinement of the holonomy.</b> On a compact space Gauss's law admits only singlets, and the projection onto them is an integral over the holonomy of the gauge field round the time circle. With letter function <code>z_n</code>, <code>Z = ∏_n (1 − z_n)⁻¹</code> while every <code>z_n &lt; 1</code> (confined); the first factor diverges at the Hagedorn point <code>z₁ = 1</code>; below it the trace sits on the vacuum, and the gap is the lowest letter energy. In the thesis's model, one Polyakov loop per curve with form <code>1 − zB</code>: the Hagedorn point is the Perron point <code>z = 1/3</code>, and there the Hessian of the effective action is the Brandt Laplacian <code>⅓(3 − B)</code>; past it, in the ordered phase, <code>H = 3I − B</code> is exactly the stiffness of the relative phases at every <code>z</code>, the centre rotation is its zero mode, and the other modes have a gap bounded below by Ramanujan</td></tr><tr><th style="width:190px">Where</th><td>hexagon:2611.00175 §2; thesis Ch5 §5.5.5 "What the comparison changes" items (i), (ii), (viii), (xiii), (xxix), (xxx); <code>YMGap/HolonomyTrace.lean</code>, <code>SliceGaussLaw.lean</code>, <code>PolyakovClasses.lean</code>, <code>LinkHolonomy.lean</code></td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>in their Lean the temporal link is that holonomy integral (<code>heat_eq_gauge_average</code>), and only the singlet part of a function propagates (<code>transfer_gaugeAverage</code>). A trace <code>Dominated</code> by a confined holonomy integral has a small doubling defect and a gap (<code>ratio_le_of_dominated</code>, <code>ratio_le_z_one</code>). <code>Dominated</code> is not proved for the Wilson theory; "the paper's own statement is at zero coupling on a small sphere". The thesis's model places the holonomies on the classes by hand: "no plaquette term appears anywhere, and nothing here bears on the Yang–Mills mass-gap programme" (item (xxx))</td></tr></tbody></table></div>
+</section>
+
+<section id="poincare">
+<h2>6 · The gap as a Poincaré inequality</h2>
+<p class="lede">With a positive vacuum Ω, <span class="mono">kΩ = λΩ</span>, the jump energy
+<span class="mono">½ Σ Ω(x) k(x,y) Ω(y) (f(y) − f(x))²</span> is <span class="mono">λ Σ Ω²f² − (form of the step at fΩ)</span>:
+in the vacuum's frame the square of the differential is <span class="mono">λ</span> minus the step. The gap of the
+step with ratio <span class="mono">κ</span> off Ω is then exactly the Poincaré inequality
+<span class="mono">(1 − κ) λ Σ Ω² f² ≤ energy f</span> for every <span class="mono">f</span> of mean zero in the measure
+<span class="mono">Ω²</span>. A restatement of the gap, not a weaker statement.</p>
+<div class="controls"><div class="ctl"><label>sites on a ring, <span class="mono">N</span> = <b id="nv6"></b></label><input type="range" id="n6" min="4" max="40" step="1" value="12"></div>
+<div class="ctl"><label>hopping <span class="mono">t</span> = <b id="tv6"></b></label><input type="range" id="t6" min="0.05" max="0.5" step="0.005" value="0.3"></div>
+<div class="ctl"><label>potential amplitude = <b id="av6"></b></label><input type="range" id="a6" min="0" max="4" step="0.01" value="1.2"></div></div>
+<div class="stats" id="st6"></div>
+<div class="grid2">
+<div class="chart"><h4>The vacuum of a model kernel k = D K D</h4><div class="cap">A model chosen with the sliders, not the Wilson theory: K = (1 − t)I + t·(mean of the two neighbours) on a ring, D = e^(−V/2) with a fixed pattern V. Bars: the potential; dots: Ω, the positive top eigenvector.</div><div id="c6a"></div></div>
+<div class="chart"><h4>Energy over λΣΩ²f², for functions of mean zero</h4><div class="cap">Forty test functions of mean zero in Ω² (dots) and the second eigenvector over Ω (ringed). All lie on or above 1 − κ, κ = λ₂/λ₁: the Poincaré inequality is the gap.</div><div id="c6b"></div></div>
+</div>
+<h3>The row (PLAN.md, "The connections that are theorems", as written)</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">Between</th><td>the transfer step as a spectral triple; the gap as a Poincaré inequality</td></tr><tr><th style="width:190px">The connection</th><td>Tom, 2026-11-17: "so this is like the spectral triple from connes"; "what if it was.. the same thing". Read in full: Connes–Consani–Moscovici, <i>Zeta spectral triples</i> (<code>thesis_final/Refs/_inbox/ccm2025_zeta_spectral_triples.md</code>) and the thesis's two notes (<code>05_brandt_hamiltonian/spectral_triple_propagation_2026-09-12.md</code>, <code>16_riemann_hypothesis/SPECTRAL_TRIPLE_REENTRY_2026-09-12.md</code>). The thesis's Brandt-graph triple (functions on vertices, functions on vertices plus oriented edges, the incidence differential, <code>D² = 3 − B₂</code> on the vertices) and its assembly of the Weil form from a positive ground state (the weighted jump energy; RH ⇔ <code>D_Φ(f) ≥ ⅛ Var_ν(f)</code>) have the same form as the transfer step in the vacuum's frame: with <code>Ω &gt; 0</code>, <code>transfer Ω = λΩ</code>, the jump energy <code>½∬ Ω(X) heat(X,Y) Ω(Y) (f(Y) − f(X))²</code> equals <code>λ∫Ω²f² − (form of the step at fΩ)</code>, the commutator of the differential with a function is its jump, and the gap of the step with ratio <code>κ</code> on the functions orthogonal to <code>Ω</code> is exactly <code>(1 − κ)λ∫Ω²f² ≤ energy</code> on <code>∫Ω²f = 0</code>. The paper's first missing step ("simple, even" least eigenvector) is on this side the positive vacuum, proved in every finite volume. A restatement of the gap, not a weaker statement. <b>Proved in finite volume and joined to the ratio (2026-11-17, <code>TripleRatio</code>):</b> <code>slice_poincare</code>: for <code>β ≥ 0</code>, in every finite volume, <code>e^{−2β·#links}·λ∫Ω²f² ≤ energy</code> (from <code>finite_volume_gap</code>); <code>eigenvalue_le_of_poincare</code>: on a Hermitian matrix with real entries the Poincaré inequality with ratio <code>κ</code> gives every other eigenvalue at most <code>κ</code> times the largest; <code>sliceRatio_of_defect_decay</code>: <code>defect N ≤ Cκ^{N−1}</code> gives <code>SliceRatio</code> for every <code>r</code> with <code>κ &lt; r ≤ 1</code>; <code>sliceRatio_finite_volume</code>: <code>SliceRatio G β n r</code> for <code>1 − e^{−2β·#links} &lt; r ≤ 1</code> with no hypothesis; <code>sliceRatio_of_quadPoincare</code>: the Poincaré inequality on the quadrature matrices of <code>heat</code> (<code>QuadPoincare</code>, in the frame of a nonnegative eigenvector of each matrix) gives <code>SliceRatio</code>; <b>the door</b> <code>jointExistenceWithGap_of_quadPoincare</code> from <code>FamilyQuadPoincare</code> and T7. Not obtained: the join is made on the quadrature matrices, where the Lean knows the trace, not from the inequality on the slice. <b>Corrected 2026-11-17, and written (<code>TripleJoin</code>):</b> that passage is provable and not of the kind of T7a (their quadrature is integration against <code>Quad.map</code>; for a vector <code>w</code> the continuous function <code>g_w = Σ_j H(·, x_j)√m_j w_j</code> has sample <code>Mw</code> and <code>∫g_wΩ = λ⟨w, v⟩</code> exactly, so the slice inequality gives <code>⟨w, M³w⟩ ≤ κλ⟨w, M²w⟩ + o(1)‖w‖²</code> on <code>w ⟂ v</code>). <code>eventually_ratio</code>: the gap of the form on the slice with ratio <code>κ</code> gives every other eigenvalue of the quadrature matrices at most <code>r</code> times the largest, eventually, for every <code>r &gt; κ</code>; <code>sliceRatio_of_slicePoincare</code>: <code>SlicePoincare G n β κ</code> (the inequality on the slice, no quadrature in it) gives <code>SliceRatio G β n r</code> for <code>κ &lt; r ≤ 1</code>; <code>sliceRatio_of_finite_volume_poincare</code>: the finite-volume ratio derived from <code>slice_poincare</code>; <b>the door</b> <code>jointExistenceWithGap_of_slicePoincare</code> from <code>FamilySlicePoincare</code> (open, of the strength of <code>FamilySliceGap</code>) and T7. On these matrices <code>QuadPoincare</code> is equivalent to the ratio of the eigenvalues (no Perron theorem needed; the converse direction not written), so <code>FamilyQuadPoincare</code> is <code>FamilySliceGap</code> on the quadrature spectra in other words. The constants are finite-volume ones. The triple is not packaged as a structure; that the paper's operator and this one are the same is not claimed</td></tr><tr><th style="width:190px">Where</th><td><code>SpectralTriple</code> (<code>energy_eq</code>, <code>d_mul</code>, <code>gap_iff_poincare</code>, <code>poincare_variance</code>, <code>sliceEnergy_eq</code>, <code>slice_gap_iff_poincare</code>); <code>TripleJoin</code> (<code>quad_err</code>, <code>cubic_le</code>, <code>eigenvalue_le_of_cubic</code>, <code>eventually_ratio</code>, <code>sliceRatio_of_slicePoincare</code>, <code>sliceRatio_of_finite_volume_poincare</code>, <code>jointExistenceWithGap_of_slicePoincare</code>); <code>TripleRatio</code> (<code>slice_poincare</code>, <code>eigenvalue_le_of_poincare</code>, <code>sliceRatio_of_defect_decay</code>, <code>sliceRatio_finite_volume</code>, <code>sliceRatio_of_quadPoincare</code>, <code>jointExistenceWithGap_of_quadPoincare</code>); <code>FiniteVolumeGap</code> (<code>exists_positive_eigenfunction</code>)</td></tr></tbody></table></div>
+<div class="card lean"><h4>Lean: YMGap/SpectralTriple.lean</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.SpectralTriple.d_mul">SpectralTriple.d_mul</a> <span class="badge b-sealed">proved</span><pre class="cc">(a : ι → ℝ)
+(f : ι → ℝ)
+(x : ι)
+(y : ι)
+⊢ YangMills.SpectralTriple.d (fun z =&gt; a z * f z) x y =
+  a x * YangMills.SpectralTriple.d f x y + YangMills.SpectralTriple.d a x y * f y</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.SpectralTriple.energy_eq">SpectralTriple.energy_eq</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hs : ∀ (x y : ι), k x y = k y x)
+(hΩ : ∀ (x : ι), ∑ y, k x y * Ω y = lam * Ω x)
+(f : ι → ℝ)
+⊢ YangMills.SpectralTriple.energy k Ω f =
+  lam * ∑ x, Ω x ^ 2 * f x ^ 2 - YangMills.SpectralTriple.form k fun x =&gt; f x * Ω x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.SpectralTriple.gap_iff_poincare">SpectralTriple.gap_iff_poincare</a> <span class="badge b-sealed">proved</span><pre class="cc">(hs : ∀ (x y : ι), k x y = k y x)
+(hpos : ∀ (x : ι), 0 &lt; Ω x)
+(hΩ : ∀ (x : ι), ∑ y, k x y * Ω y = lam * Ω x)
+(κ : ℝ)
+⊢ (∀ (v : ι → ℝ), ∑ x, v x * Ω x = 0 → YangMills.SpectralTriple.form k v ≤ κ * lam * ∑ x, v x ^ 2) ↔
+  ∀ (f : ι → ℝ), ∑ x, Ω x ^ 2 * f x = 0 → (1 - κ) * lam * ∑ x, Ω x ^ 2 * f x ^ 2 ≤ YangMills.SpectralTriple.energy k Ω f</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.SpectralTriple.poincare_variance">SpectralTriple.poincare_variance</a> <span class="badge b-sealed">proved</span><pre class="cc">(hpos : ∀ (x : ι), 0 &lt; Ω x)
+(h : ∀ (f : ι → ℝ), ∑ x, Ω x ^ 2 * f x = 0 → (1 - κ) * lam * ∑ x, Ω x ^ 2 * f x ^ 2 ≤ YangMills.SpectralTriple.energy k Ω f)
+(f : ι → ℝ)
+⊢ (1 - κ) * lam * (∑ x, Ω x ^ 2 * f x ^ 2 - (∑ x, Ω x ^ 2 * f x) ^ 2 / ∑ x, Ω x ^ 2) ≤
+  YangMills.SpectralTriple.energy k Ω f</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.SpectralTriple.sliceEnergy_eq">SpectralTriple.sliceEnergy_eq</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(β : ℝ)
+(hΩc : Continuous Ω)
+(hf : Continuous f)
+(hΩ : ∀ (X : YM.Slice.Leaf G a n), YangMills.SliceGaussLaw.transfer a β (fun Y =&gt; ↑(Ω Y)) X = ↑(lam * Ω X))
+⊢ YangMills.SpectralTriple.sliceEnergy G a β Ω f =
+  lam * ∫ (X : YM.Slice.Tile a n → G.El), Ω X ^ 2 * f X ^ 2 ∂YM.Slice.trans n G a -
+    YangMills.SpectralTriple.formR G a β fun X =&gt; f X * Ω X</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.SpectralTriple.slice_gap_iff_poincare">SpectralTriple.slice_gap_iff_poincare</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(β : ℝ)
+(hΩc : Continuous Ω)
+(hpos : ∀ (X : YM.Slice.Leaf G a n), 0 &lt; Ω X)
+(hΩ : ∀ (X : YM.Slice.Leaf G a n), YangMills.SliceGaussLaw.transfer a β (fun Y =&gt; ↑(Ω Y)) X = ↑(lam * Ω X))
+(κ : ℝ)
+⊢ (∀ (g : YM.Slice.Leaf G a n → ℝ),
+    Continuous g →
+      ∫ (X : YM.Slice.Tile a n → G.El), g X * Ω X ∂YM.Slice.trans n G a = 0 →
+        YangMills.SpectralTriple.formR G a β g ≤
+          κ * lam * ∫ (X : YM.Slice.Tile a n → G.El), g X ^ 2 ∂YM.Slice.trans n G a) ↔
+  ∀ (f : YM.Slice.Leaf G a n → ℝ),
+    Continuous f →
+      ∫ (X : YM.Slice.Tile a n → G.El), Ω X ^ 2 * f X ∂YM.Slice.trans n G a = 0 →
+        (1 - κ) * lam * ∫ (X : YM.Slice.Tile a n → G.El), Ω X ^ 2 * f X ^ 2 ∂YM.Slice.trans n G a ≤
+          YangMills.SpectralTriple.sliceEnergy G a β Ω f</pre></div></div>
+<div class="card lean"><h4>Lean: YMGap/TripleRatio.lean, FiniteVolumeGap</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.TripleRatio.slice_poincare">TripleRatio.slice_poincare</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+⊢ ∃ Ω lam,
+  Continuous Ω ∧
+    (∀ (X : YM.Slice.Leaf G a n), 0 &lt; Ω X) ∧
+      0 &lt; lam ∧
+        (∀ (X : YM.Slice.Leaf G a n), YangMills.SliceGaussLaw.transfer a β (fun Y =&gt; ↑(Ω Y)) X = ↑(lam * Ω X)) ∧
+          ∀ (f : YM.Slice.Leaf G a n → ℝ),
+            Continuous f →
+              ∫ (X : YM.Slice.Tile a n → G.El), Ω X ^ 2 * f X ∂YM.Slice.trans n G a = 0 →
+                Real.exp (-(2 * β * ↑(Fintype.card (YM.Slice.Tile a n)))) * lam *
+                    ∫ (X : YM.Slice.Tile a n → G.El), Ω X ^ 2 * f X ^ 2 ∂YM.Slice.trans n G a ≤
+                  YangMills.SpectralTriple.sliceEnergy G a β Ω f</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.TripleRatio.eigenvalue_le_of_poincare">TripleRatio.eigenvalue_le_of_poincare</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hA : A.IsHermitian)
+(s : ι → ι → ℝ)
+(hAs : ∀ (a b : ι), A a b = ↑(s a b))
+(hs : ∀ (x y : ι), s x y = s y x)
+(hΩ0 : ∀ (x : ι), 0 ≤ Ω x)
+(hz : ∀ (x y : ι), Ω x = 0 → s x y = 0)
+(hΩ : ∀ (x : ι), ∑ y, s x y * Ω y = lam * Ω x)
+(hne : ∃ x, Ω x ≠ 0)
+(hκ0 : 0 ≤ κ)
+(hlam : 0 ≤ lam)
+(hP : ∀ (f : ι → ℝ), ∑ x, Ω x ^ 2 * f x = 0 → (1 - κ) * lam * ∑ x, Ω x ^ 2 * f x ^ 2 ≤ YangMills.SpectralTriple.energy s Ω f)
+(ht : ∀ (j : ι), hA.eigenvalues j ≤ hA.eigenvalues t)
+(hjt : j ≠ t)
+⊢ hA.eigenvalues j ≤ κ * hA.eigenvalues t</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.TripleRatio.sliceRatio_of_defect_decay">TripleRatio.sliceRatio_of_defect_decay</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hβ : 0 ≤ β)
+(hκ0 : 0 ≤ κ)
+(hκr : κ &lt; r)
+(hr1 : r ≤ 1)
+(hdec : ∀ (N : ℕ), 0 &lt; N → YangMills.SliceDoubling.defect YM.timeAxis β N ≤ C * κ ^ (N - 1))
+⊢ YangMills.TimeDefectRoute.SliceRatio G β n r</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.TripleRatio.sliceRatio_finite_volume">TripleRatio.sliceRatio_finite_volume</a> <span class="badge b-sealed">proved</span><pre class="cc">(hβ : 0 ≤ β)
+(hr : YangMills.OpeningSize.ratioR YM.timeAxis β &lt; r)
+(hr1 : r ≤ 1)
+⊢ YangMills.TimeDefectRoute.SliceRatio G β n r</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.TripleRatio.sliceRatio_of_quadPoincare">TripleRatio.sliceRatio_of_quadPoincare</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hβ : 0 ≤ β)
+(hκ0 : 0 ≤ κ)
+(hκr : κ &lt; r)
+(hr1 : r ≤ 1)
+(hP : YangMills.TripleRatio.SliceQuadPoincare G n β κ)
+⊢ YangMills.TimeDefectRoute.SliceRatio G β n r</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.TripleRatio.FamilyQuadPoincare">TripleRatio.FamilyQuadPoincare</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span><pre class="cc">∀ (g : YangMills.GaugeGroup),
+  g.IsSimple →
+    ∀ (C : YM.Family g.core),
+      C.Makes →
+        ∀ (o : YM.Extraction.Order) (S : YM.Table C.book) (a : YM.Spec.Final C o S),
+          ∃ Δ,
+            0 &lt; Δ ∧
+              ∀ᶠ (x : ℕ × ℕ) in o.fuse,
+                ∃ κ,
+                  0 ≤ κ ∧
+                    κ &lt; Real.exp (-(Δ * C.S.a x.1)) ∧
+                      YangMills.TripleRatio.SliceQuadPoincare g.core (C.side x.1 x.2) (C.beta x.1 x.2) κ</pre></div><div class="ctx"><span class="mono">TripleRatio.jointExistenceWithGap_of_quadPoincare</span> <span class="badge v-inc">not in the Lean reading of 2026-11-18</span></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FiniteVolumeGap.exists_positive_eigenfunction">FiniteVolumeGap.exists_positive_eigenfunction</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+⊢ ∃ Ω lam,
+  Continuous Ω ∧
+    (∀ (X : YM.Slice.Leaf G a n), 0 &lt; Ω X) ∧
+      0 &lt; lam ∧ ∀ (X : YM.Slice.Leaf G a n), YangMills.SliceGaussLaw.transfer a β (fun Y =&gt; ↑(Ω Y)) X = ↑(lam * Ω X)</pre></div></div>
+<p class="pic-note">SpectralTriple and TripleRatio are on disk and were not compiled when the Lean reading was made;
+their names show "not in the Lean reading", which is the state of the reading, not a verdict on the files.</p>
+</section>
+
+<section id="not">
+<h2>7 · What is not here</h2>
+<div class="open-note">The sentence the record repeats: each geometry gives the value and the shape of the gap, and
+each records the same missing piece, the reason the Wilson theory on flat, amenable <span class="mono">ℤ⁴</span> is
+gapped at all (Γ1: by Kesten every amenable graph has spectral radius one, the angle π/4; Γ3: flat space-time is
+<span class="mono">n = 6</span>, no gap). The record names three places where that reason could be carried: a map
+from the Yang–Mills states off the vacuum to a space with a gapped operator that dominates the transfer step (Γ3,
+point 4; in Lean, <code>contractsAt_of_intertwiner</code>, which as an existence statement has no content); the
+half-step of the blocking (Γ11); a letter in the vacuum's own law (Γ8).</div>
+<p class="lede">The modules say what they do not prove. Their words, as written.</p>
+<details class="wr"><summary><code>YMGap/LadderGap.lean</code>: In the text, not in Lean</summary><p class="li"><span class="mk">•</span> That Mathlib's hyperbolic distance on the upper half-plane is the distance of the metric <code>(dx² + dy²)/y²</code>. Mathlib defines the distance by its formula.</p><p class="li"><span class="mk">•</span> That OpenAI's <code>gaussianCurvature</code> does not depend on the coordinates; their library does not prove it. The curvature is computed in the warped coordinates and <code>halfPlane_pullback</code> is the change of coordinates.</p><p class="li"><span class="mk">•</span> The sphere side (<code>n &lt; 6</code>) and the sharpness of <code>¼</code>. The statement is about the tiled plane, not about a compact quotient such as the Klein quartic or the Bolza surface.</p><p class="">Mathlib itself, checked 2026-11-15: at this pin (2026-07-13) it has Riemannian metrics and manifolds, covariant derivatives, metric compatibility and torsion; the Levi-Civita connection is in newer Mathlib; the Riemann curvature of a covariant derivative on a manifold is an open pull request (mathlib4 #45069). <code>openai-math/lean/LadderCurvature.lean</code> holds section 7 as first checked against their library in place (Lean 4.34.1); it is the same proof.</p></details>
+<details class="wr"><summary><code>YMGap/GoldenTree.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> The Gaussian measure with this covariance and reflection positivity of all its cylinder observables (the note's §3, second half). Only the two-point statement is proved.</p><p class="li"><span class="mk">•</span> That <code>2 log φ/√5</code> is the residue of <code>ζ_{ℚ(√5)}</code> at <code>s = 1</code> and equals <code>L(1, χ₅)</code>, and that <code>log φ</code> is the regulator of <code>ℚ(√5)</code>. <code>golden_residue</code> here is the identity between real numbers only; the identification is in <code>YMGap/GoldenArithmetic.lean</code>, on a copy of <code>GoldenResidue.lean</code> from the rh-lean repository adapted to this pin.</p><p class="li"><span class="mk">•</span> Any statement about a lattice in four dimensions. On an amenable graph the parameter <code>6 − √5 &lt; 4</code> is inside the spectrum of the adjacency operator.</p></details>
+<details class="wr"><summary><code>YMGap/PlaquetteTree.lean</code>: What this is and is not</summary><p class="li"><span class="mk">•</span> It is a statement about the submission's own lattice measure with the plaquette action, at strong coupling.</p><p class="li"><span class="mk">•</span> The constant <code>63</code> uses the true plaquette counts of four dimensions, 6 and 21 (<code>PlaquetteCount.lean</code>), and the factor <code>3 ≥ e</code>. It is still an upper bound from a one-plaquette-at-a-time recursion, so <code>goldenCoupling ≈ 1.5 · 10⁻³</code> is below the coupling at which the true weight per step of the plaquette action equals <code>φ⁻²</code>. The theorems are upper bounds on the weight, not an identification of it.</p><p class="li"><span class="mk">•</span> The continuum sequence of the submission has <code>β → ∞</code>. Nothing here applies along it.</p></details>
+<details class="wr"><summary><code>YMGap/HeckeStep.lean</code>: What is not here</summary><p class=""><code>ConstructedHeckeStep 3</code> is not proved. It is the one-scale inequality with a particular number, so it is at least as strong as the open statement of <code>Challenge.lean</code>. The comparison that works at strong coupling is the cluster expansion; along the continuum family the coupling tends to infinity and that comparison gives nothing. No map from the states of the Wilson theory to the Brandt module is constructed here or in the thesis.</p></details>
+<details class="wr"><summary><code>YMGap/WilsonBessel.lean</code>: What this is and is not</summary><p class="li"><span class="mk">•</span> Both sides are the regime of large order against the argument: <code>x &lt; 2(n + 1)</code> here, <code>Re ν</code> large there. At large coupling <code>I_{n+1}(x)/I_n(x)</code> tends to one, and the bound says nothing; the rh-lean chain does not change that.</p><p class="li"><span class="mk">•</span> It is a statement about one link. The transfer operator of the four-dimensional theory also has the plaquette term between links, and nothing here bounds it.</p><p class="li"><span class="mk">•</span> The identification of <code>besselI</code> with the coefficients of the Wilson weight is not proved in Lean.</p></details>
+<details class="wr"><summary><code>YMGap/KreinPencil.lean</code>: What is not here</summary><p class="">Nothing here proves the one-scale inequality. The trace of the antisymmetric part is <code>(Z(n)² − Z(2n))/2</code> (<code>YMGap/TraceConcentration.lean</code>, <code>Spectrum.Z_sq_sub_Z_two_mul</code>), which is the defect of the doubling criterion; the identification of the Wilson partition functions with those traces is not proved.</p></details>
+<details class="wr"><summary><code>YMGap/SecondDifference.lean</code>: What is not here</summary><p class="">That the gap inequality alone, without the unique vacuum, gives the mass gap of the selected phase. The route to the terminal in this file uses the unique vacuum to identify the selected phase with the mixed state (<code>phasesAgree_of_uniqueHeat</code>). That step is proved without it in <code>YMGap/PhaseGap.lean</code> (2026-11-15, evening): <code>jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap</code>.</p></details>
+<details class="wr"><summary><code>YMGap/LetterFlip.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> <code>KineticContraction</code> is not proved. It is the kinetic step's contraction on the whole complement of the constants (the letters of every representation, tensorised over the links); this project has the letters of matrix entries of one link and of a plaquette only. With it, <code>heat_form_le_of_kineticContraction</code> is the concrete form of <code>letter_through_potential</code> for <code>YM.Slice.heat</code>.</p><p class="li"><span class="mk">•</span> The bound controls the second eigenvalue and not its ratio to the first. The first eigenvalue is bounded below only by <code>⟪D e, e⟫²</code>, which is the square of a partition function of the slice and falls exponentially with the volume. So this is not a gap and not <code>WordLossContraction</code>.</p><p class="li"><span class="mk">•</span> <code>delta_scale_invariant</code> is an identity about a function <code>L</code>; no theory in this project is scale invariant. It records why the doubling criterion's input can only hold past the scaling regime.</p></details>
+<details class="wr"><summary><code>YMGap/LatticeLetter.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> <code>HolonomyTrace.Dominated</code>. By Gauss's law flux must close into loops, so the smallest excitation of the full kernel is a plaquette of four links, of weight <code>letter⁴</code> per time step; the count of such loops over the spatial lattice (a polymer expansion) is not here.</p><p class="li"><span class="mk">•</span> The sharp small-<code>β</code> constant (<code>β/(2N²)</code> for <code>SU(N)</code>): it needs <code>∫ |tr g|²</code>, which a general group does not give. The bound here is of order <code>β</code>.</p><p class="li"><span class="mk">•</span> The identification of <code>letter</code> with a ratio of Bessel functions (<code>I₂/I₁</code> for <code>SU(2)</code>, <code>I₁/I₀</code> for <code>U(1)</code>; <code>YMGap/WilsonBessel.lean</code> has the series).</p></details>
+<details class="wr"><summary><code>YMGap/PlaquetteLetter.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> The spatial coupling. With <code>βs &gt; 0</code> the plaquette is not an exact eigenfunction; <code>letter⁴</code> is the leading term of its decay rate. No bound on the correction is proved.</p><p class="li"><span class="mk">•</span> The use of this rate in <code>YMGap/TimeClustering.lean</code>, whose strong-coupling clustering has the cruder rate <code>63 (e^{4|β|} − 1)</code> per time step.</p><p class="li"><span class="mk">•</span> <code>ScalarCommutant</code> for the gauge groups of the submission (<code>G.Simple</code>); it is proved in dimension one in <code>LatticeLetter.lean</code>.</p><p class="li"><span class="mk">•</span> Larger loops and other representations (the rest of the letters), and any step on <code>wordLossContraction</code>.</p></details>
+<details class="wr"><summary><code>YMGap/HagedornGibbsBias.lean</code>: Tier discipline</summary><p class="li"><span class="mk">•</span> Every statement below is a polynomial identity: <b>theorem-grade</b>.</p><p class="li"><span class="mk">•</span> That <code>z_V</code>, the sector letter contents and the Hopf-charge resolution are the stated functions is taken from the paper and from the oscillator construction; it is not formalised here.</p><p class="li"><span class="mk">•</span> "The Hagedorn points are the Gibbs biases": the numbers and their type (odds of one energy step) agree exactly; a common mechanism is <b>not</b> proved. <i>[identification]</i></p></details>
+<details class="wr"><summary><code>YMGap/SpectralTriple.lean</code>: The reading, and what is and is not established by this file</summary><div class="tbl"><table><thead><tr><th>Connes</th><th>here</th></tr></thead><tbody><tr><td>algebra</td><td>the functions on a time slice, acting on the pairs by their value at the earlier slice</td></tr><tr><td>Hilbert space</td><td>functions on slices in the measure <code>Ω²</code>, plus functions on pairs of slices in the measure <code>cond</code></td></tr><tr><td>operator</td><td>the incidence differential <code>d</code> and its adjoint; <code>D² = λ − (step)</code> on the slices (<code>sliceEnergy_eq</code>)</td></tr><tr><td>bounded commutator</td><td><code>[d, a]</code> is the jump <code>a(Y) − a(X)</code> (<code>d_mul</code>)</td></tr><tr><td>the form minus its minimum, modulo the minimiser</td><td><code>λ − (step)</code>, modulo the vacuum</td></tr><tr><td>"simple, even" (their first missing step)</td><td>the vacuum is a positive eigenfunction: proved in every finite volume (<code>FiniteVolumeGap.exists_positive_eigenfunction</code>)</td></tr><tr><td>the trace</td><td><code>periodZ N</code>, the limit of <code>Σ λ_iᴺ</code> (<code>SliceGaussLaw.slice_spectrum</code>)</td></tr></tbody></table></div><p class="">Established: the two identities and the two equivalences above. The mass gap in this language is a Poincaré inequality for the jump energy in the vacuum's measure, with a constant that does not depend on the volume; the statement on the Riemann side has the same form with the constant <code>⅛</code>.</p><p class="">Not established. The equivalences are restatements: the Poincaré form is not weaker than the gap of the step. The Hilbert space and the operator are not packaged as Lean structures, and the operator conditions of a spectral triple (closure, compact resolvent) are not checked. The inequality in a finite volume and the join to <code>TimeDefectRoute.SliceRatio</code> are not in this file; since 2026-11-17 they are in <code>YMGap/TripleRatio.lean</code> (<code>slice_poincare</code>; <code>eigenvalue_le_of_poincare</code>, <code>sliceRatio_of_quadPoincare</code>, where the join is made on the quadrature matrices). That the operator of the paper (whose spectrum would be the zeros) and this one are the same operator is not a statement of this file.</p></details>
+<details class="wr"><summary><code>YMGap/TripleRatio.lean</code>: What is and is not joined</summary><p class="">Proved with no hypothesis: the Poincaré inequality on the slice in every finite volume, with the constant <code>e^{−2β·#links}</code>; and the ratio <code>1 − e^{−2β·#links}</code> (up to any <code>r</code> above it) for every family of spectra. They carry the same constant. The second is not derived from the first in this file: the Lean knows the Wilson partition functions as limits of traces of quadrature matrices, so the join (part 4) is made where the trace is known, on those matrices, and asks the Poincaré inequality of each matrix in the frame of its own eigenvector.</p><p class=""><b>Corrected on a second reading (2026-11-17; Tom: "can you think a little more carefully").</b> The first version of this paragraph said two things that do not hold up.</p><p class="li"><span class="mk">•</span> It said the passage from the inequality on the slice to the quadrature matrices is "of the kind of T7a" and left it. It is not out of reach; <code>YM/Analysis/Quadrature.lean</code> was not read when that was written. Their quadrature is integration against the map <code>Quad.map</code> (each point to the tag of its cell; <code>Quad.count</code>), so a quadrature matrix <code>M</code> is the step with the kernel <code>H(map x, map y)</code>, uniformly close to <code>H</code>. For a real vector <code>w</code> the function <code>g_w(x) = Σ_j H(x, x_j) √m_j w_j</code> is continuous, <code>M w</code> is its sample, and <code>∫ g_w Ω = λ ⟨w, v⟩</code> exactly, <code>v</code> the sample of <code>Ω</code> (the eigenfunction equation at the tags). So for <code>w ⟂ v</code> the inequality on the slice applies to <code>g_w</code> and gives <code>⟨w, M³ w⟩ ≤ κλ ⟨w, M² w⟩ + o(1) ‖w‖²</code>, the errors being quadrature errors of the two fixed kernels <code>∫ H(a, x) H(x, b)</code> and <code>∬ H(a, x) H(x, y) H(y, b)</code>, uniform in <code>(a, b)</code>. On the span of two eigenvectors this bounds every eigenvalue but the largest by <code>κλ + o(1)</code>, and the largest is at least <code>λ − o(1)</code> (the Rayleigh quotient at <code>v</code>). <b>Written in <code>YMGap/TripleJoin.lean</code></b> (<code>eventually_ratio</code>, <code>sliceRatio_of_slicePoincare</code>, <code>sliceRatio_of_finite_volume_poincare</code>): <code>SliceRatio</code> follows from the inequality on the slice, and the finite-volume ratio from <code>slice_poincare</code>.</p><p class="li"><span class="mk">•</span> It said <code>QuadPoincare</code> could not be proved for want of Perron's theorem. That theorem is not needed: for a positive semidefinite matrix with nonnegative entries the entrywise absolute value of a top eigenvector is again a top eigenvector (its Rayleigh quotient is at least as large), and for their kernel, which is positive, it is positive exactly on the cells of positive mass, where the matrix does not vanish. So on these matrices <code>QuadPoincare</code> with ratio <code>κ</code> is equivalent to "every other eigenvalue is at most <code>κ</code> times the largest" (one direction is <code>eigenvalue_le_of_poincare</code>; the other is not written). <code>FamilyQuadPoincare</code> is therefore <code>FamilySliceGap</code> on the quadrature spectra in other words, not a different input.</p><p class="">The constants are those of a finite volume: <code>1 − e^{−2β·#links}</code> tends to one with the volume. Nothing here is uniform in the volume. The Poincaré form is a restatement of the gap; what it adds is the form in which two inequalities of the record with a constant independent of the size are stated (the thesis's Brandt-graph triple, <code>D² = 3 − B₂</code>, whose gap <code>(√2 − 1)²</code> off the photon is the Ramanujan bound; plan Line B), so that a comparison of energy forms with such a reference is the way it could be used. No such comparison is made here.</p></details>
+</section>
+
+<footer>The pictures are computed in the browser (float64) from the formulas of the Lean statements named beside them, or, where the page says so, from a row of the record with no Lean statement here: pictures of the definitions, not receipts and not statuses. The numbers of Γ8 are read from <code>scratch_small_torus/RESULTS.md</code> when this page is generated. Every status on this page is read from <code>dag/graph.jsonl</code> and <code>dag/statements.jsonl</code>, written by <code>scripts/graph.py</code> from the compiled project on 2026-11-18: 3897 theorems, 187 statements, 70 doors, one <code>sorry</code> (<code>wordLossContraction</code>). Modules of <code>YMGap/</code> on disk with no theorem in that reading: none. The terminal <code>JointExistenceWithGap</code> is proved from the <code>sorry</code>; nothing here says the gap is proved. Regenerate: <code>python3 scripts/graph.py</code>, then this page's script.</footer>
+</main>
+<div id="tip"></div>
+<script>
+'use strict';
+const D = {"r0":{"slices":["2×2","2×3","3×3","3×4","4×4","4×5"],"rows":{"0.25":[0.0062,0.0052,0.0035,0.0035,0.0035,0.0035],"0.50":[0.079,0.099,0.066,0.059,0.053,0.053],"0.76":[0.086,0.138,0.197,0.25,0.302,0.347],"1.00":[0.032,0.042,0.05,0.055,0.058,0.061]}}};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : !isFinite(v) ? String(v) : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open, w}],
+//   hlines: [{y, label, color}], vlines: [{x, label, color}], bands: [{y0, y1, label}], xbands: [{x0, x1, label}], marks: [{x, y, label, color}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label || '')}</text>`; });
+  (o.xbands || []).forEach(b => { const x0 = fx(Math.max(b.x0, o.x.min)), x1 = fx(Math.min(b.x1, o.x.max));
+    s += `<rect class="bandr" x="${x0}" y="${m.t}" width="${x1 - x0}" height="${H - m.t - m.b}"/><text x="${(x0 + x1) / 2}" y="${m.t + 13}" text-anchor="middle">${esc(b.label || '')}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { if (h.y < o.y.min || h.y > o.y.max) return; const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.vlines || []).forEach(h => { if (h.x < o.x.min || h.x > o.x.max) return; const x = fx(h.x); s += `<line class="hl" x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${x + 5}" y="${m.t + 12}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', inb = p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max && isFinite(p[1]);
+    if (q.line && q.pts.length > 1){ let d = '', pen = false; q.pts.forEach(p => { if (inb(p)){ d += (pen ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1); pen = true; } else pen = false; });
+      s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${q.w || 1.8}"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`; }
+    if (q.r !== 0 && !(q.line && q.r === undefined)) q.pts.filter(inb).forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  (o.marks || []).forEach(k => { if (k.x < o.x.min || k.x > o.x.max || k.y < o.y.min || k.y > o.y.max) return; const c = k.color || 'var(--ink)';
+    s += `<circle cx="${fx(k.x).toFixed(1)}" cy="${fy(k.y).toFixed(1)}" r="4.5" fill="${c}" stroke="var(--panel)" stroke-width="1.5"/><text class="hl-t" x="${(fx(k.x) + 8).toFixed(1)}" y="${(fy(k.y) - 7).toFixed(1)}" fill="${c}">${esc(k.label || '')}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || (Number.isInteger(b.v) ? String(b.v) : fmt(b.v, 3)))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+// a free drawing: frame(W, H, x0, x1, y0, y1) gives {X, Y, s} maps from data to pixels with equal or free scales
+function frame(W, H, x0, x1, y0, y1, pad = 14){ const X = v => pad + (v - x0) / (x1 - x0) * (W - 2 * pad), Y = v => H - pad - (v - y0) / (y1 - y0) * (H - 2 * pad); return {X, Y, W, H}; }
+const pathOf = (pts, F) => pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ',' + F.Y(p[1]).toFixed(1)).join('');
+// a slider bound to a readout: slider(id, v => {...}) calls back with the number now and on every input
+function slider(id, cb){ const el = $(id), run = () => cb(+el.value); el.addEventListener('input', run); run(); }
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+// a link to a place on this page scrolls by script, so it also works where the page is shown as a snapshot (a data: URL has no fragment navigation)
+document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+  let id = a.getAttribute('href').slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (!el) return;
+  ev.preventDefault(); el.scrollIntoView({block: 'start'}); if (location.protocol !== 'data:'){ try { history.pushState(null, '', '#' + encodeURIComponent(id)); } catch (e) {} } });
+addEventListener('popstate', () => { let id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (el) el.scrollIntoView({block: 'start'}); else if (!id) scrollTo(0, 0); });
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const C = k => 'var(--c' + k + ')';
+const stat = (b, s) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`;
+const PI = Math.PI, sq = Math.sqrt;
+function eqFrame(W, x0, x1, y0, y1, pad = 12){ const s = (W - 2 * pad) / (x1 - x0), Hh = s * (y1 - y0) + 2 * pad;
+  return {W, H: Hh, s, X: v => pad + (v - x0) * s, Y: v => Hh - pad - (v - y0) * s}; }
+const svg = (F, s, aria) => `<svg class="pic" viewBox="0 0 ${F.W} ${(+F.H).toFixed(0)}" role="img" aria-label="${aria}">${s}</svg>`;
+const seg = (F, a, b, c, w, dash) => `<line x1="${F.X(a[0]).toFixed(1)}" y1="${F.Y(a[1]).toFixed(1)}" x2="${F.X(b[0]).toFixed(1)}" y2="${F.Y(b[1]).toFixed(1)}" stroke="${c}" stroke-width="${w || 1.4}"${dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+const dot = (F, p, c, r) => `<circle cx="${F.X(p[0]).toFixed(1)}" cy="${F.Y(p[1]).toFixed(1)}" r="${r || 4}" fill="${c}" stroke="var(--panel)" stroke-width="1.2"/>`;
+const txt = (F, p, t, dx, dy, anc) => `<text x="${(F.X(p[0]) + (dx || 0)).toFixed(1)}" y="${(F.Y(p[1]) + (dy || 0)).toFixed(1)}" text-anchor="${anc || 'start'}">${t}</text>`;
+const GOLD_S = 2 * Math.log((1 + sq(5)) / 2) / Math.log(3);
+
+// ------------------------------------------------------------------ 1 · Γ1
+function drawG1(){
+  const q = +$('q1').value, s = +$('s1').value;
+  $('qv1').textContent = q; $('sv1').textContent = fmt(s, 4);
+  const th = Math.acos(1 / sq(q + 1)), sin2 = Math.sin(2 * th), gap = (sq(q) - 1) ** 2, viaAngle = 2 * (q + 1) * Math.sin(th - PI / 4) ** 2;
+  const ev = Math.pow(q, s) + Math.pow(q, 1 - s);
+  $('st1').innerHTML = stat(fmt(th * 180 / PI, 5) + '°', 'θ, with cos²θ = 1/(q + 1)') + stat(fmt(1 / (q + 1)), 'backward step cos²θ')
+    + stat(fmt(sin2, 5), 'sin 2θ') + stat(fmt(2 * sq(q) / (q + 1), 5), '2√q/(q + 1), the Hecke factor') + stat(fmt(1 / Math.cosh(Math.log(q) / 2), 5), '1/cosh(½ log q)')
+    + stat(fmt(gap, 5), 'gap (√q − 1)²') + stat(fmt(viaAngle, 5), '2(q + 1) sin²(θ − π/4)') + stat(fmt(q > 1 ? Math.abs(th - PI / 4) * 180 / PI : 0, 4) + '°', '|θ − π/4|');
+  // the angle
+  const F = eqFrame(420, -0.08, 1.12, -0.08, 1.12);
+  let a = seg(F, [0, 0], [1.08, 0], 'var(--line)') + seg(F, [0, 0], [0, 1.08], 'var(--line)');
+  let arc = ''; for (let k = 0; k <= 60; k++){ const t = k / 60 * PI / 2; arc += (k ? 'L' : 'M') + F.X(Math.cos(t)).toFixed(1) + ',' + F.Y(Math.sin(t)).toFixed(1); }
+  a += `<path d="${arc}" fill="none" stroke="var(--muted)" stroke-width="1.2"/>`;
+  const t0 = Math.min(th, PI / 4), t1 = Math.max(th, PI / 4); let wedge = `M${F.X(0)},${F.Y(0)}`;
+  for (let k = 0; k <= 30; k++){ const t = t0 + (t1 - t0) * k / 30; wedge += 'L' + F.X(0.55 * Math.cos(t)).toFixed(1) + ',' + F.Y(0.55 * Math.sin(t)).toFixed(1); }
+  a += `<path d="${wedge}Z" fill="var(--band)" stroke="${C(2)}" stroke-width="1"/>`;
+  a += seg(F, [0, 0], [Math.cos(PI / 4), Math.sin(PI / 4)], 'var(--muted)', 1.3, true) + txt(F, [0.74, 0.74], 'π/4', 4, -2);
+  const P = [Math.cos(th), Math.sin(th)];
+  a += seg(F, [0, 0], P, C(1), 2.4) + seg(F, P, [P[0], 0], C(1), 1, true) + dot(F, P, C(1)) + txt(F, P, 'θ', 6, -6);
+  a += txt(F, [P[0], 0], 'cos θ', 0, 14, 'middle') + txt(F, [1.1, 0.02], 'forward', 0, -4, 'end') + txt(F, [0.02, 1.1], 'back', 4, 4);
+  $('c1a').innerHTML = svg(F, a, 'The walk angle');
+  // the tree
+  const deg = q + 1; let D = 1; while (D < 4 && deg * Math.pow(q, D) <= 260) D++;
+  const T = eqFrame(420, -1.1, 1.1, -1.1, 1.1); let tr = '', leaves = [], nodes = [{d: 0, a0: 0, a1: 2 * PI, x: 0, y: 0, path: true}];
+  const R = d => d / D;
+  const kids = (n) => { const m = n.d === 0 ? deg : q, out = []; for (let i = 0; i < m; i++){ const b0 = n.a0 + (n.a1 - n.a0) * i / m, b1 = n.a0 + (n.a1 - n.a0) * (i + 1) / m, am = (b0 + b1) / 2;
+      out.push({d: n.d + 1, a0: b0, a1: b1, x: R(n.d + 1) * Math.cos(am), y: R(n.d + 1) * Math.sin(am), path: n.path && i === 0}); } return out; };
+  let frontier = [nodes[0]], marked = null;
+  for (let d = 0; d < D; d++){ const nf = []; frontier.forEach(n => kids(n).forEach(k => { const on = d === 0 && k.path; tr += seg(T, [n.x, n.y], [k.x, k.y], 'var(--line)', 1); nf.push(k); if (k.path && d === Math.min(1, D - 1)) marked = {node: k, parent: n}; })); frontier = nf; }
+  if (marked){ const m = marked.node; tr += seg(T, [m.x, m.y], [marked.parent.x, marked.parent.y], C(2), 3);
+    if (m.d < D) kids(m).forEach(k => { tr += seg(T, [m.x, m.y], [k.x, k.y], C(1), 2.4); });
+    tr += dot(T, [m.x, m.y], 'var(--ink)', 5); }
+  tr += dot(T, [0, 0], 'var(--muted)', 3);
+  tr += `<text x="8" y="16">degree ${deg}, ${D} generations from a vertex, ${frontier.length} at the last</text>`;
+  $('c1b').innerHTML = svg(T, tr, 'The regular tree');
+  // the spectrum
+  const xm = q + 1.6, edge = 2 * sq(q), S = frame(1100, 150, -xm, xm, -1, 1, 26);
+  let sp = seg(S, [-xm, 0], [xm, 0], 'var(--line)');
+  sp += `<rect x="${S.X(-edge)}" y="${S.Y(0.45)}" width="${S.X(edge) - S.X(-edge)}" height="${S.Y(-0.45) - S.Y(0.45)}" fill="var(--band)" stroke="${C(1)}"/>`;
+  sp += txt(S, [0, 0.55], 'the band [−2√q, 2√q]', 0, 0, 'middle');
+  sp += dot(S, [q + 1, 0], C(2), 6) + txt(S, [q + 1, -0.62], 'q + 1, the photon', 0, 0, 'middle');
+  sp += seg(S, [edge, -0.75], [q + 1, -0.75], C(5), 2.4) + txt(S, [(edge + q + 1) / 2, -0.95], 'gap (√q − 1)² = ' + fmt(gap, 4), 0, 0, 'middle');
+  sp += dot(S, [ev, 0], C(3), 5) + txt(S, [ev, 0.62], 'q^s + q^(1−s) = ' + fmt(ev, 4), 0, 0, ev > q ? 'end' : 'middle');
+  ticks(-xm, xm, 10).forEach(v => { sp += `<text x="${S.X(v)}" y="${S.Y(-0.3) + 4}" text-anchor="middle">${fmt(v)}</text>`; });
+  $('c1c').innerHTML = `<svg class="pic" viewBox="0 0 1100 150" role="img" aria-label="Spectrum of the tree">${sp}</svg>`;
+  const u = Math.pow(q, -s), hc = Math.log(1 + 2 * sq(q) / (q + 1) / 63) / 4;
+  $('st1b').innerHTML = stat(fmt(u, 5), 'weight per step u = q^(−s)') + stat(fmt(s * Math.log(q), 5), 'gap −log u = s log q') + stat(fmt(u / (1 - u * u), 5), 'amplitude u/(1 − u²)')
+    + stat(fmt(hc, 4), 'heckeCoupling q: 63(e^(4β) − 1) = 2√q/(q + 1)') + stat(fmt(Math.log(1 + (3 - sq(5)) / 2 / 63) / 4, 4), 'goldenCoupling: weight φ⁻²');
+}
+
+// ------------------------------------------------------------------ 2 · Γ2
+function drawG2(){
+  const q = +$('q2').value, s = +$('s2').value, yv = Math.log(q) / 2, gap = (sq(q) - 1) ** 2;
+  $('qv2').textContent = fmt(q, 3); $('sv2').textContent = fmt(s, 3);
+  $('st2').innerHTML = stat(fmt(gap, 5), 'gap (√q − 1)² = rotEnergy q 0') + stat(fmt(yv, 5), 'vacuum y = ½ log q') + stat(fmt(q + 1 - 2 * sq(q) * Math.cosh(yv), 3), 'wickEnergy q (½ log q)')
+    + stat(fmt(1 / Math.cosh(yv), 5), 'contraction 1/cosh(½ log q)') + stat(fmt(2 * sq(q) / (q + 1), 5), '2√q/(q + 1)') + stat(fmt((q + 1) ** 2 / q, 4), 'photon in s: (q + 1)²/q > 4')
+    + stat(fmt(s * (1 - s), 4) + ' = ' + fmt((1 - s) * s, 4), 's(1 − s) at s and 1 − s');
+  const ymax = Math.max(0.6, 1.5 * yv), R = [], I = [];
+  for (let k = 0; k <= 200; k++){ const t = PI * k / 200; R.push([t, q + 1 - 2 * sq(q) * Math.cos(t)]); const y = ymax * k / 200; I.push([-y, q + 1 - 2 * sq(q) * Math.cosh(y)]); }
+  const corners = []; for (let n = 2; n <= 30; n++) corners.push([PI / n, q + 1 - 2 * sq(q) * Math.cos(PI / n), 'corner n = ' + n]);
+  const ylo = Math.min(-0.25 * (q + 1), q + 1 - 2 * sq(q) * Math.cosh(ymax)), yhi = (sq(q) + 1) ** 2 * 1.05;
+  plot($('c2a'), {x: {min: -ymax, max: PI, label: '← imaginary angle y (θ = iy)     |     real angle θ →'}, y: {min: ylo, max: yhi, label: 'energy'},
+    hlines: [{y: 0, label: '', color: 'var(--muted)'}, {y: gap, label: '(√q − 1)²', color: C(5)}], vlines: [{x: 0, label: '', color: 'var(--line)'}],
+    series: [{pts: R, line: true, color: C(1)}, {pts: I, line: true, color: C(2)}, {pts: corners, color: C(1), r: 2.6}],
+    marks: [{x: -yv, y: 0, label: 'vacuum, y = ½ log q', color: C(2)}, {x: 0, y: gap, label: 'the gap', color: C(5)}]});
+  const A = [], B = []; for (let k = 0; k <= 200; k++){ const r = 1.2 * k / 200; A.push([r, 0.25 + r * r]); B.push([-r, 0.25 - r * r]); }
+  plot($('c2b'), {x: {min: -1.2, max: 1.2, label: '← Wick-rotated u (r = iu)     |     r on the line s = ½ + ir →'}, y: {min: -0.6, max: 1.0, label: 's(1 − s)'},
+    hlines: [{y: 0, label: '', color: 'var(--muted)'}, {y: 0.25, label: '¼', color: C(5)}], vlines: [{x: 0, label: '', color: 'var(--line)'}],
+    series: [{pts: A, line: true, color: C(1)}, {pts: B, line: true, color: C(2)}], marks: [{x: -0.5, y: 0, label: 'vacuum, u = ½', color: C(2)}, {x: 0, y: 0.25, label: 'the fixed point', color: C(5)}]});
+  const Rr = []; for (let k = 0; k <= 200; k++){ const t = -0.5 + 2 * k / 200; Rr.push([t, t * (1 - t)]); }
+  plot($('c2c'), {x: {min: -0.5, max: 1.5, label: 's, real'}, y: {min: -0.8, max: 0.35, label: 's(1 − s)'}, hlines: [{y: 0.25, label: '¼', color: C(5)}],
+    vlines: [{x: 0.5, label: 'fold line s = ½', color: 'var(--muted)'}], series: [{pts: Rr, line: true, color: C(1)}],
+    marks: [{x: s, y: s * (1 - s), label: 's', color: C(1)}, {x: 1 - s, y: s * (1 - s), label: '1 − s', color: C(2)}]});
+  const H = []; for (let k = -150; k <= 150; k++){ if (!k) continue; const h = 3 * k / 150; H.push([h, (sq(Math.exp(h)) - 1) ** 2 / (h * h)]); }
+  const lq = Math.log(q);
+  plot($('c2d'), {x: {min: -3, max: 3, label: 'h'}, y: {min: 0, max: 1.2, label: '(√(e^h) − 1)² / h²'}, hlines: [{y: 0.25, label: '¼, the plane', color: C(5)}],
+    series: [{pts: H, line: true, color: C(1)}], marks: lq <= 3 ? [{x: lq, y: gap / (lq * lq), label: 'h = log q', color: C(2)}] : []});
+}
+
+// ------------------------------------------------------------------ 3 · Γ3
+const triOf = th => { const phi = Math.asin(sq(3) / (2 * Math.cos(th))), psi = phi - PI / 3, r = Math.sin(phi) / Math.sin(psi), c = -(r * Math.cos(th)); return {phi, psi, r, c}; };
+function drawG3(){
+  const nv = +$('n3').value, inf = nv > 40, n = inf ? Infinity : nv;
+  $('nv3').textContent = inf ? '∞' : n;
+  const excess = inf ? -PI / 6 : PI * (1 / n - 1 / 6), gap1 = -excess / 4, sLad = inf ? 4 : 4 * Math.cos(PI / n) ** 2;
+  const side = excess > 1e-12 ? 'sphere' : excess < -1e-12 ? 'hyperbolic plane' : 'plane';
+  $('st3').innerHTML = stat(fmt(PI / 2 + PI / 3 + (inf ? 0 : PI / n) - PI, 4), 'angle excess π(1/n − 1/6)') + stat(side, 'the surface tiled')
+    + stat(fmt(Math.abs(excess), 4), 'area at curvature ±1') + stat(fmt(excess, 4), 'curvature K at area 1')
+    + stat(excess < 0 ? fmt(gap1, 4) : excess === 0 || Math.abs(excess) < 1e-12 ? '0' : '—', 'gap |K|/4 at area 1 (hyperbolic side)') + stat(fmt(sLad, 4), 's = 4cos²(π/n)') + stat(inf ? '—' : String(6 - n), 'Cartan determinant 6 − n');
+  const W = 560; let s = '', F;
+  if (excess < -1e-12){
+    $('h3a').textContent = 'The triangle in the upper half-plane (curvature −1)';
+    $('cap3a').textContent = 'The Lean triangle: the line x = 0, the unit circle, and the circle of centre (triCen θ, 0) and radius triRad θ, θ = π/n. All three sides are geodesics. At n = ∞ the third side is the line x = ½ and the vertex (0, r sin θ) has gone to the cusp.';
+    F = eqFrame(W, -1.25, 1.25, 0, 2.6);
+    s += seg(F, [-1.25, 0], [1.25, 0], 'var(--line)') + seg(F, [0, 0], [0, 2.6], 'var(--muted)', 1, true);
+    let uc = ''; for (let k = 0; k <= 120; k++){ const t = PI * k / 120; uc += (k ? 'L' : 'M') + F.X(Math.cos(t)).toFixed(1) + ',' + F.Y(Math.sin(t)).toFixed(1); }
+    s += `<path d="${uc}" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="5 4"/>`;
+    let reg, V2, V3 = [0, 1], V1;
+    if (inf){ V1 = [0.5, sq(3) / 2]; reg = [];
+      for (let k = 0; k <= 40; k++){ const t = PI / 2 - (PI / 2 - PI / 3) * k / 40; reg.push([Math.cos(t), Math.sin(t)]); }
+      reg.push([0.5, 2.6], [0, 2.6]); s += seg(F, [0.5, 0], [0.5, 2.6], 'var(--muted)', 1, true); V2 = null;
+    } else {
+      const th = PI / n, T = triOf(th); V1 = [Math.cos(T.phi), Math.sin(T.phi)]; V2 = [0, T.r * Math.sin(th)];
+      let tc = ''; for (let k = 0; k <= 160; k++){ const t = PI * k / 160, x = T.c + T.r * Math.cos(t), y = T.r * Math.sin(t); tc += (k ? 'L' : 'M') + F.X(Math.max(-3, Math.min(3, x))).toFixed(1) + ',' + F.Y(Math.min(8, y)).toFixed(1); }
+      s += `<clipPath id="cl3"><rect x="0" y="0" width="${F.W}" height="${F.H}"/></clipPath><path d="${tc}" clip-path="url(#cl3)" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="5 4"/>`;
+      reg = []; for (let k = 0; k <= 40; k++){ const t = PI / 2 - (PI / 2 - T.phi) * k / 40; reg.push([Math.cos(t), Math.sin(t)]); }
+      for (let k = 0; k <= 60; k++){ const t = T.psi + (th - T.psi) * k / 60; reg.push([T.c + T.r * Math.cos(t), Math.min(2.6, T.r * Math.sin(t))]); }
+    }
+    s += `<path d="${pathOf(reg.map(p => [p[0], Math.min(2.6, p[1])]), F)}Z" fill="var(--band)" stroke="${C(1)}" stroke-width="2"/>`;
+    s += dot(F, V3, C(2)) + txt(F, V3, 'π/2', -8, 14, 'end') + dot(F, V1, C(3)) + txt(F, V1, 'π/3', 8, 0);
+    if (V2 && V2[1] <= 2.6) s += dot(F, V2, C(4)) + txt(F, V2, 'π/n', -8, 4, 'end'); else s += txt(F, [0, 2.55], (inf ? 'the cusp (n = ∞)' : 'π/n vertex at height ' + fmt(V2[1], 3) + ' ↑'), 6, 4);
+    s += txt(F, [1.2, 0.02], 'x', 0, -4, 'end');
+  } else if (Math.abs(excess) < 1e-12){
+    $('h3a').textContent = 'The flat triangle (n = 6)';
+    $('cap3a').textContent = 'The plane: angles π/2, π/3, π/6, sum π. Zero curvature, no gap.';
+    F = eqFrame(W, -0.15, 1.9, -0.15, 1.15);
+    const P = [[0, 0], [1.7, 0], [0, 1.7 * Math.tan(PI / 6)]];   // right angle at the origin, π/6 at (1.7, 0), π/3 at the top
+    s += `<path d="${pathOf(P, F)}Z" fill="var(--band)" stroke="${C(1)}" stroke-width="2"/>` + dot(F, P[0], C(2)) + txt(F, P[0], 'π/2', -6, 14, 'end') + dot(F, P[2], C(3)) + txt(F, P[2], 'π/3', 8, 0) + dot(F, P[1], C(4)) + txt(F, P[1], 'π/6', 0, 16, 'middle');
+  } else {
+    $('h3a').textContent = 'The triangle on the sphere (n < 6)';
+    $('cap3a').textContent = 'A drawing of the spherical triangle with angles π/2, π/3, π/n on the unit sphere (orthographic view; the side lengths from the spherical law of cosines). Not a statement of the Lean file.';
+    F = eqFrame(W, -1.15, 1.15, -1.15, 1.15);
+    const cb = Math.cos(PI / 3) / Math.sin(PI / n), cc = Math.cos(PI / n) / Math.sin(PI / 3), b = Math.acos(Math.max(-1, Math.min(1, cb))), c = Math.acos(Math.max(-1, Math.min(1, cc)));
+    const A3 = [0, 0, 1], C3 = [Math.sin(b), 0, Math.cos(b)], B3 = [0, Math.sin(c), Math.cos(c)];
+    const norm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+    const vw = norm([A3[0] + B3[0] + C3[0], A3[1] + B3[1] + C3[1], A3[2] + B3[2] + C3[2]]);
+    const e1 = norm([vw[2], 0, -vw[0]]), e2 = [vw[1] * e1[2] - vw[2] * e1[1], vw[2] * e1[0] - vw[0] * e1[2], vw[0] * e1[1] - vw[1] * e1[0]];
+    const pr = v => [v[0] * e1[0] + v[1] * e1[1] + v[2] * e1[2], v[0] * e2[0] + v[1] * e2[1] + v[2] * e2[2]];
+    const slerp = (u, v, k) => { const d = Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]))); if (d < 1e-9) return u; const a = Math.sin((1 - k) * d) / Math.sin(d), bb = Math.sin(k * d) / Math.sin(d); return [0, 1, 2].map(i => a * u[i] + bb * v[i]); };
+    s += `<circle cx="${F.X(0)}" cy="${F.Y(0)}" r="${F.s}" fill="none" stroke="var(--line)"/>`;
+    const pts = []; [[A3, B3], [B3, C3], [C3, A3]].forEach(([u, v]) => { for (let k = 0; k <= 40; k++) pts.push(pr(slerp(u, v, k / 40))); });
+    s += `<path d="${pathOf(pts, F)}Z" fill="var(--band)" stroke="${C(1)}" stroke-width="2"/>`;
+    s += dot(F, pr(A3), C(2)) + txt(F, pr(A3), 'π/2', 8, 0) + dot(F, pr(B3), C(3)) + txt(F, pr(B3), 'π/3', 8, 0) + dot(F, pr(C3), C(4)) + txt(F, pr(C3), 'π/' + n, 8, 0);
+  }
+  $('c3a').innerHTML = svg(F, s, 'The (2,3,n) triangle');
+  const hyp = [], sph = []; for (let k = 7; k <= 40; k++) hyp.push([k, PI * (1 / 6 - 1 / k) / 4, 'n = ' + k + ': ' + fmt(PI * (1 / 6 - 1 / k) / 4, 4)]);
+  for (let k = 2; k <= 5; k++) sph.push([k, 2 * PI * (1 / k - 1 / 6), 'n = ' + k + ': 2K = ' + fmt(2 * PI * (1 / k - 1 / 6), 4)]);
+  plot($('c3b'), {x: {min: 1.5, max: 41, label: 'n'}, y: {min: 0.005, max: 2.5, log: true, label: 'gap above the bottom (area 1)'}, hlines: [{y: PI / 24, label: 'π/24, the cusp', color: C(5)}],
+    vlines: [{x: 6, label: 'n = 6: no gap', color: 'var(--open)'}].concat(inf ? [] : [{x: n, label: '', color: 'var(--muted)'}]),
+    series: [{pts: hyp, color: C(1)}, {pts: sph, color: C(2), open: true}]});
+  const lad = []; for (let k = 2; k <= 40; k++) lad.push([k, 4 * Math.cos(PI / k) ** 2, 'n = ' + k + ': ' + fmt(4 * Math.cos(PI / k) ** 2, 4)]);
+  plot($('c3c'), {w: 1100, h: 280, x: {min: 1.5, max: 41, label: 'n'}, y: {min: 0, max: 5, label: 's = 4cos²(π/n)'},
+    hlines: [{y: 4, label: 'the edge 4', color: C(5)}, {y: 4.5, label: 'photon, q = 2: 9/2', color: C(2)}, {y: 16 / 3, label: '', color: C(2)}],
+    series: [{pts: lad, color: C(1)}], marks: [{x: 4, y: 2, label: '2 at n = 4', color: C(1)}, {x: 6, y: 3, label: '3 at n = 6', color: C(1)}]});
+}
+
+// ------------------------------------------------------------------ 4 · Γ5
+function drawG5(){
+  const q = +$('q4').value, l = +$('l4').value, mu = +$('m4').value, w = 2 * sq(q) / (q + 1);
+  $('qv4').textContent = fmt(q, 3); $('lv4').textContent = fmt(l, 4); $('mv4').textContent = fmt(mu, 3);
+  const disc = l * l - 4 * q, det = (4 * q - l * l) / 4;
+  const roots = disc >= 0 ? [(l - sq(disc)) / (2 * q), (l + sq(disc)) / (2 * q)] : null;
+  $('st4').innerHTML = stat(fmt(det, 4), 'det M = (4q − λ²)/4') + stat(det >= 0 ? 'positive semidefinite' : 'indefinite', 'the metric') + stat(fmt(2 * sq(q), 4), 'edge 2√q')
+    + stat(roots ? fmt(roots[0], 4) + ' , ' + fmt(roots[1], 4) : 'complex', 'roots of 1 − λz + qz²') + stat(fmt(-((q - 1) ** 2) / 4, 4), 'det at the vacuum λ = q + 1: −(q − 1)²/4')
+    + stat(fmt(1 / q, 4) + ' , 1', 'the vacuum\'s roots 1/q, 1');
+  const P = []; for (let k = 0; k <= 240; k++){ const z = -0.2 + 1.6 * k / 240; P.push([z, 1 - l * z + q * z * z]); }
+  plot($('c4a'), {x: {min: -0.2, max: 1.4, label: 'z'}, y: {min: -2, max: 3, label: '1 − λz + qz²'}, hlines: [{y: 0, label: '', color: 'var(--muted)'}],
+    vlines: [{x: 1 / q, label: '1/q', color: C(2)}, {x: 1, label: '1', color: C(2)}], series: [{pts: P, line: true, color: C(1)}],
+    marks: roots ? roots.filter(r => r <= 1.4 && r >= -0.2).map(r => ({x: r, y: 0, label: fmt(r, 3), color: C(1)})) : []});
+  const F = eqFrame(560, -2.2, 2.2, -1.6, 1.6); let s = seg(F, [-2.2, 0], [2.2, 0], 'var(--line)') + seg(F, [0, -1.6], [0, 1.6], 'var(--line)');
+  const Q = t => { const c = Math.cos(t), sn = Math.sin(t); return c * c - l * c * sn + q * sn * sn; };
+  let pos = [], neg = [], cone = ''; const segs = [];
+  for (let k = 0; k <= 720; k++){ const t = PI * k / 360, m = Q(t); const r = 1 / sq(Math.abs(m));
+    const p = r < 3 ? [r * Math.cos(t), r * Math.sin(t)] : null;
+    if (m > 0){ if (p) pos.push(p); else if (pos.length){ segs.push(['p', pos]); pos = []; } if (neg.length){ segs.push(['n', neg]); neg = []; } }
+    else { if (p) neg.push(p); else if (neg.length){ segs.push(['n', neg]); neg = []; } if (pos.length){ segs.push(['p', pos]); pos = []; }
+      cone += `M${F.X(0)},${F.Y(0)}L${F.X(3 * Math.cos(t)).toFixed(1)},${F.Y(3 * Math.sin(t)).toFixed(1)}L${F.X(3 * Math.cos(t + PI / 360)).toFixed(1)},${F.Y(3 * Math.sin(t + PI / 360)).toFixed(1)}Z`; } }
+  if (pos.length) segs.push(['p', pos]); if (neg.length) segs.push(['n', neg]);
+  s += `<clipPath id="cl4"><rect x="0" y="0" width="${F.W}" height="${F.H}"/></clipPath><g clip-path="url(#cl4)"><path d="${cone}" fill="var(--band)"/>`;
+  segs.forEach(([k, p]) => { s += `<path d="${pathOf(p, F)}" fill="none" stroke="${k === 'p' ? C(1) : C(2)}" stroke-width="1.8"${k === 'n' ? ' stroke-dasharray="5 4"' : ''}/>`; });
+  s += '</g>' + txt(F, [2.15, 0.02], 'x', 0, -4, 'end') + txt(F, [0.02, 1.55], 'y', 4, 4);
+  $('c4b').innerHTML = svg(F, s, 'The metric of the pencil');
+  // the plane of Ω and e
+  const G2 = eqFrame(560, -1.3, 1.3, -1.3, 1.3), cA = w * w - 1, cB = w * w - mu * mu; let g = seg(G2, [-1.3, 0], [1.3, 0], 'var(--line)') + seg(G2, [0, -1.3], [0, 1.3], 'var(--line)');
+  let negp = ''; for (let k = 0; k < 360; k++){ const t = 2 * PI * k / 360, t2 = t + 2 * PI / 360, v = cA * Math.cos(t + PI / 360) ** 2 + cB * Math.sin(t + PI / 360) ** 2;
+    if (v < 0) negp += `M${G2.X(0)},${G2.Y(0)}L${G2.X(1.25 * Math.cos(t)).toFixed(1)},${G2.Y(1.25 * Math.sin(t)).toFixed(1)}L${G2.X(1.25 * Math.cos(t2)).toFixed(1)},${G2.Y(1.25 * Math.sin(t2)).toFixed(1)}Z`; }
+  g += `<path d="${negp}" fill="var(--band)" stroke="none"/>`;
+  if (cB > 0){ const tc = Math.atan(sq(-cA / cB)); [tc, -tc, PI - tc, PI + tc].forEach(t => { g += seg(G2, [0, 0], [1.25 * Math.cos(t), 1.25 * Math.sin(t)], C(2), 1.2, true); }); }
+  g += seg(G2, [0, 0], [1.1, 0], C(1), 2.4) + txt(G2, [1.1, 0], 'Ω', 4, -6) + seg(G2, [0, 0], [0, 1.1], C(3), 2.4) + txt(G2, [0, 1.1], 'e', 6, 4);
+  g += `<text x="10" y="18">${cB >= 0 ? 'one negative direction: the cone round Ω' : 'a negative-definite plane: μ > w'}</text>`;
+  $('c4c').innerHTML = svg(G2, g, 'The pencil on the plane of the vacuum and one state');
+  $('st4b').innerHTML = stat(fmt(w, 4), 'w = 2√q/(q + 1)') + stat(fmt(cA, 4), 'pencil on Ω: w² − 1') + stat(fmt(cB, 4), 'pencil on e: w² − μ²')
+    + stat(cB >= 0 ? 'none' : 'yes', 'a negative plane') + stat(mu > 0 && mu < 1 ? fmt(-Math.log(mu), 4) : '—', 'energy of e per step, −log μ') + stat(fmt(-Math.log(w), 4), '−log w');
+  const Dm = []; for (let k = 0; k <= 200; k++){ const m = -1 + 2 * k / 200; Dm.push([m, (4 * q - ((q + 1) * m) ** 2) / 4]); }
+  plot($('c4d'), {x: {min: -1, max: 1, label: 'μ, an eigenvalue of the step normalised to fix the vacuum'}, y: {min: -((q - 1) ** 2) / 4 * 1.3 - 0.1, max: q * 1.1, label: 'det M((q + 1)μ, q)'},
+    hlines: [{y: 0, label: '', color: 'var(--muted)'}], xbands: [{x0: -w, x1: w, label: '|μ| ≤ 2√q/(q + 1)'}], vlines: [{x: mu, label: 'μ', color: C(3)}],
+    series: [{pts: Dm, line: true, color: C(1)}], marks: [{x: 1, y: -((q - 1) ** 2) / 4, label: 'the vacuum μ = 1', color: C(2)}]});
+}
+
+// ------------------------------------------------------------------ 5 · Γ7, Γ8, Γ9
+function letterOf(g, b){
+  if (g === 'z2') return Math.tanh(b);
+  const N = 400; let num = 0, den = 0;
+  for (let k = 0; k <= N; k++){ const t = PI * k / N, wk = (k === 0 || k === N) ? 1 : (k % 2 ? 4 : 2), dens = g === 'su2' ? Math.sin(t) ** 2 : 1, e = Math.exp(-b * (1 - Math.cos(t))) * dens * wk;
+    num += e * Math.cos(t); den += e; }
+  return num / den;
+}
+function drawG7(){
+  const b = +$('b7').value; $('bv7').textContent = fmt(b, 3);
+  const gs = [['z2', 1], ['u1', 2], ['su2', 3]], Ls = {}, Fs = {};
+  gs.forEach(([g, c]) => { const A = [], B = []; for (let k = 0; k <= 160; k++){ const x = Math.pow(10, -2 + 3.3 * k / 160), l = letterOf(g, x); A.push([x, l]); B.push([x, (1 - l) / 2]); } Ls[g] = A; Fs[g] = B; });
+  const lz = letterOf('z2', b), lu = letterOf('u1', b), ls = letterOf('su2', b), t0 = (1 - ls) / 2;
+  $('st7').innerHTML = stat(fmt(lz, 4), 'letter, ℤ₂ (tanh β)') + stat(fmt(lu, 4), 'letter, U(1)') + stat(fmt(ls, 4), 'letter, SU(2)') + stat(fmt(t0, 4), 'flip fraction t₀, SU(2)')
+    + stat(ls > 0 ? fmt(-4 * Math.log(ls), 4) : '∞', 'plaquette rate −4 log letter, SU(2)') + stat(fmt(Math.pow(Math.abs(ls), 4), 4), 'letter⁴, SU(2)');
+  const bb = Math.max(0.01, b);
+  plot($('c7a'), {x: {min: 0.01, max: 20, log: true, label: 'β'}, y: {min: 0, max: 1.02, label: 'letter'}, vlines: [{x: bb, label: 'β', color: 'var(--muted)'}],
+    series: gs.map(([g, c]) => ({pts: Ls[g], line: true, color: C(c)}))});
+  plot($('c7b'), {x: {min: 0.01, max: 20, log: true, label: 'β'}, y: {min: 0, max: 0.52, label: 'flip fraction (1 − letter)/2'}, hlines: [{y: 0.5, label: '½: the half flip', color: 'var(--muted)'}],
+    vlines: [{x: bb, label: 'β', color: 'var(--muted)'}], series: gs.map(([g, c]) => ({pts: Fs[g], line: true, color: C(c)}))});
+  const M = 0.75, f = r => r + t0 * (2 * M - 2 * r), Fq = frame(1100, 110, 0.35, 1.15, -1, 1, 20);
+  let s = seg(Fq, [0.35, 0], [1.15, 0], 'var(--line)');
+  s += seg(Fq, [M, -0.6], [M, 0.6], 'var(--muted)', 1, true) + txt(Fq, [M, 0.7], 'M = ¾', 0, 0, 'middle');
+  [[0.5, 'r₋ = ½', C(2)], [1, 'r₊ = 1', C(1)]].forEach(([r, lab, c]) => { s += dot(Fq, [r, 0], 'var(--line)', 6) + txt(Fq, [r, -0.75], lab, 0, 0, 'middle') + dot(Fq, [f(r), 0], c, 5)
+    + `<line x1="${Fq.X(r)}" y1="${Fq.Y(0.25)}" x2="${Fq.X(f(r))}" y2="${Fq.Y(0.25)}" stroke="${c}" stroke-width="1.5" marker-end=""/>`; });
+  s += txt(Fq, [1.13, 0.6], 'distance from M scaled by 1 − 2t₀ = ' + fmt(1 - 2 * t0, 4), 0, 0, 'end');
+  $('c7c').innerHTML = `<svg class="pic" viewBox="0 0 1100 110" role="img" aria-label="The partial flip">${s}</svg>`;
+}
+function drawG8(){
+  const R = D.r0, sl = R.slices, keys = Object.keys(R.rows);
+  if (!sl.length){ $('c8').innerHTML = '<p class="note">No table read.</p>'; return; }
+  const series = keys.map((k, i) => ({pts: R.rows[k].map((v, j) => [j + 1, v, 'β = ' + k + ', ' + sl[j] + ': ' + v]).filter(p => p[1] !== null && p[1] > 0), line: true, color: C(i % 6 + 1), r: 3.2}));
+  const all = series.flatMap(s => s.pts.map(p => p[1]));
+  plot($('c8'), {w: 1100, h: 300, x: {min: 0.7, max: sl.length + 0.3, label: 'slice', ticks: sl.map((_, j) => j + 1), fmt: v => sl[Math.round(v) - 1] || ''},
+    y: {min: Math.min(...all) / 1.6, max: Math.max(...all) * 1.6, log: true, label: 'r₀ = λ₂/λ₁, no flux'}, series});
+  $('lg8').innerHTML = keys.map((k, i) => `<span style="color:${C(i % 6 + 1)}"><i class="ln"></i>β = ${esc(k)}</span>`).join('');
+}
+function drawG9(){
+  const P = []; for (let k = 0; k <= 200; k++){ const kap = 0.12 + 0.5 * k / 200; P.push([kap, 0.5 * (1 / kap - 3)]); }
+  plot($('c9'), {w: 1100, h: 260, x: {min: 0.12, max: 0.62, label: 'hopping κ'}, y: {min: -0.8, max: 2.8, label: 'a·m_W = ½(1/κ − 3)'}, hlines: [{y: 0, label: '', color: 'var(--muted)'}],
+    vlines: [{x: 1 / 3, label: 'κ_c = 1/3: the photon, massless', color: C(2)}], series: [{pts: P, line: true, color: C(1)}]});
+}
+
+// ------------------------------------------------------------------ 6 · the Poincaré inequality
+function lcg(seed){ let x = seed >>> 0; return () => { x = (1664525 * x + 1013904223) >>> 0; return x / 4294967296; }; }
+function drawG6(){
+  const N = +$('n6').value, t = +$('t6').value, amp = +$('a6').value;
+  $('nv6').textContent = N; $('tv6').textContent = fmt(t, 3); $('av6').textContent = fmt(amp, 3);
+  const rnd = lcg(12345), V = []; for (let x = 0; x < N; x++) V.push(amp * (0.5 + 0.5 * Math.sin(2 * PI * 2 * x / N) + 0.6 * (rnd() - 0.5)));
+  const Dd = V.map(v => Math.exp(-v / 2)), k = [];
+  for (let x = 0; x < N; x++){ k.push(new Array(N).fill(0)); }
+  for (let x = 0; x < N; x++){ k[x][x] += (1 - t); k[x][(x + 1) % N] += t / 2; k[x][(x + N - 1) % N] += t / 2; }
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) k[x][y] *= Dd[x] * Dd[y];
+  const mv = v => k.map(r => r.reduce((s, a, j) => s + a * v[j], 0)), dotp = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), nrm = v => { const l = Math.sqrt(dotp(v, v)); return v.map(a => a / l); };
+  let O = nrm(new Array(N).fill(1)); for (let it = 0; it < 3000; it++) O = nrm(mv(O));
+  const lam = dotp(O, mv(O));
+  let v2 = nrm(Array.from({length: N}, (_, i) => Math.cos(2 * PI * i / N) + 0.01 * i));
+  for (let it = 0; it < 4000; it++){ let w = mv(v2); const c = dotp(w, O); w = w.map((a, i) => a - c * O[i]); v2 = nrm(w); }
+  const lam2 = dotp(v2, mv(v2)), kap = lam2 / lam;
+  const energy = f => { let e = 0; for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) e += 0.5 * O[x] * k[x][y] * O[y] * (f[y] - f[x]) ** 2; return e; };
+  const form = v => dotp(v, mv(v)), O2 = O.map(a => a * a), sO2 = O2.reduce((a, b) => a + b, 0);
+  const pts = []; let worstId = 0, minR = 1e9;
+  const r2 = lcg(777);
+  for (let i = 0; i < 40; i++){ let f = Array.from({length: N}, () => r2() - 0.5); if (i % 3 === 1) f = f.map((a, x) => a + Math.cos(2 * PI * (1 + i % 4) * x / N)); const m = dotp(O2, f) / sO2; f = f.map(a => a - m);
+    const den = lam * dotp(O2, f.map(a => a * a)), r = energy(f) / den; pts.push([i + 1, r, 'test ' + (i + 1) + ': ' + fmt(r, 4)]); if (r < minR){ minR = r; worstId = i; } }
+  const f2 = v2.map((a, i) => a / O[i]), m2 = dotp(O2, f2) / sO2, f2c = f2.map(a => a - m2), r2v = energy(f2c) / (lam * dotp(O2, f2c.map(a => a * a)));
+  const f0 = pts.length ? Array.from({length: N}, (_, x) => Math.sin(x)) : [], idErr = Math.abs(energy(f0) - (lam * dotp(O2, f0.map(a => a * a)) - form(f0.map((a, i) => a * O[i]))));
+  $('st6').innerHTML = stat(fmt(lam, 5), 'λ, the top eigenvalue') + stat(fmt(lam2, 5), 'λ₂') + stat(fmt(kap, 5), 'κ = λ₂/λ') + stat(fmt(1 - kap, 5), 'Poincaré constant 1 − κ')
+    + stat(fmt(r2v, 5), 'ratio at the second eigenvector') + stat(fmt(minR, 5), 'smallest ratio of the tests') + stat(idErr.toExponential(1), '|energy − (λΣΩ²f² − form(fΩ))|, a check of energy_eq');
+  bars($('c6a'), {w: 560, h: 280, y: {max: Math.max(1, Math.max(...V) * 1.1), label: 'potential V / Ω (scaled)'}, b: 30,
+    cats: V.map((v, x) => ({label: N <= 16 ? String(x) : (x % 4 ? '' : String(x)), bars: [{v, color: 'var(--line)', text: '', tip: 'V = ' + fmt(v, 3)}, {v: O[x] / Math.max(...O) * Math.max(1, Math.max(...V)), color: C(1), text: '', tip: 'Ω = ' + fmt(O[x], 4)}]}))});
+  plot($('c6b'), {x: {min: 0, max: 42, label: 'test function'}, y: {min: 0, max: Math.max(...pts.map(p => p[1])) * 1.1, label: 'energy / (λ Σ Ω² f²)'},
+    hlines: [{y: 1 - kap, label: '1 − κ', color: C(2)}], series: [{pts, color: C(1)}], marks: [{x: 0.6, y: r2v, label: 'f = v₂/Ω', color: C(2)}]});
+}
+
+$('q1').addEventListener('input', drawG1); $('s1').addEventListener('input', drawG1);
+document.querySelectorAll('[data-s1]').forEach(b => b.addEventListener('click', () => { if (b.dataset.s1 === 'gold'){ $('q1').value = 3; $('s1').value = GOLD_S; } else $('s1').value = b.dataset.s1; drawG1(); }));
+['q2', 's2'].forEach(id => $(id).addEventListener('input', drawG2));
+$('n3').addEventListener('input', drawG3);
+document.querySelectorAll('[data-n3]').forEach(b => b.addEventListener('click', () => { $('n3').value = b.dataset.n3; drawG3(); }));
+['q4', 'l4', 'm4'].forEach(id => $(id).addEventListener('input', drawG5));
+document.querySelectorAll('[data-l4]').forEach(b => b.addEventListener('click', () => { const q = +$('q4').value; $('l4').value = b.dataset.l4 === 'edge' ? 2 * Math.sqrt(q) : q + 1; drawG5(); }));
+$('b7').addEventListener('input', drawG7);
+['n6', 't6', 'a6'].forEach(id => $(id).addEventListener('input', drawG6));
+drawG1(); drawG2(); drawG3(); drawG5(); drawG7(); drawG8(); drawG9(); drawG6();
+
+</script>
+</body>
+</html>

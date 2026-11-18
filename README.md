@@ -166,11 +166,24 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/SpatialFirstOrder.lean` | on `WordHolonomy.lean` and `SliceTensor.lean`: **the spatial coupling to first order**. The kinetic step of the slice factorises over functions of different links, `P (f g) · linkZ^{#links} = P f · P g` (**`prodStep_mul`**; two words with no common link, **`prodStep_two_words`**). `kinStep = P / linkZ^{#links}` is a mean and `kinCov` its covariance; for a potential `V = Σ_p v_p` and a function `w`, `kinCov V w` is the sum over the `p` whose links meet those `w` reads (**`kinCov_potential`**), of size at most their number times `2 sup|v| sup|w|` in every volume (**`abs_kinCov_potential_le`**). `tilt β s V h X`: the mean of `h` on the next slice in the kinetic law tilted by `e^{−s V/2}`; its derivative at `s = 0` is `−½ kinCov V h` (**`hasDerivAt_tilt`**), so to first order only the plaquettes that share a link with a word act on it (**`hasDerivAt_tilt_potential`**, `hasDerivAt_tilt_words`). On a slice of the submission: their potential is a sum of plaquette words (`potential_eq`); `weight2` divided by its mass is `tilt` at the repainted slice, for each temporal gauge field (**`weight2_ratio`**); the derivative for their potential (**`hasDerivAt_tilt_slice`**); under their `kinR`, two plaquettes with no common link are independent (**`kinR_two_plaquettes`**). First order only: nothing at a fixed `s > 0`, no cluster expansion, no gap |
 | `YMGap/SpatialCluster.lean` | on `SpatialFirstOrder.lean`: **the coupling through the half-step at first order, and at all orders through the cluster of a word**. At zero temporal coupling the kinetic law is the Haar product; there a word that uses every link once is uncorrelated with every function that does not read one of its links (**`integral_word_mul`**, **`kinCov_zero_word`**), so to first order a function is moved only by the plaquettes all of whose links it reads (**`hasDerivAt_tilt_haar`**), the half-stepped field only by the fine plaquettes on its paths (**`hasDerivAt_tilt_haar_block`**), a coarse word only by the fine plaquettes inside its fine word, and not at all if there are none (**`hasDerivAt_tilt_haar_block_word_zero`**); for the half-step by `1 + i + j` the fine loop of the coarse plaquette at the origin contains no fine plaquette, in all six planes (**`no_inner_plaquette_α₃`**). All orders: a part of the potential on links that neither the word nor the rest of the potential reads drops out at every coupling (**`tilt_add_far`**); with a coupling `t_p` on every plaquette the mean of a word depends only on the couplings of a closed set of plaquettes around it (**`tilt_cluster_couplings`**, `tilt_cluster_congr`): connected clusters, without cumulants. In the Haar law, at every coupling, a plaquette with a link that nothing else reads drops out (**`tilt_haar_free_link`**, `tilt_haar_drop`): only sets of plaquettes with every link read twice move a word. No expansion written, no bound on its coefficients, no radius of convergence; the order at which a coarse plaquette first moves is not found |
 | `YMGap/SpatialClosedSet.lean` | on `SpatialCluster.lean`: **the smallest closed set of fine plaquettes on the coarse loop: seven**. `ClosedOn`: a set of plaquettes is closed on a word when every link of the word lies on one of them and every link of each lies on the word or on another of them. In the Haar law a set with no closed subset integrates to zero against the centred word (`integral_prod_mul_sub`), so couplings that contain no closed set leave the mean of the word at its Haar mean (`tilt_haar_of_no_closed`, `tilt_haar_of_card_lt`), and with one coupling `s` the word moves at the order of the smallest closed set or later (`abs_tilt_haar_sub_le`). On `ℤ⁴`, for the fine loop of the coarse plaquette of `1 + i + j` at the origin, in each of the six planes: every closed set has at least seven plaquettes, and there is one of seven (`seven_le_card`, `exists_closed_seven`; the lower bound is a search run by the kernel, `noClosed_sound`). On every finite region: `tilt_coarseLoop_of_card_lt`, `abs_tilt_coarseLoop_sub_le` (the mean of the coarse plaquette is within `K\|s\|⁷` of its Haar mean). Not here: that the seventh order is not zero; a constant uniform in the volume; a coarse law and its coupling; nonzero temporal coupling. |
+| `YMGap/FirstFlip.lean` | on `SpatialCluster.lean`: **the first flip with the plaquettes on**. In the tilted kinetic law the density of one link, the others held, is at any value at least `e^{−2β − sΩ/2}` times its value anywhere else (`density_floor`); a function whose mean over the link vanishes has mean at most `(1 − e^{−2β − sΩ/2}) sup|h|` from every slice (`abs_tilt_le_of_link_mean_zero`), a word that uses the link once among them (`abs_tilt_word_le`); on their slice, every volume: `abs_weight2_word_le_uniform`. A first-step bound; no door |
 | `YMGap/CoarseLoopPairs.lean` | on `SpatialClosedSet.lean`: **the 144 pairs of links of the coarse loop, and the seven that are plaquettes**. The staircase loop of the coarse plaquette of `1 + i + j` has twelve steps (`steps_length`), 144 ordered pairs. Of the nine pairs (step of the first side, step of the second side) two are along a common axis (`parallel_card`); the other seven span plaquettes (`pairFace`, `blocked_card`), which are different, closed on the coarse loop and a smallest closed set, one to one with the seven pairs (`surface_spec`, `closedOn_surface`, `surface_smallest`, `mem_surface_iff`, `pairFace_injOn`); the other `144 − 7 = 137` pairs are not plaquettes (`not_blocked_card`). Over all pairs `i < j` of the steps `Σ s_i ∧ s_j = 2 (a ∧ b)` (`pairs_area`); the six components add to seven and none is zero (`area_seven`, `area_all_planes`); the surface has a plaquette in each of the six coordinate planes (`surface_all_planes`). Not here: that these are the blocked modes of the thesis's `144 − 7 = 137` (Tom's reading). |
 | `YMGap/HalfStepPairs.lean` | on `CoarseLoopPairs.lean`: **the pair count for other half-steps**. `reduce` cancels a step followed by the same link backwards and trims a word that leaves and returns by the same link; a function invariant under conjugation does not see it (`hol_reduce_class`, `hol_loopOf`); for `1 + i + j` the reduced loop is `coarseLoop` (`loopOf_three`). `Counted`, `SearchedTo`, `smallest_of`: the plaquettes of the non-parallel pairs (step of one side, step of the next) are a smallest closed set. `1 + i` (norm 2): 8 steps, 64 pairs, 2 or 4 by plane (`counted_two`, `smallest_two`). `2 + i` (norm 5): 12 steps, 144 pairs, 5 or 9 by plane (`counted_five`, `smallest_five`). `1 + i + j` (norm 3): 7 in each plane, all six projections (`counted_three`, `smallest_three`). Not here: every quaternion of each norm, and norms 4, 6, 7 (script); a general theorem. |
 | `YMGap/ProjectedAreas.lean` | on `HalfStepPairs.lean` and `E8Block.lean`: **where the projected areas of a coarse plaquette sit**. On `ℤ⁴` (three pairs of complementary coordinate planes, `dual`): for `1 + i + j` the area is `1` on every plane and `2` on the coarse plaquette's plane or its complement, `7 = 2 · 3 + 1` (`seven_is_six_and_one`, `seven_by_pairs`); for `1 + i + j + k` it is `2` on four planes, two of the three pairs, and `0` on the third, eight (`root_two_pairs`, `root_area`). On `ℤ⁸` with the octonion product: for the 224 roots of `E₈` with four entries `±1` and the 28 coarse planes, eight (four planes of area two, the two sides on the same four axes), fourteen (one of area two, twelve of area one) or sixteen (`root_kinds`, `kinds_occur`, `roots_norm`). Not here: the lattices `D₈`, `E₈` with their own links; closed sets on `ℤ⁸`; which planes are gauge fields and which is time (Tom's reading). |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
+| `YMGap/BrickPairs.lean` | on `TransferTrace.lean`: **T7a, second half: the reflected pair of a slab observable is a trace of the kernel**. `pair_trace_tendsto` (`tr(A* Hᵘ A Hᵛ)` of the quadrature matrices converges to the cyclic integral of `P*, Tᵘ, P, Tᵛ`), `pair_closed` (for their `Brick` on a torus of period `2·width + u + v`, that integral is the partition function times the expectation of `(θD)(b) · D(b + width + u)`), `brickQuad` (quadrature pairs at the separations `0, k, 2k`; so every slab observable has a transfer form with `w ≥ 0`). `SlabPairs` (the family's smeared insertions are one slab observable) is proved in `SlabPairs.lean`. Open: `SlabThermal`. Door `jointExistenceWithGap_of_timeDefect_slab` |
+| `YMGap/SlabPairs.lean` | on `BrickPairs.lean`: **T7a proved: the family's smeared insertions are one slab observable**. `flipValue_oneSided` (the reflection of a slab on one side of a cut), `pairRe_eq_form` (the reflected pair of a combination is one cut form, their `Banks.at_cut`), `stem_shift` (a shift of the test by whole units of time is a translation of the field, the seam included), `seen_window` (an insertion reads only the first `half − 2k` time steps), `slabPairs : BrickPairs.SlabPairs`; **`YangMills.transferForm : TransferForm`**, `YangMills.quadratureForm`. Open on this line: T7c (the excited-state part) and the gap of the spectra |
+| `YMGap/ChessThermal.lean` | on `SlabPairs.lean`: **the excited-state part of a pair is at most the chessboard expectation times the time defect**. `thermalPart_sq_le` (Cauchy–Schwarz), `gram_diag_sq_le`, `QuadPairs.thermal_sq_le` (`Θ² ≤ (re tr((A*A)²)/z)·(Z(2P)/z)·(p e^p)`), `ChessPairs.thermal_le` (quarter slab: `Ch · D e^D < ε²` gives `Θ ≤ ε`), `chess_closed`, `brickChess` (the four-fold trace of a quarter slab is its chessboard column) |
+| `YMGap/ChessRoute.lean` | on `ChessThermal.lean`: **T7c reduced**. `quarterSlab` (the family's combination is a quarter slab with its pairs), `chess` and `chessOf_eq_chess` (its chessboard expectation is the pair density times its translate by half the period), `FamilyChessDefect` (open), `sliceTransferBridge_of_chessDefect`, the split `FamilyChessBound` + `FamilyPeriodDefect` (`familyChessDefect_of_bound`), doors `jointExistenceWithGap_of_timeDefect_chess`, `…_chessBound` |
+| `YMGap/CubicChess.lean` | on `ChessRoute.lean` and `CubicRoute.lean`: **one door from the cubic start and the chessboard bound**. `familyPeriodDefect_of_cubicStart`, `sliceTransferBridge_of_cubicStart_chessBound`, `jointExistenceWithGap_of_cubicStart_chessBound`; `quarter_le_of_dyadic`, `cubicStart_bounds_odd_quarter`: the dyadic cubic start cannot hold on their lattices (sides four times odd numbers), so these doors are empty there |
+| `YMGap/BlockPeriod.lean` | on `ChessRoute.lean` and `BlockRoute.lean`: **the time defect at the torus's own period from the block route**. `defect_le_of_ratio` (`D(N') ≤ 2 r^{N'−N} D(N) e^{D(N)}`), `periodDefect_le_of_block`, `periodDefect_le_exp` (`≤ e^{−Δ·period}`), `FamilyBlockStart`, `familyPeriodDefect_of_blockStart`; `periodZ_own_eq_level` (their `History.partition_eq`: the partition function at the torus's own period is the integral of their level-`m` density); door **`jointExistenceWithGap_of_blockStart_chessBound`** |
+| `YMGap/PointBound.lean` | on `ChessRoute.lean` and their `YM/Extraction/Held.lean`: **their chessboard bound on point functions, along the family and wherever the points are**. `expanding_of_cells`, `imageBudget_of_cells` (their budgets from the cell hypothesis alone), `pointBound`, `pointBound_of_final` (from a `Final`: every lattice point function at points separated by `r` modulo the period is bounded by one constant at all large lattices). The estimate `FamilyChessBound` needs; the expansion of `chess` into point functions is not written |
+| `YMGap/ChessBound.lean` | on `PointBound.lean` and `BlockPeriod.lean`: **the chessboard expectation is bounded along the family: `FamilyChessBound` proved**. `moment_prod_sum_le` (an expectation of a product of sums), `weight_sum_le` (the Riemann sums of a test are bounded), `fac_eq`, `density_eq_prod` (the four copies as weighted sums of products of insertions), `moment_ins_eq` (a product of four terms is one lattice point function), `time_sep`, `slot_sep`, `sep_uT` (its points are separated modulo the period), `chess_bounded`; **`YangMills.familyChessBound`**; doors **`jointExistenceWithGap_of_blockStart`** (the block start alone), `sliceTransferBridge_of_blockStart`, `jointExistenceWithGap_of_sliceGap_periodDefect` |
+| `YMGap/HodgeIndex.lean` | on `ChessBound.lean`: **the Hodge index of the transfer form is the gap of the spectra**. `shiftForm` (the form of `T − κ`), `HasIndex`, `hasIndex_iff_gap`, `hodge_reverse_cauchy` (Lorentzian under the gap), `top_ne_zero_of_pos`, `pair_hodge` (on a time circle, up to the excited-state part), `vacuum_le_form`; `SliceHodge`, `FamilyHodge` (open), `familyHodge_iff_sliceGapInput`; **`hasIndex_iff_polePaid`** (`polePaid_of_gap`, `gap_of_polePaid`): the index is the record's pole-paid certificate (`GapCertificate.PolePaid`) with the top state as the photon and payment `1 − κ`; doors `jointExistenceWithGap_of_hodge`, `familyHodge_of_blockStart`. For the Wilson spectra no sum of squares is exhibited |
+| `YMGap/PinnedStiffness.lean` | on `TwistedTrace.lean`: **the stiffness of a pinned cell of the lattice law, and its starting bound**. `rtr`, `twistEnergy` (a twist of the plaquettes by group elements), `twistEnergy_one`, `twistEnergy_scalar`, `fieldEnergy`, `cellZ`, `pin`, `pinnedLaw`, `cellZ_pinned`, `cellZ_torus_scalar`, `stiffness` (the second difference of the free energy in the twist); `unitary_second_diff`, `rtr_second_diff`, `twistEnergy_second_diff`; **`stiffness_le`, `pinned_stiffness_le`** (`stiffness ≤ 2β · fieldEnergy τ`, the counterpart of `H_Q ≤ b` in OpenAI's O(3) paper); the Ward identities of the pinned cell, from `TwistedTrace` and `WilsonLoop`: `twistEnergy_linkTwist`, **`cellZ_pinned_coboundary`**, `stiffness_pinned_coboundary`, `stiffness_pinned_coboundary_one` (central), `twistEnergy_gaugeAct`, `measurePreserving_gaugeAct`, **`cellZ_pinned_gauge`**, `cellZ_pinned_gauge_one`, `stiffness_pinned_gauge` (gauge, conjugating the twist). The gain and the iteration are not written; no door |
+| `YMGap/CornerTwist.lean` | on `PinnedStiffness.lean`: **twists at the corners of plaquettes: the exact identity behind OpenAI's mixed Ward identity, for the lattice law**. `Corners`, `cornerPlaquette`, `cornerEnergy`, `cornerZ`, `cornerZ_base`; `biTwist` (a twist of the links on both sides), `Corners.move` (their `gauge`), `cornerEnergy_biTwist`, `measurePreserving_biTwist`; **`cornerZ_biTwist`** (their `Z_gauge`), **`cornerZ_free`**, **`cornerZ_exact`** (their `Z_gauge_of_fixes_pins`: an exact twist costs nothing), `cellZ_eq_cornerZ_moved`; `Corners.move_move`, `Corners.exact_mul` (where the commutator enters). The mixed Ward identity (a fourth derivative) and the inequality are not written; no door |
+| `YMGap/TwistCalculus.lean` | on `CornerTwist.lean`: **the derivatives of the partition function in the corner twists, to second order**. `ward_of_const` (a family of partition functions that does not change: `∫E′e^{−βE} = 0`, `∫(E″ − βE′²)e^{−βE} = 0`); `Pf`, `plaqM`, `plaqT`, `plaqm`, `hasDerivAt_plaqM`, `hasDerivAt_plaqm`, `iter`, **`hasDerivAt_iter`** (every order), `abs_iter_le`, `abs_plaqm_le`; `expAt` (the exponential of the Lie algebra in the group), `expAt_add`, `expAt_neg`, `axisCorners`, `speeds`, **`move_axis`**, `rtr_axis`; `axisE0`, `axisE`, `axisE0_zero`, `hasDerivAt_axisE0`, `hasDerivAt_axisE`, `abs_axisE_le`; **`ward_axis`** (the two Ward identities of the one-axis twist of a pinned cell). Two axes, the fourth derivative and the mixed Ward identity are not written; no door |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
 | `YMGap/ClassClock.lean` | on `ClassHolonomy.lean` and `ReferenceCoupling.lean`: **the half-step on two clocks, time and blocking**. `sqNorm_iterate_le`, `abs_pair_iterate_le`, `decayRate`, `decay_of_clock`, `power_of_log_clock`; reading A: `ClassTimeModel`, `referenceClusters_of_classTime`, `ClassTimeInput`, `referenceGapAbove_of_classTime`, `jointExistenceWithGap_of_classTime`; reading B: `ClassBlockModel`, `projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `ClassBlockInput`, `jointExistenceWithGap_of_classBlock` |
 | `YMGap/Level23.lean` | on `ClassClock.lean`: **the Leech prime, the three supersingular curves mod 23**, ported from rh-lean `MonsterFlip.lean` with FLT's `Φ₂` restated. `ssJ23`, `fibrePoly_phiTwo_ssJ23` (`B₂(23)` is the `Φ₂`-correspondence), `level23_two`, `brandt23_golden`, `level23_two_contracts` (rate `(φ/3)²`), `level23_two_ramanujan`, `level23_two_sqLoss`, `level23_two_poincare`, `level23_two_holonomy`; doors `jointExistenceWithGap_of_classTime23`, `jointExistenceWithGap_of_classBlock23` | `YMGap` |
@@ -2846,6 +2859,274 @@ Checked 2026-11-17: `TransferTrace.lean` compiled alone with `lake env lean -o`,
 `transferForm_of_quadrature`, `thermalVanishes_of_quadThermal`, `jointExistenceWithGap_of_timeDefect_quad`.
 No `lake build` was run.
 
+## T7a, second half: the pairs of a slab observable are traces of the kernel (2026-11-17)
+
+Tom: "we're not looking at their other seciotn and wiring"; "Build the bridge". `YMGap/BrickPairs.lean`.
+
+**Why this file.** `dag/THEIR_WIRING.md` (plan fact F5) shows that their own proof uses the time-slice kernel once,
+for reflection positivity, and that their limit semigroup never refers to it. The bridge from the kernel's spectrum
+to the limit is therefore ours to build: `SliceTransferBridge`, reduced in the two sections above to
+`QuadratureForm` (construction) and the excited-state part (analysis). This file proves the part of
+`QuadratureForm` that is about the kernel, for every slab observable, from their own tools.
+
+* **`pair_trace_tendsto`** (any compact space, continuous kernels `T`, `P`): `tr(A_k* H_kᵘ A_k H_kᵛ)` for the
+  quadrature matrices `H_k` of `T` and `A_k` of `P` converges to the cyclic integral of `P*`, `u` copies of `T`,
+  `P`, `v` copies of `T` (their `TimeKernel.learns`; `sample (op P) = (sample P)ᴴ` is their `oriented`).
+* **`pair_closed`**: for a slab observable `D` (their `Brick`) on a torus whose time period is
+  `2·width + u + v`: the partition function times the Wilson expectation of `(θD)(b) · D(b + width + u)` is that
+  cyclic integral with `T = heat` and `P` the kernel of `D` (their `Time.closed_eval` on the braid
+  `θD, u steps, D, v steps`; `Brick.reflect_pulse`: the kernel of the reflected slab is the adjoint kernel).
+* **`brickQuad`**: quadrature pairs for the pairs of `D` at the separations `0, k, 2k` (`brickPair`): the matrices
+  of `heat` are positive semidefinite (`step_positive`), their traces converge to the Wilson partition functions at
+  every time period, the normalisation is the partition function. With `QuadPairs.toPairRep` of the section above:
+  **the reflected pairs of every slab observable have a transfer form `Σ w_{mn} μ_nᵘ μ_mᵛ` with `w ≥ 0`**, on a
+  torus of every side, at every `β ≥ 0`.
+* **`SlabPairs`** (construction; **proved in the next section**): at all large lattices of the family, the reflected pairs of a combination
+  of smeared words at the shifts `0, 1, 2` are the pairs of one slab observable at the separations `0, k, 2k`.
+  `quadratureForm_of_slabPairs`, `transferForm_of_slabPairs`: T7a-ii and T7a from it.
+* `SlabThermal` (T7c on the slab's own quadrature), `quadThermal_of_slabThermal`, door
+  **`jointExistenceWithGap_of_timeDefect_slab`** (56 doors in the graph).
+
+**What `SlabPairs` needs, each piece in their library** (read, not assembled): the pair is the cut form of the
+smeared insertions (`YM.Extraction.Pairs.at_cut`); an insertion reads a fixed stencil of lattice offsets around its
+site (`Family.localO`), so at all large lattices the smeared insertion of a past test is inside the half-torus
+(`YM.Extraction.Banks.hair`, `kept`); a continuous function that reads a time window is a slab observable
+(`YM.Slice.Time.selects`); a shift of the test by a whole unit of time is the same slab observable `k` steps later
+(`Family.rotated` at a translation); the pull-back by the cut is the reflected slab observable
+(`YM.Cells.Present.turns_ref`). The one thing to redo: `kept` puts the smeared insertion in the whole half-torus;
+`SlabPairs` needs its time window bounded by the support of the test, so that both windows and `2k` further steps
+fit in the period.
+
+**What stays open after `SlabPairs`.** The excited-state part (T7c): analysis. The gap of the spectra along the
+family (`FamilySliceGapInput`): the open mathematics. `WordLossContraction` is not reduced.
+
+Checked 2026-11-17: `BrickPairs.lean` compiled alone with `lake env lean -o`, no errors, no warnings;
+`#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `pair_trace_tendsto`, `pair_closed`,
+`brickQuad`, `quadratureForm_of_slabPairs`, `transferForm_of_slabPairs`, `quadThermal_of_slabThermal`,
+`jointExistenceWithGap_of_timeDefect_slab`. Graph regenerated: 3,532 theorems, 162 statements, 56 doors, one
+`sorry`. No `lake build` was run.
+
+## T7a proved: the family's smeared insertions are one slab observable (2026-11-17)
+
+Tom: "Yes, assemble it". `YMGap/SlabPairs.lean`: `SlabPairs.slabPairs : BrickPairs.SlabPairs`, and with the two
+sections above **`YangMills.transferForm : TransferForm`** and `YangMills.quadratureForm : QuadratureForm`. The
+graph computes `TransferForm`, `QuadratureForm` and `SlabPairs` as proved.
+
+**The statement.** For every family with their history and every `Final`, for every combination of smeared words,
+at all large volumes and, in each, all fine lattices: the reflected pairs at the shifts `0, 1, 2` have a transfer
+form `Σ_{m,n} w_{mn} μ_nᵘ μ_mᵛ` with `w ≥ 0`, over spectra whose traces converge to the Wilson partition functions
+at every time period. This is the statement that their lattice correlations in time are matrix elements of powers
+of their kernel; their library does not contain it (`dag/THEIR_WIRING.md`).
+
+**The chain, each line a theorem.**
+
+1. `pairRe_eq_form`: the reflected pair of the combination `F = Σ c_j F_{W_j}` is one cut form,
+   `Re ⟨F_shifted · (F ∘ θ)*⟩` (their `Banks.at_cut` for each pair of tests, summed).
+2. `seen_window`: an insertion reads a fixed stencil of lattice offsets around its site (`Family.localO`). If the
+   support of the test ends two units of time before the radius, then at all fine lattices every insertion reads
+   only the first `half − 2k` time steps after the reflection plane. (Their `Banks.hair` gives the whole
+   half-torus.) `comb_local`: so does `F`.
+3. Their `Time.selects`: so `F` is a slab observable `D` whose window starts at the plane, of width `half − 2k`.
+4. `stem_shift`: the smeared insertion of a test moved forward by `j` whole units of time is the smeared insertion
+   on the field translated `j·k` steps (`seen_add`: their `Family.rotated` at the identity; `shift_weight`: the
+   sum over sites reindexed, and at a site that crosses the seam of the torus both weights vanish, `lift_add_nat`).
+   So the combinations of the tests moved by one and two units are `D` moved `k` and `2k` steps later (their
+   `Time.translation`).
+5. `flipValue_oneSided`: the pull-back of a slab observable whose window starts at a site cut is the reflected
+   slab observable on the mirror window. (Their `Time.flipValue` is for a window centred on the cut.)
+   `form_translate_eq_brickPair`: so the cut form of `D` against its translate by `u` steps is
+   `BrickPairs.brickPair D` at separation `u`.
+6. `slabPairs`: the three reflected pairs are `brickPair D` at the separations `0, k, 2k`, on a torus whose period
+   is `2·width + 2k + 2k`. With `BrickPairs.brickQuad` and `QuadPairs.toPairRep`: the transfer form.
+
+**What it does not do.** The bridge `SliceTransferBridge` is proved from T7c (`ThermalVanishes`), which asks more
+than the transfer form: that the part of the pair carried by excited states in the remaining period is small at
+all large lattices. That is ground-state dominance at the torus's own time period, uniformly in the mesh, a
+statement about the Wilson partition functions (`ThermalByDefect`), and it is open. So is the gap of the spectra
+along the family (`FamilySliceGapInput`). No door has lost a hypothesis; `WordLossContraction` is not reduced.
+What changed is that the construction between the kernel and the lattice pairs is complete, and what is left on
+this line is two statements about partition functions.
+
+Checked 2026-11-17: `SlabPairs.lean` compiled alone with `lake env lean -o`, no errors, no `sorry`;
+`#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `flipValue_oneSided`,
+`form_translate_eq_brickPair`, `stem_shift`, `seen_window`, `pairRe_eq_form`, `slabPairs`,
+`YangMills.transferForm`, `YangMills.quadratureForm`. Graph regenerated: 3,576 theorems, 166 statements, 56 doors,
+one `sorry`. No `lake build` was run.
+
+## T7c reduced: the excited-state part from a chessboard expectation and the time defect (2026-11-17)
+
+Tom: "Yes, reduce it". `YMGap/ChessThermal.lean`, `YMGap/ChessRoute.lean`, and `YMGap/CubicChess.lean` (the join
+with `CubicRoute.lean`, written the same evening in another session).
+
+**What T7c asks.** The bridge `SliceTransferBridge` is proved from T7c: the part of the pair at shift zero carried by
+excited states in the remaining period, `Θ = Σ_{m ≠ top} Σ_n w_{mn} μ_m^{R+2k}`, is small at all large lattices.
+The only bound so far was the largest row weight times the excited trace (`thermalPart_le`); the row weight is a
+supremum norm of the insertion, not known to stay bounded as the mesh is removed.
+
+**The inequality** (`ChessThermal.lean`). In the eigenbasis of the kernel, `Θ = (1/Z) Σ_{m ≠ top} ⟨e_m, A*A e_m⟩ λ_mᴾ`,
+`A` the matrix of the slab, `P` the remaining period. Cauchy–Schwarz (`thermalPart_sq_le`), the diagonal of a Gram
+matrix against its Frobenius norm (`gram_diag_sq_le`, `trace_conjB_sq`), and `s ≤ p e^p` give
+
+    Θ_j² ≤ (re tr((A_j*A_j)²)/z_j) · (Z_j(2P)/z_j) · (p_j e^{p_j})        (QuadPairs.thermal_sq_le)
+
+When the slab is a quarter of the torus, `2P` is the time period `n`, and in the limit of the quadrature
+(`ChessPairs.thermal_le`): if `Ch · (D e^D) < ε²` then `Θ ≤ ε` eventually, where `D = 2 log Z(n) − log Z(2n)` is
+the time defect of the Wilson partition functions at the torus's own time period and `Ch` is the limit of
+`re tr((A*A)²)/Z`. That limit is the Wilson expectation of their chessboard column `θD · D · θD · D`
+(`chess_closed`, from their `Time.column` and `Time.closed_eval`; `brickChess`).
+
+**The family** (`ChessRoute.lean`). At all large volumes and all fine lattices in each, the combination of the
+smeared insertions is a slab of width a quarter of the time period, with the three reflected pairs
+(`quarterSlab`; `seen_window_gen`, `slab_at`). Its chessboard expectation is
+
+    chess = ⟨ ρ(U) · ρ(τ U) ⟩,   ρ = (F ∘ θ)* · F  the pair density,   τ the translation by half the time period
+
+(`chessOf_eq_chess`): four copies of the smeared insertion at the four quarters of the time circle.
+
+**What is left of T7c.** `FamilyChessDefect`: `chess · (D e^D) → 0` along the family
+(`quadThermal_of_chessDefect`, `thermalVanishes_of_chessDefect`, `sliceTransferBridge_of_chessDefect`, door
+`jointExistenceWithGap_of_timeDefect_chess`). It follows from two inputs (`familyChessDefect_of_bound`):
+
+* **`FamilyChessBound`** (**proved since**, `YangMills.familyChessBound`, section "The chessboard bound proved"
+  below): `chess` stays bounded along the family. A correlation of smeared insertions at
+  separated points; two of its four copies sit half a period away, so the points do not stay in a compact set and
+  their compact-set bound (`Extraction.Bound`) does not apply as it stands. **Checked against their theorems
+  (`YMGap/PointBound.lean`; Tom: "Yes, check it").** The proof of their bound does not use the compact set:
+  `Around.fits_budget` bounds a lattice point function of `n` insertions by `Aⁿ` whenever the points are separated
+  by `r` in some coordinate modulo the period, and the budgets it consumes follow from the cell hypothesis that
+  every `Final` carries. So `PointBound.pointBound_of_final`: from a `Final`, for every tuple of tokens and every
+  `r > 0`, one constant bounds every lattice point function at points separated by `r`, at all large volumes and
+  all fine lattices, wherever the points are. `chess` is a sum of such point functions with the weights of four
+  copies of the tests. That expansion, the separation of the four-copy configuration and the bound on the Riemann
+  sums of the tests are written in `YMGap/ChessBound.lean`; no further estimate of their theory was needed.
+* **`FamilyPeriodDefect`** (open): the time defect at the torus's own period tends to zero. Partition functions
+  only: ground-state dominance at the physical time period of the box, uniformly in the mesh.
+
+**Joined with the cubic start** (`CubicChess.lean`). `CubicRoute.lean` proves `FamilyPeriodDefect`
+(`ownPeriodDefectVanishes_of_cubicStart`) and the gap of the spectra along the family
+(`familySliceGapInput_of_cubicStart`) from one input, `CubicRoute.FamilyCubicStart`: at a cube of fixed physical
+size, `16 log Z(n₀) − log Z(2n₀) ≤ 4⁻⁷`, with a four-period extension of their partition functions. So
+
+    jointExistenceWithGap_of_cubicStart_chessBound : FamilyCubicStart → FamilyChessBound → JointExistenceWithGap
+
+Two inputs: an inequality between partition functions at one box, and a bounded four-fold correlation. Everything
+between is proved: the transfer form (`YangMills.transferForm`), the spectral core T7b, and the reduction of the
+excited-state part.
+
+**What this does not settle.** Both inputs are open, and **the cubic start cannot hold on their lattices** (checked
+2026-11-17). It asks the family's side to be `2ᵏ · n₀` with `n₀ a` bounded. Their library builds a calendar in one
+place (`YM/Price/Waits.lean`, `Program.book`): periods `4(M + i + 1)`, every multiple of four, and odd blocks. So
+the side `4qK` has exactly two factors of two when the quarter `q` is odd, and a cube that reaches it by doublings
+has physical side at least `q` (`quarter_le_of_dyadic`); under the cubic start every large period would have an
+even quarter (`cubicStart_bounds_odd_quarter`), and the existence statement asks for every sequence of periods. So
+the door above is empty for the family their theorem returns. The route that fits is `BlockRoute.lean` (the
+family's own odd blocks as factors); `FamilyPeriodDefect` is derived from it in `BlockPeriod.lean` (next paragraph).
+
+**The time defect at the torus's own period, from the block route** (`YMGap/BlockPeriod.lean`; Tom: "Yes, derive
+it"). For time periods `N ≤ N'`, if every excited eigenvalue of the time transfer spectra is at most `r` times the
+top one, then `D(N') ≤ 2 r^{N'−N} · D(N) e^{D(N)}` (`defect_le_of_ratio`: the excited trace decays at the ratio,
+`s_le_ratio_pow`). The block route gives both ingredients at one lattice: the defect at the top of its diagonal,
+`A · D(M) ≤ ρ^W` (`block_iterate`), and the ratio `r = exp(log ρ / N₀)` (`sliceRatio_of_block`). For a box no
+taller than wide (`N₀ ≤ n₀`), `M ≤ n` and
+
+    D(n) ≤ exp(n · log ρ / N₀) ≤ e^{−Δ · period}        (periodDefect_le_of_block, periodDefect_le_exp)
+
+So the block start along the family (`FamilyBlockStart`: `BlockRoute.FamilyBlockDefect` with `N₀ ≤ n₀`) gives
+`FamilyPeriodDefect` (`familyPeriodDefect_of_blockStart`) and the gap of the spectra, and
+
+    jointExistenceWithGap_of_blockStart_chessBound : FamilyBlockStart → FamilyChessBound → JointExistenceWithGap
+
+Its factors are free, so they may be the family's own odd blocks (`BlockRoute.side_eq_blocks`): this door is not
+excluded by their schedule. Both inputs were open when this was written; the chessboard bound is proved in the
+next paragraph. Compiled alone, no `sorry`, standard axioms; graph: 3,672 theorems, 178 statements, 64 doors, one
+`sorry`. `WordLossContraction` is not reduced; this is a different door to the same terminal.
+
+**The chessboard bound proved** (`YMGap/ChessBound.lean`; Tom: "boosh write it then hodge").
+`YangMills.familyChessBound : FamilyChessBound` is a theorem. The chain, in order:
+
+1. `fac_eq`: each of the four copies in `chess` (the combination, its time reflection, and the translates of both
+   by half the time period `τ`) is a weighted sum of products of insertions. The reflected copies go through their
+   `Banks.reflectedK`, the translated ones through `SlabPairs.seen_add`. `density_eq_prod`: the integrand of `chess`
+   is the product of the four copies.
+2. `moment_prod_sum_le`: an expectation of a product of sums is at most `A` times the product of the sums of the
+   absolute values of the weights, if every expectation of a product of terms with non-zero weights is at most `A`.
+3. `moment_ins_eq`: a product of four terms, one from each copy, is one lattice point function (their `lifted`) at
+   the points `(θ r₁, r₂, θ r₃ + τ, r₄ + τ)`.
+4. `sep_uT` (`slot_sep`, `time_sep`): where the weights do not vanish those points are separated in some
+   coordinate, modulo the period. Inside one copy by the support of its test (their `Gaps.someGrows`); between two
+   copies in time: the supports lie in times `[ε, T]`, so the four copies sit in `[−T, −ε]`, `[ε, T]`,
+   `[R − T, R − ε]`, `[R + ε, R + T]` on a circle of length `2R`, apart by `ε` once `2T + ε ≤ R`.
+5. `PointBound.pointBound_of_final` bounds each such point function by one constant, for each of the finitely
+   many choices of four tests.
+6. `weight_sum_le`: the Riemann sums of the absolute value of a test are bounded on every lattice (the support
+   lies in a box, the test is bounded, a box of side `2R₀` holds at most `(2R₀/a + 1)⁴` lattice points).
+
+So `chess ≤ A · (Σ_j |c_j| B_j)⁴` at all large volumes and all fine lattices (`chess_bounded`). The doors:
+
+    jointExistenceWithGap_of_blockStart            : FamilyBlockStart → JointExistenceWithGap
+    jointExistenceWithGap_of_sliceGap_periodDefect : FamilySliceGapInput → FamilyPeriodDefect → JointExistenceWithGap
+
+The first has one open input, the block start: growth and smallness of the time defect of the Wilson partition
+functions at a box of bounded physical time extent, no taller than wide, on their own lattices. Everything between
+it and the terminal is proved: the gap of the spectra and the defect at the torus's own period (`BlockRoute`,
+`BlockPeriod`), the transfer form of the pairs (T7a), the spectral core (T7b), the excited-state part (T7c, by the
+chessboard expectation and the defect). The block start is the open mathematics of line A. `WordLossContraction`
+is not reduced; this is a different door to the same terminal.
+
+**The Hodge index of the transfer form** (`YMGap/HodgeIndex.lean`; Tom: "have we tried the hodge index as well
+for a solution"). The Hodge index theorem says an intersection form has one positive direction, the ample class
+`H`, and is negative on its complement: `(D·D)(H·H) ≤ (D·H)²`. Here the form is that of `T − κ` on a spectrum of
+a transfer operator, `B(u, v) = Σ_i (μ_i − κ) u_i v_i` (`shiftForm`), and `H` is the top state, `B(H, H) = 1 − κ`.
+
+* `hasIndex_iff_gap`: for `κ < 1` the index inequality holds for every vector exactly when every eigenvalue other
+  than the top one is at most `κ`. So the Hodge index of the transfer form is the gap of the spectrum with a
+  single top state (a second state of eigenvalue one would be a second positive direction).
+* `hodge_reverse_cauchy`: under the gap the form is Lorentzian, `B(u,u) B(v,v) ≤ B(u,v)²` whenever `B(u,u) ≥ 0`;
+  `top_ne_zero_of_pos`: a vector of positive square has a component on the top state.
+* `pair_hodge`: on a time circle, for a transfer form of pairs with weights `w ≥ 0`: the pair at shift `k` less
+  `κ` times the pair at shift zero is at most `(1 − κ)` times the vacuum part, plus the excited-state part. At a
+  finite period every excited state `m` is a further positive direction, of size `μ_m^{period}`: the failure of
+  the index on a circle is the excited-state part, which is what T7c bounds.
+* `familyHodge_iff_sliceGapInput`: the Hodge index of the spectra with the Wilson traces, along the family, is the
+  ratio input of line A. Doors `jointExistenceWithGap_of_hodge : FamilyHodge → FamilyPeriodDefect →
+  JointExistenceWithGap` and `familyHodge_of_blockStart : FamilyBlockStart → FamilyHodge`.
+
+**The ample class is the record's photon** (corrected the same day; Tom: "we've done that ample calss we can").
+The first version of this section said that nothing here plays the part of the ample class. That was wrong: it was
+written without reading `GapCertificate.lean` (line C of the plan) or rh-lean's `RH.Hodge`
+(`photon_is_ample_class`, `HodgeHyp`, `hodge_inequality`, and `hodge_index_theorem_surface` from the facts of
+OpenAI's Seshadri development). The index in the record's form is the pole-paid certificate
+`GapCertificate.PolePaid`: a pencil plus the photon's payment is a sum of squares,
+`P(u) + c · φ(u)² = Σ a_k l_k(u)²`.
+
+* `hasIndex_iff_polePaid` (`polePaid_of_gap`, `gap_of_polePaid`): for a transfer spectrum the index at `κ` is a
+  pole-paid certificate with pencil `κ − T`, photon part the component on the top state and payment `1 − κ`; the
+  squares are the other states, with weights `κ − μ_i`.
+* The certificate is exhibited with no hypothesis on the walk of the lattice classes at level 167
+  (`GapCertificate.level167_two_polePaid`). On their chamber it is `ConstructedPolePaid`, with the door
+  `jointExistenceWithGap_of_polePaid`.
+
+What is open: for the Wilson spectra no sum of squares is exhibited. `FamilyHodge` is the same statement as
+`FamilySliceGapInput`, and is line C's input on the spectra. The same shape is in `ZeroPair.pairSum_sq_le_iff` (a
+discriminant at most zero exactly on the line) and in the core T7b (`gap_form_ge`, the form of
+`(T − κ)(T − 1)`, which does not see a second top state; the index does).
+
+**The block start, on their side** (Tom: "you're not looking at their openAI side"). (i) How their own O(3) paper gets the start of its doubling criterion, with no renormalisation group (`openai-math/preprints/The-canonical-massive-continuum-limit-of-the-two-dimensional-O3-model-October-4-2026/build/sections/preliminary.tex`, Prop. "Preliminary mixing and rectangular doubling", read this day): for bond strengths up to `b`, on tori of sides at least `C·X(b)`, `X(b) = C exp((4π − η)b)`, `0 ≤ 4 log Z(n,w) − log Z(2n,2w) ≤ C(1+b+n+w)^p e^{−c·min(n,w)/X(b)}`. Its proof: the stiffness `H_Q` of a pinned square (the response to slowly varying rotations: the mean second derivative of the action less the variance of the current), `H_Q ≤ b` at the start; the stiffness iteration (from `H_R ≤ h` to `H_{R*} ≤ B^{−D}` with `log(R*/R) ≤ 4πh + C√(B log B)`), driven by the Ward identity for rotations about axes that do not commute (its factor ½ is the gain); small stiffness gives decorrelation, decorrelation gives the doubling bound. The Lean of the decay half is `openai-math/lean/OAI/Probability/ClassicalON/` (pinned blocks, mixed Ward, matrix square, torus double); it is not in `ym_gap/OAI/`. `FamilyBlockStart` is the Yang–Mills statement in the place of that proposition. Its analogue of the stiffness was not stated in `ym_gap` when this was read. **Written (2026-11-17, `PinnedStiffness.lean`; Tom: "Yes, write it"): the stiffness of a pinned cell of the lattice law, with its starting bound.** In a gauge theory a rotation of the links that is a gauge transformation costs nothing; what costs is a twist of the plaquettes, the holonomy of `p` multiplied by a group element `τ p` (`twistEnergy`; for the powers of a scalar element it is the twist of `TwistedTrace.lean`, `twistEnergy_scalar`, `cellZ_torus_scalar`). A pinned cell is a set of free links with the others fixed (`pin`, `pinnedLaw`). `stiffness β ν τ = 2 log Z(1) − log Z(τ) − log Z(τ⁻¹)`: the second difference of the free energy in the twist, the finite-twist form of the stiffness. **`stiffness_le`, `pinned_stiffness_le`: for `β ≥ 0`, every pinned cell and every pins, `stiffness ≤ 2β · Σ_p (1 − rtr τ_p)`**, the coupling times the Wilson energy of the twist field: the counterpart of their `H_Q ≤ b`. It rests on `rtr_second_diff` (for unitary `τ`, `h`, the second difference in `τ` of `1 − rtr(τh)` is at most `2(1 − rtr τ)`: twice the real part of `tr(B*BK)` is `tr((BK)*(BK))`, `B = 1 − τ`, `K = 1 − h`). **The Ward identities joined (same day; Tom: "yes we should already have that").** They were in the record: `TwistedTrace.lean` (a central twist of the links adds its coboundary to the twist of the action; the partition function depends on the twist modulo coboundaries) and `WilsonLoop.lean` (gauge covariance of the holonomy). For the pinned cell, in finite form: the central part, `cellZ_pinned_coboundary`, `stiffness_pinned_coboundary`, `stiffness_pinned_coboundary_one` (the coboundary of a central twist of free links changes no partition function and has no stiffness, whatever the twist already there and whatever the pins); the part that does not commute, `cellZ_pinned_gauge`, `cellZ_pinned_gauge_one`, `stiffness_pinned_gauge` (a gauge transformation of the pins conjugates the twist at the base point of each plaquette; the free energy of a pinned cell depends on the pins only through their gauge class; the stiffness is covariant). **Their mixed Ward identity read, and its generating identity carried over (same day, `CornerTwist.lean`; Tom: "Yes, carry it over").** In their Lean (`openai-math/lean/OAI/Probability/ClassicalON/`: `FiniteVolume`, `RotationWork`, `MixedWard`, `RotationInequality`) everything comes from one exact identity, `Z_gauge`: a rotation of the sites moves the twist of the bonds, `U_x⁻¹ K_e U_y`, and rotates the pins. The mixed Ward identity `mixedResponse_ward` is its fourth-order term in a plane of rotations, the commutator form its second-order term, and the inequality (`commutatorForm_bound`, `rotation_family_bound`) bounds the second response of commutator forms. For the lattice law sites become links and bonds plaquettes; a twist of a link puts group elements between the links of a plaquette, so the twist is one element at each of its four corners (`Corners`, `cornerPlaquette`, `cornerEnergy`, `cornerZ`; with a twist at the base point only it is the twist of `PinnedStiffness`, `cornerZ_base`). `Corners.move` is the counterpart of their `gauge`; **`cornerZ_biTwist`** the counterpart of `Z_gauge`, for every element of the group; **`cornerZ_free`**, **`cornerZ_exact`** of `Z_gauge_of_fixes_pins` (an exact twist of the free links costs nothing); `cellZ_eq_cornerZ_moved` (a twist of the plaquettes has the partition function of any of its moves); `Corners.move_move`, `Corners.exact_mul` (moves compose; the exact twist of a product is the product of the exact twists after the first is conjugated by the second, which is where the commutator enters). **The derivatives in the corner twists, to second order, and the two Ward identities of the one-axis twist (same day, `TwistCalculus.lean`; Tom: "Yes, the derivatives").** (1) `ward_of_const`: for energies `E_t` on a finite measure space with two bounded measurable derivatives, if `∫ exp(−β E_t)` does not depend on `t` then `∫ E′ e^{−βE} = 0` and `∫ (E″ − β E′²) e^{−βE} = 0`. (2) A plaquette with exponential twists at its corners: `plaqM`, `plaqm`; its derivative is the sum over the corners of the speed times the same with one more `X` there (`hasDerivAt_plaqM`, `hasDerivAt_plaqm`); `iter k` is the `k`-th derivative for every `k` (`hasDerivAt_iter`), bounded uniformly in the parameter (`abs_iter_le`). (3) `expAt`: the exponential of the Lie algebra as elements of the group (their `generates`), with `expAt_add`, `expAt_neg`; `speeds f = (f₁ − f₄, f₂, 0, −f₃)`, the counterpart of the gradient; `move_axis`: twisting the links by `exp(t f X)` moves the trivial corner twist to the one-axis corner twist with those speeds. (4) **`ward_axis`**: for `X` in the Lie algebra, `f` vanishing off the free links, `β ≠ 0`, a measure invariant on both sides, under the law of the pinned cell with the Wilson weight: the mean of the first derivative of the energy along the twist vanishes, and the mean of the second derivative is `β` times the mean square of the first. The counterpart, to second order, of their `Z_gradient_line` and `fourthResponse_axisGradient`. Not written: the third and fourth derivatives of the partition function (the derivatives of the energy are there to every order); two axes (the corner twists of `exp(sfA)·exp(tgB)` are products of two exponentials; the calculus here has one at each corner), hence the mixed Ward identity; the inequality on commutator forms, hence the gain; a lower bound; the passage from a small stiffness to decorrelation and the doubling bound. `FamilyBlockStart` is not reduced by it; no door uses it. In their Yang–Mills library `stiffness` is the Gaussian quadratic form of the small-field expansion (`YM/Primitives/SMALL_FIELD_EXTERIOR/Cloud.lean`, `Window.lean`), not the response of a pinned cell, and there is no stiffness iteration. (ii) Their exact renormalisation is joined to the route: **`periodZ_own_eq_level`** (`BlockPeriod.lean`, from their `History.partition_eq`): for a family with their history the partition function at the torus's own period is the integral of their level-`m` density over the level-`m` torus, every `m ≤ N` (at `m = 0`, one site per unit of length). The partition function at twice the time period is not a lattice of the family, so the time defect is not a quantity their renormalisation transports; the quantity it does transport compares two tori of the family.
+
+Checked 2026-11-17: `ChessBound.lean` and `HodgeIndex.lean` compiled alone with `lake env lean -o`, no errors, no
+`sorry`; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `familyChessBound`, `chess_bounded`,
+`jointExistenceWithGap_of_blockStart`, `sliceTransferBridge_of_blockStart`,
+`jointExistenceWithGap_of_sliceGap_periodDefect`, `hasIndex_iff_gap`, `hodge_reverse_cauchy`, `pair_hodge`,
+`familyHodge_iff_sliceGapInput`, `jointExistenceWithGap_of_hodge`, `familyHodge_of_blockStart`. Graph regenerated:
+3,743 theorems, 184 statements, 68 doors, one `sorry`; `dag/ROUTES.md` computes `FamilyChessBound` as proved and
+`FamilyBlockStart` as a hypothesis with the door `jointExistenceWithGap_of_blockStart`. No `lake build` was run.
+
+Checked 2026-11-17: the three files compiled alone with `lake env lean -o`, no errors, no `sorry`; `#print axioms`
+gives `propext`, `Classical.choice`, `Quot.sound` for `thermalPart_sq_le`, `thermal_sq_le`,
+`ChessPairs.thermal_le`, `brickChess`, `quarterSlab`, `chessOf_eq_chess`, `quadThermal_of_chessDefect`,
+`sliceTransferBridge_of_chessDefect`, `familyChessDefect_of_bound` and the three doors. Graph regenerated: 3,636
+theorems, 173 statements, 62 doors, one `sorry`. No `lake build` was run.
+
 ## The level route on the level lattices (2026-11-17)
 
 Tom: "go back to your list and get everything sorted". Item B2 of the wiring list. `ReferenceLevel.ClustersOnLevels`
@@ -2989,6 +3270,619 @@ Checked 2026-11-17: `Level167Curves.lean` (204 lines, 14 theorems, no `sorry`) c
 `ssJ167_injective`, `brandt167_eq_card_isoNbr`, `fibrePoly_phiTwo_ssJ167`, `flip167_is_frobenius`,
 `flip167_fixed_iff`, `level167_two_flipOdd_iterate`, `level167_two_kappa_lt` and the two doors at 167. No
 `lake build` was run.
+
+## The primes as a model: characters, levels, balance and mass, the graviton's sector, spin 2 (2026-11-17)
+
+Tom, in order: "okay chase this lfmbd is a game changer for what is going on it has dicherlt and L can we model ?";
+"Yes, Lean it"; "Yes, level 167"; "its the artetact, also see how it changes level to level and then 13"; "what does
+this tell us.. is this jsut the inverse of the higggs field"; "the torus creates the higgs field around it"; "yeah and
+the thesis foudn the graviton"; "yeah no when you break symetry you break color balance and you get mass.. that's it";
+"write this down in detail please"; "but lets say this is corect what spin 2".
+
+This section is the account of that thread in full: the model, the data, each test with its numbers, the Lean that
+came out of it, the reading in Tom's terms, and what is and is not claimed. The page is `dag/viewer/lfun.html`; the
+plan's record is in `PLAN.md`, "The mechanism the connections give" (the blocks on LMFDB's Dirichlet `L`-functions,
+"One degree up, level by level", "Balance and mass", "The graviton's sector") and the row "a zero and its mirror" of
+"The connections that are theorems".
+
+### 1. The model
+
+The exact small-torus laboratory of this folder (`scratch_small_torus/`, `dag/viewer/lab.html`) has four things: a
+time step; sectors labelled by characters (the electric flux round the cycles of the torus); a vacuum, in the trivial
+sector only; and a spectrum in every sector. The primes have the same four.
+
+| | the torus lab | the primes mod `q` |
+|---|---|---|
+| time | the number of steps `N` | `t = log x`; the prime `p` is a step of length `log p`, its `k`-th winding `p^k` is at `k log p` |
+| sectors | a character of the cycle group | a Dirichlet character `χ` mod `q` |
+| Gauss's law | the projection onto a sector is the average over the group | the primes in the class `a` are the average over the characters: `ψ(x; q, a) = (1/φ(q)) Σ_χ χ̄(a) ψ(x, χ)` |
+| trace | `Z(N) = Σ λᵢ^N` | `ψ(x, χ) = Σ_{n ≤ x} Λ(n) χ(n)`: the prime power `p^k` counts with `χ(p^k) log p` |
+| vacuum | the largest eigenvalue | the pole of `ζ` at `s = 1`: the term `x` |
+| other states | `λᵢ < λ₁` | the zeros `ρ = β + iγ`: each grows like `x^β` and turns at the rate `γ` |
+| gap | `log(λ₁/λ₂)` | `1 − sup β`: one half if every zero is on the line `β = ½` |
+
+The identity behind the right-hand column is the explicit formula (Davenport, *Multiplicative Number Theory*,
+ch. 17 and 19). For a primitive character `χ` mod `q > 1`, with `𝔞 = 0` for even `χ` and `𝔞 = 1` for odd,
+
+    ψ(x, χ) = − Σ_ρ x^ρ/ρ − (1 − 𝔞) log x − b(χ) + Σ_{m ≥ 1} x^(𝔞 − 2m)/(2m − 𝔞),
+
+and for `ζ`, `ψ(x) = x − Σ_ρ x^ρ/ρ − log 2π − ½ log(1 − x⁻²)`. The sum over zeros is symmetric in the height. The
+zeros of `L(s, χ)` below the real axis are the mirror images of the zeros of `L(s, χ̄)` above it, so a complex
+character needs the list of its conjugate as well. The letters of `YMGap/HolonomyTrace.lean` (`Letters.z`, finitely
+many there) are here the primes with weights `p^(−s)`: `ζ(s) = exp Σ_k z_k/k` with the letter function
+`z_k = Σ_p p^(−ks)`, and `ψ` is its logarithmic derivative read in the time `t`.
+
+### 2. The data
+
+From LMFDB through the connector (read-only SQL; "trusted, not re-derived"), saved with the queries:
+
+* `scratch_lmfdb/dirichlet_zeros.json`: `ζ` and the twelve primitive characters of conductor 3, 4, 5, 7, 8: the
+  375 zeros below height 62 (LMFDB lists them to height about 200; 30 for `ζ`), and the values
+  of each character from LMFDB's `a_n`, `n < 8`. Six controls on the copy: first zero against LMFDB's `z1`; zeros
+  increasing; the count against `(T/2π) log(qT/2πe)`; the values multiplicative; conjugates; parity against the label.
+  How to query it: filter in `lfunc_search` (degree, conductor), then fetch `positive_zeros` and `a2…a10` from
+  `lfunc_lfunctions` by label; filtering `lfunc_lfunctions` by degree times out, and
+  `lfunc_search.dirichlet_coefficients` is not the character.
+* `scratch_lmfdb/newform_zeros.json`: the seventeen `L`-functions of degree 2 at the levels 11 (one), 23 (two) and
+  167 (fourteen), labels `2-<N>-1.1-c1-0-k`: the ten zeros LMFDB lists of each (nine where there is also a zero at
+  the centre), the order of vanishing, the sign, `a₂`. LMFDB has no row at level 13.
+* `scratch_lmfdb/hecke_11_23.json`, `hecke_167.json` (the second is the other run's): the characteristic polynomials
+  of `T_p` at the 25 primes below 100.
+
+Computed here, not LMFDB's: the constants `b(χ)` and `L(1, χ)` (standard-library Python, from the character values);
+at the levels 11, 23, 167 the eigenvalues `a_p` at the primes up to 20000 (Sage's modular symbols) and the
+zeros up to height 32 (PARI's `lfunzeros` on the coefficients `a_n`, `n ≤ 6000`).
+
+### 3. Zeros to primes
+
+`scratch_lmfdb/dirichlet_model.py`, part 2. Both sides are smoothed by a Gaussian of width `δ` in `t = log x`. On the
+zero side each term `e^(ρt)` becomes `e^(ρt + ρ²δ²/2)`, so the zero at height `γ` is weighted by `exp(−γ²δ²/2)`; at
+`δ = 0.06` the last zero kept (height 62) has weight `9.9·10⁻⁴`, which is why a list cut at 62 is enough. On the
+prime side the count is `Σ Λ(n) χ(n) Φ((t − log n)/δ)` with `Φ` the normal distribution function, from a sieve.
+
+The constant is not fitted. For a primitive character of either parity the functional equation gives
+`b(χ) = −log(q/2π) + γ_E − (L'/L)(1, χ̄)`, and `L(s, χ) = q^(−s) Σ_a χ(a) ζ(s, a/q)` gives
+`L(1, χ) = −(1/q) Σ χ(a) ψ(a/q)` and `L'(1, χ) = −log q · L(1, χ) − (1/q) Σ χ(a) γ₁(a/q)`, with `ψ` the digamma
+function and `γ₁(a)` the first generalised Stieltjes constant (Euler–Maclaurin). Controls: `γ₁(1)` is the Stieltjes
+constant; `L(1, χ)` against the class number formula for the six real characters (`π/(3√3)`, `π/4`, `2 log φ/√5`,
+`π/√7`, `π/(2√2)`, `log(1 + √2)/√2`); `(L'/L)(1, χ₄) = γ + 2 log 2 + 3 log π − 4 log Γ(¼)`; and for the eight odd
+characters `b(χ) = (L'/L)(0, χ)` against Lerch's closed form with `log Γ`. One of those values is a theorem of this
+folder: `L(1, χ₅) = 2 log φ/√5` is amplitude times gap of the golden tree kernel
+(`GoldenTree.golden_residue_eq_LFunction`).
+
+Result, for `x` from 3 to 2981 (`t` from 1.1 to 8, step 0.02), `δ = 0.06`: the rms of (sieve − zero side)/`√x` is
+between 1.3e-05 and 3.0e-05 for the thirteen, where what is left of the sieve side after the vacuum is taken
+out has rms 0.27 to 0.58 in the same units.
+
+| `χ` | LMFDB label | parity | zeros below 62 | `L(1, χ)` | `b(χ)` | zeros → primes: rms difference/`√x` | primes → zeros: zeros below 44 found | largest \|peak − zero\| | mismatch at `ε = 0.01` over that at 0 |
+|---|---|---|---|---|---|---|---|---|---|
+| `1.1` | `1-1-1.1-r0-0-0` | even | 14 | pole | 1.837877 | 1.26e-05 | 8 of 8 | 0.0028 | 9.5 |
+| `3.2` | `1-3-3.2-r1-0-0` | odd | 23 | 0.604600 | 0.948199 | 2.96e-05 | 14 of 14 | 0.0068 | 10.8 |
+| `4.3` | `1-2e2-4.3-r1-0-0` | odd | 26 | 0.785398 | 0.783189 | 2.89e-05 | 16 of 16 | 0.0066 | 14.7 |
+| `5.2` | `1-5-5.2-r1-0-0` | odd | 29 | 0.864806 + 0.204153i | 0.647790 − 0.088336i | 2.17e-05 | 18 of 18 | 0.0166 | 22.9 |
+| `5.3` | `1-5-5.3-r1-0-0` | odd | 29 | 0.864806 − 0.204153i | 0.647790 + 0.088336i | 2.17e-05 | 18 of 18 | 0.0101 | 22.9 |
+| `5.4` | `1-5-5.4-r0-0-0` | even | 28 | 0.430409 | -0.022025 | 2.97e-05 | 17 of 17 | 0.0092 | 13.2 |
+| `7.2` | `1-7-7.2-r0-0-0` | even | 31 | 0.537747 − 0.105298i | -0.220788 + 0.072253i | 2.50e-05 | 20 of 20 | 0.0182 | 22.2 |
+| `7.3` | `1-7-7.3-r1-0-0` | odd | 32 | 0.804206 + 0.398667i | 0.411782 − 0.244435i | 2.46e-05 | 20 of 20 | 0.0068 | 32.1 |
+| `7.4` | `1-7-7.4-r0-0-0` | even | 32 | 0.537747 + 0.105298i | -0.220788 − 0.072253i | 2.50e-05 | 20 of 20 | 0.0140 | 22.2 |
+| `7.5` | `1-7-7.5-r1-0-0` | odd | 32 | 0.804206 − 0.398667i | 0.411782 + 0.244435i | 2.46e-05 | 20 of 20 | 0.0170 | 32.1 |
+| `7.6` | `1-7-7.6-r1-0-0` | odd | 32 | 1.187410 | 0.453547 | 2.72e-05 | 21 of 21 | 0.0121 | 22.9 |
+| `8.3` | `1-2e3-8.3-r1-0-0` | odd | 34 | 1.110721 | 0.356363 | 1.85e-05 | 22 of 22 | 0.0118 | 34.3 |
+| `8.5` | `1-2e3-8.5-r0-0-0` | even | 33 | 0.623225 | -0.296464 | 2.25e-05 | 21 of 21 | 0.0144 | 25.1 |
+
+### 4. Primes to zeros
+
+`dirichlet_model.py`, part 3. From the sieve alone,
+`S(u) = Σ_{n ≤ X} Λ(n) χ(n) n^(−½ − iu) (1 − log n/log X)`. Weil's explicit formula with this window gives
+
+    −Re S(u) = Σ_γ K_T(u − γ) − ½ log(q/π) − ½ Re ψ(¼ + 𝔞/2 + iu/2) − [for ζ: the pole at 1 and its mirror at 0],
+
+with `T = log X` and `K_T(w) = (1 − cos wT)/(w²T)` the Fejér kernel: nonnegative, of height `T/2` at `w = 0`, of
+width `2π/T`. So the prime sum has a peak of height `(log X)/2` at every zero and a smooth term from the Γ-factor.
+For `ζ` the two extra terms are the poles of the completed zeta function at `s = 1` and at `s = 0`: the growing one
+is the vacuum, of size about `4√X/log X` at `u = 0` against `(log X)/2` for a zero.
+
+Result at `X = 20000` (`T = 9.903`, resolution `0.634`), `u` from 0.5 to 45: the rms of (sieve − formula) is
+0.0043 to 0.0057 on a signal of rms 1.5 to 2.1; each of the 235 zeros below height 44
+has a peak within 0.018 of it. The zeros are not used to draw the sieve's curve.
+
+### 5. The zeros moved off the line
+
+`dirichlet_model.py`, part 4: a model, not data. Each listed zero `½ + iγ` is replaced by the mirror pair
+`(½ + ε) + iγ` and `(½ − ε) + iγ`, each with weight one half, which keeps the count and the symmetry of the
+functional equation; `ε = 0` is LMFDB's list. The mismatch with the sieve is smallest at `ε = 0` for all thirteen and
+grows as `ε²` (the pair contributes `cosh(εt) − 1`): for `χ = 4.3` it is 2.89e-05 at 0, 4.25e-04 at 0.01,
+3.83e-03 at 0.03, 1.97e-01 at 0.2; at `ε = 0.01` it is 9.5 to 34.3 times its value at 0.
+What this shows: the primes below 3000, at the resolution of the smoothing, place these zeros on the line. It is not
+a test above height 62 or at a finer resolution, and no test of this kind is a proof.
+
+### 6. The pair, in Lean: `YMGap/ZeroPair.lean`
+
+The functional equation pairs a zero `β + iγ` with its mirror `1 − β + iγ`; in the sum over zeros the two grow like
+`x^β` and `x^(1−β)`, two eigenvalues to the power `t = log x` with product `x`. `YMGap/SurfaceGravity.lean` has the
+velocity of a pair of eigenvalues, `velocity x y = (x − y)/(x + y)`. `ZeroPair.lean` (34 theorems, no `sorry`)
+states the model's pair on it, as real numbers.
+
+**The pair.** For `x > 0`:
+
+* `velocity_mirror`: `velocity (x^β) (x^(1−β)) = tanh((β − ½) log x)`. It is `SurfaceGravity.velocity_param` at
+  `g = √x`, `τ = (β − ½) log x`. `mirror_mul`: the product is `x`.
+* `velocity_mirror_eq_zero_iff`: for `x ≠ 1` it is zero exactly at `β = ½`: on the line the pair is the extremal hole
+  (`SurfaceGravity.velocity_eq_zero_iff`). `velocity_mirror_pos_iff`: for `x > 1`, positive exactly for `β > ½`.
+* `velocity_pole`: the pole pair `x`, `1` has `tanh(½ log x)`. `velocity_pole_eq_fold`, `tanh_half_log_eq_fold`: at
+  `x = q` it is the velocity of the fold rung at `q` (horizons `q/2` and `½`, `SurfaceGravity.fold_velocity_q`),
+  `(q − 1)/(q + 1)`: the vacuum of the walk at `q` is the pole pair at the time `log q`. At `q = 167` it is `166/168`.
+  `velocity_pole_pow`: at `x^k` the rapidity is `k` times that at `x` (the prime power `p^k` is at `k log p`).
+* `velocity_vacuum_state`: the vacuum against a state, `velocity x (x^β) = tanh((1 − β) log x / 2)`: in the time `t`
+  the mass of a state at `β` is `1 − β`, one half on the line.
+* `abs_velocity_mirror_lt_pole`: for `x > 1`, `|velocity (x^β) (x^(1−β))| < velocity x 1` exactly when `0 < β < 1`.
+  Inside the strip, and only there, a mirror pair is slower than the pole pair. The proof is algebra: with `X = x^β`,
+  `Y = x^(1−β)`, `XY = x`, the inequality `(X − Y)/(X + Y) < (XY − 1)/(XY + 1)` is `1 < Y`.
+
+**The pair of an eigenvalue.** `pairSum q β = q^β + q^(1−β)` is the eigenvalue `λ` of a half-step of norm `q` whose
+local factor `1 − λ q^(−s) + q^(1−2s)` is `(1 − q^(β−s))(1 − q^(1−β−s))`, with zeros at `Re s = β` and `1 − β`.
+
+* `pairSum_one`: at `β = 1` it is `q + 1`, the vacuum. `pairSum_half`: on the line it is `2√q`.
+* `pairSum_sq`: `(q^β + q^(1−β))² = 4q + (q^β − q^(1−β))²`. **`pairSum_sq_le_iff`**: for `q ≠ 1`,
+  `(q^β + q^(1−β))² ≤ 4q` exactly when `β = ½`. A real pair meets the bound of Ramanujan only on the line.
+* `velocitySq_pairSum`: the squared velocity of the Hecke pencil at a real pair is `tanh²((β − ½) log q)`.
+  `velocitySq_vacuum_eq_pole`: at the vacuum it is the square of the pole pair's velocity.
+* `exists_pairSum`: every `λ ≥ 2√q` is the sum of a real pair. The exponent is explicit:
+  `β = log r / log q` with `r = (λ + √(λ² − 4q))/2`.
+
+**A family on the line.** For a family of lattice classes with half-steps of norm `q` (`HalfStepFamily`), `OnLine`:
+an observable off the constants whose half-step sum has the square norm of a real pair,
+`Σ mᵢ (Σⱼ countᵢⱼ uⱼ)² = (q^β + q^(1−β))² Σ mᵢ uᵢ²`, is zero or has `β = ½`.
+
+* **`HalfStepFamily.ramanujan_iff_onLine`**: for `q > 1` the bound of Ramanujan is the statement that the family is
+  on the line. From the bound: the ratio of the two square norms is at most `4q`, so `pairSum_sq_le_iff` gives
+  `β = ½`. To the bound: if it failed for an observable the ratio would exceed `4q`, `exists_pairSum` would give a
+  real pair with that sum, and `OnLine` would put it on the line, where the sum is `2√q`. No spectral theorem is
+  used; the statement is on the square norm of each observable.
+* `HalfStepFamily.vacuum_pair`: the constants are the pair at `β = 1` (Ward). `HalfStepFamily.eigen_half`: on the
+  line, an eigen-observable off the constants whose eigenvalue is a real pair has `β = ½`.
+  `HalfStepFamily.eigen_velocitySq_nonpos`: with the bound, every eigen-observable off the constants has squared
+  velocity at most zero (`SurfaceGravity.velocitySq_nonpos_iff_ramanujan`): a rotation. An eigenvalue strictly
+  inside the bound has a complex pair, and for it this is the whole statement.
+* At level 167, no hypothesis: `level167_two_onLine`, `level167_three_onLine`, `level167_onLine_5_to_43`,
+  `level167_onLine_47_to_97` (from the certificates of `LatticeClasses.lean`, `Ramanujan167a/b.lean`).
+
+**To the terminal.** `ClassTimeInputOnLine`, `ClassBlockInputOnLine`: the inputs of the class doors of
+`ClassClock.lean` with the bound and `κ < 1` replaced by `q > 1` and `OnLine` (`kappa_lt_one_of_one_lt`). Doors:
+**`jointExistenceWithGap_of_classTime_onLine`** (with `ProjectedInputRef`, `ConditionalInput`),
+**`jointExistenceWithGap_of_classBlock_onLine`**. They are the class doors with their hypothesis written in the
+model's variable. The class model of the Wilson theory that they ask for is open, as before.
+
+**Not in that file.** No `L`-function and no zero of one; the pairs are the real numbers `x^β`, `x^(1−β)`. That the
+zeros of a Dirichlet `L`-function are on the line is not stated or used. Not a proof of `WordLossContraction`.
+
+### 7. One degree up, level by level
+
+`scratch_lmfdb/newform_levels.sage`, `newform_levels_model.py`. The `L`-functions of the newforms of weight 2 and
+prime level `N` are the eigen-observables off the constants of the walk on the lattice classes of level `N`
+(`LatticeClasses.lean`, `Level23.lean`, `Level167Curves.lean`), and the sign of each is its eigenvalue `a_N`, the
+flip of the classes. Each prime carries a pair: `a_p = 2√p cos θ_p`; in the normalisation with the line at
+`Re s = ½` the local factor is `(1 − e^(iθ) p^(−s))(1 − e^(−iθ) p^(−s))`, the prime power `p^k` counts with
+`2 cos(kθ_p) log p`, and the bound of Ramanujan is that the angle is real. At the level itself the local factor has
+one root, `sign/√N`. Weil's formula has the Γ-term `½ log N − log 2π + Re ψ(1 + iu)`.
+
+Controls on the Sage run: the characteristic polynomial of `a_p` on each orbit against LMFDB's at the 25 primes
+below 100, exactly (100 of 100); the 168 zeros LMFDB lists
+against PARI's, largest difference 5e-11; the functional equation of each of the seventeen to
+67 bits or better; classes (Sage's `BrandtModule(N).dimension()`) = `L`-functions + 1 at every level.
+
+| level | classes | `L`-functions | signs | lowest zero | zeros below 32, each (centre included) | `(T/π) log(√N·T/2πe)` | local pairs, all inside the bound | nearest to the bound | prime sum: rms difference |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 2 | 1 | +1 (1) | 6.3626 | 19 | 18.6 | 2261 | 0.994020 | 0.0190 |
+| 13 | 1 | 0 | | | | 19.5 | | | |
+| 23 | 3 | 2 | +1 (2) | 3.6752 | 23 | 22.4 | 4522 | 0.997475 | 0.0194 |
+| 167 | 15 | 14 | −1 (2), +1 (12) | 0.7757 | 32 to 33 | 32.5 | 31654 | 0.998429 | 0.0208 to 0.0214 |
+
+* **What changes from level to level.** Classes = `L`-functions + 1: the constants, and the eigen-observables off
+  them. The zeros get denser, as the formula says, and the lowest one comes down: 6.363 at 11,
+  3.675 at 23, 0.776 at 167, where the two of sign −1 also have a zero at the
+  centre. At 13 there is one class: no observable off the constants, no eigenvalue, no zero, no `L`-function. The
+  walk is the vacuum alone, `p + 1` at every prime.
+* **What does not change.** The bound. All 38437 values of `a_p/(2√p)` (seventeen `L`-functions,
+  the good primes up to 20000) are inside it; the nearest is 0.998429 of it, at
+  `p = 1373` (`2-167-1.1-c1-0-2`). The vacuum's `(p + 1)/(2√p)` is outside it at
+  every prime: 1.06 at 2, 4.98 at 97, 70.7 at 19997. The second and fourth moments of `a_p/√p` are
+  0.958 to 1.009 and 1.914 to
+  2.048 (the law of Sato and Tate has 1 and 2).
+* **The prime sum.** At `X = 20000`, compared for `u ≤ 26`: rms difference 0.019 to
+  0.021 on a signal of 1.6 to
+  2.1, for each of the seventeen.
+* **The artefact.** 361 of the 371 zeros below height 25 have a peak
+  within half the resolution. Each of the other 10, all at level 167,
+  has another zero within 0.547, closer than the resolution
+  0.634: two zeros under one peak. It is the resolution, not a missing zero; the curve
+  itself agrees to one percent.
+* **In Lean.** The bound is a theorem at 11 for the norms 2 and 3 (`level11_two_ramanujan`,
+  `level11_three_ramanujan`), at 23 for the norm 2 (`Level23.level23_two_ramanujan`), at 167 for the primes below
+  100; with one class it is empty (`oneClass_ramanujan`). The eigenvalues above 100, the zeros, and that the level
+  13 has one class are computed, not Lean statements.
+
+The same `L`-functions at 167, built from the walk's own tables at the primes up to 131, are the other run of
+`scratch_lmfdb/` (`model.sage`, `model_receipt.txt`; section "The class walk at 167 as a model of the Hecke
+L-functions" above).
+
+### 8. Balance and mass
+
+Tom: "when you break symetry you break color balance and you get mass.. that's it". On the walk of the classes this
+is one inequality, and it is in the Lean.
+
+* **Balance.** An observable of the classes is balanced when its value on each class is the mean over the `q + 1`
+  half-step neighbours of the class. The loss is the imbalance:
+  `(q + 1) · loss u = Σ mᵢ uᵢ ((q + 1) uᵢ − Σⱼ countᵢⱼ uⱼ)` (`HalfStepFamily.loss_mul`). At the norm 2 a class has
+  three half-steps, the thesis's `n_c = 3`: the balance is over three.
+* **The symmetric observable is the balanced one.** The constants are balanced (Ward: every lattice has `q + 1`
+  half-step sublattices; `HalfStepFamily.vacuum_pair`), and nothing else is (`Walk.var_eq_zero_of_loss_eq_zero`).
+* **Breaking it costs.** For an observable off the constants, `(√q − 1)²/(q + 1) · var u ≤ loss u`
+  (`HalfStepFamily.phase_stiffness`, with the bound of Ramanujan; `level167_two_phase_stiffness`,
+  `level167_three_phase_stiffness` with no hypothesis), and one averaged half-step contracts its square norm by
+  `4q/(q + 1)²` (`HalfStepFamily.contracts`). For an eigen-observable the cost is `(q + 1) − a_q ≥ (√q − 1)²`.
+
+Level to level, the number of ways to break the balance is the number of `L`-functions: none at 13, one at 11, two at
+23, fourteen at 167. What each pays (page, "Balance and mass"): at the norm 2 the floor is `(√2 − 1)² = 0.1716`, and
+the least paid is 5.0000 at level 11, 2.3820 at 23 and 0.3607 at 167 (the adjacency gap of
+`B₂(167)`, as in `model_receipt.txt`). Over the norms below 100 the nearest to the floor is 1.054 of it at 11
+(`q = 89`), 1.025 at 23 (`q = 97`), 1.013 at 167 (`q = 97`). More ways to break the
+balance come closer to the floor; none reaches it.
+
+### 9. The Higgs reading, and what was withdrawn
+
+Tom: "the torus creates the higgs field around it". The field is the holonomy round a cycle of the torus: the order
+parameter of the centre symmetry. Its characters are the flux sectors of the lab and, in the arithmetic model, the
+Dirichlet characters. The thesis has it as the condensate (Ch 10 §10.2.1: the Laplacian `L = 3I − B₂(167)`, its
+kernel the all-ones mode, "Matter excitations live above the gap"; Ch 5 §5.5.5: the holonomy model; Ch 4: the Higgs
+as the radial mode of the closure Landau functional, the photon the flat direction round the brim; all tagged
+identification there). `YMGap/PolyakovClasses.lean` states the coupling of the phases of the holonomies on the
+classes and proves that its excess over the common phase is the walk's loss up to a quartic remainder
+(`Walk.phaseExcess_le_loss`, `loss_le_phaseExcess_add`), so the stiffness of the phases is the inequality of
+section 8.
+
+**Withdrawn.** An earlier answer in this thread read the result as two sides of one operator exchanged by an
+inversion ("the inverse of the Higgs field": the vacuum on the radial axis of the circle `|α| = √q`, the other modes
+on the circle), and flagged a tension about which side holds the vacuum. Tom: "yeah no when you break symetry you
+break color balance and you get mass.. that's it". The two-sided table is not kept. Both of its columns are the one
+inequality above: read with the holonomy as the field it is the stiffness of the phases, read with the half-step as
+the time step it is the gap.
+
+### 10. The graviton's sector
+
+The thesis, in its words with the LaTeX rendered (both passages tagged identification or proposed there):
+
+* Ch 11 §11.6.3: "the graviton is not a fundamental quantum but the lattice elasticity itself".
+* Ch 11 §11.6.8f: the characteristic polynomial of `B₂(167)` factors as `(T − 3)(T² + T − 1) Q_b(T)`;
+  "Eisenstein (λ = 3, photon) + orbit-a ({1/φ, −φ})" is "1 + 2 = 3 **propagating** — the graviton's escape sector",
+  and "orbit-b (Q_b, 12 wild eigenvalues)" is "12 **trapped** matter".
+
+On LMFDB's data:
+
+* Orbit a is the two `L`-functions `2-167-1.1-c1-0-10` (`a₂ = -1.618034`) and `2-167-1.1-c1-0-13`
+  (`a₂ = 0.618034`), the two real places of the newform `167.2.a.a` over `ℚ(√5)`. Of the seventeen
+  `L`-functions at the levels 11, 23, 167 they are the only two of sign −1 and the only two with a zero at the centre
+  (order of vanishing 1 each). Their next zeros are at 2.6875 and 3.2904.
+* Orbit b is the other twelve at 167: sign +1, no zero at the centre, lowest zeros from
+  0.7757 to 2.9278.
+
+So the thesis's propagating sector is, in the model, the pole pair together with the two `L`-functions that have a
+zero at height 0: on the line, and turning at the rate 0. Its trapped sector is the twelve whose zeros are all at
+positive height.
+
+In Lean, on the tables: the flip exchanges two pairs of classes and fixes the other eleven (`Flip167.flip167_pairs`,
+`flip167_fixed`); it is Frobenius `j ↦ j^167` and fixes a class exactly when its curve is defined over `𝔽₁₆₇`
+(`Level167.flip167_is_frobenius`, `flip167_fixed_iff`); the observables odd under it are a plane kept by the
+half-steps (`Flip167.flipOdd_fixed`, `flipOdd_step_two`), and on it `B₂² + B₂ = 1` (`Flip167.golden_two`). In the
+words of section 8: the plane breaks the balance only between the two pairs of conjugate curves.
+
+Level to level: at 23 Frobenius fixes every class (`Level23.ssJ23_frobenius`), at 11 and 13 every sign LMFDB lists is
++1 (13 has none), and no `L`-function vanishes at the centre. At 23 the golden pair is the whole part off the
+constants (`a₂ = −φ, 1/φ`, lowest zeros 3.6752 and
+4.8765); at 167 it is the flip-odd plane, and its zero is at the centre. 23 is a Monster prime and
+167 is not (`Level23.lean`, header); 11 and 13 are on Ogg's list too, which is not a statement of this folder.
+
+Where each part comes from: that the odd plane is the newform `167.2.a.a`, that the flip's sign is the sign of the
+functional equation, and the zero at the centre are LMFDB's and the runs' (`Flip167.lean`, "What is not here"). No
+graviton is defined in the Lean.
+
+### 11. Spin 2
+
+Tom: "but lets say this is corect what spin 2".
+
+**What the thesis has.** Gravity is gauge squared, twice (Ch 11 §11.6.8f): in the coupling as the doubling of the
+golden depth (`107 → 214`), and in the vertices as the kinematic square of the gauge vertex (the double copy). And
+"the square is a norm, and the object is single": the golden sector is one object, one eigenspace with
+`T² + T − 1`, one newform over `ℚ(√5)`, one abelian surface `A_f` with `A_f(ℚ) = ℤ[φ]P`, and "two" is the degree of
+the field. The thesis also says what it does not have: "the graviton's tensor representation is not obtained by
+assigning a remaining integer 2 to a grade-one or pseudoscalar subspace" (Ch 11 §11.6.3c), and the Lorentz-covariant
+amplitude is its open problem.
+
+**What the model gives, if the identification is right.** In the model the spin-2 object is the square of the pair.
+
+* Each prime's pair is a rotation by `θ_p`: `(e^(iθ), e^(−iθ))`. It turns once each way. The eigen-observables are
+  forms of weight 2, the 1-forms of the curve, of Hodge type `(1,0)` and `(0,1)`.
+* The square of the pair is `(e^(2iθ), 1, 1, e^(−2iθ))`: two that turn twice and two that do not turn. In Hodge
+  type, `(2,0)`, `(1,1)`, `(1,1)`, `(0,2)`; in weight, `2 + 2 = 4`, a quadratic differential, which is the object
+  that deforms a metric. That is the count of the double copy, `(±1) + (±1) = ±2, 0, 0`: the graviton and two
+  scalars.
+* In the walk, the square of the step is the half-step of norm `p²`: the classical relation `a_(p²) = a_p² − p`
+  is `e^(2iθ) + 1 + e^(−2iθ)` in the units of `p`. For the vacuum's pair, which is a boost and not a rotation, the
+  same doubling is in the Lean: two steps have rapidity `2τ` (`SurfaceGravity.velocity_sq`), and it is the doubling
+  of the trace route (`double_ratio_velocity`, `defect_double`). For a rotation the Lean has no doubling statement.
+* On the golden plane the square is the norm from `ℚ(√5)` to `ℚ`, the thesis's "one object". The `L`-function of
+  that one object, the abelian surface `A_f`, is the product of the two golden `L`-functions (classical). By LMFDB
+  each of the two has a simple zero at the centre, so the product vanishes there to order `2 = 1 + 1`, the rank of
+  the thesis's `A_f(ℚ) = ℤ[φ]P`. This 2 is the degree of the field, as the thesis says. It is not the helicity; the
+  helicity 2 is the doubled angle of the bullet above.
+
+**Built and tested** (`scratch_lmfdb/golden_square.sage`, `golden_square_model.py`; Tom, to "Build the square of
+the golden pair as its own L-function and test it?": "Yes, build it"). LMFDB lists neither square at 23 or 167
+(queried: degree 3 and 4 at the conductors 121, 529, 27889). It does list the golden product itself at 167, of
+motivic weight 1, `4-167e2-1.1-c1e2-0-0`, with order of vanishing 2: the `2 = 1 + 1` of the last bullet, from LMFDB's
+own row. So the squares are built here from the eigenvalues `a_p` and tested with PARI. Two kinds:
+
+* the **symmetric square** of one place: at a good prime `(1 − α²T)(1 − pT)(1 − β²T)` with `α + β = a_p`, `αβ = p`;
+  at the level `1 − T`; degree 3;
+* the **product of the two places** of the golden newform: at a good prime
+  `1 − abT + (pa² + pb² − 2p²)T² − p²abT³ + p⁴T⁴` with `a`, `b` the two values of `a_p`; at the level
+  `(1 − εNT)(1 − εT)`, `ε = a_N(f) a_N(f^σ)`; degree 4. It is the one rational object: the 2-forms of the abelian
+  surface `A_f` that are not algebraic classes, whose holomorphic one is the product of the two 1-forms.
+
+Both in the normalisation with the centre at `s = 3/2`, conductor `N²`, sign +1, and the Γ-factor of the doubled Hodge
+type: `Γ_ℝ(s) Γ_ℂ(s)` for the symmetric square, `Γ_ℂ(s − 1) Γ_ℂ(s)` for the product.
+
+| the square | degree | Hodge type | conductor | functional equation, bits | one datum wrong (sign −1; conductor `N`; a wrong Γ-factor), bits | value at the centre | lowest zero | zeros below 20 (formula) | prime sum: rms difference |
+|---|---|---|---|---|---|---|---|---|---|
+| Sym2 of 11.2.a.a | 3 | (2,0), (1,1), (0,2) | 11² | -51 | 0, -1, -4 | 0.893396 | 3.899281 | 17 (16.8) | 0.0320 |
+| Sym2 of 23 golden, `a₂` = −φ | 3 | (2,0), (1,1), (0,2) | 23² | -49 | 0, -2, -5 | 1.669139 | 2.202215 | 22 (21.5) | 0.0330 |
+| Sym2 of 23 golden, `a₂` = 1/φ | 3 | (2,0), (1,1), (0,2) | 23² | -49 | 1, -2, -5 | 1.140561 | 1.831210 | 22 (21.5) | 0.0333 |
+| product of the two places at 23 | 4 | (2,0), (1,1), (1,1), (0,2) | 23² | -59 | 1, -1, -2 | 0.173019 | 3.620613 | 22 (22.0) | 0.0461 |
+| Sym2 of 167 golden, `a₂` = −φ | 3 | (2,0), (1,1), (0,2) | 167² | -50 | 0, -4, -4 | 1.627218 | 0.642107 | 35 (34.1) | 0.0368 |
+| Sym2 of 167 golden, `a₂` = 1/φ | 3 | (2,0), (1,1), (0,2) | 167² | -47 | 0, -4, -4 | 0.789653 | 0.465697 | 35 (34.1) | 0.0370 |
+| product of the two places at 167 | 4 | (2,0), (1,1), (1,1), (0,2) | 167² | -61 | 1, -2, -4 | 0.871298 | 1.390787 | 35 (34.6) | 0.0495 |
+
+The bits are PARI's `lfuncheckfeq`: about −50 is agreement at the working precision, about 0 is failure. The wrong
+Γ-factor is `(0,1,1)` for a symmetric square and, for a product, that of two 1-forms, `Γ_ℂ(s)²`.
+
+* **The functional equation.** Every square passes with its own data (-47 to -61 bits) and fails with
+  one datum wrong (1 to -5 bits).
+* **The control.** At level 11 the symmetric square built from `a_p` has the same 17 zeros below
+  height 20 as PARI's own `lfunsympow` of the curve 11a1: largest difference 0e+00.
+* **The primes.** With the square's own coefficients, `(2 cos 2kθ + 1) log p` and `4 cos kθ cos kθ′ log p`, the prime
+  sum on the critical line agrees with the Fejér kernel at the square's zeros less the term of its Γ-factor: rms
+  difference 0.032 to 0.049 on a signal of 1.5 to 2.0 (`X = 20000`, `u` from 0.25 to 14; the zeros are
+  known to 20). The number of zeros below 20 is within 2 of
+  `(T/2π) log(N² (T/2πe)^d)` for each. 6 of 6 controls.
+
+**What it says.**
+
+1. *The square is an `L`-function of its own, with the Γ-factor of the doubled Hodge type.* That of two 1-forms
+   fails. The part that turns twice has `Γ_ℂ(s + 1)` (in the normalisation with the line at `½`) where the pair has
+   `Γ_ℂ(s + ½)`: the shift is half the number of turns.
+2. *The zero at the centre does not pass to the square.* At 167 the two of the pair have the sign −1 and a zero at
+   the centre. Their product has the sign +1 and the value 0.8713 there, with its lowest zero at
+   1.3908; the two symmetric squares have the values 1.6272 and
+   0.7897 and lowest zeros 0.6421 and 0.4657. So in the model
+   the mark of the thesis's escape sector, a state at height 0, belongs to the pair and not to its square. The run
+   does not choose between the readings; it shows that the zero at the centre and the doubled turning are properties
+   of two different objects.
+3. *The square of a pair with itself contains the vacuum.* `(2 cos kθ)² = (2 cos 2kθ + 1) + 1`: the square of one
+   place with itself is its symmetric square and the vacuum's own term, the pole. Of the two parts of the square that
+   do not turn, one is the balanced observable. (Rankin: the residue of that pole is the Petersson norm of the form;
+   classical, cited by name, not checked here.) The product of the two different places has no such term.
+4. *Level to level.* The squares come down with the level as the pairs do: the product's lowest zero is
+   3.6206 at 23 and 1.3908 at 167; the symmetric squares' are
+   2.2022, 1.8312 at 23 and 0.6421, 0.4657
+   at 167.
+
+**Still not done.** The count of turns is a count: no representation of the rotation group of space-time is
+constructed, and nothing in the Lean is about the square or about spin. The squares of the twelve of orbit b, and
+higher symmetric powers, were not built.
+
+### 12. In and out of phase: the circle, the walk, the flip and its heat, the temperature
+
+Tom, in order: "so basically if you can't stay wihtin the ramajan cricle 2sqrt you break symetry"; "and its in phase
+with the lattice"; "so if you're out you take a walk until you find phase closure"; "or for ym there is a gap and you
+just flips the little blackholes and disapte heat"; "which should be releated to the tempature as well"; to "Put the
+heat-per-flip identity into Lean and write this chain down?": "Yes, do it". The Lean is part 5 of
+`YMGap/ZeroPair.lean`.
+
+**The circle is the line between a rotation and a boost.** Inside the bound, `λ² ≤ 4q`, the pair of an eigenvalue is
+its own mirror: it turns, and no direction is chosen (`SurfaceGravity.velocitySq_nonpos_iff_ramanujan`). Outside it
+the pair is two real values `q^β`, `q^(1−β)` that the flip exchanges: a direction is chosen
+(`pairSum_sq_le_iff`, `velocity_mirror_eq_zero_iff`). The only observable outside is the constants,
+`q + 1 = q¹ + q⁰` (`HalfStepFamily.vacuum_pair`). Every observable that breaks the colour balance is inside, at all
+38437 computed pairs, and pays at least `(√q − 1)²` (section 8). So the sentence is a conditional: if
+an observable off the constants could not stay inside the circle it would fall as the vacuum does, a second vacuum,
+and as its eigenvalue approached `q + 1` the gap would close. The bound of Ramanujan is the statement that this does
+not happen (`HalfStepFamily.ramanujan_iff_onLine`). The two last steps (a second vacuum is a broken symmetry; the gap
+closes) are a reading, not Lean statements. On the exact `ℤ₂` tori a mode does come out: past the critical coupling
+the state with one flux line rises to the vacuum (the fraction of its free rapidity left is 0.001 to 0.024 at
+`β = 1.0`, `scratch_rapidity/`).
+
+**In phase with the lattice.** Inside the circle an observable has an angle `θ_q` to the lattice at every half-step,
+`a_q = 2√q cos θ_q`; at the edge the angle is zero; outside there is no angle and what was an angle is a rate of
+growth. The constants are in phase: every class is the mean of its `q + 1` neighbours, and the `q + 1` add to `q + 1`.
+Out of phase they add to at most `2√q`. So `q + 1` against `2√q` is addition in phase against addition out of phase,
+and the bound says that nothing off the constants is ever in phase with the lattice. Over the computed pairs the
+nearest any comes is 0.998429 of the bound, an angle of 3.21°, at `p = 1373` on level 167; the density of
+the angles vanishes at 0 and `π` like `sin² θ`. In Lean the in-phase observable is the common phase of
+`PolyakovClasses.lean`: the coupling of the phases is lowest there (`Walk.phaseEnergy_ge`, `phaseEnergy_const`) and it
+is the only flat direction (`Walk.var_eq_zero_of_loss_eq_zero`). That `2√q` is the value for neighbours whose phases
+do not line up is the classical fact about the tree (Kesten); here it enters as the bound.
+
+**The walk and phase closure.** Two different things are true.
+
+* *The walk removes what is out of phase.* Each averaged half-step keeps at most `4q/(q + 1)²` of the square norm of
+  an observable off the constants (`HalfStepFamily.contracts`), `k` of them at most that to the power `k`
+  (`HalfStepFamily.sqLoss_iterate_le`; on the flip-odd plane at 167, `Level167.level167_two_flipOdd_iterate`). The
+  observable walks toward the common phase at the rate of the gap. It comes as near as one likes and does not arrive.
+* *The angle itself closes only at a rational part of a turn.* `newform_levels_model.py`, part 4: of the
+  38437 computed pairs, 32 close. At level 11, 23 primes with `a_p = 0`, a quarter
+  turn that closes in four windings (19, 29, 199, 569, 809, 1289, 1439, 2539, …), and `p = 2`, where `a_p² = 2p`,
+  an eighth. At 23 the golden pair at `p` = 43, 109, 1033. At
+  167 the golden pair at `p = 11`, and none of the twelve of orbit b at any computed prime. (A rational integer, or
+  both conjugates of an element of `ℚ(√5)`, that is zero to the six places of the file is zero.) Everywhere else the
+  angle never returns. The thesis: "Light is what closes; mass is what doesn't" (Ch 4 §4.3.4).
+
+**The flip and its heat.** Tom: "for ym there is a gap and you just flips the little blackholes and disapte heat".
+A step is a flip (`LetterFlip.letter_eq_flip`, row M1 of the plan). For the hole of the half-step of norm `q`,
+horizons `q/2` and `½`:
+
+| `q` | kept, at most: `4q/(q + 1)²` | given up, at least: `((q − 1)/(q + 1))²` | velocity `2κ₊r₊` | `κ₊` | `κ₊/2π` |
+|---|---|---|---|---|---|
+| 2 | 0.888889 | 0.111111 | 0.333333 | 0.166667 | 0.026526 |
+| 3 | 0.750000 | 0.250000 | 0.500000 | 0.166667 | 0.026526 |
+| 5 | 0.555556 | 0.444444 | 0.666667 | 0.133333 | 0.021221 |
+| 7 | 0.437500 | 0.562500 | 0.750000 | 0.107143 | 0.017052 |
+| 97 | 0.040400 | 0.959600 | 0.979592 | 0.010099 | 0.001607 |
+
+* What a flip keeps is the spin squared of the hole, `a²/M²` (`HalfStepFamily.kappa_eq_spin_sq`;
+  `HorizonFlip.heckeFactor_sq` is the same for the Hecke step). What it gives up is the velocity squared:
+  **`HalfStepFamily.one_sub_kappa_eq_velocity_sq`**, `1 − κ = ((q − 1)/(q + 1))²`. The two add to one
+  (`SurfaceGravity.velocity_sq_add_spin_sq`).
+* **`HalfStepFamily.heat_per_flip`**: with the bound of Ramanujan, one averaged half-step of an observable off the
+  constants gives up at least `v²` times its square norm. **`HalfStepFamily.ramanujan_iff_heat`**: the bound of
+  Ramanujan is exactly that statement (`HeatPerFlip`). So the bound has three forms here: the norm of the half-step
+  sum, every real pair on the line (section 6), and the heat of a flip.
+* `level167_two_heat`: at level 167, norm 2, with no hypothesis, every flip off the constants gives up at least one
+  ninth (`level167_two_sqLoss`: the loss contracts by `8/9`). As entropy: it is dissipated at least at the rate of the
+  gap, `(√q − 1)²/(q + 1)` times the variance of `log f` (`HalfStepFamily.dissipation_ge`).
+* Doors: `ClassTimeInputHeat`, `ClassBlockInputHeat`, **`jointExistenceWithGap_of_classTime_heat`**,
+  **`jointExistenceWithGap_of_classBlock_heat`**: the class doors with the bound written as the heat of a flip. 55
+  doors in the graph. The class model of the Wilson theory is open, as before.
+
+**The temperature.** Tom: "which should be releated to the tempature as well". `hawking x y = κ₊/2π`,
+`hawkingIn x y = κ₋/2π`: the Hawking temperatures of the two horizons of the hole of two eigenvalues, defined on a
+pair of positive reals.
+
+* `velocity_eq_hawking`: `velocity = 4π r₊ T`. So the heat of a flip is the temperature squared in units of the
+  horizon: `HalfStepFamily.one_sub_kappa_eq_hawking_sq`, `1 − κ = (4π r₊ T)²`, `r₊ = q/2`.
+* `hawking_eq_zero_iff`, `hawking_pos_iff`: the temperature is zero exactly for the extremal hole (the two eigenvalues
+  coincide, no gap, nothing given up; `LetterFlip.gap_is_extremality`) and positive exactly when they differ.
+* `hawking_ratio`, **`hawking_boltzmann`**: for eigenvalues `a > b > 0` of one step and a period `N`, the ratio of
+  the temperatures of the two horizons is `T₊/T₋ = e^(−N m)`, `m = log(a/b)`: the Boltzmann factor of the gap, with
+  the period as the inverse temperature. `velocity_thermal`: `velocity (a^N) (b^N) = tanh(N m/2)`, the polarisation
+  of two levels with the gap `m` at the inverse temperature `N`.
+* `fold_hawking`, `level167_two_hawking`: for the fold rung `D` the temperature is `(D − 2)/(D(D − 1))/2π`; at
+  level 167, norm 2, it is `1/(12π)`.
+* **The hottest hole.** `fold_kappaOut_q`: `κ₊ = (q − 1)/(q(q + 1))`. **`fold_kappaOut_two_three`**: it is `1/6` at the
+  norm 2 and at the norm 3. **`fold_kappaOut_le`**, `fold_kappaOut_eq_iff`: over all `q > 0` it is at most
+  `(√2 − 1)² = 3 − 2√2`, with equality exactly at `q = 1 + √2`, between the two; the difference is
+  `((√2 − 1)q − 1)²/(q(q + 1))`. That largest value is the floor `(√q − 1)²` of the gap at the norm 2 (section 8:
+  0.1716). An identity between two numbers of this folder, found while the table above was written; what it means is
+  not known.
+
+**What is and is not claimed.** On the walk of the classes all of this is theorem, with the bound of Ramanujan. For
+the Wilson theory, that the loss keeps contracting uniformly in the volume is the open statement
+(`YangMills.wordLossContraction`). No temperature of the Wilson theory is defined. That the hole is a black hole of
+space-time, and its temperature a physical temperature, is a reading.
+
+### 13. What it gives the attack, and what it does not
+
+* **The shape of the open statement, where it is a theorem.** The open statement is a gap uniform in the volume. In
+  this family the number of states grows (2, 3, 15 classes) while the cost of breaking the balance keeps one floor,
+  `(√q − 1)²`, at every level. Here that is the bound of Ramanujan, a theorem at these levels for the norms listed.
+  What moves with the level is on the line only: more zeros, denser, lower. The gap and the lowest zero are
+  different things: the gap is the distance from the vacuum's `β = 1` to the line, the zeros are heights along it.
+* **Four doors in the model's variables** (`ZeroPair.lean`: on the line, and on the heat of a flip): 55 doors in the graph. Their inputs are equivalent to
+  the class doors'; the class model of the Wilson theory (`ClassTimeModel`, `ClassBlockModel`) is the open part.
+* **A place to test.** A statement of the mechanism (rows M1–M6 of the plan) can be put to exact data here before
+  it is attempted in Lean: degree 1 on LMFDB's zeros, degree 2 on the class walk.
+* **M4 in one variable.** "Only the vacuum falls" is: the vacuum is the pair at `β = 1`, every other pair is at
+  `β = ½`. For the half-steps of the classes that is the bound of Ramanujan (`ramanujan_iff_onLine`); for the zeros
+  of an `L`-function it is its Riemann hypothesis, which is not proved here.
+* **A reading of the two holes.** The plan records that the thesis's cell is an extremal hole while in the pair's
+  hole extremal means no gap. In the model both are present: every zero is an extremal pair (velocity 0), and the
+  pair with a gap is the vacuum's. This does not settle the orientation for the Wilson theory.
+* **Not claimed.** That the transfer step of the Wilson theory has the structure of this model. That the holonomy is
+  a Higgs field, that the flip-odd plane is the graviton, or anything about spin, as statements of Lean. Any
+  statement about the zeros of an `L`-function beyond what LMFDB lists and the runs check. A proof of
+  `WordLossContraction`, of a gap, or of anything about the continuum theory.
+
+### 14. Files, and how to run them again
+
+| file | what |
+|---|---|
+| `YMGap/ZeroPair.lean` | sections 6 and 12; registered in `YMGap.lean` and `scripts/graph.py` (blocks) |
+| `scratch_lmfdb/dirichlet_zeros.json` | LMFDB: `ζ` and twelve characters, with the queries |
+| `scratch_lmfdb/dirichlet_model.py`, `dirichlet_model_receipt.txt`, `_out_dirichlet_model.json` | sections 3 to 5; 20 of 20 controls |
+| `scratch_lmfdb/newform_zeros.json` | LMFDB: the seventeen `L`-functions at 11, 23, 167, with the queries |
+| `scratch_lmfdb/newform_levels.sage`, `newform_levels_receipt.txt`, `newform_levels_ap.json` | section 7: eigenvalues and zeros |
+| `scratch_lmfdb/newform_levels_model.py`, `newform_levels_model_receipt.txt`, `_out_newform_levels_model.json` | sections 7 and 12 (the angle that closes; kept and given up); 9 of 9 controls |
+| `scratch_lmfdb/golden_square.sage`, `golden_square_receipt.txt`, `golden_square.json` | section 11: the squares, their functional equations, the centre, the zeros |
+| `scratch_lmfdb/golden_square_model.py`, `golden_square_model_receipt.txt`, `_out_golden_square_model.json` | section 11: the squares against the primes; 6 of 6 controls |
+| `scripts/lfunview.py` → `dag/viewer/lfun.html` | the page: sectors, zeros to primes, primes to zeros, the pair and the line, level to level, balance and mass, spin 2, checked against the runs |
+
+    /usr/bin/python3 scratch_lmfdb/dirichlet_model.py > scratch_lmfdb/dirichlet_model_receipt.txt        # 5 s
+    sage scratch_lmfdb/newform_levels.sage > scratch_lmfdb/newform_levels_receipt.txt                    # 12 s; delete newform_levels.sage.py
+    /usr/bin/python3 scratch_lmfdb/newform_levels_model.py > scratch_lmfdb/newform_levels_model_receipt.txt  # 2 s
+    sage scratch_lmfdb/golden_square.sage > scratch_lmfdb/golden_square_receipt.txt                      # 12 s; delete golden_square.sage.py
+    /usr/bin/python3 scratch_lmfdb/golden_square_model.py > scratch_lmfdb/golden_square_model_receipt.txt
+    /usr/bin/python3 scripts/lfunview.py
+
+Checked 2026-11-17: `ZeroPair.lean` (56 theorems, no `sorry`) compiled alone with `lake env lean -o`, exit 0, no
+errors, no warnings; its 28 `#print axioms` lines give `propext`, `Classical.choice`, `Quot.sound` (among them
+`velocity_mirror`, `abs_velocity_mirror_lt_pole`, `pairSum_sq_le_iff`, `exists_pairSum`,
+`HalfStepFamily.ramanujan_iff_onLine`, `level167_onLine_5_to_43`, `level167_onLine_47_to_97`, `hawking_boltzmann`,
+`velocity_thermal`, `HalfStepFamily.one_sub_kappa_eq_velocity_sq`, `HalfStepFamily.ramanujan_iff_heat`,
+`level167_two_heat`, `fold_kappaOut_le`, `fold_kappaOut_eq_iff` and the four doors). The graph was regenerated with
+it (`python3 scripts/graph.py`): 55 doors, one `sorry`. The page's own arithmetic agrees with the runs on every row
+of its tables (13, 17 and 7), and its script passes `node --check`; it was opened in headless Chrome with no errors.
+No `lake build` was run.
+
+## The first flip with the plaquettes on (2026-11-17)
+
+Tom, 2026-11-17: "okay now atatkc wordlosscontraction"; "Yes, prove it". `YMGap/FirstFlip.lean`, 16 declarations, no
+`sorry`, checked alone with `lake env lean`; the ten theorems below depend on `propext`, `Classical.choice`,
+`Quot.sound` and nothing else.
+
+**What it is about.** One step of their kernel in time is `D · kin · D` (`LetterFlip.heat_eq_evenPart_mul_kin`): the
+kinetic step, with the weight `e^{−sV/2}` of the spatial plaquettes on each side. Divided by its mass at the slice it
+starts from, it is the kinetic law tilted by the potential (`SpatialFirstOrder.tilt`, `weight2_ratio`). For the
+kinetic step alone the Lean already had the floor: every link is forgotten with probability at least `e^{−2β}/linkZ`,
+in every volume (`KineticSlice.kineticContraction`). This file is the same floor with the plaquettes switched on.
+
+**The chain, each line a theorem.**
+
+1. `density_floor`. In the tilted law from any slice `X`, the density in one link, the others held, is at any value
+   at least `c′ = e^{−2β − sΩ/2}` times its value anywhere else. `e^{−2β}` is the temporal plaquette on the link
+   (`exp_le_linkWeight`); `Ω` is the most the potential moves when that link alone moves. In words: given
+   everything else, the link is Haar with probability at least `c′`.
+2. `abs_integral_mul_le_of_floor`, `abs_integral_mul_le_of_link_floor`. Against such a density, a function whose mean
+   over the link is zero, whatever the other links are, has integral at most `(1 − c′) · sup|h|` times the mass.
+3. `abs_tilt_le_of_link_mean_zero`. So `|tilt h (X)| ≤ (1 − e^{−2β − sΩ/2}) · sup|h|`, from every slice `X`. Nothing
+   in it depends on the number of links.
+4. `abs_tilt_word_le`. A word whose links are all different, with `φ` of Haar mean zero, is such a function for each
+   of its links (`integral_word_link`, from `SpatialCluster.integral_update_word`).
+5. `potential_osc`, `abs_tilt_word_le_words`. For a potential that is a sum of plaquette prices, `Ω` is twice the
+   number of plaquettes through the link (the price is in `[0, 2]`): the constant is `1 − e^{−2β − s·N}`.
+6. `faces_through_card_le`. On their slice at most `3 · (pairs of directions)` spatial plaquettes pass through a
+   link, on a torus of every side. (The true number is smaller; this is the cheap bound.)
+7. `abs_weight2_word_le`, `abs_weight2_word_le_uniform`. For their transfer weight `weight2`, every slice `X` and
+   every temporal gauge field `u`:
+   `|∫ weight2 · φ(hol γ) / ∫ weight2| ≤ (1 − e^{−2β − 3·(pairs)·s}) · sup|φ|`,
+   for every word `γ` of the next slice with distinct links and every `φ` of Haar mean zero. The constant does not
+   depend on the volume.
+
+**Against Tom's sentence** ("you just flips the little blackholes and disapte heat"). Line 1 is the flip on their
+kernel with the plaquettes on: at each step each link is refreshed with probability at least `c′`, whatever the rest
+of the lattice is. Lines 3–7 are what one refresh costs a word standing on that link: at least the fraction `c′` of
+it, at the first step. (On the walk of the classes the same sentence is `HalfStepFamily.heat_per_flip`; there the
+fraction is `((q − 1)/(q + 1))²` and it holds at every step.)
+
+**What it does not do.**
+
+* It is a bound at the first step. The ratio of the losses `D_{k+1}/D_k` never decreases (`loss_sq_le`), so the
+  first step says nothing about the late ones, and `WordLossContraction` is about the late ones. The `sorry` is not
+  reduced, and no door to `JointExistenceWithGap` is opened.
+* `c′` is not small only at small coupling. At the reference coupling (`β` above `6.5·10⁵`, PLAN F3) it is of the
+  order `e^{−10⁶}`.
+* It is for the step divided by its mass at `X` (the tilted law), not for the symmetric kernel on `L²`. The two
+  differ by the first eigenvector, which is not controlled.
+* For the late steps the refreshed links would have to cut the dependence between two copies of the chain; the
+  links that are not refreshed fail to percolate only when `c′` is near one. That argument is not written.
 
 ## Build
 

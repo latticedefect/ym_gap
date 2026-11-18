@@ -1,0 +1,31 @@
+The square of the pair against the primes: /usr/bin/python3 scratch_lmfdb/golden_square_model.py
+Data: scratch_lmfdb/golden_square.json (sage scratch_lmfdb/golden_square.sage (SageMath version 10.9: modular symbols; PARI lfuncheckfeq, lfun, lfunzeros));
+      scratch_lmfdb/newform_levels_ap.json (the angles). Nothing is fitted. Floats are doubles.
+
+== the build (golden_square.sage) ==
+   every square passes its functional equation to 40 bits or better                         pass
+   every wrong datum (sign, conductor, Gamma factor) fails: 8 bits or worse                 pass
+   level 11: the zeros equal those of PARI's own symmetric square                           pass
+   no square vanishes at the centre                                                         pass
+
+== the prime sum of the square on the critical line against its zeros ==
+   prime powers n <= X = 20000 (T = log X = 9.903; resolution 0.634); compared for u from 0.25 to 14 (the zeros are known to 20).
+   object                               degree  rms(-Re S)  rms difference  value at the centre  lowest zero  zeros below 20 (formula)
+   Sym2 of 11.2.a.a                     3       1.6117      0.0320          0.893396             3.899281     17 (16.8)
+   Sym2 of 23 golden, a_2 = -phi        3       1.8221      0.0330          1.669139             2.202215     22 (21.5)
+   Sym2 of 23 golden, a_2 = 1/phi       3       1.7853      0.0333          1.140561             1.831210     22 (21.5)
+   product of the two places at 23      4       1.6151      0.0461          0.173019             3.620613     22 (22.0)
+   Sym2 of 167 golden, a_2 = -phi       3       1.9523      0.0368          1.627218             0.642107     35 (34.1)
+   Sym2 of 167 golden, a_2 = 1/phi      3       1.8927      0.0370          0.789653             0.465697     35 (34.1)
+   product of the two places at 167     4       1.4670      0.0495          0.871298             1.390787     35 (34.6)
+   the prime sum of each square agrees with the kernel at its zeros: rms difference at most 6 percent of the signal pass
+   the number of zeros below 20 is within 2 of the formula, every square                    pass
+
+== the pair and its square at the centre ==
+   level 23: the two of the pair have sign +1, +1 and no zero at the centre; lowest zeros above it 3.6752, 4.8765.
+             the product of the two places has sign +1, the value 0.173019 at the centre, lowest zero 3.6206.
+   level 167: the two of the pair have sign -1, -1 and a zero at the centre; lowest zeros above it 2.6875, 3.2904.
+             the product of the two places has sign +1, the value 0.871298 at the centre, lowest zero 1.3908.
+
+controls: 6 of 6 pass
+wrote scratch_lmfdb/_out_golden_square_model.json; 0 s

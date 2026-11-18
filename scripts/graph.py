@@ -42,12 +42,12 @@ AREAS = [
      "GapSupport EnergyGap Reduction Boost LorentzGap EuclideanGap ComplexTime ZeroMomentumGap"),
     ("construction", "On the submission's construction: the one-scale inequality and its forms",
      "ConstructedVectors ConstructedTransfer ConstructedPhases BlockContraction LatticeContraction SmearedVectors "
-     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction OpeningWord KreinPencil ReplicaArea HeckeStep"),
+     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction OpeningWord KreinPencil ReplicaArea HeckeStep GapCertificate"),
     ("levels", "The levels: the submission's renormalisation group, level by level",
      "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling LevelRoute RicciFlow"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
      "WilsonLoop WilsonLaw ZeroCoupling ReflectionPositivity TimeReflection LinkClasses ReflectionSplit HalfEnergy "
-     "Translation KreinSquares CenterSymmetry TwistedTrace WilsonSelection RectangleSpans"),
+     "Translation KreinSquares CenterSymmetry TwistedTrace PinnedStiffness CornerTwist TwistCalculus WilsonSelection RectangleSpans"),
     ("strong-coupling", "Strong coupling: clustering, the infinite-volume limit and its gap at small β",
      "HankelLattice HankelGap ChannelGap Replica Activity ClusterBound Clustering PlaquetteCount TimeClustering "
      "SlabClustering SpectralGap HankelLimit VolumeComparison BoxPotential BoxEmbedding InfiniteVolume LimitGap "
@@ -56,19 +56,20 @@ AREAS = [
      "SliceGaussLaw SliceGap SliceDoubling LatticeLetter PlaquetteLetter UnitaryCommutant SpecialUnitary "
      "PlaquetteDecay LetterCoupling LetterFlip TensorContraction KineticDoeblin SliceTensor KineticSlice "
      "FirstEigenvalue EigenRatio PositiveEigenfunction FiniteVolumeGap RepLetter ChargeConjugation PlaquetteCell "
-     "WordHolonomy SpatialFirstOrder SpatialCluster SpatialClosedSet CoarseLoopPairs HalfStepPairs "
+     "WordHolonomy SpatialFirstOrder SpatialCluster SpatialClosedSet FirstFlip CoarseLoopPairs HalfStepPairs "
      "ProjectedAreas"),
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
      "TraceDoubling TraceConcentration HolonomyTrace WindingCopies TraceFamily TraceCountable "
-     "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace "
-     "OpeningGrowth OpeningSize KerrOrbits BlockRoute SpectralTriple TripleRatio TripleJoin "
-     "TraceLadder"),
+     "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace BrickPairs SlabPairs "
+     "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate HodgeIndex ConfinedTrace SpaceTick "
+     "OpeningGrowth OpeningSize KerrOrbits SurfaceGravity BlockRoute SpectralTriple TripleRatio TripleJoin "
+     "TraceLadder CubicClock CubicRoute"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
      "HalfBlock HalfBlockKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy WordHalfStep "
-     "Flip167 Level167Curves Ramanujan167a Ramanujan167b QuaternionLadder "
+     "Flip167 Level167Curves Ramanujan167a Ramanujan167b QuaternionLadder BlockAndCurve "
      "HurwitzOrder FrobeniusPoints GoldenCurve HalfStepLetters HalfStepOperators "
-     "GoldenJacobian SupersingularCounts HalfStepClock"),
+     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
      "HagedornGibbsBias LadderBridge"),

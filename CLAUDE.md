@@ -9,7 +9,8 @@ Facts only, in the manner of the repository's own `CLAUDE.md`. Written 2026-11-1
   record says the gap is (Γ1–Γ12), each track on its point of the proof, and **"The attack"** (the two arenas, the
   connections that are theorems, three lines of attack, the facts still to settle, the order). Then
   `docs/OPENAI_SUBMISSION.md` (what their Lean proves and what is open), `dag/ROUTES.md` (the routes, the doors,
-  computed status), `dag/INVENTORY.md` (every module by area), `dag/THEIR_LIBRARY.md` (their library indexed).
+  computed status), `dag/INVENTORY.md` (every module by area), `dag/THEIR_LIBRARY.md` (their library indexed),
+  `dag/THEIR_WIRING.md` (their own proof as a graph: what it uses, where their slice kernel sits, what ours touches).
 - **Where things are.** The two Anthropic papers and their Lean: `PLAN.md` §2 H (bootstrap, certificates) and §2 I
   (Hawking–Page, letters and words); the papers and the Lean are in `~/Developer/rh-lean` (`literature/papers/`,
   `intake/raw/plans_2026-11-16/modular_bootstrap/`, `hawking_page/`, `thesis_holonomy/`), read-only from here. The
@@ -26,11 +27,15 @@ Facts only, in the manner of the repository's own `CLAUDE.md`. Written 2026-11-1
   diagnostics and goals. A whole `lake build YMGap` compiles their 9,467 modules first (about two and a half hours,
   41 GB): only on Tom's ask.
 - **The graph is generated.** `python3 scripts/graph.py` reads the compiled project and writes `dag/`; no status is
-  typed by hand. `dag/THEIR_LIBRARY.md` comes from `python3 scripts/their_library.py`.
+  typed by hand. `dag/THEIR_LIBRARY.md` comes from `python3 scripts/their_library.py`,
+  `dag/THEIR_WIRING.md` from `python3 scripts/their_wiring.py`.
 - **A new module** gets, in the commit that adds it: its `import` in `YMGap.lean`, its area in `scripts/graph.py`
   (`AREAS`), a regenerated `dag/`. `dag/INVENTORY.md` §Checks lists what is missing.
-- **Where prose goes.** Results in prose: the sections of `README.md`. The session log: the lettered entries of
-  `thesis_final/agents.md`. Experiments: `scratch_<name>/` in this folder, with the script and its receipts.
+- **Where prose goes.** In this folder. Results in prose: the sections of `README.md`. The record of a step: its
+  commit message and the docstring of its module. Experiments: `scratch_<name>/` in this folder, with the script
+  and its receipts. A step of this work writes nothing in `thesis_final/`: no chapter edit and no entry in
+  `thesis_final/agents.md`. The thesis is updated only for a big, mechanistic finding, or when Tom asks (Tom,
+  2026-11-17: "put it in the YMgap folder"; "big things okay, mechanistic"; the aim here is the proof in Lean).
 - **Git.** This checkout is sparse; `git stash`, `git reset --hard` and `git checkout` of paths re-apply the sparse
   patterns and have removed `ym_gap/` from disk before. Compare with `git show` and `git diff`.
 - **Not used anywhere.** `RHClose/` is in no library of `lakefile.toml` and no module imports it.

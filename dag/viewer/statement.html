@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ym_gap · the mass gap statement</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07); --c1:#2a5bd7; --c2:#c2410c; --c3:#2f7d4f; --c4:#7c3aed; --c5:#b7791f; --c6:#0f766e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 52px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:16px;margin:22px 0 6px;font-weight:650}
+h4{font-size:14px;margin:14px 0 4px;font-weight:650}
+p{margin:0 0 10px;max-width:920px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:920px}
+.eq{font-family:var(--mono);font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:8px 14px;margin:0 0 12px;max-width:920px;overflow-x:auto;white-space:pre-wrap}
+.open-note{border-left:3px solid var(--open);padding:2px 0 2px 12px;margin:0 0 12px;max-width:920px}
+.pic-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-route{color:var(--door);background:var(--door-bg)}
+.b-hyp{color:var(--equiv);background:var(--equiv-bg)} .b-stmt{color:var(--muted);border-color:var(--line)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0;margin:0 0 14px}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.grid2 .chart{margin:0}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:132px}
+.stat b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:currentColor}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px solid currentColor;vertical-align:3px;background:none}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.say{color:var(--ink);font-size:13.5px;margin:1px 0 2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.card.lean h4{margin:0 0 6px;font-size:12px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.pic .axis{stroke:var(--line);stroke-width:1} .pic .gridl{stroke:var(--grid);stroke-width:1}
+.written{margin:14px 0 0}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:none}
+p.li{padding-left:26px;text-indent:-26px}
+p.li2{margin-left:26px}
+p.quote{border-left:3px solid var(--line);padding-left:12px;color:var(--muted)}
+.mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ym_gap · the mass gap statement</h1>
+  <nav class="sec"><a href="#terminal">1 · The terminal</a><a href="#momentum">2 · Momentum space</a><a href="#euclid">3 · Euclidean time</a><a href="#poly">4 · The polynomial</a><a href="#forms">5 · The forms</a><a href="#finite">6 · Finite volume</a><a href="#phases">7 · The phases</a><a href="#reduction">First reduction</a><a href="#not">What is not here</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="lab.html">Where the gap lives: a lab</a><a href="lfun.html">Characters and L-functions: a lab</a><a href="model.html">The model in 3D</a><a href="gap.html">The gap, geometrically</a><a href="kerr.html">Kerr</a><a href="plaquette.html">Plaquette action and E₈</a><a href="trace.html">Trace route</a><a href="holonomy.html">Holonomy and classes</a><a href="attack.html">The attack</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+<style>
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:6px 0 10px}
+.pipe .arr{align-self:center;color:var(--muted)}
+.pp{font:inherit;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;
+  cursor:pointer;max-width:170px;display:flex;flex-direction:column;gap:2px}
+.pp b{font-family:var(--mono);font-size:12.5px} .pp span{font-size:12.5px;line-height:1.3}
+.pp i{font-style:normal;font-size:11.5px;font-weight:650;color:var(--open)}
+.pp.rate{border-color:var(--open);background:var(--open-bg)} .pp.on{outline:2px solid var(--accent)}
+</style>
+<section id="top">
+<h2>The mass gap statement</h2>
+<p class="lede">This page is the mathematics of the statement this project is trying to prove, and of the chain of
+reductions, each a theorem, from it down to the one open inequality. What the gap is geometrically (the readings
+Γ1–Γ12) is drawn on <a href="gap.html">gap.html</a>; the Kerr reading of the transfer step on <a href="kerr.html">kerr.html</a>.</p>
+<div class="open-note"><b>What is and is not proved.</b> The terminal <a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span> is proved
+only from the project's one <code>sorry</code>, <a class="mono" href="index.html#/node/YangMills.wordLossContraction">wordLossContraction</a> <span class="badge b-open">the sorry</span><span class="badge b-route">on a route</span>. Every other arrow on this page is a
+theorem; the cards list each with its status, read from Lean. Nothing here says the gap is proved.</div>
+</section>
+
+<section id="terminal">
+<h2>1 · The terminal</h2>
+<p class="lede">The submission proves <a class="mono" href="index.html#/stmt/YangMills.JointExistence">JointExistence</a> <span class="badge b-stmt">statement</span><span class="badge b-sealed">proved</span>: for each compact matrix group with simple Lie
+algebra there is a family of Wilson lattice theories, and for every sequence of volumes a subsequence and one
+hierarchy <span class="mono">T</span> with four properties (the lattice limit, the reconstruction of a Wightman
+theory, the operator product expansion, the trace law). The terminal of this project is the same statement with one
+more conclusion: the reconstructed theory of the selected phase has a mass gap. In Lean, the only difference is the
+last clause <span class="mono">∧ ∃ Δ, T.theory.HasMassGap Δ</span>.</p>
+<div class="card lean"><h4>The statements, as Lean prints them</h4><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.JointExistence">JointExistence</a> <span class="badge b-stmt">statement</span><span class="badge b-sealed">proved</span><pre class="cc">∀ (g : YangMills.GaugeGroup),
+  g.IsSimple →
+    ∃ C, YangMills.WilsonRegularity C ∧ ∀ (p : ℕ → ℕ), StrictMono p → ∃ q, StrictMono q ∧ ∃ T, T.Properties (p ∘ q)</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span><pre class="cc">∀ (g : YangMills.GaugeGroup),
+  g.IsSimple →
+    ∃ C,
+      YangMills.WilsonRegularity C ∧
+        ∀ (p : ℕ → ℕ), StrictMono p → ∃ q, StrictMono q ∧ ∃ T, T.Properties (p ∘ q) ∧ ∃ Δ, T.theory.HasMassGap Δ</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.WightmanTheory.HasMassGap">WightmanTheory.HasMassGap</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {H} {Labels} theory Δ =&gt; 0 &lt; Δ ∧ theory.energyMomentum.projection (YangMills.belowGap Δ) = 0</pre></div></div>
+<div class="card lean"><h4>The set the gap empties (a definition of YMGap/MassGap.lean)</h4><div class="ctx"><span class="mono">belowGap</span> <span class="badge v-inc">definition, no status</span><pre class="cc">def belowGap (Δ : ℝ) : Set Spacetime := {p | p ≠ 0 ∧ minkowskiSquare p &lt; Δ ^ 2}</pre></div><div class="ctx"><span class="mono">energyBelow</span> <span class="badge v-inc">definition, no status</span><pre class="cc">def energyBelow (Δ : ℝ) : Set Spacetime := {p | p ≠ 0 ∧ time p &lt; Δ}</pre></div></div>
+<p>So <span class="mono">HasMassGap Δ</span> says: <span class="mono">Δ &gt; 0</span>, and the joint energy–momentum
+projection of the nonzero momenta with Minkowski square below <span class="mono">Δ²</span> is zero. Their theorem is
+proved; the addition is what is open. The project's door from the <code>sorry</code> and the projection back:</p>
+<div class="card lean"><h4>Lean: the terminal, the door from the sorry, the elementary facts</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.theirJointExistence">theirJointExistence</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.JointExistence</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.JointExistenceWithGap.toJointExistence">JointExistenceWithGap.toJointExistence</a> <span class="badge b-sealed">proved</span><pre class="cc">(h : YangMills.JointExistenceWithGap)
+⊢ YangMills.JointExistence</pre></div><div class="ctx"><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap">jointExistenceWithGap</a> <span class="badge b-live">from the sorry</span><span class="badge b-door">door</span><pre class="cc">⊢ YangMills.JointExistenceWithGap</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wordLossContraction">wordLossContraction</a> <span class="badge b-open">the sorry</span><span class="badge b-route">on a route</span><pre class="cc">⊢ YangMills.WordLossContraction</pre></div><div class="ctx"><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_lossContraction">jointExistenceWithGap_of_lossContraction</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span><pre class="cc">(h : YangMills.WordLossContraction)
+⊢ YangMills.JointExistenceWithGap</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.HasMassGap.mono">WightmanTheory.HasMassGap.mono</a> <span class="badge b-sealed">proved</span><pre class="cc">(h : theory.HasMassGap Δ)
+(h₀ : 0 &lt; Δ&#x27;)
+(hle : Δ&#x27; ≤ Δ)
+⊢ theory.HasMassGap Δ&#x27;</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.HasMassGap.energy">WightmanTheory.HasMassGap.energy</a> <span class="badge b-sealed">proved</span><pre class="cc">(h : theory.HasMassGap Δ)
+(w0 : theory.W0)
+⊢ theory.energyMomentum.projection (YangMills.energyBelow Δ) = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.EnergyMomentumMeasure.projection_eq_zero_iff_diagonal">EnergyMomentumMeasure.projection_eq_zero_iff_diagonal</a> <span class="badge b-sealed">proved</span><pre class="cc">(E : YangMills.EnergyMomentumMeasure H)
+(hs : MeasurableSet s)
+⊢ E.projection s = 0 ↔ ∀ (ψ : H.carrier), (E.diagonal ψ) s = 0</pre></div></div>
+<h3>Their proof, point by point (PLAN.md's table; click a point for its row as written)</h3>
+<div class="pipe"><button class="pp" data-p="0"><b>P1</b><span>The lattice law and its transfer step</span></button><span class="arr">→</span><button class="pp" data-p="1"><b>P2</b><span>The renormalisation group</span></button><span class="arr">→</span><button class="pp" data-p="2"><b>P3</b><span>Renormalised insertions</span></button><span class="arr">→</span><button class="pp" data-p="3"><b>P4</b><span>The ultraviolet limit at fixed volume</span></button><span class="arr">→</span><button class="pp rate" data-p="4"><b>P5</b><span>The infinite volume, by compactness</span><i>no rate</i></button><span class="arr">→</span><button class="pp rate" data-p="5"><b>P6</b><span>The Osterwalder–Schrader space of the mixed limit</span><i>no rate</i></button><span class="arr">→</span><button class="pp" data-p="6"><b>P7</b><span>The phases</span></button><span class="arr">→</span><button class="pp" data-p="7"><b>P8</b><span>Reconstruction</span></button><span class="arr">→</span><button class="pp" data-p="8"><b>P9</b><span>That it is Yang–Mills</span></button></div>
+<div id="prow" class="note">Click a point.</div>
+<p class="quote"><b>In one line.</b> Their proof controls the theory from the finest lattice down to the level of spacing one (P2–P4),
+takes the volume to infinity by compactness (P5), and reconstructs a field theory from whatever comes out
+(P6–P8). The gap is a rate at P5/P6, and nothing in P1–P9 supplies one.</p>
+<p class="quote">A rate. Their proof takes the volume to infinity by compactness (P5), and its semigroup converges to the vacuum
+projection with no rate (P6, <code>emerges</code>). Every open statement of this project is that rate in one form.</p>
+<p class="pic-note">The points marked "no rate" are the rows whose last column ("what a gap still needs from it") asks for a rate; the mark is computed from that column of PLAN.md.</p>
+</section>
+
+<section id="momentum">
+<h2>2 · A mass gap in momentum space</h2>
+<p class="lede">The spectrum condition (<span class="mono">W0.positiveEnergy</span>) puts the energy–momentum of every
+state in the forward cone <span class="mono">E ≥ |p|</span>. The vacuum sits at the origin. A state of mass
+<span class="mono">m</span> lives on the hyperboloid <span class="mono">E² − |p|² = m²</span>. A mass gap
+<span class="mono">Δ</span> empties the region between the cone and the hyperboloid of mass <span class="mono">Δ</span>,
+the origin excepted. An energy gap empties only the strip <span class="mono">0 &lt; E &lt; Δ</span>, in one frame. The
+step between them is a boost: it moves a momentum along its own hyperboloid, and every nonzero momentum of the cone with
+<span class="mono">p² &lt; Δ²</span> is either in the strip already or is carried into it by a boost
+(<a class="mono" href="index.html#/node/YangMills.belowGap_forwardCone_cover">belowGap_forwardCone_cover</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>). Covariance of the energy–momentum measure then empties the whole
+region (<a class="mono" href="index.html#/node/YangMills.WightmanTheory.hasMassGap_of_energy_gap">WightmanTheory.hasMassGap_of_energy_gap</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>), and <a class="mono" href="index.html#/stmt/YangMills.LorentzInput">LorentzInput</a> <span class="badge b-stmt">statement</span><span class="badge b-sealed">proved</span> is proved (<a class="mono" href="index.html#/node/YangMills.lorentzInput_holds">lorentzInput_holds</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>).
+<span class="mono">ZeroMomentumGap</span> goes further: the boost can land in a thin tube <span class="mono">|p| &lt; ε</span>
+round the energy axis, so the gap is a statement about the states of small total momentum only.</p>
+<div class="controls">
+<div class="ctl"><label>gap <span class="mono">Δ</span> = <b id="dlv"></b></label><input type="range" id="dl" min="0.3" max="2" step="0.01" value="1"></div>
+<div class="ctl"><label>mass of the test momentum, <span class="mono">m</span> = <b id="mmv"></b></label><input type="range" id="mm" min="0" max="2.6" step="0.01" value="0.6"></div>
+<div class="ctl"><label>its rapidity <span class="mono">θ</span> = <b id="thv"></b></label><input type="range" id="th" min="0" max="2.2" step="0.01" value="1.2"></div>
+<div class="ctl"><label>tube width <span class="mono">ε</span> = <b id="epv"></b></label><input type="range" id="ep" min="0.04" max="1" step="0.01" value="0.25"></div></div>
+<div class="grid2">
+<div class="chart"><h4>The (|p|, E) plane</h4><div class="cap">Grey: outside the cone, empty by W0. Orange: <span class="mono">belowGap Δ</span> inside the cone, empty when the theory has the gap Δ. Dashed: the strip <span class="mono">energyBelow Δ</span>; dotted: the tube <span class="mono">nearZero Δ ε</span>.</div><div id="c_cone"></div>
+<div class="legend"><span style="color:var(--c1)"><i class="ln"></i>the cone E = |p|</span><span style="color:var(--c2)"><i class="ln"></i>hyperboloid of mass Δ</span><span style="color:var(--c3)"><i class="ln"></i>hyperboloid of mass m</span><span style="color:var(--c4)"><i></i>p, and its boost into the tube</span></div></div>
+<div class="chart"><h4>The boost of <span class="mono">nearZero_cover</span></h4><div class="cap">With <span class="mono">η = min(ε, Δ − m)/2</span> and <span class="mono">e^θ = (m + η)/(t + r)</span>, the boosted momentum has energy at most <span class="mono">m + η/2</span> and spatial length at most <span class="mono">η</span> (the module's words). The light-cone coordinates <span class="mono">u = t + r</span>, <span class="mono">v = t − r</span> are scaled by <span class="mono">e^θ</span> and <span class="mono">e^{−θ}</span>.</div>
+<div class="stats" id="st_cone"></div></div>
+</div>
+<p class="pic-note">A picture of the definitions <span class="mono">forwardCone</span>, <span class="mono">minkowskiSquare</span>, <span class="mono">belowGap</span>, <span class="mono">energyBelow</span>, <span class="mono">nearZero</span> and of the boost formula of ZeroMomentumGap, in the plane of time and the direction of the momentum. Not a spectrum of any theory.</p>
+<div class="card lean"><h4>Lean: LorentzGap, Boost, ZeroMomentumGap</h4><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.LorentzInput">LorentzInput</a> <span class="badge b-stmt">statement</span><span class="badge b-sealed">proved</span><pre class="cc">∀ (H : YangMills.HilbertSpace) (Labels : YangMills.FieldLabels) (theory : YangMills.WightmanTheory H Labels),
+  theory.Axioms →
+    ∀ (Δ : ℝ), 0 &lt; Δ → theory.energyMomentum.projection (YangMills.energyBelow Δ) = 0 → theory.HasMassGap Δ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.lorentzInput_holds">lorentzInput_holds</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">⊢ YangMills.LorentzInput</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.hasMassGap_of_energy_gap">WightmanTheory.hasMassGap_of_energy_gap</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(theory : YangMills.WightmanTheory H Labels)
+(w0 : theory.W0)
+(hΔ : 0 &lt; Δ)
+(hE : theory.energyMomentum.projection (YangMills.energyBelow Δ) = 0)
+⊢ theory.HasMassGap Δ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.hasMassGap_iff_energy_gap">WightmanTheory.hasMassGap_iff_energy_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">(theory : YangMills.WightmanTheory H Labels)
+(w0 : theory.W0)
+(hΔ : 0 &lt; Δ)
+⊢ theory.HasMassGap Δ ↔ theory.energyMomentum.projection (YangMills.energyBelow Δ) = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.belowGap_forwardCone_cover">belowGap_forwardCone_cover</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hΔ : 0 &lt; Δ)
+(hp : p ∈ YangMills.belowGap Δ)
+(hc : p ∈ YangMills.forwardCone)
+⊢ p ∈ YangMills.energyBelow Δ ∨
+  ∃ n, ∃ (_ : YangMills.IsSpatialUnit n), ∃ θ, (YangMills.lorentzBoost n θ) p ∈ YangMills.energyBelow Δ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.minkowskiSquare_boostCS">minkowskiSquare_boostCS</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h : YangMills.IsSpatialUnit n)
+(hcs : c ^ 2 - s ^ 2 = 1)
+(x : YangMills.Spacetime)
+⊢ YangMills.minkowskiSquare ((YangMills.boostCS n c s) x) = YangMills.minkowskiSquare x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.det_lorentzBoost">det_lorentzBoost</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h : YangMills.IsSpatialUnit n)
+(θ : ℝ)
+⊢ LinearMap.det ↑(YangMills.lorentzBoost n θ) = 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.diagonal_onStates">WightmanTheory.diagonal_onStates</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(theory : YangMills.WightmanTheory H Labels)
+(w0 : theory.W0)
+(g : theory.poincare.Symmetry)
+(M : YangMills.Spacetime →L[ℝ] YangMills.Spacetime)
+(N : YangMills.Spacetime →L[ℝ] YangMills.Spacetime)
+(hN : ∀ (q : YangMills.Spacetime), ↑↑(theory.poincare.coordinates g).1 (N q) = q)
+(hM : ∀ (x q : YangMills.Spacetime), inner ℝ x (N q) = inner ℝ (M x) q)
+(ψ : H.carrier)
+⊢ theory.energyMomentum.diagonal ((theory.poincare.onStates g) ψ) =
+  MeasureTheory.Measure.map (⇑M) (theory.energyMomentum.diagonal ψ)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.diagonal_boost_preimage">WightmanTheory.diagonal_boost_preimage</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(theory : YangMills.WightmanTheory H Labels)
+(w0 : theory.W0)
+(hn : YangMills.IsSpatialUnit n)
+(θ : ℝ)
+(hs : MeasurableSet s)
+(h : ∀ (ψ : H.carrier), (theory.energyMomentum.diagonal ψ) s = 0)
+(ψ : H.carrier)
+⊢ (theory.energyMomentum.diagonal ψ) (⇑(YangMills.lorentzBoost n θ) ⁻¹&#x27; s) = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.nearZero_cover">nearZero_cover</a> <span class="badge b-sealed">proved</span><pre class="cc">(hΔ : 0 &lt; Δ)
+(hε : 0 &lt; ε)
+(hp : p ∈ YangMills.belowGap Δ)
+(hc : p ∈ YangMills.forwardCone)
+⊢ p ∈ YangMills.nearZero Δ ε ∨
+  ∃ n, ∃ (_ : YangMills.IsSpatialUnit n), ∃ θ, (YangMills.lorentzBoost n θ) p ∈ YangMills.nearZero Δ ε</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.hasMassGap_of_zero_momentum_gap">WightmanTheory.hasMassGap_of_zero_momentum_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">(theory : YangMills.WightmanTheory H Labels)
+(w0 : theory.W0)
+(hΔ : 0 &lt; Δ)
+(hε : 0 &lt; ε)
+(hE : theory.energyMomentum.projection (YangMills.nearZero Δ ε) = 0)
+⊢ theory.HasMassGap Δ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.hasMassGap_iff_zero_momentum_gap">WightmanTheory.hasMassGap_iff_zero_momentum_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">(theory : YangMills.WightmanTheory H Labels)
+(w0 : theory.W0)
+(hΔ : 0 &lt; Δ)
+(hε : 0 &lt; ε)
+⊢ theory.HasMassGap Δ ↔ theory.energyMomentum.projection (YangMills.nearZero Δ ε) = 0</pre></div></div>
+<details class="wr"><summary><code>YMGap/LorentzGap.lean</code>: The argument</summary><p class="li"><span class="mk">1.</span> The public <code>PoincareAction</code> has a homeomorphism <code>coordinates</code> onto <code>ProperLorentz × Spacetime</code> that carries the product to the semidirect product. So <code>g · T(a)</code> and <code>T(Λ a) · g</code> have the same coordinates and are equal, and with <code>translationCompatibility</code> the unitaries satisfy <code>U(g) U(a) = U(Λ a) U(g)</code> (<code>onStates_comp_translation</code>).</p><p class="li"><span class="mk">2.</span> <code>U(g)</code> preserves norms, hence inner products (<code>inner_onStates</code>).</p><p class="li"><span class="mk">3.</span> <code>W0.spectralRepresentation</code> gives the characteristic function of each diagonal measure as a matrix element of the translations. With 1 and 2 the characteristic function of the diagonal measure of <code>U(g) ψ</code> at <code>q</code> is that of <code>ψ</code> at <code>Λ⁻¹ q</code>, so by uniqueness of characteristic functions the diagonal measure of <code>U(g) ψ</code> is the image of that of <code>ψ</code> under the transpose of <code>Λ⁻¹</code> (<code>diagonal_onStates</code>).</p><p class="li"><span class="mk">4.</span> For a boost the transpose of the inverse is the opposite boost, and every Lorentz transformation has a preimage under <code>coordinates</code>. So the preimage of the energy shell <code>{p ≠ 0, time p &lt; Δ}</code> under any boost is null for every state (<code>diagonal_boost_preimage</code>).</p><p class="li"><span class="mk">5.</span> Every nonzero momentum of the forward cone with <code>p² &lt; Δ²</code> lies in the energy shell or in the preimage of it under a boost (<code>belowGap_forwardCone_cover</code>). These sets are open, so the region is locally null, hence null (the space is second countable). The rest of <code>{p ≠ 0, p² &lt; Δ²}</code> is outside the forward cone, which is null by <code>W0.positiveEnergy</code>.</p><p class="">Only <code>W0</code> and the structure fields of the theory are used; <code>W1</code>, <code>W2</code>, <code>W3</code> are not.</p></details>
+<h3>The energy gap from decay in imaginary time</h3>
+<p>The energy gap itself comes from a Paley–Wiener step: exponential decay at rate <span class="mono">Δ</span> of the
+time evolution continued to imaginary time puts the spectral measure of a vector above <span class="mono">Δ</span>
+(<span class="mono">YM.Paley.supports</span> <span class="badge v-inc">not in the Lean reading of 2026-11-18</span>, with a gap in <a class="mono" href="index.html#/node/YM.Paley.supports_above">YM.Paley.supports_above</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>).</p>
+<div class="card lean"><h4>Lean: GapSupport, EnergyGap</h4><div class="ctx"><a class="mono" href="index.html#/node/YM.Paley.supports_above">YM.Paley.supports_above</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(μ : MeasureTheory.Measure X)
+(x : X → ℝ)
+(Δ : ℝ)
+(hx : Continuous x)
+(hc : ContinuousOn F YM.Paley.high)
+(hd : DifferentiableOn ℂ F YM.Paley.loft)
+(hb : ∀ z ∈ YM.Paley.high, ‖F z‖ ≤ C * Real.exp (-Δ * z.im))
+(H : ∀ (p : ℝ), F ↑p = ∫ (y : X), Complex.exp (↑(x y * p) * Complex.I) ∂μ)
+⊢ μ.support ⊆ {y | Δ ≤ x y}</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.WightmanTheory.TimeDecay">WightmanTheory.TimeDecay</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {H} {Labels} theory ψ Δ =&gt;
+  ∃ F C,
+    ContinuousOn F YM.Paley.high ∧
+      DifferentiableOn ℂ F YM.Paley.loft ∧
+        (∀ z ∈ YM.Paley.high, ‖F z‖ ≤ C * Real.exp (-Δ * z.im)) ∧
+          ∀ (p : ℝ), F ↑p = inner ℂ ψ ((theory.translations.operator (p • YangMills.timeUnit)) ψ)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.energy_gap_of_timeDecay">WightmanTheory.energy_gap_of_timeDecay</a> <span class="badge b-sealed">proved</span><pre class="cc">(theory : YangMills.WightmanTheory H Labels)
+(w0 : theory.W0)
+(h : ∀ (φ : H.carrier), (theory.energyMomentum.projection {0}) φ = 0 → theory.TimeDecay φ Δ)
+⊢ theory.energyMomentum.projection (YangMills.energyBelow Δ) = 0</pre></div></div>
+</section>
+
+<section id="euclid">
+<h2>3 · The same gap in Euclidean time</h2>
+<p class="lede">Their Osterwalder–Schrader space of the mixed limit carries a self-adjoint contraction semigroup
+<span class="mono">E t = e^{−tH}</span>, its fixed space (the ground space, the vacua), and the projection
+<span class="mono">orth</span> onto it. Their proof gives <span class="mono">E t x → orth x</span> as
+<span class="mono">t → ∞</span>, with no rate (<span class="mono">Semigroup.emerges</span> <span class="badge v-inc">not in the Lean reading of 2026-11-18</span>, P6). A gap is that
+convergence with a rate: one step <span class="mono">e^{−ℓH}</span> contracting everything off the ground space by
+<span class="mono">w &lt; 1</span> gives <span class="mono">‖E t y − orth y‖ ≤ 2w⁻¹e^{−Δt}‖y‖</span> with
+<span class="mono">Δ = −log w / ℓ</span> (<a class="mono" href="index.html#/node/YangMills.norm_E_sub_orth_le">norm_E_sub_orth_le</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>). Below, a vector with spectral
+weights on a model spectrum. With a gap the curve is a straight line on the log scale with slope <span class="mono">−Δ</span>;
+with a spectrum that accumulates at the vacuum it bends and flattens, slower than every exponential. Both converge.</p>
+<div class="controls">
+<div class="ctl"><label>gap of the model, <span class="mono">Δ</span> = <b id="egv"></b></label><input type="range" id="eg" min="0.05" max="1.5" step="0.01" value="0.5"></div>
+<div class="ctl"><label>no-gap model: density <span class="mono">E^a</span> on <span class="mono">(0, 1]</span>, <span class="mono">a</span> = <b id="eav"></b></label><input type="range" id="ea" min="0" max="4" step="0.05" value="1"></div>
+<div class="ctl"><label>one step <span class="mono">ℓ</span> = <b id="elv"></b></label><input type="range" id="el" min="0.2" max="4" step="0.05" value="1"></div></div>
+<div class="grid2">
+<div class="chart"><h4>‖E t y − orth y‖ against t</h4><div class="cap">Gapped model: energies Δ, Δ + ½, …, Δ + 3, weights ½ᵏ. Dashed: the bound of norm_E_sub_orth_le with w = e^(−Δℓ), the contraction that model has.</div><div id="c_eu"></div>
+<div class="legend"><span style="color:var(--c1)"><i class="ln"></i>gapped model</span><span style="color:var(--c1)"><i class="ln" style="border-top-style:dashed"></i>bound 2w⁻¹e^(−Δt)‖y‖</span><span style="color:var(--c2)"><i class="ln"></i>no gap: density E^a</span></div></div>
+<div class="chart"><h4>The local rate −d/dt log ‖E t y − orth y‖</h4><div class="cap">With a gap it tends to Δ. Without, it tends to 0, like (a + 1)/(2t).</div><div id="c_eu2"></div></div>
+</div>
+<div class="stats" id="st_eu"></div>
+<h3>Complex time</h3>
+<p>With the spectrum condition a mass gap bounds <span class="mono">F(τ) = ∫ e^{−τE} dμ_ψ</span> in the whole right
+half-plane: <span class="mono">‖F(τ) − μ_ψ{0}‖ ≤ μ_ψ(univ) e^{−Δ Re τ}</span>, whatever <span class="mono">Im τ</span>
+(<a class="mono" href="index.html#/node/YangMills.WightmanTheory.HasMassGap.complexTime">WightmanTheory.HasMassGap.complexTime</a> <span class="badge b-sealed">proved</span>). On the imaginary axis <span class="mono">F</span> is the real-time
+evolution. The real part of the time contracts; the imaginary part turns a phase.</p>
+<div class="controls"><div class="ctl"><label>imaginary part of the time, <span class="mono">Im τ</span> = <b id="isv"></b></label><input type="range" id="is" min="0" max="12" step="0.05" value="3"></div></div>
+<div class="chart"><h4>|F(t + i s) − μ{0}| against t, for the gapped model</h4><div class="cap">Three values of s (0, the slider, twice the slider) and the bound. The model's own spectrum, not a theory's.</div><div id="c_ct"></div>
+<div class="legend"><span style="color:var(--c1)"><i class="ln"></i>s = 0</span><span style="color:var(--c3)"><i class="ln"></i>s = slider</span><span style="color:var(--c4)"><i class="ln"></i>s = 2 × slider</span><span style="color:var(--c2)"><i class="ln"></i>μ(univ) e^(−Δt)</span></div></div>
+<div class="card lean"><h4>Lean: BlockContraction, PhaseGap, EuclideanGap, ConstructedVectors, ComplexTime</h4><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.ContractsAt">ContractsAt</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {G} {C} {S} V ℓ w =&gt; ∀ (u : V.H.space), inner ℂ V.omega u = 0 → ‖(V.flow.E ℓ) u‖ ≤ w * ‖u‖</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.norm_E_le_exp">norm_E_le_exp</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hc : YangMills.ContractsAt V ℓ w)
+(hℓ : 0 &lt; ℓ)
+(hw0 : 0 &lt; w)
+(hw1 : w &lt; 1)
+(t : NNReal)
+(u : V.H.space)
+(hu : inner ℂ V.omega u = 0)
+⊢ ‖(V.flow.E t) u‖ ≤ w⁻¹ * Real.exp (-(-Real.log w / ↑ℓ) * ↑t) * ‖u‖</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.norm_E_le_of_eventually">norm_E_le_of_eventually</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h : ∀ (t : NNReal), t₀ ≤ ↑t → ‖(V.flow.E t) u‖ ≤ K * Real.exp (-Δ * ↑t))
+(t : NNReal)
+⊢ ‖(V.flow.E t) u‖ ≤ Real.exp (-Δ * ↑t) * ‖u‖</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.norm_inner_E_sub_le">norm_inner_E_sub_le</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hb : S.Basic)
+(hc : YangMills.ContractsAt V ℓ w)
+(hℓ : 0 &lt; ℓ)
+(hw0 : 0 &lt; w)
+(hw1 : w &lt; 1)
+(v : V.H.space)
+(t : NNReal)
+⊢ ‖inner ℂ v ((V.flow.E t) v) - (starRingEnd ℂ) (inner ℂ V.omega v) * inner ℂ V.omega v‖ ≤
+  w⁻¹ * ‖YangMills.offVacuum V v‖ ^ 2 * Real.exp (-(-Real.log w / ↑ℓ) * ↑t)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.uniqueHeat_of_contractsAt">uniqueHeat_of_contractsAt</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hb : S.Basic)
+(hc : YangMills.ContractsAt V ℓ w)
+(hw1 : w &lt; 1)
+⊢ V.UniqueHeat</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.norm_E_sub_orth_le">norm_E_sub_orth_le</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hc : ∀ (v : V.H.space), V.flow.orth v = 0 → ‖(V.flow.E ℓ) v‖ ≤ w * ‖v‖)
+(hℓ : 0 &lt; ℓ)
+(hw0 : 0 &lt; w)
+(hw1 : w &lt; 1)
+(t : NNReal)
+(y : V.H.space)
+⊢ ‖(V.flow.E t) y - V.flow.orth y‖ ≤ 2 * (w⁻¹ * Real.exp (-(-Real.log w / ↑ℓ) * ↑t)) * ‖y‖</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.hasMassGap_of_contractsAt">hasMassGap_of_contractsAt</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns ⋯)
+(hT : (YangMills.hierarchy F Q).Properties order)
+(hc : YangMills.ContractsAt F.α.room ℓ w)
+(hℓ : 0 &lt; ℓ)
+(hw0 : 0 &lt; w)
+(hw1 : w &lt; 1)
+⊢ (YangMills.hierarchy F Q).theory.HasMassGap (-Real.log w / ↑ℓ)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.measure_energyBelow_eq_zero_of_laplace">measure_energyBelow_eq_zero_of_laplace</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(μ : MeasureTheory.Measure YangMills.Spacetime)
+(hcone : μ YangMills.forwardConeᶜ = 0)
+(hΔ : 0 &lt; Δ)
+(h : ∀ (t : ℝ), t₀ ≤ t → ‖↑(∫ (p : YangMills.Spacetime), Real.exp (-t * YangMills.time p) ∂μ) - c‖ ≤ K * Real.exp (-Δ * t))
+⊢ μ (YangMills.energyBelow Δ) = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.Hierarchy.EuclideanVectors">Hierarchy.EuclideanVectors</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {g} {C} T =&gt; ∃ star, T.EuclideanVectorsWith star</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.hierarchy_euclideanVectors">hierarchy_euclideanVectors</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns ⋯)
+⊢ (YangMills.hierarchy F Q).EuclideanVectors</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.Hierarchy.DiagonalDecay">Hierarchy.DiagonalDecay</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {g} {C} T star Δ =&gt;
+  ∀ (n : ℕ) (a : Fin n → T.Tag) (x : Fin n → YangMills.Spacetime),
+    YangMills.Hierarchy.FutureOrdered x →
+      ∃ K t₀ c,
+        ∀ (t : ℝ),
+          t₀ ≤ t →
+            0 ≤ t →
+              ‖T.correlation (some T.selected) (Fin.append (fun i =&gt; star (a i.rev)) a)
+                      (WithLp.toLp 2
+                        (Fin.append (YangMills.Hierarchy.reflected x) fun j =&gt; x j + YangMills.Hierarchy.timeShift t)) -
+                    c‖ ≤
+                K * Real.exp (-Δ * t)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.Hierarchy.hasMassGap_of_diagonalDecay">Hierarchy.hasMassGap_of_diagonalDecay</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hT : T.Properties order)
+(hE : T.EuclideanVectorsWith star)
+(hΔ : 0 &lt; Δ)
+(hd : T.DiagonalDecay star Δ)
+⊢ T.theory.HasMassGap Δ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.Hierarchy.hasMassGap_iff_diagonalDecay">Hierarchy.hasMassGap_iff_diagonalDecay</a> <span class="badge b-sealed">proved</span><pre class="cc">(hT : T.Properties order)
+(hE : T.EuclideanVectorsWith star)
+(hΔ : 0 &lt; Δ)
+⊢ T.theory.HasMassGap Δ ↔ T.DiagonalDecay star Δ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.HasMassGap.complexTime">WightmanTheory.HasMassGap.complexTime</a> <span class="badge b-sealed">proved</span><pre class="cc">(h : theory.HasMassGap Δ)
+(w0 : theory.W0)
+(ψ : H.carrier)
+(τ : ℂ)
+(hτ : 0 ≤ τ.re)
+⊢ ‖∫ (p : YangMills.Spacetime), Complex.exp (-τ * ↑(YangMills.time p)) ∂theory.energyMomentum.diagonal ψ -
+      ↑((theory.energyMomentum.diagonal ψ).real {0})‖ ≤
+  (theory.energyMomentum.diagonal ψ).real Set.univ * Real.exp (-Δ * τ.re)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WightmanTheory.W0.complexTime_imaginary">WightmanTheory.W0.complexTime_imaginary</a> <span class="badge b-sealed">proved</span><pre class="cc">(w0 : theory.W0)
+(ψ : H.carrier)
+(s : ℝ)
+⊢ ∫ (p : YangMills.Spacetime), Complex.exp (-(↑s * Complex.I) * ↑(YangMills.time p)) ∂theory.energyMomentum.diagonal ψ =
+  inner ℂ ψ ((theory.translations.operator (EuclideanSpace.single YangMills.timeAxis (-s))) ψ)</pre></div></div>
+<details class="wr"><summary><code>YMGap/EuclideanGap.lean</code>: Why the public fields do not reach it directly</summary><p class="">The public <code>Reconstructed</code> relates the Euclidean correlations to the Wightman theory through three fields only: <code>analytic</code> (a function <code>continuation</code>, holomorphic in the complex times on the ordered tube, for each spatial configuration), <code>root</code> (at purely imaginary ordered times it is the correlation of the selected phase) and <code>boundary</code> (smeared against product test functions, its limit at real times is the vacuum expectation). No vector of the Hilbert space is attached to a Euclidean configuration, and no bound on <code>continuation</code> near the real boundary is given. To get from decay of the correlations to the spectrum one needs the vectors <code>Ψ(x) = φ(x₁)⋯φ(xₙ)Ω</code> at Euclidean points with <code>⟪Ψ(x), e^{−tH} Ψ(x)⟫</code> equal to a correlation. Deriving them from the three fields is the Wightman-to-Euclidean direction of the Osterwalder–Schrader dictionary: the analytic continuation of the vector-valued Wightman functions from the spectrum condition, and uniqueness of a holomorphic function on a tube with given distributional boundary values. Neither is in Mathlib, and neither is a public statement of the submission.</p><p class="">The submission has these vectors inside its construction: its Hilbert space is the Kolmogorov space of the reflected correlation kernel on future words (<code>YM.Kernel.Gram.plant</code>, <code>.dense</code>, <code>.measure</code> in <code>YM/Hilbert/Kolmogorov.lean</code>, used in <code>YM/OS/Schwinger.lean</code>), and its heat semigroup moves them (<code>atBirth : plant (travel v t) = E t (plant v)</code>, <code>YM/OS/Dynamics.lean</code>). They are not exported through <code>Reconstructed</code>.</p></details>
+</section>
+
+<section id="poly">
+<h2>4 · The gap inequality as a polynomial in the transfer step</h2>
+<p class="lede">Put <span class="mono">T = e^{−2ℓH}</span>, a positive contraction fixing the vacuum. Its spectrum lies
+in <span class="mono">[0, κ] ∪ {1}</span> exactly when <span class="mono">(1 − T)(κ − T) ≥ 0</span>. On a vector
+<span class="mono">u</span> that is the three-term form <span class="mono">κ‖u‖² − (1 + κ)‖e^{−ℓH}u‖² + ‖e^{−2ℓH}u‖² ≥ 0</span>,
+which is <a class="mono" href="index.html#/stmt/YangMills.GapAbove">GapAbove</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span>. No vacuum component is subtracted: the polynomial vanishes at
+<span class="mono">T = 1</span>. Drag the eigenvalues of the model spectrum (the dots on the axis); each contributes its
+weight times the polynomial, and the form fails as soon as one eigenvalue lies strictly between <span class="mono">κ</span>
+and <span class="mono">1</span>.</p>
+<div class="controls"><div class="ctl"><label><span class="mono">κ</span> = <b id="kav"></b></label><input type="range" id="ka" min="0.02" max="0.98" step="0.01" value="0.5"></div>
+<button class="btn" id="poly_reset">reset the spectrum</button></div>
+<div class="grid2">
+<div class="chart"><h4>(1 − x)(κ − x) on the eigenvalues x of T</h4><div class="cap">Shaded: the forbidden interval (κ, 1). Sticks: each eigenvalue's term, weight × polynomial. The vacuum at 1 is fixed.</div><div id="c_poly"></div></div>
+<div class="chart"><h4>GapAbove on the model, and its three forms on one vector</h4><div class="cap">GapAbove asks the form at every vector; it fails exactly when an eigenvalue lies in (κ, 1), on its eigenvector. On the one vector u whose weights are the dots' (vacuum weight ½), the second difference, the dissipation form and the squares form are the same number, rearranged; a mixed vector can pass while GapAbove fails.</div><div class="stats" id="st_poly"></div></div>
+</div>
+<div class="eq">GapAbove V ℓ κ :  κ‖u‖² − (1 + κ)‖E_ℓ u‖² + ‖E_2ℓ u‖² ≥ 0                         (the second difference)
+gapAbove_iff_dissipation :  ‖E_ℓ u‖² − ‖E_2ℓ u‖² ≤ κ (‖u‖² − ‖E_ℓ u‖²)           (one step's loss contracts by κ)
+gapAbove_iff_squares :  ‖(T − c)u‖² ≥ r²‖u‖²,  c = (1 + κ)/2,  r = (1 − κ)/2       (no spectrum in (κ, 1))</div>
+<p>The horizon reading of this polynomial (the gap inequality at <span class="mono">κ = 1/q</span> as the horizon function of
+the fold rung) is drawn on <a href="kerr.html#rung">kerr.html §4</a>.</p>
+<div class="card lean"><h4>Lean: SecondDifference, PhaseGap</h4><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.GapAbove">GapAbove</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {G} {C} {S} V ℓ κ =&gt;
+  ∀ (u : V.H.space), 0 ≤ κ * ‖u‖ ^ 2 - (1 + κ) * ‖(V.flow.E ℓ) u‖ ^ 2 + ‖(V.flow.E (ℓ + ℓ)) u‖ ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.gapAbove_iff_dissipation">gapAbove_iff_dissipation</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.GapAbove V ℓ κ ↔
+  ∀ (u : V.H.space), ‖(V.flow.E ℓ) u‖ ^ 2 - ‖(V.flow.E (ℓ + ℓ)) u‖ ^ 2 ≤ κ * (‖u‖ ^ 2 - ‖(V.flow.E ℓ) u‖ ^ 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.gapAbove_iff_squares">gapAbove_iff_squares</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.GapAbove V ℓ κ ↔
+  ∀ (u : V.H.space),
+    ((1 - κ) / 2) ^ 2 * ‖u‖ ^ 2 ≤
+      ‖(V.flow.E (ℓ + ℓ)) u‖ ^ 2 - 2 * ((1 + κ) / 2) * ‖(V.flow.E ℓ) u‖ ^ 2 + ((1 + κ) / 2) ^ 2 * ‖u‖ ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.gapAbove_of_contractsAt">gapAbove_of_contractsAt</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hb : S.Basic)
+(hc : YangMills.ContractsAt V ℓ w)
+⊢ YangMills.GapAbove V ℓ (w ^ 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contracts_off_ground_of_gapAbove">contracts_off_ground_of_gapAbove</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hℓ : 0 &lt; ℓ)
+(h : YangMills.GapAbove V ℓ κ)
+(v : V.H.space)
+(hv : V.flow.orth v = 0)
+⊢ ‖(V.flow.E ℓ) v‖ ^ 2 ≤ κ * ‖v‖ ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_gapAbove_and_uniqueHeat">contractsAt_iff_gapAbove_and_uniqueHeat</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hb : S.Basic)
+(hℓ : 0 &lt; ℓ)
+(hw0 : 0 ≤ w)
+(hw1 : w &lt; 1)
+⊢ YangMills.ContractsAt V ℓ w ↔ YangMills.GapAbove V ℓ (w ^ 2) ∧ V.UniqueHeat</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_of_gapAbove_of_uniqueHeat">contractsAt_of_gapAbove_of_uniqueHeat</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hb : S.Basic)
+(hℓ : 0 &lt; ℓ)
+(hg : YangMills.GapAbove V ℓ κ)
+(hU : V.UniqueHeat)
+⊢ YangMills.ContractsAt V ℓ √κ</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.LatticeGapAbove">LatticeGapAbove</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {G} C f s κ =&gt;
+  ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),
+    0 &lt; ε →
+      ∀ᶠ (x : ℕ × ℕ) in f.fuse,
+        -ε ≤
+          κ * (∑ i, ∑ j, star (c i) * c j * YangMills.latticePair C x.1 x.2 (W i) (W j)).re -
+              (1 + κ) *
+                (∑ i, ∑ j, star (c i) * c j * YangMills.latticePair C x.1 x.2 (W i) (YangMills.shiftTest s (W j))).re +
+            (∑ i, ∑ j, star (c i) * c j * YangMills.latticePair C x.1 x.2 (W i) (YangMills.shiftTest (s + s) (W j))).re</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.latticeGapAbove_iff_gapAbove">latticeGapAbove_iff_gapAbove</a> <span class="badge b-sealed">proved</span><pre class="cc">(F : YM.Spec.Final C p S)
+⊢ YangMills.LatticeGapAbove C p (ℓ + ℓ) κ ↔ YangMills.GapAbove F.α.room ℓ κ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.hasMassGap_of_gapAbove">hasMassGap_of_gapAbove</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns ⋯)
+(hT : (YangMills.hierarchy F Q).Properties order)
+(hℓ : 0 &lt; ℓ)
+(hκ1 : κ &lt; 1)
+(hg : YangMills.GapAbove F.α.room ℓ κ)
+⊢ ∃ Δ, (YangMills.hierarchy F Q).theory.HasMassGap Δ</pre></div></div>
+<details class="wr"><summary><code>YMGap/SecondDifference.lean</code>: The gap above the ground space, with no vacuum subtraction</summary><p class="">With <code>T = e^{−2ℓH}</code>, a positive contraction that fixes the vacuum, the spectrum of <code>T</code> lies in <code>[0, κ] ∪ {1}</code> exactly when <code>(1 − T)(κ − T) ≥ 0</code>. As a statement about every vector <code>u</code> (<code>GapAbove V ℓ κ</code>):</p><p class=""><code>κ‖u‖² − (1 + κ)‖e^{−ℓH}u‖² + ‖e^{−2ℓH}u‖² ≥ 0</code>.</p><p class="">No vacuum component is subtracted: the polynomial <code>(1 − x)(κ − x)</code> vanishes at <code>x = 1</code>, the eigenvalue of the vacuum, which is exact (their <code>atBirth</code>; <code>E_omega</code> here). Two other forms of the same inequality:</p><p class="li"><span class="mk">•</span> <code>gapAbove_iff_dissipation</code>: the dissipation in one step, <code>‖u‖² − ‖e^{−ℓH}u‖²</code>, contracts by <code>κ</code> in the next;</p><p class="li"><span class="mk">•</span> <code>gapAbove_iff_squares</code>: <code>‖(T − c)u‖² ≥ r²‖u‖²</code> with <code>c = (1 + κ)/2</code>, <code>r = (1 − κ)/2</code>; <code>T</code> has no spectrum in the open interval between the continuum edge <code>κ</code> and the vacuum <code>1</code>.</p><p class="">In the continuum these read <code>‖Hu‖² ≥ Δ ⟪u, Hu⟫</code>: the form of the squared generator dominates <code>Δ</code> times the form of the generator. On a finite-dimensional space the number of negative directions of the form <code>u ↦ ⟪u, (1 − T)(κ − T)u⟫</code> is the number of eigenvalues of <code>T</code> in <code>(κ, 1)</code>, the states with energy in <code>(0, Δ)</code>.</p></details>
+</section>
+
+<section id="forms">
+<h2>5 · The forms of the open statement</h2>
+<p class="lede">The open statement has many equivalent forms, and the equivalences are theorems. Below, the closed
+statements about the limit, with every arrow between them that the Lean reading records (a theorem whose hypothesis is
+headed by one and whose conclusion is headed by the other). The colour of a box is its computed status; a click goes to
+the statement graph. Dashed arrows need a second hypothesis. The frames are the equivalence classes, computed from the
+arrows.</p>
+<p class="quote">So <code>OneScaleInequality → OneScaleGap → MixedWordDecay ↔ WordLossContraction → JointExistenceWithGap</code>, each arrow a
+theorem of this project. <code>jointExistenceWithGap_of_inequality</code>, <code>jointExistenceWithGap_of_gap</code> and
+<code>jointExistenceWithGap_of_mixedWordDecay</code> remain.</p>
+<div class="chart"><h4>Closed statements of the limit, and the terminal</h4><div class="cap">Colours: <span class="badge b-open">open: the sorry</span><span class="badge b-live">from the sorry</span><span class="badge b-hyp">hypothesis</span><span class="badge b-sealed">proved</span>. Hover an arrow for its theorems.</div><svg class="pic" viewBox="0 0 1260 670" role="img" aria-label="The closed statements of the limit and their arrows"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs><rect x="12" y="270" width="866" height="60" rx="14" fill="none" stroke="var(--equiv)" stroke-dasharray="3 4" stroke-width="1.2"/><text x="20" y="324" style="fill:var(--equiv)">equivalent, by theorems (5)</text><rect x="888" y="120" width="245" height="360" rx="14" fill="none" stroke="var(--equiv)" stroke-dasharray="3 4" stroke-width="1.2"/><text x="896" y="474" style="fill:var(--equiv)">equivalent, by theorems (5)</text><path d="M575.0,63.0 L920.0,132.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="constructedLatticeContraction_of_inequality"/><g data-tip="1: constructedLatticeContraction_of_inequality"><circle cx="747.5" cy="97.5" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="747.5" y="101.0" text-anchor="middle" style="font-size:9.5px">1</text></g><path d="M502.1,66.0 L557.9,542.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_inequality"/><g data-tip="2: jointExistenceWithGap_of_inequality"><circle cx="546.7" cy="446.8" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="546.7" y="450.3" text-anchor="middle" style="font-size:9.5px">2</text></g><path d="M447.1,66.0 L250.5,132.8" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="oneScaleInequality_iff_gap_and_vacuum · oneScaleInequality_iff_gap_and_vacuum (with VacuumUnique)"/><g data-tip="3: oneScaleInequality_iff_gap_and_vacuum · oneScaleInequality_iff_gap_and_vacuum (with VacuumUnique)"><circle cx="348.8" cy="99.4" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="348.8" y="102.9" text-anchor="middle" style="font-size:9.5px">3</text></g><path d="M547.6,66.0 L722.4,132.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="oneScaleInequality_iff_gap_and_vacuum · oneScaleInequality_iff_gap_and_vacuum (with OneScaleGap)"/><g data-tip="4: oneScaleInequality_iff_gap_and_vacuum · oneScaleInequality_iff_gap_and_vacuum (with OneScaleGap)"><circle cx="635.0" cy="99.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="635.0" y="102.5" text-anchor="middle" style="font-size:9.5px">4</text></g><path d="M1119.0,48.0 Q1201.2,136.5 1115.5,225.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="constructedBlockContraction_of_uniform"/><g data-tip="5: constructedBlockContraction_of_uniform"><circle cx="1159.2" cy="136.5" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="1159.2" y="140.0" text-anchor="middle" style="font-size:9.5px">5</text></g><path d="M1010.0,66.0 L1010.0,132.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="constructedLatticeContraction_of_uniform"/><g data-tip="6: constructedLatticeContraction_of_uniform"><circle cx="1010.0" cy="99.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="1010.0" y="102.5" text-anchor="middle" style="font-size:9.5px">6</text></g><path d="M901.0,48.0 H880 V560.0 H645.5" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_uniformClustering"/><g data-tip="7: jointExistenceWithGap_of_uniformClustering"><circle cx="891.5" cy="48.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="891.5" y="51.5" text-anchor="middle" style="font-size:9.5px">7</text></g><path d="M215.8,168.0 L544.2,542.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_gap · jointExistenceWithGap_of_gap_and_vacuum (with VacuumUnique)"/><g data-tip="8: jointExistenceWithGap_of_gap · jointExistenceWithGap_of_gap_and_vacuum (with VacuumUnique)"><circle cx="478.5" cy="467.2" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="478.5" y="470.7" text-anchor="middle" style="font-size:9.5px">8</text></g><path d="M249.4,168.0 L562.6,282.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="mixedWordDecay_of_gap"/><g data-tip="9: mixedWordDecay_of_gap"><circle cx="406.0" cy="225.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="406.0" y="228.5" text-anchor="middle" style="font-size:9.5px">9</text></g><path d="M227.6,168.0 L402.4,282.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="wordLossContraction_of_gap"/><g data-tip="10: wordLossContraction_of_gap"><circle cx="315.0" cy="225.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="315.0" y="228.5" text-anchor="middle" style="font-size:9.5px">10</text></g><path d="M760.8,168.0 L569.2,542.0" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_gap_and_vacuum (with OneScaleGap)"/><g data-tip="11: jointExistenceWithGap_of_gap_and_vacuum (with OneScaleGap)"><circle cx="607.5" cy="467.2" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="607.5" y="470.7" text-anchor="middle" style="font-size:9.5px">11</text></g><path d="M1010.0,168.0 L1010.0,207.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" data-tip="constructedBlockContraction_of_lattice · constructedLatticeContraction_iff_block · constructedLatticeContraction_of_block"/><g data-tip="12: constructedBlockContraction_of_lattice · constructedLatticeContraction_iff_block · constructedLatticeContraction_of_block"><circle cx="1010.0" cy="187.5" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="1010.0" y="191.0" text-anchor="middle" style="font-size:9.5px">12</text></g><path d="M897.5,150.0 H880 V560.0 H645.5" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_latticeContraction"/><g data-tip="13: jointExistenceWithGap_of_latticeContraction"><circle cx="889.8" cy="150.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="889.8" y="153.5" text-anchor="middle" style="font-size:9.5px">13</text></g><path d="M1010.0,243.0 L1010.0,282.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" data-tip="constructedBlockContraction_iff_areaContraction"/><g data-tip="14: constructedBlockContraction_iff_areaContraction"><circle cx="1010.0" cy="262.5" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="1010.0" y="266.0" text-anchor="middle" style="font-size:9.5px">14</text></g><path d="M1115.5,225.0 Q1191.0,300.0 1105.0,375.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" data-tip="constructedBlockContraction_iff_kreinIndexOne"/><g data-tip="15: constructedBlockContraction_iff_kreinIndexOne"><circle cx="1150.6" cy="300.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="1150.6" y="303.5" text-anchor="middle" style="font-size:9.5px">15</text></g><path d="M1115.5,225.0 Q1209.8,337.5 1098.0,450.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" data-tip="constructedLatticeArea_iff_block · constructedLatticeArea_of_block · constructedBlockContraction_of_latticeArea"/><g data-tip="16: constructedLatticeArea_iff_block · constructedLatticeArea_of_block · constructedBlockContraction_of_latticeArea"><circle cx="1158.2" cy="337.5" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="1158.2" y="341.0" text-anchor="middle" style="font-size:9.5px">16</text></g><path d="M904.5,225.0 H880 V560.0 H645.5" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_blockContraction"/><g data-tip="17: jointExistenceWithGap_of_blockContraction"><circle cx="893.2" cy="225.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="893.2" y="228.5" text-anchor="middle" style="font-size:9.5px">17</text></g><path d="M115.1,318.0 L526.9,542.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_dyadicDrop"/><g data-tip="18: jointExistenceWithGap_of_dyadicDrop"><circle cx="321.0" cy="430.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="321.0" y="433.5" text-anchor="middle" style="font-size:9.5px">18</text></g><path d="M90.0,285.0 Q256.0,218.2 422.0,285.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" data-tip="wordDyadicDrop_iff_lossContraction · wordLossContraction_of_dyadicDrop · wordDyadicDrop_of_lossContraction"/><g data-tip="19: wordDyadicDrop_iff_lossContraction · wordLossContraction_of_dyadicDrop · wordDyadicDrop_of_lossContraction"><circle cx="256.0" cy="251.6" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="256.0" y="255.1" text-anchor="middle" style="font-size:9.5px">19</text></g><path d="M302.0,300.0 L351.5,300.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" data-tip="wordLossRate_iff_lossContraction"/><g data-tip="20: wordLossRate_iff_lossContraction"><circle cx="326.8" cy="300.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="326.8" y="303.5" text-anchor="middle" style="font-size:9.5px">20</text></g><path d="M439.0,318.0 L551.0,542.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_lossContraction"/><g data-tip="21: jointExistenceWithGap_of_lossContraction"><circle cx="495.0" cy="430.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="495.0" y="433.5" text-anchor="middle" style="font-size:9.5px">21</text></g><path d="M508.5,300.0 L551.0,300.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" data-tip="mixedWordDecay_of_lossContraction · wordLossContraction_iff_mixedWordDecay · wordLossContraction_of_mixedWordDecay"/><g data-tip="22: mixedWordDecay_of_lossContraction · wordLossContraction_iff_mixedWordDecay · wordLossContraction_of_mixedWordDecay"><circle cx="529.8" cy="300.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="529.8" y="303.5" text-anchor="middle" style="font-size:9.5px">22</text></g><path d="M438.0,285.0 Q610.0,216.8 782.0,285.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" data-tip="wordCompressionRate_iff_lossContraction"/><g data-tip="23: wordCompressionRate_iff_lossContraction"><circle cx="610.0" cy="250.9" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="610.0" y="254.4" text-anchor="middle" style="font-size:9.5px">23</text></g><path d="M608.4,318.0 L563.6,542.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_mixedWordDecay"/><g data-tip="24: jointExistenceWithGap_of_mixedWordDecay"><circle cx="586.0" cy="430.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="586.0" y="433.5" text-anchor="middle" style="font-size:9.5px">24</text></g><path d="M673.0,300.0 L711.5,300.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)" data-tip="wordCompressionRate_iff_mixedWordDecay"/><g data-tip="25: wordCompressionRate_iff_mixedWordDecay"><circle cx="692.2" cy="300.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="692.2" y="303.5" text-anchor="middle" style="font-size:9.5px">25</text></g><path d="M774.1,318.0 L575.9,542.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_compressionRate"/><g data-tip="26: jointExistenceWithGap_of_compressionRate"><circle cx="675.0" cy="430.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="675.0" y="433.5" text-anchor="middle" style="font-size:9.5px">26</text></g><path d="M908.0,300.0 H880 V560.0 H645.5" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_areaContraction"/><g data-tip="27: jointExistenceWithGap_of_areaContraction"><circle cx="895.0" cy="300.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="895.0" y="303.5" text-anchor="middle" style="font-size:9.5px">27</text></g><path d="M915.0,375.0 H880 V560.0 H645.5" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_kreinIndexOne"/><g data-tip="28: jointExistenceWithGap_of_kreinIndexOne"><circle cx="898.5" cy="375.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="898.5" y="378.5" text-anchor="middle" style="font-size:9.5px">28</text></g><path d="M922.0,450.0 H880 V560.0 H645.5" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="jointExistenceWithGap_of_latticeArea"/><g data-tip="29: jointExistenceWithGap_of_latticeArea"><circle cx="902.0" cy="450.0" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="902.0" y="453.5" text-anchor="middle" style="font-size:9.5px">29</text></g><path d="M560.0,578.0 L560.0,617.0" fill="none" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ah)" data-tip="JointExistenceWithGap.toJointExistence"/><g data-tip="30: JointExistenceWithGap.toJointExistence"><circle cx="560.0" cy="597.5" r="8" fill="var(--panel)" stroke="var(--muted)"/><text x="560.0" y="601.0" text-anchor="middle" style="font-size:9.5px">30</text></g><a href="index.html#/stmt/YangMills.OneScaleInequality"><g data-tip="OneScaleInequality: hypothesis"><rect x="428.0" y="33.0" width="144.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="500.0" y="52.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">OneScaleInequality</text></g></a><a href="index.html#/stmt/YangMills.OneScaleGap"><g data-tip="OneScaleGap: hypothesis"><rect x="152.5" y="135.0" width="95.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="200.0" y="154.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">OneScaleGap</text></g></a><a href="index.html#/stmt/YangMills.VacuumUnique"><g data-tip="VacuumUnique: hypothesis"><rect x="719.0" y="135.0" width="102.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="770.0" y="154.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">VacuumUnique</text></g></a><a href="index.html#/stmt/YangMills.WordDyadicDrop"><g data-tip="WordDyadicDrop: hypothesis"><rect x="24.0" y="285.0" width="116.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="82.0" y="304.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">WordDyadicDrop</text></g></a><a href="index.html#/stmt/YangMills.WordLossRate"><g data-tip="WordLossRate: hypothesis"><rect x="197.0" y="285.0" width="102.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="248.0" y="304.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">WordLossRate</text></g></a><a href="index.html#/stmt/YangMills.WordLossContraction"><g data-tip="WordLossContraction: open: the sorry"><rect x="354.5" y="285.0" width="151.0" height="30" rx="7" fill="var(--open-bg)" stroke="var(--open)" stroke-width="1.4"/><text x="430.0" y="304.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">WordLossContraction</text></g></a><a href="index.html#/stmt/YangMills.MixedWordDecay"><g data-tip="MixedWordDecay: from the sorry"><rect x="554.0" y="285.0" width="116.0" height="30" rx="7" fill="var(--live-bg)" stroke="var(--live)" stroke-width="1.4"/><text x="612.0" y="304.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">MixedWordDecay</text></g></a><a href="index.html#/stmt/YangMills.WordCompressionRate"><g data-tip="WordCompressionRate: hypothesis"><rect x="714.5" y="285.0" width="151.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="790.0" y="304.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">WordCompressionRate</text></g></a><a href="index.html#/stmt/YangMills.ConstructedUniformClustering"><g data-tip="ConstructedUniformClustering: hypothesis"><rect x="903.0" y="33.0" width="214.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="1010.0" y="52.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">ConstructedUniformClustering</text></g></a><a href="index.html#/stmt/YangMills.ConstructedLatticeContraction"><g data-tip="ConstructedLatticeContraction: hypothesis"><rect x="899.5" y="135.0" width="221.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="1010.0" y="154.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">ConstructedLatticeContraction</text></g></a><a href="index.html#/stmt/YangMills.ConstructedBlockContraction"><g data-tip="ConstructedBlockContraction: hypothesis"><rect x="906.5" y="210.0" width="207.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="1010.0" y="229.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">ConstructedBlockContraction</text></g></a><a href="index.html#/stmt/YangMills.ConstructedAreaContraction"><g data-tip="ConstructedAreaContraction: hypothesis"><rect x="910.0" y="285.0" width="200.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="1010.0" y="304.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">ConstructedAreaContraction</text></g></a><a href="index.html#/stmt/YangMills.ConstructedKreinIndexOne"><g data-tip="ConstructedKreinIndexOne: hypothesis"><rect x="917.0" y="360.0" width="186.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="1010.0" y="379.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">ConstructedKreinIndexOne</text></g></a><a href="index.html#/stmt/YangMills.ConstructedLatticeArea"><g data-tip="ConstructedLatticeArea: hypothesis"><rect x="924.0" y="435.0" width="172.0" height="30" rx="7" fill="var(--equiv-bg)" stroke="var(--equiv)" stroke-width="1.4"/><text x="1010.0" y="454.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">ConstructedLatticeArea</text></g></a><a href="index.html#/stmt/YangMills.JointExistenceWithGap"><g data-tip="JointExistenceWithGap: from the sorry"><rect x="477.5" y="545.0" width="165.0" height="30" rx="15" fill="var(--live-bg)" stroke="var(--live)" stroke-width="2.2"/><text x="560.0" y="564.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">JointExistenceWithGap</text></g></a><a href="index.html#/stmt/YangMills.JointExistence"><g data-tip="JointExistence: proved"><rect x="502.0" y="620.0" width="116.0" height="30" rx="7" fill="var(--sealed-bg)" stroke="var(--sealed)" stroke-width="1.4"/><text x="560.0" y="639.0" text-anchor="middle" class="ink" style="font-family:var(--mono);font-size:11.5px">JointExistence</text></g></a></svg></div>
+<h3>The arrows, numbered as drawn</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>from</th><th></th><th>to</th><th>by (Lean)</th></tr></thead><tbody><tr><td class="n">1</td><td><a class="mono" href="index.html#/stmt/YangMills.OneScaleInequality">OneScaleInequality</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedLatticeContraction">ConstructedLatticeContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.constructedLatticeContraction_of_inequality">constructedLatticeContraction_of_inequality</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span></td></tr><tr><td class="n">2</td><td><a class="mono" href="index.html#/stmt/YangMills.OneScaleInequality">OneScaleInequality</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_inequality">jointExistenceWithGap_of_inequality</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">3</td><td><a class="mono" href="index.html#/stmt/YangMills.OneScaleInequality">OneScaleInequality</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹; ⟸ with a second hypothesis</td><td><a class="mono" href="index.html#/stmt/YangMills.OneScaleGap">OneScaleGap</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.oneScaleInequality_iff_gap_and_vacuum">oneScaleInequality_iff_gap_and_vacuum</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><br><a class="mono" href="index.html#/node/YangMills.oneScaleInequality_iff_gap_and_vacuum">oneScaleInequality_iff_gap_and_vacuum</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span> <span class=note>with VacuumUnique</span></td></tr><tr><td class="n">4</td><td><a class="mono" href="index.html#/stmt/YangMills.OneScaleInequality">OneScaleInequality</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹; ⟸ with a second hypothesis</td><td><a class="mono" href="index.html#/stmt/YangMills.VacuumUnique">VacuumUnique</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.oneScaleInequality_iff_gap_and_vacuum">oneScaleInequality_iff_gap_and_vacuum</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><br><a class="mono" href="index.html#/node/YangMills.oneScaleInequality_iff_gap_and_vacuum">oneScaleInequality_iff_gap_and_vacuum</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span> <span class=note>with OneScaleGap</span></td></tr><tr><td class="n">5</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedUniformClustering">ConstructedUniformClustering</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedBlockContraction">ConstructedBlockContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.constructedBlockContraction_of_uniform">constructedBlockContraction_of_uniform</a> <span class="badge b-sealed">proved</span></td></tr><tr><td class="n">6</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedUniformClustering">ConstructedUniformClustering</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedLatticeContraction">ConstructedLatticeContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.constructedLatticeContraction_of_uniform">constructedLatticeContraction_of_uniform</a> <span class="badge b-sealed">proved</span></td></tr><tr><td class="n">7</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedUniformClustering">ConstructedUniformClustering</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_uniformClustering">jointExistenceWithGap_of_uniformClustering</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">8</td><td><a class="mono" href="index.html#/stmt/YangMills.OneScaleGap">OneScaleGap</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_gap">jointExistenceWithGap_of_gap</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span><br><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_gap_and_vacuum">jointExistenceWithGap_of_gap_and_vacuum</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span> <span class=note>with VacuumUnique</span></td></tr><tr><td class="n">9</td><td><a class="mono" href="index.html#/stmt/YangMills.OneScaleGap">OneScaleGap</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.MixedWordDecay">MixedWordDecay</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/node/YangMills.mixedWordDecay_of_gap">mixedWordDecay_of_gap</a> <span class="badge b-sealed">proved</span></td></tr><tr><td class="n">10</td><td><a class="mono" href="index.html#/stmt/YangMills.OneScaleGap">OneScaleGap</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.WordLossContraction">WordLossContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-open">open: the sorry</span></td><td><a class="mono" href="index.html#/node/YangMills.wordLossContraction_of_gap">wordLossContraction_of_gap</a> <span class="badge b-sealed">proved</span></td></tr><tr><td class="n">11</td><td><a class="mono" href="index.html#/stmt/YangMills.VacuumUnique">VacuumUnique</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_gap_and_vacuum">jointExistenceWithGap_of_gap_and_vacuum</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span> <span class=note>with OneScaleGap</span></td></tr><tr><td class="n">12</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedLatticeContraction">ConstructedLatticeContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟺</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedBlockContraction">ConstructedBlockContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.constructedBlockContraction_of_lattice">constructedBlockContraction_of_lattice</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><br><a class="mono" href="index.html#/node/YangMills.constructedLatticeContraction_iff_block">constructedLatticeContraction_iff_block</a> <span class="badge b-sealed">proved</span><br><a class="mono" href="index.html#/node/YangMills.constructedLatticeContraction_of_block">constructedLatticeContraction_of_block</a> <span class="badge b-sealed">proved</span></td></tr><tr><td class="n">13</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedLatticeContraction">ConstructedLatticeContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_latticeContraction">jointExistenceWithGap_of_latticeContraction</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">14</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedBlockContraction">ConstructedBlockContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟺</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedAreaContraction">ConstructedAreaContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.constructedBlockContraction_iff_areaContraction">constructedBlockContraction_iff_areaContraction</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span></td></tr><tr><td class="n">15</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedBlockContraction">ConstructedBlockContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟺</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedKreinIndexOne">ConstructedKreinIndexOne</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.constructedBlockContraction_iff_kreinIndexOne">constructedBlockContraction_iff_kreinIndexOne</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span></td></tr><tr><td class="n">16</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedBlockContraction">ConstructedBlockContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟺</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedLatticeArea">ConstructedLatticeArea</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.constructedLatticeArea_iff_block">constructedLatticeArea_iff_block</a> <span class="badge b-sealed">proved</span><br><a class="mono" href="index.html#/node/YangMills.constructedLatticeArea_of_block">constructedLatticeArea_of_block</a> <span class="badge b-sealed">proved</span><br><a class="mono" href="index.html#/node/YangMills.constructedBlockContraction_of_latticeArea">constructedBlockContraction_of_latticeArea</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span></td></tr><tr><td class="n">17</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedBlockContraction">ConstructedBlockContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_blockContraction">jointExistenceWithGap_of_blockContraction</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">18</td><td><a class="mono" href="index.html#/stmt/YangMills.WordDyadicDrop">WordDyadicDrop</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_dyadicDrop">jointExistenceWithGap_of_dyadicDrop</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">19</td><td><a class="mono" href="index.html#/stmt/YangMills.WordDyadicDrop">WordDyadicDrop</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟺</td><td><a class="mono" href="index.html#/stmt/YangMills.WordLossContraction">WordLossContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-open">open: the sorry</span></td><td><a class="mono" href="index.html#/node/YangMills.wordDyadicDrop_iff_lossContraction">wordDyadicDrop_iff_lossContraction</a> <span class="badge b-sealed">proved</span><br><a class="mono" href="index.html#/node/YangMills.wordLossContraction_of_dyadicDrop">wordLossContraction_of_dyadicDrop</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><br><a class="mono" href="index.html#/node/YangMills.wordDyadicDrop_of_lossContraction">wordDyadicDrop_of_lossContraction</a> <span class="badge b-sealed">proved</span></td></tr><tr><td class="n">20</td><td><a class="mono" href="index.html#/stmt/YangMills.WordLossRate">WordLossRate</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟺</td><td><a class="mono" href="index.html#/stmt/YangMills.WordLossContraction">WordLossContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-open">open: the sorry</span></td><td><a class="mono" href="index.html#/node/YangMills.wordLossRate_iff_lossContraction">wordLossRate_iff_lossContraction</a> <span class="badge b-sealed">proved</span></td></tr><tr><td class="n">21</td><td><a class="mono" href="index.html#/stmt/YangMills.WordLossContraction">WordLossContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-open">open: the sorry</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_lossContraction">jointExistenceWithGap_of_lossContraction</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">22</td><td><a class="mono" href="index.html#/stmt/YangMills.WordLossContraction">WordLossContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-open">open: the sorry</span></td><td>⟺</td><td><a class="mono" href="index.html#/stmt/YangMills.MixedWordDecay">MixedWordDecay</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/node/YangMills.mixedWordDecay_of_lossContraction">mixedWordDecay_of_lossContraction</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><br><a class="mono" href="index.html#/node/YangMills.wordLossContraction_iff_mixedWordDecay">wordLossContraction_iff_mixedWordDecay</a> <span class="badge b-sealed">proved</span><br><a class="mono" href="index.html#/node/YangMills.wordLossContraction_of_mixedWordDecay">wordLossContraction_of_mixedWordDecay</a> <span class="badge b-sealed">proved</span></td></tr><tr><td class="n">23</td><td><a class="mono" href="index.html#/stmt/YangMills.WordLossContraction">WordLossContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-open">open: the sorry</span></td><td>⟺</td><td><a class="mono" href="index.html#/stmt/YangMills.WordCompressionRate">WordCompressionRate</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.wordCompressionRate_iff_lossContraction">wordCompressionRate_iff_lossContraction</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span></td></tr><tr><td class="n">24</td><td><a class="mono" href="index.html#/stmt/YangMills.MixedWordDecay">MixedWordDecay</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_mixedWordDecay">jointExistenceWithGap_of_mixedWordDecay</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">25</td><td><a class="mono" href="index.html#/stmt/YangMills.MixedWordDecay">MixedWordDecay</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td>⟺</td><td><a class="mono" href="index.html#/stmt/YangMills.WordCompressionRate">WordCompressionRate</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td><a class="mono" href="index.html#/node/YangMills.wordCompressionRate_iff_mixedWordDecay">wordCompressionRate_iff_mixedWordDecay</a> <span class="badge b-sealed">proved</span></td></tr><tr><td class="n">26</td><td><a class="mono" href="index.html#/stmt/YangMills.WordCompressionRate">WordCompressionRate</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_compressionRate">jointExistenceWithGap_of_compressionRate</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">27</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedAreaContraction">ConstructedAreaContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_areaContraction">jointExistenceWithGap_of_areaContraction</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">28</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedKreinIndexOne">ConstructedKreinIndexOne</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_kreinIndexOne">jointExistenceWithGap_of_kreinIndexOne</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">29</td><td><a class="mono" href="index.html#/stmt/YangMills.ConstructedLatticeArea">ConstructedLatticeArea</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_latticeArea">jointExistenceWithGap_of_latticeArea</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span></td></tr><tr><td class="n">30</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistenceWithGap">JointExistenceWithGap</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span></td><td>⟹</td><td><a class="mono" href="index.html#/stmt/YangMills.JointExistence">JointExistence</a> <span class="badge b-stmt">statement</span><span class="badge b-sealed">proved</span></td><td><a class="mono" href="index.html#/node/YangMills.JointExistenceWithGap.toJointExistence">JointExistenceWithGap.toJointExistence</a> <span class="badge b-sealed">proved</span></td></tr></tbody></table></div>
+<h3>The equivalence classes</h3>
+<p class="li"><span class="mk">•</span> <a class="mono" href="index.html#/stmt/YangMills.MixedWordDecay">MixedWordDecay</a> <span class="badge b-stmt">statement</span><span class="badge b-live">from the sorry</span> ⟺ <a class="mono" href="index.html#/stmt/YangMills.WordCompressionRate">WordCompressionRate</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> ⟺ <a class="mono" href="index.html#/stmt/YangMills.WordDyadicDrop">WordDyadicDrop</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> ⟺ <a class="mono" href="index.html#/stmt/YangMills.WordLossContraction">WordLossContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-open">open: the sorry</span> ⟺ <a class="mono" href="index.html#/stmt/YangMills.WordLossRate">WordLossRate</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></p><p class="li"><span class="mk">•</span> <a class="mono" href="index.html#/stmt/YangMills.ConstructedAreaContraction">ConstructedAreaContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> ⟺ <a class="mono" href="index.html#/stmt/YangMills.ConstructedBlockContraction">ConstructedBlockContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> ⟺ <a class="mono" href="index.html#/stmt/YangMills.ConstructedKreinIndexOne">ConstructedKreinIndexOne</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> ⟺ <a class="mono" href="index.html#/stmt/YangMills.ConstructedLatticeArea">ConstructedLatticeArea</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> ⟺ <a class="mono" href="index.html#/stmt/YangMills.ConstructedLatticeContraction">ConstructedLatticeContraction</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></p>
+<p>Two classes, and they are not joined by an equivalence: the <span class="mono">Word…</span> class quantifies over
+every <span class="mono">Final</span>, the <span class="mono">Constructed…</span> class asserts one family (the
+quantifier of <code>TheirTheorem.lean</code>). <a class="mono" href="index.html#/stmt/YangMills.OneScaleInequality">OneScaleInequality</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> reaches both, and it is the conjunction
+of a gap statement and a vacuum statement (<a class="mono" href="index.html#/node/YangMills.oneScaleInequality_iff_gap_and_vacuum">oneScaleInequality_iff_gap_and_vacuum</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>).</p>
+<h3>The forms on the semigroup (predicates)</h3>
+<p>The same statement at one scale, on the Osterwalder–Schrader space of a chamber, in its linear-algebra forms: the
+pencil <span class="mono">w²‖u‖² − ‖E_ℓu‖²</span> nonnegative off the vacuum; no negative-definite plane of the
+pencil (Krein index one); contraction of the area of every pair (the swap-odd part of two copies, where there is no
+vacuum); and the same on the lattice family, in both directions.</p>
+<div class="card lean"><h4>Lean: KreinPencil, ReplicaArea, LatticeContraction, SmearedVectors, SecondDifference</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_pencil_nonneg">contractsAt_iff_pencil_nonneg</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hw : 0 ≤ w)
+⊢ YangMills.ContractsAt V ℓ w ↔ ∀ (u : V.H.space), inner ℂ V.omega u = 0 → 0 ≤ YangMills.pencil V ℓ w u</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_pencil_paid">contractsAt_iff_pencil_paid</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hb : S.Basic)
+(hw : 0 ≤ w)
+⊢ YangMills.ContractsAt V ℓ w ↔ ∀ (u : V.H.space), 0 ≤ YangMills.pencil V ℓ w u + (1 - w ^ 2) * ‖inner ℂ V.omega u‖ ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_no_negPlane">contractsAt_iff_no_negPlane</a> <span class="badge b-sealed">proved</span><pre class="cc">(hb : S.Basic)
+(hw0 : 0 ≤ w)
+(hw1 : w &lt; 1)
+⊢ YangMills.ContractsAt V ℓ w ↔ ∀ (u v : V.H.space), ¬YangMills.NegPlane V ℓ w u v</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.NegPlane">NegPlane</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {G} {C} {S} V ℓ w u v =&gt;
+  LinearIndependent ℂ ![u, v] ∧ ∀ (a b : ℂ), (a, b) ≠ 0 → YangMills.pencil V ℓ w (a • u + b • v) &lt; 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_iff_area">contractsAt_iff_area</a> <span class="badge b-sealed">proved</span><pre class="cc">(hb : S.Basic)
+(hw0 : 0 ≤ w)
+(hw1 : w ≤ 1)
+⊢ YangMills.ContractsAt V ℓ w ↔
+  ∀ (u v : V.H.space), YangMills.gramDet ((V.flow.E ℓ) u) ((V.flow.E ℓ) v) ≤ w ^ 2 * YangMills.gramDet u v</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.Swap.contractsAt_iff_even_odd">Swap.contractsAt_iff_even_odd</a> <span class="badge b-sealed">proved</span><pre class="cc">(σ : YangMills.Swap V)
+(hw : 0 ≤ w)
+⊢ YangMills.ContractsAt V ℓ w ↔
+  (∀ (u : V.H.space), σ.W u = -u → 0 ≤ YangMills.pencil V ℓ w u) ∧
+    ∀ (u : V.H.space), σ.W u = u → inner ℂ V.omega u = 0 → 0 ≤ YangMills.pencil V ℓ w u</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.LatticeBlockContraction">LatticeBlockContraction</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {G} C f s κ =&gt;
+  ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),
+    0 &lt; ε →
+      ∀ᶠ (x : ℕ × ℕ) in f.fuse,
+        (∑ i, ∑ j, star (c i) * c j * YangMills.latticePair C x.1 x.2 (W i) (YangMills.shiftTest s (W j))).re -
+            ‖∑ j, c j * YangMills.latticeMean C x.1 x.2 (W j)‖ ^ 2 ≤
+          κ *
+              ((∑ i, ∑ j, star (c i) * c j * YangMills.latticePair C x.1 x.2 (W i) (W j)).re -
+                ‖∑ j, c j * YangMills.latticeMean C x.1 x.2 (W j)‖ ^ 2) +
+            ε</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_of_lattice">contractsAt_of_lattice</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(hκ : 0 ≤ κ)
+(h : YangMills.LatticeBlockContraction C p (ℓ + ℓ) κ)
+⊢ YangMills.ContractsAt F.α.room ℓ √κ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.latticeBlockContraction_of_contractsAt">latticeBlockContraction_of_contractsAt</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(hc : YangMills.ContractsAt F.α.room ℓ w)
+⊢ YangMills.LatticeBlockContraction C p (ℓ + ℓ) (w ^ 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.LatticeAreaContraction">LatticeAreaContraction</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {G} C f s κ =&gt;
+  ∀ (m n : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (W&#x27; : Fin n → YM.Table.PastTest C.book YM.timeAxis)
+    (c : Fin m → ℂ) (d : Fin n → ℂ) (ε : ℝ),
+    0 &lt; ε →
+      ∀ᶠ (x : ℕ × ℕ) in f.fuse,
+        YangMills.areaOf (YangMills.latticeForm C x.1 x.2 W (fun j =&gt; YangMills.shiftTest s (W j)) c c)
+            (YangMills.latticeForm C x.1 x.2 W&#x27; (fun j =&gt; YangMills.shiftTest s (W&#x27; j)) d d)
+            (YangMills.latticeForm C x.1 x.2 W (fun j =&gt; YangMills.shiftTest s (W&#x27; j)) c d) ≤
+          κ *
+              YangMills.areaOf (YangMills.latticeForm C x.1 x.2 W W c c) (YangMills.latticeForm C x.1 x.2 W&#x27; W&#x27; d d)
+                (YangMills.latticeForm C x.1 x.2 W W&#x27; c d) +
+            ε</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_of_latticeArea">contractsAt_of_latticeArea</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(hκ : 0 ≤ κ)
+(h : YangMills.LatticeAreaContraction C p (ℓ + ℓ) κ)
+⊢ YangMills.ContractsAt F.α.room ℓ √κ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.latticeAreaContraction_of_contractsAt">latticeAreaContraction_of_contractsAt</a> <span class="badge b-sealed">proved</span><pre class="cc">(F : YM.Spec.Final C p S)
+(hc : YangMills.ContractsAt F.α.room ℓ w)
+(hw0 : 0 ≤ w)
+(hw1 : w ≤ 1)
+⊢ YangMills.LatticeAreaContraction C p (ℓ + ℓ) (w ^ 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.latticeGapAbove_iff_gapAbove">latticeGapAbove_iff_gapAbove</a> <span class="badge b-sealed">proved</span><pre class="cc">(F : YM.Spec.Final C p S)
+⊢ YangMills.LatticeGapAbove C p (ℓ + ℓ) κ ↔ YangMills.GapAbove F.α.room ℓ κ</pre></div></div>
+<h3>The loss of one word, and why one failure lasts for ever</h3>
+<p>For a word <span class="mono">W</span> put <span class="mono">C(t) = S(θW · τ_t W)</span> and
+<span class="mono">D_k = Re C(ks) − Re C((k+1)s)</span>. The loss sequence is nonnegative, nonincreasing and
+log-convex: <span class="mono">D_{k+1}² ≤ D_k D_{k+2}</span> (<a class="mono" href="index.html#/node/YangMills.loss_sq_le">loss_sq_le</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>), so the ratio
+<span class="mono">D_{k+1}/D_k</span> never decreases. If it exceeds <span class="mono">q</span> once, at a step
+<span class="mono">j</span>, then from that step on the sequence stays above a geometric sequence of ratio
+<span class="mono">r &gt; q</span> (<a class="mono" href="index.html#/node/YangMills.lower_of_not_contract">lower_of_not_contract</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>). So any bound <span class="mono">K qᵐ</span> at
+arbitrarily sparse steps forces the contraction at every step (<a class="mono" href="index.html#/node/YangMills.contract_of_frequently_le_pow">contract_of_frequently_le_pow</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span>), and the
+dyadic form <a class="mono" href="index.html#/stmt/YangMills.WordDyadicDrop">WordDyadicDrop</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> is equivalent to the open statement. The model below is a vector with weight on
+three eigenvalues of one step; its loss is a positive mixture of geometric sequences.</p>
+<div class="controls">
+<div class="ctl"><label>slowest eigenvalue of one step <span class="mono">e^{−sE_min}</span> = <b id="lrv"></b></label><input type="range" id="lr" min="0.3" max="0.995" step="0.005" value="0.8"></div>
+<div class="ctl"><label>its weight = <b id="lwv"></b></label><input type="range" id="lw" min="0.0001" max="0.2" step="0.0001" value="0.004"></div>
+<div class="ctl"><label>test ratio <span class="mono">q</span> = <b id="lqv"></b></label><input type="range" id="lq" min="0.2" max="0.99" step="0.005" value="0.6"></div></div>
+<div class="grid2">
+<div class="chart"><h4>log D_k: convex</h4><div class="cap">Dashed: the geometric lower bound rⁿ D_j from the first step j where the ratio exceeds q (r the ratio there), and the sequence q^(n) D_j it beats.</div><div id="c_lc"></div></div>
+<div class="chart"><h4>The ratio D_(k+1)/D_k: nondecreasing</h4><div class="cap">It tends to the slowest eigenvalue; past q once, above q for ever.</div><div id="c_lc2"></div></div>
+</div>
+<div class="stats" id="st_lc"></div>
+<div class="card lean"><h4>Lean: LossContraction, OpeningWord</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.loss_sq_le">loss_sq_le</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h : NNReal)
+(z : V.H.space)
+(k : ℕ)
+⊢ YangMills.loss V h z (k + 1) ^ 2 ≤ YangMills.loss V h z k * YangMills.loss V h z (k + 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.loss_offGround">loss_offGround</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h : NNReal)
+(z : V.H.space)
+(k : ℕ)
+⊢ YangMills.loss V h (YangMills.offGround V z) k = YangMills.loss V h z k</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contract_of_later">contract_of_later</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h0 : ∀ (k : ℕ), 0 ≤ D k)
+(hsq : ∀ (k : ℕ), D (k + 1) ^ 2 ≤ D k * D (k + 2))
+(hκ : 0 ≤ κ)
+(d : ℕ)
+(k : ℕ)
+(_ : D (k + d + 1) ≤ κ * D (k + d))
+⊢ D (k + 1) ≤ κ * D k</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.loss_contract_of_form">loss_contract_of_form</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(u : V.H.space)
+(m : ℕ)
+(h : 0 ≤
+  κ * ‖(V.flow.E (m • ℓ)) u‖ ^ 2 - (1 + κ) * ‖(V.flow.E ℓ) ((V.flow.E (m • ℓ)) u)‖ ^ 2 +
+    ‖(V.flow.E (ℓ + ℓ)) ((V.flow.E (m • ℓ)) u)‖ ^ 2)
+⊢ YangMills.loss V ℓ u (m + 1) ≤ κ * YangMills.loss V ℓ u m</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.mem_groundDecaying_of_loss">mem_groundDecaying_of_loss</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hh : 0 &lt; h)
+(hκ0 : 0 &lt; κ)
+(hκ1 : κ &lt; 1)
+(hf : ∀ (N : ℕ), ∃ m, N ≤ m ∧ YangMills.loss V h z (m + 1) ≤ κ * YangMills.loss V h z m)
+⊢ z ∈ YangMills.groundDecaying V (-Real.log κ / (2 * ↑h))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.lower_of_not_contract">lower_of_not_contract</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h0 : ∀ (k : ℕ), 0 ≤ D k)
+(hmono : ∀ (k : ℕ), D (k + 1) ≤ D k)
+(hsq : ∀ (k : ℕ), D (k + 1) ^ 2 ≤ D k * D (k + 2))
+(hq : 0 ≤ q)
+(hlt : q * D j &lt; D (j + 1))
+⊢ 0 &lt; D j ∧ ∃ r, q &lt; r ∧ ∀ (n : ℕ), r ^ n * D j ≤ D (j + n)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contract_of_frequently_le_pow">contract_of_frequently_le_pow</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(h0 : ∀ (k : ℕ), 0 ≤ D k)
+(hmono : ∀ (k : ℕ), D (k + 1) ≤ D k)
+(hsq : ∀ (k : ℕ), D (k + 1) ^ 2 ≤ D k * D (k + 2))
+(hq : 0 &lt; q)
+(hf : ∀ (N : ℕ), ∃ m, N ≤ m ∧ D m ≤ K * q ^ m)
+(j : ℕ)
+⊢ D (j + 1) ≤ q * D j</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.Hierarchy.MixedLossContraction">Hierarchy.MixedLossContraction</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {g} {C} T star s κ =&gt;
+  ∀ (n : ℕ) (a : Fin n → T.Tag) (x : Fin n → YangMills.Spacetime),
+    YangMills.Hierarchy.FutureOrdered x →
+      ∀ (N : ℕ), ∃ m, N ≤ m ∧ T.wordLoss star s a x (m + 1) ≤ κ * T.wordLoss star s a x m</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.Hierarchy.MixedDyadicDrop">Hierarchy.MixedDyadicDrop</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun {g} {C} T star t₀ Δ =&gt;
+  ∀ (n : ℕ) (a : Fin n → T.Tag) (x : Fin n → YangMills.Spacetime),
+    YangMills.Hierarchy.FutureOrdered x →
+      ∃ K,
+        ∀ (N : ℕ),
+          ∃ k,
+            N ≤ k ∧
+              (T.wordPair star a x (2 ^ k * t₀)).re - (T.wordPair star a x (2 ^ (k + 1) * t₀)).re ≤
+                K * Real.exp (-Δ * (2 ^ k * t₀))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wordLossContraction_iff_mixedWordDecay">wordLossContraction_iff_mixedWordDecay</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.WordLossContraction ↔ YangMills.MixedWordDecay</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wordDyadicDrop_iff_lossContraction">wordDyadicDrop_iff_lossContraction</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.WordDyadicDrop ↔ YangMills.WordLossContraction</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wordCompressionRate_iff_lossContraction">wordCompressionRate_iff_lossContraction</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">⊢ YangMills.WordCompressionRate ↔ YangMills.WordLossContraction</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wordLossRate_iff_lossContraction">wordLossRate_iff_lossContraction</a> <span class="badge b-sealed">proved</span><pre class="cc">⊢ YangMills.WordLossRate ↔ YangMills.WordLossContraction</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.wordCompression_succ_le">wordCompression_succ_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(F : YM.Spec.Final C p S)
+(Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns ⋯)
+(hs : 0 ≤ s)
+(a : Fin n → S.Tag)
+(x : Fin n → YangMills.Spacetime)
+(hx : YangMills.Hierarchy.FutureOrdered x)
+(k : ℕ)
+(hpos : 0 &lt; (YangMills.hierarchy F Q).wordLoss YangMills.starTag s a x (k + 2))
+⊢ (YangMills.hierarchy F Q).wordCompression YangMills.starTag s a x (k + 1) ≤
+  (YangMills.hierarchy F Q).wordCompression YangMills.starTag s a x k</pre></div></div>
+<details class="wr"><summary><code>YMGap/LossContraction.lean</code>: Where the four words enter</summary><p class="">In the Osterwalder–Schrader space of the mixed table, with <code>z</code> the vector of the word and <code>h = s/2</code>:</p><p class="li"><span class="mk">•</span> <b>The Born rule, at two times.</b> <code>C(2t) = ‖e^{−tH}z‖²</code> is a square. At two different times, <code>⟪e^{−pH}z, e^{−qH}z⟫ = ‖e^{−rH}z‖²</code> whenever <code>p + q = 2r</code> (<code>inner_E_E</code>): the pairing depends on the sum only.</p><p class="li"><span class="mk">•</span> <b>Perfect squares.</b> <code>y ↦ ‖y‖² − ‖e^{−hH}y‖²</code> is a nonnegative form, and its Cauchy–Schwarz inequality with the Born rule at two times is <code>D_{k+1}² ≤ D_k D_{k+2}</code> (<code>loss_sq_le</code>): the ratio <code>D_{k+1}/D_k</code> never decreases. A contraction at a late step is therefore a contraction at every earlier step (<code>contract_of_later</code>).</p><p class="li"><span class="mk">•</span> <b>Ward.</b> The ground space is fixed exactly by the semigroup, so the loss does not see it (<code>loss_offGround</code>): no limit is subtracted.</p><p class="li"><span class="mk">•</span> <b>Krein, φ⁴.</b> <code>D_{m+1} ≤ κ D_m</code> is the gap form <code>κ‖u‖² − (1+κ)‖e^{−hH}u‖² + ‖e^{−2hH}u‖² ≥ 0</code> of <code>YMGap/SecondDifference.lean</code> at the one vector <code>u = e^{−mhH}z</code> (<code>loss_contract_of_form</code>).</p><p class="">Then the losses are bounded by a geometric series, the square norm off the ground space is their sum (<code>norm_E_nsmul_offGround_sq_le</code>), and the word is in <code>groundDecaying</code> (<code>mem_groundDecaying_of_loss</code>).</p></details>
+</section>
+
+<section id="finite">
+<h2>6 · What is proved in every finite volume, and why it is not the gap</h2>
+<p class="lede">On their transfer kernel of a time slice, for every <span class="mono">β ≥ 0</span> and in every finite
+volume, there is a positive continuous eigenfunction <span class="mono">Ω</span> with eigenvalue <span class="mono">λ &gt; 0</span>,
+and on every function orthogonal to the half weight the form of the kernel is at most
+<span class="mono">(1 − e^{−2β·#links}) λ</span> times the square norm
+(<a class="mono" href="index.html#/node/YangMills.FiniteVolumeGap.finite_volume_gap">FiniteVolumeGap.finite_volume_gap</a> <span class="badge b-sealed">proved</span>): the second eigenvalue is below the first by that factor. The factor
+tends to one as the number of links grows, so the mass <span class="mono">−log(1 − e^{−2β·#links})</span> tends to
+zero. That is the gap of a finite system. What the gap of the theory needs is a bound uniform in the volume. The number
+of links of their slice of side <span class="mono">n</span> is <span class="mono">3n³</span> (their
+<span class="mono">Tile a n = Row a n × Flat a</span>, <code>YM/Slice/Levels.lean</code>).</p>
+<div class="controls"><div class="ctl"><label><span class="mono">β</span> = <b id="fbv"></b> (the couplings of the ℤ₂ runs)</label><input type="range" id="fb" min="0" max="6" step="1" value="3"></div></div>
+<div class="grid2">
+<div class="chart"><h4>The proved ratio against the number of links</h4><div class="cap">Line: 1 − e^(−2β·#links), the constant of finite_volume_gap. Dots: λ₂/λ₁ computed exactly on ℤ₂ tori (scratch_small_torus/, read from its JSON): a different gauge group, shown for scale only.</div><div id="c_fv"></div>
+<div class="legend"><span style="color:var(--c2)"><i class="ln"></i>proved constant</span><span style="color:var(--c1)"><i></i>ℤ₂ run, no-flux sector r₀</span><span style="color:var(--c5)"><i></i>ℤ₂ run, flux top</span></div></div>
+<div class="chart"><h4>The mass it gives, −log(1 − e^(−2β·#links))</h4><div class="cap">Its base-10 logarithm against the side n of their slice. It falls like e^(−6βn³): the mass of a finite system, gone at the volumes of a continuum limit.</div><div id="c_fv2"></div></div>
+</div>
+<div class="stats" id="st_fv"></div>
+<h3>PLAN.md, Γ8, as written</h3>
+<div class="tbl"><table><tbody><tr><th style="width:190px">&nbsp;</th><td>Γ8</td></tr><tr><th style="width:190px">The statement</th><td><b>The gap lives in the vacuum's frame.</b> The Haar letter bounds the second eigenvalue and misses the vacuum's free energy <code>e^{fP}</code>. What a gap needs is <code>r₀ = λ₂/λ₁</code>. On exact <code>ℤ₂</code> tori <code>r₀</code> is stable in the volume away from the transition, close to <code>ℓ⁴</code> at small coupling, above <code>ℓ⁴</code> from about <code>β = 0.4</code>, and rises to one at a transition</td></tr><tr><th style="width:190px">Where</th><td>thesis Ch14 §14.4.3, addendum of 2026-11-17; <code>scratch_small_torus/RESULTS.md</code></td></tr><tr><th style="width:190px">What the record says it gives for the Wilson theory</th><td>"A bound on it is a letter in the vacuum's law, with a constant that is not the Haar letter: that is the open statement of the programme's route (contraction off the vacuum), seen exactly on small tori"</td></tr></tbody></table></div>
+<div class="card lean"><h4>Lean: FiniteVolumeGap, PositiveEigenfunction, EigenRatio, FirstEigenvalue</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FiniteVolumeGap.finite_volume_gap">FiniteVolumeGap.finite_volume_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+⊢ ∃ Ω lam,
+  Continuous Ω ∧
+    (∀ (X : YM.Slice.Leaf G a n), 0 &lt; Ω X) ∧
+      0 &lt; lam ∧
+        (∀ (X : YM.Slice.Leaf G a n), YangMills.SliceGaussLaw.transfer a β (fun Y =&gt; ↑(Ω Y)) X = ↑(lam * Ω X)) ∧
+          (∫ (X : YM.Slice.Tile a n → G.El),
+                  ∫ (Y : YM.Slice.Tile a n → G.El),
+                    ↑(Ω X) * YM.Slice.heat a β X Y * ↑(Ω Y) ∂YM.Slice.trans n G a ∂YM.Slice.trans n G a).re =
+              lam * ∫ (X : YM.Slice.Tile a n → G.El), Ω X ^ 2 ∂YM.Slice.trans n G a ∧
+            (∀ (f : YM.Slice.Leaf G a n → ℝ),
+                Continuous f →
+                  (∫ (X : YM.Slice.Tile a n → G.El),
+                        ∫ (Y : YM.Slice.Tile a n → G.El),
+                    …</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FiniteVolumeGap.second_eigenvalue_le">FiniteVolumeGap.second_eigenvalue_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+⊢ ∃ Ω lam,
+  Continuous Ω ∧
+    (∀ (X : YM.Slice.Leaf G a n), 0 &lt; Ω X) ∧
+      0 &lt; lam ∧
+        (∫ (X : YM.Slice.Tile a n → G.El),
+                ∫ (Y : YM.Slice.Tile a n → G.El),
+                  ↑(Ω X) * YM.Slice.heat a β X Y * ↑(Ω Y) ∂YM.Slice.trans n G a ∂YM.Slice.trans n G a).re =
+            lam * ∫ (X : YM.Slice.Tile a n → G.El), Ω X ^ 2 ∂YM.Slice.trans n G a ∧
+          ∀ (f₁ f₂ : YM.Slice.Leaf G a n → ℝ),
+            Continuous f₁ →
+              Continuous f₂ →
+                ∃ c₁ c₂,
+                  (c₁ ≠ 0 ∨ c₂ ≠ 0) ∧
+                    (∫ (X : YM.Slice.Tile a n → G.El),
+                          ∫ (Y : YM.Slice.Tile a n → G.El),
+                            ↑(c₁ * f₁ X + c₂  …</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FiniteVolumeGap.exists_positive_eigenfunction">FiniteVolumeGap.exists_positive_eigenfunction</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+⊢ ∃ Ω lam,
+  Continuous Ω ∧
+    (∀ (X : YM.Slice.Leaf G a n), 0 &lt; Ω X) ∧
+      0 &lt; lam ∧ ∀ (X : YM.Slice.Leaf G a n), YangMills.SliceGaussLaw.transfer a β (fun Y =&gt; ↑(Ω Y)) X = ↑(lam * Ω X)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FiniteVolumeGap.doeblin_heat">FiniteVolumeGap.doeblin_heat</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+⊢ YangMills.PositiveEigenfunction.Doeblin (YangMills.FiniteVolumeGap.kernelC G a β)
+  (YangMills.FiniteVolumeGap.halfC G a β) (Real.exp (-(2 * β * ↑(Fintype.card (YM.Slice.Tile a n)))))</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.PositiveEigenfunction.Doeblin">PositiveEigenfunction.Doeblin</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">(structure)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PositiveEigenfunction.exists_pos_eigenfunction">PositiveEigenfunction.exists_pos_eigenfunction</a> <span class="badge b-sealed">proved</span><pre class="cc">(ν : MeasureTheory.Measure S)
+(h : YangMills.PositiveEigenfunction.Doeblin k d c)
+⊢ ∃ Ω lam, 0 &lt; lam ∧ (∀ (x : S), 0 &lt; Ω x) ∧ ∀ (x : S), ∫ (y : S), k (x, y) * Ω y ∂ν = lam * Ω x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.EigenRatio.heat_form_le_of_eigenfunction">EigenRatio.heat_form_le_of_eigenfunction</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+(hΩc : Continuous Ω)
+(hΩpos : ∀ (X : YM.Slice.Leaf G a n), 0 &lt; Ω X)
+(hΩ : ∀ (X : YM.Slice.Leaf G a n), YangMills.SliceGaussLaw.transfer a β (fun Y =&gt; ↑(Ω Y)) X = ↑(lam * Ω X))
+(f : YM.Slice.Leaf G a n → ℝ)
+(hf : Continuous f)
+(h0 : ∫ (X : YM.Slice.Tile a n → G.El), YM.Slice.evenPart a β X * f X ∂YM.Slice.trans n G a = 0)
+⊢ (∫ (X : YM.Slice.Tile a n → G.El),
+      ∫ (Y : YM.Slice.Tile a n → G.El),
+        ↑(f X) * YM.Slice.heat a β X Y * ↑(f Y) ∂YM.Slice.trans n G a ∂YM.Slice.trans n G a).re ≤
+  (1 - Real.exp (-(2 * β * ↑(Fintype.card (YM.Slice.Tile a n))))) * lam *
+    ∫ (X : YM.Slice.Tile a n → G.El), f X ^ 2 ∂YM.Slice.trans n G a</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FirstEigenvalue.heat_vacuum_ge">FirstEigenvalue.heat_vacuum_ge</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(β : ℝ)
+⊢ YangMills.LatticeLetter.linkZ G β ^ Fintype.card (YM.Slice.Tile a n) *
+    Real.exp (-(β * ∫ (X : YM.Slice.Tile a n → G.El), YM.Slice.potential a X ∂YM.Slice.trans n G a)) ≤
+  (∫ (X : YM.Slice.Tile a n → G.El),
+      ∫ (Y : YM.Slice.Tile a n → G.El), YM.Slice.heat a β X Y ∂YM.Slice.trans n G a ∂YM.Slice.trans n G a).re</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FirstEigenvalue.heat_gap_window">FirstEigenvalue.heat_gap_window</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(a : YangMills.Axis)
+(hβ : 0 ≤ β)
+(hwin : 1 - Real.exp (-(2 * β)) / YangMills.LatticeLetter.linkZ G β &lt;
+  Real.exp (-(β * ∫ (X : YM.Slice.Tile a n → G.El), YM.Slice.potential a X ∂YM.Slice.trans n G a)))
+⊢ YangMills.LatticeLetter.linkZ G β ^ Fintype.card (YM.Slice.Tile a n) *
+    (1 - Real.exp (-(2 * β)) / YangMills.LatticeLetter.linkZ G β) &lt;
+  (∫ (X : YM.Slice.Tile a n → G.El),
+      ∫ (Y : YM.Slice.Tile a n → G.El), YM.Slice.heat a β X Y ∂YM.Slice.trans n G a ∂YM.Slice.trans n G a).re</pre></div></div>
+</section>
+
+<section id="phases">
+<h2>7 · The phases and the unique vacuum</h2>
+<p class="lede">Their limit is a mixture over a compact space of characters, and each phase has a unique vacuum; the
+mixed state is not shown to cluster (P7). Two things are proved here. If the mixed state clustered, every phase would
+agree with it (<a class="mono" href="index.html#/node/YangMills.Hierarchy.phase_eq_mixed">Hierarchy.phase_eq_mixed</a> <span class="badge b-sealed">proved</span>): the assessment's "short calculation". And the gap inequality of
+the mixed theory alone, with no statement about its vacuum, gives the mass gap of the selected phase, because a phase is
+a character, a character is multiplicative and bounded, and the compression of "word, time t, word" converges to a
+product at the rate of the gap (<a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_gap">jointExistenceWithGap_of_gap</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span>). The vacuum statement
+<a class="mono" href="index.html#/stmt/YangMills.VacuumUnique">VacuumUnique</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> is then off the route.</p>
+<details class="wr" open><summary><code>YMGap/PhaseGap.lean</code>: The argument</summary><p class="">The submission's phases are the characters of an algebra of operators on the ground space <code>D</code> of the mixed theory (<code>YM/Phase/Mixture.lean</code>): the correlation of a word in the phase <code>ξ</code> is the value of the character <code>ξ</code> on the compression to <code>D</code> of the word's slab operator (<code>Selection.Certificate.chosen</code>). Slab operators compose (<code>Spread.concatenate</code>) and an empty slab of length <code>t</code> is the heat semigroup (<code>Spread.blank</code>), so the compression of "reflected word, time <code>t</code>, word" is <code>P_D A* e^{−tH} A P_D</code>, with <code>A</code> the slab operator of the word. The gap inequality makes <code>e^{−tH}</code> converge to <code>P_D</code> at an exponential rate on every vector (<code>contracts_off_ground_of_gapAbove</code>, iterated here). So that compression differs from the product <code>(P_D A* P_D)(P_D A P_D)</code> of the two compressions by an operator of norm at most a constant times <code>e^{−Δt}</code>. A character is multiplicative, and a continuous character is bounded by a multiple of the operator norm (<code>Out.values</code>). Hence in every phase the reflected two-point function of a word converges to a product at the rate <code>Δ</code>. For the selected phase that is <code>Hierarchy.DiagonalDecay</code>, which gives its mass gap (<code>Hierarchy.hasMassGap_of_diagonalDecay</code>, <code>YMGap/EuclideanGap.lean</code>).</p></details>
+<div class="card lean"><h4>Lean: PhaseUniqueness, PhaseGap, ConstructedPhases, SecondDifference</h4><div class="ctx"><a class="mono" href="index.html#/node/YangMills.Hierarchy.phase_eq_mixed">Hierarchy.phase_eq_mixed</a> <span class="badge b-sealed">proved</span><pre class="cc">(R : T.Reconstructed)
+(hx : x ∈ YangMills.WilsonFamily.separated n)
+(sq : T.SquaringSequence a x)
+(hmix : sq.MixedClusters)
+(ξ : T.Character)
+⊢ T.correlation (some ξ) a x = T.correlation none a x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.Hierarchy.phases_agree">Hierarchy.phases_agree</a> <span class="badge b-sealed">proved</span><pre class="cc">(R : T.Reconstructed)
+(h : ∀ {n : ℕ} (a : Fin n → T.Tag), ∀ x ∈ YangMills.WilsonFamily.separated n, ∃ sq, sq.MixedClusters)
+(a : Fin n → T.Tag)
+(x : YangMills.Points n)
+(hx : x ∈ YangMills.WilsonFamily.separated n)
+(ξ : T.Character)
+(ξ&#x27; : T.Character)
+⊢ T.correlation (some ξ) a x = T.correlation (some ξ&#x27;) a x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.atom_sandwich_sub_le">atom_sandwich_sub_le</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(P : YM.OS.Spread V)
+(hc : ∀ (v : V.H.space), V.flow.orth v = 0 → ‖(V.flow.E ℓ) v‖ ≤ w * ‖v‖)
+(hℓ : 0 &lt; ℓ)
+(hw0 : 0 &lt; w)
+(hw1 : w &lt; 1)
+(hu : YM.OS.Slab YM.timeAxis d u)
+(hv : YM.OS.Slab YM.timeAxis e v)
+(ht : 0 &lt; t)
+⊢ ‖P.atom (YM.OS.linked YM.timeAxis d u (YM.OS.linked YM.timeAxis t [] v)) (d + (t + e)) - P.atom u d * P.atom v e‖ ≤
+  ‖P.place d u‖ * ‖P.place e v‖ * (2 * (w⁻¹ * Real.exp (-(-Real.log w / ↑ℓ) * ↑t)))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.character_bound">character_bound</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(X : Type)
+(A : StarSubalgebra ℂ (X →L[ℂ] X))
+(χ : ↥A →⋆ₐ[ℂ] ℂ)
+(hχ : Continuous ⇑χ)
+⊢ ∃ K, 0 ≤ K ∧ ∀ (q : ↥A), ‖χ q‖ ≤ K * ‖↑q‖</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.diagonalDecay_of_off_ground">diagonalDecay_of_off_ground</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns ⋯)
+(hc : ∀ (v : F.α.room.H.space), F.α.room.flow.orth v = 0 → ‖(F.α.room.flow.E ℓ) v‖ ≤ w * ‖v‖)
+(hℓ : 0 &lt; ℓ)
+(hw0 : 0 &lt; w)
+(hw1 : w &lt; 1)
+⊢ (YangMills.hierarchy F Q).DiagonalDecay YangMills.starTag (-Real.log w / ↑ℓ)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.hasMassGap_of_gapAbove">hasMassGap_of_gapAbove</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns ⋯)
+(hT : (YangMills.hierarchy F Q).Properties order)
+(hℓ : 0 &lt; ℓ)
+(hκ1 : κ &lt; 1)
+(hg : YangMills.GapAbove F.α.room ℓ κ)
+⊢ ∃ Δ, (YangMills.hierarchy F Q).theory.HasMassGap Δ</pre></div><div class="ctx"><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_gap">jointExistenceWithGap_of_gap</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span><pre class="cc">(h : YangMills.OneScaleGap)
+⊢ YangMills.JointExistenceWithGap</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.phasesAgree_of_uniqueHeat">phasesAgree_of_uniqueHeat</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns ⋯)
+(hu : F.α.room.UniqueHeat)
+⊢ (YangMills.hierarchy F Q).PhasesAgree</pre></div><div class="ctx"><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_gap_and_vacuum">jointExistenceWithGap_of_gap_and_vacuum</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span><pre class="cc">(hgap : YangMills.OneScaleGap)
+(hvac : YangMills.VacuumUnique)
+⊢ YangMills.JointExistenceWithGap</pre></div></div>
+</section>
+
+<section id="reduction">
+<h2>The first reduction, kept for the record</h2>
+<p class="lede">Before the route above, the terminal was reduced to inputs stated on the public objects: clustering of
+the lattice family, its transfer to the continuum, and the spectral step. They are no longer on the route of the
+<code>sorry</code>; for the submission's construction the transfer step and the Euclidean vectors are proved.</p>
+<div class="card lean"><h4>Lean: Reduction, LorentzGap, EuclideanGap, ConstructedTransfer, BlockContraction</h4><div class="ctx"><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_inputs">jointExistenceWithGap_of_inputs</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span><pre class="cc">(hS : YangMills.SpectralInput)
+(hL : YangMills.TransferInput)
+(hP : YangMills.ClusteringInput)
+⊢ YangMills.JointExistenceWithGap</pre></div><div class="ctx"><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_three_inputs">jointExistenceWithGap_of_three_inputs</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span><pre class="cc">(hR : YangMills.ReconstructionInput)
+(hL : YangMills.TransferInput)
+(hP : YangMills.ClusteringInput)
+⊢ YangMills.JointExistenceWithGap</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.spectralInput_of_reconstruction">spectralInput_of_reconstruction</a> <span class="badge b-sealed">proved</span><pre class="cc">(hR : YangMills.ReconstructionInput)
+⊢ YangMills.SpectralInput</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.spectralInput_of_euclidean">spectralInput_of_euclidean</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(hE : YangMills.EuclideanInput)
+⊢ YangMills.SpectralInput</pre></div><div class="ctx"><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_vectors">jointExistenceWithGap_of_vectors</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span><pre class="cc">(hL : YangMills.TransferInput)
+(hP : YangMills.ClusteringInputWithVectors)
+⊢ YangMills.JointExistenceWithGap</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.hierarchy_timeClusters">hierarchy_timeClusters</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(F : YM.Spec.Final C p S)
+(Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns ⋯)
+(h : (YangMills.wilsonFamily C).ClustersUniformly Δ)
+⊢ (YangMills.hierarchy F Q).TimeClustersAt none Δ</pre></div><div class="ctx"><a class="mono" href="index.html#/door/YangMills.jointExistenceWithGap_of_constructedClustering">jointExistenceWithGap_of_constructedClustering</a> <span class="badge b-sealed">proved</span><span class="badge b-door">door</span><pre class="cc">(hP : YangMills.ConstructedClusteringInput)
+⊢ YangMills.JointExistenceWithGap</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.contractsAt_of_timeClusters">contractsAt_of_timeClusters</a> <span class="badge b-sealed">proved</span><pre class="cc">(F : YM.Spec.Final C p S)
+(Q : YM.OPE.Orbits.Reader F.sector.derivatives F.sector.turns ⋯)
+(hcl : (YangMills.hierarchy F Q).TimeClustersAt none Δ)
+(ℓ : NNReal)
+⊢ YangMills.ContractsAt F.α.room ℓ (Real.exp (-Δ * ↑ℓ))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.constructedBlockContraction_of_uniform">constructedBlockContraction_of_uniform</a> <span class="badge b-sealed">proved</span><pre class="cc">(h : YangMills.ConstructedUniformClustering)
+⊢ YangMills.ConstructedBlockContraction</pre></div></div>
+</section>
+
+<section id="not">
+<h2>What is not here</h2>
+<p class="lede">The modules drawn on this page say what they do not prove. Their words, as written.</p>
+<details class="wr"><summary><code>YMGap/MassGap.lean</code>: What is not here</summary><p class="">No proof of a gap. The statement <code>JointExistenceWithGap</code> is open. It is proved from the submission's theorem and one named statement about the reflected two-point function of each single word in the mixed state, which <code>YMGap/Challenge.lean</code> states in its current form and leaves open with the project's one <code>sorry</code>. The earlier reduction to three named inputs (<code>YMGap/Reduction.lean</code>) is no longer on the route.</p></details><details class="wr"><summary><code>YMGap/EnergyGap.lean</code>: What is not here</summary><p class="">Two steps separate this from <code>SpectralInput</code>. The mass-shell form <code>HasMassGap</code> (no spectrum at <code>p ≠ 0</code> with <code>p² &lt; Δ²</code>) needs Lorentz covariance of the energy–momentum measure on top of the energy gap; that step is proved in <code>YMGap/LorentzGap.lean</code>. And <code>TimeDecay</code> has to be produced from <code>Hierarchy.TimeClustersAt</code> through the public <code>analytic</code>, <code>root</code> and <code>boundary</code> fields; that is not done.</p></details><details class="wr"><summary><code>YMGap/ZeroMomentumGap.lean</code>: What is not here</summary><p class="">The hypothesis is not proved for the submission's theory; it is a weaker form of the energy gap, which is equivalent to the open statement of <code>YMGap/Challenge.lean</code> along the route of <code>YMGap/EuclideanGap.lean</code>. This file shortens what has to be shown, it does not show it.</p></details><details class="wr"><summary><code>YMGap/EuclideanGap.lean</code>: What is not here</summary><p class=""><code>EuclideanVectors</code> is not proved in this file for any hierarchy. The definition is written here to match the submission's internal <code>plant</code>/<code>measure</code>/<code>atBirth</code>. It is proved for every hierarchy of the submission's construction in <code>YMGap/ConstructedVectors.lean</code> (<code>YangMills.hierarchy_euclideanVectors</code>), on a copy of their library: from the isometry <code>Attachment</code> of the Wightman space into the Osterwalder–Schrader space with equal energy–momentum measures (<code>YM/Next/BOUNDARY/Core.lean</code>), its surjectivity (<code>YM/EveryPhase/Surjective.lean</code>, <code>onto</code>), and the Laplace identity <code>boltzmann</code> (<code>YM/EveryPhase/Projection.lean</code>). That gives the existential form <code>ClusteringInputWithVectors</code> for their construction, not <code>EuclideanInput</code>, which stays unproved. <code>ReconstructionInput</code> stays as stated in <code>Reduction.lean</code>; nothing proves it.</p></details><details class="wr"><summary><code>YMGap/ComplexTime.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> A proof of any decay. This file restates the gap and supplies a converse.</p><p class="li"><span class="mk">•</span> Anything about the mixed state. The open statement <code>MixedWordDecay</code> (<code>YMGap/WordDecay.lean</code>, <code>YMGap/Challenge.lean</code>) is about the mixed correlations; the equivalence here is for the selected phase.</p><p class="li"><span class="mk">•</span> The two fixed points and the sheet swap of the Kerr notes. The nearest objects in this project are the two roots <code>1</code> and <code>κ</code> of the gap inequality <code>(1 − T)(κ − T) ≥ 0</code> (<code>YMGap/SecondDifference.lean</code>); nothing is built on a swap of them here.</p><p class="li"><span class="mk">•</span> The complex-time bound as a hypothesis. Decay on the real axis already gives the gap; no statement is made that a bound on another ray or line would.</p></details><details class="wr"><summary><code>YMGap/PhaseUniqueness.lean</code>: What is not here</summary><p class="">The hypotheses are not proved for the submission's hierarchy. The conjugate word is not part of the public specification, which is why the squaring sequence is a hypothesis and not a construction. Clustering of the mixed state is open; it would follow from a mass gap of the mixed theory.</p></details><details class="wr"><summary><code>YMGap/PhaseGap.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> A proof of the gap inequality. <code>OneScaleGap</code> was the open statement of <code>YMGap/Challenge.lean</code> until <code>YMGap/WordDecay.lean</code> weakened it to <code>MixedWordDecay</code> (the same evening).</p><p class="li"><span class="mk">•</span> A sharp rate. The mass gap obtained is <code>−log (max (√κ) (1/2)) / ℓ</code>.</p><p class="li"><span class="mk">•</span> A converse. The gap inequality of the mixed theory gives the decay in every phase; the terminal uses it in the selected one only.</p></details><details class="wr"><summary><code>YMGap/SecondDifference.lean</code>: What is not here</summary><p class="">That the gap inequality alone, without the unique vacuum, gives the mass gap of the selected phase. The route to the terminal in this file uses the unique vacuum to identify the selected phase with the mixed state (<code>phasesAgree_of_uniqueHeat</code>). That step is proved without it in <code>YMGap/PhaseGap.lean</code> (2026-11-15, evening): <code>jointExistenceWithGap_of_gap : OneScaleGap → JointExistenceWithGap</code>.</p></details><details class="wr"><summary><code>YMGap/LossContraction.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> A proof of the contraction. <code>WordLossContraction</code> is the open statement (<code>YMGap/Challenge.lean</code>). It is equivalent to <code>MixedWordDecay</code>, with fewer constants; it is not a weaker statement.</p><p class="li"><span class="mk">•</span> A finite time at which the inequality can be checked. The ratio <code>D_{k+1}/D_k</code> increases with <code>k</code>, so the late steps are the hard ones.</p><p class="li"><span class="mk">•</span> A lattice form. It is stated on the limit correlations.</p><p class="li"><span class="mk">•</span> The entropy of a measure. With <code>C(t) = ∫ e^{−tE} dμ_W(E)</code> the correlation is a partition function at inverse temperature <code>t</code>, <code>d²/dt² log C</code> is the variance of the energy, and the relative entropy of the cooled word against the original is <code>−log(C(t)/C(0)) − t⟨E⟩_t</code>. None of that is formalised: the chamber of the mixed table has no spectral measure in this project. What is formalised is the logarithm of the loss ratio.</p></details><details class="wr"><summary><code>YMGap/OpeningWord.lean</code>: What is open</summary><p class=""><code>WordDyadicDrop</code> itself. It is <b>equivalent</b> to <code>WordLossContraction</code> (both directions are proved here), so the <code>sorry</code> of <code>YMGap/Challenge.lean</code> is not reduced in strength. What changes is the form: a single-word, two-time, arbitrary-amplitude asymptotic bound, the form in which a correlator fit <code>C(t) − C(2t) ≲ A e^{−m t}</code> reports a mass, against the uniform step-ratio form. A polynomial prefactor <code>K (1+t)^p e^{−Δ t}</code> is covered by taking a smaller <code>Δ</code>. The uniformity in the word of the rate <code>Δ</code> is kept and cannot be dropped: per-word rates do not give a gap (spectral supports of single vectors can reach down to zero along a sequence of words).</p></details><details class="wr"><summary><code>YMGap/OpeningWord.lean</code>: What this is not</summary><p class="li"><span class="mk">•</span> Not weaker in truth value than <code>WordLossContraction</code>: equivalent. It is weaker in form (fewer, sparser, coarser data per word).</p><p class="li"><span class="mk">•</span> Not a finite certificate. No condition on finitely many words at finitely many times implies the gap; every statement here quantifies over all words and over arbitrarily late times.</p><p class="li"><span class="mk">•</span> Not a lattice statement: it is on the limit correlations of the mixed state, like <code>WordLossContraction</code>.</p></details><details class="wr"><summary><code>YMGap/KreinPencil.lean</code>: What is not here</summary><p class="">Nothing here proves the one-scale inequality. The trace of the antisymmetric part is <code>(Z(n)² − Z(2n))/2</code> (<code>YMGap/TraceConcentration.lean</code>, <code>Spectrum.Z_sq_sub_Z_two_mul</code>), which is the defect of the doubling criterion; the identification of the Wilson partition functions with those traces is not proved.</p></details><details class="wr"><summary><code>YMGap/FiniteVolumeGap.lean</code>: What is not here</summary><p class="">A bound uniform in the volume. The constant <code>1 − e^{−2β·#links}</code> tends to 1 as the number of links grows, so the mass <code>−log(1 − e^{−2β·#links})</code> tends to 0. This is the gap of a finite system, not the mass gap of the theory. (The infinite-volume gap at strong coupling is <code>YMGap/SpectralGap.lean</code>, a different statement by a different route.)</p></details><details class="wr"><summary><code>YMGap/EigenRatio.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> The eigenfunction. The existence of a positive continuous <code>Ω</code> with <code>T Ω = λ Ω</code> is a hypothesis in this file. It is proved in <code>YMGap/PositiveEigenfunction.lean</code> (for any kernel with a Doeblin floor) and applied to the slice in <code>YMGap/FiniteVolumeGap.lean</code>, where the statements of this file appear with no hypothesis.</p><p class="li"><span class="mk">•</span> A bound uniform in the volume. The constant <code>1 − e^{−2β·#links}</code> tends to 1 as the volume grows at fixed <code>β</code>. It is a gap at every <code>β ≥ 0</code> in every finite volume, relative to the true first eigenvalue.</p></details><details class="wr"><summary><code>YMGap/FirstEigenvalue.lean</code>: What is not here</summary><p class="">A gap uniform in the volume. <code>∫ V</code> is proportional to the number of plaquettes of the slice, so the window <code>1 − e^{−2β}/linkZ &lt; exp(−β ∫ V)</code> closes as the volume grows at fixed <code>β</code>. This is a limit of the units, not of the proof: the first eigenvalue itself is smaller than <code>linkZ^{#links}</code> by a factor exponential in the volume, while the bound on the second is <code>linkZ^{#links}</code> times a constant. A volume-uniform statement has to measure the second eigenvalue against the first directly.</p></details>
+</section>
+
+<footer>The pictures are computed in the browser (float64) from the formulas of the Lean statements named beside them, on model spectra chosen with the sliders: pictures of the definitions, not receipts and not statuses. The ℤ₂ points of section 6 are read from scratch_small_torus/_out/small_torus_z2_main.json when this page is written. The arrows of section 5 are read from dag/statements.jsonl. Every status on this page is read from <code>dag/graph.jsonl</code> and <code>dag/statements.jsonl</code>, written by <code>scripts/graph.py</code> from the compiled project on 2026-11-18: 3897 theorems, 187 statements, 70 doors, one <code>sorry</code> (<code>wordLossContraction</code>). Modules of <code>YMGap/</code> on disk with no theorem in that reading: none. The terminal <code>JointExistenceWithGap</code> is proved from the <code>sorry</code>; nothing here says the gap is proved. Regenerate: <code>python3 scripts/graph.py</code>, then this page's script.</footer>
+</main>
+<div id="tip"></div>
+<script>
+'use strict';
+const D = {"prows":[{"k":"P1","html":"<div class=\"tbl\"><table><tbody><tr><th style=\"width:190px\">#<\/th><td>P1<\/td><\/tr><tr><th style=\"width:190px\">What they prove<\/th><td><b>The lattice law and its transfer step.<\/b> Wilson's measure on a periodic lattice; reflection positivity through a link or a site; the transfer kernel on a time slice, <code>heat = D · kin · D<\/code>, positive for <code>β ≥ 0<\/code>; the partition function is the cyclic integral of <code>n<\/code> kernels<\/td><\/tr><tr><th style=\"width:190px\">Where, in their Lean<\/th><td><code>YM/Wilson/Law.lean<\/code>, <code>Symmetry.lean<\/code>; <code>YM/Slice/Reflection.lean<\/code> (<code>reflected_positive<\/code>), <code>Mirror.lean<\/code> (<code>level<\/code>, <code>repaint<\/code>), <code>Positive.lean<\/code> (<code>heat<\/code>, <code>step_positive<\/code>), <code>Calendar.lean<\/code> (<code>partition_seen<\/code>); <code>YM/TimeKernel/<\/code><\/td><\/tr><tr><th style=\"width:190px\">What is built on it here<\/th><td>the lattice-law area (reflection positivity of <code>wilsonLaw<\/code>, centre symmetry, twists); the transfer-kernel area (Gauss's law, the letter, <code>kineticContraction<\/code>, <code>finite_volume_gap<\/code>); T1–T2 of the trace route<\/td><\/tr><tr><th style=\"width:190px\">What a gap still needs from it<\/th><td>a bound on the second eigenvalue against the first that does not tend to 1 with the volume. What is proved has the whole-slice floor <code>e^{−2β·#links}<\/code><\/td><\/tr><\/tbody><\/table><\/div>"},{"k":"P2","html":"<div class=\"tbl\"><table><tbody><tr><th style=\"width:190px\">#<\/th><td>P2<\/td><\/tr><tr><th style=\"width:190px\">What they prove<\/th><td><b>The renormalisation group.<\/b> An exact probability kernel from each level to the next coarser one; the coupling drops by the one-loop step up to a bounded drift; bounds on the effective action at every level, uniform in the cutoff and the volume; at level 0, a lattice of spacing one, the coupling is one fixed number <code>clock.bar<\/code><\/td><\/tr><tr><th style=\"width:190px\">Where, in their Lean<\/th><td><code>YM/RG/Block.lean<\/code> (<code>StepData.density<\/code>, <code>IsKernel<\/code>), <code>Activities.lean<\/code> (small-field <code>E<\/code>, large-field gas <code>K<\/code>, <code>Valid<\/code>), <code>History.lean<\/code> (<code>Selected<\/code>: <code>starts<\/code>, <code>steps<\/code>, <code>represents<\/code>, <code>reaches<\/code>); <code>YM/Source/Construction.lean<\/code> (<code>Family.Makes<\/code>); Ward closure at each step in <code>YM/AnalyticNext/CUBIC_MATCH/Ward.lean<\/code>, <code>QUARTIC_MATCH/Ward.lean<\/code>; the square in <code>YM/AnalyticBridge/VERIFIED_RESET_STEP/Squares.lean<\/code><\/td><\/tr><tr><th style=\"width:190px\">What is built on it here<\/th><td>the levels area: <code>levelLaw<\/code>, <code>exists_blocked<\/code> (the level law is the blocked Wilson law), <code>reference_weak<\/code>, <code>covariance_descent<\/code> (truncated correlation = projected term + conditional term, exact), <code>two_point_formula<\/code>, <code>LevelEntropy.lean<\/code><\/td><\/tr><tr><th style=\"width:190px\">What a gap still needs from it<\/th><td>decay of the two terms: <code>ProjectedDecay<\/code>, <code>ConditionalDecay<\/code>; and <code>ReferenceGap<\/code>. Their exported multi-insertion bound (<code>Rolling.accepts<\/code>, an <code>Afield<\/code>) has no dependence on the distance between points; the decay is inside their proof, in <code>fare = exp(−2·coverNumber)<\/code> (<code>YM/Next/MULTISOURCE/Bulk.lean<\/code>)<\/td><\/tr><\/tbody><\/table><\/div>"},{"k":"P3","html":"<div class=\"tbl\"><table><tbody><tr><th style=\"width:190px\">#<\/th><td>P3<\/td><\/tr><tr><th style=\"width:190px\">What they prove<\/th><td><b>Renormalised insertions.<\/b> Each local field is read at the level <code>C.ref d<\/code> and finer, never at level 0; one insertion is pushed exactly through the levels; several insertions by a sum over groupings when the points are spaced by the level's cover size<\/td><\/tr><tr><th style=\"width:190px\">Where, in their Lean<\/th><td><code>YM/Source/Insertion.lean<\/code> (<code>TransferData.Based<\/code>), <code>Preservation.lean<\/code>; <code>YM/Next/MULTISOURCE/Journey.lean<\/code> (<code>YM.Multi.Rolling<\/code>)<\/td><\/tr><tr><th style=\"width:190px\">What is built on it here<\/th><td><code>condC_readout<\/code>, <code>condC_modeReadout<\/code>, <code>cross_pair<\/code>, <code>clustersUniformly_of_descent<\/code><\/td><\/tr><tr><th style=\"width:190px\">What a gap still needs from it<\/th><td><code>SourceBridge<\/code>: from decay at the level where an insertion is read to decay of the insertions<\/td><\/tr><\/tbody><\/table><\/div>"},{"k":"P4","html":"<div class=\"tbl\"><table><tbody><tr><th style=\"width:190px\">#<\/th><td>P4<\/td><\/tr><tr><th style=\"width:190px\">What they prove<\/th><td><b>The ultraviolet limit at fixed volume.<\/b> Along the chosen spacings the renormalised correlations converge; <code>β / log(1/a) → 2b₀ &gt; 0<\/code><\/td><\/tr><tr><th style=\"width:190px\">Where, in their Lean<\/th><td><code>WilsonRegularity.running<\/code> (<code>ChallengeSpec.lean<\/code>), proved in <code>HierarchyBridge.lean<\/code> (<code>regular<\/code>) from <code>YM/Pert/Asymptotics/RawAxis.lean<\/code> (<code>zeroUp_bound<\/code>); <code>YM/Extraction/Limits.lean<\/code> (<code>Ordered.reads<\/code> smeared limits, <code>PointLimits<\/code> pointwise limits at configurations with no coordinate ties); <code>YM/Dash/Regular.lean<\/code> (<code>full<\/code>); <code>YM/Euclid/RPPeak.lean<\/code><\/td><\/tr><tr><th style=\"width:190px\">What is built on it here<\/th><td><code>hierarchy_timeClusters<\/code> (uniform lattice clustering gives clustering of the mixed limit), <code>contractsAt_of_lattice<\/code> and its converse: the lattice-family form of the open statement is equivalent to the limit form<\/td><\/tr><tr><th style=\"width:190px\">What a gap still needs from it<\/th><td>nothing more: this transport is done, in both directions<\/td><\/tr><\/tbody><\/table><\/div>"},{"k":"P5","html":"<div class=\"tbl\"><table><tbody><tr><th style=\"width:190px\">#<\/th><td>P5<\/td><\/tr><tr><th style=\"width:190px\">What they prove<\/th><td><b>The infinite volume, by compactness.<\/b> Local bounds and equicontinuity uniform in the volume (reflection positivity, chessboard, transfer operator); a subsequence converges<\/td><\/tr><tr><th style=\"width:190px\">Where, in their Lean<\/th><td><code>YM/Cells/Chess.lean<\/code>, <code>YM/Extraction/Equicontinuity.lean<\/code>, <code>Lipschitz.lean<\/code>, <code>YM/FullVolume/<\/code> (accumulation on compact patches; not exponential clustering)<\/td><\/tr><tr><th style=\"width:190px\">What is built on it here<\/th><td>nothing is built on this step; the terminal keeps their <code>∃ q<\/code><\/td><\/tr><tr><th style=\"width:190px\">What a gap still needs from it<\/th><td><b>a rate.<\/b> This is the step where their proof has none<\/td><\/tr><\/tbody><\/table><\/div>"},{"k":"P6","html":"<div class=\"tbl\"><table><tbody><tr><th style=\"width:190px\">#<\/th><td>P6<\/td><\/tr><tr><th style=\"width:190px\">What they prove<\/th><td><b>The Osterwalder–Schrader space of the mixed limit.<\/b> A self-adjoint contraction semigroup <code>E t<\/code>, its fixed space <code>ground<\/code>, the projection <code>orth<\/code>, and <code>emerges<\/code>: <code>E t x → orth x<\/code> as <code>t → ∞<\/code>, with no rate<\/td><\/tr><tr><th style=\"width:190px\">Where, in their Lean<\/th><td><code>YM/OS/Core.lean<\/code><\/td><\/tr><tr><th style=\"width:190px\">What is built on it here<\/th><td>every form of the open statement: <code>ContractsAt<\/code>, <code>GapAbove<\/code>, <code>UniqueHeat<\/code>, the pencil, the area form, the loss of a word are statements about <code>E t<\/code>; <code>hasMassGap_of_contractsAt<\/code><\/td><\/tr><tr><th style=\"width:190px\">What a gap still needs from it<\/th><td>\"a mass gap is that convergence with a rate <code>e^{−Δt}<\/code>\" (mechanisms note §1)<\/td><\/tr><\/tbody><\/table><\/div>"},{"k":"P7","html":"<div class=\"tbl\"><table><tbody><tr><th style=\"width:190px\">#<\/th><td>P7<\/td><\/tr><tr><th style=\"width:190px\">What they prove<\/th><td><b>The phases.<\/b> The limit is a mixture over a compact space of characters of an algebra on the ground space; each phase clusters, with no rate, and has a unique vacuum; the mixed state is not shown to cluster<\/td><\/tr><tr><th style=\"width:190px\">Where, in their Lean<\/th><td><code>YM/Phase/Mixture.lean<\/code> (<code>Spread.atom<\/code>, <code>Resolution.character<\/code>, <code>Selection.Certificate.chosen<\/code>); <code>YM/EveryPhase/<\/code><\/td><\/tr><tr><th style=\"width:190px\">What is built on it here<\/th><td><code>uniqueHeat_of_timeClusters<\/code>, <code>subsingleton_phases<\/code> (clustering of the mixed state leaves one phase); <code>PhaseGap.lean<\/code> (the gap inequality alone gives the terminal, by the characters)<\/td><\/tr><tr><th style=\"width:190px\">What a gap still needs from it<\/th><td>nothing more once the gap inequality holds<\/td><\/tr><\/tbody><\/table><\/div>"},{"k":"P8","html":"<div class=\"tbl\"><table><tbody><tr><th style=\"width:190px\">#<\/th><td>P8<\/td><\/tr><tr><th style=\"width:190px\">What they prove<\/th><td><b>Reconstruction.<\/b> A Wightman theory for each phase; spectrum condition; covariance<\/td><\/tr><tr><th style=\"width:190px\">Where, in their Lean<\/th><td><code>YM/Paley/Half.lean<\/code> and the reconstruction folders; public axioms in <code>PublicTheory.lean<\/code><\/td><\/tr><tr><th style=\"width:190px\">What is built on it here<\/th><td><code>GapSupport<\/code>, <code>EnergyGap<\/code>, <code>LorentzGap<\/code> (<code>LorentzInput<\/code> proved), <code>ZeroMomentumGap<\/code><\/td><\/tr><tr><th style=\"width:190px\">What a gap still needs from it<\/th><td>nothing more<\/td><\/tr><\/tbody><\/table><\/div>"},{"k":"P9","html":"<div class=\"tbl\"><table><tbody><tr><th style=\"width:190px\">#<\/th><td>P9<\/td><\/tr><tr><th style=\"width:190px\">What they prove<\/th><td><b>That it is Yang–Mills.<\/b> A conserved stress tensor and Ward identity; the trace law <code>r⁸ log²(1/r)⟨ΘΘ⟩ → 3 dim 𝔤/π⁴<\/code>; the operator product expansion; quarter turns of the lattice<\/td><\/tr><tr><th style=\"width:190px\">Where, in their Lean<\/th><td><code>TraceTest<\/code> in <code>ChallengeSpec.lean<\/code>; <code>YM/Trace/<\/code>, <code>YM/OPE/<\/code>, <code>YM/Next/MAXWELL/Quarters.lean<\/code><\/td><\/tr><tr><th style=\"width:190px\">What is built on it here<\/th><td>nothing on a route (track F is unscheduled)<\/td><\/tr><tr><th style=\"width:190px\">What a gap still needs from it<\/th><td>short-distance statements; they do not bear on the gap<\/td><\/tr><\/tbody><\/table><\/div>"}],"runs":[{"dims":"2x2","beta":0.1,"L":8,"r0":0.00012809368886885448,"rf":0.010138923776661792},{"dims":"2x2","beta":0.25,"L":8,"r0":0.006232825059559649,"rf":0.06889859041235462},{"dims":"2x2","beta":0.44,"L":8,"r0":0.05509212819490575,"rf":0.2631688521444809},{"dims":"2x2","beta":0.5,"L":8,"r0":0.07887627930047385,"rf":0.3605161098024721},{"dims":"2x2","beta":0.76,"L":8,"r0":0.08614797780156111,"rf":0.7695807236244423},{"dims":"2x2","beta":1.0,"L":8,"r0":0.032413231182702104,"rf":0.920911422386285},{"dims":"2x2","beta":1.5,"L":8,"r0":0.003214624324690002,"rf":0.989985207139921},{"dims":"2x3","beta":0.1,"L":12,"r0":0.00011338297699968671,"rf":0.010140906883385634},{"dims":"2x3","beta":0.25,"L":12,"r0":0.005203638228595601,"rf":0.0693835559504836},{"dims":"2x3","beta":0.44,"L":12,"r0":0.05982634937903616,"rf":0.28028958210012717},{"dims":"2x3","beta":0.5,"L":12,"r0":0.09901244301070962,"rf":0.3985951121596172},{"dims":"2x3","beta":0.76,"L":12,"r0":0.13762064490182682,"rf":0.9003886662414691},{"dims":"2x3","beta":1.0,"L":12,"r0":0.04178312118868897,"rf":0.9859927679031049},{"dims":"2x3","beta":1.5,"L":12,"r0":0.0034321843991169353,"rf":0.9994836779031391},{"dims":"3x3","beta":0.1,"L":18,"r0":9.777598888922568e-05,"rf":0.0009927469022640609},{"dims":"3x3","beta":0.25,"L":18,"r0":0.003488401752893526,"rf":0.015646949217945468},{"dims":"3x3","beta":0.44,"L":18,"r0":0.03465347615623441,"rf":0.11079334798480035},{"dims":"3x3","beta":0.5,"L":18,"r0":0.06624828968923467,"rf":0.18986051342008473},{"dims":"3x3","beta":0.76,"L":18,"r0":0.19691994711677716,"rf":0.8461205558837388},{"dims":"3x3","beta":1.0,"L":18,"r0":0.05024982205770527,"rf":0.9802226820273099},{"dims":"3x3","beta":1.5,"L":18,"r0":0.003566480351636484,"rf":0.999235695865635},{"dims":"3x4","beta":0.1,"L":24,"r0":9.777561196140019e-05,"rf":0.0009927469041728647},{"dims":"3x4","beta":0.25,"L":24,"r0":0.003483191258916576,"rf":0.015647020486089264},{"dims":"3x4","beta":0.44,"L":24,"r0":0.03210346469626345,"rf":0.11077943248584929},{"dims":"3x4","beta":0.5,"L":24,"r0":0.05940864636691291,"rf":0.19010062879978304},{"dims":"3x4","beta":0.76,"L":24,"r0":0.24992724381079376,"rf":0.9128272258112943},{"dims":"3x4","beta":1.0,"L":24,"r0":0.05490729040732559,"rf":0.9963373372558616},{"dims":"3x4","beta":1.5,"L":24,"r0":0.0036313968375511177,"rf":0.9999606678776694},{"dims":"4x4","beta":0.1,"L":32,"r0":9.777531842649278e-05,"rf":9.87792022900809e-05},{"dims":"4x4","beta":0.25,"L":32,"r0":0.0034805591133732663,"rf":0.003760735782524489},{"dims":"4x4","beta":0.44,"L":32,"r0":0.03090317323728149,"rf":0.04682194876969063},{"dims":"4x4","beta":0.5,"L":32,"r0":0.053341647481458865,"rf":0.09538002863995211},{"dims":"4x4","beta":0.76,"L":32,"r0":0.302296156321295,"rf":0.8864860873215958},{"dims":"4x4","beta":1.0,"L":32,"r0":0.058423609963648905,"rf":0.9954182248482891},{"dims":"4x4","beta":1.5,"L":32,"r0":0.0036723428988513886,"rf":0.9999477527605395},{"dims":"4x5","beta":0.1,"L":40,"r0":9.777531838860058e-05,"rf":9.877920229008088e-05},{"dims":"4x5","beta":0.25,"L":40,"r0":0.003480547588087399,"rf":0.00376073577748429},{"dims":"4x5","beta":0.44,"L":40,"r0":0.03085403362811399,"rf":0.04681673532373259},{"dims":"4x5","beta":0.5,"L":40,"r0":0.05279925483201744,"rf":0.09529992377550754},{"dims":"4x5","beta":0.76,"L":40,"r0":0.34725818949201254,"rf":0.9246641111023718},{"dims":"4x5","beta":1.0,"L":40,"r0":0.060543259176878715,"rf":0.9991108723805118},{"dims":"4x5","beta":1.5,"L":40,"r0":0.003697867881033438,"rf":0.9999972901064699},{"dims":"2x2x2","beta":0.1,"L":24,"r0":0.000129367952632168,"rf":0.01035273069965996},{"dims":"2x2x2","beta":0.25,"L":24,"r0":0.008350906241343934,"rf":0.08103141644160922},{"dims":"2x2x2","beta":0.44,"L":24,"r0":0.21550279075411416,"rf":0.6413459361172914},{"dims":"2x2x2","beta":0.5,"L":24,"r0":0.13059513938482814,"rf":0.8600063088752263},{"dims":"2x2x2","beta":0.76,"L":24,"r0":0.004577734926929895,"rf":0.9902590006029995},{"dims":"2x2x2","beta":1.0,"L":24,"r0":0.0004870589193259258,"rf":0.9986462379478667},{"dims":"2x2x2","beta":1.5,"L":24,"r0":7.044033881495405e-06,"rf":0.9999754192180187}],"betas":[0.1,0.25,0.44,0.5,0.76,1.0,1.5]};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : !isFinite(v) ? String(v) : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open, w}],
+//   hlines: [{y, label, color}], vlines: [{x, label, color}], bands: [{y0, y1, label}], xbands: [{x0, x1, label}], marks: [{x, y, label, color}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label || '')}</text>`; });
+  (o.xbands || []).forEach(b => { const x0 = fx(Math.max(b.x0, o.x.min)), x1 = fx(Math.min(b.x1, o.x.max));
+    s += `<rect class="bandr" x="${x0}" y="${m.t}" width="${x1 - x0}" height="${H - m.t - m.b}"/><text x="${(x0 + x1) / 2}" y="${m.t + 13}" text-anchor="middle">${esc(b.label || '')}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { if (h.y < o.y.min || h.y > o.y.max) return; const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.vlines || []).forEach(h => { if (h.x < o.x.min || h.x > o.x.max) return; const x = fx(h.x); s += `<line class="hl" x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${x + 5}" y="${m.t + 12}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', inb = p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max && isFinite(p[1]);
+    if (q.line && q.pts.length > 1){ let d = '', pen = false; q.pts.forEach(p => { if (inb(p)){ d += (pen ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1); pen = true; } else pen = false; });
+      s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${q.w || 1.8}"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`; }
+    if (q.r !== 0 && !(q.line && q.r === undefined)) q.pts.filter(inb).forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  (o.marks || []).forEach(k => { if (k.x < o.x.min || k.x > o.x.max || k.y < o.y.min || k.y > o.y.max) return; const c = k.color || 'var(--ink)';
+    s += `<circle cx="${fx(k.x).toFixed(1)}" cy="${fy(k.y).toFixed(1)}" r="4.5" fill="${c}" stroke="var(--panel)" stroke-width="1.5"/><text class="hl-t" x="${(fx(k.x) + 8).toFixed(1)}" y="${(fy(k.y) - 7).toFixed(1)}" fill="${c}">${esc(k.label || '')}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || (Number.isInteger(b.v) ? String(b.v) : fmt(b.v, 3)))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+// a free drawing: frame(W, H, x0, x1, y0, y1) gives {X, Y, s} maps from data to pixels with equal or free scales
+function frame(W, H, x0, x1, y0, y1, pad = 14){ const X = v => pad + (v - x0) / (x1 - x0) * (W - 2 * pad), Y = v => H - pad - (v - y0) / (y1 - y0) * (H - 2 * pad); return {X, Y, W, H}; }
+const pathOf = (pts, F) => pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ',' + F.Y(p[1]).toFixed(1)).join('');
+// a slider bound to a readout: slider(id, v => {...}) calls back with the number now and on every input
+function slider(id, cb){ const el = $(id), run = () => cb(+el.value); el.addEventListener('input', run); run(); }
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+// a link to a place on this page scrolls by script, so it also works where the page is shown as a snapshot (a data: URL has no fragment navigation)
+document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+  let id = a.getAttribute('href').slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (!el) return;
+  ev.preventDefault(); el.scrollIntoView({block: 'start'}); if (location.protocol !== 'data:'){ try { history.pushState(null, '', '#' + encodeURIComponent(id)); } catch (e) {} } });
+addEventListener('popstate', () => { let id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (el) el.scrollIntoView({block: 'start'}); else if (!id) scrollTo(0, 0); });
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const C = k => 'var(--c' + k + ')';
+const stat = (b, s) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`;
+function eqFrame(W, x0, x1, y0, y1, pad = 30){ const s = (W - 2 * pad) / (x1 - x0), Hh = s * (y1 - y0) + 2 * pad;
+  return {W, H: Hh, s, X: v => pad + (v - x0) * s, Y: v => Hh - pad - (v - y0) * s}; }
+
+// 1 · the pipeline: a click shows the row as written
+document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-p]').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  $('prow').innerHTML = D.prows[+b.dataset.p].html; }));
+
+// 2 · the (|p|, E) plane
+function drawCone(){
+  const Dl = +$('dl').value, m = +$('mm').value, th = +$('th').value, ep = +$('ep').value;
+  $('dlv').textContent = fmt(Dl); $('mmv').textContent = fmt(m); $('thv').textContent = fmt(th); $('epv').textContent = fmt(ep);
+  const R = 3, F = eqFrame(560, 0, R, 0, R * 0.92);
+  const P = pts => pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ',' + F.Y(p[1]).toFixed(1)).join('');
+  const hyp = (M, r1) => { const q = []; for (let r = 0; r <= r1 + 1e-9; r += r1 / 120) q.push([r, Math.sqrt(M * M + r * r)]); return q; };
+  const Emax = R * 0.92;
+  let s = '';
+  s += `<path d="${P([[0, 0], [R, 0], [R, Emax], [Emax, Emax]])}Z" fill="var(--soft)" stroke="none"/>`;
+  const hb = hyp(Dl, Math.sqrt(Math.max(0, Emax * Emax - Dl * Dl))).filter(p => p[1] <= Emax);
+  const cone = []; for (let r = 0; r <= Emax; r += Emax / 60) cone.push([r, r]);
+  s += `<path d="${P(cone.concat(hb.slice().reverse()))}Z" fill="var(--open-bg)" stroke="none"/>`;
+  s += `<rect x="${F.X(0)}" y="${F.Y(Math.min(Dl, Emax))}" width="${F.X(R) - F.X(0)}" height="${F.Y(0) - F.Y(Math.min(Dl, Emax))}" fill="none" stroke="var(--open)" stroke-dasharray="5 4"/>`;
+  s += `<rect x="${F.X(0)}" y="${F.Y(Math.min(Dl, Emax))}" width="${F.X(ep) - F.X(0)}" height="${F.Y(0) - F.Y(Math.min(Dl, Emax))}" fill="none" stroke="var(--c4)" stroke-dasharray="2 3" stroke-width="1.6"/>`;
+  [0.5, 1, 1.5, 2, 2.5].forEach(v => { s += `<line class="gridl" x1="${F.X(v)}" y1="${F.Y(0)}" x2="${F.X(v)}" y2="${F.Y(Emax)}"/><text x="${F.X(v)}" y="${F.Y(0) + 15}" text-anchor="middle">${v}</text>`;
+    if (v < Emax) s += `<line class="gridl" x1="${F.X(0)}" y1="${F.Y(v)}" x2="${F.X(R)}" y2="${F.Y(v)}"/><text x="${F.X(0) - 6}" y="${F.Y(v) + 4}" text-anchor="end">${v}</text>`; });
+  s += `<line class="axis" x1="${F.X(0)}" y1="${F.Y(0)}" x2="${F.X(R)}" y2="${F.Y(0)}"/><line class="axis" x1="${F.X(0)}" y1="${F.Y(0)}" x2="${F.X(0)}" y2="${F.Y(Emax)}"/>`;
+  s += `<path d="${P(cone)}" fill="none" stroke="${C(1)}" stroke-width="2"/>`;
+  s += `<path d="${P(hb)}" fill="none" stroke="${C(2)}" stroke-width="2"/>`;
+  const t = m > 0 ? m * Math.cosh(th) : 0.5 * Math.exp(th), r = m > 0 ? m * Math.sinh(th) : 0.5 * Math.exp(th);
+  if (m > 0){ const hm = hyp(m, Math.sqrt(Math.max(0, Emax * Emax - m * m))).filter(p => p[1] <= Emax); s += `<path d="${P(hm)}" fill="none" stroke="${C(3)}" stroke-width="1.6"/>`; }
+  const inBelow = m < Dl, eta = Math.min(ep, Dl - m) / 2;
+  let t2 = null, r2 = null;
+  if (inBelow){ const u = t + r, v = t - r, e = (m + eta) / u; t2 = (e * u + v / e) / 2; r2 = (e * u - v / e) / 2; }
+  const dot = (x, y, c, lab, dy = -8) => (x <= R && y <= Emax) ? `<circle cx="${F.X(x).toFixed(1)}" cy="${F.Y(y).toFixed(1)}" r="5" fill="${c}" stroke="var(--panel)" stroke-width="1.4"/><text class="ink" x="${(F.X(x) + 8).toFixed(1)}" y="${(F.Y(y) + dy).toFixed(1)}">${lab}</text>` : '';
+  s += `<circle cx="${F.X(0)}" cy="${F.Y(0)}" r="5" fill="var(--ink)"/><text class="ink" x="${F.X(0) + 7}" y="${F.Y(0) - 7}">vacuum</text>`;
+  s += dot(r, t, C(4), 'p');
+  if (inBelow) s += dot(r2, t2, C(4), 'boosted p', 14);
+  s += `<text x="${F.X(R) - 4}" y="${F.Y(0) - 6}" text-anchor="end">|p|</text><text x="${F.X(0) + 6}" y="${F.Y(Emax) + 12}">E</text>`;
+  s += `<text x="${F.X(R) - 6}" y="${F.Y(Math.min(Dl, Emax)) - 5}" text-anchor="end" style="fill:var(--open)">E = Δ</text>`;
+  s += `<text x="${F.X(R * 0.78)}" y="${F.Y(R * 0.3)}" text-anchor="middle">E &lt; |p|: empty by W0</text>`;
+  $('c_cone').innerHTML = `<svg class="pic" viewBox="0 0 ${F.W} ${F.H.toFixed(0)}" role="img" aria-label="Momentum plane">${s}</svg>`;
+  let st = stat(fmt(m), 'invariant mass of p') + stat(fmt(t), 'energy of p') + stat(fmt(r), '|p|')
+    + stat(inBelow ? (m === 0 ? 'on the cone' : 'yes') : 'no', 'p ∈ belowGap Δ (p ≠ 0, p² < Δ²)') + stat(t < Dl ? 'yes' : 'no', 'p ∈ energyBelow Δ already');
+  if (inBelow) st += stat(fmt(eta), 'η = min(ε, Δ − m)/2') + stat(fmt(Math.log((m + eta) / (t + r))), 'rapidity of the boost, log e^θ')
+    + stat(fmt(t2) + ' ≤ ' + fmt(m + eta / 2), 'boosted energy ≤ m + η/2') + stat(fmt(r2) + ' ≤ ' + fmt(eta), 'boosted |p| ≤ η') + stat(fmt(t2 * t2 - r2 * r2), 'p² after the boost (unchanged)');
+  else st += stat('—', 'p is above the hyperboloid of mass Δ: allowed by the gap');
+  $('st_cone').innerHTML = st;
+}
+
+// 3 · Euclidean time, on model spectra
+const eulerGrid = (a, n = 400) => { const E = [], w = []; let z = 0; for (let k = 1; k <= n; k++){ const e = k / n; E.push(e); w.push(Math.pow(e, a) / n); z += Math.pow(e, a) / n; } return {E, w: w.map(v => v / z)}; };
+function gappedModel(Dl){ const E = [], w = []; let z = 0; for (let k = 0; k <= 6; k++){ E.push(Dl + k / 2); w.push(Math.pow(0.5, k)); z += Math.pow(0.5, k); } return {E, w: w.map(v => v / z)}; }
+const offNorm = (M, t) => Math.sqrt(M.E.reduce((s, e, i) => s + M.w[i] * Math.exp(-2 * e * t), 0));
+function drawEuclid(){
+  const Dl = +$('eg').value, a = +$('ea').value, ell = +$('el').value;
+  $('egv').textContent = fmt(Dl); $('eav').textContent = fmt(a); $('elv').textContent = fmt(ell);
+  const G = gappedModel(Dl), N = eulerGrid(a), vac = 0.5, yn = Math.sqrt(1 + vac);   // ‖y‖² = off-ground weight 1 + vacuum weight
+  const w = Math.exp(-Dl * ell), tmax = 30;
+  const A = [], B = [], Cn = [], RA = [], RB = [];
+  for (let t = 0; t <= tmax + 1e-9; t += 0.1){ A.push([t, offNorm(G, t)]); Cn.push([t, offNorm(N, t)]); B.push([t, 2 / w * Math.exp(-Dl * t) * yn]);
+    if (t > 0.05){ const h = 0.01, la = (Math.log(offNorm(G, t - h)) - Math.log(offNorm(G, t + h))) / (2 * h), lb = (Math.log(offNorm(N, t - h)) - Math.log(offNorm(N, t + h))) / (2 * h); RA.push([t, la]); RB.push([t, lb]); } }
+  const ymin = Math.max(1e-14, Math.min(A[A.length - 1][1], Cn[Cn.length - 1][1]) / 3);
+  plot($('c_eu'), {x: {min: 0, max: tmax, label: 'Euclidean time t'}, y: {min: ymin, max: 10, log: true, label: '‖E t y − orth y‖'},
+    series: [{pts: B, line: true, color: C(1), dash: true, w: 1.2}, {pts: A, line: true, color: C(1)}, {pts: Cn, line: true, color: C(2)}]});
+  plot($('c_eu2'), {x: {min: 0, max: tmax, label: 'Euclidean time t'}, y: {min: 0, max: Math.max(1.2 * Dl, 0.5), label: 'local rate'},
+    hlines: [{y: Dl, label: 'Δ', color: C(1)}], series: [{pts: RA, line: true, color: C(1)}, {pts: RB, line: true, color: C(2)}]});
+  $('st_eu').innerHTML = stat(fmt(w), 'w = e^(−Δℓ), one step off the ground space') + stat(fmt(-Math.log(w) / ell), 'Δ = −log w / ℓ')
+    + stat(fmt(RA[RA.length - 1][1]), 'gapped: local rate at t = ' + tmax) + stat(fmt(RB[RB.length - 1][1]), 'no gap: local rate at t = ' + tmax)
+    + stat(fmt((a + 1) / (2 * tmax)), '(a + 1)/(2t) at t = ' + tmax);
+  drawComplex();
+}
+function drawComplex(){
+  const Dl = +$('eg').value, sv = +$('is').value; $('isv').textContent = fmt(sv);
+  const G = gappedModel(Dl), mu = 1 + 0.5;                       // μ(univ) = off-ground weight + vacuum weight
+  const F = (t, s) => { let re = 0, im = 0; G.E.forEach((e, i) => { const r = G.w[i] * Math.exp(-t * e); re += r * Math.cos(s * e); im -= r * Math.sin(s * e); }); return Math.hypot(re, im); };
+  const S = [0, sv, 2 * sv].map(s => { const q = []; for (let t = 0; t <= 12.0001; t += 0.04) q.push([t, Math.max(1e-12, F(t, s))]); return q; });
+  const Bd = []; for (let t = 0; t <= 12.0001; t += 0.1) Bd.push([t, mu * Math.exp(-Dl * t)]);
+  plot($('c_ct'), {w: 1100, h: 300, x: {min: 0, max: 12, label: 'Re τ = t'}, y: {min: 1e-6, max: 3, log: true, label: '|F(t + is) − μ{0}|'},
+    series: [{pts: Bd, line: true, color: C(2)}, {pts: S[0], line: true, color: C(1)}, {pts: S[1], line: true, color: C(3)}, {pts: S[2], line: true, color: C(4)}]});
+}
+
+// 4 · the polynomial, with a draggable model spectrum
+const POLY0 = [0.04, 0.12, 0.22, 0.33, 0.41, 0.62], WTS = [0.30, 0.22, 0.16, 0.12, 0.10, 0.10], VACW = 0.5;
+let POLY = POLY0.slice(), DRAG = -1;
+function drawPoly(){
+  const ka = +$('ka').value; $('kav').textContent = fmt(ka);
+  const W = 560, H = 330, m = {l: 50, r: 14, t: 14, b: 60}, x0 = 0, x1 = 1.08, y0 = -0.3, y1 = 1.05;
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
+  const pol = x => (1 - x) * (ka - x), ax = H - m.b + 22;
+  let s = `<rect class="bandr" x="${X(ka)}" y="${m.t}" width="${X(1) - X(ka)}" height="${H - m.t - m.b}"/>`;
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => { s += `<line class="gridl" x1="${X(v)}" y1="${m.t}" x2="${X(v)}" y2="${H - m.b}"/><text x="${X(v)}" y="${H - m.b + 12}" text-anchor="middle">${v}</text>`; });
+  [-0.25, 0, 0.25, 0.5, 0.75, 1].forEach(v => { s += `<line class="gridl" x1="${m.l}" y1="${Y(v)}" x2="${W - m.r}" y2="${Y(v)}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; });
+  s += `<line class="axis" x1="${m.l}" y1="${Y(0)}" x2="${W - m.r}" y2="${Y(0)}"/>`;
+  let d = ''; for (let k = 0; k <= 200; k++){ const x = x0 + (x1 - x0) * k / 200; d += (k ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(pol(x)).toFixed(1); }
+  s += `<path d="${d}" fill="none" stroke="${C(1)}" stroke-width="2"/>`;
+  s += `<line class="axis" x1="${m.l}" y1="${ax}" x2="${W - m.r}" y2="${ax}"/><text x="${m.l}" y="${ax + 16}">eigenvalues of T (drag)</text>`;
+  POLY.forEach((x, i) => { const v = WTS[i] * pol(x) * 3, c = (x > ka && x < 1) ? 'var(--open)' : C(3);
+    s += `<line x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(v)}" stroke="${c}" stroke-width="4" opacity="0.75"/>`;
+    s += `<circle class="drag" data-i="${i}" cx="${X(x).toFixed(1)}" cy="${ax}" r="7" fill="${c}" stroke="var(--panel)" stroke-width="1.5" style="cursor:ew-resize" data-tip="x = ${fmt(x, 3)}, weight ${WTS[i]}"/>`; });
+  s += `<circle cx="${X(1)}" cy="${ax}" r="7" fill="var(--ink)"/><text class="ink" x="${X(1)}" y="${ax - 11}" text-anchor="middle">vacuum</text>`;
+  s += `<text x="${(X(ka) + X(1)) / 2}" y="${m.t + 14}" text-anchor="middle" style="fill:var(--open)">no spectrum here</text><text x="${W - m.r - 4}" y="${Y(0) - 5}" text-anchor="end">sticks: 3 × weight × (1 − x)(κ − x)</text>`;
+  const el = $('c_poly'); el.innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}" role="img" aria-label="The gap polynomial">${s}</svg>`;
+  el._X = v => (v - m.l) / (W - m.l - m.r) * (x1 - x0) + x0;
+  // the forms on u with |c_i|² = WTS[i] on the eigenvalue POLY[i] of T = E_2ℓ (‖E_ℓu‖² = Σ w x, ‖E_2ℓu‖² = Σ w x²), vacuum weight VACW
+  const xs = POLY.concat([1]), ws = WTS.concat([VACW]);
+  const n0 = ws.reduce((a, b) => a + b, 0), n1 = xs.reduce((a, x, i) => a + ws[i] * x, 0), n2 = xs.reduce((a, x, i) => a + ws[i] * x * x, 0);
+  const second = ka * n0 - (1 + ka) * n1 + n2, dissL = n1 - n2, dissR = ka * (n0 - n1), cc = (1 + ka) / 2, rr = (1 - ka) / 2;
+  const sqL = xs.reduce((a, x, i) => a + ws[i] * (x - cc) * (x - cc), 0), sqR = rr * rr * n0;
+  const bad = POLY.filter(x => x > ka && x < 1).length, lam2 = Math.max(...POLY), worst = Math.min(...POLY.map(pol));
+  $('st_poly').innerHTML = stat(bad ? 'fails' : 'holds', 'GapAbove on the model: every vector')
+    + stat(fmt(worst), 'the form on the worst eigenvector, (1 − x)(κ − x)')
+    + stat(fmt(second), 'on u with the dots\' weights: κ‖u‖² − (1 + κ)‖E_ℓu‖² + ‖E_2ℓu‖²') + stat(fmt(dissL) + ' ≤ ' + fmt(dissR) + (dissL <= dissR + 1e-12 ? '' : ' ✗'), 'dissipation form')
+    + stat(fmt(sqL) + ' ≥ ' + fmt(sqR) + (sqL >= sqR - 1e-12 ? '' : ' ✗'), 'squares form ‖(T − c)u‖² ≥ r²‖u‖²')
+    + stat(bad ? bad + ' in (κ, 1)' : 'none in (κ, 1)', 'eigenvalues between κ and the vacuum')
+    + stat(fmt(-Math.log(Math.max(lam2, 1e-12)) / 2), 'the model\'s gap −log(max x)/2, units of 1/ℓ')
+    + stat(fmt(-Math.log(Math.max(Math.sqrt(ka), 0.5))), 'PhaseGap\'s mass from κ: −log max(√κ, ½), units of 1/ℓ');
+}
+function polyDrag(){ const el = $('c_poly');
+  el.addEventListener('pointerdown', ev => { const c = ev.target.closest && ev.target.closest('.drag'); if (!c) return; DRAG = +c.getAttribute('data-i'); ev.preventDefault && ev.preventDefault(); });
+  document.addEventListener('pointermove', ev => { if (DRAG < 0) return; const svg = el.querySelector('svg'); if (!svg || !svg.getBoundingClientRect) return;
+    const r = svg.getBoundingClientRect(), vx = (ev.clientX - r.left) / r.width * 560; POLY[DRAG] = Math.max(0, Math.min(0.999, el._X(vx))); drawPoly(); });
+  document.addEventListener('pointerup', () => { DRAG = -1; }); }
+
+// 5 · the loss sequence of one word on a model vector
+function drawLoss(){
+  const rmin = +$('lr').value, wmin = +$('lw').value, q = +$('lq').value;
+  $('lrv').textContent = fmt(rmin); $('lwv').textContent = fmt(wmin); $('lqv').textContent = fmt(q);
+  const rho = [0.25, 0.5, rmin], w = [0.6, 0.3, wmin], K = 60;
+  const Dk = k => rho.reduce((s, r, i) => s + w[i] * Math.pow(r, k) * (1 - r), 0);
+  const D = []; for (let k = 0; k <= K + 1; k++) D.push(Dk(k));
+  const ratio = k => D[k + 1] / D[k];
+  let j = -1; for (let k = 0; k < K; k++) if (ratio(k) > q){ j = k; break; }
+  const S = D.slice(0, K + 1).map((v, k) => [k, v]);
+  const lo = [], qq = [];
+  if (j >= 0){ const r = ratio(j); for (let n = 0; j + n <= K; n++){ lo.push([j + n, Math.pow(r, n) * D[j]]); qq.push([j + n, Math.pow(q, n) * D[j]]); } }
+  const ymin = Math.max(1e-300, Math.min(D[K], qq.length ? qq[qq.length - 1][1] : D[K]) / 3);
+  plot($('c_lc'), {x: {min: 0, max: K, label: 'step k'}, y: {min: ymin, max: 1, log: true, label: 'D_k'},
+    series: [{pts: S, line: true, color: C(1), r: 2.2}, {pts: lo, line: true, color: C(3), dash: true}, {pts: qq, line: true, color: C(2), dash: true}],
+    vlines: j >= 0 ? [{x: j, label: 'j', color: 'var(--muted)'}] : []});
+  const R = []; for (let k = 0; k < K; k++) R.push([k, ratio(k)]);
+  plot($('c_lc2'), {x: {min: 0, max: K, label: 'step k'}, y: {min: 0, max: 1, label: 'D_(k+1) / D_k'}, hlines: [{y: q, label: 'q', color: C(2)}, {y: rmin, label: 'slowest eigenvalue', color: 'var(--muted)'}],
+    series: [{pts: R, line: true, color: C(1), r: 2.2}], vlines: j >= 0 ? [{x: j, label: 'j', color: 'var(--muted)'}] : []});
+  let mono = true, lcv = true; for (let k = 0; k < K; k++){ if (D[k + 1] > D[k] * (1 + 1e-12)) mono = false; if (D[k + 1] * D[k + 1] > D[k] * D[k + 2] * (1 + 1e-9)) lcv = false; }
+  $('st_lc').innerHTML = stat(mono ? 'yes' : 'no', 'nonincreasing (loss_succ_le)') + stat(lcv ? 'yes' : 'no', 'D_(k+1)² ≤ D_k D_(k+2) at every k shown')
+    + stat(j >= 0 ? j : 'never (k ≤ ' + K + ')', 'first step with D_(k+1)/D_k > q') + stat(j >= 0 ? fmt(ratio(j)) : '—', 'r, the ratio there');
+}
+
+// 6 · the finite-volume constant against the volume, with the Z2 runs read from their JSON
+function drawFV(){
+  const bi = +$('fb').value, betas = D.betas, beta = betas.length ? betas[bi] : 0.5; $('fbv').textContent = fmt(beta);
+  const cst = L => 1 - Math.exp(-2 * beta * L);
+  const P1 = []; for (let e = 0; e <= 4.0001; e += 0.02){ const L = Math.pow(10, e); P1.push([L, cst(L)]); }
+  const rs = D.runs.filter(r => r.beta === beta);
+  plot($('c_fv'), {x: {min: 1, max: 1e4, log: true, label: '#links of the slice'}, y: {min: 0, max: 1.05, label: 'ratio of the second eigenvalue to the first'},
+    vlines: [2, 4, 8].map(n => ({x: 3 * n * n * n, label: 'n = ' + n, color: 'var(--line)'})), hlines: [{y: 1, label: '1: no gap', color: 'var(--muted)'}],
+    series: [{pts: P1, line: true, color: C(2)}, {pts: rs.map(r => [r.L, r.r0, r.dims + ' at β = ' + r.beta + ': r₀ = ' + fmt(r.r0)]), color: C(1)},
+             {pts: rs.map(r => [r.L, r.rf, r.dims + ' at β = ' + r.beta + ': flux top / λ₁ = ' + fmt(r.rf)]), color: C(5), open: true}]});
+  // log₁₀ of the mass −log(1 − e^(−x)), x = 2β·#links, without underflow: for large x it is (−x + log(1 + e^(−x)/2 + …))/ln 10
+  const lgMass = x => x < 30 ? Math.log10(-Math.log1p(-Math.exp(-x))) : -x / Math.LN10;
+  const P2 = []; for (let n = 1; n <= 8.0001; n += 0.02) P2.push([n, lgMass(2 * beta * 3 * n * n * n)]);
+  const ylo = Math.min(-1, P2[P2.length - 1][1]);
+  plot($('c_fv2'), {x: {min: 1, max: 8, label: 'side n of the slice (#links = 3n³)'}, y: {min: ylo, max: 1, label: 'log₁₀ of the mass, lattice units'},
+    series: [{pts: P2, line: true, color: C(2)}]});
+  const ex = n => Math.exp(-2 * beta * 3 * n * n * n), pw = n => fmt(lgMass(2 * beta * 3 * n * n * n), 4);
+  $('st_fv').innerHTML = stat(fmt(1 - ex(1)), 'constant at n = 1 (3 links)') + stat('1 − ' + fmt(ex(2)), 'at n = 2 (24 links)') + stat('1 − ' + fmt(ex(4)), 'at n = 4 (192 links)')
+    + stat('10^' + pw(2), 'mass at n = 2') + stat('10^' + pw(4), 'mass at n = 4') + stat(rs.length, 'ℤ₂ runs at this β');
+}
+
+['dl', 'mm', 'th', 'ep'].forEach(id => $(id).addEventListener('input', drawCone));
+['eg', 'ea', 'el'].forEach(id => $(id).addEventListener('input', drawEuclid));
+$('is').addEventListener('input', drawComplex);
+$('ka').addEventListener('input', drawPoly);
+$('poly_reset').addEventListener('click', () => { POLY = POLY0.slice(); drawPoly(); });
+['lr', 'lw', 'lq'].forEach(id => $(id).addEventListener('input', drawLoss));
+$('fb').addEventListener('input', drawFV);
+drawCone(); drawEuclid(); drawPoly(); polyDrag(); drawLoss(); drawFV();
+
+</script>
+</body>
+</html>

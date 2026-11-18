@@ -1,0 +1,26 @@
+The square of the pair as an L-function: sage scratch_lmfdb/golden_square.sage, run 2026-11-17.
+Eigenvalues from Sage's modular symbols; coefficients b_n for n <= 20000; PARI lfuncheckfeq, lfun, lfunzeros.
+The functional-equation check is in bits: about -50 or below is agreement at the working precision, about 0 is failure.
+
+== level 11: the symmetric square of 11.2.a.a, against PARI's lfunsympow of the curve 11a1 ==
+   Sym2 of 11.2.a.a                   degree 3, conductor 11^2: check  -51 bits | wrong data: sign -1 0, conductor N -1, Gamma factor (0,1,1) -4 | value at the centre 0.89339605 | zeros below 20: 17 (formula 16.8), lowest 3.899281
+   PARI's lfunsympow has the same 17 zeros below 20: largest difference 0.0e+00
+
+== level 23: the golden pair (the newform 23.2.a.a over Q(sqrt 5)) ==
+   a_2 = -1.618034, 0.618034; a_23 = +1, +1
+   Sym2 of 23 golden, a_2 = -phi      degree 3, conductor 23^2: check  -49 bits | wrong data: sign -1 0, conductor N -2, Gamma factor (0,1,1) -5 | value at the centre 1.66913910 | zeros below 20: 22 (formula 21.5), lowest 2.202215
+   Sym2 of 23 golden, a_2 = 1/phi     degree 3, conductor 23^2: check  -49 bits | wrong data: sign -1 1, conductor N -2, Gamma factor (0,1,1) -5 | value at the centre 1.14056107 | zeros below 20: 22 (formula 21.5), lowest 1.831210
+   product of the two places at 23    degree 4, conductor 23^2: check  -59 bits | wrong data: sign -1 1, conductor N -1, Gamma factor of two 1-forms -2 | value at the centre 0.17301850 | zeros below 20: 22 (formula 22.0), lowest 3.620613
+
+== level 167: the golden pair (the newform 167.2.a.a over Q(sqrt 5)) ==
+   a_2 = -1.618034, 0.618034; a_167 = -1, -1
+   Sym2 of 167 golden, a_2 = -phi     degree 3, conductor 167^2: check  -50 bits | wrong data: sign -1 0, conductor N -4, Gamma factor (0,1,1) -4 | value at the centre 1.62721811 | zeros below 20: 35 (formula 34.1), lowest 0.642107
+   Sym2 of 167 golden, a_2 = 1/phi    degree 3, conductor 167^2: check  -47 bits | wrong data: sign -1 0, conductor N -4, Gamma factor (0,1,1) -4 | value at the centre 0.78965258 | zeros below 20: 35 (formula 34.1), lowest 0.465697
+   product of the two places at 167   degree 4, conductor 167^2: check  -61 bits | wrong data: sign -1 1, conductor N -2, Gamma factor of two 1-forms -4 | value at the centre 0.87129762 | zeros below 20: 35 (formula 34.6), lowest 1.390787
+
+every square passes the functional equation with its own data (<= -40 bits): True
+every wrong datum fails (>= -8 bits): True
+no square vanishes at the centre: True (values 0.8934, 1.6691, 1.1406, 0.1730, 1.6272, 0.7897, 0.8713)
+
+wrote scratch_lmfdb/golden_square.json; total time 12 s
+sage scratch_lmfdb/golden_square.sage  15.24s user 0.67s system 91% cpu 17.300 total

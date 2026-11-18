@@ -1,0 +1,45 @@
+The L-functions of the class walk, level by level: sage scratch_lmfdb/newform_levels.sage, run 2026-11-17.
+LMFDB data: hecke_11_23.json, hecke_167.json, newform_zeros.json (trusted, not re-derived).
+
+==== level 11: 2 classes; cuspidal dimension 1; newform orbits of dimensions [1] ====
+   a_p at the 2262 primes up to 20000 for 1 embeddings; the sign a_11 (the flip of the classes): [('a', 1)]
+   the characteristic polynomial of a_p on each orbit against LMFDB, p < 100: equal, exactly, 25 of 25
+   L-function            a_2         sign   largest |a_p|/(2 sqrt p)   at p     mean (a_p^2/p)   mean (a_p^2/p)^2   check of f.e. (bits)   zeros to 32   LMFDB lists   largest difference
+   2-11-1.1-c1-0-0       -2.000000   +1     0.994020                   12809    0.9851           1.9458              -69                    19          10            5.0e-11
+
+==== level 13: 1 classes; cuspidal dimension 0; newform orbits of dimensions [] ====
+   one class: no newform, no L-function. The half-step sum of the constants is p + 1 at every prime (the vacuum).
+
+==== level 23: 3 classes; cuspidal dimension 2; newform orbits of dimensions [2] ====
+   a_p at the 2262 primes up to 20000 for 2 embeddings; the sign a_23 (the flip of the classes): [('a', 1)]
+   the characteristic polynomial of a_p on each orbit against LMFDB, p < 100: equal, exactly, 25 of 25
+   L-function            a_2         sign   largest |a_p|/(2 sqrt p)   at p     mean (a_p^2/p)   mean (a_p^2/p)^2   check of f.e. (bits)   zeros to 32   LMFDB lists   largest difference
+   2-23-1.1-c1-0-0       -1.618034   +1     0.997475                   16759    0.9888           1.9506              -70                    23          10            4.8e-11
+   2-23-1.1-c1-0-1       +0.618034   +1     0.996805                   13721    0.9935           1.9464              -71                    23          10            4.4e-11
+
+==== level 167: 15 classes; cuspidal dimension 14; newform orbits of dimensions [2, 12] ====
+   a_p at the 2262 primes up to 20000 for 14 embeddings; the sign a_167 (the flip of the classes): [('a', -1), ('b', 1)]
+   the characteristic polynomial of a_p on each orbit against LMFDB, p < 100: equal, exactly, 50 of 50
+   L-function            a_2         sign   largest |a_p|/(2 sqrt p)   at p     mean (a_p^2/p)   mean (a_p^2/p)^2   check of f.e. (bits)   zeros to 32   LMFDB lists   largest difference
+   2-167-1.1-c1-0-0      -1.189287   +1     0.996067                   1033     0.9932           1.9517              -72                    33          10            3.7e-11
+   2-167-1.1-c1-0-1      -2.430348   +1     0.994700                   3571     1.0087           2.0482              -67                    33          10            4.8e-11
+   2-167-1.1-c1-0-2      -0.977398   +1     0.998429                   1373     0.9845           1.9551              -70                    32          10            4.9e-11
+   2-167-1.1-c1-0-3      -2.548916   +1     0.995931                   18061    0.9922           1.9963              -70                    33          10            4.6e-11
+   2-167-1.1-c1-0-4      -0.068250   +1     0.991422                   13999    0.9893           1.9697              -70                    33          10            4.8e-11
+   2-167-1.1-c1-0-5      +1.604238   +1     0.996399                   5483     0.9966           1.9771              -73                    32          10            4.8e-11
+   2-167-1.1-c1-0-6      -1.326316   +1     0.994003                   11699    0.9890           1.9757              -71                    33          10            4.9e-11
+   2-167-1.1-c1-0-7      +0.466291   +1     0.994926                   19037    1.0042           1.9918              -71                    33          10            4.1e-11
+   2-167-1.1-c1-0-8      +2.639327   +1     0.998176                   19919    0.9827           1.9764              -71                    33          10            4.6e-11
+   2-167-1.1-c1-0-9      +1.559353   +1     0.998240                   19841    0.9582           1.9136              -73                    33          10            4.9e-11
+   2-167-1.1-c1-0-10     -1.618034   -1     0.995411                   13063    0.9859           1.9479              -67                    32           9            4.7e-11
+   2-167-1.1-c1-0-11     +2.411599   +1     0.996898                   6011     0.9735           1.9264              -74                    33          10            5.0e-11
+   2-167-1.1-c1-0-12     +1.859707   +1     0.993306                   10067    0.9844           1.9683              -72                    33          10            4.9e-11
+   2-167-1.1-c1-0-13     +0.618034   -1     0.995745                   827      1.0051           2.0081              -69                    32           9            4.4e-11
+
+==== all levels ====
+   the characteristic polynomials agree with LMFDB: 100 of 100
+   local pairs: 38437 values, inside the bound: 38437; the nearest approach is 0.998429 of the bound, at p = 1373 (2-167-1.1-c1-0-2)
+   (for comparison, the second and fourth moments of the Sato-Tate law are 1 and 2)
+   every zero LMFDB lists is found: largest difference over the 168 zeros: 5.0e-11
+
+wrote scratch_lmfdb/newform_levels_ap.json; total time 12 s

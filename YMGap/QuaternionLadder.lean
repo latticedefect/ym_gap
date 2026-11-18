@@ -75,7 +75,9 @@ joined here. That the trace of a half-step is the eigenvalue of a walk on classe
 eigenvalue of `B_q` is `λ²/q` and Ramanujan is `s ≤ 4` (in `SurfaceGravity.lean`, as a velocity); here `s ≤ 4`
 is Cauchy–Schwarz for one quaternion, a different statement.
 
-Not established. The product of Hurwitz quaternions is not set up (doubled coordinates carry the norm and the
+Not established in this file (taken up the same day in `HurwitzOrder.lean` and `FrobeniusPoints.lean`: the
+product, the count by trace for norms two and three, the numbers of points, Hasse's argument). The product
+of Hurwitz quaternions is not set up (doubled coordinates carry the norm and the
 trace only; the cube of `1 + ω` is computed on its double). No count of the half-steps of a given norm by their
 trace beyond the units. Nothing about a gauge field, a measure or the transfer step. Not on a route.
 -/

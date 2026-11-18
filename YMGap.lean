@@ -134,6 +134,10 @@ import YMGap.RicciFlow
 import YMGap.LadderBridge
 import YMGap.TraceLadder
 import YMGap.QuaternionLadder
+import YMGap.HurwitzOrder
+import YMGap.FrobeniusPoints
+import YMGap.GoldenCurve
+import YMGap.HalfStepLetters
 import YMGap.WordHalfStep
 import YMGap.SpatialFirstOrder
 import YMGap.SpatialCluster

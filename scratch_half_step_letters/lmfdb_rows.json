@@ -1,0 +1,20 @@
+{
+ "source": "LMFDB, read through the MCP connector on 2026-11-17 (read-only SQL)",
+ "newforms_sql": "SELECT label, level, weight, dim, traces[1], traces[2], traces[3], traces[5], traces[7] FROM mf_newforms WHERE (level = 2 AND weight IN (8, 10, 14, 16) AND char_orbit_index = 1) OR (level = 1 AND weight IN (12, 16)) ORDER BY level, weight, label",
+ "newforms": [
+  {"label": "1.12.a.a", "level": 1, "weight": 12, "dim": 1, "a1": 1, "a2": -24, "a3": 252, "a5": 4830, "a7": -16744},
+  {"label": "1.16.a.a", "level": 1, "weight": 16, "dim": 1, "a1": 1, "a2": 216, "a3": -3348, "a5": 52110, "a7": 2822456},
+  {"label": "2.8.a.a", "level": 2, "weight": 8, "dim": 1, "a1": 1, "a2": -8, "a3": 12, "a5": -210, "a7": 1016},
+  {"label": "2.10.a.a", "level": 2, "weight": 10, "dim": 1, "a1": 1, "a2": 16, "a3": -156, "a5": 870, "a7": -952},
+  {"label": "2.14.a.a", "level": 2, "weight": 14, "dim": 1, "a1": 1, "a2": -64, "a3": -1836, "a5": 3990, "a7": -433432},
+  {"label": "2.14.a.b", "level": 2, "weight": 14, "dim": 1, "a1": 1, "a2": 64, "a3": 1236, "a5": -57450, "a7": 64232},
+  {"label": "2.16.a.a", "level": 2, "weight": 16, "dim": 1, "a1": 1, "a2": -128, "a3": 6252, "a5": 90510, "a7": 56}
+ ],
+ "no_level2_newform_at_weight": [4, 6, 12],
+ "curve_sql": "SELECT label, cond, eqn, st_group, analytic_rank, geom_end_alg, bad_lfactors FROM g2c_curves WHERE cond = 27889",
+ "curve": {"label": "27889.a.27889.1", "cond": 27889, "eqn": "[[-1,-1,-1,0,0,1],[1,1,0,1]]",
+           "st_group": "SU(2)xSU(2)", "analytic_rank": 2, "geom_end_alg": "RM", "bad_lfactors": "[[167,[1,2,1]]]"},
+ "euler_sql": "SELECT i.url, l.euler_factors FROM lfunc_lfunctions l JOIN lfunc_instances i ON l.\"Lhash\" = i.\"Lhash\" WHERE i.url LIKE 'Genus2Curve/Q/27889/a%' OR i.url LIKE 'ModularForm/GL2/Q/holomorphic/167/2/a/a'",
+ "euler_factors_curve_and_form_167_2_a_a": {"2": [1, 1, 3, 2, 4], "3": [1, 1, 5, 3, 9], "5": [1, 2, 11, 10, 25], "7": [1, 5, 19, 35, 49]},
+ "euler_factors_identical_for_curve_and_form_at_first_25_primes": true
+}

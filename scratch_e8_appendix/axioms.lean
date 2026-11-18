@@ -17,3 +17,11 @@ import YMGap.H4Fold
 #print axioms YangMills.H4Fold.shell_ratio
 #print axioms YangMills.H4Fold.cell24H4_hurwitz
 #print axioms YangMills.H4Fold.ico_spin_six
+#print axioms YangMills.E8Names.thesisFano_eq
+#print axioms YangMills.E8Names.thesisCode_weights
+#print axioms YangMills.E8Names.thesisKernel
+#print axioms YangMills.E8Names.hamming_puncture
+#print axioms YangMills.E8Names.hamming_extend
+#print axioms YangMills.E8Names.mem_codeLabellings
+#print axioms YangMills.E8Names.codeLabellings_nodup
+#print axioms YangMills.E8Names.codeLabellings_length

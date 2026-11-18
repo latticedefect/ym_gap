@@ -43,6 +43,14 @@ symbols and the column of chemical elements are not carried.
   (`fanoTable_fano`), they are different (`fanoTable_nodup`); the eleventh is `PlaquetteCell`'s
   (`fanoTable_eleven`) and the seventh is `ProjectedAreas.supports` through the axis `0`
   (**`fanoTable_seven`**).
+* **The thesis's Hamming code (Ch 8 §8.5.3b).** `thesisFano`: the Fano plane of the thesis's exact check (Sage's
+  Cayley–Dickson octonions) is the first of the paper's thirty (`thesisFano_eq`). `thesisCode_weights`,
+  `thesisKernel`: the thesis's numbers, the row span of its incidence matrix the `[7, 4, 3]` code
+  `1 + 7z³ + 7z⁴ + z⁷`, the kernel the simplex code `1 + 7z⁴`, each the dual of the other. **`hamming_puncture`**:
+  the appendix's Hamming code with the axis `0` deleted is the thesis's code, the axes `1, …, 7` in order being the
+  points `0, …, 6`; **`hamming_extend`**: the appendix's `[8, 4, 4]` is the thesis's code with a parity digit on
+  the axis `0`. **`codeLabellings_length`**: of the 5040 orderings of the seven points, exactly 168 carry the one
+  code to the other (`mem_codeLabellings`, `codeLabellings_nodup`), the thesis's `168 = |GL(3, 2)|` of §8.5.3.
 * **The octonion columns.** `slots`: the 480 pairs (Fano plane, sign mask) of the 240 roots are all different
   (`slots_length`, **`slots_nodup`**): the appendix gives each of the 480 octonions to exactly one root and one
   value of the flip bit, sixteen to each Fano plane (`slots_per_plane`); the 16 words left out have none
@@ -65,7 +73,9 @@ symbols and the column of chemical elements are not carried.
 
 Settled: the structures the appendix names are, as finite sets, the codes, the Fano plane, the cells and the
 `D₈` split that `PlaquetteCell`, `ProjectedAreas`, `NormTwo` and `HurwitzOrder` already use, as stated above, with
-the one relabelling of axes for the code. The table is the paper's, read from its text; every statement here is
+the one relabelling of axes for the code; and the appendix's code is the thesis's Hamming code of Ch 8 §8.5.3b with
+one parity digit, with no relabelling at all. The thesis's dictionary for that code (gauge = parity, matter = data,
+and its audit: the three lines through a point cannot be the parity digits) is not used or tested here. The table is the paper's, read from its text; every statement here is
 checked by the kernel on that table.
 
 Not settled: anything about gauge fields or the Yang–Mills construction. The particle assignments of the
@@ -543,6 +553,92 @@ def toFin7 (i : Fin 8) : Fin 7 := ⟨i.val - 1, by have := i.isLt; omega⟩
 /-- **The seventh Fano plane of eq. (16) is `ProjectedAreas.supports` through the axis `0`.** -/
 theorem fanoTable_seven :
     fanoTable[6]! = (ProjectedAreas.supports.filter fun s => s.contains 0).map fun s => (s.erase 0).map toFin7 := by
+  decide +kernel
+
+/-! ## The thesis's Hamming code (Ch 8 §8.5.3b) -/
+
+/-- The Fano plane of the thesis's Hamming reading, Ch 8 §8.5.3b ("The Hamming code reading: gauge = parity,
+matter = data"): the lines of Sage's Cayley–Dickson octonions, counted from zero, as the thesis's exact check lists
+them (`thesis_final/08_gauge_group_fcc/review_checks_2026-09-26/sequential_root/fcc_fano_exact.sage`, the field
+`fano_lines_zero_indexed` of its JSON). -/
+def thesisFano : List (List (Fin 7)) := [[0, 1, 2], [0, 3, 4], [0, 5, 6], [1, 3, 5], [1, 4, 6], [2, 3, 6], [2, 4, 5]]
+
+/-- **The thesis's Fano plane is the first of the paper's thirty** (eq. (16), `fpi = 1`). -/
+theorem thesisFano_eq : thesisFano = fanoTable[0]! := by decide +kernel
+
+/-- A set of points as a word of seven digits: the point `p` is the digit `2ᵖ`. -/
+def pointWord (t : List (Fin 7)) : ℕ := (t.map fun p => 2 ^ p.val).sum
+
+/-- The row span over `𝔽₂` of the incidence matrix of a list of lines: every sum (exclusive or) of their words. -/
+def rowSpan (L : List (List (Fin 7))) : List ℕ :=
+  (L.map pointWord).foldl (fun S r => (S ++ S.map (· ^^^ r)).dedup) [0]
+
+/-- The kernel of the incidence matrix: the words of seven digits meeting every line in an even number of points. -/
+def incidenceKernel (L : List (List (Fin 7))) : List ℕ :=
+  (List.range 128).filter fun x => L.all fun t => popcount (x &&& pointWord t) % 2 == 0
+
+/-- The thesis's code: the row span of the incidence matrix of its Fano plane. -/
+def thesisCode : List ℕ := rowSpan thesisFano
+
+/-- **The thesis's numbers for the code** (§8.5.3b): sixteen words, closed under addition, with weight enumerator
+`1 + 7z³ + 7z⁴ + z⁷`: the `[7, 4, 3]` Hamming code. -/
+theorem thesisCode_weights :
+    thesisCode.length = 16 ∧ thesisCode.Nodup ∧ (∀ a ∈ thesisCode, ∀ b ∈ thesisCode, a ^^^ b ∈ thesisCode) ∧
+      (thesisCode.map popcount).count 0 = 1 ∧ (thesisCode.map popcount).count 3 = 7 ∧
+        (thesisCode.map popcount).count 4 = 7 ∧ (thesisCode.map popcount).count 7 = 1 := by decide +kernel
+
+/-- **The thesis's numbers for the kernel** (§8.5.3b): the simplex code, eight words with weight enumerator
+`1 + 7z⁴`; and the row span is exactly the words orthogonal to it (the thesis's `ker H = rowspan M`). -/
+theorem thesisKernel :
+    (incidenceKernel thesisFano).length = 8 ∧
+      ((incidenceKernel thesisFano).map popcount).count 0 = 1 ∧
+        ((incidenceKernel thesisFano).map popcount).count 4 = 7 ∧
+          ∀ x < 128, x ∈ thesisCode ↔ (incidenceKernel thesisFano).all fun k => popcount (x &&& k) % 2 == 0 := by
+  decide +kernel
+
+/-- A word of eight digits with the axis `0` deleted: the axes `1, …, 7` become the points `0, …, 6`. -/
+def puncture0 (w : ℕ) : ℕ :=
+  ((List.finRange 7).map fun p => if w.testBit (6 - p.val) then 2 ^ p.val else 0).sum
+
+/-- A word of seven digits put on the axes `1, …, 7`, with the parity of its weight as the digit of the axis `0`. -/
+def extendParity (x : ℕ) : ℕ :=
+  (if popcount x % 2 = 1 then 128 else 0) +
+    ((List.finRange 7).map fun p => if x.testBit p.val then 2 ^ (6 - p.val) else 0).sum
+
+/-- **The appendix's Hamming code with the axis `0` deleted is the thesis's code**, with no relabelling: the axes
+`1, …, 7`, in order, are the points `0, …, 6` of the thesis's Fano plane. -/
+theorem hamming_puncture : (hammingWords.map puncture0).Perm thesisCode := by decide +kernel
+
+/-- **The appendix's Hamming code is the thesis's code with one parity digit**: each word of the thesis's code with
+the parity of its weight written on the axis `0`. The `[8, 4, 4]` of the appendix is the `[7, 4, 3]` of §8.5.3b
+extended. -/
+theorem hamming_extend : hammingWords.Perm (thesisCode.map extendParity) := by decide +kernel
+
+/-- A word of seven digits with its points relabelled: the point `p` goes to `σ[p]`. -/
+def relabel7 (σ : List (Fin 7)) (x : ℕ) : ℕ :=
+  ((List.finRange 7).map fun p => if x.testBit p.val then 2 ^ (σ.getD p.val 0).val else 0).sum
+
+/-- The relabelling `σ` carries the appendix's code, the axis `0` deleted, to the thesis's code. -/
+def carriesCode (σ : List (Fin 7)) : Bool :=
+  decide (((hammingWords.map puncture0).map (relabel7 σ)).Perm thesisCode)
+
+/-- The orderings of the seven points that carry the code to the thesis's code. -/
+def codeLabellings : List (List (Fin 7)) := (List.finRange 7).permutations'.filter carriesCode
+
+/-- Every ordering of the seven points is listed once (`List.mem_permutations'`, `List.nodup_permutations`). -/
+theorem mem_codeLabellings (σ : List (Fin 7)) :
+    σ ∈ codeLabellings ↔ σ.Perm (List.finRange 7) ∧ carriesCode σ = true := by
+  simp [codeLabellings, List.mem_permutations']
+
+theorem codeLabellings_nodup : codeLabellings.Nodup :=
+  ((List.permutations_perm_permutations' _).nodup_iff.mp
+    (List.nodup_permutations _ (List.nodup_finRange 7))).filter _
+
+/-- **168 of the 5040 relabellings carry the appendix's code to the thesis's**, the identity among them: the
+automorphisms of the code, `168 = |GL(3, 2)|`, the count of the thesis's eq. (fano-aut-168) in §8.5.3. The
+thesis's `FanoOctonion.lean` takes 168 as a defined number (`fanoAutOrder`) and checks the group order in Sage;
+here the count is made by the kernel. -/
+theorem codeLabellings_length : codeLabellings.length = 168 ∧ List.finRange 7 ∈ codeLabellings := by
   decide +kernel
 
 /-! ## The octonion columns -/

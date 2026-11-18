@@ -230,3 +230,4 @@ import YMGap.CoarseSpans
 import YMGap.CoarseFano
 import YMGap.ClosedSeven
 import YMGap.VortexLetter
+import YMGap.VortexBlock

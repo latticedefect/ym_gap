@@ -3953,13 +3953,33 @@ involution that the Galois face lives on the norm field, not on the lattice (Ch 
 modular curve", the paragraph on receipt 84); for the plane of the fold the Galois partner is reached by a lattice
 symmetry, the quarter turn. Nothing here bears on the thesis's Wick-rotation dictionary.
 
+**The paper read against the Lean** (2026-11-18; Tom: "can you read the paper it came from as well and the
+connection to e8"; "and the connection to pascals triangle"; "Yes, into Lean"). The body of the paper, fourteen pages,
+read in full. Its Fig. 1, the Petrie projection of `E₈`, is drawn on the basis of eq. (3), which the paper obtains as
+`H4fold⁻¹` applied to the Van Oss basis of the 600-cell put in the coordinates 5–8 (eq. (2); the PDF's text layer reads
+`2Φ sin` as "Φ2Sin"). `eq3_X`, `eq3_Y`, `eq3_Z` give that product in closed form with `foldInv`: every printed entry
+but one. The fifth entry of `Y` is `0` (`eq3_Y_fifth`), printed `1/4`; with `0` the three vectors are orthogonal
+(`eq3_orth`), with `1/4`, `X · Y = −φ³ sin(2π/60)/8 ≠ 0` (`eq3_printed_not_orth`). The rows 5–8 of `foldInv` are the
+twin rows divided by four (`foldInv_bottom`), so the basis reads the twin (`vanOss_twin`): Fig. 1 is a projection of
+the Galois partner of the fold, not of the fold. On the twin the two shells change places (`perp_big`, `perp_small`:
+`16` and `16φ²`) and the small shell is the big one times `−φ` (`twin_small`; on the fold, times `φ⁻¹`), so in the
+paper's projection every point of the small shell is `−φ` times a point of the big one (`vanOss_small`). In the browser
+(`dag/viewer/code.html`) the 240 roots fall on eight rings of thirty, each ring one shell and the small shell's four
+rings `φ` times the big shell's; that count is not in the Lean. The paper's remark that the rows of `H4fold` are not
+independent is wrong (`fold_mul_foldInv`): its determinant `37.3499…` is `2⁸ϕ⁴`, and its "≈ 0" is the determinant of
+`H4fold/37.35`, which is `37.35⁻⁷`. **Pascal's triangle** (the paper's Fig. 8): the kind of every word of the table is
+its weight, even for the half-integer roots, 3 or 5 for `D₈`, 1 or 7 for the `±eᵢ` (`kind_of_weight`), so the columns
+are `128 = 1 + 28 + 70 + 28 + 1` and `112 = 56 + 56` (`pascal_columns`). The Fibonacci numbers at the top of Fig. 8
+are the icosian step: `Ico.up` sends `a + bφ` to `b + (a + b)φ`, so stepping up from `1` walks them; the identity
+`φⁿ⁺¹ = φ fₙ₊₁ + fₙ` is Mathlib's `Real.goldenRatio_mul_fib_succ_add_fib`, not in this folder's reading.
+
 **What it does not do.** Nothing here is about gauge fields or a step on `WordLossContraction`. The compression proved
 is of lattice vectors; the holonomy's compression of a word (`WordHalfStep.hol_halfStepF`) is a different one, and
 the two are not joined. The 600-cell's letters are traces; the operator statement needs the 120 units to be a group,
 not proved here. The appendix's particle assignments (Lisi's model) are not used.
 
 Checked 2026-11-18: the three files compiled alone with `lake env lean -o`, no errors, no `sorry`; `#print axioms`
-(`scratch_e8_appendix/axioms.out`) gives only `propext`, `Classical.choice`, `Quot.sound`.
+(`scratch_e8_appendix/axioms.out`) gives only `propext`, `Classical.choice`, `Quot.sound`; the same for the fifteen statements of the paper's projection and of Pascal's triangle, added the same day (`E8Names`, `H4Fold` and `E8Paths` recompiled alone).
 
 ## Build
 

@@ -57,7 +57,10 @@ symbols and the column of chemical elements are not carried.
   (`no_octonion_iff`).
 * **The ninth row and the ninth bit.** **`pascal_row_nine`**: by weight the 256 words are the ninth row of
   Pascal's triangle, and the 16 left out are exactly those of weight 1 and 7. **`nine_bits`**: with the flip bit
-  as a ninth digit, `512 = 480 + 32`, the 480 carrying different octonions.
+  as a ninth digit, `512 = 480 + 32`, the 480 carrying different octonions. **`kind_of_weight`** (the paper's Fig. 8;
+  Tom, 2026-11-18: "and the connection to pascals triangle"): the kind of every word is its weight, even for the
+  half-integer roots, 3 or 5 for `D₈`, 1 or 7 for the `±eᵢ`; `pascal_columns`: `128 = 1 + 28 + 70 + 28 + 1` and
+  `112 = 56 + 56`.
 * **The cells.** `cell24_split`: `24cell = 16Cell ∪ 8Cell`, 8 + 16, the two parts of the Hurwitz units.
   `H4_split`, `H4_partition`: `H4 = 24cellH4 ∪ snub24H4` and `H4F = 24cellH4F ∪ snub24H4F`, and the two together
   are the 240 roots.
@@ -674,6 +677,21 @@ none (the paper, §V: `512 = 480 + 32`). -/
 theorem nine_bits :
     2 * (rows.filter isRoot).length = 480 ∧ 2 * (rows.filter (fun r => !isRoot r)).length = 32 ∧
       slots.length = 2 * (rows.filter isRoot).length ∧ slots.Nodup := by decide +kernel
+
+/-- **The kind of a word is its weight** (the paper's Fig. 8, column by column). Even weight: a half-integer root
+(whose sign word it is, `half_bits`); weight 3 or 5: a root of `D₈`; weight 1 or 7: one of the 16 vectors `±eᵢ`. -/
+theorem kind_of_weight :
+    ∀ r ∈ rows, (isHalf r.v = (popcount r.bits % 2 == 0)) ∧
+      (isD8 r.v = (popcount r.bits == 3 || popcount r.bits == 5)) ∧
+        (has r .ortho8 = (popcount r.bits == 1 || popcount r.bits == 7)) := by decide +kernel
+
+/-- **The columns of Fig. 8**: the 128 half-integer roots are `1 + 28 + 70 + 28 + 1` by weight, the 112 roots of `D₈`
+are `56 + 56`. -/
+theorem pascal_columns :
+    (List.range 9).map (fun k => (rows.filter fun r => isHalf r.v && popcount r.bits == k).length) =
+        [1, 0, 28, 0, 70, 0, 28, 0, 1] ∧
+      (List.range 9).map (fun k => (rows.filter fun r => isD8 r.v && popcount r.bits == k).length) =
+        [0, 0, 0, 56, 0, 56, 0, 0, 0] := by decide +kernel
 
 /-! ## The cells -/
 

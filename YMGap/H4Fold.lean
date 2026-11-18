@@ -68,6 +68,17 @@ J. G. Moxness, *The 3D Visualization of E8 using an H4 Folding Matrix* (2014), r
   quarter turn of it. **`quarter_AB`**, **`quarter_par`**: for every vector, `|fold (quarter v)|² = ϕ² |twin v|²`;
   **`quarter_shells`**: on the 240 roots the quarter turn exchanges the two shells, an isometry of `E₈` from one
   600-cell onto the other.
+* **The paper's projection and the twin** (Tom, 2026-11-18: "can you read the paper it came from as well and the
+  connection to e8"; "Yes, into Lean"). The paper draws its Fig. 1, the Petrie projection of `E₈`, on
+  `X, Y, Z = H4fold⁻¹ (x, y, z)` (eq. (3)), with `x, y, z` the Van Oss basis of the 600-cell in the coordinates 5–8
+  (eq. (2); `vanOssX`, `vanOssY`, `vanOssZ`). **`eq3_X`, `eq3_Y`, `eq3_Z`**: `foldInv` on eq. (2), in closed form; they
+  give the printed decimals of eq. (3) except one, **`eq3_Y_fifth`**: the fifth entry of `Y` is `0`, printed `1/4`.
+  **`eq3_orth`**: the three are orthogonal; **`eq3_printed_not_orth`**: with the printed `1/4`, `X · Y ≠ 0`.
+  **`foldInv_bottom`**: the rows 5–8 of `foldInv` are `twin / 4`, so (**`vanOss_twin`**) a vector of the coordinates
+  5–8 pulled back by `foldInv` reads the twin, the Galois partner: Fig. 1 is a projection of the twin, not of the
+  fold. On the twin the shells change places (**`perp_big`**, **`perp_small`**: `16` and `16φ²`), and
+  **`twin_small`**: the small shell is the big one times `−φ` (on the fold, times `φ⁻¹`). **`vanOss_small`**: so in
+  the paper's projection every point of the small shell is `−φ` times a point of the big one.
 
 ## What this settles and what it does not
 
@@ -76,7 +87,9 @@ its four golden coordinates; its two shells are one step of the icosian ladder o
 the big shell is the Hurwitz units of `HurwitzOrder`; the 600-cell, as a weight on the gauge group, has zero
 letters (as traces) up to spin `11/2`. The thesis's Elser–Sloane `R` is the same fold, at scale `φ`, after a
 signed permutation of the coordinates; the Galois partner of the fold is its quarter turn, which exchanges the two
-shells.
+shells. The paper's projection basis is `foldInv` on the 600-cell's Van Oss basis, with one entry misprinted, and it
+projects the twin, on which the small shell is `−φ` times the big. That the 240 roots then fall on eight rings of thirty
+(the picture of Fig. 1) is seen in the browser (`dag/viewer/code.html`), not proved here.
 
 Not settled. The letters are traces of the averaged characters; that the averages are the zero operator (as
 `HalfStepOperators.design` proves for the half-steps of norms 1–3) needs the 120 units to be a group, which is
@@ -516,5 +529,153 @@ small onto the big (an isometry of `E₈` between them, not the scaling by `φ` 
 theorem quarter_shells :
     ∀ r ∈ rootRows, (Ico.A (foldIco (quarter (toV r.v))) = 32 ↔ Ico.A (image r) = 16) := by
   decide +kernel
+
+/-! ## The paper's projection (eqs. (2)–(3)) and the twin -/
+
+/-- **The rows 5–8 of `foldInv` are the twin rows divided by four.** -/
+theorem foldInv_bottom (i : Fin 4) (j : Fin 8) : foldInv (Fin.natAdd 4 i) j = twin i j / 4 := by
+  fin_cases i <;> fin_cases j <;> simp [foldInv, twin] <;> ring
+
+/-- So the coordinates 5–8 of `foldInv v` are those of the twin of `v`, divided by four. -/
+theorem foldInv_mulVec_bottom (v : Fin 8 → ℝ) (i : Fin 4) :
+    (foldInv *ᵥ v) (Fin.natAdd 4 i) = (twin *ᵥ v) i / 4 := by
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_eight, foldInv, twin] <;> ring
+
+/-- **A vector of the coordinates 5–8, pulled back by `foldInv`, reads the twin**: for
+`x = (0, 0, 0, 0, a, b, c, d)`, `(foldInv x) · v = (a, b, c, d) · (twin v) / 4`. -/
+theorem vanOss_twin (a b c d : ℝ) (v : Fin 8 → ℝ) :
+    (foldInv *ᵥ ![0, 0, 0, 0, a, b, c, d]) ⬝ᵥ v =
+      (a * (twin *ᵥ v) 0 + b * (twin *ᵥ v) 1 + c * (twin *ᵥ v) 2 + d * (twin *ᵥ v) 3) / 4 := by
+  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_eight, foldInv, twin]
+  ring
+
+theorem s5_four : (√5 : ℝ) ^ 4 = 25 := by rw [show (√5 : ℝ) ^ 4 = ((√5) ^ 2) ^ 2 by ring, s5_sq]; norm_num
+
+/-- The paper's eq. (2), first vector: the Van Oss (Petrie) basis of the 600-cell, put in the coordinates 5–8,
+`x = (0, 0, 0, 0, −2Φ sin(2π/60), 0, 1, 0)` (the PDF's text layer garbles `2Φ sin` as "Φ2Sin"). -/
+noncomputable def vanOssX : Fin 8 → ℝ := ![0, 0, 0, 0, -(2 * φ * Real.sin (2 * Real.pi / 60)), 0, 1, 0]
+
+/-- Eq. (2), second vector: `y = (0, 0, 0, 0, 0, 2Φ sin(2π/30), 0, 2 sin(2π/15))`. -/
+noncomputable def vanOssY : Fin 8 → ℝ :=
+  ![0, 0, 0, 0, 0, 2 * φ * Real.sin (2 * Real.pi / 30), 0, 2 * Real.sin (2 * Real.pi / 15)]
+
+/-- Eq. (2), third vector (the one the paper adds for 3D): `z = (0, 0, 0, 0, 1, 0, 2Φ sin(2π/60), 0)`. -/
+noncomputable def vanOssZ : Fin 8 → ℝ := ![0, 0, 0, 0, 1, 0, 2 * φ * Real.sin (2 * Real.pi / 60), 0]
+
+theorem foldInv_x (s : ℝ) : foldInv *ᵥ ![0, 0, 0, 0, -(2 * φ * s), 0, 1, 0] =
+    ![s / 2, 1 / 4, 0, -(φ / 4), -(φ ^ 3 * s / 2), 1 / 4, 0, φ / 4] := by
+  ext i
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_eight, foldInv, Real.goldenRatio] <;>
+    ring_nf <;> (try simp only [s5_sq, s5_cube]) <;> (try ring_nf)
+
+theorem foldInv_y (t u : ℝ) : foldInv *ᵥ ![0, 0, 0, 0, 0, 2 * φ * t, 0, 2 * u] =
+    ![0, -(φ ^ 2 * t / 2), φ * (t - u) / 2, u / 2, 0, φ ^ 2 * t / 2, φ * (t + u) / 2, u / 2] := by
+  ext i
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_eight, foldInv, Real.goldenRatio] <;>
+    ring_nf <;> (try simp only [s5_sq]) <;> (try ring_nf)
+
+theorem foldInv_z (s : ℝ) : foldInv *ᵥ ![0, 0, 0, 0, 1, 0, 2 * φ * s, 0] =
+    ![(1 - φ) / 4, φ * s / 2, 0, -(φ ^ 2 * s / 2), φ ^ 2 / 4, φ * s / 2, 0, φ ^ 2 * s / 2] := by
+  ext i
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_eight, foldInv, Real.goldenRatio] <;>
+    ring_nf <;> (try simp only [s5_sq]) <;> (try ring_nf)
+
+/-- **Eq. (3), `X = H4fold⁻¹ x`**, in closed form: `(sin(2π/60)/2, 1/4, 0, −φ/4, −φ³ sin(2π/60)/2, 1/4, 0, φ/4)`.
+The paper prints `0.0522642, 1/4, 0, −0.404508, −0.221395, 1/4, 0, 0.404508`. -/
+theorem eq3_X : foldInv *ᵥ vanOssX = ![Real.sin (2 * Real.pi / 60) / 2, 1 / 4, 0, -(φ / 4),
+    -(φ ^ 3 * Real.sin (2 * Real.pi / 60) / 2), 1 / 4, 0, φ / 4] := foldInv_x _
+
+/-- **Eq. (3), `Y = H4fold⁻¹ y`.** The paper prints `0, −0.27216, −0.160853, 0.203368, 1/4, 0.27216, 0.497261,
+0.203368`: every entry but the fifth, which is `0` (`eq3_Y_fifth`). -/
+theorem eq3_Y : foldInv *ᵥ vanOssY = ![0, -(φ ^ 2 * Real.sin (2 * Real.pi / 30) / 2),
+    φ * (Real.sin (2 * Real.pi / 30) - Real.sin (2 * Real.pi / 15)) / 2, Real.sin (2 * Real.pi / 15) / 2, 0,
+    φ ^ 2 * Real.sin (2 * Real.pi / 30) / 2, φ * (Real.sin (2 * Real.pi / 30) + Real.sin (2 * Real.pi / 15)) / 2,
+    Real.sin (2 * Real.pi / 15) / 2] := foldInv_y _ _
+
+/-- **Eq. (3), `Z = H4fold⁻¹ z`.** The paper prints `−0.154508, 0.0845653, 0, −0.13683, 0.654508, 0.0845653, 0,
+0.13683`. -/
+theorem eq3_Z : foldInv *ᵥ vanOssZ = ![(1 - φ) / 4, φ * Real.sin (2 * Real.pi / 60) / 2, 0,
+    -(φ ^ 2 * Real.sin (2 * Real.pi / 60) / 2), φ ^ 2 / 4, φ * Real.sin (2 * Real.pi / 60) / 2, 0,
+    φ ^ 2 * Real.sin (2 * Real.pi / 60) / 2] := foldInv_z _
+
+/-- **The fifth entry of `Y` is zero**, not the `1/4` printed in eq. (3). -/
+theorem eq3_Y_fifth : (foldInv *ᵥ vanOssY) 4 = 0 := by rw [eq3_Y]; simp
+
+/-- **The basis of eq. (3) is orthogonal.** -/
+theorem eq3_orth :
+    (foldInv *ᵥ vanOssX) ⬝ᵥ (foldInv *ᵥ vanOssY) = 0 ∧ (foldInv *ᵥ vanOssX) ⬝ᵥ (foldInv *ᵥ vanOssZ) = 0 ∧
+      (foldInv *ᵥ vanOssY) ⬝ᵥ (foldInv *ᵥ vanOssZ) = 0 := by
+  rw [eq3_X, eq3_Y, eq3_Z]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [dotProduct, Fin.sum_univ_eight, Real.goldenRatio] <;> ring_nf <;>
+    (try simp only [s5_sq, s5_cube, s5_four]) <;> (try ring_nf)
+
+theorem sin_sixty_pos : 0 < Real.sin (2 * Real.pi / 60) :=
+  Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
+
+/-- **With the printed `1/4`, `X` and `Y` are not orthogonal**: their product is `−φ³ sin(2π/60)/8`. -/
+theorem eq3_printed_not_orth :
+    (foldInv *ᵥ vanOssX) ⬝ᵥ Function.update (foldInv *ᵥ vanOssY) 4 (1 / 4) ≠ 0 := by
+  have key : (foldInv *ᵥ vanOssX) ⬝ᵥ Function.update (foldInv *ᵥ vanOssY) 4 (1 / 4) =
+      -(φ ^ 3 * Real.sin (2 * Real.pi / 60) / 8) := by
+    have h := eq3_orth.1
+    rw [eq3_X, eq3_Y] at h ⊢
+    simp [dotProduct, Fin.sum_univ_eight, Function.update_apply] at h ⊢
+    linarith
+  rw [key]
+  have := sin_sixty_pos
+  have := Real.goldenRatio_pos
+  exact neg_ne_zero.mpr (by positivity)
+
+/-- **On the twin the two shells change places**: `Ico.perp`, the square length of the twin, is `16` on the big
+shell, -/
+theorem perp_big : ∀ s ∈ big, Ico.perp (image s) = 16 := by
+  intro s hs
+  obtain ⟨hA, hB⟩ := big_AB s hs
+  simp [Ico.perp, hA, hB]
+
+/-- and `16φ²` on the small one (against `par_big`, `par_small`: `16` and `16ϕ²`). -/
+theorem perp_small : ∀ r ∈ small, Ico.perp (image r) = 16 * φ ^ 2 := by
+  intro r hr
+  obtain ⟨hA, hB⟩ := small_AB r hr
+  rw [Ico.perp, hA, hB]
+  push_cast
+  simp only [Real.goldenRatio, Real.goldenConj]
+  ring_nf
+  simp only [s5_sq]
+  ring
+
+/-- **On the twin the small shell is the big one times `−φ`**, both ways. On the fold it is the big one times `φ⁻¹`
+(`small_eq_down_big`): `Ico.down` is multiplication by `φ − 1`, whose Galois conjugate is `ψ − 1 = −φ`. -/
+theorem twin_small :
+    (∀ r ∈ small, ∃ s ∈ big, ∀ i,
+        (twin *ᵥ fun j => (toV r.v j : ℝ)) i = -φ * (twin *ᵥ fun j => (toV s.v j : ℝ)) i) ∧
+      ∀ s ∈ big, ∃ r ∈ small, ∀ i,
+        (twin *ᵥ fun j => (toV r.v j : ℝ)) i = -φ * (twin *ᵥ fun j => (toV s.v j : ℝ)) i := by
+  have step : ∀ r s : Row, icoList (image r) = icoList (Ico.down (image s)) →
+      ∀ i, (twin *ᵥ fun j => (toV r.v j : ℝ)) i = -φ * (twin *ᵥ fun j => (toV s.v j : ℝ)) i := by
+    intro r s e i
+    have h : foldIco (toV r.v) = Ico.down (foldIco (toV s.v)) := icoList_inj e
+    rw [twin_coord, twin_coord, h]
+    fin_cases i <;> simp [Ico.down, Real.goldenRatio, Real.goldenConj] <;> ring_nf <;>
+      (try simp only [s5_sq]) <;> (try ring_nf)
+  refine ⟨fun r hr => ?_, fun s hs => ?_⟩
+  · obtain ⟨s, hs, e⟩ := small_eq_down_big.1 r hr
+    exact ⟨s, hs, step r s e⟩
+  · obtain ⟨r, hr, e⟩ := small_eq_down_big.2 s hs
+    exact ⟨r, hr, step r s e⟩
+
+/-- **So in the paper's projection the small shell is the big one times `−φ`**: on any vector of the coordinates
+5–8 pulled back by `foldInv` (each of eq. (3)'s `X, Y, Z` is one, `eq3_X`, `eq3_Y`, `eq3_Z`), every point of the small
+shell projects to `−φ` times a point of the big shell. This is why, in the paper's Fig. 1, the rings of the small shell
+are `φ` times those of the big; that the 240 roots fall on eight rings of thirty is not proved here. -/
+theorem vanOss_small :
+    ∀ r ∈ small, ∃ s ∈ big, ∀ a b c d : ℝ,
+      (foldInv *ᵥ ![0, 0, 0, 0, a, b, c, d]) ⬝ᵥ (fun j => (toV r.v j : ℝ)) =
+        -φ * ((foldInv *ᵥ ![0, 0, 0, 0, a, b, c, d]) ⬝ᵥ (fun j => (toV s.v j : ℝ))) := by
+  intro r hr
+  obtain ⟨s, hs, h⟩ := twin_small.1 r hr
+  refine ⟨s, hs, fun a b c d => ?_⟩
+  rw [vanOss_twin, vanOss_twin, h 0, h 1, h 2, h 3]
+  ring
 
 end YangMills.H4Fold

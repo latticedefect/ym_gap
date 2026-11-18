@@ -1,6 +1,8 @@
 import YMGap.LetterFlip
 import YMGap.LadderGap
 import YMGap.ClassClock
+import YMGap.CoarseLoopPairs
+import YMGap.WilsonAreaLaw
 
 /-!
 # The plaquette's angle: the letter, the curve, the corner, and the coupling of the class walk (2026-11-18)
@@ -51,17 +53,52 @@ The pieces are in the folder (cited, not restated):
 
 **2. The area letter.** `areaLetter ℓ A = (ℓ⁴)^A`: the letter of a loop of `A` plaquettes if its letter is that of
 its plaquettes (an area law). `areaLetter_one`: one plaquette, `ℓ⁴`, the step of `heat_dressed_plaquette`.
-`areaLetter_mul`: `areaLetter ℓ (q A) = areaLetter ℓ A ^ q`. A half-step of norm `q` is a similarity of scale `√q`
-(`HalfBlock.normSq_mul`), so a coarse plaquette after `k` half-steps spans `q^k` fine ones;
-**`areaLetter_tendsto_zero`**: for `|ℓ| < 1` and `q ≥ 2`, `areaLetter ℓ (q^k) → 0`.
+`areaLetter_mul`: `areaLetter ℓ (q A) = areaLetter ℓ A ^ q`. **`areaLetter_tendsto_zero`**: for `|ℓ| < 1` and
+`q ≥ 2`, `areaLetter ℓ (q^k) → 0`. `areaLetter_nonneg`, `areaLetter_anti`: for `|ℓ| ≤ 1` it decreases with the area.
 
-**3. The class rate at the area coupling.** `linkTerm G β = 1 − e^{−2β}/linkZ β`. `linkZ_zero`, `linkTerm_zero`:
+**3. The two areas of a coarse plaquette** (Tom: "could be the same thing check"). After `n` half-steps by `a` the
+sides of a coarse plaquette are `a(⋯(a e_μ))` (`side`); the six components of their wedge (`CoarseLoopPairs.wedge`)
+are the areas of its six coordinate projections. Two norms of that one bivector:
+
+* **Euclidean.** `lagrange` (the squares of the six components add to `|u|²|v|² − ⟨u, v⟩²`), `dot_mul`
+  (multiplication by `a` multiplies inner products by `N(a)`), `normSq_side`, `dot_side`, **`euclidArea_sq`**: the
+  squares add to `N(a)^{2n}`, so the area is `N(a)ⁿ = qⁿ`, for every quaternion and every plane. This is the area of
+  the similarity of scale `√q` (`HalfBlock.normSq_mul`).
+* **Lattice.** `latticeArea a n k`, the sum of the absolute values; **`normSq_pow_le_latticeArea`**: at least `qⁿ`.
+  `latticeArea_α₃`: seven in every plane for `1 + i + j` (`CoarseLoopPairs.area_seven`), against Euclidean area
+  three. `latticeArea_table`, the projected areas of `HalfStepPairs`' table: `2, 4, 4, 4, 4, 2` for `1 + i`,
+  `5, 9, 9, 9, 9, 5` for `2 + i`, eight in every plane for `1 + i + j + k`.
+* **The lattice area is the closed set.** **`latticeArea_le_closed`**, `surface_card_eq_latticeArea`: for
+  `1 + i + j` every closed set of fine plaquettes on the coarse loop has at least `latticeArea` plaquettes, and the
+  surface of `CoarseLoopPairs` has exactly that many (`SpatialClosedSet.seven_le_card`). `HalfStepPairs` has the
+  same equality for `1 + i` and `2 + i` (`smallest_two`, `smallest_five`) and records that it fails for
+  `1 + i + j + k` (closed set ten, lattice area eight; its script, not Lean).
+
+So the seven of `SpatialClosedSet` and the `q` of the similarity are one bivector, measured in the lattice's norm
+and in the Euclidean one; they agree only when one projection carries the whole area, a coarse plaquette in a
+coordinate plane (planes `0` and `5` of `1 + i` and `2 + i`; the equality case is not stated in Lean). The order `s⁷` at which a coarse plaquette of `1 + i + j` can first move (`SpatialClosedSet`) is its
+lattice area.
+
+* **`coarse_areaLetter_le`**: the area letter on the lattice area is at most the letter on the Euclidean area:
+  `(ℓ⁴)^7 ≤ (ℓ⁴)^3` for `1 + i + j`. **`coarse_areaLetter_tendsto_zero`**: along the half-steps the letter on the
+  lattice area goes to zero.
+
+**3′. The area law on their lattice is the area letter.** `WilsonAreaLaw.FamilyWilsonArea` (another session, the
+same day; from `VortexDecay.VortexArea`, open) bounds every rectangle `R × T` of the family's torus by
+`K e^{−σ(aR)(aT)}`. `tensionLetter σ a = e^{−σa²/4}`: **`exp_area_eq_areaLetter`**, `e^{−σ(aR)(aT)}` is the area
+letter of the tension letter on the area `R T`; **`familyWilsonArea_iff_letter`**: `FamilyWilsonArea` is the
+statement that every such rectangle is bounded by `K` times its area letter. `tensionLetter_mem`: the letter is in
+`(0, 1)`; **`tensionLetter_tendsto`**: it tends to `1` as `a → 0`, the cusp. `block_gap_of_le_one`,
+**`tension_block_gap`**: its block gap is at least `(√q − 1)²` at every spacing, as the plaquette letter's is at every
+coupling. For a rectangle in a coordinate plane the lattice area and the Euclidean area are both `R T`.
+
+**4. The class rate at the area coupling.** `linkTerm G β = 1 − e^{−2β}/linkZ β`. `linkZ_zero`, `linkTerm_zero`:
 at `β = 0` the link weight is one and the link term is `0`. **`rate_eq_kappa_iff`**: the class rate is the classes'
 own `F.kappa` exactly when the link term squared is at most `F.kappa`; `rate_zero`: so at `β = 0`.
 **`decayRate_eq_of_link`**: then the decay rate is `−½ log max(F.kappa, ½)`, which depends on `q` and not on the
 coupling.
 
-**4. The door.** **`AreaClassInput`** (open): every family with `Makes` has, on some half-step family with the
+**5. The door.** **`AreaClassInput`** (open): every family with `Makes` has, on some half-step family with the
 bound and `κ < 1`, a class model of its descent (`ClassClock.ClassBlockModel`) whose coupling has link term no
 slower than the classes. `classBlockInput_of_area`, door **`jointExistenceWithGap_of_area`**, and
 `area_rate`: the rate the door gives is `−½ log max(κ, ½)` times the clock's constant, whatever the coupling of the
@@ -69,10 +106,16 @@ family.
 
 ## What is not here
 
-* **The area statement on their lattice.** That the half-step of norm `q` carries the plaquette letter `ℓ⁴` of the
-  submission's theory at its coupling to the letter `(ℓ⁴)^q` of a loop of area `q` is not stated on their lattice:
-  the half-step between finite tori is not set up (`WordHalfStep.lean`, "What is not here"), and an area law is
-  the open item of the route of vortices (PLAN, R7). `areaLetter` is a number, not a Wilson loop.
+* **The area statement on their lattice.** That the half-step carries the plaquette letter `ℓ⁴` of the submission's
+  theory at its coupling to the letter on the coarse plaquette's lattice area, `(ℓ⁴)^7` for `1 + i + j`, is not
+  stated on their lattice: no coarse law is defined (`SpatialClosedSet.lean`, "What is not here"), and an area law
+  is the open item of the route of vortices (PLAN, R7). `SpatialClosedSet` has only that the first six orders of
+  the coarse plaquette's mean vanish, in the Haar kinetic law at small coupling; that the seventh is not zero is not
+  proved. `areaLetter` is a number, not a Wilson loop. `FamilyWilsonArea` is about rectangles in the plane
+  (`i`, time); a coarse plaquette of a half-step is not one (lattice area seven against Euclidean area three for
+  `1 + i + j`), so the area law there does not give the coarse plaquette's letter.
+* **The closed set for every half-step.** That the smallest closed set is the lattice area is proved here for
+  `1 + i + j` only (from `SpatialClosedSet`), and is false for `1 + i + j + k` by `HalfStepPairs`' script.
 * **`AreaClassInput` is stronger than `ClassBlockInput`** (`classBlockInput_of_area`; not the converse). What it
   adds is the coupling of the model; the model itself, the descent of their theory with its action bounded by the
   class walk (`proj`, `cond`), is still the whole difficulty (`ClassClock.lean`, "No spatial coupling").
@@ -201,7 +244,134 @@ theorem areaLetter_tendsto_zero {ℓ : ℝ} (hℓ : |ℓ| < 1) {q : ℕ} (hq : 2
   have hq' : Tendsto (fun k : ℕ => q ^ k) atTop atTop := tendsto_pow_atTop_atTop_of_one_lt (by omega)
   exact hpow.comp hq'
 
-/-! ### 3. The class rate at the area coupling -/
+theorem areaLetter_nonneg (ℓ : ℝ) (A : ℕ) : 0 ≤ areaLetter ℓ A := by
+  unfold areaLetter
+  positivity
+
+/-- For `|ℓ| ≤ 1` the area letter decreases with the area. -/
+theorem areaLetter_anti {ℓ : ℝ} (hℓ : |ℓ| ≤ 1) {A B : ℕ} (h : A ≤ B) : areaLetter ℓ B ≤ areaLetter ℓ A := by
+  unfold areaLetter
+  have h0 : 0 ≤ ℓ ^ 4 := by positivity
+  have h1 : ℓ ^ 4 ≤ 1 := by
+    have hl := abs_le.mp hℓ
+    have hsq : ℓ ^ 2 ≤ 1 := by nlinarith
+    nlinarith [sq_nonneg ℓ, hsq]
+  exact pow_le_pow_of_le_one h0 h1 h
+
+/-! ### 3. The two areas of a coarse plaquette -/
+
+section areas
+
+open YangMills.HalfBlock YangMills.CoarseLoopPairs YangMills.SpatialClosedSet
+
+/-- The inner product on `ℤ⁴`. -/
+def dot (u v : Q4) : ℤ := u.1 * v.1 + u.2.1 * v.2.1 + u.2.2.1 * v.2.2.1 + u.2.2.2 * v.2.2.2
+
+/-- **Lagrange's identity in four dimensions**: the squares of the six components of `u ∧ v` add to
+`|u|²|v|² − ⟨u, v⟩²`, the squared area of the parallelogram of `u` and `v`. -/
+theorem lagrange (u v : Q4) : ∑ c : Fin 6, wedge u v c ^ 2 = normSq u * normSq v - dot u v ^ 2 := by
+  obtain ⟨u0, u1, u2, u3⟩ := u
+  obtain ⟨v0, v1, v2, v3⟩ := v
+  simp only [Fin.sum_univ_six, wedge, coord, plane, normSq, dot]
+  ring
+
+/-- Multiplication by a quaternion multiplies inner products by its norm. -/
+theorem dot_mul (a u v : Q4) : dot (mul a u) (mul a v) = normSq a * dot u v := by
+  obtain ⟨a0, a1, a2, a3⟩ := a
+  obtain ⟨u0, u1, u2, u3⟩ := u
+  obtain ⟨v0, v1, v2, v3⟩ := v
+  simp only [dot, mul, normSq]
+  ring
+
+/-- The side `μ` of a coarse plaquette after `n` half-steps by `a`: `a(a(⋯(a e_μ)))`. -/
+def side (a : Q4) (n : ℕ) (μ : Fin 4) : Q4 := (mul a)^[n] (e μ)
+
+theorem normSq_side (a : Q4) (n : ℕ) (μ : Fin 4) : normSq (side a n μ) = normSq a ^ n := by
+  unfold side
+  induction n with
+  | zero => simp only [Function.iterate_zero, id_eq, pow_zero]; fin_cases μ <;> simp [e, normSq]
+  | succ n ih => rw [Function.iterate_succ_apply', normSq_mul, ih, pow_succ, mul_comm]
+
+theorem dot_side (a : Q4) (n : ℕ) (μ ν : Fin 4) :
+    dot (side a n μ) (side a n ν) = normSq a ^ n * dot (e μ) (e ν) := by
+  unfold side
+  induction n with
+  | zero => simp
+  | succ n ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', dot_mul, ih, pow_succ]; ring
+
+theorem normSq_e (μ : Fin 4) : normSq (e μ) = 1 := by fin_cases μ <;> rfl
+
+theorem dot_e_plane (k : Fin 6) : dot (e (plane k).1) (e (plane k).2) = 0 := by fin_cases k <;> rfl
+
+/-- **The Euclidean area of a coarse plaquette after `n` half-steps by `a` is `N(a)ⁿ`**: the squares of its six
+projected areas add to `N(a)^{2n}`, for every quaternion `a` and every plane. -/
+theorem euclidArea_sq (a : Q4) (n : ℕ) (k : Fin 6) :
+    ∑ c : Fin 6, wedge (side a n (plane k).1) (side a n (plane k).2) c ^ 2 = (normSq a ^ n) ^ 2 := by
+  rw [lagrange, normSq_side, normSq_side, dot_side, dot_e_plane k, mul_zero]
+  ring
+
+/-- The lattice area of a coarse plaquette after `n` half-steps by `a`: its six projected areas added. -/
+def latticeArea (a : Q4) (n : ℕ) (k : Fin 6) : ℕ :=
+  ∑ c : Fin 6, (wedge (side a n (plane k).1) (side a n (plane k).2) c).natAbs
+
+lemma sum_sq_le_sq_sum (x : Fin 6 → ℤ) (hx : ∀ c, 0 ≤ x c) : ∑ c, x c ^ 2 ≤ (∑ c, x c) ^ 2 := by
+  simp only [Fin.sum_univ_six]
+  have h := fun i j => mul_nonneg (hx i) (hx j)
+  nlinarith [h 0 1, h 0 2, h 0 3, h 0 4, h 0 5, h 1 2, h 1 3, h 1 4, h 1 5, h 2 3, h 2 4, h 2 5, h 3 4, h 3 5,
+    h 4 5]
+
+/-- **The lattice area is at least the Euclidean area `N(a)ⁿ`.** -/
+theorem normSq_pow_le_latticeArea (a : Q4) (n : ℕ) (k : Fin 6) : normSq a ^ n ≤ (latticeArea a n k : ℤ) := by
+  have hE := euclidArea_sq a n k
+  have hS : (latticeArea a n k : ℤ) =
+      ∑ c : Fin 6, |wedge (side a n (plane k).1) (side a n (plane k).2) c| := by
+    simp [latticeArea]
+  have hsq := sum_sq_le_sq_sum (fun c => |wedge (side a n (plane k).1) (side a n (plane k).2) c|)
+    (fun c => abs_nonneg _)
+  simp only [sq_abs] at hsq
+  rw [hE, ← hS] at hsq
+  have hN : 0 ≤ normSq a ^ n := pow_nonneg (by unfold normSq; positivity) n
+  have hL : (0 : ℤ) ≤ latticeArea a n k := Nat.cast_nonneg _
+  nlinarith
+
+/-- For `1 + i + j` one half-step gives lattice area seven in every plane (`CoarseLoopPairs.area_seven`); its
+Euclidean area is three. -/
+theorem latticeArea_α₃ (k : Fin 6) : latticeArea α₃ 1 k = 7 := area_seven k
+
+/-- **The projected areas of `HalfStepPairs`' table**, from the bivector: `1 + i`, `2 + i`, `1 + i + j + k`. -/
+theorem latticeArea_table :
+    (∀ k, latticeArea (1, 1, 0, 0) 1 k = ![2, 4, 4, 4, 4, 2] k) ∧
+    (∀ k, latticeArea (2, 1, 0, 0) 1 k = ![5, 9, 9, 9, 9, 5] k) ∧
+    (∀ k, latticeArea (1, 1, 1, 1) 1 k = 8) := by
+  decide +kernel
+
+/-- **The lattice area of `1 + i + j` bounds every closed set on its coarse loop** (`SpatialClosedSet.seven_le_card`). -/
+theorem latticeArea_le_closed (k : Fin 6) (C : Finset Face) (h : ClosedOn faceWord (coarseLoop k) C) :
+    latticeArea α₃ 1 k ≤ C.card := by
+  rw [latticeArea_α₃]
+  exact seven_le_card k C h
+
+/-- **The surface of the seven pairs has exactly the lattice area** (`CoarseLoopPairs.surface_card`). -/
+theorem surface_card_eq_latticeArea (k : Fin 6) : (surface k).toFinset.card = latticeArea α₃ 1 k := by
+  rw [surface_card, latticeArea_α₃]
+
+/-- **On the lattice area the coarse letter is at most on the Euclidean area**: `(ℓ⁴)^{latticeArea} ≤ (ℓ⁴)^{qⁿ}`. -/
+theorem coarse_areaLetter_le {ℓ : ℝ} (hℓ : |ℓ| ≤ 1) {a : Q4} {q : ℕ} (hq : normSq a = q) (n : ℕ) (k : Fin 6) :
+    areaLetter ℓ (latticeArea a n k) ≤ areaLetter ℓ (q ^ n) := by
+  apply areaLetter_anti hℓ
+  have h := normSq_pow_le_latticeArea a n k
+  rw [hq] at h
+  exact_mod_cast h
+
+/-- **Along the half-steps the letter on the lattice area of a coarse plaquette goes to zero.** -/
+theorem coarse_areaLetter_tendsto_zero {ℓ : ℝ} (hℓ : |ℓ| < 1) {a : Q4} {q : ℕ} (hq : normSq a = q) (hq2 : 2 ≤ q)
+    (k : Fin 6) : Tendsto (fun n => areaLetter ℓ (latticeArea a n k)) atTop (𝓝 0) :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds (areaLetter_tendsto_zero hℓ hq2)
+    (fun _ => areaLetter_nonneg ℓ _) (fun n => coarse_areaLetter_le hℓ.le hq n k)
+
+end areas
+
+/-! ### 4. The class rate at the area coupling -/
 
 section rate
 
@@ -237,7 +407,7 @@ end rate
 
 end YangMills.PlaquetteAngle
 
-/-! ### 4. The door -/
+/-! ### 5. The door -/
 
 namespace YangMills
 
@@ -269,3 +439,66 @@ theorem area_rate {g : GaugeGroup} {C : YM.Family g.core} {ι : Type} [Fintype �
   rw [decayRate_eq_of_link g.core F h]
 
 end YangMills
+
+/-! ### 3′. The area law on their lattice is the area letter -/
+
+namespace YangMills.PlaquetteAngle
+
+open MeasureTheory Filter Topology
+open YangMills.FluxSectors YangMills.VortexMerge YangMills.WilsonDoubling YangMills.VortexChain
+  YangMills.KanazawaTheorem2 YangMills.KanazawaEndgame YangMills.WilsonAreaLaw
+
+/-- The letter of the string tension `σ` at the spacing `a`: `e^{−σa²/4}`, so that a plaquette costs `e^{−σa²}`. -/
+def tensionLetter (σ a : ℝ) : ℝ := Real.exp (-(σ * a ^ 2) / 4)
+
+/-- **The physical area law is the area letter on the lattice area**: `e^{−σ(aR)(aT)} = (ℓ⁴)^{RT}` with
+`ℓ = e^{−σa²/4}`. -/
+theorem exp_area_eq_areaLetter (σ a : ℝ) (R T : ℕ) :
+    Real.exp (-(σ * ((a * R) * (a * T)))) = areaLetter (tensionLetter σ a) (R * T) := by
+  unfold areaLetter tensionLetter
+  rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+  congr 1
+  push_cast
+  ring
+
+theorem tensionLetter_mem {σ a : ℝ} (hσ : 0 < σ) (ha : a ≠ 0) :
+    0 < tensionLetter σ a ∧ tensionLetter σ a < 1 := by
+  refine ⟨Real.exp_pos _, Real.exp_lt_one_iff.mpr ?_⟩
+  have h2 : 0 < a ^ 2 := by positivity
+  have h3 := mul_pos hσ h2
+  linarith
+
+/-- **The cusp**: as the spacing goes to zero the letter of a fixed string tension tends to one. -/
+theorem tensionLetter_tendsto (σ : ℝ) : Tendsto (tensionLetter σ) (𝓝 0) (𝓝 1) := by
+  have hc : Continuous (tensionLetter σ) := by
+    unfold tensionLetter
+    fun_prop
+  simpa [tensionLetter] using hc.tendsto 0
+
+/-- The block gap of any letter at most one. -/
+theorem block_gap_of_le_one {ℓ q : ℝ} (hℓ : ℓ ≤ 1) (hq : 0 ≤ q) : (√q - 1) ^ 2 ≤ q + 1 - 2 * √q * ℓ := by
+  have h := Real.sq_sqrt hq
+  have h0 : 0 ≤ √q := Real.sqrt_nonneg q
+  nlinarith [mul_le_mul_of_nonneg_left hℓ h0]
+
+/-- **The block gap of the area law's letter is at least `(√q − 1)²` at every spacing.** -/
+theorem tension_block_gap {σ : ℝ} (hσ : 0 < σ) (a : ℝ) {q : ℝ} (hq : 0 ≤ q) :
+    (√q - 1) ^ 2 ≤ q + 1 - 2 * √q * tensionLetter σ a := by
+  refine block_gap_of_le_one ?_ hq
+  unfold tensionLetter
+  rw [Real.exp_le_one_iff]
+  have h2 : 0 ≤ σ * a ^ 2 := mul_nonneg hσ.le (sq_nonneg a)
+  linarith
+
+/-- **`FamilyWilsonArea` in the area letter**: every rectangle of the family's torus is bounded by `K` times the area
+letter of the tension letter at the family's spacing, on the rectangle's area `R T`. -/
+theorem familyWilsonArea_iff_letter {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) (i : Axis) :
+    FamilyWilsonArea C o i ↔ ∃ σ K : ℝ, 0 < σ ∧ 0 < K ∧ ∀ᶠ x in o.fuse,
+      ∀ (y : Site (C.side x.1 x.2)) (p q' R T : ℕ), 2 ^ p * R = ((C.side x.1 x.2 : ℕ+) : ℕ) →
+        2 ^ q' * T = ((C.side x.1 x.2 : ℕ+) : ℕ) → 1 ≤ p + q' →
+        ‖∫ U, rect U y i timeAxis R T ∂wilsonLaw g (C.side x.1 x.2) (C.beta x.1 x.2) (coreHaar g)‖
+          ≤ K * areaLetter (tensionLetter σ (C.S.a x.1)) (R * T) := by
+  unfold FamilyWilsonArea
+  simp_rw [exp_area_eq_areaLetter]
+
+end YangMills.PlaquetteAngle

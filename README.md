@@ -4046,6 +4046,18 @@ lattice is `II_{9,1} ≅ U ⊕ E₈`, rh-lean's Hodge model up to sign (classica
 quartic (classical; only the arithmetic here). rh-lean's D-ladder rungs `D = 4`, `2` (`ℤ⁴`, `ℤ²`) are not stars of
 `(2, 3, D − 3)`. Viewer: `dag/viewer/code.html` §9.
 
+**The `(2, 3, 7)` rung is the Hodge model** (2026-11-18; Tom: "Yes, join it"; `TriangleLattice`, section Hodge). An integer
+change of variables and its integer inverse (`toStar`, `fromStar`; `toStar_fromStar`, `fromStar_toStar`, `toStar_cast`,
+`fromStar_cast`) take rh-lean's `U ⊕ E₈` (the index type of `E8Hodge`) to the ten vertices of the star of `(2, 3, 7)`: the
+`E₈` coordinates on the `(2, 3, 5)` sub-star as in `e8_star`, and on `U` the vectors `δ`, the marks
+`3; 2, 4; 0, 1, 2, 3, 4, 5; 6` of the flat `(2, 3, 6)` sub-star, and `α + δ`, `α` the free end of the arm of six. The
+star's form at `toStar u` is `−B(u, u)`, `B = U ⊕ E₈(−1)` the Néron–Severi form of the model (`e10_hodge`): the lattice
+of the `(2, 3, 7)` rung, `E₁₀`, is `U ⊕ E₈`, the model up to sign. The model's ample class `H = e + f` is `2δ + α`
+(`toStar_ample`), of square `−2` on the star (`e10_ample`), the one negative direction of `star_lorentzian`; on the
+`E₈` summand the star's form is the `E₈` form, so Shioda's 240 sections of height two are the roots of the `(2, 3, 5)`
+sub-star (`e10_shioda`). The hyperbolic rung's negative direction is the Hodge index's ample class; the Hodge index of the
+Wilson transfer form (`HodgeIndex.FamilyHodge`) stays open.
+
 **What it does not do.** Nothing here is about gauge fields or a step on `WordLossContraction`. The compression proved
 is of lattice vectors; the holonomy's compression of a word (`WordHalfStep.hol_halfStepF`) is a different one, and
 the two are not joined. The 600-cell's letters are traces; the operator statement needs the 120 units to be a group,

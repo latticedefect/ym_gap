@@ -617,6 +617,15 @@ curvature of the triangle ladder. So the triangle gives the lattice its dimensio
 (<span class="mono">n = 6</span>: affine <span class="mono">E₈</span>, whose marks are the null vector), one negative
 direction when hyperbolic (<span class="mono">n &gt; 6</span>: <span class="mono">E₁₀, E₁₁, …</span>, the shape of the Hodge
 index). The code's 168 is Hurwitz's count for the <span class="mono">(2, 3, 7)</span> triangle at genus 3.</p>
+<p class="lede">The <span class="mono">(2, 3, 7)</span> rung is rh-lean's Hodge model. An integer change of variables
+with an integer inverse (<code>toStar</code>, <code>fromStar</code>) puts the <span class="mono">E₈</span> coordinates on
+the <span class="mono">(2, 3, 5)</span> sub-star and the hyperbolic plane <span class="mono">U</span> on
+<span class="mono">δ</span>, the marks of the flat <span class="mono">(2, 3, 6)</span> sub-star, and
+<span class="mono">α + δ</span>, <span class="mono">α</span> the last vertex. The star's form there is minus the
+Néron–Severi form <span class="mono">U ⊕ E₈(−1)</span> of <code>E8Hodge</code> (<code>e10_hodge</code>):
+<span class="mono">E₁₀ = T_{{2,3,7}} ≅ U ⊕ E₈</span>. The model's ample class <span class="mono">H = e + f</span> is
+<span class="mono">2δ + α</span>, of square <span class="mono">−2</span> on the star (<code>e10_ample</code>): the one
+negative direction of the hyperbolic rung is the Hodge index's ample class.</p>
 <div class="controls"><div class="ctl"><label>the triangle <span class="mono">(2, 3, n)</span>: <b id="tnn"></b></label><input type="range" id="tn3" min="1" max="12" step="1" value="5"></div>
 <button class="btn" data-tn="5">n = 5, the code's E₈</button><button class="btn" data-tn="6">n = 6, flat</button><button class="btn" data-tn="7">n = 7, Klein's</button></div>
 <div class="grid2">
@@ -630,7 +639,9 @@ each vertex carries its mark <span class="mono">(k + 1)/(m + 1)</span> on an arm
 <div class="stats" id="st9"></div>
 {CARD([T + 'pathForm_eq', T + 'starForm_eq', T + 'star_23n', T + 'star_23n_marks', T + 'star_posDef',
        T + 'star_affine_null', T + 'star_lorentzian', T + 'star_dimension', T + 'e8_star', T + 'code_klein',
-       'LadderGap.excess_pos_iff', 'LadderGap.excess_eq_zero_iff', 'LadderGap.excess_neg_iff'],
+       'LadderGap.excess_pos_iff', 'LadderGap.excess_eq_zero_iff', 'LadderGap.excess_neg_iff',
+       T + 'toStar_fromStar', T + 'fromStar_toStar', T + 'toStar_cast', T + 'e10_hodge', T + 'toStar_ample',
+       T + 'e10_ample', T + 'e10_shioda'],
       'Lean: the star of the triangle (TriangleLattice) and the curvature (LadderGap)',
       {T + 'starForm_eq': "For every triangle, the star's form is the squares plus `(1/p + 1/q + 1/r − 1) c²`.",
        T + 'star_23n': 'For `(2, 3, n)` the weight on the centre is the excess of the triangle over `π`.',

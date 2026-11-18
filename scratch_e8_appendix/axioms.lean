@@ -89,3 +89,11 @@ import YMGap.H4Fold
 #print axioms YangMills.TriangleLattice.star_lorentzian
 #print axioms YangMills.TriangleLattice.star_dimension
 #print axioms YangMills.TriangleLattice.code_klein
+#print axioms YangMills.TriangleLattice.toStar_fromStar
+#print axioms YangMills.TriangleLattice.fromStar_toStar
+#print axioms YangMills.TriangleLattice.toStar_cast
+#print axioms YangMills.TriangleLattice.fromStar_cast
+#print axioms YangMills.TriangleLattice.e10_hodge
+#print axioms YangMills.TriangleLattice.toStar_ample
+#print axioms YangMills.TriangleLattice.e10_ample
+#print axioms YangMills.TriangleLattice.e10_shioda

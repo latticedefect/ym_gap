@@ -1,0 +1,4 @@
+'YangMills.LinkFusion.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkFusion.integral_entry_mul_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkFusion.integral_trace_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkFusion.integral_trace_mul_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

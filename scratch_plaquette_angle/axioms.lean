@@ -19,3 +19,6 @@ open YangMills YangMills.PlaquetteAngle
 #print axioms coarseWalk_two
 #print axioms wilsonRect_eq_walkWilson
 #print axioms familyCoarseEuclidArea_of_lattice
+#print axioms coarseSmall_of_area
+#print axioms areaClassInput_of_coarse
+#print axioms jointExistenceWithGap_of_coarseArea

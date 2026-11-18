@@ -118,6 +118,20 @@ slower than the classes. `classBlockInput_of_area`, door **`jointExistenceWithGa
 `area_rate`: the rate the door gives is `−½ log max(κ, ½)` times the clock's constant, whatever the coupling of the
 family.
 
+**6. The coarse loops to the class route and the door** (Tom: "connect it to the class route and the door").
+`areaLetter_tension`: `(ℓ⁴)^L = e^{−σa²L}` for the tension letter. `CoarseSmall C o α ε`: along the extraction, every
+coarse loop of the half-step by `α` that fits and whose physical lattice area `a² · latticeArea` is at least `A₀`
+is at most `ε`. **`coarseSmall_of_area`**: `FamilyCoarseArea` gives it for every `ε > 0`, with `A₀ = log(K/ε)/σ`:
+the area law makes the coarse loops small beyond a fixed physical area, uniformly in the spacing.
+
+* `FamilyCoarseAreaAll` (open): every family has an extraction and a half-step with `FamilyCoarseArea`.
+* **`CoarseClassInput`** (open): every family has a half-step family with the bound and `0 < κ < 1` such that,
+  whenever the coarse loops are uniformly at most `ε > 0` beyond a physical area, there is a class model of its
+  descent whose link term squared is at most `ε`: the model's coupling is read from the coarse loops.
+* **`areaClassInput_of_coarse`**: the two give `AreaClassInput` (take `ε = κ`). Door
+  **`jointExistenceWithGap_of_coarseArea`**: `FamilyCoarseAreaAll` and `CoarseClassInput` → `AreaClassInput` →
+  `ClassBlockInput` → `JointExistenceWithGap`.
+
 ## What is not here
 
 * **The area statement on their lattice.** That the half-step carries the plaquette letter `ℓ⁴` of the submission's
@@ -135,6 +149,11 @@ family.
   terminal; on the vortex route the area law is a consequence (`WilsonAreaLaw.jointExistenceWithGap_and_wilsonArea`),
   not an input. The length condition (the walk shorter than the side) is a sufficient condition for the loop not to
   wind round the torus, not a necessary one. The staircase is one choice of path for a coarse link.
+* **`CoarseClassInput` still contains the model.** What the area law supplies is the coupling at which the model is
+  read, not the model: the bounds `proj`, `cond` of the descent of their theory by the class walk are as open as in
+  `ClassBlockInput`. Its premise is about Wilson loops of coarse plaquettes; that the model's coupling can be taken
+  where those are small (that the coarse theory is the class walk at that coupling) is the renormalisation step,
+  and is not proved. The door has two open inputs.
 * **`AreaClassInput` is stronger than `ClassBlockInput`** (`classBlockInput_of_area`; not the converse). What it
   adds is the coupling of the model; the model itself, the descent of their theory with its action bounded by the
   class walk (`proj`, `cond`), is still the whole difficulty (`ClassClock.lean`, "No spatial coupling").
@@ -610,3 +629,92 @@ theorem familyCoarseEuclidArea_of_lattice {g : GaugeGroup} {C : YM.Family g.core
   exact mul_le_mul_of_nonneg_left (coarse_areaLetter_le (abs_tensionLetter_le hσ.le _) hq n k) hK.le
 
 end YangMills.PlaquetteAngle
+
+/-! ### 6. The coarse loops to the class route: the coupling of the model -/
+
+namespace YangMills.PlaquetteAngle
+
+open MeasureTheory Filter Topology
+open YangMills.FluxSectors YangMills.VortexMerge YangMills.WilsonDoubling YangMills.VortexChain
+  YangMills.KanazawaTheorem2 YangMills.KanazawaEndgame YangMills.WilsonAreaLaw
+
+/-- The area letter of the tension letter on `L` plaquettes is `e^{−σ a² L}`. -/
+theorem areaLetter_tension (σ a : ℝ) (L : ℕ) :
+    areaLetter (tensionLetter σ a) L = Real.exp (-(σ * (a ^ 2 * L))) := by
+  unfold areaLetter tensionLetter
+  rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+  congr 1
+  push_cast
+  ring
+
+/-- **The coarse loops of the half-step by `α` are uniformly at most `ε` beyond a physical area**: along the
+extraction, every coarse plaquette's Wilson loop whose walk is shorter than the side and whose physical lattice area
+`a² · latticeArea` is at least `A₀`. -/
+def CoarseSmall {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) (α : HalfBlock.Q4) (ε : ℝ) :
+    Prop :=
+  ∃ A₀ : ℝ, ∀ᶠ x in o.fuse,
+    ∀ (y : Site (C.side x.1 x.2)) (n : ℕ) (k : Fin 6),
+      (coarseWalk α n k).length < ((C.side x.1 x.2 : ℕ+) : ℕ) →
+      A₀ ≤ C.S.a x.1 ^ 2 * latticeArea α n k →
+      ‖∫ U, walkWilson (G := g.core) (n := C.side x.1 x.2) U y (coarseWalk α n k)
+          ∂wilsonLaw g (C.side x.1 x.2) (C.beta x.1 x.2) (coreHaar g)‖ ≤ ε
+
+/-- **The area law makes the coarse loops small, uniformly along the family**: for every `ε > 0`, beyond the
+physical area `A₀ = log(K/ε)/σ` every coarse loop is at most `ε`. -/
+theorem coarseSmall_of_area {g : GaugeGroup} {C : YM.Family g.core} {o : YM.Extraction.Order}
+    {α : HalfBlock.Q4} (h : FamilyCoarseArea C o α) {ε : ℝ} (hε : 0 < ε) : CoarseSmall C o α ε := by
+  obtain ⟨σ, K, hσ, hK, hev⟩ := h
+  refine ⟨Real.log (K / ε) / σ, hev.mono fun x hx y n k hlen hA => (hx y n k hlen).trans ?_⟩
+  rw [areaLetter_tension]
+  have hle : -(σ * (C.S.a x.1 ^ 2 * (latticeArea α n k : ℝ))) ≤ -(σ * (Real.log (K / ε) / σ)) := by
+    have := mul_le_mul_of_nonneg_left hA hσ.le
+    linarith
+  have hA0 : σ * (Real.log (K / ε) / σ) = Real.log (K / ε) := by field_simp
+  calc K * Real.exp (-(σ * (C.S.a x.1 ^ 2 * (latticeArea α n k : ℝ))))
+      ≤ K * Real.exp (-(σ * (Real.log (K / ε) / σ))) :=
+        mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hle) hK.le
+    _ = ε := by
+        rw [hA0, Real.exp_neg, Real.exp_log (div_pos hK hε)]
+        field_simp
+
+end YangMills.PlaquetteAngle
+
+/-! ### 6′. The door from the coarse loops -/
+
+namespace YangMills
+
+open ClassClock PlaquetteAngle
+
+/-- **The area law for the coarse loops, for every family (open).** Every family with `Makes` has an extraction and
+a half-step whose coarse loops satisfy `FamilyCoarseArea`. -/
+def FamilyCoarseAreaAll : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    ∃ (o : YM.Extraction.Order) (α : HalfBlock.Q4), FamilyCoarseArea C o α
+
+/-- **The class model at the coarse coupling (open).** Every family with `Makes` has a half-step family with the
+bound and `0 < κ < 1` such that, whenever the coarse loops of a half-step are uniformly at most `ε > 0` beyond a
+physical area (`CoarseSmall`), there is a class model of its descent (`ClassClock.ClassBlockModel`) whose link term
+squared is at most `ε`: the model's coupling is read from the coarse loops. -/
+def CoarseClassInput : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    ∃ (ι : Type) (_ : Fintype ι) (F : HalfStepFamily ι), F.Ramanujan ∧ 0 < F.kappa ∧ F.kappa < 1 ∧
+      ∀ (o : YM.Extraction.Order) (α : HalfBlock.Q4) (ε : ℝ), 0 < ε → CoarseSmall C o α ε →
+        ∃ M : ClassBlockModel C F, linkTerm g.core M.β ^ 2 ≤ ε
+
+/-- **The coarse loops give the class model at the area coupling**: the area law makes the coarse loops at most
+`κ` beyond a physical area (`coarseSmall_of_area`), and the model read there has link term no slower than the
+classes. -/
+theorem areaClassInput_of_coarse (hA : FamilyCoarseAreaAll) (hM : CoarseClassInput) : AreaClassInput := by
+  intro g hg C hm
+  obtain ⟨ι, hι, F, hR, hκ0, hκ1, hmod⟩ := hM g hg C hm
+  obtain ⟨o, α, harea⟩ := hA g hg C hm
+  obtain ⟨M, hMβ⟩ := hmod o α F.kappa hκ0 (coarseSmall_of_area harea hκ0)
+  exact ⟨ι, hι, F, hR, hκ1, M, hMβ⟩
+
+/-- **The terminal from the area law for coarse loops and the class model at the coarse coupling**:
+`FamilyCoarseAreaAll` and `CoarseClassInput` → `AreaClassInput` → `ClassBlockInput` → `JointExistenceWithGap`. -/
+theorem jointExistenceWithGap_of_coarseArea (hA : FamilyCoarseAreaAll) (hM : CoarseClassInput) :
+    JointExistenceWithGap :=
+  jointExistenceWithGap_of_area (areaClassInput_of_coarse hA hM)
+
+end YangMills

@@ -17,3 +17,6 @@
 'YangMills.PlaquetteAngle.coarseWalk_two' depends on axioms: [propext, Quot.sound]
 'YangMills.PlaquetteAngle.wilsonRect_eq_walkWilson' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.PlaquetteAngle.familyCoarseEuclidArea_of_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteAngle.coarseSmall_of_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.areaClassInput_of_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistenceWithGap_of_coarseArea' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -170,6 +170,9 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/CoarseLoopPairs.lean` | on `SpatialClosedSet.lean`: **the 144 pairs of links of the coarse loop, and the seven that are plaquettes**. The staircase loop of the coarse plaquette of `1 + i + j` has twelve steps (`steps_length`), 144 ordered pairs. Of the nine pairs (step of the first side, step of the second side) two are along a common axis (`parallel_card`); the other seven span plaquettes (`pairFace`, `blocked_card`), which are different, closed on the coarse loop and a smallest closed set, one to one with the seven pairs (`surface_spec`, `closedOn_surface`, `surface_smallest`, `mem_surface_iff`, `pairFace_injOn`); the other `144 − 7 = 137` pairs are not plaquettes (`not_blocked_card`). Over all pairs `i < j` of the steps `Σ s_i ∧ s_j = 2 (a ∧ b)` (`pairs_area`); the six components add to seven and none is zero (`area_seven`, `area_all_planes`); the surface has a plaquette in each of the six coordinate planes (`surface_all_planes`). Not here: that these are the blocked modes of the thesis's `144 − 7 = 137` (Tom's reading). |
 | `YMGap/HalfStepPairs.lean` | on `CoarseLoopPairs.lean`: **the pair count for other half-steps**. `reduce` cancels a step followed by the same link backwards and trims a word that leaves and returns by the same link; a function invariant under conjugation does not see it (`hol_reduce_class`, `hol_loopOf`); for `1 + i + j` the reduced loop is `coarseLoop` (`loopOf_three`). `Counted`, `SearchedTo`, `smallest_of`: the plaquettes of the non-parallel pairs (step of one side, step of the next) are a smallest closed set. `1 + i` (norm 2): 8 steps, 64 pairs, 2 or 4 by plane (`counted_two`, `smallest_two`). `2 + i` (norm 5): 12 steps, 144 pairs, 5 or 9 by plane (`counted_five`, `smallest_five`). `1 + i + j` (norm 3): 7 in each plane, all six projections (`counted_three`, `smallest_three`). Not here: every quaternion of each norm, and norms 4, 6, 7 (script); a general theorem. |
 | `YMGap/ProjectedAreas.lean` | on `HalfStepPairs.lean` and `E8Block.lean`: **where the projected areas of a coarse plaquette sit**. On `ℤ⁴` (three pairs of complementary coordinate planes, `dual`): for `1 + i + j` the area is `1` on every plane and `2` on the coarse plaquette's plane or its complement, `7 = 2 · 3 + 1` (`seven_is_six_and_one`, `seven_by_pairs`); for `1 + i + j + k` it is `2` on four planes, two of the three pairs, and `0` on the third, eight (`root_two_pairs`, `root_area`). On `ℤ⁸` with the octonion product: for the 224 roots of `E₈` with four entries `±1` and the 28 coarse planes, eight (four planes of area two, the two sides on the same four axes), fourteen (one of area two, twelve of area one) or sixteen (`root_kinds`, `kinds_occur`, `roots_norm`). Not here: the lattices `D₈`, `E₈` with their own links; closed sets on `ℤ⁸`; which planes are gauge fields and which is time (Tom's reading). |
+| `YMGap/E8Names.lean` | on `PlaquetteCell.lean`, `ProjectedAreas.lean` and `NormTwo.lean`, data by `scratch_e8_appendix/gen_lean.py`: **the names of `E₈`, Moxness's appendix B** (256 rows: word, quantum bits, doubled vector, root, height, 41 named structures, octonions). `rows`, `norm_cases`, `root_count`, `ortho8_iff`, `vecs_nodup`, `bits_all`, `root_shapes`, `half_bits`, `name_counts`; **`hamming_code`**, **`hamming_half`**, `idempot_code`, **`support_code`**, **`support_relabel`** (`ProjectedAreas.supports` is the appendix's Hamming code with axes 3, 4 exchanged); **`paperFano_eq`** (the paper's octonion is `PlaquetteCell`'s Fano plane), `fanoTable_fano`, `fanoTable_eleven`, **`fanoTable_seven`**; **`slots_nodup`** (480 octonions, one to each root and flip bit); **`pascal_row_nine`**, **`nine_bits`**; `cell24_split`, `H4_split`, `H4_partition`; `D8_norm_two`, **`D8_split`**, `D8_count_eq_normTwo`, `D4_iff`, `cube6_half`; **`root_eq_combo`**, `height_eq`. No door |
+| `YMGap/E8Paths.lean` | on `E8Names.lean`: **the paths of `E₈`, Moxness's appendix A**: every positive root a word in the eight simple roots. `cartan_eq_srm`, `posRoots_norm`, `simple_mem`, **`path_word`**, **`path_length`**, **`path_steps`** (every prefix a root), **`height_counts`**, **`exponents`** (`29, 23, 19, 17, 13, 11, 7, 1`), **`highest`**, `rows_on_paths`, `rows_positive`, `hamming_heights`. No door |
+| `YMGap/H4Fold.lean` | on `E8Block.lean`, `E8Names.lean` and `HalfStepLetters.lean`: **the fold of `E₈` onto `H₄` (the paper's eq. (1))**. `fold_symm`, **`fold_mul_foldInv`** (invertible, against the paper's remark), **`fold_eigen`**, `top_bottom`, `top_twin`; `foldIco`, **`fold_top`**, `twin_coord`, **`par_foldIco`**, `perp_foldIco`; **`unfold_fold`**, `foldIco_injective`, `golden_int_eq`, **`fold_top_injective`** (four golden coordinates determine the vector of `ℤ⁸`); **`images_nodup`**, `shells`, `shell_counts`, **`small_eq_down_big`** (the small shell is `Ico.down` of the big one), **`shell_ratio`**, `par_big`, `par_small`; `big_halves`, **`cell24H4_hurwitz`** (the Hurwitz units), **`H4_shells`**; `icoTr`, **`ico_design`** (letters zero up to spin `11/2`), **`ico_spin_six`**, `ico_after`, **`tetra_vs_ico`**. No door |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `YMGap/BrickPairs.lean` | on `TransferTrace.lean`: **T7a, second half: the reflected pair of a slab observable is a trace of the kernel**. `pair_trace_tendsto` (`tr(A* Hᵘ A Hᵛ)` of the quadrature matrices converges to the cyclic integral of `P*, Tᵘ, P, Tᵛ`), `pair_closed` (for their `Brick` on a torus of period `2·width + u + v`, that integral is the partition function times the expectation of `(θD)(b) · D(b + width + u)`), `brickQuad` (quadrature pairs at the separations `0, k, 2k`; so every slab observable has a transfer form with `w ≥ 0`). `SlabPairs` (the family's smeared insertions are one slab observable) is proved in `SlabPairs.lean`. Open: `SlabThermal`. Door `jointExistenceWithGap_of_timeDefect_slab` |
@@ -3883,6 +3886,45 @@ fraction is `((q − 1)/(q + 1))²` and it holds at every step.)
   differ by the first eigenvector, which is not controlled.
 * For the late steps the refreshed links would have to cut the dependence between two copies of the chain; the
   links that are not refreshed fail to percolate only when `c′` is near one. That argument is not written.
+
+## The names and paths of E₈, and its fold onto H₄ (2026-11-18)
+
+Tom: "read …/E8toH4fold.pdf and apply to ym theire letters words compression"; "isn't the ym about words and
+letter and codes"; "we use the same things here… the appendix named all of them and the paths"; "the t9 was
+intersting as well"; "Yes, into Lean". Source: J. G. Moxness, *The 3D Visualization of E8 using an H4 Folding
+Matrix* (2014), rh-lean `literature/papers/E8toH4fold.pdf`, read in full (body and both appendices; the appendices'
+text is in `scratch_e8_appendix/`, transcribed by `gen_lean.py`, receipt `receipt.txt`).
+
+**Codes and names** (`E8Names.lean`). The appendix is one row per binary word of eight digits. The rows it names
+`Hamming` are the extended Hamming code `[8, 4, 4]`, as sign words of half-integer roots; the fourteen supports of
+`ProjectedAreas.lean` are the same code once the axes 3 and 4 are exchanged. The octonion the paper draws (eq. (15),
+Fig. 13) is the Fano plane of `PlaquetteCell.lean`, and the seventh of its thirty Fano planes is the one of
+`ProjectedAreas`. The 480 octonions are given one to each root and each value of the flip bit (a ninth digit:
+`512 = 480 + 32`); by weight the words are the ninth row of Pascal's triangle, and the sixteen left out are exactly the
+words of weight 1 and 7. `24cell = 16Cell ∪ 8Cell`; the 112 roots of `D₈` split `24 + 24 + 64` by quaternion halves,
+the split of `NormTwo.count_oct_two`. Every root is the sum of its letters, the simple roots.
+
+**Paths** (`E8Paths.lean`). Every positive root is a word in the eight simple roots whose length is its height and
+every prefix of which is a root: a path up the Hasse diagram. The numbers of roots of each height give the exponents
+`1, 7, 11, 13, 17, 19, 23, 29`; the highest root has height 29, and 30 is the Coxeter number.
+
+**The fold** (`H4Fold.lean`). The matrix of eq. (1) is invertible (the paper says its rows are not independent; they
+are), with eigenvalues `2·(−1, 1, 1, 1)` and `2ϕ·(−1, 1, 1, 1)`; its rows 5–8 are not the partner of rows 1–4, the
+Galois twin is. In the icosian coordinates of `E8Block.lean` the fold of a vector of `ℤ⁸` is a point of `ℤ[φ]⁴`;
+`Ico.par` is its square length and `Ico.perp` that of its twin. Its four golden coordinates determine the vector:
+eight letters into four, nothing lost, because `φ` is irrational. The 240 roots go to 240 points on two shells, and
+the small shell is exactly the big one stepped down by `Ico.down`: the two 600-cells of the fold are two levels of
+the icosian ladder, with radii in the ratio `φ`. The rational part of the big shell is the Hurwitz units of
+`HurwitzOrder.lean`. As a weight on the gauge group the 600-cell has letters zero (as traces) up to spin `11/2`, the
+first at spin 6; the 24 Hurwitz units have their first at spin 3 (`HalfStepLetters.lean`).
+
+**What it does not do.** Nothing here is about gauge fields or a step on `WordLossContraction`. The compression proved
+is of lattice vectors; the holonomy's compression of a word (`WordHalfStep.hol_halfStepF`) is a different one, and
+the two are not joined. The 600-cell's letters are traces; the operator statement needs the 120 units to be a group,
+not proved here. The appendix's particle assignments (Lisi's model) are not used.
+
+Checked 2026-11-18: the three files compiled alone with `lake env lean -o`, no errors, no `sorry`; `#print axioms`
+(`scratch_e8_appendix/axioms.out`) gives only `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Build
 

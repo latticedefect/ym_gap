@@ -175,3 +175,6 @@ import YMGap.SpaceTick
 import YMGap.CornerTwist
 import YMGap.TwistCalculus
 import YMGap.PeriodRate
+import YMGap.E8Names
+import YMGap.E8Paths
+import YMGap.H4Fold

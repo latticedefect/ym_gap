@@ -1,0 +1,8 @@
+cartan (Appendix A) = srm srm^T / 4 (eq. 8, doubled srm of eq. 7): True
+positive roots: 120, distinct 120, height = sum: True, weight = Cartan root: True
+Appendix B: 256 rows, 240 roots (doubled norm 8), 16 of doubled norm 4
+  v = srm^T rt for every root: True
+  rt or -rt a positive root of Appendix A: True
+  height = |sum rt|: True
+  octonion slots: 480, distinct 480, per Fano plane [16]
+  name counts: BC8 128, E7 126, H4 120, H4F 120, D8 112, snub24 103, altSnub24 102, dualSnub24 102, snub24E8 96, snub24H4 96, snub24H4F 96, D7 84, E6 72, cube6 64, D6 60, D4 48, E5 40, D5 40, C4 32, cell24 24, cell24H4 24, cell24E8F 24, F4s 24, D3 12, cell24H4F 24, F4 24, E4 20, cell8 16, Hamming 16, Idempot 16, ortho8 16, cellE8 16, cube3 8, cell16 8, cell16H4 8, cell16E8F 8, cell16H4F 8, cell16E8 8, G2s 6, B2C2 4, D2 4

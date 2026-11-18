@@ -1,0 +1,5 @@
+'YangMills.SevenTerm.abs_prod_sub_prod_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenTerm.termA_eq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenTerm.abs_tilt_sub_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenTerm.coarse_seven_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenTerm.coarse_term_fano' depends on axioms: [propext, Classical.choice, Quot.sound]

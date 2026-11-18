@@ -34,10 +34,23 @@ along `a` or along `i` (the identity `scratch_vortex_letter/` finds in all 153 p
 `Φ(x') ≤ Φ(x)² · Z(x)²/Z(x')`, at every `β ≥ 0`, every central `z` of finite order. So the cross-section `(i, a)` of
 the twist squares the deficit in both of its directions, each doubling paid for by the defect of that direction.
 
-## What it does not do
+**5. The chain** (Tom: "commit it and wire it up"). `xvortexDeficit_nonneg`; **`xvortexDeficit_quad`**: both
+doublings of the cross-section, `Φ(x'') ≤ Φ(x)⁴ · (Z(x)²/Z(x'))² · Z(x')²/Z(x'')`; **`pow_four_chain`**: the recursion
+`φ_{k+1} ≤ φ_k⁴ r_k` gives `φ_K ≤ φ_0^{4^K} ∏ r_k^{4^{K−1−k}}`; **`xvortexDeficit_chain`**: along a chain of tori whose
+cross-section `(i, a)` doubles in both directions at each step, `Φ(x K) ≤ Φ(x 0)^{4^K} ∏_k R_k^{4^{K−1−k}}`. The
+cross-section of `x K` has `4^K` times the plaquettes of that of `x 0`, so this is the area letter on the twist's sheet
+(`VortexLetter`), with the start torus's deficit as the letter: `p = (Φ(x 0) e^δ)^{1/A_0}` when `R_k ≤ e^{d_k}` and
+`δ = Σ 4^{−k−1} d_k`.
 
-The sheet's own directions `(j, k)`: there positivity bounds the deficit from below only. The defects that pay for
-the doublings are not bounded here. So this is not `VortexArea`; it is the iteration `VortexArea` would run on.
+## What it does not do, and what wires it to `VortexArea`
+
+* The sheet's own directions `(j, k)`: there positivity bounds the deficit from below only, so the chain holds them
+  fixed; a bound on the growth of the deficit along the sheet is not here.
+* The defects `R_k` of the steps are not bounded here.
+* The family's sides are their blocks times the start cube (`FluxCost.FamilyVortexStart`: `side = W_k · n₀`, the blocks
+  odd), not doublings; the `b`-fold form of the squaring (each sector's `Z_e(bN) ≤ Z_e(N)^b`, as `BoxWinding.wind_nonneg`
+  has it for any positive kernel) would put the chain on their blocks, with `FamilyVortexStart` (from `FamilyOwnStart`)
+  as its start. Not done here.
 -/
 
 set_option autoImplicit false
@@ -488,6 +501,112 @@ theorem xvortexDeficit_double_a {β : ℝ} (hβ : 0 ≤ β) {z : G.El} (hz : ∀
     exact gPeriodDeficit_double_le hβ hz hzq _ _ N
   exact key _ _ hrest
 
+/-! ### The chain: both doublings, iterated, give the area letter on the twist's sheet -/
+
+/-- The vortex deficit of a torus with four periods is nonnegative. -/
+lemma xvortexDeficit_nonneg {β : ℝ} (hβ : 0 ≤ β) {z : G.El} (hz : ∀ h, z * h = h * z) (hzq : z ^ q = 1)
+    (i : Flat a) (s : Per (rest a x i)) {N : ℕ} (hN : ((x a : ℕ+) : ℕ) = N + 1) :
+    0 ≤ xvortexDeficit (q := q) (G := G) (x := x) a β z i s := by
+  letI : @BorelSpace (GLeaf G a (rest a x)) (MetricSpace.toPseudoMetricSpace (α := GLeaf G a (rest a x))).toUniformSpace.toTopologicalSpace (inferInstance : MeasurableSpace _) := borelGLeaf _
+  letI : @SecondCountableTopology (GLeaf G a (rest a x)) (MetricSpace.toPseudoMetricSpace (α := GLeaf G a (rest a x))).toUniformSpace.toTopologicalSpace := secondGLeaf _
+  letI : @CompactSpace (GLeaf G a (rest a x)) (MetricSpace.toPseudoMetricSpace (α := GLeaf G a (rest a x))).toUniformSpace.toTopologicalSpace := (inferInstance : CompactSpace (GLeaf G a (rest a x)))
+  rw [xvortexDeficit_eq_period hβ hz hzq i s hN]
+  unfold gPeriodDeficit
+  have hinv : Invariant (gcentreTwists a hzq i s) (gheat a β) := by
+    intro k X Y
+    rw [gcentreTwists_act, gcentreTwists_act]
+    exact gheat_sheet (pow_central hz k.val) i s β X Y
+  exact div_nonneg (Finset.sum_nonneg fun e _ => flux_re_nonneg hinv (gstep_positive a hβ) (gheat_cont a β) N e)
+    (gZ_pos a β hβ (by omega)).le
+
+/-- **Both directions of the twist's cross-section doubled**: `x'` doubles the period along `i` of `x`, and `x''` the
+period along `a` of `x'`; then `Φ(x'') ≤ Φ(x)⁴ · (Z(x)²/Z(x'))² · Z(x')²/Z(x'')`. -/
+theorem xvortexDeficit_quad {β : ℝ} (hβ : 0 ≤ β) {z : G.El} (hz : ∀ h, z * h = h * z) (hzq : z ^ q = 1)
+    (i : Flat a) (x x' x'' : Axis → Side) (h1 : rest i.val x' = rest i.val x) (h2 : rest a x'' = rest a x')
+    {N M : ℕ} (hN : ((x i.val : ℕ+) : ℕ) = N + 1) (hN' : ((x' i.val : ℕ+) : ℕ) = 2 * (N + 1))
+    (hM : ((x' a : ℕ+) : ℕ) = M + 1) (hM' : ((x'' a : ℕ+) : ℕ) = 2 * (M + 1)) :
+    xvortexDeficit (q := q) (G := G) (x := x'') a β z i (-1)
+      ≤ xvortexDeficit (q := q) (G := G) (x := x) a β z i (-1) ^ 4
+        * ((boxZ G x β ^ 2 / boxZ G x' β) ^ 2 * (boxZ G x' β ^ 2 / boxZ G x'' β)) := by
+  have hi := xvortexDeficit_double_i hβ hz hzq i x x' h1 hN hN'
+  have ha := xvortexDeficit_double_a hβ hz hzq i x' x'' h2 hM hM'
+  have h0 := xvortexDeficit_nonneg (x := x') hβ hz hzq i (-1) hM
+  have hpos : ∀ y : Axis → Side, 0 < boxZ G y β := fun y => by
+    have h := boxZ_eq_gZ (G := G) (x := y) a β
+    have hp := gZ_pos (G := G) (y := rest a y) a β hβ (N := ((y a : ℕ+) : ℕ)) (y a).pos
+    rw [← h, Complex.ofReal_re] at hp
+    exact hp
+  have hra : 0 ≤ boxZ G x' β ^ 2 / boxZ G x'' β := div_nonneg (sq_nonneg _) (hpos x'').le
+  calc xvortexDeficit (q := q) (G := G) (x := x'') a β z i (-1)
+      ≤ xvortexDeficit (q := q) (G := G) (x := x') a β z i (-1) ^ 2 * (boxZ G x' β ^ 2 / boxZ G x'' β) := ha
+    _ ≤ (xvortexDeficit (q := q) (G := G) (x := x) a β z i (-1) ^ 2 * (boxZ G x β ^ 2 / boxZ G x' β)) ^ 2
+          * (boxZ G x' β ^ 2 / boxZ G x'' β) :=
+        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h0 hi 2) hra
+    _ = _ := by ring
+
 end XTorus
+
+/-! ### The iteration -/
+
+/-- **The recursion of the area exponent**: `φ_{k+1} ≤ φ_k⁴ r_k` gives `φ_K ≤ φ_0^{4^K} ∏_{k<K} r_k^{4^{K−1−k}}`. -/
+theorem pow_four_chain (φ r : ℕ → ℝ) (hφ : ∀ k, 0 ≤ φ k) (hr : ∀ k, 0 ≤ r k)
+    (h : ∀ k, φ (k + 1) ≤ φ k ^ 4 * r k) :
+    ∀ K, φ K ≤ φ 0 ^ (4 ^ K) * ∏ k ∈ Finset.range K, r k ^ (4 ^ (K - 1 - k))
+  | 0 => by simp
+  | K + 1 => by
+    have ih := pow_four_chain φ r hφ hr h K
+    have hP : 0 ≤ ∏ k ∈ Finset.range K, r k ^ (4 ^ (K - 1 - k)) :=
+      Finset.prod_nonneg fun k _ => pow_nonneg (hr k) _
+    calc φ (K + 1) ≤ φ K ^ 4 * r K := h K
+      _ ≤ (φ 0 ^ (4 ^ K) * ∏ k ∈ Finset.range K, r k ^ (4 ^ (K - 1 - k))) ^ 4 * r K :=
+          mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (hφ K) ih 4) (hr K)
+      _ = φ 0 ^ (4 ^ (K + 1)) * ∏ k ∈ Finset.range (K + 1), r k ^ (4 ^ (K + 1 - 1 - k)) := by
+          rw [Finset.prod_range_succ, mul_pow, ← pow_mul, ← pow_succ, ← Finset.prod_pow,
+            show K + 1 - 1 - K = 0 by omega, pow_zero, pow_one]
+          have hc : ∏ k ∈ Finset.range K, (r k ^ (4 ^ (K - 1 - k))) ^ 4
+              = ∏ k ∈ Finset.range K, r k ^ (4 ^ (K + 1 - 1 - k)) :=
+            Finset.prod_congr rfl fun k hk => by
+              rw [Finset.mem_range] at hk
+              rw [← pow_mul, ← pow_succ, show K - 1 - k + 1 = K + 1 - 1 - k by omega]
+          rw [hc, mul_assoc]
+
+section XChain
+
+open YangMills.TorusLattice
+
+variable {G : Gauge} {a : Axis} {q : ℕ} [NeZero q]
+
+/-- **The area letter on the twist's sheet, from the doublings.** A chain of tori `x k`, each obtained from the last
+by doubling the period along `i` (to `y k`) and then along `a`: the vortex deficit falls as
+`Φ(x K) ≤ Φ(x 0)^{4^K} ∏_{k<K} R_k^{4^{K−1−k}}`, with `R_k` the product of the two defect factors of the step. The
+cross-section `(i, a)` of `x K` has `4^K` times the plaquettes of that of `x 0`, so with `R_k ≤ e^{d_k}` this is the
+area letter `p^{A_K}`, `p = (Φ(x 0) e^{δ})^{1/A_0}`, `δ = Σ 4^{−k−1} d_k`: the letter of the start torus, once per
+plaquette of the twist's cross-section (`VortexLetter`). -/
+theorem xvortexDeficit_chain {β : ℝ} (hβ : 0 ≤ β) {z : G.El} (hz : ∀ h, z * h = h * z) (hzq : z ^ q = 1)
+    (i : Flat a) (x y : ℕ → Axis → Side)
+    (h1 : ∀ k, rest i.val (y k) = rest i.val (x k)) (h2 : ∀ k, rest a (x (k + 1)) = rest a (y k))
+    (N M : ℕ → ℕ) (hN : ∀ k, (((x k) i.val : ℕ+) : ℕ) = N k + 1)
+    (hN' : ∀ k, (((y k) i.val : ℕ+) : ℕ) = 2 * (N k + 1))
+    (hM : ∀ k, (((y k) a : ℕ+) : ℕ) = M k + 1) (hM' : ∀ k, (((x (k + 1)) a : ℕ+) : ℕ) = 2 * (M k + 1))
+    (hx0 : ∀ k, ∃ P, (((x k) a : ℕ+) : ℕ) = P + 1) (K : ℕ) :
+    xvortexDeficit (q := q) (G := G) (x := x K) a β z i (-1)
+      ≤ xvortexDeficit (q := q) (G := G) (x := x 0) a β z i (-1) ^ (4 ^ K)
+        * ∏ k ∈ Finset.range K, ((boxZ G (x k) β ^ 2 / boxZ G (y k) β) ^ 2
+            * (boxZ G (y k) β ^ 2 / boxZ G (x (k + 1)) β)) ^ (4 ^ (K - 1 - k)) := by
+  have hpos : ∀ w : Axis → Side, 0 < boxZ G w β := fun w => by
+    have h := boxZ_eq_gZ (G := G) (x := w) a β
+    have hp := gZ_pos (G := G) (y := rest a w) a β hβ (N := ((w a : ℕ+) : ℕ)) (w a).pos
+    rw [← h, Complex.ofReal_re] at hp
+    exact hp
+  refine pow_four_chain (fun k => xvortexDeficit (q := q) (G := G) (x := x k) a β z i (-1))
+    (fun k => (boxZ G (x k) β ^ 2 / boxZ G (y k) β) ^ 2 * (boxZ G (y k) β ^ 2 / boxZ G (x (k + 1)) β))
+    (fun k => by
+      obtain ⟨P, hP⟩ := hx0 k
+      exact xvortexDeficit_nonneg hβ hz hzq i (-1) hP)
+    (fun k => mul_nonneg (sq_nonneg _) (div_nonneg (sq_nonneg _) (hpos _).le))
+    (fun k => xvortexDeficit_quad hβ hz hzq i (x k) (y k) (x (k + 1)) (h1 k) (h2 k) (hN k) (hN' k) (hM k)
+      (hM' k)) K
+
+end XChain
 
 end YangMills.TorusTwist

@@ -901,8 +901,12 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   (`xtwistZ_eq_twTrace`), the deficit cut along `a` (`xvortexDeficit_eq_period`) and the exchange of `i` and `a`
   (`xsheetTwist_swap`, `xvortexDeficit_swap`, confirmed exactly on `ℤ₂` tori); so both directions of the twist's
   cross-section square the deficit: `xvortexDeficit_double_a`, `xvortexDeficit_double_i`
-  (`Φ(x') ≤ Φ(x)² Z(x)²/Z(x')`, every `β ≥ 0`). Left for `VortexArea`: the sheet's own directions (positivity bounds
-  them from below only) and the defects that pay for each doubling.
+  (`Φ(x') ≤ Φ(x)² Z(x)²/Z(x')`, every `β ≥ 0`). **Wired into the chain (same day; Tom: "commit it and wire it up"):**
+  `xvortexDeficit_quad` (both doublings), `pow_four_chain`, `xvortexDeficit_chain`: along tori whose cross-section
+  doubles in both directions, `Φ(x K) ≤ Φ(x 0)^{4^K} ∏ R_k^{4^{K−1−k}}`, the area letter on the twist's sheet with the
+  start torus's deficit as the letter. Left for `VortexArea`: the sheet's own directions (positivity bounds them from
+  below only), the defects `R_k`, and the `b`-fold squaring that would put the chain on their blocks with
+  `FluxCost.FamilyVortexStart` (from `FamilyOwnStart`) as its start.
   Not done: `VortexArea`; the whole plane `p = q' = 0`; `TYInequality` itself (its constant `2` is false for `Q8`).
 - To do: C4, `periodic_ode_ratio` (`openai-math/lean/OAI/Probability/ClassicalON/PeriodicODE.lean`): a positive
   periodic `F` with `F'' ≥ −δF` has `F(x)/F(y) ≥ 1 − δP²/2`. It is calculus only; copy it adapted to this pin

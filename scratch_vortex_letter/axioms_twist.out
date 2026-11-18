@@ -3,3 +3,6 @@
 'YangMills.TorusTwist.xvortexDeficit_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.TorusTwist.xvortexDeficit_double_i' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.TorusTwist.xvortexDeficit_double_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwist.xvortexDeficit_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwist.pow_four_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwist.xvortexDeficit_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

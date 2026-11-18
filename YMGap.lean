@@ -232,6 +232,7 @@ import YMGap.CoarseFano
 import YMGap.ClosedSeven
 import YMGap.SevenTerm
 import YMGap.LinkFusion
+import YMGap.SphereFusion
 import YMGap.VortexLetter
 import YMGap.VortexBlock
 import YMGap.SheetKernel

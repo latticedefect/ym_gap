@@ -1,0 +1,3 @@
+'YangMills.SphereFusion.integral_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SphereFusion.integral_fuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SphereFusion.integral_split' depends on axioms: [propext, Classical.choice, Quot.sound]

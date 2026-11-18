@@ -1,0 +1,1359 @@
+### [YangMills.BlockRoute.W] (theorems): 20 hits
+YangMills.TorusFactor.torus_block_defect : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ} {τ : ℕ → ℝ},
+      YangMills.TorusFactor.ReserveBudget 4 b τ →
+        ∀ {n₀ : YM.Lattice.Side} {ρ : ℝ},
+          0 ≤ ρ →
+            ρ ≤ 1 →
+              (YangMills.BoxWinding.nd (b 0) (YangMills.TorusExtension.torusL G β) fun x => ↑n₀) ≤
+                  YangMills.BoxWinding.theta 4 (b 0) * (ρ * Real.exp (-τ 0)) →
+                ∀ (k : ℕ) {n : YM.Lattice.Side},
+                  ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                    YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ ρ ^ YangMills.BlockRoute.W b k / 16
+YangMills.TorusFactor.reserve_step : ∀ {A e B₀ : ℝ},
+  0 ≤ A →
+    0 ≤ e →
+      0 ≤ B₀ →
+        ∀ {b : ℕ → ℕ},
+          (∀ (j : ℕ), 2 ≤ b j) →
+            ∀ (j : ℕ),
+              A + e * (Real.log ↑(YangMills.BlockRoute.W b (j + 1)) + B₀) ≤
+                ↑(YangMills.BlockRoute.W b (j + 1)) *
+                  (YangMills.TorusFactor.reserve A e B₀ b j - YangMills.TorusFactor.reserve A e B₀ b (j + 1))
+YangMills.BlockRoute.side_eq_blocks : ∀ (S : YM.Schedule) (m q p : ℕ),
+  ↑(S.side (m + q) p) = YangMills.BlockRoute.W (fun j => ↑(S.block (m + j))) q * ↑(S.side m p)
+YangMills.log_W_blocks : ∀ (S : YM.Schedule) (k : ℕ),
+  Real.log ↑(YangMills.BlockRoute.W (fun j => ↑(S.block j)) k) = S.scale k
+YangMills.TorusFactor.wilson_block_defect : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ},
+      YangMills.TorusFactor.Budget 4 b →
+        ∀ {n₀ n₁ : YM.Lattice.Side},
+          ↑n₁ = b 0 * ↑n₀ →
+            ∀ {ρ : ℝ},
+              0 ≤ ρ →
+                ρ ≤ 1 →
+                  Real.log (YM.Wilson.partition G n₀ β) - Real.log (YM.Wilson.partition G n₁ β) / ↑(b 0) ^ 4 ≤
+                      YangMills.BoxWinding.theta 4 (b 0) * ρ →
+                    ∀ (k : ℕ) {n : YM.Lattice.Side},
+                      ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                        YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ ρ ^ YangMills.BlockRoute.W b k / 16
+YangMills.side_eq_own_blocks : ∀ (S : YM.Schedule) {k N : ℕ},
+  k ≤ N →
+    ∀ (p : ℕ), ↑(S.side N p) = YangMills.BlockRoute.W (fun j => ↑(S.block j)) k * ↑(S.period p * S.steps k (N - k))
+YangMills.TorusFactor.block_chain : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {L : (ι → ℕ) → ℝ}
+  [Nonempty ι],
+  YangMills.FactorChange.Subadd L →
+    ∀ {c₀ : ℝ},
+      0 ≤ c₀ →
+        (∀ (x : ι → ℕ), -c₀ * YangMills.FactorChange.vol x ≤ L x) →
+          (∀ (b : ℕ), 2 ≤ b → YangMills.BoxWinding.WindPositivity b L) →
+            ∀ {b : ℕ → ℕ} {τ : ℕ → ℝ},
+              YangMills.TorusFactor.ReserveBudget (Fintype.card ι) b τ →
+                ∀ {x₀ : ι → ℕ},
+                  YangMills.FactorChange.Pos x₀ →
+                    ∀ {ρ : ℝ},
+                      0 ≤ ρ →
+                        ρ ≤ 1 →
+                          YangMills.BoxWinding.nd (b 0) L x₀ ≤
+                              YangMills.BoxWinding.theta (Fintype.card ι) (b 0) * (ρ * Real.exp (-τ 0)) →
+                            ∀ (k : ℕ),
+                              YangMills.BoxWinding.nd (b k) L
+                                  (YangMills.FactorChange.scal (YangMills.BlockRoute.W b k) x₀) ≤
+                                YangMills.BoxWinding.theta (Fintype.card ι) (b k) *
+                                  (ρ ^ YangMills.BlockRoute.W b k * Real.exp (-(↑(YangMills.BlockRoute.W b k) * τ k)))
+YangMills.BlockRoute.steps_eq_prod : ∀ (S : YM.Schedule) (m q : ℕ),
+  ↑(S.steps m q) = YangMills.BlockRoute.W (fun j => ↑(S.block (m + j))) q
+YangMills.BlockRoute.block_iterate : ∀ {D : ℕ → ℕ → ℝ},
+  YangMills.BlockRoute.BlockConcentrates D →
+    ∀ {b : ℕ → ℕ} {c : ℕ → ℝ} {A ρ : ℝ},
+      1 ≤ A →
+        0 ≤ ρ →
+          ρ < 1 →
+            YangMills.BlockRoute.Budget b c A →
+              ∀ {N₀ n₀ K : ℕ},
+                0 < N₀ →
+                  YangMills.BlockRoute.BlockGrowth D b c N₀ n₀ K →
+                    YangMills.BlockRoute.BlockDefectSmall D A ρ N₀ n₀ →
+                      ∀ k ≤ K,
+                        A * D (YangMills.BlockRoute.W b k * N₀) (YangMills.BlockRoute.W b k * n₀) ≤
+                          ρ ^ YangMills.BlockRoute.W b k
+YangMills.BlockRoute.W_pos : ∀ {b : ℕ → ℕ}, (∀ (j : ℕ), 2 ≤ b j) → ∀ (k : ℕ), 0 < YangMills.BlockRoute.W b k
+YangMills.BlockRoute.W.eq_1 : ∀ (b : ℕ → ℕ) (k : ℕ), YangMills.BlockRoute.W b k = ∏ j ∈ Finset.range k, b j
+YangMills.BlockRoute.sliceRatio_of_block : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ} {c : ℕ → ℝ} {A ρ : ℝ},
+      4 ≤ A →
+        0 < ρ →
+          ρ < 1 →
+            YangMills.BlockRoute.Budget b c A →
+              ∀ {N₀ n₀ k : ℕ},
+                0 < N₀ →
+                  0 < n₀ →
+                    ∀ {n : YM.Lattice.Side},
+                      ↑n = YangMills.BlockRoute.W b k * n₀ →
+                        YangMills.BlockRoute.BlockGrowth (YangMills.OpeningTraceWilson.wilsonD YM.timeAxis β) b c N₀ n₀
+                            k →
+                          YangMills.BlockRoute.BlockDefectSmall (YangMills.OpeningTraceWilson.wilsonD YM.timeAxis β) A ρ
+                              N₀ n₀ →
+                            YangMills.TimeDefectRoute.SliceRatio G β n (Real.exp (Real.log ρ / ↑N₀))
+YangMills.TorusFactor.reserve.eq_1 : ∀ (A e B₀ : ℝ) (b : ℕ → ℕ) (k : ℕ),
+  YangMills.TorusFactor.reserve A e B₀ b k =
+    (A + e * (B₀ + 2 + Real.log ↑(YangMills.BlockRoute.W b k))) / ↑(YangMills.BlockRoute.W b k)
+YangMills.BlockRoute.W_succ : ∀ (b : ℕ → ℕ) (k : ℕ), YangMills.BlockRoute.W b (k + 1) = YangMills.BlockRoute.W b k * b k
+YangMills.StartExact.own_doubling_le : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ} {τ : ℕ → ℝ},
+      YangMills.TorusFactor.ReserveBudget 4 b τ →
+        ∀ {n₀ : YM.Lattice.Side} {ρ : ℝ},
+          0 ≤ ρ →
+            ρ ≤ 1 →
+              (YangMills.BoxWinding.nd (b 0) (YangMills.TorusExtension.torusL G β) fun x => ↑n₀) ≤
+                  YangMills.BoxWinding.theta 4 (b 0) * (ρ * Real.exp (-τ 0)) →
+                ∀ (k : ℕ) {n n' : YM.Lattice.Side},
+                  ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                    ↑n' = 2 * ↑n →
+                      Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G n' β) / 16 ≤
+                        ρ ^ YangMills.BlockRoute.W b k / 32
+YangMills.TorusFactor.wilson_block_ratio : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ},
+      YangMills.TorusFactor.Budget 4 b →
+        ∀ {n₀ n₁ : YM.Lattice.Side},
+          ↑n₁ = b 0 * ↑n₀ →
+            ∀ {ρ : ℝ},
+              0 < ρ →
+                ρ < 1 →
+                  Real.log (YM.Wilson.partition G n₀ β) - Real.log (YM.Wilson.partition G n₁ β) / ↑(b 0) ^ 4 ≤
+                      YangMills.BoxWinding.theta 4 (b 0) * ρ →
+                    ∀ (k : ℕ) {n : YM.Lattice.Side},
+                      ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                        YangMills.TimeDefectRoute.SliceRatio G β n (Real.exp (Real.log ρ / ↑↑n₀))
+YangMills.BlockPeriod.periodDefect_le_of_block : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ} {c : ℕ → ℝ} {A ρ : ℝ},
+      4 ≤ A →
+        0 < ρ →
+          ρ < 1 →
+            YangMills.BlockRoute.Budget b c A →
+              ∀ {N₀ n₀ k : ℕ},
+                0 < N₀ →
+                  0 < n₀ →
+                    N₀ ≤ n₀ →
+                      ∀ {n : YM.Lattice.Side},
+                        ↑n = YangMills.BlockRoute.W b k * n₀ →
+                          YangMills.BlockRoute.BlockGrowth (YangMills.OpeningTraceWilson.wilsonD YM.timeAxis β) b c N₀
+                              n₀ k →
+                            YangMills.BlockRoute.BlockDefectSmall (YangMills.OpeningTraceWilson.wilsonD YM.timeAxis β) A
+                                ρ N₀ n₀ →
+                              YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ Real.exp (↑↑n * (Real.log ρ / ↑N₀))
+YangMills.BlockRoute.W_zero : ∀ (b : ℕ → ℕ), YangMills.BlockRoute.W b 0 = 1
+YangMills.den_eq_W : ∀ (S : YM.Schedule) (k : ℕ), ↑(S.denominator k) = YangMills.BlockRoute.W (fun j => ↑(S.block j)) k
+YangMills.TorusFactor.reserveBudget_of_log_le : ∀ (d : ℕ) {b : ℕ → ℕ},
+  (∀ (j : ℕ), 2 ≤ b j) →
+    ∀ {B₀ : ℝ},
+      0 ≤ B₀ →
+        (∀ (j : ℕ), Real.log ↑(b (j + 1)) ≤ Real.log ↑(YangMills.BlockRoute.W b (j + 1)) + B₀) →
+          YangMills.TorusFactor.ReserveBudget d b
+            (YangMills.TorusFactor.reserve (Real.log (16 * 3 ^ (d - 1))) (↑(2 * (d - 1))) B₀ b)
+### [YangMills.BoxWinding.wind] (theorems): 4 hits
+YangMills.BoxWinding.tendsto_wb : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [inst_3 : BorelSpace X] [inst_4 : CompactSpace X]
+  [SecondCountableTopology X] (T : YM.TimeKernel.K X) (h : YM.Analysis.NNKernel T),
+  Continuous (Function.uncurry T) →
+    (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+      ∀ {b N : ℕ},
+        1 ≤ b →
+          0 < N →
+            Filter.Tendsto
+              (fun k =>
+                ↑b * Real.log (YangMills.SliceGaussLaw.quadZ μ T h k N) -
+                  Real.log (YangMills.SliceGaussLaw.quadZ μ T h k (b * N)))
+              Filter.atTop (nhds (YangMills.BoxWinding.wind μ T b N))
+YangMills.BoxWinding.dfc_le_wind : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b N : ℕ},
+          2 ≤ b →
+            0 < N → YangMills.SpaceTick.dfc μ T N ≤ 2 * (Real.exp (YangMills.BoxWinding.wind μ T b N / (↑b - 1)) - 1)
+YangMills.BoxWinding.wind_nonneg : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b N : ℕ}, 1 ≤ b → 0 < N → 0 ≤ YangMills.BoxWinding.wind μ T b N
+YangMills.BoxWinding.wind_pow : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b N : ℕ},
+          2 ≤ b →
+            0 < N →
+              YangMills.BoxWinding.wind μ T b N / ↑b ≤ 1 / 4 →
+                YangMills.BoxWinding.wind μ T b (b * N) / ↑b ≤ (4 * (YangMills.BoxWinding.wind μ T b N / ↑b)) ^ b
+### [YangMills.SliceDoubling.defect, LE.le] (theorems): 27 hits
+YangMills.BlockRoute.defect_wind_le : ∀ {G : YM.Gauge} (a : YM.Axis) {n : YM.Lattice.Side} (β : ℝ),
+  0 ≤ β →
+    ∀ {N : ℕ},
+      0 < N →
+        ∀ (b : ℕ),
+          1 ≤ b →
+            YangMills.SliceDoubling.defect a β (b * N) ≤
+              2 * (YangMills.SliceDoubling.defect a β N * Real.exp (YangMills.SliceDoubling.defect a β N)) ^ b
+YangMills.TorusFactor.torus_block_defect : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ} {τ : ℕ → ℝ},
+      YangMills.TorusFactor.ReserveBudget 4 b τ →
+        ∀ {n₀ : YM.Lattice.Side} {ρ : ℝ},
+          0 ≤ ρ →
+            ρ ≤ 1 →
+              (YangMills.BoxWinding.nd (b 0) (YangMills.TorusExtension.torusL G β) fun x => ↑n₀) ≤
+                  YangMills.BoxWinding.theta 4 (b 0) * (ρ * Real.exp (-τ 0)) →
+                ∀ (k : ℕ) {n : YM.Lattice.Side},
+                  ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                    YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ ρ ^ YangMills.BlockRoute.W b k / 16
+YangMills.OpeningSize.defect_le_ratio_pow : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {N : ℕ},
+      0 < N →
+        YangMills.SliceDoubling.defect a β N ≤
+          2 * Real.exp (YangMills.SliceDoubling.defect a β 1) * YangMills.OpeningSize.ratioR a β ^ (N - 1)
+YangMills.SliceDoubling.defect_one_le : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β → YangMills.SliceDoubling.defect a β 1 ≤ 2 * β * YangMills.SliceGap.stepEnergy a n
+YangMills.SliceDoubling.defect_nonneg : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β → ∀ {N : ℕ}, 0 < N → 0 ≤ YangMills.SliceDoubling.defect a β N
+YangMills.OpeningSize.defect_le_explicit : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {N : ℕ},
+      0 < N →
+        YangMills.SliceDoubling.defect a β N ≤
+          2 * Real.exp (2 * β * YangMills.SliceGap.stepEnergy a n) * YangMills.OpeningSize.ratioR a β ^ (N - 1)
+YangMills.SliceDoubling.defect_double_le : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {N : ℕ},
+      0 < N →
+        YangMills.SliceDoubling.defect a β N < 1 / 4 →
+          YangMills.SliceDoubling.defect a β (2 * N) ≤ 4 * YangMills.SliceDoubling.defect a β N ^ 2
+YangMills.TorusExtension.wilson_clock : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {n₀ : YM.Lattice.Side},
+      YangMills.CubicRoute.WilsonCubicStart G β n₀ →
+        ∀ (k : ℕ) {n : YM.Lattice.Side},
+          ↑n = 2 ^ k * ↑n₀ → YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ (1 / 4) ^ 5 * (1 / 16) ^ 2 ^ k
+YangMills.TorusFactor.wilson_block_defect : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ},
+      YangMills.TorusFactor.Budget 4 b →
+        ∀ {n₀ n₁ : YM.Lattice.Side},
+          ↑n₁ = b 0 * ↑n₀ →
+            ∀ {ρ : ℝ},
+              0 ≤ ρ →
+                ρ ≤ 1 →
+                  Real.log (YM.Wilson.partition G n₀ β) - Real.log (YM.Wilson.partition G n₁ β) / ↑(b 0) ^ 4 ≤
+                      YangMills.BoxWinding.theta 4 (b 0) * ρ →
+                    ∀ (k : ℕ) {n : YM.Lattice.Side},
+                      ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                        YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ ρ ^ YangMills.BlockRoute.W b k / 16
+YangMills.ConfinedTrace.defect_le_of_confinedAt : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    ∀ {n : YM.Lattice.Side} {N : ℕ},
+      0 < N →
+        ∀ {η : ℝ},
+          η < 1 →
+            YangMills.ConfinedTrace.SliceConfinedAt G β n N η →
+              YangMills.SliceDoubling.defect YM.timeAxis β N ≤ 2 * (η / (1 - η) ^ 2)
+YangMills.TripleRatio.defect_le_of_quadPoincare : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {κ : ℝ},
+      0 ≤ κ →
+        YangMills.TripleRatio.ShrinkPoincare a β κ →
+          ∀ {N : ℕ},
+            0 < N →
+              YangMills.SliceDoubling.defect a β N ≤ 2 * Real.exp (YangMills.SliceDoubling.defect a β 1) * κ ^ (N - 1)
+YangMills.SliceDoubling.defect_pow_two_le : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    8 * β * YangMills.SliceGap.stepEnergy a n < 1 →
+      ∀ (j : ℕ), YangMills.SliceDoubling.defect a β (2 ^ j) ≤ (8 * β * YangMills.SliceGap.stepEnergy a n) ^ 2 ^ j / 4
+YangMills.CubicRoute.sliceRatio_of_pole : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    ∀ {n : YM.Lattice.Side} {M : ℕ},
+      0 < M →
+        ∀ {q : ℝ},
+          1 < q →
+            YangMills.SliceDoubling.defect YM.timeAxis β M < Real.log ((q + 1) ^ 2 / (q ^ 2 + 1)) →
+              YangMills.TimeDefectRoute.SliceRatio G β n (Real.exp (-(Real.log q / ↑M)))
+YangMills.ConfinedTrace.tendsto_p : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    ∀ {n : YM.Lattice.Side} {d : ℕ → ℕ} {S : (j : ℕ) → YangMills.TraceConcentration.Spectrum (Fin (d j))},
+      (∀ (M : ℕ),
+          0 < M →
+            Filter.Tendsto (fun j => (S j).Z M) Filter.atTop
+              (nhds (YangMills.SliceGaussLaw.periodZ YM.timeAxis β M).re)) →
+        ∀ {M : ℕ},
+          0 < M →
+            Filter.Tendsto (fun j => (S j).p M) Filter.atTop (nhds (YangMills.SliceDoubling.defect YM.timeAxis β M))
+YangMills.BlockAndCurve.four_lt_wilsonLadder_iff : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {β : ℝ},
+  0 ≤ β →
+    ∀ {N : ℕ},
+      0 < N →
+        0 < YangMills.BlockAndCurve.wilsonOdd G n β N →
+          (4 < YangMills.BlockAndCurve.wilsonLadder G n β N ↔
+            YangMills.SliceDoubling.defect YM.timeAxis β N < Real.log 2)
+YangMills.ChessThermal.ChessPairs.thermal_le : ∀ {G : YM.Gauge} {β : ℝ} {n : YM.Lattice.Side} {k : ℕ} {P0 P1 P2 Ch : ℝ}
+  (Q : YangMills.ChessThermal.ChessPairs G β n k P0 P1 P2 Ch),
+  0 ≤ β →
+    ∀ {ε : ℝ},
+      0 < ε →
+        Ch *
+              (YangMills.SliceDoubling.defect YM.timeAxis β ↑n *
+                Real.exp (YangMills.SliceDoubling.defect YM.timeAxis β ↑n)) <
+            ε ^ 2 →
+          ∀ᶠ (j : ℕ) in Filter.atTop, Q.toPairRep.thermal j ≤ ε
+YangMills.SpaceTick.axis_defect_double_le : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {N : ℕ},
+      0 < N →
+        YangMills.SliceDoubling.defect a β N ≤ 1 / 4 →
+          YangMills.SliceDoubling.defect a β (2 * N) ≤ 4 * YangMills.SliceDoubling.defect a β N ^ 2
+YangMills.BlockPeriod.periodDefect_le_of_block : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ} {c : ℕ → ℝ} {A ρ : ℝ},
+      4 ≤ A →
+        0 < ρ →
+          ρ < 1 →
+            YangMills.BlockRoute.Budget b c A →
+              ∀ {N₀ n₀ k : ℕ},
+                0 < N₀ →
+                  0 < n₀ →
+                    N₀ ≤ n₀ →
+                      ∀ {n : YM.Lattice.Side},
+                        ↑n = YangMills.BlockRoute.W b k * n₀ →
+                          YangMills.BlockRoute.BlockGrowth (YangMills.OpeningTraceWilson.wilsonD YM.timeAxis β) b c N₀
+                              n₀ k →
+                            YangMills.BlockRoute.BlockDefectSmall (YangMills.OpeningTraceWilson.wilsonD YM.timeAxis β) A
+                                ρ N₀ n₀ →
+                              YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ Real.exp (↑↑n * (Real.log ρ / ↑N₀))
+YangMills.ConfinedTrace.confinedAt_of_defect : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    ∀ {n : YM.Lattice.Side} {N : ℕ},
+      0 < N →
+        ∀ {δ η : ℝ},
+          YangMills.SliceDoubling.defect YM.timeAxis β N < δ →
+            δ * Real.exp δ ≤ η → η < 1 → YangMills.ConfinedTrace.SliceConfinedAt G β n N η
+YangMills.OpeningTraceWilson.wilson_defect_iterate : ∀ {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {c ρ : ℝ},
+      1 ≤ c →
+        0 ≤ ρ →
+          ρ < 1 →
+            ∀ {N₀ n₀ : ℕ},
+              0 < N₀ →
+                ∀ (hn₀ : 0 < n₀),
+                  YangMills.OpeningTraceWilson.WilsonDiagonalGrowth a β c N₀ n₀ →
+                    YangMills.OpeningTraceWilson.WilsonTimeDefectSmall a β c ρ N₀ n₀ →
+                      ∀ (k : ℕ), 4 * c * YangMills.SliceDoubling.defect a β (2 ^ k * N₀) ≤ ρ ^ 2 ^ k
+YangMills.BlockAndCurve.defect_pos_of_odd : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {β : ℝ},
+  0 ≤ β →
+    ∀ {N : ℕ},
+      0 < N → 0 < YangMills.BlockAndCurve.wilsonOdd G n β N → 0 < YangMills.SliceDoubling.defect YM.timeAxis β N
+YangMills.TripleRatio.sliceRatio_of_defect_decay : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {β : ℝ},
+  0 ≤ β →
+    ∀ {C κ r : ℝ},
+      0 ≤ κ →
+        κ < r →
+          r ≤ 1 →
+            (∀ (N : ℕ), 0 < N → YangMills.SliceDoubling.defect YM.timeAxis β N ≤ C * κ ^ (N - 1)) →
+              YangMills.TimeDefectRoute.SliceRatio G β n r
+YangMills.BlockPeriod.defect_le_of_ratio : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {β : ℝ},
+  0 ≤ β →
+    ∀ {r : ℝ},
+      0 ≤ r →
+        YangMills.TimeDefectRoute.SliceRatio G β n r →
+          ∀ {N N' : ℕ},
+            0 < N →
+              N ≤ N' →
+                YangMills.SliceDoubling.defect YM.timeAxis β N' ≤
+                  2 *
+                    (r ^ (N' - N) *
+                      (YangMills.SliceDoubling.defect YM.timeAxis β N *
+                        Real.exp (YangMills.SliceDoubling.defect YM.timeAxis β N)))
+YangMills.BlockAndCurve.wilsonLadder_eq_ladderOfDefect : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {β : ℝ},
+  0 ≤ β →
+    ∀ {N : ℕ},
+      0 < N →
+        0 < YangMills.BlockAndCurve.wilsonOdd G n β N →
+          YangMills.BlockAndCurve.wilsonLadder G n β N =
+            YangMills.CubicClock.ladderOfDefect (YangMills.SliceDoubling.defect YM.timeAxis β N)
+YangMills.CubicRoute.defect_own_period_le : ∀ {G : YM.Gauge} {β : ℝ} {L : (Fin 4 → ℕ) → ℝ},
+  YangMills.CubicRoute.CubicExtension G β L →
+    ∀ {n₀ k : ℕ} {n : YM.Lattice.Side},
+      ↑n = 2 ^ k * n₀ →
+        YangMills.CubicClock.CubicStart L n₀ →
+          YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ (1 / 4) ^ 5 * (1 / 16) ^ 2 ^ k
+YangMills.TripleJoin.defect_le_of_sliceGap : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {Ω : YM.Slice.Leaf G a n → ℝ},
+      Continuous Ω →
+        (∀ (X : YM.Slice.Leaf G a n), 0 < Ω X) →
+          ∀ {lam : ℝ},
+            0 < lam →
+              (∀ (X : YM.Slice.Leaf G a n), YangMills.SliceGaussLaw.transfer a β (fun Y => ↑(Ω Y)) X = ↑(lam * Ω X)) →
+                ∀ {κ : ℝ},
+                  0 ≤ κ →
+                    (∀ (g : YM.Slice.Leaf G a n → ℝ),
+                        Continuous g →
+                          ∫ (X : YM.Slice.Tile a n → G.El), g X * Ω X ∂YM.Slice.trans n G a = 0 →
+                            YangMills.SpectralTriple.formR G a β g ≤
+                              κ * lam * ∫ (X : YM.Slice.Tile a n → G.El), g X ^ 2 ∂YM.Slice.trans n G a) →
+                      ∀ {r : ℝ},
+                        κ < r →
+                          ∀ {N : ℕ},
+                            0 < N →
+                              YangMills.SliceDoubling.defect a β N ≤
+                                2 * Real.exp (YangMills.SliceDoubling.defect a β 1) * r ^ (N - 1)
+YangMills.CubicRoute.sliceRatio_of_defect : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    ∀ {n : YM.Lattice.Side} {M : ℕ},
+      0 < M →
+        ∀ {ε : ℝ},
+          0 < ε →
+            ε < 1 →
+              4 * YangMills.SliceDoubling.defect YM.timeAxis β M ≤ ε →
+                YangMills.TimeDefectRoute.SliceRatio G β n (Real.exp (Real.log ε / ↑M))
+### [YangMills.TomboulisYaffe.vortexDeficit, LE.le] (theorems): 4 hits
+YangMills.WilsonAreaLaw.wilson_le_vortexDeficit : ∀ {g : YangMills.GaugeGroup} {l : ℕ+} {L : ℕ},
+  ↑l = 2 * L →
+    ∀ (β : ℝ) {z : ↥g.image} {ω : ℂ},
+      YangMills.IsScalar z ω →
+        ∀ {q : ℕ} [inst : NeZero q],
+          1 < q →
+            ω = (YangMills.FluxSectors.chi q) 1 →
+              ∀ {i : YangMills.Axis} (hi : i ≠ YangMills.timeAxis) (y : YangMills.Site l) (p q' R T : ℕ),
+                2 ^ p * R = ↑l →
+                  2 ^ q' * T = ↑l →
+                    1 ≤ p + q' →
+                      ‖∫ (U : YangMills.Configuration g l),
+                            YangMills.WilsonDoubling.rect U y i YangMills.timeAxis R
+                              T ∂YangMills.wilsonLaw g l β (YangMills.WilsonDoubling.coreHaar g)‖ ≤
+                        ((↑g.core.repDim ^ 2) ^ (↑R * ↑T / (↑↑l * ↑↑l)) + 1) *
+                          YangMills.TomboulisYaffe.vortexDeficit YangMills.timeAxis β z ⟨i, hi⟩ 0 ^
+                            (↑R * ↑T / (↑↑l * ↑↑l))
+YangMills.FluxCost.vortexDeficit_le : ∀ {q : ℕ} [inst : NeZero q] (g : YangMills.GaugeGroup) (n : YM.Lattice.Side)
+  {β : ℝ},
+  0 ≤ β →
+    ∀ {z : g.core.El},
+      (∀ (h : g.core.El), z * h = h * z) →
+        z ^ q = 1 →
+          ∀ (i : YM.Slice.Flat YM.timeAxis) (s : YM.Lattice.Per n),
+            YangMills.TomboulisYaffe.vortexDeficit YM.timeAxis β z i s ≤
+              2 * YangMills.StiffnessDoor.doublingDefect g n β
+YangMills.TomboulisYaffe.vortexDeficit_mem : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {a : YM.Axis} {q : ℕ}
+  [inst : NeZero q] {β : ℝ},
+  0 ≤ β →
+    ∀ {z : G.El},
+      (∀ (h : G.El), z * h = h * z) →
+        z ^ q = 1 →
+          ∀ (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+            ↑n = 2 * m + 1 + 1 →
+              0 ≤ YangMills.TomboulisYaffe.vortexDeficit a β z i s ∧
+                YangMills.TomboulisYaffe.vortexDeficit a β z i s ≤ 1
+YangMills.VortexSquare.periodDeficit_cubic_double_le : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {q : ℕ} [inst : NeZero q]
+  {β : ℝ},
+  0 ≤ β →
+    ∀ {z : G.El},
+      (∀ (h : G.El), z * h = h * z) →
+        ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat YM.timeAxis) (s : YM.Lattice.Per n) {N : ℕ},
+          ↑n = N + 1 →
+            YangMills.VortexSquare.periodDeficit β hzq i s (2 * N + 1) ≤
+              YangMills.TomboulisYaffe.vortexDeficit YM.timeAxis β z i s ^ 2 *
+                Real.exp
+                  (2 * Real.log (YM.Wilson.partition G n β) -
+                    Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re)
+### [YangMills.FluxSplit.deficit, LE.le] (theorems): 4 hits
+YangMills.FluxSplit.noFlux_pos : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s) < 1 →
+            0 < YangMills.FluxSplit.noFlux a β hzq i s
+YangMills.FluxSplit.excited_wilson : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YM.Wilson.partition G n β - YangMills.FluxSplit.noFlux a β hzq i s =
+            YM.Wilson.partition G n β *
+              YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s)
+YangMills.FluxSplit.doublingDefect_split : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s₁ : YM.Lattice.Per n) (s₂ : YM.Lattice.Per (2 * n)) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s₁) < 1 →
+            YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β) (YangMills.FluxSplit.twisted a β z i s₂) < 1 →
+              Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 -
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β)
+                          (YangMills.FluxSplit.twisted a β z i s₂) /
+                        (1 -
+                          YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β)
+                            (YangMills.FluxSplit.twisted a β z i s₂)) /
+                      16 ≤
+                  Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G (2 * n) β) / 16 ∧
+                Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G (2 * n) β) / 16 ≤
+                  Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 +
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s₁) /
+                      (1 -
+                        YangMills.FluxSplit.deficit (YM.Wilson.partition G n β)
+                          (YangMills.FluxSplit.twisted a β z i s₁))
+YangMills.FluxSplit.doublingDefect_le_split : ∀ (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  (g : YangMills.GaugeGroup) {β : ℝ},
+  0 ≤ β →
+    ∀ {z : g.core.El},
+      (∀ (h : g.core.El), z * h = h * z) →
+        ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (n : YM.Lattice.Side) (s₁ : YM.Lattice.Per n)
+          (s₂ : YM.Lattice.Per (2 * n)) {m : ℕ},
+          ↑n = 2 * m + 1 + 1 →
+            YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β) (YangMills.FluxSplit.twisted a β z i s₁) < 1 →
+              YangMills.FluxSplit.deficit (YM.Wilson.partition g.core (2 * n) β)
+                    (YangMills.FluxSplit.twisted a β z i s₂) <
+                  1 →
+                YangMills.StiffnessDoor.doublingDefect g n β ≤
+                  Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 +
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                        (YangMills.FluxSplit.twisted a β z i s₁) /
+                      (1 -
+                        YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                          (YangMills.FluxSplit.twisted a β z i s₁))
+UNKNOWN YangMills.FluxCost.FamilyVortexStart
+### [YangMills.FamilyOwnStart] (all): 17 hits
+YangMills.ReferenceStiffness.ownStart_of_familyScale : (∀ (g : YangMills.GaugeGroup),
+    g.IsSimple →
+      ∀ (C : YM.Family g.core),
+        C.Makes →
+          ∀ (o : YM.Extraction.Order) (S : YM.Table C.book) (a : YM.Spec.Final C o S),
+            ∃ K L,
+              0 < L ∧
+                ∀ᶠ (x : ℕ × ℕ) in o.fuse,
+                  ∃ X,
+                    0 < X ∧
+                      C.S.a x.1 * X ≤ L ∧
+                        (X ≤ ↑↑(C.side x.1 x.2) →
+                          YangMills.StiffnessDoor.doublingDefect g (C.side x.1 x.2) (C.beta x.1 x.2) ≤
+                            K * Real.exp (-(↑↑(C.side x.1 x.2) / X)))) →
+  YangMills.FamilyOwnStart
+YangMills.ownTorusStart_of_ownStart : YangMills.FamilyOwnStart → YangMills.FamilyOwnTorusStart
+YangMills.DirectionalStart.ownStart_of_directional : YangMills.DirectionalStart.FamilyDirectionalStart →
+  YangMills.FamilyOwnStart
+YangMills.ownStart_iff_splitStartEvery : YangMills.FamilyOwnStart ↔ YangMills.FamilySplitStartEvery
+YangMills.jointExistenceWithGap_of_ownStart : YangMills.FamilyOwnStart → YangMills.JointExistenceWithGap
+YangMills.ownStart_of_ownTorusStart : YangMills.FamilyOwnTorusStart → YangMills.FamilyOwnStart
+YangMills.StiffnessIteration.ownStart_of_coupledByGroup : (∀ (g : YangMills.GaugeGroup),
+    g.IsSimple →
+      ∃ Xc K, YangMills.StiffnessIteration.CoupledMixingAt g Xc K ∧ YangMills.StiffnessIteration.CoupledLengthAt g Xc) →
+  YangMills.FamilyOwnStart
+YangMills.StiffnessDoor.ownStart_of_mixing : ∀ {X : ℝ → ℝ} {K : ℝ},
+  YangMills.StiffnessDoor.PinnedMixing X K → YangMills.StiffnessDoor.MixingLength X → YangMills.FamilyOwnStart
+YangMills.ownStart_iff_splitStart : YangMills.FamilyOwnStart ↔ YangMills.SplitDoor.FamilySplitStart
+YangMills.StiffnessIteration.ownStart_of_iterationByGroup : YangMills.StiffnessIteration.IterationByGroup →
+  YangMills.FamilyOwnStart
+YangMills.ReferenceStiffness.ownStart_of_reference : YangMills.ReferenceStiffness.ReferenceIterationByGroup →
+  YangMills.FamilyOwnStart
+YangMills.SplitDoor.ownStart_of_split : YangMills.SplitDoor.FamilySplitStart → YangMills.FamilyOwnStart
+YangMills.MixingExponent.ownStart_of_mixingByGroup : YangMills.MixingExponent.MixingByGroup → YangMills.FamilyOwnStart
+YangMills.familyPeriodRate_of_ownStart : YangMills.FamilyOwnStart → YangMills.FamilyPeriodRate
+YangMills.WilsonAreaLaw.wilson_at_start_of_ownStart : YangMills.FamilyOwnStart →
+  YangMills.WilsonAreaLaw.FamilyStartWilson
+YangMills.familyVortexStart_of_ownStart : YangMills.FamilyOwnStart → YangMills.FamilyVortexStart
+YangMills.ownStart_iff_ownTorusStart : YangMills.FamilyOwnStart ↔ YangMills.FamilyOwnTorusStart
+### names [block,
+ wind,
+ copies,
+ iterate,
+ chain,
+ recursion,
+ tupl,
+ triple,
+ bfold,
+ power_le,
+ pow_le] under [YangMills]: 767 hits
+[YangMills.BlockAndCurve.cos_sq_angle_of_tr_two,
+ YangMills.BlockAndCurve.cos_two_angle_of_diag,
+ YangMills.BlockAndCurve.cos_two_angle_of_tr_two,
+ YangMills.BlockAndCurve.defect_pos_of_odd,
+ YangMills.BlockAndCurve.diagFour,
+ YangMills.BlockAndCurve.diagFour_angle,
+ YangMills.BlockAndCurve.diagThree,
+ YangMills.BlockAndCurve.diagThree_magic,
+ YangMills.BlockAndCurve.diagTwo,
+ YangMills.BlockAndCurve.diagTwo_angle,
+ YangMills.BlockAndCurve.diag_norm,
+ YangMills.BlockAndCurve.diag_tr,
+ YangMills.BlockAndCurve.four_lt_wilsonLadder_iff,
+ YangMills.BlockAndCurve.ladderOf_mul_self,
+ YangMills.BlockAndCurve.ladderOf_of_tr_two,
+ YangMills.BlockAndCurve.ladderOf_sq_of_diag,
+ YangMills.BlockAndCurve.sin_sq_two_angle_of_diag,
+ YangMills.BlockAndCurve.tendsto_oddTr,
+ YangMills.BlockAndCurve.wilsonLadder,
+ YangMills.BlockAndCurve.wilsonLadder_eq_ladderOfDefect,
+ YangMills.BlockAndCurve.wilsonOdd,
+ YangMills.BlockAndCurve.wilsonOdd_double_le,
+ YangMills.BlockAndCurve.wilsonOdd_nonneg,
+ YangMills.BlockAndCurve.wilson_pole_double,
+ YangMills.BlockAndCurve.wilson_tick,
+ YangMills.BlockPeriod.defect_le_of_ratio,
+ YangMills.BlockPeriod.p_le_ratio,
+ YangMills.BlockPeriod.periodDefect_le_of_block,
+ YangMills.BlockPeriod.s_le_ratio_pow,
+ YangMills.BlockRoute.BlockConcentrates,
+ YangMills.BlockRoute.BlockConcentrates.casesOn,
+ YangMills.BlockRoute.BlockConcentrates.mk,
+ YangMills.BlockRoute.BlockConcentrates.nonneg,
+ YangMills.BlockRoute.BlockConcentrates.rec,
+ YangMills.BlockRoute.BlockConcentrates.recOn,
+ YangMills.BlockRoute.BlockConcentrates.wind,
+ YangMills.BlockRoute.BlockDefectSmall,
+ YangMills.BlockRoute.BlockDefectSmall.eq_1,
+ YangMills.BlockRoute.BlockGrowth,
+ YangMills.BlockRoute.Budget,
+ YangMills.BlockRoute.FamilyBlockDefect,
+ YangMills.BlockRoute.W,
+ YangMills.BlockRoute.W.eq_1,
+ YangMills.BlockRoute.W_pos,
+ YangMills.BlockRoute.W_succ,
+ YangMills.BlockRoute.W_zero,
+ YangMills.BlockRoute.blockConcentrates,
+ YangMills.BlockRoute.block_iterate,
+ YangMills.BlockRoute.block_two_le,
+ YangMills.BlockRoute.defect_wind_le,
+ YangMills.BlockRoute.familySliceGapInput_of_blockDefect,
+ YangMills.BlockRoute.p_le_two_s,
+ YangMills.BlockRoute.p_mul_le,
+ YangMills.BlockRoute.s_mul_le,
+ YangMills.BlockRoute.side_eq_blocks,
+ YangMills.BlockRoute.sliceRatio_of_block,
+ YangMills.BlockRoute.steps_eq_prod,
+ YangMills.BlockRoute.sum_pow_le_pow_sum,
+ YangMills.BoxWinding.Bb,
+ YangMills.BoxWinding.Bb.congr_simp,
+ YangMills.BoxWinding.Bb.eq_1,
+ YangMills.BoxWinding.Bb_empty,
+ YangMills.BoxWinding.Bb_insert_first,
+ YangMills.BoxWinding.Bb_insert_last,
+ YangMills.BoxWinding.Bb_nonneg,
+ YangMills.BoxWinding.Kd,
+ YangMills.BoxWinding.Kd_ge,
+ YangMills.BoxWinding.Nb,
+ YangMills.BoxWinding.Nb.congr_simp,
+ YangMills.BoxWinding.Nb.eq_1,
+ YangMills.BoxWinding.Nb_empty,
+ YangMills.BoxWinding.Nb_erase_le,
+ YangMills.BoxWinding.Nb_grow,
+ YangMills.BoxWinding.Nb_insert_first,
+ YangMills.BoxWinding.Nb_insert_last,
+ YangMills.BoxWinding.Nb_nonneg,
+ YangMills.BoxWinding.Nb_step,
+ YangMills.BoxWinding.W,
+ YangMills.BoxWinding.W.congr_simp,
+ YangMills.BoxWinding.W_le_delta,
+ YangMills.BoxWinding.WindPositivity,
+ YangMills.BoxWinding.WindPositivity.casesOn,
+ YangMills.BoxWinding.WindPositivity.mk,
+ YangMills.BoxWinding.WindPositivity.nonneg,
+ YangMills.BoxWinding.WindPositivity.pow,
+ YangMills.BoxWinding.WindPositivity.rec,
+ YangMills.BoxWinding.WindPositivity.recOn,
+ YangMills.BoxWinding.Z_mul_le_pow,
+ YangMills.BoxWinding.Z_mul_le_top,
+ YangMills.BoxWinding.box_wind,
+ YangMills.BoxWinding.deltab_eq,
+ YangMills.BoxWinding.deltab_eq_nd,
+ YangMills.BoxWinding.deltab_nonneg,
+ YangMills.BoxWinding.dfc_le_wind,
+ YangMills.BoxWinding.exchange,
+ YangMills.BoxWinding.exp_three_fifths_le_two,
+ YangMills.BoxWinding.four_kap_le,
+ YangMills.BoxWinding.kap,
+ YangMills.BoxWinding.kap_ge,
+ YangMills.BoxWinding.kap_pos,
+ YangMills.BoxWinding.kap_theta,
+ YangMills.BoxWinding.lineL_wind_nonneg,
+ YangMills.BoxWinding.lineL_wind_pow,
+ YangMills.BoxWinding.log_s_le_wb,
+ YangMills.BoxWinding.mulS,
+ YangMills.BoxWinding.mulS.congr_simp,
+ YangMills.BoxWinding.mulS.eq_1,
+ YangMills.BoxWinding.mulS_apply_of_not_mem,
+ YangMills.BoxWinding.mulS_empty,
+ YangMills.BoxWinding.mulS_insert,
+ YangMills.BoxWinding.mulS_insert',
+ YangMills.BoxWinding.mulS_univ,
+ YangMills.BoxWinding.mulS_update,
+ YangMills.BoxWinding.nd,
+ YangMills.BoxWinding.nd.congr_simp,
+ YangMills.BoxWinding.nd_eq,
+ YangMills.BoxWinding.nd_nonneg,
+ YangMills.BoxWinding.nd_wind,
+ YangMills.BoxWinding.nd_wind_iterate,
+ YangMills.BoxWinding.nd_wind_mono,
+ YangMills.BoxWinding.nd_wind_sharp,
+ YangMills.BoxWinding.tendsto_wb,
+ YangMills.BoxWinding.theta,
+ YangMills.BoxWinding.theta_le,
+ YangMills.BoxWinding.theta_pos,
+ YangMills.BoxWinding.three_sq_le,
+ YangMills.BoxWinding.u,
+ YangMills.BoxWinding.u.congr_simp,
+ YangMills.BoxWinding.u_le_Nb,
+ YangMills.BoxWinding.u_le_nd,
+ YangMills.BoxWinding.u_nonneg,
+ YangMills.BoxWinding.wb,
+ YangMills.BoxWinding.wb_mul_le,
+ YangMills.BoxWinding.wb_nonneg,
+ YangMills.BoxWinding.wb_pow,
+ YangMills.BoxWinding.wind,
+ YangMills.BoxWinding.wind_nonneg,
+ YangMills.BoxWinding.wind_pow,
+ YangMills.BoxWinding.Δb,
+ YangMills.BoxWinding.Δb.congr_simp,
+ YangMills.BoxWinding.Δb.eq_1,
+ YangMills.ChessRoute.seen_window_gen,
+ YangMills.ClassBlockInput,
+ YangMills.ClassBlockInput167,
+ YangMills.ClassBlockInput23,
+ YangMills.ClassBlockInputHeat,
+ YangMills.ClassBlockInputOnLine,
+ YangMills.ClassClock.ClassBlockModel,
+ YangMills.ClassClock.ClassBlockModel.B,
+ YangMills.ClassClock.ClassBlockModel.J,
+ YangMills.ClassClock.ClassBlockModel.c,
+ YangMills.ClassClock.ClassBlockModel.casesOn,
+ YangMills.ClassClock.ClassBlockModel.clock,
+ YangMills.ClassClock.ClassBlockModel.cond,
+ YangMills.ClassClock.ClassBlockModel.ctorIdx,
+ YangMills.ClassClock.ClassBlockModel.c₀,
+ YangMills.ClassClock.ClassBlockModel.hB,
+ YangMills.ClassClock.ClassBlockModel.hc,
+ YangMills.ClassClock.ClassBlockModel.hβ,
+ YangMills.ClassClock.ClassBlockModel.mk,
+ YangMills.ClassClock.ClassBlockModel.mk.inj,
+ YangMills.ClassClock.ClassBlockModel.mk.injEq,
+ YangMills.ClassClock.ClassBlockModel.mk.noConfusion,
+ YangMills.ClassClock.ClassBlockModel.mk.sizeOf_spec,
+ YangMills.ClassClock.ClassBlockModel.noConfusion,
+ YangMills.ClassClock.ClassBlockModel.noConfusionType,
+ YangMills.ClassClock.ClassBlockModel.proj,
+ YangMills.ClassClock.ClassBlockModel.rec,
+ YangMills.ClassClock.ClassBlockModel.recOn,
+ YangMills.ClassClock.ClassBlockModel.term_le,
+ YangMills.ClassClock.ClassBlockModel.β,
+ YangMills.ClassClock.abs_pair_iterate_le,
+ YangMills.ClassClock.conditionalDecay_of_classBlock,
+ YangMills.ClassClock.continuous_iterate,
+ YangMills.ClassClock.pair_iterate_sq_le,
+ YangMills.ClassClock.projectedDecay_of_classBlock,
+ YangMills.ClassClock.rate_pow_le_exp,
+ YangMills.ClassClock.sqNorm_iterate_le,
+ YangMills.ClassClock.wmean_iterate,
+ YangMills.CoarseLoopPairs.blocked,
+ YangMills.CoarseLoopPairs.blocked.eq_1,
+ YangMills.CoarseLoopPairs.blocked_card,
+ YangMills.CoarseLoopPairs.not_blocked_card,
+ YangMills.ConstructedBlockContraction,
+ YangMills.CubicClock.ratio_pow_le_exp,
+ YangMills.CubicClock.ratio_pow_le_pole,
+ YangMills.CubicClock.ratio_pow_le_s,
+ YangMills.CubicClock.tick_iterate,
+ YangMills.CubicRoute.inv_sixteen_pow_le,
+ YangMills.DirectionalStart.chain_ge,
+ YangMills.DirectionalStart.delta_chain,
+ YangMills.DirectionalStart.delta_le_of_chain,
+ YangMills.E8Block.Ico,
+ YangMills.E8Block.Ico.A,
+ YangMills.E8Block.Ico.A.eq_1,
+ YangMills.E8Block.Ico.A_down,
+ YangMills.E8Block.Ico.A_mul,
+ YangMills.E8Block.Ico.A_sq_le,
+ YangMills.E8Block.Ico.A_up,
+ YangMills.E8Block.Ico.A_up_mul_A_down,
+ YangMills.E8Block.Ico.B,
+ YangMills.E8Block.Ico.B.eq_1,
+ YangMills.E8Block.Ico.B_down,
+ YangMills.E8Block.Ico.B_mul,
+ YangMills.E8Block.Ico.B_up,
+ YangMills.E8Block.Ico.N,
+ YangMills.E8Block.Ico.N.eq_1,
+ YangMills.E8Block.Ico.N_down,
+ YangMills.E8Block.Ico.N_eq_par_mul_perp,
+ YangMills.E8Block.Ico.N_eq_sq,
+ YangMills.E8Block.Ico.N_mul,
+ YangMills.E8Block.Ico.N_nonneg,
+ YangMills.E8Block.Ico.N_up,
+ YangMills.E8Block.Ico.a0,
+ YangMills.E8Block.Ico.a1,
+ YangMills.E8Block.Ico.a2,
+ YangMills.E8Block.Ico.a3,
+ YangMills.E8Block.Ico.b0,
+ YangMills.E8Block.Ico.b1,
+ YangMills.E8Block.Ico.b2,
+ YangMills.E8Block.Ico.b3,
+ YangMills.E8Block.Ico.casesOn,
+ YangMills.E8Block.Ico.conj,
+ YangMills.E8Block.Ico.conj.eq_1,
+ YangMills.E8Block.Ico.conj_mul_mul,
+ YangMills.E8Block.Ico.ctorIdx,
+ YangMills.E8Block.Ico.down,
+ YangMills.E8Block.Ico.down.eq_1,
+ YangMills.E8Block.Ico.down_up,
+ YangMills.E8Block.Ico.ext,
+ YangMills.E8Block.Ico.ext.match_1,
+ YangMills.E8Block.Ico.ext_iff,
+ YangMills.E8Block.Ico.gsmul,
+ YangMills.E8Block.Ico.gsmul.eq_1,
+ YangMills.E8Block.Ico.mk,
+ YangMills.E8Block.Ico.mk.inj,
+ YangMills.E8Block.Ico.mk.injEq,
+ YangMills.E8Block.Ico.mk.noConfusion,
+ YangMills.E8Block.Ico.mk.sizeOf_spec,
+ YangMills.E8Block.Ico.mul,
+ YangMills.E8Block.Ico.mul.eq_1,
+ YangMills.E8Block.Ico.mul_phi,
+ YangMills.E8Block.Ico.noConfusion,
+ YangMills.E8Block.Ico.noConfusionType,
+ YangMills.E8Block.Ico.par,
+ YangMills.E8Block.Ico.par.eq_1,
+ YangMills.E8Block.Ico.par_eq_sum_sq,
+ YangMills.E8Block.Ico.par_nonneg,
+ YangMills.E8Block.Ico.par_up,
+ YangMills.E8Block.Ico.perp,
+ YangMills.E8Block.Ico.perp.eq_1,
+ YangMills.E8Block.Ico.perp_eq_sum_sq,
+ YangMills.E8Block.Ico.perp_nonneg,
+ YangMills.E8Block.Ico.perp_up,
+ YangMills.E8Block.Ico.phi,
+ YangMills.E8Block.Ico.phi.eq_1,
+ YangMills.E8Block.Ico.rec,
+ YangMills.E8Block.Ico.recOn,
+ YangMills.E8Block.Ico.three_term,
+ YangMills.E8Block.Ico.up,
+ YangMills.E8Block.Ico.up.eq_1,
+ YangMills.E8Block.Ico.up_down,
+ YangMills.E8Block.Oct,
+ YangMills.E8Block.Oct.casesOn,
+ YangMills.E8Block.Oct.conj,
+ YangMills.E8Block.Oct.conj.eq_1,
+ YangMills.E8Block.Oct.conj_mul_mul,
+ YangMills.E8Block.Oct.ctorIdx,
+ YangMills.E8Block.Oct.ext,
+ YangMills.E8Block.Oct.ext.match_1,
+ YangMills.E8Block.Oct.ext_iff,
+ YangMills.E8Block.Oct.mk,
+ YangMills.E8Block.Oct.mk.inj,
+ YangMills.E8Block.Oct.mk.injEq,
+ YangMills.E8Block.Oct.mk.noConfusion,
+ YangMills.E8Block.Oct.mk.sizeOf_spec,
+ YangMills.E8Block.Oct.mul,
+ YangMills.E8Block.Oct.mul.eq_1,
+ YangMills.E8Block.Oct.mul_conj_mul,
+ YangMills.E8Block.Oct.noConfusion,
+ YangMills.E8Block.Oct.noConfusionType,
+ YangMills.E8Block.Oct.normSq,
+ YangMills.E8Block.Oct.normSq.eq_1,
+ YangMills.E8Block.Oct.normSq_conj,
+ YangMills.E8Block.Oct.normSq_mul,
+ YangMills.E8Block.Oct.normSq_smul,
+ YangMills.E8Block.Oct.rec,
+ YangMills.E8Block.Oct.recOn,
+ YangMills.E8Block.Oct.smul,
+ YangMills.E8Block.Oct.smul.eq_1,
+ YangMills.E8Block.Oct.x0,
+ YangMills.E8Block.Oct.x1,
+ YangMills.E8Block.Oct.x2,
+ YangMills.E8Block.Oct.x3,
+ YangMills.E8Block.Oct.x4,
+ YangMills.E8Block.Oct.x5,
+ YangMills.E8Block.Oct.x6,
+ YangMills.E8Block.Oct.x7,
+ YangMills.E8Block.gA,
+ YangMills.E8Block.gA.eq_1,
+ YangMills.E8Block.gB,
+ YangMills.E8Block.gB.eq_1,
+ YangMills.E8Block.normSq_ofQ4,
+ YangMills.E8Block.ofQ4,
+ YangMills.E8Block.ofQ4.eq_1,
+ YangMills.E8Block.ofQ4_mul,
+ YangMills.FactorChange.dens_pow_le,
+ YangMills.FamilyBlockStart,
+ YangMills.FamilyContraction.fourObs_blocks,
+ YangMills.FieldFamily.block,
+ YangMills.FieldFamily.block_meas,
+ YangMills.FieldFamily.classMean_iterate,
+ YangMills.FieldFamily.iterate_bound,
+ YangMills.FieldFamily.iterate_measurable,
+ YangMills.FirstEigenvalue.heat_gap_window,
+ YangMills.FluxCost.sum_tuple_sum,
+ YangMills.FluxSectors.twBare_chain,
+ YangMills.FluxSectors.twEnergy_chain,
+ YangMills.FourthWard.Triple,
+ YangMills.FourthWard.Triple.casesOn,
+ YangMills.FourthWard.Triple.left,
+ YangMills.FourthWard.Triple.mk,
+ YangMills.FourthWard.Triple.rec,
+ YangMills.FourthWard.Triple.recOn,
+ YangMills.FourthWard.Triple.right,
+ YangMills.FourthWard.su2_triple,
+ YangMills.GapCertificate.constructedBlockContraction_iff_polePaid,
+ YangMills.GoldenTree.length_shift_iterate,
+ YangMills.HalfBlock.Config,
+ YangMills.HalfBlock.DivAll,
+ YangMills.HalfBlock.LinkField,
+ YangMills.HalfBlock.Periodic,
+ YangMills.HalfBlock.PrivCert,
+ YangMills.HalfBlock.PrivateLinks,
+ YangMills.HalfBlock.PrivateLinks.casesOn,
+ YangMills.HalfBlock.PrivateLinks.ctorIdx,
+ YangMills.HalfBlock.PrivateLinks.mk,
+ YangMills.HalfBlock.PrivateLinks.mk.inj,
+ YangMills.HalfBlock.PrivateLinks.mk.injEq,
+ YangMills.HalfBlock.PrivateLinks.mk.noConfusion,
+ YangMills.HalfBlock.PrivateLinks.mk.sizeOf_spec,
+ YangMills.HalfBlock.PrivateLinks.noConfusion,
+ YangMills.HalfBlock.PrivateLinks.noConfusionType,
+ YangMills.HalfBlock.PrivateLinks.once,
+ YangMills.HalfBlock.PrivateLinks.only,
+ YangMills.HalfBlock.PrivateLinks.priv,
+ YangMills.HalfBlock.PrivateLinks.rec,
+ YangMills.HalfBlock.PrivateLinks.recOn,
+ YangMills.HalfBlock.Q4,
+ YangMills.HalfBlock.Step,
+ YangMills.HalfBlock.Transporter,
+ YangMills.HalfBlock.Transporter.block,
+ YangMills.HalfBlock.Transporter.class_invariant,
+ YangMills.HalfBlock.Transporter.halfStep,
+ YangMills.HalfBlock.Transporter.inv,
+ YangMills.HalfBlock.Transporter.link,
+ YangMills.HalfBlock.Transporter.loop,
+ YangMills.HalfBlock.Transporter.mul,
+ YangMills.HalfBlock.Transporter.of_eq,
+ YangMills.HalfBlock.Transporter.one,
+ YangMills.HalfBlock.axisPath,
+ YangMills.HalfBlock.axisPath.eq_1,
+ YangMills.HalfBlock.cert3,
+ YangMills.HalfBlock.coarseGauge,
+ YangMills.HalfBlock.coarsePath,
+ YangMills.HalfBlock.coarsePath_mul,
+ YangMills.HalfBlock.coarsePeriod_mul,
+ YangMills.HalfBlock.coarsePeriod_not_cubic,
+ YangMills.HalfBlock.conj,
+ YangMills.HalfBlock.conj.eq_1,
+ YangMills.HalfBlock.conj_mul_mul,
+ YangMills.HalfBlock.conj_mul_mul',
+ YangMills.HalfBlock.coord_bound,
+ YangMills.HalfBlock.count_five,
+ YangMills.HalfBlock.count_seven,
+ YangMills.HalfBlock.count_three,
+ YangMills.HalfBlock.cubic,
+ YangMills.HalfBlock.cubic.eq_1,
+ YangMills.HalfBlock.cur,
+ YangMills.HalfBlock.cur.eq_1,
+ YangMills.HalfBlock.d3,
+ YangMills.HalfBlock.divAll_of_mul,
+ YangMills.HalfBlock.e,
+ YangMills.HalfBlock.e.eq_1,
+ YangMills.HalfBlock.e.eq_2,
+ YangMills.HalfBlock.e.eq_3,
+ YangMills.HalfBlock.e.eq_4,
+ YangMills.HalfBlock.e.match_1,
+ YangMills.HalfBlock.gauge,
+ YangMills.HalfBlock.halfBlock,
+ YangMills.HalfBlock.halfBlock.eq_1,
+ YangMills.HalfBlock.halfBlock_eq_halfStep,
+ YangMills.HalfBlock.halfBlock_gauge,
+ YangMills.HalfBlock.halfBlock_transporter,
+ YangMills.HalfBlock.halfBlock_α₃_indicator,
+ YangMills.HalfBlock.halfStep,
+ YangMills.HalfBlock.halfStep.eq_1,
+ YangMills.HalfBlock.halfStepDensity,
+ YangMills.HalfBlock.halfStepDensity_gauge,
+ YangMills.HalfBlock.halfStepDensity_nonneg,
+ YangMills.HalfBlock.halfStepDensity_total,
+ YangMills.HalfBlock.halfStepF,
+ YangMills.HalfBlock.halfStep_gauge,
+ YangMills.HalfBlock.halfStep_periodic,
+ YangMills.HalfBlock.halfStep_transporter,
+ YangMills.HalfBlock.instDecidableDivAll,
+ YangMills.HalfBlock.instDecidablePrivCert,
+ YangMills.HalfBlock.integral_noise,
+ YangMills.HalfBlock.lin,
+ YangMills.HalfBlock.lin.eq_1,
+ YangMills.HalfBlock.lin_add,
+ YangMills.HalfBlock.lin_e,
+ YangMills.HalfBlock.lin_mul,
+ YangMills.HalfBlock.map_eq_pi_of_private,
+ YangMills.HalfBlock.map_halfStepF,
+ YangMills.HalfBlock.map_halfStep_three,
+ YangMills.HalfBlock.measurable_cur,
+ YangMills.HalfBlock.measurable_halfStep,
+ YangMills.HalfBlock.measurable_halfStepDensity,
+ YangMills.HalfBlock.measurable_halfStepF,
+ YangMills.HalfBlock.measurable_link,
+ YangMills.HalfBlock.measurable_noise,
+ YangMills.HalfBlock.measurable_stepVar,
+ YangMills.HalfBlock.measurable_transport,
+ YangMills.HalfBlock.measurePreserving_twist,
+ YangMills.HalfBlock.mul,
+ YangMills.HalfBlock.mul.eq_1,
+ YangMills.HalfBlock.mul_add',
+ YangMills.HalfBlock.mul_conj_mul,
+ YangMills.HalfBlock.mul_scale,
+ YangMills.HalfBlock.mul_sub',
+ YangMills.HalfBlock.mul_α₃_ne,
+ YangMills.HalfBlock.noise,
+ YangMills.HalfBlock.noiseZ,
+ YangMills.HalfBlock.noiseZ.eq_1,
+ YangMills.HalfBlock.noise_conj,
+ YangMills.HalfBlock.noise_nonneg,
+ YangMills.HalfBlock.normSq,
+ YangMills.HalfBlock.normSq.eq_1,
+ YangMills.HalfBlock.normSq_mul,
+ YangMills.HalfBlock.normSq_reps3,
+ YangMills.HalfBlock.normSq_α₃,
+ YangMills.HalfBlock.ofNorm,
+ YangMills.HalfBlock.pathEnd,
+ YangMills.HalfBlock.pathEnd.eq_1,
+ YangMills.HalfBlock.pathEnd.eq_2,
+ YangMills.HalfBlock.pathEnd.eq_def,
+ YangMills.HalfBlock.pathEnd.match_1,
+ YangMills.HalfBlock.pathEnd_append,
+ YangMills.HalfBlock.pathEnd_axisPath,
+ YangMills.HalfBlock.pathEnd_replicate_false,
+ YangMills.HalfBlock.pathEnd_replicate_true,
+ YangMills.HalfBlock.pathEnd_stair,
+ YangMills.HalfBlock.pathLinks,
+ YangMills.HalfBlock.pathLinks.eq_1,
+ YangMills.HalfBlock.pathLinks.eq_2,
+ YangMills.HalfBlock.pathLinks.eq_def,
+ YangMills.HalfBlock.pathLinks.match_1,
+ YangMills.HalfBlock.pathLinks_add,
+ YangMills.HalfBlock.pathLinks_append,
+ YangMills.HalfBlock.pathLinks_α₃,
+ YangMills.HalfBlock.prediction,
+ YangMills.HalfBlock.privateLinks_of_cert,
+ YangMills.HalfBlock.range2,
+ YangMills.HalfBlock.range2.eq_1,
+ YangMills.HalfBlock.reps3,
+ YangMills.HalfBlock.scale,
+ YangMills.HalfBlock.scale.eq_1,
+ YangMills.HalfBlock.scale_add_e,
+ YangMills.HalfBlock.scale_cancel,
+ YangMills.HalfBlock.scale_scale,
+ YangMills.HalfBlock.spike,
+ YangMills.HalfBlock.spike.eq_1,
+ YangMills.HalfBlock.split_of_count_eq_one,
+ YangMills.HalfBlock.split_of_count_eq_one.match_1_1,
+ YangMills.HalfBlock.stair,
+ YangMills.HalfBlock.stair.eq_1,
+ YangMills.HalfBlock.stepEnd,
+ YangMills.HalfBlock.stepEnd.eq_1,
+ YangMills.HalfBlock.stepEnd_add,
+ YangMills.HalfBlock.stepLink,
+ YangMills.HalfBlock.stepLink.eq_1,
+ YangMills.HalfBlock.stepLink_add,
+ YangMills.HalfBlock.stepVar,
+ YangMills.HalfBlock.stepVar.eq_1,
+ YangMills.HalfBlock.stepVar_eq_link,
+ YangMills.HalfBlock.stepVar_transporter,
+ YangMills.HalfBlock.straight,
+ YangMills.HalfBlock.straight.eq_1,
+ YangMills.HalfBlock.straight_not_determined,
+ YangMills.HalfBlock.straight_not_determined_two,
+ YangMills.HalfBlock.straight_one,
+ YangMills.HalfBlock.straight_spike,
+ YangMills.HalfBlock.straight_transporter,
+ YangMills.HalfBlock.transport,
+ YangMills.HalfBlock.transport.eq_1,
+ YangMills.HalfBlock.transport.eq_2,
+ YangMills.HalfBlock.transport.eq_def,
+ YangMills.HalfBlock.transport_append,
+ YangMills.HalfBlock.transport_congr,
+ YangMills.HalfBlock.transport_periodic,
+ YangMills.HalfBlock.transport_transporter,
+ YangMills.HalfBlock.twist,
+ YangMills.HalfBlock.twist.eq_1,
+ YangMills.HalfBlock.two_halfBlocks,
+ YangMills.HalfBlock.two_halfBlocks_loop,
+ YangMills.HalfBlock.two_halfSteps,
+ YangMills.HalfBlock.α₃,
+ YangMills.HalfBlock.α₃.eq_1,
+ YangMills.HalfBlock.ν3,
+ YangMills.HalfStepFamily.sqLoss_iterate_le,
+ YangMills.HolonomyTrace.Letters.sum_pow_le,
+ YangMills.HolonomyTrace.Letters.z_winding_le,
+ YangMills.HolonomyTrace.le_of_pow_le,
+ YangMills.HolonomyTrace.ratio_pow_le_of_dominated,
+ YangMills.KanazawaEndgame.deficit_chain_half,
+ YangMills.KanazawaEndgame.re_deficit_wind_le,
+ YangMills.KanazawaEndgame.wind,
+ YangMills.KanazawaEndgame.wind_fixed_L,
+ YangMills.KerrOrbits.triple_ge,
+ YangMills.KerrOrbits.triple_le,
+ YangMills.KerrOrbits.triple_param,
+ YangMills.KerrOrbits.triple_ratio,
+ YangMills.LadderBridge.rot_tripled,
+ YangMills.LadderBridge.tripled_eq,
+ YangMills.LatticeBlockContraction,
+ YangMills.Level167.level167_two_flipOdd_iterate,
+ YangMills.MixedObservable.alt_tuples,
+ YangMills.MixedObservable.bell_tuples,
+ YangMills.OpeningGrowth.square_iterate,
+ YangMills.OpeningTrace.diag_iterate,
+ YangMills.OpeningTraceWilson.wilson_defect_iterate,
+ YangMills.PlaquetteAngle.block_gap,
+ YangMills.PlaquetteAngle.block_gap_of_le_one,
+ YangMills.PlaquetteAngle.block_sub_curve,
+ YangMills.PlaquetteAngle.block_sub_curve_eq_cusp_add,
+ YangMills.PlaquetteAngle.normSq_pow_le_latticeArea,
+ YangMills.PlaquetteAngle.tension_block_gap,
+ YangMills.PlaquetteDecay.kinStep_iterate_one,
+ YangMills.PlaquetteDecay.kinStep_iterate_plaq,
+ YangMills.ReferenceStiffness.IteratesFrom,
+ YangMills.ReferenceStiffness.iteratesFrom_of_iteration,
+ YangMills.RicciFlow.block_log_nonneg,
+ YangMills.SlabPairs.seen_window,
+ YangMills.SpatialCluster.hasDerivAt_tilt_haar_block,
+ YangMills.SpatialCluster.hasDerivAt_tilt_haar_block_word,
+ YangMills.SpatialCluster.hasDerivAt_tilt_haar_block_word_zero,
+ YangMills.SpatialCluster.ignores_block,
+ YangMills.SpectralTriple.cond,
+ YangMills.SpectralTriple.d,
+ YangMills.SpectralTriple.d_add_const,
+ YangMills.SpectralTriple.d_mul,
+ YangMills.SpectralTriple.energy,
+ YangMills.SpectralTriple.energy_add_const,
+ YangMills.SpectralTriple.energy_eq,
+ YangMills.SpectralTriple.energy_nonneg,
+ YangMills.SpectralTriple.form,
+ YangMills.SpectralTriple.form.eq_1,
+ YangMills.SpectralTriple.formR,
+ YangMills.SpectralTriple.formR_eq_re,
+ YangMills.SpectralTriple.gap_iff_poincare,
+ YangMills.SpectralTriple.poincare_variance,
+ YangMills.SpectralTriple.sliceEnergy,
+ YangMills.SpectralTriple.sliceEnergy_eq,
+ YangMills.SpectralTriple.sliceEnergy_nonneg,
+ YangMills.SpectralTriple.slice_gap_iff_poincare,
+ YangMills.StiffnessDoor.exp_chain,
+ YangMills.SurfaceGravity.shift_iterate,
+ YangMills.SurfaceGravity.triple_ratio_velocity,
+ YangMills.TorusFactor.block_chain,
+ YangMills.TorusFactor.torus_block_defect,
+ YangMills.TorusFactor.wilson_block_defect,
+ YangMills.TorusFactor.wilson_block_ratio,
+ YangMills.TorusLattice.xchain,
+ YangMills.TorusLattice.xchain.eq_1,
+ YangMills.TorusLattice.xchain_cont,
+ YangMills.TorusLattice.xchain_space,
+ YangMills.TorusLattice.xchain_time,
+ YangMills.TorusLattice.xchain_volume,
+ YangMills.TorusTwist.pow_four_chain,
+ YangMills.TorusTwist.pow_four_chain.match_1_1,
+ YangMills.TorusTwist.xtwBare_chain,
+ YangMills.TorusTwist.xtwEnergy_chain,
+ YangMills.TorusTwist.xvortexDeficit_chain,
+ YangMills.TorusWinding.WilsonWindStart,
+ YangMills.TorusWinding.gL_wind_nonneg,
+ YangMills.TorusWinding.gL_wind_pow,
+ YangMills.TorusWinding.nd_cube,
+ YangMills.TorusWinding.not_pos_update_mul,
+ YangMills.TorusWinding.torusL_cube,
+ YangMills.TorusWinding.torus_windPositivity,
+ YangMills.TorusWinding.wilson_wind_clock,
+ YangMills.TorusWinding.wilson_wind_ratio,
+ YangMills.TorusWinding.windStart_iff,
+ YangMills.TraceConcentration.Spectrum.ratio_pow_le,
+ YangMills.TraceConcentration.Spectrum.top_pow_le_Z,
+ YangMills.TraceCountable.CSpectrum.ratio_pow_le,
+ YangMills.TraceCountable.CSpectrum.top_pow_le_Z,
+ YangMills.TraceDoubling.delta_iterate,
+ YangMills.TraceDoublingFour.delta_iterate,
+ YangMills.TraceDoublingFour.delta_iterate_four,
+ YangMills.TripleJoin.FamilySlicePoincare,
+ YangMills.TripleJoin.SlicePoincare,
+ YangMills.TripleJoin.abs_integral_le,
+ YangMills.TripleJoin.bounded,
+ YangMills.TripleJoin.cubic_le,
+ YangMills.TripleJoin.defect_le_of_sliceGap,
+ YangMills.TripleJoin.eigenvalue_le_of_cubic,
+ YangMills.TripleJoin.eventually_fine,
+ YangMills.TripleJoin.eventually_ratio,
+ YangMills.TripleJoin.familySliceGapInput_of_slicePoincare,
+ YangMills.TripleJoin.modulus,
+ YangMills.TripleJoin.mv,
+ YangMills.TripleJoin.mv.eq_1,
+ YangMills.TripleJoin.ofLp_apply_im,
+ YangMills.TripleJoin.ofLp_apply_re,
+ YangMills.TripleJoin.quad_err,
+ YangMills.TripleJoin.quad_err2,
+ YangMills.TripleJoin.quad_sum,
+ YangMills.TripleJoin.re_cubic_le_of_real,
+ YangMills.TripleJoin.shrink_dist,
+ YangMills.TripleJoin.skernel,
+ YangMills.TripleJoin.skernel.eq_1,
+ YangMills.TripleJoin.slicePoincare_finite_volume,
+ YangMills.TripleJoin.sliceRatio_of_finite_volume_poincare,
+ YangMills.TripleJoin.sliceRatio_of_slicePoincare,
+ YangMills.TripleJoin.sum_mass,
+ YangMills.TripleJoin.top_ge,
+ YangMills.TripleRatio.FamilyQuadPoincare,
+ YangMills.TripleRatio.QuadPoincare,
+ YangMills.TripleRatio.ShrinkPoincare,
+ YangMills.TripleRatio.SliceQuadPoincare,
+ YangMills.TripleRatio.cross_left,
+ YangMills.TripleRatio.cross_right,
+ YangMills.TripleRatio.defect_le_of_quadPoincare,
+ YangMills.TripleRatio.eigen_row,
+ YangMills.TripleRatio.eigenvalue_le_of_poincare,
+ YangMills.TripleRatio.familySliceGapInput_of_quadPoincare,
+ YangMills.TripleRatio.formR_sub,
+ YangMills.TripleRatio.form_le_of_poincare,
+ YangMills.TripleRatio.integral_sq_sub,
+ YangMills.TripleRatio.norm_sq_split,
+ YangMills.TripleRatio.quadKernel,
+ YangMills.TripleRatio.quadKernel.eq_1,
+ YangMills.TripleRatio.quadKernel_symm,
+ YangMills.TripleRatio.re_form_le_of_real,
+ YangMills.TripleRatio.re_form_split,
+ YangMills.TripleRatio.sample_eq,
+ YangMills.TripleRatio.sliceRatio_finite_volume,
+ YangMills.TripleRatio.sliceRatio_of_defect_decay,
+ YangMills.TripleRatio.sliceRatio_of_quadPoincare,
+ YangMills.TripleRatio.slice_poincare,
+ YangMills.VortexChain.act_perm_apply,
+ YangMills.VortexChain.act_perm_single,
+ YangMills.VortexChain.conj_electricObs,
+ YangMills.VortexChain.electricObs_pull_sheet,
+ YangMills.VortexChain.electricObs_shiftConfig,
+ YangMills.VortexChain.instIsMulLeftInvariantSubtypeMatrixFinHAddNatNOfNatComplexMemSubmonoidUnitaryRepresentationSubgroupImageCoreHaar,
+ YangMills.VortexChain.plaquette_flip,
+ YangMills.VortexChain.plaquette_pull,
+ YangMills.VortexChain.pull_perm_apply,
+ YangMills.VortexChain.rect_pull,
+ YangMills.VortexChain.shiftTwist,
+ YangMills.VortexChain.shiftTwist.eq_1,
+ YangMills.VortexChain.shiftTwist_sheet,
+ YangMills.VortexChain.shiftTwist_sheet.match_1_1,
+ YangMills.VortexChain.shiftTwist_smul,
+ YangMills.VortexChain.twistCost_pull_sheet,
+ YangMills.VortexChain.twistCost_shiftConfig,
+ YangMills.VortexChain.vortexLoop,
+ YangMills.VortexChain.vortexLoop.congr_simp,
+ YangMills.VortexChain.vortexLoop_nonneg,
+ YangMills.VortexChain.vortexLoop_symm,
+ YangMills.VortexChain.vortexObs_pull_sheet,
+ YangMills.VortexChain.vortexObs_shiftConfig,
+ YangMills.VortexChain.vortex_chessboard,
+ YangMills.VortexChain.vortex_chessboard_rpow,
+ YangMills.VortexChain.vortex_space_iter,
+ YangMills.VortexChain.vortex_space_step,
+ YangMills.VortexChain.vortex_time_iter,
+ YangMills.VortexChain.vortex_time_iter.match_1_1,
+ YangMills.VortexChain.vortex_time_step,
+ YangMills.VortexChain.wilsonLoop_square_flip,
+ YangMills.Walk.sqLoss_iterate_le,
+ YangMills.Walk.var_iterate_le,
+ YangMills.WilsonDoubling.travel_winding_back,
+ YangMills.WilsonDoubling.two_pow_le,
+ YangMills.WindingCopies.composite_fold,
+ YangMills.WindingCopies.copies_sub_winding,
+ YangMills.WindingCopies.copies_trace,
+ YangMills.WindingCopies.flip_four,
+ YangMills.WindingCopies.flip_three,
+ YangMills.WindingCopies.flip_two,
+ YangMills.WindingCopies.prime_no_fold,
+ YangMills.WindingCopies.turn,
+ YangMills.WindingCopies.turn.eq_1,
+ YangMills.WindingCopies.turn_fixed_mul,
+ YangMills.WindingCopies.turn_one_fixed_iff,
+ YangMills.WindingCopies.weight,
+ YangMills.WindingCopies.weight.congr_simp,
+ YangMills.WindingCopies.weight_nonneg,
+ YangMills.WindingCopies.weight_turn,
+ YangMills.WindingCopies.winding_le_copies,
+ YangMills.WindingCopies.winding_trace,
+ YangMills.WordHalfStep.block,
+ YangMills.WordHalfStep.block_word_sq_le,
+ YangMills.WordHalfStep.halfStepF_eq_block,
+ YangMills.WordHalfStep.hol_block,
+ YangMills.WordHalfStep.integral_block_word,
+ YangMills.WordHalfStep.iterate_sub_const,
+ YangMills.WordHalfStep.prodStep_block_word,
+ YangMills.WordHalfStep.val_block,
+ YangMills.WordHolonomy.continuous_iterate,
+ YangMills.WordHolonomy.integral_iterate,
+ YangMills.WordHolonomy.iterate_conj,
+ YangMills.WordHolonomy.iterate_sq_le,
+ YangMills.block_gt,
+ YangMills.classBlockInput_of_area,
+ YangMills.classBlockInput_of_heat,
+ YangMills.classBlockInput_of_level167,
+ YangMills.classBlockInput_of_level23,
+ YangMills.classBlockInput_of_onLine,
+ YangMills.constructedBlockContraction_iff_areaContraction,
+ YangMills.constructedBlockContraction_iff_kreinIndexOne,
+ YangMills.constructedBlockContraction_of_heckeStep,
+ YangMills.constructedBlockContraction_of_lattice,
+ YangMills.constructedBlockContraction_of_latticeArea,
+ YangMills.constructedBlockContraction_of_uniform,
+ YangMills.constructedLatticeArea_iff_block,
+ YangMills.constructedLatticeArea_of_block,
+ YangMills.constructedLatticeContraction_iff_block,
+ YangMills.constructedLatticeContraction_of_block,
+ YangMills.constructedUniformClustering_of_classBlock,
+ YangMills.familyBlockDefect_of_start,
+ YangMills.familyConfined_of_blockStart,
+ YangMills.familyHodge_of_blockStart,
+ YangMills.familyPeriodDefect_of_blockStart,
+ YangMills.familyPeriodRate_of_blockStart,
+ YangMills.family_block_gt,
+ YangMills.family_tendsto_block,
+ YangMills.family_theta_block_le,
+ YangMills.jointExistenceWithGap_of_blockContraction,
+ YangMills.jointExistenceWithGap_of_blockDefect,
+ YangMills.jointExistenceWithGap_of_blockDefect_byDefect,
+ YangMills.jointExistenceWithGap_of_blockDefect_thermal,
+ YangMills.jointExistenceWithGap_of_blockStart,
+ YangMills.jointExistenceWithGap_of_blockStart_chessBound,
+ YangMills.jointExistenceWithGap_of_classBlock,
+ YangMills.jointExistenceWithGap_of_classBlock167,
+ YangMills.jointExistenceWithGap_of_classBlock23,
+ YangMills.jointExistenceWithGap_of_classBlock_heat,
+ YangMills.jointExistenceWithGap_of_classBlock_onLine,
+ YangMills.latticeBlockContraction_iff_gap_and_uniqueHeat,
+ YangMills.latticeBlockContraction_of_contractsAt,
+ YangMills.latticeBlockContraction_of_smeared,
+ YangMills.log_W_blocks,
+ YangMills.log_block_le,
+ YangMills.log_block_nonneg,
+ YangMills.norm_phased_pow_le,
+ YangMills.one_add_pow_le_three,
+ YangMills.re_trace_phased_pow_le,
+ YangMills.side_eq_own_blocks,
+ YangMills.sliceTransferBridge_of_blockStart,
+ YangMills.sliceTransferBridge_of_blockStart_chessBound,
+ YangMills.tendsto_block,
+ YangMills.timeCorrelator_pow_le,
+ YangMills.two_pow_stage_lt_block]

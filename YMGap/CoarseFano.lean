@@ -2,6 +2,7 @@ import YMGap.CoarseSpans
 import YMGap.E8Names
 import YMGap.NormTwo
 import YMGap.ProjectedAreas
+import YMGap.HalfStepOperators
 
 /-!
 # The coarse plaquette is the Fano plane (2026-11-18)
@@ -66,14 +67,31 @@ doubling unit `ℓ` of `𝕆 = ℍ ⊕ ℍℓ`.
 So the seven plaquettes of the coarse plaquette are the seven imaginary units of the octonions, unit vectors on `S⁷`
 and roots of `E₈`; each of its seven lines is a quaternion algebra, an `S³`; the extra plaquette is the doubling unit.
 
+**The lines as one-link steps of the transfer kernel** (Tom: "now connect it to the transfer kernel"; "It's all the
+same you'll see"). The submission's kernel is `heat = D · kin · D`; `kin` is a convolution on the gauge group by the
+one-link weight, acting on spin `n/2` by its letter (`RepLetter`, `HalfStepLetters`). For `SU(2) = S³` a finite set
+of unit quaternions with the uniform weight is such a step; `HalfStepOperators` computes its action by spin.
+
+* `stdQ8`, `lineMap`, **`line_iso`**: every line of the coarse plaquette is the quaternion group `Q₈` of `SU(2)`: its
+  eight units go one to one onto `Q₈ = {±1, ±i, ±j, ±k}` in `ℍ ⊂ 𝕆`, products to products.
+* `q8`, `q8_eq_stdQ8`, `q8_units`: `Q₈` as Hurwitz quaternions, inside the twenty-four units.
+* `opQ8 n`: the sum of its matrices on spin `n/2`. **`q8_design`**: zero for spins `1/2`, `1`, `3/2`: the line, as a
+  one-link step, kills them exactly, as the Haar step (the kinetic step at `β = 0`) does. **`q8_spin_two`**: at
+  spin `2` it is `2⁴ · 8` times a projection of rank two. The twenty-four Hurwitz units kill up to spin `5/2`
+  (`HalfStepOperators.design`).
+
 ## What is not here
 
 * **That the lines are seen by the geometry of the surface.** The lines are defined from the planes of the plaquettes.
   The plaquettes of a line do not in general meet at a common site (`scratch_plaquette_angle/fano_check.py`: two to
   five of the seven lines, depending on the plane). Which of the two plaquettes of the doubled plane is the extra point
   is a choice; the other choice is also a Fano plane (the script).
-* **The transfer kernel and the Fano structure.** Nothing here says the lattice measure, the letter or the gap sees
-  the Fano plane (`PlaquetteCell.lean`, "What is not here", unchanged).
+* **The rest of the transfer kernel.** The lines are one-link steps of the form `kin` takes, on `SU(2)`; their
+  weight is not the Wilson weight, and `Q₈` is not central, so the step acts by projections and not by one letter
+  per spin. Two further joins are not done: that through `D` the coarse plaquette first moves at order seven with
+  its coefficient carried by the Fano surfaces (a disc of seven plaquettes has seven independent plaquette
+  holonomies, `E − V + 1 = 7`; every closed set of seven would have to be enumerated in Lean), and the doubling unit
+  `ℓ` as the kernel's step from one leaf to the next.
 * **Golay and Leech.** The `[24, 12, 8]` code and the Leech lattice are in the thesis's Lean
   (`thesis_final/16_riemann_hypothesis/lean_rh_final/SpherePacking/Dim24/Uniqueness/BS81/CodingTheory/`,
   `ClassicalRH/Confluence/GolayLeechChain.lean`); nothing here joins them.
@@ -241,5 +259,62 @@ theorem e8Roots_norm : ∀ x ∈ e8Roots, Oct.normSq x = 4 := by decide +kernel
 
 /-- **Twice the unit of every plaquette is a root of `E₈`.** -/
 theorem unitOf_e8 : ∀ k i, Oct.smul 2 (unitOf k i) ∈ e8Roots := by decide +kernel
+
+/-! ### The lines as one-link steps of the transfer kernel -/
+
+/-- `i`, `j`, `k` of the quaternions inside the octonions (`E8Block.ofQ4`). -/
+def qi : Oct ℤ := ⟨0, 1, 0, 0, 0, 0, 0, 0⟩
+def qj : Oct ℤ := ⟨0, 0, 1, 0, 0, 0, 0, 0⟩
+def qk : Oct ℤ := ⟨0, 0, 0, 1, 0, 0, 0, 0⟩
+
+/-- The quaternion group `Q₈ = {±1, ±i, ±j, ±k}` in the quaternions inside the octonions. -/
+def stdQ8 : List (Oct ℤ) := [one8, qi, qj, qk].flatMap fun u => [u, Oct.smul (-1) u]
+
+/-- The map of a line's eight units onto `Q₈`: `1 ↦ 1`, the three units to `i`, `j`, `±k`, the sign the one of
+their product, and negatives to negatives. -/
+def lineMap (k : Fin 6) : List (Fin 7) → List (Oct ℤ × Oct ℤ)
+  | [a, b, c] =>
+    let s : ℤ := if Oct.mul (unitOf k a) (unitOf k b) = unitOf k c then 1 else -1
+    ([(one8, one8), (unitOf k a, qi), (unitOf k b, qj), (unitOf k c, Oct.smul s qk)] : List (Oct ℤ × Oct ℤ)).flatMap
+      fun q => [q, (Oct.smul (-1) q.1, Oct.smul (-1) q.2)]
+  | _ => []
+
+/-- **Every line of the coarse plaquette is the quaternion group of `SU(2) = S³`**: its eight units go one to one onto
+`Q₈ ⊂ ℍ`, and the map takes products to products. -/
+theorem line_iso : ∀ k : Fin 6, ∀ L ∈ surfaceLines k, (lineMap k L).length = 8 ∧
+    ((lineMap k L).map Prod.fst).Nodup ∧ ((lineMap k L).map Prod.snd).Perm stdQ8 ∧
+    ∀ x ∈ lineMap k L, ∀ y ∈ lineMap k L, (Oct.mul x.1 y.1, Oct.mul x.2 y.2) ∈ lineMap k L := by
+  decide +kernel
+
+open YangMills.HurwitzOrder YangMills.HalfStepOperators in
+/-- `Q₈` as Hurwitz quaternions (`HurwitzOrder.Hur`, `a ω + b i + c j + d k`). -/
+def q8 : List Hur :=
+  [⟨2, -1, -1, -1⟩, ⟨-2, 1, 1, 1⟩, ⟨0, 1, 0, 0⟩, ⟨0, -1, 0, 0⟩, ⟨0, 0, 1, 0⟩, ⟨0, 0, -1, 0⟩, ⟨0, 0, 0, 1⟩,
+    ⟨0, 0, 0, -1⟩]
+
+open YangMills.HurwitzOrder in
+/-- They are `±1, ±i, ±j, ±k`: their doubles are twice `stdQ8`. -/
+theorem q8_eq_stdQ8 : (q8.map fun x => E8Block.ofQ4 (Hur.double x)).Perm (stdQ8.map (Oct.smul 2)) := by
+  decide +kernel
+
+open YangMills.HurwitzOrder in
+/-- `Q₈` is inside the twenty-four Hurwitz units. -/
+theorem q8_units : ∀ x ∈ q8, x ∈ Hur.halfSteps 1 := by decide +kernel
+
+open YangMills.HurwitzOrder YangMills.HalfStepOperators in
+/-- The sum over `Q₈` of its matrices on the representation of spin `n/2` (`HalfStepOperators.symMat`, doubled
+coordinates): `2ⁿ · 8` times the average, the one-link step of the uniform weight on `Q₈`. -/
+def opQ8 (n : ℕ) : List (List Gi) := (q8.map (symMat n)).foldr madd (mzero n)
+
+open YangMills.HalfStepOperators in
+/-- **The line as a one-link step kills spins `1/2`, `1`, `3/2`**: the average over `Q₈` is the zero operator there, as
+the Haar average (the kinetic step at `β = 0`) is. -/
+theorem q8_design : ∀ n ∈ [1, 2, 3], opQ8 n = mzero n := by decide +kernel
+
+open YangMills.HalfStepOperators in
+/-- **It first acts at spin `2`**, as `2⁴ · 8` times a projection, of rank two (the vectors of spin `2` fixed by `Q₈`). -/
+theorem q8_spin_two : opQ8 4 ≠ mzero 4 ∧ mmul 4 (opQ8 4) (opQ8 4) = msmul (2 ^ 4 * 8) (opQ8 4) ∧
+    mtrace 4 (opQ8 4) = Gi.ofInt (2 ^ 4 * 8 * 2) := by
+  decide +kernel
 
 end YangMills.CoarseFano

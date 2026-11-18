@@ -213,6 +213,7 @@ import YMGap.SplitDoor
 import YMGap.VortexDecay
 import YMGap.WilsonAreaLaw
 import YMGap.BoxFromDirections
+import YMGap.DirectionalStart
 import YMGap.FluxCost
 import YMGap.E8Names
 import YMGap.E8Paths

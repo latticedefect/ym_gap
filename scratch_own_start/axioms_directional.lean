@@ -1,0 +1,10 @@
+import YMGap.DirectionalStart
+#print axioms YangMills.DirectionalStart.delta_chain
+#print axioms YangMills.DirectionalStart.torusL_cube
+#print axioms YangMills.DirectionalStart.torusL_cube_double
+#print axioms YangMills.DirectionalStart.start_le_directional
+#print axioms YangMills.DirectionalStart.ownStart_of_directional
+#print axioms YangMills.DirectionalStart.jointExistenceWithGap_of_directional
+#print axioms YangMills.DirectionalStart.chain_ge
+#print axioms YangMills.DirectionalStart.directionalStart_of_mixing
+#print axioms YangMills.DirectionalStart.jointExistenceWithGap_of_directionalMixing

@@ -1,0 +1,13 @@
+'YangMills.DirectionalStart.delta_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DirectionalStart.torusL_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DirectionalStart.torusL_cube_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DirectionalStart.start_le_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DirectionalStart.ownStart_of_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DirectionalStart.jointExistenceWithGap_of_directional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.DirectionalStart.chain_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DirectionalStart.directionalStart_of_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DirectionalStart.jointExistenceWithGap_of_directionalMixing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

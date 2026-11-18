@@ -195,3 +195,5 @@ import YMGap.ModeGain
 import YMGap.StiffnessDoor
 import YMGap.StiffnessIteration
 import YMGap.MixingExponent
+import YMGap.FluxSplit
+import YMGap.SplitDoor

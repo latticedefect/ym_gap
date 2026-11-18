@@ -202,6 +202,8 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/StiffnessDoor.lean` | on `BoxDoor.lean` and `PinnedStiffness.lean`: **the door from the stiffness of a pinned cell to the start**. `StiffnessBound`, **`stiffnessBound_two_beta`** (the hypothesis of the O(3) paper's preliminary mixing, a theorem with `b = 2β`), `doublingDefect`, `PinnedMixing` (open: the doubling defect beyond the mixing length `X(b)` decays on that scale), `MixingLength` (open: `a · X(2β)` bounded along the family), `exp_chain`, **`ownStart_of_mixing`** (gives `FamilyOwnStart`), **`jointExistenceWithGap_of_pinnedMixing`**. Of the stiffness line only `PinnedStiffness` enters; the pair factors `FamilyOwnStart`, it does not reduce it |
 | `YMGap/StiffnessIteration.lean` | on `StiffnessDoor.lean` and `CurrentMoment.lean`: **the stiffness iteration for Yang–Mills, stated per gauge group**. `inBox`, `inInterior`, `cellLinks`, `unitTwist`, `gibbsMean`, **`cellStiff`** (the paper's `𝓗_Q`: contact minus the variance of the current), **`cellStiff_le`**, `card_box_le`, `speedSq_unitTwist_le`, `StiffAt`, **`stiffAt_initial`**; `StiffIterationAt`, `StiffDecorrelationAt`, `CoupledMixingAt`, `CoupledLengthAt`, `IterationByGroup` (open), **`coupledMixingAt_of_iteration`**, **`ownStart_of_coupledByGroup`**, **`jointExistenceWithGap_of_iterationByGroup`**, `coupledMixingAt_of_pinnedMixing`, `coupledLengthAt_of_mixingLength`. Under their running `CoupledLengthAt` needs `κ < 24π²/(11C_A)`; neither open input is proved |
 | `YMGap/MixingExponent.lean` | on `StiffnessDoor.lean`: **the mixing length against their running coupling**. `eventually_cutoff_ge`, **`running_at_cutoff`** (the family's coupling runs: `|β − hatBeta(N)| ≤ ε·scale N` at all large lattices), `hatBeta_eq`, `a_eq_exp`, `scale_nonneg`, `eventually_scale_ge`; `expLength` (`C₀e^{κb}`); **`bounded_below_exponent`**, **`unbounded_above_exponent`**, `not_bounded_above_exponent` (`a·X(2β)` bounded iff `2κ·slope ≤ 1`, sharp up to the boundary: `κ* = 12π²/(11 C_A)`); `PinnedMixingAt`, `MixingLengthAt`, `MixingByGroup` (the stiffness door with the mixing length chosen per gauge group), **`ownStart_of_mixingByGroup`**, **`jointExistenceWithGap_of_mixingByGroup`**, `mixingByGroup_of_uniform`, `mixingLengthAt_exp`, `not_mixingLengthAt_exp`, **`slope_le_of_uniform`** (one mixing length for all groups forces `2κ·slope_g ≤ 1` for every group with a family). Door: `MixingByGroup` |
+| `YMGap/FluxSplit.lean` | on `FluxSectors.lean` and `StiffnessDoor.lean`: **the start split by the centre**. `sum_chi_mul`, **`sum_twisted`** (`Σ_k w_k = q s₀`), `deficit` (the mean vortex deficit `Φ`), **`excited_eq`** (`S − s₀ = S Φ`), `log_sub_le`, `log_sub_nonneg`, **`defect_split`**, `ratio_eq`; on their lattice `sector`, `noFlux`, `twisted`, `sector_ofReal`, `sector_nonneg`, **`twisted_eq_sum`**, **`sum_sector`**, **`excited_wilson`** (`Z − Z₀ = Z·Φ`), `noFlux_le`, `noFlux_pos`, **`doublingDefect_split`**, **`doublingDefect_le_split`** (the start's defect = no-flux defect + at most `Φ/(1 − Φ)`). No door |
+| `YMGap/SplitDoor.lean` | on `FluxSplit.lean` and `BoxDoor.lean`: **the door from the two halves of the start**. `FamilySplitStart` (open: on the family's own torus the vortex deficit at most `min(½, (c/4)e^{−ΔL})` and the no-flux defect at most `(c/2)e^{−ΔL}`), `ratio_le`, **`ownStart_of_split`** (gives `FamilyOwnStart`), **`jointExistenceWithGap_of_split`**. Door: `FamilySplitStart` |
 | `YMGap/LevelRoute.lean` | on `LevelLatticeTransfer.lean`, `ConstructedPhases.lean` and `ReferenceCoupling.lean`: **the level route on the level lattices**. `levelAt` (the on-level site of a level-`j` site at every cutoff, by their embedding; `place_levelAt`), `OnLevelAt`, `LevelBody`, `levelBody_of_clusters`; `read_clusters_level_generic`, `isOpen_generic`, `dense_levelGen`, `read_clusters_level`, `hierarchy_timeClusters_level`; `ConstructedLevelClustering`, `jointExistenceWithGap_of_levelClustering`; `ProjectedInputRefOn`, `ConditionalInputOn`, `jointExistenceWithGap_of_descentOn` |
 | `YMGap/ClassClock.lean` | on `ClassHolonomy.lean` and `ReferenceCoupling.lean`: **the half-step on two clocks, time and blocking**. `sqNorm_iterate_le`, `abs_pair_iterate_le`, `decayRate`, `decay_of_clock`, `power_of_log_clock`; reading A: `ClassTimeModel`, `referenceClusters_of_classTime`, `ClassTimeInput`, `referenceGapAbove_of_classTime`, `jointExistenceWithGap_of_classTime`; reading B: `ClassBlockModel`, `projectedDecay_of_classBlock`, `conditionalDecay_of_classBlock`, `ClassBlockInput`, `jointExistenceWithGap_of_classBlock` |
 | `YMGap/Level23.lean` | on `ClassClock.lean`: **the Leech prime, the three supersingular curves mod 23**, ported from rh-lean `MonsterFlip.lean` with FLT's `Φ₂` restated. `ssJ23`, `fibrePoly_phiTwo_ssJ23` (`B₂(23)` is the `Φ₂`-correspondence), `level23_two`, `brandt23_golden`, `level23_two_contracts` (rate `(φ/3)²`), `level23_two_ramanujan`, `level23_two_sqLoss`, `level23_two_poincare`, `level23_two_holonomy`; doors `jointExistenceWithGap_of_classTime23`, `jointExistenceWithGap_of_classBlock23` | `YMGap` |
@@ -4147,6 +4149,51 @@ The lower bound "a mixing length is at least a correlation length" is in words.
 Checked 2026-11-18: `MixingExponent.lean` compiled alone with `lake env lean -M 20000 -o`, no errors, no `sorry`;
 `#print axioms` (`scratch_own_start/axioms_mixing.out`) gives only `propext`, `Classical.choice`, `Quot.sound`. The
 conditional terminal `jointExistenceWithGap_of_ownStart` checks the same (`scratch_own_start/axioms_ownstart.out`).
+
+## The start split by the centre (2026-11-18)
+
+Tom: "…/rh-lean/literature/papers/bootstrap.md has the anwer"; "read more of the paper and try and solve"; "Yes, write
+the split". The paper (*The spinless modular bootstrap at large central charge*, hexagon:2611.00174) was read in
+§1–§2.5, §6.1–§6.2, §11 and the opening of appendix A, on top of the earlier sessions' reading recorded in PLAN §2 H.
+
+**What it can and cannot give.** Its machinery is a crossing equation between two expansions with nonnegative weights,
+through a Fourier transform (functionals are eigenfunctions of it; the vacuum is a Cardy continuum in the other
+channel), and potential theory on a strip uniform in the large parameter. Its theorems are upper bounds on a gap. The
+lattice's own crossing, the exchange of the time axis with a spatial one under reflection positivity, is satisfied by
+abelian `U(1)` at weak coupling, which has no mass gap (Guth 1980; Fröhlich–Spencer 1982; recalled, not looked up): so
+crossing and positivity alone cannot give the start. The crossing `SU(N)` has and `U(1)` does not is 't Hooft's: the
+electric flux sectors are the finite Fourier transform of the twisted (magnetic) partition functions, with
+nonnegative weights on both sides, proved on their transfer kernel in `FluxSectors.lean`.
+
+**The split** (`FluxSplit.lean`). Finite Fourier inversion gives `Σ_k Z_twisted(z^k) = q Z₀` (`sum_twisted`), so the
+excited flux sectors carry exactly the mean vortex deficit: `Z − Z₀ = Z Φ` with `Φ = (1/q) Σ_k (1 − Z_twisted/Z)`
+(`excited_eq`, `excited_wilson`). With `log x ≤ x − 1` the start's defect on the cubic torus of even side `n` and its
+double is the no-flux defect `D₀ = log Z₀(n) − log Z₀(2n)/16` up to `Φ(n)/(1 − Φ(n))` above and
+`Φ(2n)/(16 (1 − Φ(2n)))` below (`doublingDefect_split`; the upper half for `StiffnessDoor.doublingDefect` is
+`doublingDefect_le_split`). So `PinnedMixingAt` splits into the decay of the vortex free energies `1 − Z_twisted/Z` (the
+Tomboulis–Yaffe criterion of confinement: `TomboulisYaffe.lean`, `VortexMerge.lean`, `VortexChain.lean`) and the decay of
+the no-flux defect (the gap among the states without flux). The flux states that carried the defect on the exact tori
+(`scratch_small_torus/`, `scratch_own_start/`) are the first part.
+
+**What it does not do.** The sectors are those of one flux direction; the no-flux sector still holds the flux along
+the other two, and the split by all three needs the action of `(ZMod q)³`. Neither half is bounded, and `Φ < 1` is
+assumed.
+
+**The door from the two halves** (`SplitDoor.lean`; Tom: "…/2611.00175v1.pdf"). The Hawking–Page paper
+(hexagon:2611.00175) works on `S³`, where "electric flux lines that leave a charge have nowhere to end": every physical
+state is a singlet, the trace is an average over the holonomy round the time circle, and the confined phase is the one
+in which every winding is massive, `1 − z_n(x) > 0`, with `Z = ∏(1 − z_n)⁻¹` a gas of words falling with the lowest
+letter. On a torus the split has exactly its two pieces: the flux half `Φ`, which `S³` does not have and which is
+small when the windings round space are massive (the centre-symmetric phase, the Tomboulis–Yaffe line), and the
+no-flux half `D₀`, the gas of words (row I1 of PLAN §2 I, `TimeDefectRoute.FamilyDominated`). `FamilySplitStart` asks,
+on the family's own torus, `Φ(n) ≤ min(½, (c/4)e^{−ΔL})`, `Φ(2n) < 1` and `D₀(n) ≤ (c/2)e^{−ΔL}`;
+`ownStart_of_split` gives `FamilyOwnStart` and `jointExistenceWithGap_of_split` the terminal (standard axioms,
+`scratch_own_start/axioms_splitdoor.out`). Both halves are open; the flux is along one direction; a central element
+of order `q + 1` is asked in the statement.
+
+Checked 2026-11-18: `FluxSplit.lean` compiled alone with `lake env lean -M 20000 -o`, no errors, no warnings;
+`#print axioms` (`scratch_own_start/axioms_fluxsplit.out`) gives only `propext`, `Classical.choice`, `Quot.sound`. It
+imports `FluxSectors.lean`, which is another session's and not committed.
 
 ## Build
 

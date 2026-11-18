@@ -1,0 +1,3 @@
+'YangMills.SplitDoor.ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SplitDoor.ownStart_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SplitDoor.jointExistenceWithGap_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]

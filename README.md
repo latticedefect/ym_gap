@@ -4010,6 +4010,21 @@ stands: its Hodge hypothesis is checked from the definiteness of `E₈`, not der
 Hodge door needs `HodgeIndex.FamilyHodge` for the Wilson spectra, which stays open. Axioms of all the new statements:
 `propext`, `Classical.choice`, `Quot.sound` only (`scratch_e8_appendix/axioms.out`).
 
+**The rest of rh-lean's `e8_hodge` folder** (2026-11-18; Tom: "now do the porting for the rest of the e8 hodge
+folder"). Four more files are copied to `ym_gap/` (library `RHVendor`), each with its `.pin.diff`: `DLadder.lean`
+(`Θ_{E8} = E₄`, `rE8 n = 240 σ₃(n)`, `Z_{E8}(s) = 240·2^{−s} ζ(s) ζ(s−3)`, `mellin_P8reg_eq_zero_iff_zeta`),
+`DLadderFour.lean` (Jacobi's four-square theorem from the Hurwitz order, the `ℤ⁴` spectrum, `mellin_P4reg_eq_zero_iff_zeta`),
+`DLadderLow.lean` (the two-square count in `ℤ[i]`, `Z_{ℤ²} = 4 ζ(s) L(χ₋₄, s)`, `mellin_P2reg_eq_zero_iff_zeta`) and
+`E8Absorption.lean` (the theta inversion `Θ_{E8}(1/t) = t⁴ Θ_{E8}(t)`, the Gram equivalence of the coordinate model with
+`CartanMatrix.E₈`, the regularised Mellin spectrum). Fixes at this pin: `integrableOn_rpow_mul_exp_neg_mul_rpow` takes
+`1 ≤ p` here (`le_rfl` for `one_pos`), one `norm_cast` before a `ring`, and `CartanMatrix.E₈_det` (absent here) is
+`E8Hodge.E₈_det`. All 152 top-level theorems: `propext`, `Classical.choice`, `Quot.sound` only
+(`scratch_e8_appendix/axioms_folder.out`). Their own notes stand: the identities put the zeros of `ζ`, shifted, into
+the lattice spectra, and nothing in them constrains where the zeros are. The folder's other three files
+(`CascadeBridge`, `HodgeRealisation`, `NaturalHodge`) import rh-lean's `Theorems/` and `Definitions/` (the hub to
+Mathlib's `RiemannHypothesis`, Weil parity, the level-167 Ramanujan and Ricci files); their closure in rh-lean is 168
+modules, about 40,500 lines, on rh-lean's blueprint and pipeline packages, and they are not copied.
+
 **What it does not do.** Nothing here is about gauge fields or a step on `WordLossContraction`. The compression proved
 is of lattice vectors; the holonomy's compression of a word (`WordHalfStep.hol_halfStepF`) is a different one, and
 the two are not joined. The 600-cell's letters are traces; the operator statement needs the 120 units to be a group,

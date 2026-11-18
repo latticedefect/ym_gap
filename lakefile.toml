@@ -40,10 +40,16 @@ globs = ["OAI.+"]
 # And intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (2026-11-18, Tom: "copy and move it to ym and just fix the
 # errors"): the Hodge model U ⊕ E8(-1), Shioda's E8, the 240 roots; adapted in E8Hodge.pin.diff (this Mathlib has only
 # `proof_wanted E₈_det`, proved here by a triangular factor; Set.mem_ofPred_eq is Set.mem_setOf_eq at this pin).
+# And four more files of that folder (2026-11-18, Tom: "now do the porting for the rest of the e8 hodge folder"):
+# DLadder, DLadderFour, DLadderLow, E8Absorption, each with its .pin.diff (integrableOn_rpow_mul_exp_neg_mul_rpow
+# takes `1 ≤ p` here, `le_rfl` for `one_pos`; a `norm_cast` before one `ring`; `CartanMatrix.E₈_det` is
+# `E8Hodge.E₈_det`). The folder's other three (CascadeBridge, HodgeRealisation, NaturalHodge) import rh-lean's
+# Theorems/ and Definitions/ (the RH hub) and are not copied.
 [[lean_lib]]
 name = "RHVendor"
-roots = ["Definitions", "GoldenResidue", "E8Hodge"]
-globs = ["Definitions.Def_RH_Golden_Chi5", "GoldenResidue", "E8Hodge"]
+roots = ["Definitions", "GoldenResidue", "E8Hodge", "DLadder", "DLadderFour", "DLadderLow", "E8Absorption"]
+globs = ["Definitions.Def_RH_Golden_Chi5", "GoldenResidue", "E8Hodge", "DLadder", "DLadderFour", "DLadderLow",
+  "E8Absorption"]
 
 # Our additions, stated against WilsonPublic, YMVendor and RHVendor.
 [[lean_lib]]

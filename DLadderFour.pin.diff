@@ -1,0 +1,20 @@
+--- rh-lean intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (Lean 4.33.1)
++++ ym_gap/DLadderFour.lean (Lean 4.32.0, Mathlib 81a5d25)
+@@ -1780,7 +1780,7 @@
+ lemma integrableOn_term {r : ℝ} (hr : 0 < r) {σ : ℝ} (hσ : 0 < σ) :
+     IntegrableOn (fun t : ℝ => t ^ (σ - 1) * rexp (-(r * t))) (Set.Ioi 0) := by
+   have := integrableOn_rpow_mul_exp_neg_mul_rpow (p := 1) (s := σ - 1) (b := r) (by linarith)
+-    one_pos hr
++    le_rfl hr
+   refine this.congr_fun (fun t _ => ?_) measurableSet_Ioi
+   simp [neg_mul]
+ 
+@@ -1913,7 +1913,7 @@
+     rw [← Real.rpow_mul hu.le, show (2 : ℝ) * -2 = -((4 : ℕ) : ℝ) by norm_num, Real.rpow_neg hu.le,
+       Real.rpow_natCast]
+   simp [thetaFE, periodizedReg, periodized]
+-  ring
++  norm_cast; ring
+ 
+ /-- **Functional equation of the weak FE-pair**: `Λ(2 − w) = Λ(w)`. -/
+ theorem Λ_functional (hd : ThetaData q) (w : ℂ) : (thetaFE hd).Λ (2 - w) = (thetaFE hd).Λ w := by

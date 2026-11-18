@@ -1,0 +1,11 @@
+--- rh-lean intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean (Lean 4.33.1)
++++ ym_gap/DLadderLow.lean (Lean 4.32.0, Mathlib 81a5d25)
+@@ -811,7 +811,7 @@
+ lemma integrableOn_term {r : ℝ} (hr : 0 < r) {σ : ℝ} (hσ : 0 < σ) :
+     IntegrableOn (fun t : ℝ => t ^ (σ - 1) * rexp (-(r * t))) (Set.Ioi 0) := by
+   have := integrableOn_rpow_mul_exp_neg_mul_rpow (p := 1) (s := σ - 1) (b := r) (by linarith)
+-    one_pos hr
++    le_rfl hr
+   refine this.congr_fun (fun t _ => ?_) measurableSet_Ioi
+   simp [neg_mul]
+ 

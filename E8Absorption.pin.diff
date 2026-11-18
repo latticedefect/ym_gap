@@ -1,0 +1,37 @@
+--- rh-lean intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean (Lean 4.33.1)
++++ ym_gap/E8Absorption.lean (Lean 4.32.0, Mathlib 81a5d25)
+@@ -1,4 +1,5 @@
+ import Mathlib
++import E8Hodge
+ 
+ /-!
+ # The E8 absorption spectrum (2026-11-02)
+@@ -616,7 +617,7 @@
+ lemma integrableOn_term {r : ℝ} (hr : 0 < r) {σ : ℝ} (hσ : 0 < σ) :
+     IntegrableOn (fun t : ℝ => t ^ (σ - 1) * rexp (-(r * t))) (Set.Ioi 0) := by
+   have := integrableOn_rpow_mul_exp_neg_mul_rpow (p := 1) (s := σ - 1) (b := r) (by linarith)
+-    one_pos hr
++    le_rfl hr
+   refine this.congr_fun (fun t _ => ?_) measurableSet_Ioi
+   simp [neg_mul]
+ 
+@@ -749,7 +750,7 @@
+     rw [← Real.rpow_mul hu.le, show (2 : ℝ) * -4 = -((8 : ℕ) : ℝ) by norm_num, Real.rpow_neg hu.le,
+       Real.rpow_natCast]
+   simp [thetaFE, periodizedReg, periodized]
+-  ring
++  norm_cast; ring
+ 
+ /-- **Functional equation of the weak FE-pair**: `Λ(4 − w) = Λ(w)`. -/
+ theorem Λ_functional (hd : ThetaData q) (w : ℂ) : (thetaFE hd).Λ (4 - w) = (thetaFE hd).Λ w := by
+@@ -933,8 +934,8 @@
+   obtain ⟨m, hm⟩ := Qz_even v.1
+   omega
+ 
+-/-- **Unimodularity** (covolume `1`): `det E₈ = 1`, Mathlib's `CartanMatrix.E₈_det`. -/
+-theorem e8_det : E₈.det = 1 := CartanMatrix.E₈_det
++/-- **Unimodularity** (covolume `1`): `det E₈ = 1` (Mathlib's `CartanMatrix.E₈_det`; at the ym_gap pin, `E8Hodge.E₈_det`). -/
++theorem e8_det : E₈.det = 1 := RH.Plans.E8Hodge.E₈_det
+ 
+ /-- The E8 weak FE-pair. -/
+ noncomputable def E8FE : WeakFEPair ℂ := thetaFE e8Z_thetaData

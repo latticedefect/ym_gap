@@ -25,3 +25,15 @@ import YMGap.H4Fold
 #print axioms YangMills.E8Names.mem_codeLabellings
 #print axioms YangMills.E8Names.codeLabellings_nodup
 #print axioms YangMills.E8Names.codeLabellings_length
+#print axioms YangMills.H4Fold.esR_eq_fold
+#print axioms YangMills.H4Fold.esRbar_eq_twin
+#print axioms YangMills.H4Fold.esR_mulVec
+#print axioms YangMills.H4Fold.esR_sq
+#print axioms YangMills.H4Fold.esPerm_roots
+#print axioms YangMills.H4Fold.quarter_quarter
+#print axioms YangMills.H4Fold.quarter_roots
+#print axioms YangMills.H4Fold.U3_orth
+#print axioms YangMills.H4Fold.twin_quarter
+#print axioms YangMills.H4Fold.quarter_AB
+#print axioms YangMills.H4Fold.quarter_par
+#print axioms YangMills.H4Fold.quarter_shells

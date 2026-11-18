@@ -52,13 +52,31 @@ J. G. Moxness, *The 3D Visualization of E8 using an H4 Folding Matrix* (2014), r
   spin 6 is `1/13`; zero again at `13, 14, 15`. **`tetra_vs_ico`**: the 24 Hurwitz units see spin 3
   (`HalfStepLetters`: `heckeTr 6 1 = 24`), the 600-cell does not. These are Klein's degrees 6 and 12 of the
   tetrahedral and icosahedral groups.
+* **The thesis's fold against eq. (1)** (Ch 4 §4.5.2b, `esR`; Tom, 2026-11-18: "compare the thesis fold matrix
+  with eq 1"). **`esR_eq_fold`**: the thesis's `R` is `φ` times the rows 1–4 of eq. (1), its rows and columns
+  permuted and signed (`rowPerm`, `rowSign`, `colPerm`, `colSign`); **`esRbar_eq_twin`**: its conjugate `R̄` is
+  `ψ` times the twin, with the same permutations. **`esR_mulVec`**, **`esR_sq`**: `R` after the signed permutation
+  `esPerm` is `φ` times the fold, square lengths `φ²` times, so the thesis's shells `4φ², 4` are Moxness's big and
+  small shells; `esPerm_roots`: the signed permutation is a symmetry of `E₈`. The thesis (§4.5.2b, receipt 56 and
+  `review_checks_2026-09-25/sol_projection_exact.sage`) compared eq. (1) with `R̄`, found different row planes in
+  the same coordinates and left a lattice symmetry relating them to be constructed: the partner of eq. (1) is `R`,
+  not `R̄`, and the symmetry is this signed permutation. (`R̄` too is reached from eq. (1) by a signed permutation,
+  but with an icosian rotation of the four-space in place of a signed one: `scratch_fold_compare/compare.json`.)
+* **The quarter turn.** `quarter`: a quarter turn in each of four coordinate planes, `quarter_quarter` (twice it
+  is `−1`), a symmetry of `E₈` (`quarter_roots`). **`twin_quarter`**: the twin after the quarter turn is the fold
+  rotated by `U3`, an icosahedral rotation scaled by `φ` (`U3_orth`): the Galois partner of the fold's plane is the
+  quarter turn of it. **`quarter_AB`**, **`quarter_par`**: for every vector, `|fold (quarter v)|² = ϕ² |twin v|²`;
+  **`quarter_shells`**: on the 240 roots the quarter turn exchanges the two shells, an isometry of `E₈` from one
+  600-cell onto the other.
 
 ## What this settles and what it does not
 
 Settled: the fold of the paper is invertible, keeps every root apart and every vector of `ℤ⁸` recoverable from
 its four golden coordinates; its two shells are one step of the icosian ladder of `E8Block`; the rational part of
 the big shell is the Hurwitz units of `HurwitzOrder`; the 600-cell, as a weight on the gauge group, has zero
-letters (as traces) up to spin `11/2`.
+letters (as traces) up to spin `11/2`. The thesis's Elser–Sloane `R` is the same fold, at scale `φ`, after a
+signed permutation of the coordinates; the Galois partner of the fold is its quarter turn, which exchanges the two
+shells.
 
 Not settled. The letters are traces of the averaged characters; that the averages are the zero operator (as
 `HalfStepOperators.design` proves for the half-steps of norms 1–3) needs the 120 units to be a group, which is
@@ -369,5 +387,134 @@ theorem ico_after : ∀ n ∈ [13, 14, 15], icoTr n = 0 := by decide +kernel
 
 /-- **The 24-cell sees spin 3, the 600-cell does not.** -/
 theorem tetra_vs_ico : heckeTr 6 1 = 24 ∧ icoTr 6 = 0 := by decide +kernel
+
+/-! ## The thesis's fold (Ch 4 §4.5.2b) against eq. (1), and the quarter turn -/
+
+/-- **The thesis's Elser–Sloane matrix** `R` (Ch 4 §4.5.2b, eq. (elser-sloane-rotation-matrix); Richter 2013,
+Dechant 2013), its entry `1/φ` written `ϕ` (`ϕ_mul_φ`). -/
+noncomputable def esR : Matrix (Fin 4) (Fin 8) ℝ :=
+  !![1, φ, 0, -1, φ, 0, 0, 0;
+     φ, 0, 1, φ, 0, -1, 0, 0;
+     0, 1, φ, 0, -1, φ, 0, 0;
+     0, 0, 0, 0, 0, 0, φ ^ 2, ϕ]
+
+/-- Its coefficient conjugate `R̄` (`√5 ↦ −√5`: `φ ↦ ψ`, `1/φ ↦ 1/ψ = −φ`), the thesis's `\bar R`. -/
+noncomputable def esRbar : Matrix (Fin 4) (Fin 8) ℝ :=
+  !![1, ψ, 0, -1, ψ, 0, 0, 0;
+     ψ, 0, 1, ψ, 0, -1, 0, 0;
+     0, 1, ψ, 0, -1, ψ, 0, 0;
+     0, 0, 0, 0, 0, 0, ψ ^ 2, -φ]
+
+/-- The rows of eq. (1) the rows of `R` read. -/
+def rowPerm : Fin 4 → Fin 4 := ![1, 2, 3, 0]
+
+def rowSign : Fin 4 → ℤ := ![-1, -1, -1, 1]
+
+/-- The coordinates of eq. (1) the coordinates of `R` read. -/
+def colPerm : Fin 8 → Fin 8 := ![1, 2, 3, 5, 6, 7, 0, 4]
+
+/-- Six minus signs: an even number, so the signed permutation is in the Weyl group of `D₈`. -/
+def colSign : Fin 8 → ℤ := ![-1, -1, -1, -1, -1, -1, 1, 1]
+
+/-- **The thesis's `R` is `φ` times Moxness's fold**, its rows and columns permuted and their signs changed:
+`R i j = ± φ · fold (rowPerm i) (colPerm j)`. Multiplication by `φ` turns the entries `1, ϕ, ϕ², φ` of eq. (1)
+into the entries `φ, 1, 1/φ, φ²` of `R`. -/
+theorem esR_eq_fold (i : Fin 4) (j : Fin 8) :
+    esR i j = φ * rowSign i * colSign j * fold (Fin.castAdd 4 (rowPerm i)) (colPerm j) := by
+  fin_cases i <;> fin_cases j <;>
+    simp [esR, fold, rowPerm, rowSign, colPerm, colSign, ϕ, Real.goldenRatio] <;>
+    ring_nf <;> (try simp only [s5_sq, s5_cube]) <;> (try ring_nf)
+
+/-- **and the thesis's `R̄` is `ψ` times the twin**, with the same permutations and signs. -/
+theorem esRbar_eq_twin (i : Fin 4) (j : Fin 8) :
+    esRbar i j = ψ * rowSign i * colSign j * twin (rowPerm i) (colPerm j) := by
+  fin_cases i <;> fin_cases j <;>
+    simp [esRbar, twin, rowPerm, rowSign, colPerm, colSign, Real.goldenRatio, Real.goldenConj] <;>
+    ring_nf <;> (try simp only [s5_sq]) <;> (try ring_nf)
+
+/-- The signed permutation of the coordinates. -/
+def esPerm {α : Type*} [Ring α] (v : Fin 8 → α) : Fin 8 → α := fun j => (colSign j : α) * v (colPerm j)
+
+/-- **The same fold**: `R` applied after the signed permutation is `φ` times the fold, its four coordinates
+permuted and signed. -/
+theorem esR_mulVec (v : Fin 8 → ℝ) (i : Fin 4) :
+    (esR *ᵥ esPerm v) i = φ * rowSign i * (fold *ᵥ v) (Fin.castAdd 4 (rowPerm i)) := by
+  fin_cases i <;>
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_eight, esR, fold, esPerm, rowPerm, rowSign, colPerm, colSign,
+      ϕ, Real.goldenRatio] <;>
+    ring_nf <;> (try simp only [s5_sq, s5_cube]) <;> (try ring_nf)
+
+/-- **The square lengths are `φ²` times those of the fold.** On the doubled roots the fold's shells are `16` and
+`16ϕ²` (`par_big`, `par_small`), so the thesis's shells `4φ²` and `4` (undoubled) are Moxness's big and small
+shells, in that order. -/
+theorem esR_sq (v : Fin 8 → ℝ) :
+    ∑ i : Fin 4, ((esR *ᵥ esPerm v) i) ^ 2 = φ ^ 2 * ∑ i : Fin 4, ((fold *ᵥ v) (Fin.castAdd 4 i)) ^ 2 := by
+  simp only [Fin.sum_univ_four, esR_mulVec]
+  simp [rowPerm, rowSign]
+  ring_nf
+  simp only [s5_sq]
+  ring
+
+/-- **The signed permutation is a symmetry of `E₈`**: it sends each of the 240 roots to a root. -/
+theorem esPerm_roots : ∀ r ∈ rootRows, (List.finRange 8).map (esPerm (toV r.v)) ∈ rootRows.map Row.v := by
+  decide +kernel
+
+/-- **The quarter turn**: a quarter turn in each of the coordinate planes `(0, 4)`, `(1, 2)`, `(3, 5)`, `(6, 7)`.
+Four minus signs: a signed permutation of the Weyl group of `D₈`. -/
+def quarter (v : Fin 8 → ℤ) : Fin 8 → ℤ := ![-v 4, -v 2, v 1, -v 5, v 0, v 3, v 7, -v 6]
+
+/-- Twice it is `−1`: a complex structure on `ℤ⁸`. -/
+theorem quarter_quarter (v : Fin 8 → ℤ) : quarter (quarter v) = -v := by
+  funext j; fin_cases j <;> simp [quarter]
+
+theorem quarter_roots : ∀ r ∈ rootRows, (List.finRange 8).map (quarter (toV r.v)) ∈ rootRows.map Row.v := by
+  decide +kernel
+
+/-- An icosahedral rotation of the four-space, scaled by `φ`: `U₃ U₃ᵀ = φ²` (`U3_orth`). -/
+noncomputable def U3 : Matrix (Fin 4) (Fin 4) ℝ :=
+  !![φ, 0, 0, 0;
+     0, φ / 2, 1 / 2, φ ^ 2 / 2;
+     0, -(φ ^ 2 / 2), φ / 2, 1 / 2;
+     0, -(1 / 2), -(φ ^ 2 / 2), φ / 2]
+
+theorem U3_orth : U3 * U3.transpose = φ ^ 2 • (1 : Matrix (Fin 4) (Fin 4) ℝ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_four, U3, Real.goldenRatio] <;>
+    ring_nf <;> (try simp only [s5_sq]) <;> (try ring_nf)
+
+/-- **The twin is the fold after the quarter turn**, up to the rotation `U3`: the plane of the twin (the Galois
+partner, the perpendicular space) is the quarter turn of the plane of the fold. -/
+theorem twin_quarter (v : Fin 8 → ℤ) (i : Fin 4) :
+    (twin *ᵥ fun j => (quarter v j : ℝ)) i =
+      (U3 *ᵥ fun k => (fold *ᵥ fun j => (v j : ℝ)) (Fin.castAdd 4 k)) i := by
+  fin_cases i <;>
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_eight, Fin.sum_univ_four, twin, fold, U3, quarter, ϕ,
+      Real.goldenRatio] <;>
+    ring_nf <;> (try simp only [s5_sq, s5_cube]) <;> (try ring_nf)
+
+/-- **The quarter turn on the reduced norm**: `A + Bφ` goes to `(2A + 3B) − (A + 2B) φ`, for every vector. -/
+theorem quarter_AB (v : Fin 8 → ℤ) :
+    Ico.A (foldIco (quarter v)) = 2 * Ico.A (foldIco v) + 3 * Ico.B (foldIco v) ∧
+      Ico.B (foldIco (quarter v)) = -Ico.A (foldIco v) - 2 * Ico.B (foldIco v) := by
+  constructor <;> simp [Ico.A, Ico.B, foldIco, quarter] <;> ring
+
+/-- **The quarter turn carries the Galois conjugate square length onto the square length**, up to the unit `ϕ²`:
+`|fold (quarter v)|² = ϕ² |twin v|²` for every `v` of `ℤ⁸`. The conjugation `√5 ↦ −√5` of the shell values is
+done by a symmetry of the lattice. -/
+theorem quarter_par (v : Fin 8 → ℤ) : Ico.par (foldIco (quarter v)) = ϕ ^ 2 * Ico.perp (foldIco v) := by
+  obtain ⟨hA, hB⟩ := quarter_AB v
+  rw [Ico.par, Ico.perp, hA, hB, ϕ]
+  push_cast
+  simp only [Real.goldenRatio, Real.goldenConj]
+  ring_nf
+  simp only [s5_sq, s5_cube]
+  ring
+
+/-- **The quarter turn exchanges the two shells** on the 240 roots: the big shell goes onto the small one and the
+small onto the big (an isometry of `E₈` between them, not the scaling by `φ` of `small_eq_down_big`). -/
+theorem quarter_shells :
+    ∀ r ∈ rootRows, (Ico.A (foldIco (quarter (toV r.v))) = 32 ↔ Ico.A (image r) = 16) := by
+  decide +kernel
 
 end YangMills.H4Fold

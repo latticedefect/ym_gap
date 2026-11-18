@@ -1,0 +1,5 @@
+'YangMills.TorusTwist.gPeriodDeficit_double_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwist.xtwistZ_eq_twTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwist.xvortexDeficit_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwist.xvortexDeficit_double_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwist.xvortexDeficit_double_a' depends on axioms: [propext, Classical.choice, Quot.sound]

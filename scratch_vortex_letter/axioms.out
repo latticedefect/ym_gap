@@ -1,0 +1,4 @@
+'YangMills.VortexLetter.vortexArea_iff_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexLetter.vortexArea_of_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexLetter.vortexArea_of_plaquetteLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexLetter.familyWilsonArea_of_letter' depends on axioms: [propext, Classical.choice, Quot.sound]

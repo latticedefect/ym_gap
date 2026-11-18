@@ -1,0 +1,1236 @@
+### [YangMills.StiffnessDoor.doublingDefect] (all): 5 hits
+YangMills.ReferenceStiffness.ownStart_of_familyScale : (∀ (g : YangMills.GaugeGroup),
+    g.IsSimple →
+      ∀ (C : YM.Family g.core),
+        C.Makes →
+          ∀ (o : YM.Extraction.Order) (S : YM.Table C.book) (a : YM.Spec.Final C o S),
+            ∃ K L,
+              0 < L ∧
+                ∀ᶠ (x : ℕ × ℕ) in o.fuse,
+                  ∃ X,
+                    0 < X ∧
+                      C.S.a x.1 * X ≤ L ∧
+                        (X ≤ ↑↑(C.side x.1 x.2) →
+                          YangMills.StiffnessDoor.doublingDefect g (C.side x.1 x.2) (C.beta x.1 x.2) ≤
+                            K * Real.exp (-(↑↑(C.side x.1 x.2) / X)))) →
+  YangMills.FamilyOwnStart
+YangMills.DirectionalStart.start_le_directional : ∀ (g : YangMills.GaugeGroup) (n : YM.Lattice.Side) (β : ℝ) {ε : ℝ},
+  (YangMills.TraceDoublingFour.D (YangMills.TorusExtension.torusL g.core β) 0 fun x => ↑n) ≤ ε →
+    YangMills.TraceDoublingFour.D (YangMills.TorusExtension.torusL g.core β) 1
+          (YangMills.DirectionalStart.x1 fun x => ↑n) ≤
+        ε →
+      YangMills.TraceDoublingFour.D (YangMills.TorusExtension.torusL g.core β) 2
+            (YangMills.DirectionalStart.x2 fun x => ↑n) ≤
+          ε →
+        YangMills.TraceDoublingFour.D (YangMills.TorusExtension.torusL g.core β) 3
+              (YangMills.DirectionalStart.x3 fun x => ↑n) ≤
+            ε →
+          YangMills.StiffnessDoor.doublingDefect g n β ≤ 15 / 16 * ε
+YangMills.FluxCost.doublingDefect_ge_time : ∀ (g : YangMills.GaugeGroup) (n : YM.Lattice.Side) {β : ℝ},
+  0 ≤ β →
+    (2 * Real.log (YM.Wilson.partition g.core n β) -
+          Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re) /
+        2 ≤
+      YangMills.StiffnessDoor.doublingDefect g n β
+YangMills.FluxCost.vortexDeficit_le : ∀ {q : ℕ} [inst : NeZero q] (g : YangMills.GaugeGroup) (n : YM.Lattice.Side)
+  {β : ℝ},
+  0 ≤ β →
+    ∀ {z : g.core.El},
+      (∀ (h : g.core.El), z * h = h * z) →
+        z ^ q = 1 →
+          ∀ (i : YM.Slice.Flat YM.timeAxis) (s : YM.Lattice.Per n),
+            YangMills.TomboulisYaffe.vortexDeficit YM.timeAxis β z i s ≤
+              2 * YangMills.StiffnessDoor.doublingDefect g n β
+YangMills.FluxSplit.doublingDefect_le_split : ∀ (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  (g : YangMills.GaugeGroup) {β : ℝ},
+  0 ≤ β →
+    ∀ {z : g.core.El},
+      (∀ (h : g.core.El), z * h = h * z) →
+        ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (n : YM.Lattice.Side) (s₁ : YM.Lattice.Per n)
+          (s₂ : YM.Lattice.Per (2 * n)) {m : ℕ},
+          ↑n = 2 * m + 1 + 1 →
+            YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β) (YangMills.FluxSplit.twisted a β z i s₁) < 1 →
+              YangMills.FluxSplit.deficit (YM.Wilson.partition g.core (2 * n) β)
+                    (YangMills.FluxSplit.twisted a β z i s₂) <
+                  1 →
+                YangMills.StiffnessDoor.doublingDefect g n β ≤
+                  Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 +
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                        (YangMills.FluxSplit.twisted a β z i s₁) /
+                      (1 -
+                        YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                          (YangMills.FluxSplit.twisted a β z i s₁))
+UNKNOWN YangMills.BoxDoor.FamilyOwnStart
+### [YangMills.VortexDecay.VortexArea] (all): 1 hits
+YangMills.WilsonAreaLaw.familyWilsonArea_of_vortexArea : ∀ {g : YangMills.GaugeGroup} (C : YM.Family g.core)
+  (o : YM.Extraction.Order) (D : YangMills.VortexDecay.CentreData g),
+  D.a = YangMills.timeAxis →
+    ∀ {ω : ℂ},
+      YangMills.IsScalar D.z ω →
+        ω = (YangMills.FluxSectors.chi (D.q + 1)) 1 →
+          1 ≤ D.q → YangMills.VortexDecay.VortexArea C o D → YangMills.WilsonAreaLaw.FamilyWilsonArea C o ↑D.i
+### [YangMills.VortexDecay.NoFluxDecay] (all): 1 hits
+YangMills.BoxFromDirections.noFluxDecay_of_directions : ∀ {g : YangMills.GaugeGroup} {C : YM.Family g.core}
+  {o : YM.Extraction.Order} {D' : YangMills.VortexDecay.CentreData g},
+  YangMills.BoxFromDirections.NoFluxDirections C o D' → YangMills.VortexDecay.NoFluxDecay C o D'
+UNKNOWN YangMills.FluxCost.FamilyVortexStart
+### [YangMills.SplitDoor.FamilySplitStart] (all): 3 hits
+YangMills.VortexDecay.splitStart_of_halves : YangMills.VortexDecay.FamilyCentreHalves →
+  YangMills.SplitDoor.FamilySplitStart
+YangMills.SplitDoor.jointExistenceWithGap_of_split : YangMills.SplitDoor.FamilySplitStart →
+  YangMills.JointExistenceWithGap
+YangMills.SplitDoor.ownStart_of_split : YangMills.SplitDoor.FamilySplitStart → YangMills.FamilyOwnStart
+### [YM.Wilson.partition, LE.le] (theorems): 42 hits
+YM.UVNext.PhaseCoarse.signal_dual : ∀ {G : YM.Gauge} {C : YM.Family G} {N p k m : ℕ} {ι : Type} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] (a : ι → ℕ) (O : YM.UVNext.PhaseCoarse.Scan C p N ι) (s : Finset ι),
+  (∀ (i : ι), YM.RG.Envelope (O i)) →
+    ∀ (hk : k ≤ m) (hm : m ≤ N) (f : YM.Wilson.Config G (C.side k p) → ℂ),
+      YM.RG.Envelope f →
+        ∫ (V : YM.Wilson.Config G (C.side m p)),
+            YM.Next.UVStress.stack C p N k m f hk V *
+              YM.UVNext.PhaseCoarse.signal a O s m hm V ∂YM.Wilson.prior G (C.side m p) =
+          YM.Overlay.Ride.bump (C.S.a m) (YM.UVNext.PhaseCoarse.fireSet s) a *
+              ↑(YM.Wilson.partition G (C.side N p) (C.beta N p)) *
+            YM.Wilson.moment (C.beta N p) fun U =>
+              YM.Next.UVStress.stack C p N k N f ⋯ U * YM.UVNext.PhaseCoarse.shelf O s U
+YM.Next.UVStress.basis_jump : ∀ {G : YM.Gauge} (C : YM.Family G) {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {R : YM.Marker.Census ι} {N p k : ℕ} (L : YM.Overlay.Lane C.path R N p) (h : L.Works k),
+  C.Makes →
+    ∀ (F : YM.Wilson.Config G (C.side k p) → ℂ),
+      YM.RG.Envelope F →
+        ∀ {m : ℕ} (hm : k ≤ m),
+          m ≤ N →
+            ∀ (s : R.Mode),
+              ∫ (V : YM.Wilson.Config G (C.side m p)),
+                  YM.Next.UVStress.stack C p N k m F hm V * L.signal m s V ∂YM.Wilson.prior G (C.side m p) =
+                YM.Overlay.Ride.bump (C.S.a m) s L.load * ↑(YM.Wilson.partition G (C.side N p) (C.beta N p)) *
+                  YM.Wilson.moment (C.beta N p) fun U =>
+                    YM.Next.UVStress.stack C p N k N F ⋯ U * YM.Overlay.Ride.Product L.uses s U
+YangMills.FluxSplit.noFlux_pos : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s) < 1 →
+            0 < YangMills.FluxSplit.noFlux a β hzq i s
+YM.UVNext.PhaseCoarse.blend_law : ∀ {G : YM.Gauge} {C : YM.Family G} {N p k : ℕ} {ι : Type} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] (a : ι → ℕ) (O : YM.UVNext.PhaseCoarse.Scan C p N ι) (s : Finset ι),
+  (∀ (i : ι), YM.RG.Envelope (O i)) →
+    ∀ (J : YM.UVNext.PhaseCoarse.Scan C p k ι) (hk : k ≤ N),
+      (∀ (i : ι), YM.RG.Envelope (J i)) →
+        MeasureTheory.Integrable (YM.UVNext.PhaseCoarse.test O s J hk) (YM.Wilson.law G (C.side N p) (C.beta N p)) ∧
+          MeasureTheory.Integrable (YM.UVNext.PhaseCoarse.blend a O s J hk) (YM.Wilson.prior G (C.side k p)) ∧
+            ∫ (V : YM.Wilson.Config G (C.side k p)),
+                YM.UVNext.PhaseCoarse.blend a O s J hk V ∂YM.Wilson.prior G (C.side k p) =
+              YM.Overlay.Ride.bump (C.S.a k) (YM.UVNext.PhaseCoarse.fireSet s) a *
+                  ↑(YM.Wilson.partition G (C.side N p) (C.beta N p)) *
+                YM.Wilson.moment (C.beta N p) (YM.UVNext.PhaseCoarse.test O s J hk)
+YangMills.FluxSplit.excited_wilson : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YM.Wilson.partition G n β - YangMills.FluxSplit.noFlux a β hzq i s =
+            YM.Wilson.partition G n β *
+              YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s)
+YangMills.FluxCost.doublingDefect_ge_time : ∀ (g : YangMills.GaugeGroup) (n : YM.Lattice.Side) {β : ℝ},
+  0 ≤ β →
+    (2 * Real.log (YM.Wilson.partition g.core n β) -
+          Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re) /
+        2 ≤
+      YangMills.StiffnessDoor.doublingDefect g n β
+YM.RG.History.integral_levelLaw : ∀ {G : YM.Gauge} (A : YM.RG.History G),
+  A.Selected →
+    ∀ {N p m : ℕ},
+      m ≤ N →
+        ∀ (Φ : YM.Wilson.Config G (A.S.side m p) → ℝ),
+          ∫ (V : YM.Wilson.Config G (A.S.side m p)), Φ V ∂A.levelLaw N p m =
+            (YM.Wilson.partition G (A.S.side N p) (A.β N p N))⁻¹ *
+              ∫ (V : YM.Wilson.Config G (A.S.side m p)), Φ V * (A.rep N p m).eval V ∂YM.Wilson.prior G (A.S.side m p)
+YM.Trace.Shepherd.health : ∀ {G : YM.Gauge} {C : YM.Family G},
+  C.Makes →
+    ∀ {b : ℝ} {J p k N : ℕ},
+      k ≤ N →
+        J ≤ k →
+          0 < b →
+            2 * b ≤ (C.path.rep N p k).p.threshold →
+              YM.Push.GridApprox.room C.path.levels J k 8 →
+                ∀ (j : YM.Lattice.Site (C.side k p)),
+                  ∫ (U : YM.Wilson.Config G (C.side k p)),
+                      (C.path.rep N p k).eval U * YM.Trace.Shepherd.goad b j U ∂YM.Wilson.prior G (C.side k p) ≤
+                    YM.Wilson.partition G (C.side N p) (C.beta N p) * Real.exp (YM.Trace.Shepherd.brinkP C J p k N b)
+YangMills.TorusFactor.wilson_block_defect : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ},
+      YangMills.TorusFactor.Budget 4 b →
+        ∀ {n₀ n₁ : YM.Lattice.Side},
+          ↑n₁ = b 0 * ↑n₀ →
+            ∀ {ρ : ℝ},
+              0 ≤ ρ →
+                ρ ≤ 1 →
+                  Real.log (YM.Wilson.partition G n₀ β) - Real.log (YM.Wilson.partition G n₁ β) / ↑(b 0) ^ 4 ≤
+                      YangMills.BoxWinding.theta 4 (b 0) * ρ →
+                    ∀ (k : ℕ) {n : YM.Lattice.Side},
+                      ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                        YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ ρ ^ YangMills.BlockRoute.W b k / 16
+YM.UVExtension.Oasis.oasis : ∀ (G : YM.Gauge) (h : G.Simple),
+  ∃ C f T,
+    Nonempty (YM.Spec.Final C f T) ∧
+      YM.UVExtension.Oasis.Floral C ∧
+        (∀ (N p : ℕ),
+            ∫ (U : YM.Wilson.Config G (C.side 0 p)), (C.path.rep N p 0).eval U ∂YM.Wilson.prior G (C.side 0 p) =
+              YM.Wilson.partition G (C.side N p) (C.beta N p)) ∧
+          (∀ (m n : ℕ),
+              YM.UVExtension.Arrives (YM.UVExtension.Upland.Normal C m n) ∧
+                YM.UVExtension.Arrives fun j => C.path.β j n m) ∧
+            ∀ᶠ (p : ℕ) in Filter.atTop,
+              ∀ (k : ℕ) (v : Fin k → C.book.Token),
+                (∀ (i : Fin k), (v i).fst ≤ 4) →
+                  ∀ (t : YM.Test k),
+                    YM.Extraction.suitable C.S p t →
+                      YM.UVExtension.Arrives fun i => YM.Extraction.Order.smears C i p v t
+YM.RG.History.partition_eq : ∀ {G : YM.Gauge} (A : YM.RG.History G),
+  A.Selected →
+    ∀ (N p m : ℕ),
+      m ≤ N →
+        ∫ (U : YM.Wilson.Config G (A.S.side m p)), (A.rep N p m).eval U ∂YM.Wilson.prior G (A.S.side m p) =
+          YM.Wilson.partition G (A.S.side N p) (A.β N p N)
+YangMills.FluxSplit.doublingDefect_split : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s₁ : YM.Lattice.Per n) (s₂ : YM.Lattice.Per (2 * n)) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s₁) < 1 →
+            YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β) (YangMills.FluxSplit.twisted a β z i s₂) < 1 →
+              Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 -
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β)
+                          (YangMills.FluxSplit.twisted a β z i s₂) /
+                        (1 -
+                          YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β)
+                            (YangMills.FluxSplit.twisted a β z i s₂)) /
+                      16 ≤
+                  Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G (2 * n) β) / 16 ∧
+                Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G (2 * n) β) / 16 ≤
+                  Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 +
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s₁) /
+                      (1 -
+                        YangMills.FluxSplit.deficit (YM.Wilson.partition G n β)
+                          (YangMills.FluxSplit.twisted a β z i s₁))
+YM.Push.GridApprox.Joint.restore_scaled : ∀ {G : YM.Gauge} (H : YM.RG.History G) (N p : ℕ) {h k r : ℕ} (hk : h ≤ k)
+  (hN : k ≤ N) {O : YM.Wilson.Config G (H.S.side N p) → ℂ} {F : YM.Wilson.Config G (H.S.side k p) → ℂ},
+  YM.RG.Envelope O →
+    ∀ (w : ℕ),
+      YM.Cells.Interior (YM.Push.GridApprox.window 0 w) F →
+        YM.Push.GridApprox.room H.levels h k w →
+          ∀ (hr : r ≤ k) (d : ℕ) (s : (YM.Push.GridApprox.Joint.Markers H h p).Mode),
+            ∫ (W : YM.Wilson.Config G (H.S.side r p)),
+                YM.Push.GridApprox.Joint.scaled H N p hk hN O F hr d s W ∂YM.Wilson.prior G (H.S.side r p) =
+              (YM.Overlay.Ride.bump (H.S.a r) s fun x => d) *
+                (↑(YM.Wilson.partition G (H.S.side N p) (H.β N p N)) *
+                  YM.Wilson.moment (H.β N p N) (YM.Push.GridApprox.Joint.cutoff H N p hk hN O F ↑s))
+YangMills.FluxCost.periodZ_double_le : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {q : ℕ} [inst : NeZero q] {β : ℝ},
+  0 ≤ β →
+    ∀ {z : G.El},
+      (∀ (h : G.El), z * h = h * z) →
+        z ^ q = 1 →
+          ∀ (i : YM.Slice.Flat YM.timeAxis) (s : YM.Lattice.Per n),
+            (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re ≤
+              YangMills.FluxCost.noFluxZ β z i s * YM.Wilson.partition G n β
+YM.Push.Corrected.Wire.compare : ∀ {G : YM.Gauge} {C : YM.Family G} {r k N p : ℕ} {V : Type u_1} [inst : DecidableEq V]
+  [inst_1 : Fintype V] (B : YM.Push.Corrected.Wire C r k N p) (hr : r ≤ N)
+  (P : YM.Wilson.Config G (C.side N p) → YM.Push.Corrected.Marks.Algebra V),
+  (∀ (i : Finset V), Continuous fun U => YM.Push.Corrected.Marks.part (P U) i) →
+    ∀ (u : Finset V),
+      let T := YM.Cells.center C.S p hr 0;
+      ‖∫ (U : YM.Wilson.Config G (C.side r p)),
+            B.term hr P (YM.Push.Corrected.Marks.packed T u) U ∂YM.Wilson.prior G (C.side r p)‖ =
+        YM.Wilson.partition G (C.side N p) (C.beta N p) *
+          (T.rootTest (C.beta N p) fun U => YM.Push.Corrected.Marks.part (P U) u) ^
+            Fintype.card (YM.Lattice.Site (C.side r p))
+YangMills.FluxSectors.abs_twistZ_le : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YM.Axis) {β : ℝ},
+  0 ≤ β →
+    ∀ {q : ℕ} [NeZero q] {z : G.El},
+      (∀ (h : G.El), z * h = h * z) →
+        z ^ q = 1 →
+          ∀ (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) (k : ZMod q) {m : ℕ},
+            ↑n = 2 * m + 1 + 1 →
+              |YangMills.FluxSectors.twistZ (YangMills.FluxSectors.sheetTwist a (z ^ k.val) i s) β| ≤
+                YM.Wilson.partition G n β
+Vintage.YM.MergeProof.Accent.spiker : ∀ {G : YM.Gauge} (C : YM.Family G) (N k p : ℕ),
+  Vintage.YM.Family.Makes C →
+    ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {X : YM.Marker.Census V} {x y : ℝ} {w : V → ℝ}
+      {k₁ : V → YM.Wilson.Config G (C.side k p) → ℂ}
+      {k₂ : V → YM.MergeProof.Box (C.side k p) → YM.Wilson.Config G (C.side k p) → ℂ}
+      {o : V → YM.Lattice.Site (C.side k p)} {f : YM.Wilson.Config G (C.side k p) → YM.Marker.Poly X} (s : X.Mode)
+      (M : ℂ),
+      k ≤ N →
+        (∀ (i : V), 0 < w i) →
+          YM.MergeProof.Accent.Served (C.path.rep N p k) k₁ k₂ f o w (C.path.levels.budget k).supportExponent 1 →
+            YM.MergeProof.Accent.Vault w k₁ k₂ x y →
+              MeasureTheory.Integrable f (YM.Wilson.prior G (C.side k p)) →
+                ∫ (U : YM.Wilson.Config G (C.side k p)), (f U).part s ∂YM.Wilson.prior G (C.side k p) =
+                    ↑(YM.Wilson.partition G (C.side N p) (C.beta N p)) * M →
+                  ‖M‖ * YM.Marker.Poly.toll w s ≤
+                    Real.exp
+                      (↑(Fintype.card (YM.Lattice.Site (C.side k p))) * YM.Vac.treasury C.path.levels k +
+                        ↑(Fintype.card V) * (x + y + 2 * 1))
+YM.MergeProof.Accent.spiker : ∀ {G : YM.Gauge} (C : YM.Family G) (N k p : ℕ),
+  C.Makes →
+    ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {X : YM.Marker.Census V} {x y : ℝ} {w : V → ℝ}
+      {k₁ : V → YM.Wilson.Config G (C.side k p) → ℂ}
+      {k₂ : V → YM.MergeProof.Box (C.side k p) → YM.Wilson.Config G (C.side k p) → ℂ}
+      {o : V → YM.Lattice.Site (C.side k p)} {f : YM.Wilson.Config G (C.side k p) → YM.Marker.Poly X} (s : X.Mode)
+      (M : ℂ),
+      k ≤ N →
+        (∀ (i : V), 0 < w i) →
+          YM.MergeProof.Accent.Served (C.path.rep N p k) k₁ k₂ f o w (C.path.levels.budget k).supportExponent 1 →
+            YM.MergeProof.Accent.Vault w k₁ k₂ x y →
+              MeasureTheory.Integrable f (YM.Wilson.prior G (C.side k p)) →
+                ∫ (U : YM.Wilson.Config G (C.side k p)), (f U).part s ∂YM.Wilson.prior G (C.side k p) =
+                    ↑(YM.Wilson.partition G (C.side N p) (C.beta N p)) * M →
+                  ‖M‖ * YM.Marker.Poly.toll w s ≤
+                    Real.exp
+                      (↑(Fintype.card (YM.Lattice.Site (C.side k p))) * YM.Vac.treasury C.path.levels k +
+                        ↑(Fintype.card V) * (x + y + 2 * 1))
+YM.OPE.Therm.violet : ∀ {G : YM.Gauge} {H : YM.RG.History G},
+  H.Selected →
+    ∀ {i N p : ℕ},
+      i ≤ N →
+        ∀ (f : YM.Wilson.Config G (H.S.side i p) → ℂ),
+          ∫ (U : YM.Wilson.Config G (H.S.side i p)), f U ∂YM.OPE.Therm.scene H N p i =
+            (∫ (U : YM.Wilson.Config G (H.S.side i p)),
+                ↑((H.rep N p i).eval U) * f U ∂YM.Wilson.prior G (H.S.side i p)) /
+              ↑(YM.Wilson.partition G (H.S.side N p) (H.β N p N))
+YM.UVExtension.Reports.offset_tests : ∀ {G : YM.Gauge} {hG : G.Simple} {M : YM.Org.Metals G}
+  {P : YM.RG.Supply.Rolls M.p} {A : YM.Org.Alloy M P} {R : YM.PhysicalNext.Repeat.Roost.Factor A}
+  {S : YM.UVExtension.Spire.Uses R hG} {t : ℕ → ℕ} {K : ℕ → ℝ} {w : YM.Bid.Worth}
+  {Q : YM.PhysicalNext.Repeat.Legato.Bandage R K w} (L : YM.UVExtension.Mast.Cellar S t Q)
+  (v : YM.UVExtension.Orchard.Keys S) (N p m : ℕ),
+  m ≤ N →
+    let C := YM.UVExtension.Mast.Cellar.yard v L;
+    have b := ↑(v N p);
+    let μ := C.path;
+    S.Success b N p (C.beta N p) ∧
+      μ.β N p 0 = A.B.a.clock.bar + b ∧
+        μ.levels = A.B.a ∧
+          μ.rep N p m = S.realBeat b N p m ∧
+            ∫ (U : YM.Wilson.Config G (C.side m p)), (μ.rep N p m).eval U ∂YM.Wilson.prior G (C.side m p) =
+                YM.Wilson.partition G (C.side N p) (C.beta N p) ∧
+              Vintage.YM.Family.Makes C ∧
+                YM.Spec.Calibrated C ∧
+                  ∀ (d : ℕ), t d ≤ N → (C.factory d N p).Based C.params (C.localSection d) (C.ref d)
+YM.Next.Rank.Course.vacuum_total : ∀ {G : YM.Gauge} {C : YM.Family G} {N p k : ℕ} (X : YM.Next.Rank.Course C N p k)
+  {m : ℕ} (h : m ≤ N),
+  ∫ (U : YM.Wilson.Config G (C.side m p)), X.vacuum m h U ∂YM.Wilson.prior G (C.side m p) =
+    YM.Wilson.partition G (C.side N p) (C.beta N p)
+YangMills.FluxSplit.doublingDefect_le_split : ∀ (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  (g : YangMills.GaugeGroup) {β : ℝ},
+  0 ≤ β →
+    ∀ {z : g.core.El},
+      (∀ (h : g.core.El), z * h = h * z) →
+        ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (n : YM.Lattice.Side) (s₁ : YM.Lattice.Per n)
+          (s₂ : YM.Lattice.Per (2 * n)) {m : ℕ},
+          ↑n = 2 * m + 1 + 1 →
+            YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β) (YangMills.FluxSplit.twisted a β z i s₁) < 1 →
+              YangMills.FluxSplit.deficit (YM.Wilson.partition g.core (2 * n) β)
+                    (YangMills.FluxSplit.twisted a β z i s₂) <
+                  1 →
+                YangMills.StiffnessDoor.doublingDefect g n β ≤
+                  Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 +
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                        (YangMills.FluxSplit.twisted a β z i s₁) /
+                      (1 -
+                        YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                          (YangMills.FluxSplit.twisted a β z i s₁))
+YM.Push.CutoffProjectors.Packet.ComesFrom.integral : ∀ {G : YM.Gauge} {d N p : ℕ} {C : YM.Family G}
+  {E : YM.Push.CutoffProjectors.Packet C d N p} (v : ↥(YM.Push.CutoffProjectors.equationSpace (C.labels.level d)))
+  {S : Finset YM.Lattice.Cover},
+  E.ComesFrom S →
+    C.Makes →
+      ∀ (m : ℕ),
+        C.ref d ≤ m →
+          m ≤ N →
+            ∫ (U : YM.Wilson.Config G (C.side m p)),
+                (E.chain m v).density 0 (C.localSection d) (C.path.rep N p m) U ∂YM.Wilson.prior G (C.side m p) =
+              ↑(C.S.a m) ^ d * ↑(YM.Wilson.partition G (C.side N p) (C.beta N p)) *
+                YM.Wilson.moment (C.beta N p) (E.Jorigin v)
+YM.Push.GridApprox.Joint.restored : ∀ {G : YM.Gauge} (H : YM.RG.History G) (N p : ℕ) {h k : ℕ} (hk : h ≤ k) (hN : k ≤ N)
+  {O : YM.Wilson.Config G (H.S.side N p) → ℂ} {F : YM.Wilson.Config G (H.S.side k p) → ℂ},
+  YM.RG.Envelope O →
+    ∀ (w : ℕ),
+      YM.Cells.Interior (YM.Push.GridApprox.window 0 w) F →
+        YM.Push.GridApprox.room H.levels h k w →
+          ∀ (s : Finset (YM.Lattice.Site (H.S.side h p))),
+            ∫ (V : YM.Wilson.Config G (H.S.side k p)),
+                YM.Push.GridApprox.Joint.join H N p hk hN O F s V ∂YM.Wilson.prior G (H.S.side k p) =
+              ↑(YM.Wilson.partition G (H.S.side N p) (H.β N p N)) *
+                YM.Wilson.moment (H.β N p N) (YM.Push.GridApprox.Joint.cutoff H N p hk hN O F s)
+YangMills.FluxSplit.noFlux_le : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  {z : G.El} {β : ℝ},
+  0 ≤ β →
+    ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+      ↑n = 2 * m + 1 + 1 → YangMills.FluxSplit.noFlux a β hzq i s ≤ YM.Wilson.partition G n β
+YangMills.FluxCost.timeDefect_ge : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {q : ℕ} [inst : NeZero q] {β : ℝ},
+  0 ≤ β →
+    ∀ {z : G.El},
+      (∀ (h : G.El), z * h = h * z) →
+        z ^ q = 1 →
+          ∀ (i : YM.Slice.Flat YM.timeAxis) (s : YM.Lattice.Per n),
+            Real.log (YM.Wilson.partition G n β) - Real.log (YangMills.FluxCost.noFluxZ β z i s) ≤
+              2 * Real.log (YM.Wilson.partition G n β) -
+                Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re
+YM.OPE.Therm.scenery : ∀ {G : YM.Gauge} {H : YM.RG.History G},
+  H.Selected →
+    ∀ {i N p : ℕ},
+      i ≤ N →
+        ∀ (f : YM.Wilson.Config G (H.S.side i p) → ℝ),
+          ∫ (U : YM.Wilson.Config G (H.S.side i p)), f U ∂YM.OPE.Therm.scene H N p i =
+            (∫ (U : YM.Wilson.Config G (H.S.side i p)), (H.rep N p i).eval U * f U ∂YM.Wilson.prior G (H.S.side i p)) /
+              YM.Wilson.partition G (H.S.side N p) (H.β N p N)
+YM.Further.IterationRecipe.Record.through : ∀ {G : YM.Gauge} {a : YM.RG.Levels G} {M : YM.Precision.Horizon a}
+  {s : YM.Next.Scheduling.Survey G} {K : YM.Precision.MapPrices} {q : YM.Next.Scheduling.Quote} {v : ℕ → ℕ}
+  {D : YM.RG.Supply.Rolls (s.paper q v)} {Θ : YM.RG.Supply.Protection D} {W : YM.RG.Supply.Delays Θ}
+  {Y : YM.RG.Supply.Bar W} {I : YM.RG.Supply.Wait Y} {B : YM.Next.Scheduling.Beam K D}
+  {k : YM.Precision.Kin M s.B.chart} {A : YM.Extra.Iteration.ClassicalCosts} {U : YM.Extra.Iteration.Apertures}
+  {e : ℕ → ℕ → YM.Next.Scheduling.Exchange} {u : ℕ → ℕ → YM.Next.Scheduling.Postage} {paid : YM.RG.Supply.Paid I a}
+  {tax : YM.Next.Scheduling.Regime B e u W} {hm : M.Suffices K} {eng : YM.Further.IterationRecipe.Engine U A B u k}
+  {r : YM.Progress.DirectedRecipe.Permissions a} {N m p : ℕ} {t : YM.RG.Shoot.Trail a p},
+  YM.Further.IterationRecipe.Record paid tax hm eng r N m p t →
+    ∀ (i : ℕ),
+      m ≤ i →
+        i ≤ N →
+          YM.Progress.DirectedRecipe.PeriodFuture k e u (YM.Further.IterationRecipe.screen r) N p i (t i) ∧
+            YM.Progress.DirectedRecipe.Packed k e u (YM.Further.IterationRecipe.screen r) N i p (t i) ∧
+              YM.Progress.DirectedRecipe.HasSlots (t i).p (t i).activities ∧
+                YM.Extra.Iteration.Ticket M K U A N i (t i).path ∧
+                  ∫ (U : YM.Wilson.Config G (a.S.side i p)), (t i).eval U ∂YM.Wilson.prior G (a.S.side i p) =
+                    YM.Wilson.partition G (a.S.side N p) (t N).beta
+Vintage.YM.RG.History.partition_eq : ∀ {G : YM.Gauge} (A : YM.RG.History G),
+  Vintage.YM.RG.History.Selected A →
+    ∀ (N p m : ℕ),
+      m ≤ N →
+        ∫ (U : YM.Wilson.Config G (A.S.side m p)), (A.rep N p m).eval U ∂YM.Wilson.prior G (A.S.side m p) =
+          YM.Wilson.partition G (A.S.side N p) (A.β N p N)
+Vintage.YM.MergeProof.Accent.conducts : ∀ {G : YM.Gauge} (A : YM.RG.History G) (N p : ℕ) {m k : ℕ} (h : m ≤ k)
+  (hk : k ≤ N) (D : YM.Wilson.Config G (A.S.side N p) → ℂ) (Q : YM.Wilson.Config G (A.S.side k p) → ℂ),
+  Vintage.YM.RG.History.Selected A →
+    MeasureTheory.Integrable
+        (YM.MergeProof.Accent.birth (YM.Stock.census (YM.Lattice.Site (A.S.side m p))) (A.rep N p N) fun i =>
+          -(YM.Push.GridApprox.tilesAt A.S p ⋯).copy i D)
+        (YM.Wilson.prior G (A.levels.S.side N p)) →
+      YM.RG.Envelope D →
+        ∀ {n : ℕ},
+          YM.Cells.Interior (YM.Push.GridApprox.window 0 n) Q →
+            YM.Push.GridApprox.room A.levels m k n →
+              ∀ (s : (YM.Stock.census (YM.Lattice.Site (A.S.side m p))).Mode) (i : ℕ) (hi : i ≤ k),
+                ∫ (U : YM.Wilson.Config G (A.S.side i p)),
+                    (YM.MergeProof.Accent.gust A N p k
+                          (YM.MergeProof.Accent.couple
+                            (YM.MergeProof.Accent.gust A N p N
+                              (YM.MergeProof.Accent.birth (YM.Stock.census (YM.Lattice.Site (A.S.side m p)))
+                                (A.rep N p N) fun i => -(YM.Push.GridApprox.tilesAt A.S p ⋯).copy i D)
+                              k hk)
+                            fun i => (YM.Push.GridApprox.tilesAt A.S p h).copy i Q)
+                          i hi U).part
+                      s ∂YM.Wilson.prior G (A.S.side i p) =
+                  ↑(YM.Wilson.partition G (A.S.side N p) (A.β N p N)) *
+                    YM.Wilson.moment (A.β N p N) (YM.Push.GridApprox.Joint.cutoff A N p h hk D Q ↑s)
+YM.FullVolume.ceiling : ∀ {G : YM.Gauge},
+  G.Simple →
+    ∀ {b : ℝ},
+      0 < b →
+        ∃ q,
+          0 ≤ q ∧
+            q < 1 ∧
+              ∀ (n : YM.Lattice.Side),
+                1 < ↑n → ∀ (β : ℝ), b ≤ β → YM.Wilson.partition G n β ≤ q ^ (3 * Fintype.card (YM.Lattice.Site n) - 3)
+YangMills.TorusFactor.wilson_block_ratio : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ},
+      YangMills.TorusFactor.Budget 4 b →
+        ∀ {n₀ n₁ : YM.Lattice.Side},
+          ↑n₁ = b 0 * ↑n₀ →
+            ∀ {ρ : ℝ},
+              0 < ρ →
+                ρ < 1 →
+                  Real.log (YM.Wilson.partition G n₀ β) - Real.log (YM.Wilson.partition G n₁ β) / ↑(b 0) ^ 4 ≤
+                      YangMills.BoxWinding.theta 4 (b 0) * ρ →
+                    ∀ (k : ℕ) {n : YM.Lattice.Side},
+                      ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                        YangMills.TimeDefectRoute.SliceRatio G β n (Real.exp (Real.log ρ / ↑↑n₀))
+YM.Next.Rank.Array.flow_credit : ∀ {G : YM.Gauge} {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {F : YM.Family G} {N p m k : ℕ} {X : YM.Wilson.Config G (F.side N p) → YM.Next.Rank.Glyph.veil V}
+  (c : YM.Next.Rank.Course F N p k) (hm : m ≤ N) (T : YM.Cells.Tiling (F.side N p)) (s : YM.Next.Rank.Glyph.modes V),
+  (∀ (i : YM.Next.Rank.Glyph.modes V), Continuous fun U => YM.Marker.Poly.part (X U) i) →
+    ∫ (U : YM.Wilson.Config G (F.side m p)),
+        YM.Marker.Poly.part (c.flow (YM.Next.Rank.Array.stamp T (F.beta N p) X) m hm U)
+          (YM.Next.Rank.Glyph.allCells T.Cell s) ∂YM.Wilson.prior G (F.side m p) =
+      ↑(YM.Wilson.partition G (F.side N p) (F.beta N p)) *
+        YM.Wilson.moment (F.beta N p) fun U => ∏ i, T.copy i (fun u => YM.Marker.Poly.part (X u) s) U
+YM.Trace.Cask.forfeit : ∀ {G : YM.Gauge} (H : YM.RG.History G) {p N k : ℕ} (hm : k ≤ N),
+  H.Selected →
+    ∀ (F : YM.Wilson.Config G (H.S.side k p) → ℂ),
+      YM.RG.Envelope F →
+        ∫ (U : YM.Wilson.Config G (H.S.side k p)), ↑((H.rep N p k).eval U) * F U ∂YM.Wilson.prior G (H.S.side k p) =
+          ↑(YM.Wilson.partition G (H.S.side N p) (H.β N p N)) *
+            YM.Wilson.moment (H.β N p N) (YM.Push.GridApprox.backTo H N p hm F)
+YM.Push.Corrected.Wire.vacuum_mass : ∀ {G : YM.Gauge} {C : YM.Family G} {r k p N : ℕ}
+  (B : YM.Push.Corrected.Wire C r k N p) (m : ℕ) (h : m ≤ N),
+  ∫ (U : YM.Wilson.Config G (C.side m p)), B.vacuum m h U ∂YM.Wilson.prior G (C.side m p) =
+    YM.Wilson.partition G (C.side N p) (C.beta N p)
+YM.Push.Corrected.Wire.first_value : ∀ {G : YM.Gauge} {C : YM.Family G} {r k N p : ℕ} {V : Type u_1}
+  [inst : DecidableEq V] [inst_1 : Fintype V] (B : YM.Push.Corrected.Wire C r k N p) (hr : r ≤ N)
+  (P : YM.Wilson.Config G (C.side N p) → YM.Push.Corrected.Marks.Algebra V),
+  (∀ (i : Finset V), Continuous fun U => YM.Push.Corrected.Marks.part (P U) i) →
+    ∀ (z : Finset (YM.Lattice.Site (C.side r p) × V)),
+      ∫ (U : YM.Wilson.Config G (C.side r p)), B.term hr P z U ∂YM.Wilson.prior G (C.side r p) =
+        ↑(YM.Wilson.partition G (C.side N p) (C.beta N p)) *
+          YM.Wilson.moment (C.beta N p) fun U =>
+            YM.Push.Corrected.Marks.part (YM.Push.Corrected.Marks.replicate (YM.Cells.center C.S p hr 0) P U) z
+YM.Push.Corrected.Endpoint.Resolved.under : ∀ {G : YM.Gauge} {C : YM.Family G} {r k N p : ℕ}
+  {B : YM.Push.Corrected.Wire C r k N p} {hr : r ≤ N} {R : YM.RG.Rep G (C.side r p)} {s l σ A Λ d w : ℝ},
+  YM.Push.Corrected.Endpoint.Resolved B hr R s l σ A Λ d w →
+    Real.exp
+          (R.scalar -
+            ↑(Fintype.card (YM.Lattice.Site (C.side r p))) * YM.Push.Corrected.Endpoint.underPrice R s A Λ d) *
+        G.probHaar.real (G.shell (s / 4)) ^ (YM.Push.Corrected.Torus.free (C.side r p)).card ≤
+      YM.Wilson.partition G (C.side N p) (C.beta N p)
+YM.Source.TransferData.integral_marked : ∀ {G : YM.Gauge} {d : ℕ} {F : YM.Labels.Frame G d} {H : YM.RG.History G}
+  {A : YM.Source.Hol G} {C : YM.Source.SectionData F} {N p r : ℕ} {T : YM.Source.TransferData F H N p},
+  H.Selected →
+    T.Based A C r →
+      ∀ (v : F.Coeff) (m : ℕ),
+        r ≤ m →
+          m ≤ N →
+            ∫ (U : YM.Wilson.Config G (H.S.side m p)),
+                (T.entries m (T.terminal.symm v)).density 0 C (H.rep N p m) U ∂YM.Wilson.prior G (H.S.side m p) =
+              ↑(H.S.a m) ^ d * ↑(YM.Wilson.partition G (H.S.side N p) (H.β N p N)) *
+                YM.Wilson.moment (H.β N p N) (T.cylinder C v 0)
+YM.MergeProof.Accent.conducts : ∀ {G : YM.Gauge} (A : YM.RG.History G) (N p : ℕ) {m k : ℕ} (h : m ≤ k) (hk : k ≤ N)
+  (D : YM.Wilson.Config G (A.S.side N p) → ℂ) (Q : YM.Wilson.Config G (A.S.side k p) → ℂ),
+  A.Selected →
+    MeasureTheory.Integrable
+        (YM.MergeProof.Accent.birth (YM.Stock.census (YM.Lattice.Site (A.S.side m p))) (A.rep N p N) fun i =>
+          -(YM.Push.GridApprox.tilesAt A.S p ⋯).copy i D)
+        (YM.Wilson.prior G (A.levels.S.side N p)) →
+      YM.RG.Envelope D →
+        ∀ {n : ℕ},
+          YM.Cells.Interior (YM.Push.GridApprox.window 0 n) Q →
+            YM.Push.GridApprox.room A.levels m k n →
+              ∀ (s : (YM.Stock.census (YM.Lattice.Site (A.S.side m p))).Mode) (i : ℕ) (hi : i ≤ k),
+                ∫ (U : YM.Wilson.Config G (A.S.side i p)),
+                    (YM.MergeProof.Accent.gust A N p k
+                          (YM.MergeProof.Accent.couple
+                            (YM.MergeProof.Accent.gust A N p N
+                              (YM.MergeProof.Accent.birth (YM.Stock.census (YM.Lattice.Site (A.S.side m p)))
+                                (A.rep N p N) fun i => -(YM.Push.GridApprox.tilesAt A.S p ⋯).copy i D)
+                              k hk)
+                            fun i => (YM.Push.GridApprox.tilesAt A.S p h).copy i Q)
+                          i hi U).part
+                      s ∂YM.Wilson.prior G (A.S.side i p) =
+                  ↑(YM.Wilson.partition G (A.S.side N p) (A.β N p N)) *
+                    YM.Wilson.moment (A.β N p N) (YM.Push.GridApprox.Joint.cutoff A N p h hk D Q ↑s)
+YM.Overlay.Lane.from_ : ∀ {G : YM.Gauge} {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {R : YM.Marker.Census V} {H : YM.RG.History G} {N p : ℕ} (L : YM.Overlay.Lane H R N p),
+  H.Selected →
+    ∀ {r : ℕ},
+      L.Works r →
+        ∀ (s : R.Mode) (m : ℕ),
+          r ≤ m →
+            m ≤ N →
+              ∫ (U : YM.Wilson.Config G (H.S.side m p)), L.signal m s U ∂YM.Wilson.prior G (H.S.side m p) =
+                YM.Overlay.Ride.bump (H.S.a m) s L.load * ↑(YM.Wilson.partition G (H.S.side N p) (H.β N p N)) *
+                  YM.Wilson.moment (H.β N p N) (YM.Overlay.Ride.Product L.uses s)
+YM.OPE.Therm.invoice : ∀ {G : YM.Gauge} {H : YM.RG.History G},
+  H.Selected →
+    ∀ {i N p : ℕ},
+      i ≤ N →
+        ∀ (f : YM.Wilson.Config G (H.S.side i p) → ℂ),
+          ∫ (U : YM.Wilson.Config G (H.S.side i p)), ↑((H.rep N p i).eval U) * f U ∂YM.Wilson.prior G (H.S.side i p) =
+            ↑(YM.Wilson.partition G (H.S.side N p) (H.β N p N)) *
+              ∫ (U : YM.Wilson.Config G (H.S.side i p)), f U ∂YM.OPE.Therm.scene H N p i
+YM.RG.History.integral_levelLawC : ∀ {G : YM.Gauge} (A : YM.RG.History G),
+  A.Selected →
+    ∀ {N p m : ℕ},
+      m ≤ N →
+        ∀ (Φ : YM.Wilson.Config G (A.S.side m p) → ℂ),
+          ∫ (V : YM.Wilson.Config G (A.S.side m p)), Φ V ∂A.levelLaw N p m =
+            (↑(YM.Wilson.partition G (A.S.side N p) (A.β N p N)))⁻¹ *
+              ∫ (V : YM.Wilson.Config G (A.S.side m p)), Φ V * ↑((A.rep N p m).eval V) ∂YM.Wilson.prior G (A.S.side m p)
+### [YM.Wilson.partition, Real.log] (theorems): 10 hits
+YangMills.TorusWinding.torusL_cube : ∀ (G : YM.Gauge) (β : ℝ) (m : YM.Lattice.Side),
+  (YangMills.TorusExtension.torusL G β fun x => ↑m) = Real.log (YM.Wilson.partition G m β)
+YangMills.TorusWinding.nd_cube : ∀ (G : YM.Gauge) (β : ℝ) {b : ℕ},
+  0 < b →
+    ∀ {n n' : YM.Lattice.Side},
+      ↑n' = b * ↑n →
+        (YangMills.BoxWinding.nd b (YangMills.TorusExtension.torusL G β) fun x => ↑n) =
+          Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G n' β) / ↑b ^ 4
+YangMills.FluxCost.doublingDefect_ge_time : ∀ (g : YangMills.GaugeGroup) (n : YM.Lattice.Side) {β : ℝ},
+  0 ≤ β →
+    (2 * Real.log (YM.Wilson.partition g.core n β) -
+          Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re) /
+        2 ≤
+      YangMills.StiffnessDoor.doublingDefect g n β
+YangMills.DirectionalStart.torusL_cube : ∀ (G : YM.Gauge) (β : ℝ) (n : YM.Lattice.Side),
+  (YangMills.TorusExtension.torusL G β fun x => ↑n) = Real.log (YM.Wilson.partition G n β)
+YangMills.TorusFactor.wilson_block_defect : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ},
+      YangMills.TorusFactor.Budget 4 b →
+        ∀ {n₀ n₁ : YM.Lattice.Side},
+          ↑n₁ = b 0 * ↑n₀ →
+            ∀ {ρ : ℝ},
+              0 ≤ ρ →
+                ρ ≤ 1 →
+                  Real.log (YM.Wilson.partition G n₀ β) - Real.log (YM.Wilson.partition G n₁ β) / ↑(b 0) ^ 4 ≤
+                      YangMills.BoxWinding.theta 4 (b 0) * ρ →
+                    ∀ (k : ℕ) {n : YM.Lattice.Side},
+                      ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                        YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ ρ ^ YangMills.BlockRoute.W b k / 16
+YangMills.DirectionalStart.torusL_cube_double : ∀ (G : YM.Gauge) (β : ℝ) (n : YM.Lattice.Side),
+  (YangMills.TorusExtension.torusL G β fun x => 2 * ↑n) = Real.log (YM.Wilson.partition G (2 * n) β)
+YangMills.FluxSplit.doublingDefect_split : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s₁ : YM.Lattice.Per n) (s₂ : YM.Lattice.Per (2 * n)) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s₁) < 1 →
+            YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β) (YangMills.FluxSplit.twisted a β z i s₂) < 1 →
+              Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 -
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β)
+                          (YangMills.FluxSplit.twisted a β z i s₂) /
+                        (1 -
+                          YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β)
+                            (YangMills.FluxSplit.twisted a β z i s₂)) /
+                      16 ≤
+                  Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G (2 * n) β) / 16 ∧
+                Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G (2 * n) β) / 16 ≤
+                  Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 +
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s₁) /
+                      (1 -
+                        YangMills.FluxSplit.deficit (YM.Wilson.partition G n β)
+                          (YangMills.FluxSplit.twisted a β z i s₁))
+YangMills.FluxSplit.doublingDefect_le_split : ∀ (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  (g : YangMills.GaugeGroup) {β : ℝ},
+  0 ≤ β →
+    ∀ {z : g.core.El},
+      (∀ (h : g.core.El), z * h = h * z) →
+        ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (n : YM.Lattice.Side) (s₁ : YM.Lattice.Per n)
+          (s₂ : YM.Lattice.Per (2 * n)) {m : ℕ},
+          ↑n = 2 * m + 1 + 1 →
+            YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β) (YangMills.FluxSplit.twisted a β z i s₁) < 1 →
+              YangMills.FluxSplit.deficit (YM.Wilson.partition g.core (2 * n) β)
+                    (YangMills.FluxSplit.twisted a β z i s₂) <
+                  1 →
+                YangMills.StiffnessDoor.doublingDefect g n β ≤
+                  Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 +
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                        (YangMills.FluxSplit.twisted a β z i s₁) /
+                      (1 -
+                        YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                          (YangMills.FluxSplit.twisted a β z i s₁))
+YangMills.FluxCost.timeDefect_ge : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {q : ℕ} [inst : NeZero q] {β : ℝ},
+  0 ≤ β →
+    ∀ {z : G.El},
+      (∀ (h : G.El), z * h = h * z) →
+        z ^ q = 1 →
+          ∀ (i : YM.Slice.Flat YM.timeAxis) (s : YM.Lattice.Per n),
+            Real.log (YM.Wilson.partition G n β) - Real.log (YangMills.FluxCost.noFluxZ β z i s) ≤
+              2 * Real.log (YM.Wilson.partition G n β) -
+                Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re
+YangMills.TorusFactor.wilson_block_ratio : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ → ℕ},
+      YangMills.TorusFactor.Budget 4 b →
+        ∀ {n₀ n₁ : YM.Lattice.Side},
+          ↑n₁ = b 0 * ↑n₀ →
+            ∀ {ρ : ℝ},
+              0 < ρ →
+                ρ < 1 →
+                  Real.log (YM.Wilson.partition G n₀ β) - Real.log (YM.Wilson.partition G n₁ β) / ↑(b 0) ^ 4 ≤
+                      YangMills.BoxWinding.theta 4 (b 0) * ρ →
+                    ∀ (k : ℕ) {n : YM.Lattice.Side},
+                      ↑n = YangMills.BlockRoute.W b k * ↑n₀ →
+                        YangMills.TimeDefectRoute.SliceRatio G β n (Real.exp (Real.log ρ / ↑↑n₀))
+### [YangMills.SliceGaussLaw.periodZ, LE.le] (theorems): 24 hits
+YangMills.OpeningGrowth.wilson_gap_of_square : ∀ {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {K ρ : ℝ},
+      4 ≤ K →
+        0 < ρ →
+          ρ < 1 →
+            ∀ {N₀ n₀ : ℕ},
+              0 < N₀ →
+                ∀ (hn₀ : 0 < n₀),
+                  YangMills.OpeningGrowth.WilsonDiagonalSquare a β K N₀ n₀ →
+                    K * YangMills.OpeningTraceWilson.wilsonD a β N₀ n₀ ≤ ρ →
+                      ∀ (k : ℕ),
+                        ∃ d S,
+                          (∀ (N : ℕ),
+                              0 < N →
+                                Filter.Tendsto (fun j => (S j).Z N) Filter.atTop
+                                  (nhds (YangMills.SliceGaussLaw.periodZ a β N).re)) ∧
+                            ∀ᶠ (j : ℕ) in Filter.atTop,
+                              ∀ (i : Fin (d j)),
+                                i ≠ (S j).top → (S j).lam i / (S j).lam (S j).top ≤ Real.exp (Real.log ρ / ↑N₀)
+YangMills.OpeningTraceWilson.wilson_gap_strong : ∀ {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {c ρ : ℝ},
+      1 ≤ c →
+        0 < ρ →
+          ρ < 1 →
+            ∀ {n₀ : ℕ} (hn₀ : 0 < n₀),
+              8 * c * β * YangMills.SliceGap.stepEnergy a ⟨n₀, hn₀⟩ ≤ ρ →
+                YangMills.OpeningTraceWilson.WilsonDiagonalGrowth a β c 1 n₀ →
+                  ∀ (k : ℕ),
+                    ∃ d S,
+                      (∀ (N : ℕ),
+                          0 < N →
+                            Filter.Tendsto (fun j => (S j).Z N) Filter.atTop
+                              (nhds (YangMills.SliceGaussLaw.periodZ a β N).re)) ∧
+                        ∀ᶠ (j : ℕ) in Filter.atTop,
+                          ∀ (i : Fin (d j)), i ≠ (S j).top → (S j).lam i / (S j).lam (S j).top ≤ ρ
+YangMills.FluxCost.doublingDefect_ge_time : ∀ (g : YangMills.GaugeGroup) (n : YM.Lattice.Side) {β : ℝ},
+  0 ≤ β →
+    (2 * Real.log (YM.Wilson.partition g.core n β) -
+          Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re) /
+        2 ≤
+      YangMills.StiffnessDoor.doublingDefect g n β
+YangMills.SliceGaussLaw.periodZ_nonneg : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β → ∀ {N : ℕ}, 0 < N → 0 ≤ (YangMills.SliceGaussLaw.periodZ a β N).re
+YangMills.TimeDefectRoute.PairRep.mk.sizeOf_spec : ∀ {G : YM.Gauge} {β : ℝ} {n : YM.Lattice.Side} {k : ℕ} {P0 P1 P2 : ℝ}
+  (d : ℕ → ℕ) (S : (j : ℕ) → YangMills.TraceConcentration.Spectrum (Fin (d j)))
+  (traces :
+    ∀ (N : ℕ),
+      0 < N →
+        Filter.Tendsto (fun j => (S j).Z N) Filter.atTop (nhds (YangMills.SliceGaussLaw.periodZ YM.timeAxis β N).re))
+  (R : ℕ) (w : (j : ℕ) → Fin (d j) → Fin (d j) → ℝ) (w_nonneg : ∀ (j : ℕ) (m n : Fin (d j)), 0 ≤ w j m n)
+  (tend0 : Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S j) (w j) 0 (R + 2 * k)) Filter.atTop (nhds P0))
+  (tend1 : Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S j) (w j) k (R + k)) Filter.atTop (nhds P1))
+  (tend2 : Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S j) (w j) (2 * k) R) Filter.atTop (nhds P2)),
+  sizeOf
+      { d := d, S := S, traces := traces, R := R, w := w, w_nonneg := w_nonneg, tend0 := tend0, tend1 := tend1,
+        tend2 := tend2 } =
+    1 + sizeOf R
+YangMills.FluxSectors.wilson_twisted_le : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {a : YM.Axis} {q : ℕ} [inst : NeZero q]
+  {z : G.El} {β : ℝ},
+  0 ≤ β →
+    ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) (m : ℕ) (k : ZMod q),
+      ‖YangMills.FluxSectors.twTrace (YM.Slice.trans n G a) (YM.Slice.heat a β)
+            ((YangMills.FluxSectors.centreTwists a hzq i s).act k) (2 * m + 1)‖ ≤
+        (YangMills.SliceGaussLaw.periodZ a β (2 * m + 1 + 1)).re
+YangMills.SliceGap.slice_spectrum_gap : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    8 * β * YangMills.SliceGap.stepEnergy a n ≤ 1 →
+      ∃ d S,
+        (∀ (N : ℕ),
+            0 < N →
+              Filter.Tendsto (fun k => (S k).Z N) Filter.atTop (nhds (YangMills.SliceGaussLaw.periodZ a β N).re)) ∧
+          ∀ (k : ℕ) (j : Fin (d k)),
+            j ≠ (S k).top → (S k).lam j ≤ 4 * β * YangMills.SliceGap.stepEnergy a n * (S k).lam (S k).top
+YangMills.SliceDoubling.periodZ_pow_two_ge : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    8 * β * YangMills.SliceGap.stepEnergy a n < 1 →
+      ∀ (j : ℕ),
+        Real.exp (-((8 * β * YangMills.SliceGap.stepEnergy a n) ^ 2 ^ j / 4)) *
+              (YangMills.SliceGaussLaw.periodZ a β (2 ^ j)).re ^ 2 ≤
+            (YangMills.SliceGaussLaw.periodZ a β (2 ^ (j + 1))).re ∧
+          (YangMills.SliceGaussLaw.periodZ a β (2 ^ (j + 1))).re ≤ (YangMills.SliceGaussLaw.periodZ a β (2 ^ j)).re ^ 2
+YangMills.OpeningTraceWilson.wilson_gap : ∀ {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {c ρ : ℝ},
+      1 ≤ c →
+        0 < ρ →
+          ρ < 1 →
+            ∀ {N₀ n₀ : ℕ},
+              0 < N₀ →
+                ∀ (hn₀ : 0 < n₀),
+                  YangMills.OpeningTraceWilson.WilsonDiagonalGrowth a β c N₀ n₀ →
+                    YangMills.OpeningTraceWilson.WilsonTimeDefectSmall a β c ρ N₀ n₀ →
+                      ∀ (k : ℕ),
+                        ∃ d S,
+                          (∀ (N : ℕ),
+                              0 < N →
+                                Filter.Tendsto (fun j => (S j).Z N) Filter.atTop
+                                  (nhds (YangMills.SliceGaussLaw.periodZ a β N).re)) ∧
+                            ∀ᶠ (j : ℕ) in Filter.atTop,
+                              ∀ (i : Fin (d j)),
+                                i ≠ (S j).top → (S j).lam i / (S j).lam (S j).top ≤ Real.exp (Real.log ρ / ↑N₀)
+YangMills.FluxCost.periodZ_double_le : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {q : ℕ} [inst : NeZero q] {β : ℝ},
+  0 ≤ β →
+    ∀ {z : G.El},
+      (∀ (h : G.El), z * h = h * z) →
+        z ^ q = 1 →
+          ∀ (i : YM.Slice.Flat YM.timeAxis) (s : YM.Lattice.Per n),
+            (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re ≤
+              YangMills.FluxCost.noFluxZ β z i s * YM.Wilson.partition G n β
+YangMills.SliceGaussLaw.periodZ_im : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β → ∀ {N : ℕ}, 0 < N → (YangMills.SliceGaussLaw.periodZ a β N).im = 0
+YangMills.SliceGaussLaw.periodZ_double_le : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {N : ℕ}, 0 < N → (YangMills.SliceGaussLaw.periodZ a β (2 * N)).re ≤ (YangMills.SliceGaussLaw.periodZ a β N).re ^ 2
+YangMills.ConfinedTrace.tendsto_p : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    ∀ {n : YM.Lattice.Side} {d : ℕ → ℕ} {S : (j : ℕ) → YangMills.TraceConcentration.Spectrum (Fin (d j))},
+      (∀ (M : ℕ),
+          0 < M →
+            Filter.Tendsto (fun j => (S j).Z M) Filter.atTop
+              (nhds (YangMills.SliceGaussLaw.periodZ YM.timeAxis β M).re)) →
+        ∀ {M : ℕ},
+          0 < M →
+            Filter.Tendsto (fun j => (S j).p M) Filter.atTop (nhds (YangMills.SliceDoubling.defect YM.timeAxis β M))
+YangMills.TimeDefectRoute.PairRep.mk.injEq : ∀ {G : YM.Gauge} {β : ℝ} {n : YM.Lattice.Side} {k : ℕ} {P0 P1 P2 : ℝ}
+  (d : ℕ → ℕ) (S : (j : ℕ) → YangMills.TraceConcentration.Spectrum (Fin (d j)))
+  (traces :
+    ∀ (N : ℕ),
+      0 < N →
+        Filter.Tendsto (fun j => (S j).Z N) Filter.atTop (nhds (YangMills.SliceGaussLaw.periodZ YM.timeAxis β N).re))
+  (R : ℕ) (w : (j : ℕ) → Fin (d j) → Fin (d j) → ℝ) (w_nonneg : ∀ (j : ℕ) (m n : Fin (d j)), 0 ≤ w j m n)
+  (tend0 : Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S j) (w j) 0 (R + 2 * k)) Filter.atTop (nhds P0))
+  (tend1 : Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S j) (w j) k (R + k)) Filter.atTop (nhds P1))
+  (tend2 : Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S j) (w j) (2 * k) R) Filter.atTop (nhds P2))
+  (d_1 : ℕ → ℕ) (S_1 : (j : ℕ) → YangMills.TraceConcentration.Spectrum (Fin (d_1 j)))
+  (traces_1 :
+    ∀ (N : ℕ),
+      0 < N →
+        Filter.Tendsto (fun j => (S_1 j).Z N) Filter.atTop (nhds (YangMills.SliceGaussLaw.periodZ YM.timeAxis β N).re))
+  (R_1 : ℕ) (w_1 : (j : ℕ) → Fin (d_1 j) → Fin (d_1 j) → ℝ) (w_nonneg_1 : ∀ (j : ℕ) (m n : Fin (d_1 j)), 0 ≤ w_1 j m n)
+  (tend0_1 :
+    Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S_1 j) (w_1 j) 0 (R_1 + 2 * k)) Filter.atTop (nhds P0))
+  (tend1_1 :
+    Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S_1 j) (w_1 j) k (R_1 + k)) Filter.atTop (nhds P1))
+  (tend2_1 :
+    Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S_1 j) (w_1 j) (2 * k) R_1) Filter.atTop (nhds P2)),
+  ({ d := d, S := S, traces := traces, R := R, w := w, w_nonneg := w_nonneg, tend0 := tend0, tend1 := tend1,
+        tend2 := tend2 } =
+      { d := d_1, S := S_1, traces := traces_1, R := R_1, w := w_1, w_nonneg := w_nonneg_1, tend0 := tend0_1,
+        tend1 := tend1_1, tend2 := tend2_1 }) =
+    (d = d_1 ∧ S ≍ S_1 ∧ R = R_1 ∧ w ≍ w_1)
+YangMills.FluxCost.timeDefect_ge : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {q : ℕ} [inst : NeZero q] {β : ℝ},
+  0 ≤ β →
+    ∀ {z : G.El},
+      (∀ (h : G.El), z * h = h * z) →
+        z ^ q = 1 →
+          ∀ (i : YM.Slice.Flat YM.timeAxis) (s : YM.Lattice.Per n),
+            Real.log (YM.Wilson.partition G n β) - Real.log (YangMills.FluxCost.noFluxZ β z i s) ≤
+              2 * Real.log (YM.Wilson.partition G n β) -
+                Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (2 * ↑n)).re
+YangMills.OpeningSize.wilson_gap_tall : ∀ {G : YM.Gauge} (a : YangMills.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ {c ρ : ℝ},
+      1 ≤ c →
+        0 < ρ →
+          ρ < 1 →
+            ∀ {N₀ n₀ : ℕ},
+              0 < N₀ →
+                ∀ (hn₀ : 0 < n₀),
+                  8 * c * Real.exp (2 * β * YangMills.SliceGap.stepEnergy a ⟨n₀, hn₀⟩) *
+                        YangMills.OpeningSize.ratioR a β ^ (N₀ - 1) ≤
+                      ρ →
+                    YangMills.OpeningTraceWilson.WilsonDiagonalGrowth a β c N₀ n₀ →
+                      ∀ (k : ℕ),
+                        ∃ d S,
+                          (∀ (N : ℕ),
+                              0 < N →
+                                Filter.Tendsto (fun j => (S j).Z N) Filter.atTop
+                                  (nhds (YangMills.SliceGaussLaw.periodZ a β N).re)) ∧
+                            ∀ᶠ (j : ℕ) in Filter.atTop,
+                              ∀ (i : Fin (d j)),
+                                i ≠ (S j).top → (S j).lam i / (S j).lam (S j).top ≤ Real.exp (Real.log ρ / ↑N₀)
+YangMills.TimeDefectRoute.PairRep.mk.inj : ∀ {G : YM.Gauge} {β : ℝ} {n : YM.Lattice.Side} {k : ℕ} {P0 P1 P2 : ℝ}
+  {d : ℕ → ℕ} {S : (j : ℕ) → YangMills.TraceConcentration.Spectrum (Fin (d j))}
+  {traces :
+    ∀ (N : ℕ),
+      0 < N →
+        Filter.Tendsto (fun j => (S j).Z N) Filter.atTop (nhds (YangMills.SliceGaussLaw.periodZ YM.timeAxis β N).re)}
+  {R : ℕ} {w : (j : ℕ) → Fin (d j) → Fin (d j) → ℝ} {w_nonneg : ∀ (j : ℕ) (m n : Fin (d j)), 0 ≤ w j m n}
+  {tend0 : Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S j) (w j) 0 (R + 2 * k)) Filter.atTop (nhds P0)}
+  {tend1 : Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S j) (w j) k (R + k)) Filter.atTop (nhds P1)}
+  {tend2 : Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S j) (w j) (2 * k) R) Filter.atTop (nhds P2)}
+  {d_1 : ℕ → ℕ} {S_1 : (j : ℕ) → YangMills.TraceConcentration.Spectrum (Fin (d_1 j))}
+  {traces_1 :
+    ∀ (N : ℕ),
+      0 < N →
+        Filter.Tendsto (fun j => (S_1 j).Z N) Filter.atTop (nhds (YangMills.SliceGaussLaw.periodZ YM.timeAxis β N).re)}
+  {R_1 : ℕ} {w_1 : (j : ℕ) → Fin (d_1 j) → Fin (d_1 j) → ℝ} {w_nonneg_1 : ∀ (j : ℕ) (m n : Fin (d_1 j)), 0 ≤ w_1 j m n}
+  {tend0_1 :
+    Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S_1 j) (w_1 j) 0 (R_1 + 2 * k)) Filter.atTop (nhds P0)}
+  {tend1_1 :
+    Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S_1 j) (w_1 j) k (R_1 + k)) Filter.atTop (nhds P1)}
+  {tend2_1 :
+    Filter.Tendsto (fun j => YangMills.TimeDefectRoute.form (S_1 j) (w_1 j) (2 * k) R_1) Filter.atTop (nhds P2)},
+  { d := d, S := S, traces := traces, R := R, w := w, w_nonneg := w_nonneg, tend0 := tend0, tend1 := tend1,
+        tend2 := tend2 } =
+      { d := d_1, S := S_1, traces := traces_1, R := R_1, w := w_1, w_nonneg := w_nonneg_1, tend0 := tend0_1,
+        tend1 := tend1_1, tend2 := tend2_1 } →
+    d = d_1 ∧ S ≍ S_1 ∧ R = R_1 ∧ w ≍ w_1
+YangMills.periodZ_own_eq_level : ∀ {G : YM.Gauge} (C : YM.Family G),
+  C.Makes →
+    ∀ (N p m : ℕ),
+      m ≤ N →
+        YangMills.SliceGaussLaw.periodZ YM.timeAxis (C.beta N p) ↑(C.side N p) =
+          ↑(∫ (U : YM.Wilson.Config G (C.side m p)), (C.path.rep N p m).eval U ∂YM.Wilson.prior G (C.side m p))
+YangMills.SliceDoubling.periodZ_pos : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β → ∀ {N : ℕ}, 0 < N → 0 < (YangMills.SliceGaussLaw.periodZ a β N).re
+YangMills.OpeningSize.slice_spectrum_ratio : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) (β : ℝ),
+  0 ≤ β →
+    ∃ d S,
+      (∀ (N : ℕ),
+          0 < N → Filter.Tendsto (fun k => (S k).Z N) Filter.atTop (nhds (YangMills.SliceGaussLaw.periodZ a β N).re)) ∧
+        ∀ (k : ℕ) (i : Fin (d k)), i ≠ (S k).top → (S k).lam i ≤ YangMills.OpeningSize.ratioR a β * (S k).lam (S k).top
+YangMills.SliceGap.periodZ_bounds : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    ∀ (m : ℕ),
+      Real.exp (-β * YangMills.SliceGap.stepEnergy a n) ^ (m + 1) ≤ (YangMills.SliceGaussLaw.periodZ a β (m + 1)).re ∧
+        (YangMills.SliceGaussLaw.periodZ a β (m + 1)).re ≤ 1
+YangMills.SliceGap.periodZ_defect_one : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    (YangMills.SliceGaussLaw.periodZ a β 1).re ^ 2 ≤
+      Real.exp (2 * β * YangMills.SliceGap.stepEnergy a n) * (YangMills.SliceGaussLaw.periodZ a β 2).re
+YangMills.TorusWinding.wilson_wind_clock : ∀ (G : YM.Gauge) (β : ℝ),
+  0 ≤ β →
+    ∀ {b : ℕ},
+      2 ≤ b →
+        ∀ {n₀ n₁ : YM.Lattice.Side},
+          ↑n₁ = b * ↑n₀ →
+            YangMills.TorusWinding.WilsonWindStart G β b n₀ n₁ →
+              ∀ (k : ℕ) {n : YM.Lattice.Side},
+                ↑n = b ^ k * ↑n₀ →
+                  (↑b * Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β ↑n).re -
+                        Real.log (YangMills.SliceGaussLaw.periodZ YM.timeAxis β (b * ↑n)).re) /
+                      ↑b ≤
+                    YangMills.BoxWinding.theta 4 b * (1 / 16) ^ b ^ k
+YangMills.SliceGaussLaw.slice_spectrum : ∀ {n : YM.Lattice.Side} {G : YM.Gauge} (a : YM.Axis) (β : ℝ),
+  0 ≤ β →
+    ∃ d S,
+      ∀ (N : ℕ),
+        0 < N → Filter.Tendsto (fun k => (S k).Z N) Filter.atTop (nhds (YangMills.SliceGaussLaw.periodZ a β N).re)
+### names [pressure, freeenergy, free_energy, logz, logpartition] under [YM, YangMills]: 316 hits
+[YM.AnalyticNext.CalendarScene.Pair.pressure,
+ YM.ConnectedActivityE6.Coat.pressure_mean,
+ YM.Contacts.Transport.Ribbon.pressure,
+ YM.Further.GaussianScalar.pressureRows,
+ YM.Further.GaussianScalar.pressureRows.eq_1,
+ YM.Further.GaussianScalar.pressure_env,
+ YM.Further.PhysicalPeriodLimitF933.Pitch.pressure,
+ YM.Further.RootedInteractingRemainder.Levy.pressure_marginal,
+ YM.Further.RootedInteractingRemainder.Levy.pressure_pointwise,
+ YM.Integrated.pressure_grants,
+ YM.MergeProof.Matric.pressureZ,
+ YM.Multi.Vacuum.Holding.at_pressure,
+ YM.Next.Fluctuations.pressure_pricing,
+ YM.Next.Fluctuations.pressure_queries,
+ YM.OPE.Cards.pressure,
+ YM.OPE.Cards.pressure_character,
+ YM.PhysicalNext.Repeat.Height.pressureYoung,
+ YM.PhysicalNext.Repeat.Sienna.pressures,
+ YM.Pressure.Bond,
+ YM.Pressure.Cell,
+ YM.Pressure.Height,
+ YM.Pressure.Pay,
+ YM.Pressure.Place,
+ YM.Pressure.Road.pairs,
+ YM.Pressure.Road.pairs.eq_1,
+ YM.Pressure.Road.revenue,
+ YM.Pressure.Road.route,
+ YM.Pressure.Road.strips,
+ YM.Pressure.Road.sum_avg,
+ YM.Pressure.Stores,
+ YM.Pressure.Stores.Plot,
+ YM.Pressure.Stores.Plot.casesOn,
+ YM.Pressure.Stores.Plot.consumes,
+ YM.Pressure.Stores.Plot.drive,
+ YM.Pressure.Stores.Plot.list,
+ YM.Pressure.Stores.Plot.mk,
+ YM.Pressure.Stores.Plot.precise,
+ YM.Pressure.Stores.Plot.rec,
+ YM.Pressure.Stores.Plot.recOn,
+ YM.Pressure.Stores.SliceSet,
+ YM.Pressure.Stores.aisles,
+ YM.Pressure.Stores.assessed,
+ YM.Pressure.Stores.assessed.eq_1,
+ YM.Pressure.Stores.casesOn,
+ YM.Pressure.Stores.coordN,
+ YM.Pressure.Stores.coordN.eq_1,
+ YM.Pressure.Stores.costs,
+ YM.Pressure.Stores.ctorIdx,
+ YM.Pressure.Stores.dome,
+ YM.Pressure.Stores.dome.eq_1,
+ YM.Pressure.Stores.drives,
+ YM.Pressure.Stores.flags,
+ YM.Pressure.Stores.hit,
+ YM.Pressure.Stores.intern,
+ YM.Pressure.Stores.intern.eq_1,
+ YM.Pressure.Stores.limit,
+ YM.Pressure.Stores.limit.eq_1,
+ YM.Pressure.Stores.mk,
+ YM.Pressure.Stores.mk.inj,
+ YM.Pressure.Stores.mk.injEq,
+ YM.Pressure.Stores.mk.noConfusion,
+ YM.Pressure.Stores.mk.sizeOf_spec,
+ YM.Pressure.Stores.noConfusion,
+ YM.Pressure.Stores.noConfusionType,
+ YM.Pressure.Stores.outs,
+ YM.Pressure.Stores.outs.eq_1,
+ YM.Pressure.Stores.place,
+ YM.Pressure.Stores.place.eq_1,
+ YM.Pressure.Stores.rec,
+ YM.Pressure.Stores.recOn,
+ YM.Pressure.Stores.shares,
+ YM.Pressure.Stores.shares.eq_1,
+ YM.Pressure.Stores.spend,
+ YM.Pressure.Stores.spend.eq_1,
+ YM.Pressure.Stores.swell,
+ YM.Pressure.Stores.tallc,
+ YM.Pressure.Stores.tallc.eq_1,
+ YM.Pressure.Stores.talli,
+ YM.Pressure.Stores.talli.eq_1,
+ YM.Pressure.Stores.talll,
+ YM.Pressure.Stores.talll.eq_1,
+ YM.Pressure.Stores.talln,
+ YM.Pressure.Stores.talln.eq_1,
+ YM.Pressure.Stores.tally,
+ YM.Pressure.Stores.tally.eq_1,
+ YM.Pressure.Stores.tides,
+ YM.Pressure.Stores.till,
+ YM.Pressure.Teller,
+ YM.Pressure.Teller.C,
+ YM.Pressure.Teller.Funds,
+ YM.Pressure.Teller.Funds.atStep,
+ YM.Pressure.Teller.Funds.casesOn,
+ YM.Pressure.Teller.Funds.crosses,
+ YM.Pressure.Teller.Funds.feeds,
+ YM.Pressure.Teller.Funds.high,
+ YM.Pressure.Teller.Funds.kernel,
+ YM.Pressure.Teller.Funds.knobs,
+ YM.Pressure.Teller.Funds.low,
+ YM.Pressure.Teller.Funds.mk,
+ YM.Pressure.Teller.Funds.rec,
+ YM.Pressure.Teller.Funds.recOn,
+ YM.Pressure.Teller.Funds.tilts,
+ YM.Pressure.Teller.Grants,
+ YM.Pressure.Teller.Grants.casesOn,
+ YM.Pressure.Teller.Grants.mk,
+ YM.Pressure.Teller.Grants.precedes,
+ YM.Pressure.Teller.Grants.rec,
+ YM.Pressure.Teller.Grants.recOn,
+ YM.Pressure.Teller.Serves,
+ YM.Pressure.Teller.Serves.casesOn,
+ YM.Pressure.Teller.Serves.late,
+ YM.Pressure.Teller.Serves.mk,
+ YM.Pressure.Teller.Serves.rec,
+ YM.Pressure.Teller.Serves.recOn,
+ YM.Pressure.Teller.below,
+ YM.Pressure.Teller.bind,
+ YM.Pressure.Teller.casesOn,
+ YM.Pressure.Teller.cash,
+ YM.Pressure.Teller.ctorIdx,
+ YM.Pressure.Teller.j,
+ YM.Pressure.Teller.live,
+ YM.Pressure.Teller.mk,
+ YM.Pressure.Teller.mk.inj,
+ YM.Pressure.Teller.mk.injEq,
+ YM.Pressure.Teller.mk.noConfusion,
+ YM.Pressure.Teller.mk.sizeOf_spec,
+ YM.Pressure.Teller.noConfusion,
+ YM.Pressure.Teller.noConfusionType,
+ YM.Pressure.Teller.rec,
+ YM.Pressure.Teller.recOn,
+ YM.Pressure.Teller.top,
+ YM.Pressure.Teller.width,
+ YM.Pressure.Teller.η,
+ YM.Pressure.Testing.Ringing,
+ YM.Pressure.Testing.Ringing.casesOn,
+ YM.Pressure.Testing.Ringing.mk,
+ YM.Pressure.Testing.Ringing.rec,
+ YM.Pressure.Testing.Ringing.recOn,
+ YM.Pressure.Testing.Ringing.receipts,
+ YM.Pressure.Testing.Stamp,
+ YM.Pressure.Testing.Stamp.casesOn,
+ YM.Pressure.Testing.Stamp.commission,
+ YM.Pressure.Testing.Stamp.mk,
+ YM.Pressure.Testing.Stamp.pos,
+ YM.Pressure.Testing.Stamp.rec,
+ YM.Pressure.Testing.Stamp.recOn,
+ YM.Pressure.Testing.notation_ticket,
+ YM.Pressure.Testing.proceeds,
+ YM.Pressure.Testing.query,
+ YM.Pressure.Testing.ships,
+ YM.Pressure.Tube,
+ YM.Pressure.Tube.Mv,
+ YM.Pressure.Tube.Mv.eq_1,
+ YM.Pressure.Tube.Mw,
+ YM.Pressure.Tube.Mw.eq_1,
+ YM.Pressure.Tube.N,
+ YM.Pressure.Tube.R,
+ YM.Pressure.Tube.Xf,
+ YM.Pressure.Tube.Xf.eq_1,
+ YM.Pressure.Tube.Xn,
+ YM.Pressure.Tube.Xn.eq_1,
+ YM.Pressure.Tube.Z,
+ YM.Pressure.Tube.Z.eq_1,
+ YM.Pressure.Tube.casesOn,
+ YM.Pressure.Tube.ctorIdx,
+ YM.Pressure.Tube.down,
+ YM.Pressure.Tube.high,
+ YM.Pressure.Tube.locates,
+ YM.Pressure.Tube.low,
+ YM.Pressure.Tube.mk,
+ YM.Pressure.Tube.mk.inj,
+ YM.Pressure.Tube.mk.injEq,
+ YM.Pressure.Tube.mk.noConfusion,
+ YM.Pressure.Tube.mk.sizeOf_spec,
+ YM.Pressure.Tube.monetary,
+ YM.Pressure.Tube.noConfusion,
+ YM.Pressure.Tube.noConfusionType,
+ YM.Pressure.Tube.rec,
+ YM.Pressure.Tube.recOn,
+ YM.Pressure.Tube.up,
+ YM.Pressure.Tube.vision,
+ YM.Pressure.Tube.vision.eq_1,
+ YM.Pressure.Tube.workC,
+ YM.Pressure.Tube.workC.eq_1,
+ YM.Pressure.Tube.workD,
+ YM.Pressure.Tube.workD.eq_1,
+ YM.Pressure.Tube.workF,
+ YM.Pressure.Tube.workF.eq_1,
+ YM.Pressure.Tube.workI,
+ YM.Pressure.Tube.workI.eq_1,
+ YM.Pressure.Tube.workL,
+ YM.Pressure.Tube.workL.eq_1,
+ YM.Pressure.Tube.workN,
+ YM.Pressure.Tube.workN.eq_1,
+ YM.Pressure.Tube.Φ,
+ YM.Pressure.Tube.Φ',
+ YM.Pressure.Twin,
+ YM.Pressure.arity,
+ YM.Pressure.betaF,
+ YM.Pressure.betaF.eq_1,
+ YM.Pressure.box_length,
+ YM.Pressure.casted,
+ YM.Pressure.casted.eq_1,
+ YM.Pressure.centerRoot,
+ YM.Pressure.centerRoot.eq_1,
+ YM.Pressure.chord_cyc,
+ YM.Pressure.chord_gap,
+ YM.Pressure.cluster,
+ YM.Pressure.comp,
+ YM.Pressure.corners,
+ YM.Pressure.crown,
+ YM.Pressure.crown.eq_1,
+ YM.Pressure.cuff,
+ YM.Pressure.cuff.eq_1,
+ YM.Pressure.discord,
+ YM.Pressure.discord.eq_1,
+ YM.Pressure.edges_ge,
+ YM.Pressure.fallback,
+ YM.Pressure.fiery,
+ YM.Pressure.fiery.eq_1,
+ YM.Pressure.fuel,
+ YM.Pressure.gk,
+ YM.Pressure.income,
+ YM.Pressure.income.eq_1,
+ YM.Pressure.income_bounds,
+ YM.Pressure.indicated,
+ YM.Pressure.kick,
+ YM.Pressure.kick.eq_1,
+ YM.Pressure.lane,
+ YM.Pressure.lane.eq_1,
+ YM.Pressure.largeT,
+ YM.Pressure.largeT.eq_1,
+ YM.Pressure.leap,
+ YM.Pressure.leap.eq_1,
+ YM.Pressure.levels,
+ YM.Pressure.light,
+ YM.Pressure.macroR,
+ YM.Pressure.macroR.eq_1,
+ YM.Pressure.marginal,
+ YM.Pressure.mean,
+ YM.Pressure.mean.eq_1,
+ YM.Pressure.mesh,
+ YM.Pressure.mesh.eq_1,
+ YM.Pressure.offsets,
+ YM.Pressure.one,
+ YM.Pressure.pad,
+ YM.Pressure.per_nn,
+ YM.Pressure.permute,
+ YM.Pressure.pinPos,
+ YM.Pressure.pinPos.eq_1,
+ YM.Pressure.plank,
+ YM.Pressure.plank.eq_1,
+ YM.Pressure.planting,
+ YM.Pressure.plotted,
+ YM.Pressure.plotted.eq_1,
+ YM.Pressure.pole,
+ YM.Pressure.pole.eq_1,
+ YM.Pressure.port,
+ YM.Pressure.positive_step,
+ YM.Pressure.price_query,
+ YM.Pressure.price_square,
+ YM.Pressure.priced,
+ YM.Pressure.priced.eq_1,
+ YM.Pressure.qdc,
+ YM.Pressure.radiusB,
+ YM.Pressure.rated,
+ YM.Pressure.rated.eq_1,
+ YM.Pressure.risks,
+ YM.Pressure.route_sum,
+ YM.Pressure.shifted,
+ YM.Pressure.shoot,
+ YM.Pressure.shoot.eq_1,
+ YM.Pressure.shorten,
+ YM.Pressure.shorten.eq_1,
+ YM.Pressure.shortenTerm,
+ YM.Pressure.shortenTerm.eq_1,
+ YM.Pressure.slide,
+ YM.Pressure.slide.eq_1,
+ YM.Pressure.slidings,
+ YM.Pressure.spread,
+ YM.Pressure.startPos,
+ YM.Pressure.step_cost,
+ YM.Pressure.subline,
+ YM.Pressure.synchronized,
+ YM.Pressure.temp,
+ YM.Pressure.temp.eq_1,
+ YM.Pressure.thinned,
+ YM.Pressure.thinned.eq_1,
+ YM.Pressure.toll,
+ YM.Pressure.toll.eq_1,
+ YM.Pressure.translateHeight,
+ YM.Pressure.translator,
+ YM.Pressure.traverse,
+ YM.Pressure.trunk,
+ YM.Pressure.trunk.eq_1,
+ YM.Pressure.uloc,
+ YM.Pressure.unzip,
+ YM.Pressure.unzip.eq_1,
+ YM.Pressure.upstream,
+ YM.Pressure.usable,
+ YM.Pressure.wire,
+ YM.Pressure.wire.eq_1,
+ YM.Pressure.wraps,
+ YM.Pressure.zip,
+ YM.Pressure.zip.eq_1,
+ YM.Push.PriceCompiler.PressureGate,
+ YM.Push.PriceCompiler.pressureFloors,
+ YM.RemainderComparison.Cadenza.Temper.pressure,
+ YM.Trace.Over.LogZoom,
+ YM.WardBin.Array.pressure,
+ YM.WilsonBulk.Parapet.pressureI,
+ YM.WilsonBulk.Parapet.pressureI.eq_1,
+ YM.WilsonBulk.Parapet.pressure_cash,
+ YM.WilsonBulk.Parapet.pressure_style,
+ YangMills.OpeningGrowth.fockLogZ,
+ YangMills.OpeningGrowth.wilsonLogZ]

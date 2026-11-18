@@ -1,0 +1,163 @@
+scratch_stitch/search3.lean:261:8: error: Type mismatch
+  findName
+    ["rapid", "velocity", "gravity", "extensive", "stringt", "tube", "windingenergy", "fluxenergy", "perlink", "linear",
+      "loopmass", "loopgap", "lightest", "flux_gap", "fluxgap", "sectorgap", "sector_gap", "sectorratio"]
+has type
+  List Name → CommandElabM Unit
+but is expected to have type
+  CommandElabM ?m.2
+scratch_stitch/search3.lean:263:2: error: unexpected token '['; expected command
+### [YangMills.FluxSectors.flux, LE.le] (theorems): 3 hits
+YangMills.FluxSplit.sector_ofReal : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+      ↑n = 2 * m + 1 + 1 →
+        ∀ (e : ZMod q),
+          ↑(YangMills.FluxSplit.sector a β hzq i s e) =
+            YangMills.FluxSectors.flux (YangMills.FluxSectors.centreTwists a hzq i s) (YM.Slice.heat a β) (↑n - 1) e
+YangMills.FluxSectors.flux_nonneg : ∀ {X : Type u_1} [inst : MeasurableSpace X] [inst_1 : MetricSpace X] [BorelSpace X]
+  [CompactSpace X] [SecondCountableTopology X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ] {q : ℕ}
+  [inst_6 : NeZero q] (ρ : YangMills.FluxSectors.Twists μ q) (T : YM.TimeKernel.K X),
+  Continuous (Function.uncurry T) →
+    (∀ (x y : X), star (T x y) = T y x) → ∀ (m : ℕ) (e : ZMod q), 0 ≤ YangMills.FluxSectors.flux ρ T (2 * m + 1) e
+YangMills.FluxSectors.wilson_flux_nonneg : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} {a : YM.Axis} {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) (m : ℕ) (e : ZMod q),
+      0 ≤ YangMills.FluxSectors.flux (YangMills.FluxSectors.centreTwists a hzq i s) (YM.Slice.heat a β) (2 * m + 1) e
+### [YangMills.FluxSplit.sector] (all): 5 hits
+YangMills.FluxSplit.sector_ofReal : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+      ↑n = 2 * m + 1 + 1 →
+        ∀ (e : ZMod q),
+          ↑(YangMills.FluxSplit.sector a β hzq i s e) =
+            YangMills.FluxSectors.flux (YangMills.FluxSectors.centreTwists a hzq i s) (YM.Slice.heat a β) (↑n - 1) e
+YangMills.FluxSplit.sector_nonneg : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+      ↑n = 2 * m + 1 + 1 → ∀ (e : ZMod q), 0 ≤ YangMills.FluxSplit.sector a β hzq i s e
+YangMills.FluxSplit.sector.congr_simp : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z z_1 : G.El} (e_z : z = z_1) (β β_1 : ℝ),
+  β = β_1 →
+    ∀ (hzq : z ^ q = 1) (i i_1 : YM.Slice.Flat a),
+      i = i_1 →
+        ∀ (s s_1 : YM.Lattice.Per n),
+          s = s_1 →
+            ∀ (e e_1 : ZMod q),
+              e = e_1 → YangMills.FluxSplit.sector a β hzq i s e = YangMills.FluxSplit.sector a β_1 ⋯ i_1 s_1 e_1
+YangMills.FluxSplit.sum_sector : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  {z : G.El} (β : ℝ) (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n),
+  ∑ e, YangMills.FluxSplit.sector a β hzq i s e = YM.Wilson.partition G n β
+YangMills.FluxSplit.twisted_eq_sum : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          ∀ (r : ZMod q),
+            ↑(YangMills.FluxSplit.twisted a β z i s r) =
+              ∑ e, (YangMills.FluxSectors.chi q) (r * e) * ↑(YangMills.FluxSplit.sector a β hzq i s e)
+### [YangMills.FluxSplit.twisted, LE.le] (theorems): 5 hits
+YangMills.FluxSplit.noFlux_pos : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s) < 1 →
+            0 < YangMills.FluxSplit.noFlux a β hzq i s
+YangMills.FluxSplit.excited_wilson : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YM.Wilson.partition G n β - YangMills.FluxSplit.noFlux a β hzq i s =
+            YM.Wilson.partition G n β *
+              YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s)
+YangMills.FluxSplit.doublingDefect_split : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s₁ : YM.Lattice.Per n) (s₂ : YM.Lattice.Per (2 * n)) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s₁) < 1 →
+            YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β) (YangMills.FluxSplit.twisted a β z i s₂) < 1 →
+              Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 -
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β)
+                          (YangMills.FluxSplit.twisted a β z i s₂) /
+                        (1 -
+                          YangMills.FluxSplit.deficit (YM.Wilson.partition G (2 * n) β)
+                            (YangMills.FluxSplit.twisted a β z i s₂)) /
+                      16 ≤
+                  Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G (2 * n) β) / 16 ∧
+                Real.log (YM.Wilson.partition G n β) - Real.log (YM.Wilson.partition G (2 * n) β) / 16 ≤
+                  Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 +
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition G n β) (YangMills.FluxSplit.twisted a β z i s₁) /
+                      (1 -
+                        YangMills.FluxSplit.deficit (YM.Wilson.partition G n β)
+                          (YangMills.FluxSplit.twisted a β z i s₁))
+YangMills.FluxSplit.doublingDefect_le_split : ∀ (a : YangMills.Axis) {q : ℕ} [inst : NeZero q]
+  (g : YangMills.GaugeGroup) {β : ℝ},
+  0 ≤ β →
+    ∀ {z : g.core.El},
+      (∀ (h : g.core.El), z * h = h * z) →
+        ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (n : YM.Lattice.Side) (s₁ : YM.Lattice.Per n)
+          (s₂ : YM.Lattice.Per (2 * n)) {m : ℕ},
+          ↑n = 2 * m + 1 + 1 →
+            YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β) (YangMills.FluxSplit.twisted a β z i s₁) < 1 →
+              YangMills.FluxSplit.deficit (YM.Wilson.partition g.core (2 * n) β)
+                    (YangMills.FluxSplit.twisted a β z i s₂) <
+                  1 →
+                YangMills.StiffnessDoor.doublingDefect g n β ≤
+                  Real.log (YangMills.FluxSplit.noFlux a β hzq i s₁) -
+                      Real.log (YangMills.FluxSplit.noFlux a β hzq i s₂) / 16 +
+                    YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                        (YangMills.FluxSplit.twisted a β z i s₁) /
+                      (1 -
+                        YangMills.FluxSplit.deficit (YM.Wilson.partition g.core n β)
+                          (YangMills.FluxSplit.twisted a β z i s₁))
+YangMills.FluxSplit.twisted_eq_sum : ∀ {G : YM.Gauge} {n : YM.Lattice.Side} (a : YangMills.Axis) {q : ℕ}
+  [inst : NeZero q] {z : G.El} {β : ℝ},
+  0 ≤ β →
+    (∀ (h : G.El), z * h = h * z) →
+      ∀ (hzq : z ^ q = 1) (i : YM.Slice.Flat a) (s : YM.Lattice.Per n) {m : ℕ},
+        ↑n = 2 * m + 1 + 1 →
+          ∀ (r : ZMod q),
+            ↑(YangMills.FluxSplit.twisted a β z i s r) =
+              ∑ e, (YangMills.FluxSectors.chi q) (r * e) * ↑(YangMills.FluxSplit.sector a β hzq i s e)
+### [YangMills.FluxCost.sector] (all): 4 hits
+YangMills.FluxCost.sector_nn : ∀ {X : Type u_1} [inst : MeasurableSpace X] [inst_1 : MetricSpace X] [BorelSpace X]
+  [CompactSpace X] [SecondCountableTopology X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ] {q : ℕ}
+  [inst_6 : NeZero q] {ρ : YangMills.FluxSectors.Twists μ q} {T : YM.TimeKernel.K X},
+  YangMills.FluxCost.Invariant ρ T →
+    YM.Analysis.NNKernel T → ∀ (e : ZMod q), YM.Analysis.NNKernel (YangMills.FluxCost.sector ρ T e)
+YangMills.FluxCost.sector.congr_simp : ∀ {X : Type u_1} [inst : MeasurableSpace X] [inst_1 : MetricSpace X]
+  {μ : MeasureTheory.Measure X} {q : ℕ} [inst_2 : NeZero q] (ρ ρ_1 : YangMills.FluxSectors.Twists μ q),
+  ρ = ρ_1 →
+    ∀ (T T_1 : YM.TimeKernel.K X),
+      T = T_1 →
+        ∀ (e e_1 : ZMod q),
+          e = e_1 →
+            ∀ (a a_1 : X),
+              a = a_1 →
+                ∀ (a_2 a_3 : X),
+                  a_2 = a_3 → YangMills.FluxCost.sector ρ T e a a_2 = YangMills.FluxCost.sector ρ_1 T_1 e_1 a_1 a_3
+YangMills.FluxCost.sector_cont : ∀ {X : Type u_1} [inst : MeasurableSpace X] [inst_1 : MetricSpace X] [BorelSpace X]
+  [CompactSpace X] [SecondCountableTopology X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ] {q : ℕ}
+  [inst_6 : NeZero q] {ρ : YangMills.FluxSectors.Twists μ q} {T : YM.TimeKernel.K X},
+  Continuous (Function.uncurry T) → ∀ (e : ZMod q), Continuous (Function.uncurry (YangMills.FluxCost.sector ρ T e))
+YangMills.FluxCost.closed_sector : ∀ {X : Type u_1} [inst : MeasurableSpace X] [inst_1 : MetricSpace X] [BorelSpace X]
+  [CompactSpace X] [SecondCountableTopology X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ] {q : ℕ}
+  [inst_6 : NeZero q] {ρ : YangMills.FluxSectors.Twists μ q} {T : YM.TimeKernel.K X},
+  YangMills.FluxCost.Invariant ρ T →
+    Continuous (Function.uncurry T) →
+      ∀ (N : ℕ) (e : ZMod q),
+        YM.TimeKernel.closed μ (List.replicate (N + 1) (YangMills.FluxCost.sector ρ T e)) =
+          YangMills.FluxSectors.flux ρ T N e

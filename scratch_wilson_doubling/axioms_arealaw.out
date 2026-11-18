@@ -4,3 +4,5 @@
 'YangMills.WilsonAreaLaw.jointExistenceWithGap_and_wilsonArea' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'YangMills.WilsonAreaLaw.wilson_le_doublingDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.WilsonAreaLaw.wilson_at_start_of_ownStart' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,667 @@
+### [YangMills.LatticeLetter.letter] (theorems): 54 hits
+YangMills.LatticeLetter.letter_mem : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β → -1 ≤ YangMills.LatticeLetter.letter G β ∧ YangMills.LatticeLetter.letter G β ≤ 1
+YangMills.LatticeLetter.letter_mul_linkZ : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β →
+    YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β =
+      ∫ (g : G.El), YangMills.LatticeLetter.ret G g * YangMills.LatticeLetter.linkWeight G β g ∂G.probHaar
+YangMills.LetterCoupling.letter_zero_unitary : ∀ (n : ℕ),
+  YangMills.LatticeLetter.letter (YangMills.UnitaryCommutant.unitaryGauge n) 0 = 0
+YangMills.PlaquetteAngle.block_sub_curve : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β →
+    ∀ (q : ℝ),
+      q + 1 - 2 * √q * YangMills.LatticeLetter.letter G β =
+        LadderGap.rotEnergy q (YangMills.PlaquetteAngle.letterAngle G β)
+YangMills.PlaquetteDecay.plaquette_decay_su : ∀ {n : YM.Lattice.Side} (a : YM.Axis) (d : ℕ) {β : ℝ},
+  0 ≤ β →
+    1 < ↑n →
+      ∀ (f : YM.Slice.SmallFace a n) (t : ℕ) (X : YM.Slice.Leaf (YangMills.SpecialUnitary.suGauge d) a n),
+        (YangMills.PlaquetteDecay.kinStep (YangMills.SpecialUnitary.suGauge d) a β)^[t]
+            (YangMills.PlaquetteDecay.plaq (YangMills.SpecialUnitary.suGauge d) a f) X =
+          (YangMills.PlaquetteDecay.kinStep (YangMills.SpecialUnitary.suGauge d) a β)^[t] (fun x => 1) X *
+              ↑(YangMills.LatticeLetter.letter (YangMills.SpecialUnitary.suGauge d) β) ^ (4 * t) *
+            YangMills.PlaquetteDecay.plaq (YangMills.SpecialUnitary.suGauge d) a f X
+YangMills.PlaquetteAngle.curve_le : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β → ∀ (q : ℝ), 2 * √q * YangMills.LatticeLetter.letter G β ≤ 2 * √q
+YangMills.PlaquetteLetter.kin_plaquette : ∀ (G : YM.Gauge) {n : YM.Lattice.Side} (a : YM.Axis),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        1 < ↑n →
+          ∀ (X : YM.Slice.Leaf G a n) (f : YM.Slice.SmallFace a n),
+            ∫ (Y : YM.Slice.Tile a n → G.El),
+                YangMills.PlaquetteLetter.kin G a β X Y *
+                  Matrix.trace (G.mat (YM.Slice.smallLoop a Y f)) ∂YM.Slice.trans n G a =
+              ↑(YangMills.LatticeLetter.linkZ G β) ^ Fintype.card (YM.Slice.Tile a n) *
+                  ↑(YangMills.LatticeLetter.letter G β) ^ 4 *
+                Matrix.trace (G.mat (YM.Slice.smallLoop a X f))
+YangMills.LetterCoupling.exists_letter_su : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ {q : ℝ}, 1 < q → ∃ β, 0 ≤ β ∧ YangMills.LatticeLetter.letter (YangMills.SpecialUnitary.suGauge n) β ^ 4 = q⁻¹
+YangMills.PlaquetteAngle.ladder_of_corner : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β →
+    ∀ {n : ℕ},
+      YangMills.PlaquetteAngle.letterAngle G β = Real.pi / ↑n →
+        4 * YangMills.LatticeLetter.letter G β ^ 2 = LadderGap.ladderS n
+YangMills.LetterCoupling.letter_zero_eq_zero : ∀ (G : YM.Gauge) {z : G.El} {ω : ℂ},
+  G.mat z = ω • 1 → ω ≠ 1 → YangMills.LatticeLetter.letter G 0 = 0
+YangMills.PlaquetteAngle.curve_ratio_sq_le : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β → ∀ {q : ℝ}, 0 ≤ q → (2 * √q * YangMills.LatticeLetter.letter G β / (q + 1)) ^ 2 ≤ 4 * q / (q + 1) ^ 2
+YangMills.PlaquetteAngle.block_gap : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β → ∀ {q : ℝ}, 0 ≤ q → (√q - 1) ^ 2 ≤ q + 1 - 2 * √q * YangMills.LatticeLetter.letter G β
+YangMills.LetterCoupling.exists_letter_pow_four_eq_inv : ∀ (G : YM.Gauge),
+  YangMills.LatticeLetter.letter G 0 = 0 → ∀ {q : ℝ}, 1 < q → ∃ β, 0 ≤ β ∧ YangMills.LatticeLetter.letter G β ^ 4 = q⁻¹
+YangMills.LatticeLetter.abs_letter_sub_le : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β → |YangMills.LatticeLetter.letter G β - YangMills.LatticeLetter.letter G 0| ≤ 2 * (Real.exp (2 * β) - 1)
+YangMills.LetterCoupling.continuousOn_letter : ∀ (G : YM.Gauge),
+  ContinuousOn (YangMills.LatticeLetter.letter G) (Set.Ici 0)
+YangMills.LetterFlip.abs_letter_lt_one_iff : ∀ (G : YM.Gauge) (β : ℝ),
+  |YangMills.LatticeLetter.letter G β| < 1 ↔
+    0 < YangMills.LetterFlip.flipFraction G β ∧ YangMills.LetterFlip.flipFraction G β < 1
+YangMills.LetterCoupling.letter_zero_su : ∀ (n : ℕ),
+  1 ≤ n → YangMills.LatticeLetter.letter (YangMills.SpecialUnitary.suGauge n) 0 = 0
+YangMills.LetterCoupling.relPlaq_eq : ∀ {G : YM.Gauge},
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        ∀ (a : YM.Axis) {n : YM.Lattice.Side},
+          1 < ↑n →
+            ∀ (f : YM.Slice.SmallFace a n) (X : YM.Slice.Leaf G a n) (k : ℕ),
+              YangMills.LetterCoupling.relPlaq a β f X k =
+                ↑(YangMills.LatticeLetter.letter G β) ^ (4 * k) * YangMills.PlaquetteDecay.plaq G a f X
+YangMills.PlaquetteLetter.kinetic_plaquette : ∀ (G : YM.Gauge) {n : YM.Lattice.Side} (a : YM.Axis),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        1 < ↑n →
+          ∀ (X : YM.Slice.Leaf G a n) (u : YM.Slice.Thread G a n) (f : YM.Slice.SmallFace a n),
+            ∫ (Y : YM.Slice.Tile a n → G.El),
+                ↑(Real.exp (-β * YM.Slice.transition a X Y u)) *
+                  Matrix.trace (G.mat (YM.Slice.smallLoop a Y f)) ∂YM.Slice.trans n G a =
+              ↑(YangMills.LatticeLetter.linkZ G β) ^ Fintype.card (YM.Slice.Tile a n) *
+                  ↑(YangMills.LatticeLetter.letter G β) ^ 4 *
+                Matrix.trace (G.mat (YM.Slice.smallLoop a X f))
+YangMills.LetterFlip.letter_eq_zero_iff_half : ∀ (G : YM.Gauge) (β : ℝ),
+  YangMills.LatticeLetter.letter G β = 0 ↔ YangMills.LetterFlip.flipFraction G β = 1 / 2
+YangMills.PlaquetteDecay.plaquette_decay_flip : ∀ (G : YM.Gauge) {n : YM.Lattice.Side} (a : YM.Axis),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        1 < ↑n →
+          ∀ (f : YM.Slice.SmallFace a n) (t : ℕ) (X : YM.Slice.Leaf G a n) {q : ℝ},
+            YangMills.LatticeLetter.letter G β ^ 4 = q⁻¹ →
+              (YangMills.PlaquetteDecay.kinStep G a β)^[t] (YangMills.PlaquetteDecay.plaq G a f) X =
+                (YangMills.PlaquetteDecay.kinStep G a β)^[t] (fun x => 1) X * ↑q⁻¹ ^ t *
+                  YangMills.PlaquetteDecay.plaq G a f X
+YangMills.LetterCoupling.plaqLoss_succ : ∀ {G : YM.Gauge},
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        ∀ (a : YM.Axis) {n : YM.Lattice.Side},
+          1 < ↑n →
+            ∀ (f : YM.Slice.SmallFace a n) (X : YM.Slice.Leaf G a n) (k : ℕ),
+              YangMills.LetterCoupling.plaqLoss a β f X (k + 1) =
+                YangMills.LatticeLetter.letter G β ^ 4 * YangMills.LetterCoupling.plaqLoss a β f X k
+YangMills.LetterCoupling.exists_letter_ge : ∀ (G : YM.Gauge) {t : ℝ},
+  t < 1 → ∃ β, 0 ≤ β ∧ t ≤ YangMills.LatticeLetter.letter G β
+YangMills.PlaquetteLetter.kinetic_entry_inv : ∀ (G : YM.Gauge),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        ∀ (h : G.El) (i j : Fin G.repDim),
+          ∫ (g : G.El), ↑(YangMills.LatticeLetter.linkWeight G β (h * g⁻¹)) * G.mat g⁻¹ i j ∂G.probHaar =
+            ↑(YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β) * G.mat h⁻¹ i j
+YangMills.UnitaryCommutant.kin_plaquette_unitary : ∀ (d : ℕ) {n : YM.Lattice.Side} (a : YM.Axis) {β : ℝ},
+  0 ≤ β →
+    1 < ↑n →
+      ∀ (X : YM.Slice.Leaf (YangMills.UnitaryCommutant.unitaryGauge d) a n) (f : YM.Slice.SmallFace a n),
+        ∫ (Y : YM.Slice.Tile a n → (YangMills.UnitaryCommutant.unitaryGauge d).El),
+            YangMills.PlaquetteLetter.kin (YangMills.UnitaryCommutant.unitaryGauge d) a β X Y *
+              Matrix.trace
+                ((YangMills.UnitaryCommutant.unitaryGauge d).mat
+                  (YM.Slice.smallLoop a Y f)) ∂YM.Slice.trans n (YangMills.UnitaryCommutant.unitaryGauge d) a =
+          ↑(YangMills.LatticeLetter.linkZ (YangMills.UnitaryCommutant.unitaryGauge d) β) ^
+                Fintype.card (YM.Slice.Tile a n) *
+              ↑(YangMills.LatticeLetter.letter (YangMills.UnitaryCommutant.unitaryGauge d) β) ^ 4 *
+            Matrix.trace ((YangMills.UnitaryCommutant.unitaryGauge d).mat (YM.Slice.smallLoop a X f))
+YangMills.LetterFlip.letter_scales_flipAt : ∀ (G : YM.Gauge) (β r : ℝ),
+  YangMills.HorizonFlip.flipAt (YangMills.LetterFlip.flipFraction G β) r - YangMills.HorizonFlip.mass =
+    YangMills.LatticeLetter.letter G β * (r - YangMills.HorizonFlip.mass)
+YangMills.PlaquetteLetter.kinetic_loopEntry : ∀ (G : YM.Gauge) {ι : Type u_1} [inst : DecidableEq ι],
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        ∀ (l₁ l₂ l₃ : ι) (x : Fin G.repDim × Fin G.repDim × Fin G.repDim × Fin G.repDim) (p : ι) (h : G.El),
+          ∫ (g : G.El),
+              ↑(YangMills.LatticeLetter.linkWeight G β (h * g⁻¹)) *
+                YangMills.PlaquetteLetter.loopEntry G l₁ l₂ l₃ x p g ∂G.probHaar =
+            ↑(YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β) *
+              YangMills.PlaquetteLetter.loopEntry G l₁ l₂ l₃ x p h
+YangMills.LatticeLetter.linkMatrix_eq : ∀ (G : YM.Gauge),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        YangMills.LatticeLetter.linkMatrix G β =
+          ↑(YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β) • 1
+YangMills.PlaquetteAngle.block_sub_curve_eq_cusp_add : ∀ (G : YM.Gauge) (β : ℝ) {q : ℝ},
+  0 ≤ q →
+    q + 1 - 2 * √q * YangMills.LatticeLetter.letter G β = (√q - 1) ^ 2 + 4 * √q * YangMills.LetterFlip.flipFraction G β
+YangMills.UnitaryCommutant.kinetic_entry_unitary : ∀ (n : ℕ) {β : ℝ},
+  0 ≤ β →
+    ∀ (h : (YangMills.UnitaryCommutant.unitaryGauge n).El)
+      (i j : Fin (YangMills.UnitaryCommutant.unitaryGauge n).repDim),
+      ∫ (g : (YangMills.UnitaryCommutant.unitaryGauge n).El),
+          ↑(YangMills.LatticeLetter.linkWeight (YangMills.UnitaryCommutant.unitaryGauge n) β (h * g⁻¹)) *
+            (YangMills.UnitaryCommutant.unitaryGauge n).mat g i
+              j ∂(YangMills.UnitaryCommutant.unitaryGauge n).probHaar =
+        ↑(YangMills.LatticeLetter.linkZ (YangMills.UnitaryCommutant.unitaryGauge n) β *
+              YangMills.LatticeLetter.letter (YangMills.UnitaryCommutant.unitaryGauge n) β) *
+          (YangMills.UnitaryCommutant.unitaryGauge n).mat h i j
+YangMills.LatticeLetter.letter.eq_1 : ∀ (G : YM.Gauge) (β : ℝ),
+  YangMills.LatticeLetter.letter G β =
+    (∫ (g : G.El), YangMills.LatticeLetter.ret G g * YangMills.LatticeLetter.linkWeight G β g ∂G.probHaar) /
+      YangMills.LatticeLetter.linkZ G β
+YangMills.LatticeLetter.trace_linkMatrix : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β →
+    Matrix.trace (YangMills.LatticeLetter.linkMatrix G β) =
+      ↑(↑G.repDim * (YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β))
+YangMills.LetterFlip.letter_eq_flip : ∀ (G : YM.Gauge) (β : ℝ),
+  YangMills.LatticeLetter.letter G β = 1 - 2 * YangMills.LetterFlip.flipFraction G β
+YangMills.SpecialUnitary.kin_plaquette_su : ∀ (d : ℕ) {n : YM.Lattice.Side} (a : YM.Axis) {β : ℝ},
+  0 ≤ β →
+    1 < ↑n →
+      ∀ (X : YM.Slice.Leaf (YangMills.SpecialUnitary.suGauge d) a n) (f : YM.Slice.SmallFace a n),
+        ∫ (Y : YM.Slice.Tile a n → (YangMills.SpecialUnitary.suGauge d).El),
+            YangMills.PlaquetteLetter.kin (YangMills.SpecialUnitary.suGauge d) a β X Y *
+              Matrix.trace
+                ((YangMills.SpecialUnitary.suGauge d).mat
+                  (YM.Slice.smallLoop a Y f)) ∂YM.Slice.trans n (YangMills.SpecialUnitary.suGauge d) a =
+          ↑(YangMills.LatticeLetter.linkZ (YangMills.SpecialUnitary.suGauge d) β) ^ Fintype.card (YM.Slice.Tile a n) *
+              ↑(YangMills.LatticeLetter.letter (YangMills.SpecialUnitary.suGauge d) β) ^ 4 *
+            Matrix.trace ((YangMills.SpecialUnitary.suGauge d).mat (YM.Slice.smallLoop a X f))
+YangMills.LatticeLetter.kinetic_entry : ∀ (G : YM.Gauge),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        ∀ (h : G.El) (i j : Fin G.repDim),
+          ∫ (g : G.El), ↑(YangMills.LatticeLetter.linkWeight G β (h * g⁻¹)) * G.mat g i j ∂G.probHaar =
+            ↑(YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β) * G.mat h i j
+YangMills.PlaquetteAngle.abs_curve_le : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β → ∀ (q : ℝ), |2 * √q * YangMills.LatticeLetter.letter G β| ≤ 2 * √q
+YangMills.LetterCoupling.exists_letter_unitary : ∀ (n : ℕ) {q : ℝ},
+  1 < q → ∃ β, 0 ≤ β ∧ YangMills.LatticeLetter.letter (YangMills.UnitaryCommutant.unitaryGauge n) β ^ 4 = q⁻¹
+YangMills.PlaquetteDecay.kinStep_plaq : ∀ (G : YM.Gauge) {n : YM.Lattice.Side} (a : YM.Axis),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        1 < ↑n →
+          ∀ (f : YM.Slice.SmallFace a n),
+            YangMills.PlaquetteDecay.kinStep G a β (YangMills.PlaquetteDecay.plaq G a f) = fun X =>
+              YangMills.PlaquetteDecay.vacuumWeight G a n β * ↑(YangMills.LatticeLetter.letter G β) ^ 4 *
+                YangMills.PlaquetteDecay.plaq G a f X
+YangMills.PlaquetteLetter.kinetic_loop : ∀ (G : YM.Gauge) {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι]
+  {l₁ l₂ l₃ l₄ : ι},
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        l₁ ≠ l₂ →
+          l₁ ≠ l₃ →
+            l₁ ≠ l₄ →
+              l₂ ≠ l₃ →
+                l₂ ≠ l₄ →
+                  l₃ ≠ l₄ →
+                    ∀ (h : ι → G.El),
+                      (∫ (Y : ι → G.El),
+                          (∏ p, ↑(YangMills.LatticeLetter.linkWeight G β (h p * (Y p)⁻¹))) *
+                            YangMills.PlaquetteLetter.loopTr G l₁ l₂ l₃ l₄
+                              Y ∂MeasureTheory.Measure.pi fun x => G.probHaar) =
+                        ↑(YangMills.LatticeLetter.linkZ G β) ^ Fintype.card ι *
+                            ↑(YangMills.LatticeLetter.letter G β) ^ 4 *
+                          YangMills.PlaquetteLetter.loopTr G l₁ l₂ l₃ l₄ h
+YangMills.LetterCoupling.monotoneOn_letter : ∀ (G : YM.Gauge), MonotoneOn (YangMills.LatticeLetter.letter G) (Set.Ici 0)
+YangMills.PlaquetteAngle.curve_ratio_sq_le_kappa : ∀ (G : YM.Gauge) {ι : Type u_1} [inst : Fintype ι]
+  (F : YangMills.HalfStepFamily ι) {β : ℝ},
+  0 ≤ β → (2 * √↑F.q * YangMills.LatticeLetter.letter G β / (↑F.q + 1)) ^ 2 ≤ F.kappa
+YangMills.LetterFlip.heat_dressed_plaquette : ∀ (G : YM.Gauge) {n : YM.Lattice.Side} (a : YangMills.Axis),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        1 < ↑n →
+          ∀ (X : YM.Slice.Leaf G a n) (f : YM.Slice.SmallFace a n),
+            ∫ (Y : YM.Slice.Tile a n → G.El),
+                YM.Slice.heat a β X Y *
+                  (Matrix.trace (G.mat (YM.Slice.smallLoop a Y f)) / ↑(YM.Slice.evenPart a β Y)) ∂YM.Slice.trans n G a =
+              ↑(YM.Slice.evenPart a β X) *
+                (↑(YangMills.LatticeLetter.linkZ G β) ^ Fintype.card (YM.Slice.Tile a n) *
+                    ↑(YangMills.LatticeLetter.letter G β) ^ 4 *
+                  Matrix.trace (G.mat (YM.Slice.smallLoop a X f)))
+YangMills.RepLetter.numC_defining : ∀ {G : YM.Gauge} {β : ℝ},
+  0 ≤ β →
+    YangMills.RepLetter.numC YangMills.RepLetter.defining β =
+      ↑(YangMills.LatticeLetter.linkZ G β * YangMills.LatticeLetter.letter G β)
+YangMills.PlaquetteDecay.kinStep_iterate_plaq : ∀ (G : YM.Gauge) {n : YM.Lattice.Side} (a : YM.Axis),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        1 < ↑n →
+          ∀ (f : YM.Slice.SmallFace a n) (t : ℕ),
+            (YangMills.PlaquetteDecay.kinStep G a β)^[t] (YangMills.PlaquetteDecay.plaq G a f) = fun X =>
+              (YangMills.PlaquetteDecay.vacuumWeight G a n β * ↑(YangMills.LatticeLetter.letter G β) ^ 4) ^ t *
+                YangMills.PlaquetteDecay.plaq G a f X
+YangMills.SpecialUnitary.kinetic_entry_su : ∀ (n : ℕ) {β : ℝ},
+  0 ≤ β →
+    ∀ (h : (YangMills.SpecialUnitary.suGauge n).El) (i j : Fin (YangMills.SpecialUnitary.suGauge n).repDim),
+      ∫ (g : (YangMills.SpecialUnitary.suGauge n).El),
+          ↑(YangMills.LatticeLetter.linkWeight (YangMills.SpecialUnitary.suGauge n) β (h * g⁻¹)) *
+            (YangMills.SpecialUnitary.suGauge n).mat g i j ∂(YangMills.SpecialUnitary.suGauge n).probHaar =
+        ↑(YangMills.LatticeLetter.linkZ (YangMills.SpecialUnitary.suGauge n) β *
+              YangMills.LatticeLetter.letter (YangMills.SpecialUnitary.suGauge n) β) *
+          (YangMills.SpecialUnitary.suGauge n).mat h i j
+YangMills.PlaquetteDecay.plaquette_decay : ∀ (G : YM.Gauge) {n : YM.Lattice.Side} (a : YM.Axis),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        1 < ↑n →
+          ∀ (f : YM.Slice.SmallFace a n) (t : ℕ) (X : YM.Slice.Leaf G a n),
+            (YangMills.PlaquetteDecay.kinStep G a β)^[t] (YangMills.PlaquetteDecay.plaq G a f) X =
+              (YangMills.PlaquetteDecay.kinStep G a β)^[t] (fun x => 1) X *
+                  ↑(YangMills.LatticeLetter.letter G β) ^ (4 * t) *
+                YangMills.PlaquetteDecay.plaq G a f X
+YangMills.PlaquetteAngle.cos_letterAngle : ∀ (G : YM.Gauge) {β : ℝ},
+  0 ≤ β → Real.cos (YangMills.PlaquetteAngle.letterAngle G β) = YangMills.LatticeLetter.letter G β
+YangMills.LatticeLetter.letter_zero : ∀ (G : YM.Gauge),
+  YangMills.LatticeLetter.letter G 0 = ∫ (g : G.El), YangMills.LatticeLetter.ret G g ∂G.probHaar
+YangMills.LetterCoupling.letter_eq_num_div : ∀ (G : YM.Gauge) (β : ℝ),
+  YangMills.LatticeLetter.letter G β = YangMills.LetterCoupling.num G β / YangMills.LatticeLetter.linkZ G β
+YangMills.LetterCoupling.letter_mono : ∀ (G : YM.Gauge) {β₁ β₂ : ℝ},
+  0 ≤ β₁ → β₁ ≤ β₂ → YangMills.LatticeLetter.letter G β₁ ≤ YangMills.LatticeLetter.letter G β₂
+YangMills.LetterCoupling.plaqLoss_eq : ∀ {G : YM.Gauge},
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        ∀ (a : YM.Axis) {n : YM.Lattice.Side},
+          1 < ↑n →
+            ∀ (f : YM.Slice.SmallFace a n) (X : YM.Slice.Leaf G a n) (k : ℕ),
+              YangMills.LetterCoupling.plaqLoss a β f X k =
+                YangMills.LatticeLetter.letter G β ^ (4 * k) * (1 - YangMills.LatticeLetter.letter G β ^ 4) *
+                  (YangMills.PlaquetteDecay.plaq G a f X).re
+YangMills.LetterCoupling.exists_letter_eq : ∀ (G : YM.Gauge) {t : ℝ},
+  YangMills.LatticeLetter.letter G 0 ≤ t → t < 1 → ∃ β, 0 ≤ β ∧ YangMills.LatticeLetter.letter G β = t
+YangMills.LetterFlip.plaquette_weight_lt_one : ∀ (G : YM.Gauge) {β : ℝ},
+  0 < YangMills.LetterFlip.flipFraction G β ∧ YangMills.LetterFlip.flipFraction G β < 1 →
+    ∀ {t : ℕ}, 1 ≤ t → |YangMills.LatticeLetter.letter G β| ^ (4 * t) < 1
+YangMills.PlaquetteLetter.weight2_plaquette : ∀ (G : YM.Gauge) {n : YM.Lattice.Side} (a : YM.Axis),
+  YangMills.LatticeLetter.ScalarCommutant G →
+    ∀ {βt : ℝ},
+      0 ≤ βt →
+        1 < ↑n →
+          ∀ (X : YM.Slice.Leaf G a n) (u : YM.Slice.Thread G a n) (f : YM.Slice.SmallFace a n),
+            ∫ (Y : YM.Slice.Tile a n → G.El),
+                ↑(YangMills.PlaquetteLetter.weight2 G a 0 βt X Y u) *
+                  Matrix.trace (G.mat (YM.Slice.smallLoop a Y f)) ∂YM.Slice.trans n G a =
+              ↑(YangMills.LatticeLetter.letter G βt) ^ 4 * Matrix.trace (G.mat (YM.Slice.smallLoop a X f)) *
+                ∫ (Y : YM.Slice.Tile a n → G.El),
+                  ↑(YangMills.PlaquetteLetter.weight2 G a 0 βt X Y u) ∂YM.Slice.trans n G a
+### names [word_sq,
+ kin_plaquette,
+ kinslice,
+ kinetic,
+ dressed,
+ wordholonomy,
+ letterflip,
+ flux_top,
+ fluxtop,
+ winding_letter,
+ word_le,
+ contract] under [YangMills]: 351 hits
+[YangMills.ClassHolonomy.holonomyStep_contracts,
+ YangMills.ConstructedAreaContraction,
+ YangMills.ConstructedBlockContraction,
+ YangMills.ConstructedLatticeContraction,
+ YangMills.ContractsAt,
+ YangMills.ContractsAt.mono,
+ YangMills.FamilyContraction.Cn,
+ YangMills.FamilyContraction.Coef,
+ YangMills.FamilyContraction.Coef.a,
+ YangMills.FamilyContraction.Coef.aa,
+ YangMills.FamilyContraction.Coef.aab,
+ YangMills.FamilyContraction.Coef.aabb,
+ YangMills.FamilyContraction.Coef.ab,
+ YangMills.FamilyContraction.Coef.abb,
+ YangMills.FamilyContraction.Coef.b,
+ YangMills.FamilyContraction.Coef.bb,
+ YangMills.FamilyContraction.Coef.casesOn,
+ YangMills.FamilyContraction.Coef.ctorIdx,
+ YangMills.FamilyContraction.Coef.mk,
+ YangMills.FamilyContraction.Coef.mk.inj,
+ YangMills.FamilyContraction.Coef.mk.injEq,
+ YangMills.FamilyContraction.Coef.mk.noConfusion,
+ YangMills.FamilyContraction.Coef.mk.sizeOf_spec,
+ YangMills.FamilyContraction.Coef.noConfusion,
+ YangMills.FamilyContraction.Coef.noConfusionType,
+ YangMills.FamilyContraction.Coef.rec,
+ YangMills.FamilyContraction.Coef.recOn,
+ YangMills.FamilyContraction.S2,
+ YangMills.FamilyContraction.S2.eq_1,
+ YangMills.FamilyContraction.S3,
+ YangMills.FamilyContraction.S3.eq_1,
+ YangMills.FamilyContraction.S4,
+ YangMills.FamilyContraction.S4.eq_1,
+ YangMills.FamilyContraction.dS,
+ YangMills.FamilyContraction.dS.eq_1,
+ YangMills.FamilyContraction.dirY_eq,
+ YangMills.FamilyContraction.expand1,
+ YangMills.FamilyContraction.expand2,
+ YangMills.FamilyContraction.expand3,
+ YangMills.FamilyContraction.expand4,
+ YangMills.FamilyContraction.famKernel,
+ YangMills.FamilyContraction.famKernel.eq_1,
+ YangMills.FamilyContraction.family_contraction,
+ YangMills.FamilyContraction.family_mean,
+ YangMills.FamilyContraction.fld,
+ YangMills.FamilyContraction.fld.eq_1,
+ YangMills.FamilyContraction.fld_add,
+ YangMills.FamilyContraction.fld_smul,
+ YangMills.FamilyContraction.four,
+ YangMills.FamilyContraction.fourObs_blocks,
+ YangMills.FamilyContraction.four_eq,
+ YangMills.FamilyContraction.four_family_contraction,
+ YangMills.FamilyContraction.g1,
+ YangMills.FamilyContraction.g1.eq_1,
+ YangMills.FamilyContraction.g1_add,
+ YangMills.FamilyContraction.g1_smul,
+ YangMills.FamilyContraction.g2,
+ YangMills.FamilyContraction.g2.eq_1,
+ YangMills.FamilyContraction.g2_add1,
+ YangMills.FamilyContraction.g2_add2,
+ YangMills.FamilyContraction.g2_smul1,
+ YangMills.FamilyContraction.g2_smul2,
+ YangMills.FamilyContraction.g3,
+ YangMills.FamilyContraction.g3.eq_1,
+ YangMills.FamilyContraction.g3_add1,
+ YangMills.FamilyContraction.g3_add2,
+ YangMills.FamilyContraction.g3_add3,
+ YangMills.FamilyContraction.g3_smul1,
+ YangMills.FamilyContraction.g3_smul2,
+ YangMills.FamilyContraction.g3_smul3,
+ YangMills.FamilyContraction.g4,
+ YangMills.FamilyContraction.g4.eq_1,
+ YangMills.FamilyContraction.g4_add1,
+ YangMills.FamilyContraction.g4_add2,
+ YangMills.FamilyContraction.g4_add3,
+ YangMills.FamilyContraction.g4_add4,
+ YangMills.FamilyContraction.g4_smul1,
+ YangMills.FamilyContraction.g4_smul2,
+ YangMills.FamilyContraction.g4_smul3,
+ YangMills.FamilyContraction.g4_smul4,
+ YangMills.FamilyContraction.integrable_mW,
+ YangMills.FamilyContraction.integrable_mixedCObs,
+ YangMills.FamilyContraction.kIm,
+ YangMills.FamilyContraction.kRe,
+ YangMills.FamilyContraction.latC,
+ YangMills.FamilyContraction.lin1,
+ YangMills.FamilyContraction.lin1_a,
+ YangMills.FamilyContraction.lin1_b,
+ YangMills.FamilyContraction.lin1_col,
+ YangMills.FamilyContraction.lin1_row,
+ YangMills.FamilyContraction.lin2,
+ YangMills.FamilyContraction.lin2.eq_1,
+ YangMills.FamilyContraction.lin2_aa,
+ YangMills.FamilyContraction.lin2_ab,
+ YangMills.FamilyContraction.lin2_bb,
+ YangMills.FamilyContraction.lin3,
+ YangMills.FamilyContraction.lin3.eq_1,
+ YangMills.FamilyContraction.lin3_aab,
+ YangMills.FamilyContraction.lin3_abb,
+ YangMills.FamilyContraction.lin4,
+ YangMills.FamilyContraction.lin4_aabb,
+ YangMills.FamilyContraction.mW,
+ YangMills.FamilyContraction.mixedCObs,
+ YangMills.FamilyContraction.mixedCObs_weight,
+ YangMills.FamilyContraction.mixedC_eq_mean,
+ YangMills.FamilyContraction.mixedObs_eq_four,
+ YangMills.FamilyContraction.mixedR_mean_mW,
+ YangMills.FamilyContraction.ordE_add0,
+ YangMills.FamilyContraction.ordE_add1,
+ YangMills.FamilyContraction.ordE_add2,
+ YangMills.FamilyContraction.ordE_add3,
+ YangMills.FamilyContraction.ordE_entry_add,
+ YangMills.FamilyContraction.ordE_entry_smul,
+ YangMills.FamilyContraction.ordE_smul0,
+ YangMills.FamilyContraction.ordE_smul1,
+ YangMills.FamilyContraction.ordE_smul2,
+ YangMills.FamilyContraction.ordE_smul3,
+ YangMills.FamilyContraction.outer,
+ YangMills.FamilyContraction.outer.eq_1,
+ YangMills.FamilyContraction.pIm,
+ YangMills.FamilyContraction.pRe,
+ YangMills.FamilyContraction.pairT,
+ YangMills.FamilyContraction.paired,
+ YangMills.FamilyContraction.r1,
+ YangMills.FamilyContraction.r10,
+ YangMills.FamilyContraction.r10_outer,
+ YangMills.FamilyContraction.r11,
+ YangMills.FamilyContraction.r11_outer,
+ YangMills.FamilyContraction.r1_outer,
+ YangMills.FamilyContraction.r2,
+ YangMills.FamilyContraction.r2_outer,
+ YangMills.FamilyContraction.r3,
+ YangMills.FamilyContraction.r3_outer,
+ YangMills.FamilyContraction.r4,
+ YangMills.FamilyContraction.r4_outer,
+ YangMills.FamilyContraction.r5,
+ YangMills.FamilyContraction.r5_outer,
+ YangMills.FamilyContraction.r6,
+ YangMills.FamilyContraction.r6_outer,
+ YangMills.FamilyContraction.r7,
+ YangMills.FamilyContraction.r7_outer,
+ YangMills.FamilyContraction.r8,
+ YangMills.FamilyContraction.r8_outer,
+ YangMills.FamilyContraction.r9,
+ YangMills.FamilyContraction.r9_outer,
+ YangMills.FamilyContraction.remK,
+ YangMills.FamilyContraction.remK_add_left,
+ YangMills.FamilyContraction.remK_add_right,
+ YangMills.FamilyContraction.remK_outer,
+ YangMills.FamilyContraction.remK_sub_left,
+ YangMills.FamilyContraction.remK_sub_right,
+ YangMills.FamilyContraction.remK_sum_left,
+ YangMills.FamilyContraction.remK_sum_right,
+ YangMills.FamilyContraction.remK_zero_left,
+ YangMills.FamilyContraction.remK_zero_right,
+ YangMills.FamilyContraction.sum2_mul_sum2g,
+ YangMills.FamilyContraction.unitE,
+ YangMills.FamilyContraction.unitE.congr_simp,
+ YangMills.FieldFamily.classProfile_contracts,
+ YangMills.FirstFlip.abs_tilt_word_le,
+ YangMills.FirstFlip.abs_tilt_word_le_words,
+ YangMills.FirstFlip.abs_weight2_word_le,
+ YangMills.FirstFlip.abs_weight2_word_le_uniform,
+ YangMills.Flip167.odd_three_contracts,
+ YangMills.Flip167.odd_two_contracts,
+ YangMills.GapCertificate.constructedBlockContraction_iff_polePaid,
+ YangMills.HalfStepFamily.contracts,
+ YangMills.Hierarchy.MixedLossContraction,
+ YangMills.KineticDoeblin.continuous_left,
+ YangMills.KineticDoeblin.continuous_pair,
+ YangMills.KineticDoeblin.continuous_right,
+ YangMills.KineticDoeblin.integral_linkWeight_left,
+ YangMills.KineticDoeblin.integral_linkWeight_right,
+ YangMills.KineticDoeblin.kernel_sq_le,
+ YangMills.KineticDoeblin.linkStep,
+ YangMills.KineticDoeblin.linkStep_const,
+ YangMills.KineticDoeblin.linkStep_contraction,
+ YangMills.KineticDoeblin.linkStep_sq_le,
+ YangMills.KineticDoeblin.linkStep_sq_le_all,
+ YangMills.KineticDoeblin.linkStep_symm,
+ YangMills.KineticDoeblin.linkWeight_swap,
+ YangMills.KineticDoeblin.sq_le_mul_of_quadratic_nonneg,
+ YangMills.KineticDoeblin.weighted_cs,
+ YangMills.KineticSlice.continuous_repaint_inv,
+ YangMills.KineticSlice.continuous_transition,
+ YangMills.KineticSlice.exp_transition_repaint,
+ YangMills.KineticSlice.heat_form_le,
+ YangMills.KineticSlice.integral_kinR_mul,
+ YangMills.KineticSlice.kinR,
+ YangMills.KineticSlice.kin_eq_ofReal,
+ YangMills.KineticSlice.kineticContraction,
+ YangMills.KineticSlice.linkWeight_mul_inv,
+ YangMills.LatticeAreaContraction,
+ YangMills.LatticeBlockContraction,
+ YangMills.LatticeLetter.kinetic_entry,
+ YangMills.LatticeLetter.kinetic_one,
+ YangMills.LetterFlip.KineticContraction,
+ YangMills.LetterFlip.abs_letter_lt_one_iff,
+ YangMills.LetterFlip.continuous_evenPart,
+ YangMills.LetterFlip.delta_ge_of_scale_invariant,
+ YangMills.LetterFlip.delta_not_small,
+ YangMills.LetterFlip.delta_scale_invariant,
+ YangMills.LetterFlip.evenPart_le_one,
+ YangMills.LetterFlip.evenPart_pos,
+ YangMills.LetterFlip.flipFraction,
+ YangMills.LetterFlip.flipFraction_anti,
+ YangMills.LetterFlip.flipFraction_mem,
+ YangMills.LetterFlip.flipFraction_zero_su,
+ YangMills.LetterFlip.flip_fraction_real_angle,
+ YangMills.LetterFlip.gap_is_extremality,
+ YangMills.LetterFlip.heat_dressed_plaquette,
+ YangMills.LetterFlip.heat_eq_evenPart_mul_kin,
+ YangMills.LetterFlip.heat_form_eq_kin_form,
+ YangMills.LetterFlip.heat_form_le_of_kineticContraction,
+ YangMills.LetterFlip.letter_eq_flip,
+ YangMills.LetterFlip.letter_eq_zero_iff_half,
+ YangMills.LetterFlip.letter_imaginary_angle,
+ YangMills.LetterFlip.letter_scales_flipAt,
+ YangMills.LetterFlip.letter_through_potential,
+ YangMills.LetterFlip.plaquette_decay_flip_fraction,
+ YangMills.LetterFlip.plaquette_weight_lt_one,
+ YangMills.LetterFlip.potential_nonneg,
+ YangMills.LetterFlip.rung_two_is_horizonFlip,
+ YangMills.Level23.level23_two_contracts,
+ YangMills.PlaquetteLetter.kin_plaquette,
+ YangMills.PlaquetteLetter.kinetic_const,
+ YangMills.PlaquetteLetter.kinetic_entry_inv,
+ YangMills.PlaquetteLetter.kinetic_loop,
+ YangMills.PlaquetteLetter.kinetic_loopEntry,
+ YangMills.PlaquetteLetter.kinetic_monomial,
+ YangMills.PlaquetteLetter.kinetic_plaquette,
+ YangMills.PlaquetteLetter.kinetic_vacuum,
+ YangMills.RepLetter.kinetic_rep_entry,
+ YangMills.RepLetter.kinetic_rep_monomial,
+ YangMills.SmearedAreaContraction,
+ YangMills.SpatialFirstOrder.faceWord_length,
+ YangMills.SpecialUnitary.kin_plaquette_su,
+ YangMills.SpecialUnitary.kinetic_entry_su,
+ YangMills.Swap.contractsAt_iff_even_odd,
+ YangMills.TensorContraction.commute_apply,
+ YangMills.TensorContraction.form_gauge_le,
+ YangMills.TensorContraction.form_le_of_average_eq_zero,
+ YangMills.TensorContraction.form_list_prod_le,
+ YangMills.TensorContraction.normSq_list_prod_le,
+ YangMills.TensorContraction.norm_le_of_average_eq_zero,
+ YangMills.TensorContraction.norm_list_prod_le,
+ YangMills.UnitaryCommutant.kin_plaquette_unitary,
+ YangMills.UnitaryCommutant.kinetic_entry_unitary,
+ YangMills.Walk.Contracts,
+ YangMills.WilsonPencil.metric_nonneg_iff_contract,
+ YangMills.WordHalfStep.WordFamily.fieldStep_word_contracts,
+ YangMills.WordHalfStep.WordFamily.fieldStep_word_sq_le,
+ YangMills.WordHalfStep.block_word_sq_le,
+ YangMills.WordHolonomy.continuous_hol,
+ YangMills.WordHolonomy.continuous_iterate,
+ YangMills.WordHolonomy.continuous_val,
+ YangMills.WordHolonomy.coordStep_hol_mem,
+ YangMills.WordHolonomy.coordStep_hol_not_mem,
+ YangMills.WordHolonomy.hol,
+ YangMills.WordHolonomy.hol.eq_1,
+ YangMills.WordHolonomy.hol_append,
+ YangMills.WordHolonomy.hol_cons,
+ YangMills.WordHolonomy.hol_update_of_ne,
+ YangMills.WordHolonomy.integral_iterate,
+ YangMills.WordHolonomy.integral_word,
+ YangMills.WordHolonomy.iterate_conj,
+ YangMills.WordHolonomy.iterate_sq_le,
+ YangMills.WordHolonomy.kinR_plaquette_word,
+ YangMills.WordHolonomy.linkStep_conj,
+ YangMills.WordHolonomy.linkStep_shift,
+ YangMills.WordHolonomy.linkStep_shift_inv,
+ YangMills.WordHolonomy.list_step_word,
+ YangMills.WordHolonomy.plaquetteWord,
+ YangMills.WordHolonomy.plaquetteWord.eq_1,
+ YangMills.WordHolonomy.prodStep_word,
+ YangMills.WordHolonomy.val,
+ YangMills.WordHolonomy.val.eq_1,
+ YangMills.WordHolonomy.val_update_of_ne,
+ YangMills.WordHolonomy.wordFn,
+ YangMills.WordHolonomy.wordFn.congr_simp,
+ YangMills.WordHolonomy.word_sq_le,
+ YangMills.WordLossContraction,
+ YangMills.constructedBlockContraction_iff_areaContraction,
+ YangMills.constructedBlockContraction_iff_kreinIndexOne,
+ YangMills.constructedBlockContraction_of_heckeStep,
+ YangMills.constructedBlockContraction_of_lattice,
+ YangMills.constructedBlockContraction_of_latticeArea,
+ YangMills.constructedBlockContraction_of_uniform,
+ YangMills.constructedLatticeContraction_iff_block,
+ YangMills.constructedLatticeContraction_of_block,
+ YangMills.constructedLatticeContraction_of_inequality,
+ YangMills.constructedLatticeContraction_of_uniform,
+ YangMills.contract_iff_log,
+ YangMills.contract_of_frequently,
+ YangMills.contract_of_frequently_le_pow,
+ YangMills.contract_of_later,
+ YangMills.contractsAt_iff_area,
+ YangMills.contractsAt_iff_gapAbove_and_uniqueHeat,
+ YangMills.contractsAt_iff_no_negPlane,
+ YangMills.contractsAt_iff_pencil_nonneg,
+ YangMills.contractsAt_iff_pencil_paid,
+ YangMills.contractsAt_level,
+ YangMills.contractsAt_of_area,
+ YangMills.contractsAt_of_decaying,
+ YangMills.contractsAt_of_gapAbove_of_uniqueHeat,
+ YangMills.contractsAt_of_intertwiner,
+ YangMills.contractsAt_of_lattice,
+ YangMills.contractsAt_of_latticeArea,
+ YangMills.contractsAt_of_no_negPlane,
+ YangMills.contractsAt_of_stems,
+ YangMills.contractsAt_of_timeClusters,
+ YangMills.contracts_off_ground_of_gapAbove,
+ YangMills.contracts_off_ground_of_groundDecaying,
+ YangMills.diagonalDecay_of_contractsAt,
+ YangMills.exists_isHeckeStep_of_contractsAt,
+ YangMills.gapAbove_of_contractsAt,
+ YangMills.hasMassGap_of_contractsAt,
+ YangMills.isHeckeStep_iff_contractsAt,
+ YangMills.jointExistenceWithGap_of_areaContraction,
+ YangMills.jointExistenceWithGap_of_blockContraction,
+ YangMills.jointExistenceWithGap_of_latticeContraction,
+ YangMills.jointExistenceWithGap_of_lossContraction,
+ YangMills.latticeAreaContraction_of_contractsAt,
+ YangMills.latticeBlockContraction_iff_gap_and_uniqueHeat,
+ YangMills.latticeBlockContraction_of_contractsAt,
+ YangMills.latticeBlockContraction_of_smeared,
+ YangMills.le_pow_mul_of_contract,
+ YangMills.loss_contract_of_form,
+ YangMills.loss_contract_of_gapAbove,
+ YangMills.lower_of_not_contract,
+ YangMills.mixedDiagonalDecay_of_lossContraction,
+ YangMills.mixedDyadicDrop_of_lossContraction,
+ YangMills.mixedLossContraction_of_lossRate,
+ YangMills.mixedLossContraction_of_off_ground,
+ YangMills.mixedLossRate_of_lossContraction,
+ YangMills.mixedWordDecay_of_lossContraction,
+ YangMills.not_negPlane_of_contractsAt,
+ YangMills.pointwise_contraction_of_smeared,
+ YangMills.smearedArea_of_contractsAt,
+ YangMills.smeared_contraction_of_contractsAt,
+ YangMills.smeared_contraction_of_lattice,
+ YangMills.sub_le_geom_of_contract,
+ YangMills.uniqueHeat_of_contractsAt,
+ YangMills.wordCompressionRate_iff_lossContraction,
+ YangMills.wordDyadicDrop_iff_lossContraction,
+ YangMills.wordDyadicDrop_of_lossContraction,
+ YangMills.wordLossContraction_iff_mixedWordDecay,
+ YangMills.wordLossContraction_of_dyadicDrop,
+ YangMills.wordLossContraction_of_gap,
+ YangMills.wordLossContraction_of_mixedWordDecay,
+ YangMills.wordLossRate_iff_lossContraction]

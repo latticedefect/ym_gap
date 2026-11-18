@@ -1,0 +1,5 @@
+import YMGap.VortexLetter
+#print axioms YangMills.VortexLetter.vortexArea_iff_letter
+#print axioms YangMills.VortexLetter.vortexArea_of_letter
+#print axioms YangMills.VortexLetter.vortexArea_of_plaquetteLetter
+#print axioms YangMills.VortexLetter.familyWilsonArea_of_letter

@@ -1,6 +1,7 @@
 import YMGap.KanazawaEndgame
 import YMGap.VortexDecay
 import YMGap.LatticeBridge
+import YMGap.FluxCost
 
 /-!
 # The area law for Wilson loops along the family, from the vortex area law (2026-11-18)
@@ -40,6 +41,14 @@ Tom, 2026-11-18: "we have the area law join it".
 * `FamilyScalarCentreHalves`: `VortexDecay.FamilyCentreHalves` with the centre data scalar and in the time axis;
   `familyCentreHalves_of_scalar`. **`jointExistenceWithGap_and_wilsonArea`** (Tom, the same day: "join and keep
   looking we have this"): from that one input, the terminal and, along every family, `FamilyWilsonArea`.
+
+* **`wilson_le_doublingDefect`** (Tom, the same day: "this where we stitch it all together", found by a type search
+  of the compiled environment for statements about `vortexDeficit`): with `FluxCost.vortexDeficit_le`, the doubling
+  defect of line A bounds every Wilson loop, `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (2 D(n))^{RT/n²}`, `β ≥ 0`.
+  `FamilyStartWilson`, **`wilson_at_start_of_ownStart`**: `FamilyOwnStart` (through `FluxCost.familyVortexStart_of_ownStart`) gives the
+  decay of the Wilson loops at the start cubes, `≤ ((d²)^{RT/n₀²} + 1)(c e^{−Δ a n₀})^{RT/n₀²}`.
+  Already there, so not written again: the weak, linear-rate form of the two halves is `SplitDoor.FamilySplitStart`
+  itself (`VortexDecay.splitStart_of_halves` reaches it from the area rate).
 
 ## Searched for a proof of `VortexArea` (2026-11-18), and what is there instead
 
@@ -362,5 +371,68 @@ theorem jointExistenceWithGap_and_wilsonArea (h : FamilyScalarCentreHalves) :
   obtain ⟨D, ω, hDa, hz, hωχ, hq, hV, -⟩ := h g hg C hm o S F
   refine ⟨D.i.val, ?_, familyWilsonArea_of_vortexArea C o D hDa hz hωχ hq hV⟩
   exact fun h' => D.i.property (h'.trans hDa.symm)
+
+/-! ## The doubling defect of line A bounds every Wilson loop -/
+
+lemma pow_eq_one_of_scalar {z : g.image} {ω : ℂ} (hz : IsScalar z ω) {q : ℕ} (hωq : ω ^ q = 1) : z ^ q = 1 := by
+  have h := hz.zpow (q : ℤ)
+  rw [zpow_natCast, zpow_natCast, hωq] at h
+  exact Subtype.ext (Subtype.ext (h.trans (IsScalar.one (g := g)).symm))
+
+/-- **The doubling defect bounds every Wilson loop.** On the cubic torus of side `n = 2L`, at `β ≥ 0`, for the scalar
+centre element `χ(1) · 1` of order `q ≥ 2`, every rectangle `R × T` of the plane (`i`, time) at every corner with
+`n = 2^p R = 2^{q'} T`, `p + q' ≥ 1`: `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (2 D(n))^{RT/n²}`, `D(n) = log Z(n) − log Z(2n)/16`
+the doubling defect of line A (`StiffnessDoor.doublingDefect`). The vortex deficit is at most `2 D(n)`
+(`FluxCost.vortexDeficit_le`) and bounds the loop (`wilson_le_vortexDeficit`). -/
+theorem wilson_le_doublingDefect {L : ℕ} (hL : l.val = 2 * L) {β : ℝ} (hβ : 0 ≤ β) {z : g.image} {ω : ℂ}
+    (hz : IsScalar z ω) {q : ℕ} [NeZero q] (hq : 1 < q) (hωχ : ω = chi q 1) {i : Axis} (hi : i ≠ timeAxis)
+    (y : Site l) (p q' R T : ℕ) (hR : 2 ^ p * R = l.val) (hT : 2 ^ q' * T = l.val) (hpq : 1 ≤ p + q') :
+    ‖∫ U, rect U y i timeAxis R T ∂wilsonLaw g l β (coreHaar g)‖
+      ≤ (((g.core.repDim : ℝ) ^ 2) ^ ((R * T : ℝ) / ((l.val : ℝ) * l.val)) + 1)
+        * (2 * YangMills.StiffnessDoor.doublingDefect g l β) ^ ((R * T : ℝ) / ((l.val : ℝ) * l.val)) := by
+  have hωq := pow_q_of_chi hωχ
+  have hW := wilson_le_vortexDeficit hL β hz hq hωχ hi y p q' R T hR hT hpq
+  have hΦ := YangMills.FluxCost.vortexDeficit_le (q := q) g l hβ (z := z) hz.central
+    (pow_eq_one_of_scalar hz hωq) ⟨i, hi⟩ 0
+  have hΦ0 : 0 ≤ YangMills.TomboulisYaffe.vortexDeficit (G := g.core) (n := l) (q := q) timeAxis β z ⟨i, hi⟩ 0 := by
+    rw [vortexDeficit_eq_public β hz hωq hi 0]
+    exact public_deficit_nonneg hL β hz hq hωq hi
+  exact hW.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hΦ0 hΦ (by positivity)) (by positivity))
+
+/-- **The decay of the Wilson loops at the start cubes** (the conclusion of `wilson_at_start_of_ownStart`): along every
+family and for every `c > 0`, a rate `Δ > 0` and eventually a start cube `n₀` (the family's side is `W_k · n₀`) on
+which, when `n₀ = 2L`, every rectangle of the plane (`i`, time) other than the whole plane has
+`|⟨W(R × T)⟩| ≤ ((d²)^{RT/n₀²} + 1) (c e^{−Δ a n₀})^{RT/n₀²}`. The start of line A gives it, through
+`FluxCost.familyVortexStart_of_ownStart` and `wilson_le_vortexDeficit`. -/
+def FamilyStartWilson : Prop :=
+    ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+      ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S →
+        ∀ c : ℝ, 0 < c → ∃ Δ : ℝ, 0 < Δ ∧ ∀ᶠ x in o.fuse, ∃ (k : ℕ) (n₀ : YM.Lattice.Side),
+          ((C.side x.1 x.2 : ℕ+) : ℕ) = BlockRoute.W (fun j => ((C.S.block j : ℕ+) : ℕ)) k * n₀ ∧
+          ∀ (z : g.image) (ω : ℂ) (q : ℕ) [NeZero q], IsScalar z ω → 1 < q → ω = chi q 1 →
+            ∀ (i : Axis) (_ : i ≠ timeAxis) (L : ℕ), (n₀ : ℕ) = 2 * L →
+              ∀ (y : Site n₀) (p q' R T : ℕ), 2 ^ p * R = (n₀ : ℕ) → 2 ^ q' * T = (n₀ : ℕ) → 1 ≤ p + q' →
+                ‖∫ U, rect U y i timeAxis R T ∂wilsonLaw g n₀ (C.beta x.1 x.2) (coreHaar g)‖
+                  ≤ (((g.core.repDim : ℝ) ^ 2) ^ ((R * T : ℝ) / (((n₀ : ℕ) : ℝ) * ((n₀ : ℕ) : ℝ))) + 1)
+                    * (c * Real.exp (-(Δ * (C.S.a x.1 * ((n₀ : ℕ) : ℝ)))))
+                      ^ ((R * T : ℝ) / (((n₀ : ℕ) : ℝ) * ((n₀ : ℕ) : ℝ)))
+
+/-- `FamilyOwnStart ⟹ FamilyStartWilson`. -/
+theorem wilson_at_start_of_ownStart (h : FamilyOwnStart) : FamilyStartWilson := by
+  intro g hg C hm o S F c hc
+  obtain ⟨Δ, hΔ, hev⟩ := YangMills.familyVortexStart_of_ownStart h g hg C hm o S F c hc
+  refine ⟨Δ, hΔ, ?_⟩
+  filter_upwards [hev] with x hx
+  obtain ⟨k, n₀, hside, hv⟩ := hx
+  refine ⟨k, n₀, hside, ?_⟩
+  intro z ω q _ hz hq hωχ i hi L hL y p q' R T hR hT hpq
+  have hωq := pow_q_of_chi hωχ
+  have hW := wilson_le_vortexDeficit hL (C.beta x.1 x.2) hz hq hωχ hi y p q' R T hR hT hpq
+  have hΦ := hv q z hz.central (pow_eq_one_of_scalar hz hωq) ⟨i, hi⟩ 0
+  have hΦ0 : 0 ≤ YangMills.TomboulisYaffe.vortexDeficit (G := g.core) (n := n₀) (q := q) timeAxis (C.beta x.1 x.2) z
+      ⟨i, hi⟩ 0 := by
+    rw [vortexDeficit_eq_public (C.beta x.1 x.2) hz hωq hi 0]
+    exact public_deficit_nonneg hL (C.beta x.1 x.2) hz hq hωq hi
+  exact hW.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hΦ0 hΦ (by positivity)) (by positivity))
 
 end YangMills.WilsonAreaLaw

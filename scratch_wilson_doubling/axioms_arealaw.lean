@@ -2,3 +2,4 @@ import YMGap.WilsonAreaLaw
 #print axioms YangMills.WilsonAreaLaw.familyWilsonArea_of_vortexArea
 #print axioms YangMills.WilsonAreaLaw.wilson_le_vortexDeficit
 #print axioms YangMills.WilsonAreaLaw.vortexDeficit_eq_public
+#print axioms YangMills.WilsonAreaLaw.jointExistenceWithGap_and_wilsonArea

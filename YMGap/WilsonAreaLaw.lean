@@ -37,6 +37,26 @@ Tom, 2026-11-18: "we have the area law join it".
   `q + 1 ≥ 2` (for `SU(N)`: `e^{2πi/N}`). The exponent: `(K e^{−ρ(an)²})^{RT/n²} = K^{RT/n²} e^{−ρ (aR)(aT)}`, and
   `RT/n² ≤ 1/2` bounds `(d²)^{RT/n²} ≤ d`.
 
+* `FamilyScalarCentreHalves`: `VortexDecay.FamilyCentreHalves` with the centre data scalar and in the time axis;
+  `familyCentreHalves_of_scalar`. **`jointExistenceWithGap_and_wilsonArea`** (Tom, the same day: "join and keep
+  looking we have this"): from that one input, the terminal and, along every family, `FamilyWilsonArea`.
+
+## Searched for a proof of `VortexArea` (2026-11-18), and what is there instead
+
+* ym_gap: `FluxCost` (`vortexDeficit_le`: `Φ ≤ 2 ·` the doubling defect; `FamilyOwnStart → FamilyVortexStart`, a
+  linear rate) makes the vortex deficit necessary for the start, not proved; `OpeningSize.defect_le_ratio_pow` bounds
+  the time defect at every coupling, so with `FluxCost.timeDefect_ge` it bounds `Φ` at every coupling, but by
+  `(1 − e^{−2β·#links})^{N−1}`, which tends to `1` with the volume; `TwistedTrace.twistedPartition_ratio_bounds` is the
+  other direction (the twist costs at most the area of its sheet); `scratch_own_start/RESULTS.md` (two dimensions,
+  exact: `e^{−(3/8)L²}`) and `scratch_small_torus/RESULTS.md` (`ℤ₂` tori: the flux ratio falls with the period on the
+  confined side) are numbers. `PlaquetteAngle.areaLetter` is a number on the class model.
+* Their `YM/`: no Wilson loop, vortex or flux sector. rh-lean: no Lean file on vortices, flux, loops or confinement
+  (`thesis_holonomy/` is the RH light cone and Brandt series).
+* The thesis: `15_self_energy_synthesis/lean/YMClosure/Cha21AreaLawComposition.lean` has `True` for its conclusion;
+  `refs/2509.04688_dynamical_area_law.md` (Cao–Nissim–Sheffield) and Chatterjee 2021 are area laws at small `β` from a
+  boundary-uniform gap; `Refs/_inbox/YM_UNIFIED_CURRENT.md` (S. Schultz) Theorem 4.3 is the vortex decay for `SU(2)` at
+  `β ≤ 5879/2²⁰` by a cluster expansion. All are strong coupling; the family's `β` grows like `log(1/a)`.
+
 ## What it means
 
 The vortex area law is one input with two consequences: the area law for Wilson loops (confinement, proved from it
@@ -312,5 +332,35 @@ theorem familyWilsonArea_of_vortexArea (C : YM.Family g.core) (o : YM.Extraction
         refine mul_le_mul (by linarith) (hΦe.trans ?_) (Real.rpow_nonneg hΦ0 _) (by positivity)
         exact mul_le_mul_of_nonneg_right hKpow (Real.exp_pos _).le
     _ = _ := by ring
+
+/-! ## One input, two consequences: the terminal and the area law -/
+
+/-- **The two halves with scalar centre data in the time axis (open)**: `VortexDecay.FamilyCentreHalves` with the
+centre element the scalar `χ(1) · 1` of order `q + 1 ≥ 2` and the twist in the time axis (for `SU(N)`: `e^{2πi/N}`). -/
+def FamilyScalarCentreHalves : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S →
+      ∃ (D : YangMills.VortexDecay.CentreData g) (ω : ℂ), D.a = timeAxis ∧ IsScalar D.z ω ∧
+        ω = chi (D.q + 1) 1 ∧ 1 ≤ D.q ∧ YangMills.VortexDecay.VortexArea C o D ∧
+        YangMills.VortexDecay.NoFluxDecay C o D
+
+theorem familyCentreHalves_of_scalar (h : FamilyScalarCentreHalves) : YangMills.VortexDecay.FamilyCentreHalves :=
+  fun g hg C hm o S F => by
+    obtain ⟨D, -, -, -, -, -, hV, hN⟩ := h g hg C hm o S F
+    exact ⟨D, hV, hN⟩
+
+/-- **The terminal and confinement from one input.** The vortex area law with the no-flux half gives the mass gap
+(`VortexDecay.jointExistenceWithGap_of_halves`), and the vortex area law alone gives, along every family, the area
+law for Wilson loops in the plane of the vortex (`familyWilsonArea_of_vortexArea`). -/
+theorem jointExistenceWithGap_and_wilsonArea (h : FamilyScalarCentreHalves) :
+    JointExistenceWithGap ∧
+      ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+        ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S →
+          ∃ i : Axis, i ≠ timeAxis ∧ FamilyWilsonArea C o i := by
+  refine ⟨YangMills.VortexDecay.jointExistenceWithGap_of_halves (familyCentreHalves_of_scalar h), ?_⟩
+  intro g hg C hm o S F
+  obtain ⟨D, ω, hDa, hz, hωχ, hq, hV, -⟩ := h g hg C hm o S F
+  refine ⟨D.i.val, ?_, familyWilsonArea_of_vortexArea C o D hDa hz hωχ hq hV⟩
+  exact fun h' => D.i.property (h'.trans hDa.symm)
 
 end YangMills.WilsonAreaLaw

@@ -640,8 +640,11 @@ door restates <code>FamilyHodge</code>, which stays open.</p>
 one class), and a class of negative square exists exactly when the triangle is hyperbolic (<code>starN_neg_iff</code>).
 An isometry of the transfer form into minus the star of <span class="mono">(2, 3, m)</span>, the photon on such a class,
 gives the index (<code>hasIndex_of_starN</code>); along the family, a door to the terminal
-(<code>jointExistenceWithGap_of_starIsometry</code>). Its converse, the index giving such an isometry into a large enough
-star, is classical and not proved here.</p>
+(<code>jointExistenceWithGap_of_starIsometry</code>). And conversely the index gives such an isometry into the star of
+<span class="mono">(2, 3, 2N + 7)</span>, <span class="mono">N</span> the number of states: the top state to a multiple
+of the marks, which pair to zero with every vertex of the long arm, and the other states to multiples of its even
+vertices (<code>starIsometry_of_hasIndex</code>). So the star door is exactly the index
+(<code>familyStarIsometry_iff_familyHodge</code>), with a target of every size, and <code>FamilyHodge</code> stays open.</p>
 <div class="controls"><div class="ctl"><label>the triangle <span class="mono">(2, 3, n)</span>: <b id="tnn"></b></label><input type="range" id="tn3" min="1" max="12" step="1" value="5"></div>
 <button class="btn" data-tn="5">n = 5, the code's E₈</button><button class="btn" data-tn="6">n = 6, flat</button><button class="btn" data-tn="7">n = 7, Klein's</button></div>
 <div class="grid2">
@@ -661,7 +664,9 @@ each vertex carries its mark <span class="mono">(k + 1)/(m + 1)</span> on an arm
        'TriangleHodge.hasIndex_of_isometry', 'TriangleHodge.hasIndex_iff_isometry', 'familyIsometry_iff_familyHodge',
        'jointExistenceWithGap_of_isometry', 'HodgeIndex.hasIndex_iff_gap', 'TriangleHodge.starBilN_self',
        'TriangleHodge.hodgeHyp_of_oneNeg', 'TriangleHodge.starN_hodgeHyp', 'TriangleHodge.starN_neg_iff',
-       'TriangleHodge.hasIndex_of_starN', 'familyHodge_of_familyStarIsometry', 'jointExistenceWithGap_of_starIsometry'],
+       'TriangleHodge.hasIndex_of_starN', 'familyHodge_of_familyStarIsometry', 'jointExistenceWithGap_of_starIsometry',
+       'TriangleHodge.starBilN_eArm', 'TriangleHodge.starBilN_marks_eArm', 'TriangleHodge.starIsometry_of_hasIndex',
+       'TriangleHodge.hasIndex_iff_starIsometry', 'familyStarIsometry_iff_familyHodge'],
       'Lean: the star of the triangle (TriangleLattice) and the curvature (LadderGap)',
       {T + 'starForm_eq': "For every triangle, the star's form is the squares plus `(1/p + 1/q + 1/r − 1) c²`.",
        T + 'star_23n': 'For `(2, 3, n)` the weight on the centre is the excess of the triangle over `π`.',

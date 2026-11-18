@@ -4086,9 +4086,14 @@ and a part with centre zero). So for `n > 6` every class of negative square of t
 `excess n / π`, `starBilN_marks`). An isometry of the transfer form into minus the star of `(2, 3, m)`, `m > 6`, sending
 the top state to a class of negative square, gives the transfer form's index (`hasIndex_of_starN`), and along the family
 the door `jointExistenceWithGap_of_starIsometry : FamilyStarIsometry → FamilyPeriodDefect → JointExistenceWithGap`
-(through `familyHodge_of_familyStarIsometry`). The rung can grow with the spectra. Not proved: the converse (the index
-gives such an isometry into a large enough star; classical, the long arm supplying the orthogonal directions), so the
-door is shown to imply `FamilyHodge`, not to be equivalent to it; `FamilyHodge` stays open.
+(through `familyHodge_of_familyStarIsometry`). The rung can grow with the spectra. The converse (Tom: "Yes, prove it"):
+the index gives such an isometry (`starIsometry_of_hasIndex`), into the star of `(2, 3, 2N + 7)`, `N` the number of
+states. The vertices of the long arm pair as the Cartan matrix of a path (`starBilN_eArm`), and the marks pair to zero
+with each of them (`starBilN_marks_eArm`: harmonic along the arm). So the top state goes to `t ·` marks with
+`t = √((1 − κ)/(−excess/π))`, and each other state `i` to `√((κ − μᵢ)/2)` times the vertex `2·(index of i)` of the long
+arm, the gap giving `κ − μᵢ ≥ 0`; these images are pairwise orthogonal with the right squares. Hence
+`hasIndex_iff_starIsometry` and `familyStarIsometry_iff_familyHodge`: the star door is exactly line A's input, with a
+target of every size. `FamilyHodge` stays open.
 
 **What it does not do.** Nothing here is about gauge fields or a step on `WordLossContraction`. The compression proved
 is of lattice vectors; the holonomy's compression of a word (`WordHalfStep.hol_halfStepF`) is a different one, and

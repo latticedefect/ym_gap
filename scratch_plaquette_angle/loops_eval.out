@@ -1,0 +1,12 @@
+[[(0, false), (1, false), (2, false), (0, true), (1, false), (3, true), (2, true), (1, true), (0, true), (3, false),
+    (1, true), (0, false)],
+  [(0, false), (1, false), (2, false), (0, true), (2, false), (3, false), (2, true), (1, true), (0, true), (3, true),
+    (2, true), (0, false)],
+  [(0, false), (1, false), (2, false), (1, false), (2, true), (3, false), (2, true), (1, true), (0, true), (3, true),
+    (2, false), (1, true)],
+  [(0, true), (1, false), (3, true), (0, true), (2, false), (3, false), (3, false), (1, true), (0, false), (3, true),
+    (2, true), (0, false)],
+  [(0, true), (1, false), (3, true), (1, false), (2, true), (3, false), (3, false), (1, true), (0, false), (3, true),
+    (2, false), (1, true)],
+  [(0, true), (2, false), (3, false), (1, false), (2, true), (3, false), (3, true), (2, true), (0, false), (3, true),
+    (2, false), (1, true)]]

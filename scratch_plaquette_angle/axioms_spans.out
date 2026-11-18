@@ -1,0 +1,7 @@
+'YangMills.CoarseSpans.plaqCoboundary_stripP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CoarseSpans.linkPairing_coarseSteps' depends on axioms: [propext, Quot.sound]
+'YangMills.CoarseSpans.cert_pair' depends on axioms: [propext, Quot.sound]
+'YangMills.CoarseSpans.cert_disj' depends on axioms: [propext, Quot.sound]
+'YangMills.CoarseSpans.spans_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CoarseSpans.spans_coarse_latticeArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CoarseSpans.norm_integral_wilsonLoop_coarse_le' depends on axioms: [propext, Classical.choice, Quot.sound]

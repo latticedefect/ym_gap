@@ -223,3 +223,4 @@ import YMGap.H4Fold
 import YMGap.TriangleLattice
 import YMGap.TriangleHodge
 import YMGap.PlaquetteAngle
+import YMGap.CoarseSpans

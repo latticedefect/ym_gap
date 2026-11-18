@@ -1,3 +1,4 @@
+import YMGap.TriangleLattice
 import YMGap.E8Names
 import YMGap.E8Paths
 import YMGap.H4Fold
@@ -77,3 +78,14 @@ import YMGap.H4Fold
 #print axioms RH.Plans.E8Hodge.hodge_perp_negDef
 #print axioms RH.Plans.E8Hodge.e8_roots_card
 #print axioms RH.Plans.E8Hodge.e8_height_two_card
+#print axioms YangMills.TriangleLattice.pathForm_eq
+#print axioms YangMills.TriangleLattice.starForm_eq
+#print axioms YangMills.TriangleLattice.star_23n
+#print axioms YangMills.TriangleLattice.star_23n_marks
+#print axioms YangMills.TriangleLattice.e8_star
+#print axioms YangMills.TriangleLattice.path_zero
+#print axioms YangMills.TriangleLattice.star_posDef
+#print axioms YangMills.TriangleLattice.star_affine_null
+#print axioms YangMills.TriangleLattice.star_lorentzian
+#print axioms YangMills.TriangleLattice.star_dimension
+#print axioms YangMills.TriangleLattice.code_klein

@@ -4026,6 +4026,26 @@ the lattice spectra, and nothing in them constrains where the zeros are. The fol
 Mathlib's `RiemannHypothesis`, Weil parity, the level-167 Ramanujan and Ricci files); their closure in rh-lean is 168
 modules, about 40,500 lines, on rh-lean's blueprint and pipeline packages, and they are not copied.
 
+**The ladders merged** (2026-11-18; Tom: "so what are you doing we have our own ym ladders here"; "the ladders should
+merge the code should show you the triangles make dimensions nad geometry"). `YMGap/TriangleLattice.lean`. The code's
+`E₈` diagram is a star whose arms from the branch node have 1, 2 and 4 vertices (`E8Paths.paperNode`): with the branch
+node, the triangle `(2, 3, 5)`. For every triangle `(p, q, r)`, the form of the star `T_{p,q,r}` (arms of `p − 1`,
+`q − 1`, `r − 1` vertices at a centre `c`), eliminated along its arms from the free ends (`pathForm_eq`: weights
+`(k + 2)/(k + 1)`), is a sum of positive squares plus `(1/p + 1/q + 1/r − 1) c²` (`starForm_eq`): the angle excess of the
+triangle over `π`. For `(2, 3, n)` that weight is `LadderGap.excess n / π` (`star_23n`), the curvature of the triangle
+ladder of `LadderGap.lean`, whose docstring had named `6 − n` the Cartan determinant of `T_{2,3,n}` without proving it.
+So the triangle gives the lattice its dimension (`n + 3` vertices, `star_dimension`) and its geometry: positive definite
+on the sphere, `n < 6` (`A₄, D₅, E₆, E₇, E₈`; `star_posDef`); a null vector when flat, `n = 6`, the marks
+`3; 2, 4; 1, 2, 3, 4, 5; 6` of affine `E₈` (`star_affine_null`); one negative direction when hyperbolic, `n > 6`, positive
+definite on `c = 0` (`star_lorentzian`): signature `(n + 2, 1)`, the shape of the Hodge index. `E₈` (Mathlib's, so the
+code's, `E8Hodge`'s and `DLadder`'s) is the `(2, 3, 5)` rung (`e8_star`), with weight `1/30` on the centre; the code's 168
+is `2(g − 1)/|excess(7)/π|` at genus 3, Hurwitz's count for Klein's `(2, 3, 7)` (`code_klein`). This answers the question
+rh-lean's `triangle_family/NOTES.md` §6 left open (the map from `D` to a triangle): `D ↦ (2, 3, D − 3)`. Not proved: the
+determinant `6 − n` as a statement about matrices for general `n` (only `n = 5`, `E8Hodge.E₈_det`); that the `n = 7`
+lattice is `II_{9,1} ≅ U ⊕ E₈`, rh-lean's Hodge model up to sign (classical); that the code's 168 is the group of Klein's
+quartic (classical; only the arithmetic here). rh-lean's D-ladder rungs `D = 4`, `2` (`ℤ⁴`, `ℤ²`) are not stars of
+`(2, 3, D − 3)`. Viewer: `dag/viewer/code.html` §9.
+
 **What it does not do.** Nothing here is about gauge fields or a step on `WordLossContraction`. The compression proved
 is of lattice vectors; the holonomy's compression of a word (`WordHalfStep.hol_halfStepF`) is a different one, and
 the two are not joined. The 600-cell's letters are traces; the operator statement needs the 120 units to be a group,

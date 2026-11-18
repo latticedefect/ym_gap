@@ -30,7 +30,7 @@ import re
 import viewlib as V
 
 USED = []          # every Lean name this page passes to viewlib, for the check at the end
-N, P, F = 'E8Names.', 'E8Paths.', 'H4Fold.'
+N, P, F, T = 'E8Names.', 'E8Paths.', 'H4Fold.', 'TriangleLattice.'
 
 
 def S(name, label=None):
@@ -602,6 +602,42 @@ paper (Lisi's E₈ GraviGUT particle assignments, the quantum bits, the charge f
 {PAPER_TABLE}
 </section>
 
+
+<section id="triangle">
+<h2>9 · The triangle makes the lattice: the ladders merged</h2>
+<p class="lede">The Dynkin diagram of the code's <span class="mono">E₈</span> is a star: from the branch node its arms have
+1, 2 and 4 vertices (section 5). Counting the branch node, that is the triangle <span class="mono">(2, 3, 5)</span>.
+For every triangle <span class="mono">(p, q, r)</span> the form of the star <span class="mono">T_{{p,q,r}}</span>,
+eliminated along its arms from their free ends, is a sum of positive squares plus
+<span class="mono">(1/p + 1/q + 1/r − 1) c²</span> on the branch node: the triangle's angle excess over
+<span class="mono">π</span>. For <span class="mono">(2, 3, n)</span> that weight is <code>LadderGap.excess n / π</code>, the
+curvature of the triangle ladder. So the triangle gives the lattice its dimension (the star has
+<span class="mono">n + 3</span> vertices) and its geometry: positive definite on the sphere
+(<span class="mono">n &lt; 6</span>: <span class="mono">A₄, D₅, E₆, E₇, E₈</span>), a null vector when flat
+(<span class="mono">n = 6</span>: affine <span class="mono">E₈</span>, whose marks are the null vector), one negative
+direction when hyperbolic (<span class="mono">n &gt; 6</span>: <span class="mono">E₁₀, E₁₁, …</span>, the shape of the Hodge
+index). The code's 168 is Hurwitz's count for the <span class="mono">(2, 3, 7)</span> triangle at genus 3.</p>
+<div class="controls"><div class="ctl"><label>the triangle <span class="mono">(2, 3, n)</span>: <b id="tnn"></b></label><input type="range" id="tn3" min="1" max="12" step="1" value="5"></div>
+<button class="btn" data-tn="5">n = 5, the code's E₈</button><button class="btn" data-tn="6">n = 6, flat</button><button class="btn" data-tn="7">n = 7, Klein's</button></div>
+<div class="grid2">
+<div class="chart"><h4 id="h9a">The star</h4><div class="cap">The branch node <span class="mono">c</span> and the three arms;
+each vertex carries its mark <span class="mono">(k + 1)/(m + 1)</span> on an arm of <span class="mono">m</span> vertices
+(scaled to integers). On the marks the squares vanish and the form is the weight on the centre
+(<code>star_23n_marks</code>).</div><div id="c9a"></div></div>
+<div class="chart"><h4>The weight on the centre, rung by rung</h4><div class="cap"><span class="mono">1/n − 1/6</span>
+(<code>star_23n</code>; <code>LadderGap.excess n / π</code>), computed in the browser for each rung.</div><div id="c9b"></div></div>
+</div>
+<div class="stats" id="st9"></div>
+{CARD([T + 'pathForm_eq', T + 'starForm_eq', T + 'star_23n', T + 'star_23n_marks', T + 'star_posDef',
+       T + 'star_affine_null', T + 'star_lorentzian', T + 'star_dimension', T + 'e8_star', T + 'code_klein',
+       'LadderGap.excess_pos_iff', 'LadderGap.excess_eq_zero_iff', 'LadderGap.excess_neg_iff'],
+      'Lean: the star of the triangle (TriangleLattice) and the curvature (LadderGap)',
+      {T + 'starForm_eq': "For every triangle, the star's form is the squares plus `(1/p + 1/q + 1/r − 1) c²`.",
+       T + 'star_23n': 'For `(2, 3, n)` the weight on the centre is the excess of the triangle over `π`.',
+       T + 'star_lorentzian': 'For `n > 6`: one negative direction, positive definite on `c = 0`.',
+       T + 'code_klein': "The code's 168 is `2(g − 1)/|excess(7)/π|` at genus 3."})}
+{doc_part('TriangleLattice', 'What this settles')}
+</section>
 <section id="not">
 <h2>What is not here</h2>
 <p class="lede">The three modules' own words on what they settle and what they do not, and the row of the plan, as
@@ -1012,12 +1048,41 @@ function drawLetters(){ const chi = (n, c) => { let a = 1, b = 2 * c; if (n === 
     {v: Math.max(0, +avg(ico, n).toFixed(9)), color: C(1), text: fmt(+avg(ico, n).toFixed(9), 3), tip: 'the 120 unit icosians, n = ' + n + ': ' + fmt(+avg(ico, n).toFixed(9), 6) + (n in lean ? '; Lean: ' + lean[n] : '')},
     {v: Math.max(0, +avg(hur, n).toFixed(9)), color: C(3), text: fmt(+avg(hur, n).toFixed(9), 3), tip: 'the 24 Hurwitz units, n = ' + n + ': ' + fmt(+avg(hur, n).toFixed(9), 6) + (n === 6 ? '; Lean (tetra_vs_ico): ' + D.heckeSix + ' / 24' : '')}]}))});
 }
+
+// ---- 9 · the star of the triangle
+let TRI = 5;
+const starName = n => ({1: 'A₄', 2: 'D₅', 3: 'E₆', 4: 'E₇', 5: 'E₈', 6: 'affine E₈'})[n] || ('E' + String(n + 3).split('').map(ch => '₀₁₂₃₄₅₆₇₈₉'[+ch]).join(''));
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a), lcm = (a, b) => a / gcd(a, b) * b;
+function drawTriangle(){ const n = TRI, arms = [1, 2, n - 1], L = arms.reduce((x, m) => lcm(x, m + 1), 1);
+  const W = 640, H = 300, cx = 250, cy = 210, st = 48; let s = '';
+  const pts = [{x: cx, y: cy, mark: L, lab: 'c'}];
+  const dirs = [[0, -1], [-1, 0], [1, 0]];
+  arms.forEach((m, a) => { let prev = [cx, cy]; for (let j = m - 1; j >= 0; j--){ const step = m - j; const x = cx + dirs[a][0] * st * step, y = cy + dirs[a][1] * st * step;
+      s += `<line x1="${prev[0]}" y1="${prev[1]}" x2="${x}" y2="${y}" stroke="var(--ink)" stroke-width="1.6"/>`; prev = [x, y];
+      pts.push({x, y, mark: (j + 1) * L / (m + 1), lab: ''}); } });
+  pts.forEach((p, i) => { s += `<circle cx="${p.x}" cy="${p.y}" r="15" fill="${i === 0 ? C(2) : C(1)}" stroke="var(--panel)" stroke-width="2"/><text x="${p.x}" y="${p.y + 4}" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:11px">${p.mark}</text>`; });
+  $('c9a').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  const w = 1 / n - 1 / 6, kind = n < 6 ? 'sphere: positive definite' : n === 6 ? 'flat: a null vector (the marks)' : 'hyperbolic: one negative direction';
+  $('h9a').textContent = 'The star of (2, 3, ' + n + '): ' + starName(n);
+  $('tnn').textContent = n; $('tn3').value = n;
+  const pv = [...Array(12).keys()].map(k => k + 1);
+  plot($('c9b'), {w: 560, h: 280, x: {min: 0.5, max: 12.5, label: 'n (the triangle (2, 3, n)); dimension n + 3', ticks: pv}, y: {min: -0.2, max: 0.9, label: '1/n − 1/6'},
+    hlines: [{y: 0, label: 'flat', color: 'var(--muted)'}], bands: [{y0: -0.2, y1: 0, label: 'hyperbolic'}],
+    series: [{pts: pv.map(k => [k, 1 / k - 1 / 6, starName(k) + ': rank ' + (k + 3) + ', weight ' + fmt(1 / k - 1 / 6, 4)]), color: C(1), line: true}],
+    marks: [{x: n, y: w, label: starName(n), color: C(2)}]});
+  $('st9').innerHTML = stat(n + 3, 'dimension (vertices of the star)') + stat(fmt(w, 5), 'weight on the centre, 1/n − 1/6') + stat(kind, 'geometry')
+    + stat(n === 5 ? '240 rows' : n === 7 ? '168' : '—', n === 5 ? 'the code: the roots of this rung' : n === 7 ? 'the code: Hurwitz count 2(g−1)·42 at g = 3' : 'the code at this rung')
+    + stat(L, 'the marks, scaled by');
+  document.querySelectorAll('[data-tn]').forEach(b => b.classList.toggle('on', +b.dataset.tn === n));
+}
+$('tn3').addEventListener('input', () => { TRI = +$('tn3').value; drawTriangle(); });
+document.querySelectorAll('[data-tn]').forEach(b => b.addEventListener('click', () => { TRI = +b.dataset.tn; drawTriangle(); }));
 function drawAll(){ drawSel(); drawWords(); drawPascal(); drawCode(); drawDecoder(); drawFanoPlanes(); drawPaths(); drawFold(); }
-DEC = R[SEL][1] ^ 4; drawStatic(); drawDynkin(); drawLetters(); drawAll();
+DEC = R[SEL][1] ^ 4; drawStatic(); drawDynkin(); drawLetters(); drawTriangle(); drawAll();
 '''
     anchors = [('top', 'The selection'), ('words', '1 · 256 words'), ('pascal', '2 · Pascal'), ('code', '3 · The code'),
                ('fano', '4 · Fano planes'), ('paths', '5 · Paths'), ('fold', '6 · The fold'), ('e8', '7 · E₈'),
-               ('paper', '8 · The paper'), ('not', 'What is not here')]
+               ('paper', '8 · The paper'), ('triangle', '9 · The triangle'), ('not', 'What is not here')]
     foot = V.footer('The data is the generated tables of <code>E8Names.lean</code>, <code>E8Paths.lean</code> and '
                     '<code>ProjectedAreas.lean</code>, read when the page was written. The pictures are computed in the '
                     'browser from the definitions named beside them: pictures, not receipts and not statuses. Where the '

@@ -2,6 +2,8 @@ import Mathlib
 import YMGap.E8Block
 import YMGap.E8Names
 import YMGap.HalfStepLetters
+import YMGap.GoldenTree
+import YMGap.GoldenCurve
 
 /-!
 # The fold of `E₈` onto `H₄`: eight letters into four, nothing lost, and the two shells one icosian step apart
@@ -79,6 +81,18 @@ J. G. Moxness, *The 3D Visualization of E8 using an H4 Folding Matrix* (2014), r
   fold. On the twin the shells change places (**`perp_big`**, **`perp_small`**: `16` and `16φ²`), and
   **`twin_small`**: the small shell is the big one times `−φ` (on the fold, times `φ⁻¹`). **`vanOss_small`**: so in
   the paper's projection every point of the small shell is `−φ` times a point of the big one.
+* **The golden unit: the fold's step, the Hecke step at 167, the golden tree** (Tom, 2026-11-18: "any releationship
+  to a hodge solution or heck freuqnecies and the tree we have"; "Yes, (a) and (b)"). **`golden_unit_roots`**:
+  `t² + t = 1` has the roots `ϕ` and `−φ`. **`icoCoord_down`**, **`icoConj_down`**, **`down_golden`**,
+  `down_golden_int`: `Ico.down`, the fold's step from the big shell to the small, multiplies the golden coordinates
+  by `ϕ` and the conjugate ones by `−φ`, and satisfies `D² + D = 1`. **`hecke167_golden`**: the half-steps `B₂`, `B₃`
+  at level 167 on the flip-odd observables satisfy the same `B² + B = 1` (`Flip167`), and
+  **`frobenius167_golden`**: the two Frobenius traces at 2 of the genus-two curve of `GoldenCurve` are the same two
+  roots. **`par_down`**, `perp_down`, **`par_down_iter`**: a step down the ladder multiplies `par` by the golden
+  tree's weight `u = φ⁻²` (`GoldenTree.goldenWeight`, `goldenWeight_eq_ϕ_sq`) and `perp` by `u⁻¹`; `n` steps by
+  `uⁿ`, the factor of `n` steps of the tree's transfer. **`shell_goldenWeight`**: the two 600-cells are one step of
+  the tree apart. `tree_three_term`: the tree's `uⁿ` satisfies the recursion of `E8Block.Ico.three_term`. These join
+  the numbers; no map between the fold, the classes at 167 and the tree is built.
 
 ## What this settles and what it does not
 
@@ -677,5 +691,119 @@ theorem vanOss_small :
   refine ⟨s, hs, fun a b c d => ?_⟩
   rw [vanOss_twin, vanOss_twin, h 0, h 1, h 2, h 3]
   ring
+
+/-! ## The golden unit: the fold's step, the Hecke step at 167, the golden tree
+
+Tom, 2026-11-18: "any releationship to a hodge solution or heck freuqnecies and the tree we have"; "Yes, (a) and
+(b)". -/
+
+/-- The conjugate coordinates of a point of `ℤ[φ]⁴`, `aᵢ + bᵢψ` (those of `twin_coord`). -/
+noncomputable def icoConj (x : Ico) : Fin 4 → ℝ :=
+  ![x.a0 + x.b0 * ψ, x.a1 + x.b1 * ψ, x.a2 + x.b2 * ψ, x.a3 + x.b3 * ψ]
+
+/-- **The golden unit**: `t² + t = 1` has exactly the two roots `ϕ = 1/φ` and `−φ`. -/
+theorem golden_unit_roots (t : ℝ) : t ^ 2 + t = 1 ↔ t = ϕ ∨ t = -φ := by
+  constructor
+  · intro h
+    have h0 : (t - ϕ) * (t + φ) = 0 := by rw [ϕ]; linear_combination h - Real.goldenRatio_sq
+    rcases mul_eq_zero.mp h0 with h2 | h2
+    · left; linarith
+    · right; linarith
+  · rintro (rfl | rfl)
+    · rw [ϕ]; linear_combination Real.goldenRatio_sq
+    · linear_combination Real.goldenRatio_sq
+
+/-- `Ico.down` multiplies the golden coordinates by `ϕ`, -/
+theorem icoCoord_down (x : Ico) (i : Fin 4) : icoCoord (Ico.down x) i = ϕ * icoCoord x i := by
+  fin_cases i <;> simp [icoCoord, Ico.down, ϕ, Real.goldenRatio] <;> ring_nf <;> (try simp only [s5_sq]) <;>
+    (try ring_nf)
+
+/-- and the conjugate coordinates by `−φ`: the two roots of `t² + t = 1`. -/
+theorem icoConj_down (x : Ico) (i : Fin 4) : icoConj (Ico.down x) i = -φ * icoConj x i := by
+  fin_cases i <;> simp [icoConj, Ico.down, Real.goldenRatio, Real.goldenConj] <;> ring_nf <;>
+    (try simp only [s5_sq]) <;> (try ring_nf)
+
+/-- **(a) The fold's step satisfies `D² + D = 1`**, on the golden and on the conjugate coordinates, -/
+theorem down_golden (x : Ico) (i : Fin 4) :
+    icoCoord (Ico.down (Ico.down x)) i + icoCoord (Ico.down x) i = icoCoord x i ∧
+      icoConj (Ico.down (Ico.down x)) i + icoConj (Ico.down x) i = icoConj x i := by
+  rw [icoCoord_down, icoCoord_down, icoConj_down, icoConj_down]
+  have h1 := (golden_unit_roots ϕ).2 (Or.inl rfl)
+  have h2 := (golden_unit_roots (-φ)).2 (Or.inr rfl)
+  exact ⟨by linear_combination (icoCoord x i) * h1, by linear_combination (icoConj x i) * h2⟩
+
+/-- and on the eight integers: `down (down x) + down x = x`. -/
+theorem down_golden_int (x : Ico) :
+    List.zipWith (· + ·) (icoList (Ico.down (Ico.down x))) (icoList (Ico.down x)) = icoList x := by
+  simp [icoList, Ico.down]
+
+/-- **(a) The Hecke half-steps at 167 satisfy the same polynomial**: on the observables of the fifteen classes odd
+under the flip, with `B = (q + 1) P` the half-step, `B² + B = 1` at `q = 2` and at `q = 3` (`Flip167.golden_two`,
+`golden_three`). So their eigenvalues are `ϕ` and `−φ` (`golden_unit_roots`): the factors by which the fold's step
+moves the golden and the conjugate coordinates (`icoCoord_down`, `icoConj_down`). -/
+theorem hecke167_golden {u : Fin 15 → ℝ} (hu : Flip167.FlipOdd u) (i : Fin 15) :
+    9 * level167_two.walk.step (level167_two.walk.step u) i + 3 * level167_two.walk.step u i = u i ∧
+      16 * level167_three.walk.step (level167_three.walk.step u) i + 4 * level167_three.walk.step u i = u i := by
+  rw [Flip167.golden_two hu i, Flip167.golden_three hu i]
+  constructor <;> ring
+
+/-- **(a) and the two Frobenius traces at 2 of the curve of `GoldenCurve`** are the roots of `t² + t − 1`, the same
+two numbers (`GoldenCurve.sumTwo_eq`, `prodTwo_eq`). -/
+theorem frobenius167_golden (t : ℝ) :
+    t ^ 2 - (GoldenCurve.sumTwo : ℝ) * t + (GoldenCurve.prodTwo : ℝ) = 0 ↔ t = ϕ ∨ t = -φ := by
+  rw [GoldenCurve.sumTwo_eq, GoldenCurve.prodTwo_eq, ← golden_unit_roots]
+  push_cast
+  constructor <;> intro h <;> linarith
+
+/-- The golden tree's weight is `ϕ²`. -/
+theorem goldenWeight_eq_ϕ_sq : GoldenTree.goldenWeight = ϕ ^ 2 := by
+  rw [GoldenTree.goldenWeight]
+  exact (eq_inv_of_mul_eq_one_left (by rw [← mul_pow, ϕ_mul_φ, one_pow])).symm
+
+/-- **(b) A step down the icosian ladder is a step of the golden tree**: `par`, the square length on the fold's side,
+is multiplied by the golden tree's weight `u = φ⁻²` (`GoldenTree.goldenWeight`), -/
+theorem par_down (x : Ico) : (Ico.down x).par = GoldenTree.goldenWeight * x.par := by
+  have h := Ico.par_up (Ico.down x)
+  rw [Ico.up_down] at h
+  have hφ : (φ ^ 2 : ℝ) ≠ 0 := pow_ne_zero 2 Real.goldenRatio_ne_zero
+  rw [GoldenTree.goldenWeight, h, ← mul_assoc, inv_mul_cancel₀ hφ, one_mul]
+
+/-- and the conjugate square length by `u⁻¹`; their product is kept. -/
+theorem perp_down (x : Ico) : (Ico.down x).perp = GoldenTree.goldenWeight⁻¹ * x.perp := by
+  have h := Ico.perp_up (Ico.down x)
+  rw [Ico.up_down] at h
+  have hψ : (φ ^ 2 * ψ ^ 2 : ℝ) = 1 := by rw [← mul_pow, Real.goldenRatio_mul_goldenConj]; norm_num
+  rw [GoldenTree.goldenWeight, inv_inv, h, ← mul_assoc, hψ, one_mul]
+
+/-- **(b) `n` steps down are `n` steps of the tree**: `par (downⁿ x) = uⁿ par x`, the factor by which the golden
+tree's transfer moves the reflected form `n` steps deeper (`GoldenTree.transfer_eigenvalue`). -/
+theorem par_down_iter (n : ℕ) (x : Ico) : (Ico.down^[n] x).par = GoldenTree.goldenWeight ^ n * x.par := by
+  induction n generalizing x with
+  | zero => simp
+  | succ n ih => rw [Function.iterate_succ_apply', par_down, ih]; ring
+
+/-- **(b) The fold's two 600-cells are one step of the golden tree apart**: each point of the small shell has `u`
+times the square length of a point of the big shell, and the ratio is `u` for every pair. -/
+theorem shell_goldenWeight :
+    (∀ r ∈ small, ∃ s ∈ big, Ico.par (image r) = GoldenTree.goldenWeight * Ico.par (image s)) ∧
+      ∀ r ∈ small, ∀ s ∈ big, Ico.par (image r) / Ico.par (image s) = GoldenTree.goldenWeight := by
+  refine ⟨fun r hr => ?_, fun r hr s hs => ?_⟩
+  · obtain ⟨s, hs, e⟩ := small_eq_down_big.1 r hr
+    exact ⟨s, hs, by rw [icoList_inj e, par_down]⟩
+  · rw [par_small r hr, par_big s hs, goldenWeight_eq_ϕ_sq]
+    ring
+
+/-- **(b) The tree's ray correlator `uⁿ` satisfies the recursion of `Ico.three_term`**:
+`u^{n+2} + uⁿ = 3 u^{n+1}`, from `u + u⁻¹ = 3` (`GoldenTree.golden_trace`). -/
+theorem tree_three_term (n : ℕ) :
+    GoldenTree.goldenWeight ^ (n + 2) + GoldenTree.goldenWeight ^ n = 3 * GoldenTree.goldenWeight ^ (n + 1) := by
+  have h := GoldenTree.golden_trace
+  have hu : GoldenTree.goldenWeight ≠ 0 := by
+    rw [GoldenTree.goldenWeight]; exact inv_ne_zero (pow_ne_zero 2 Real.goldenRatio_ne_zero)
+  have h2 : GoldenTree.goldenWeight ^ 2 + 1 = 3 * GoldenTree.goldenWeight := by
+    field_simp at h; linear_combination h
+  calc GoldenTree.goldenWeight ^ (n + 2) + GoldenTree.goldenWeight ^ n
+      = GoldenTree.goldenWeight ^ n * (GoldenTree.goldenWeight ^ 2 + 1) := by ring
+    _ = 3 * GoldenTree.goldenWeight ^ (n + 1) := by rw [h2]; ring
 
 end YangMills.H4Fold

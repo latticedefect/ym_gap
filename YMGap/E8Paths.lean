@@ -1,5 +1,6 @@
 import Mathlib
 import YMGap.E8Names
+import E8Hodge
 
 /-!
 # The paths of `E₈`: Moxness's appendix A, every root a word in eight letters (2026-11-18)
@@ -33,6 +34,14 @@ the diagram by the same script.
   root or the negative of one; `rows_positive`: 120 are positive. With `E8Names.root_eq_combo` every row of the
   table is (up to sign) the word of its path, summed. `hamming_heights`: the lengths of the paths of the sixteen
   rows of the Hamming code.
+* **The join with rh-lean's Hodge model** (`E8Hodge.lean`, copied from rh-lean and adapted to this pin,
+  `E8Hodge.pin.diff`). **`cartan_eq_E8`**: the paper's Cartan matrix is Mathlib's `CartanMatrix.E₈` with its nodes
+  relabelled (`paperNode`). **`rows_eq_rootList`**: in Mathlib's coordinates the 240 roots of the table are exactly
+  rh-lean's `rootList`, and **`rows_shioda_height`**: each is a section of Shioda height two in the Néron–Severi
+  lattice `U ⊕ E₈(−1)` of a rational elliptic surface, the solved model of the Hodge index (signature `(1, 9)`,
+  ample-type class `H = e + f`, `E₈` positive on the complement of `U`). The model's own audit: its Hodge hypothesis
+  is checked from the definiteness of `E₈`, not derived from geometry; nothing in it is about the transfer form of
+  the Wilson theory (`HodgeIndex.FamilyHodge` is open).
 
 ## What it means here, and what it does not
 
@@ -374,5 +383,51 @@ theorem rows_positive : (rows.filter fun r => isRoot r && posRoots.contains r.rt
 /-- The heights of the sixteen rows of the Hamming code. -/
 theorem hamming_heights :
     (named .Hamming).map Row.ht = [1, 19, 15, 11, 13, 11, 11, 11, 11, 11, 11, 13, 11, 15, 19, 1] := by decide +kernel
+
+/-! ## The join with rh-lean's Hodge model: the 240 roots are Shioda's
+
+Tom, 2026-11-18: "any releationship to a hodge solution"; "ther version is tiny copy and move it to ym and just fix
+the errors". `E8Hodge.lean` (rh-lean `intake/raw/plans_2026-11-02/e8_hodge/`, adapted in `E8Hodge.pin.diff`): the
+Néron–Severi lattice `U ⊕ E₈(−1)` of a rational elliptic surface, signature `(1, 9)`, the ample-type class `H = e + f`,
+Shioda's Mordell–Weil lattice `E₈` on the complement of `U` with the Cartan form as height, and its 240 vectors of
+height two (`rootList`, `e8_height_two_card`). -/
+
+open Matrix
+
+/-- The paper's node of Mathlib's node: `CartanMatrix.E₈`'s node `i` is the paper's node `paperNode i` (Fig. 7). The
+branch node `3 ↦ 6`; the short arm `1 ↦ 7`; the arm of two `2, 0 ↦ 5, 4`; the long arm `4, 5, 6, 7 ↦ 3, 2, 1, 0`. -/
+def paperNode : Fin 8 → Fin 8 := ![4, 7, 5, 6, 3, 2, 1, 0]
+
+theorem paperNode_bijective : Function.Bijective paperNode := by decide
+
+/-- **The paper's Cartan matrix is Mathlib's `E₈`** once the nodes are relabelled by `paperNode`. -/
+theorem cartan_eq_E8 :
+    ∀ i j : Fin 8, (cartan.getD (paperNode i) []).getD (paperNode j) 0 = CartanMatrix.E₈ i j := by
+  decide
+
+/-- A root in the paper's simple-root coordinates, written in Mathlib's. -/
+def toMathlib (r : List ℤ) : Fin 8 → ℤ := fun i => r.getD (paperNode i) 0
+
+/-- **The 240 roots of the table are rh-lean's 240**: in Mathlib's coordinates the `Rt8` columns of the 240 roots of
+appendix B are, without repetition, exactly `RH.Plans.E8Hodge.rootList`, the integer vectors of `E₈` form two
+(`roots_eq_rootList`). -/
+theorem rows_eq_rootList :
+    ((rows.filter isRoot).map fun r => toMathlib r.rt).Perm RH.Plans.E8Hodge.rootList := by decide +kernel
+
+/-- **Every root of the table is a section of Shioda height two** in the Hodge model `U ⊕ E₈(−1)`: the height
+`−B(P, P)` of its class in `T⊥ = E₈(−1)` is `2` (`height_int`). The 240 are all of them (`e8_height_two_card`). -/
+theorem rows_shioda_height :
+    ∀ r ∈ rows, isRoot r = true →
+      -RH.Plans.E8Hodge.latB (RH.Plans.E8Hodge.ι8 fun i => ((toMathlib r.rt i : ℤ) : ℝ))
+          (RH.Plans.E8Hodge.ι8 fun i => ((toMathlib r.rt i : ℤ) : ℝ)) = 2 := by
+  intro r hr hroot
+  have hmem : toMathlib r.rt ∈ RH.Plans.E8Hodge.rootList :=
+    rows_eq_rootList.mem_iff.1 (List.mem_map.2 ⟨r, List.mem_filter.2 ⟨hr, hroot⟩, rfl⟩)
+  have hq : toMathlib r.rt ⬝ᵥ (CartanMatrix.E₈ *ᵥ toMathlib r.rt) = 2 := by
+    have h := Set.ext_iff.1 RH.Plans.E8Hodge.roots_eq_rootList (toMathlib r.rt)
+    simp only [Set.mem_setOf_eq] at h
+    exact h.2 hmem
+  rw [RH.Plans.E8Hodge.height_int, hq]
+  norm_num
 
 end YangMills.E8Paths

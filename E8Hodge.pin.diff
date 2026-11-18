@@ -1,0 +1,62 @@
+--- rh-lean intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (Lean 4.33.1)
++++ ym_gap/E8Hodge.lean (Lean 4.32.0, Mathlib 81a5d25)
+@@ -136,6 +136,41 @@
+     rw [E₈_isSymm.apply j i]
+   · simpa using e8_form_pos x hx
+ 
++/-- ym_gap pin: the unitriangular factor of the `LDLᵀ` certificate `e8_form_sos`, over `ℚ` (this Mathlib has
++`proof_wanted E₈_det`, no proof; the proof below is the sphere-packing project's `E8Matrix_unimodular` route,
++a triangular determinant). -/
++def U8 : Matrix (Fin 8) (Fin 8) ℚ := !![1, 0, -1/2, 0, 0, 0, 0, 0;
++  0, 1, 0, -1/2, 0, 0, 0, 0;
++  0, 0, 1, -2/3, 0, 0, 0, 0;
++  0, 0, 0, 1, -6/5, 0, 0, 0;
++  0, 0, 0, 0, 1, -5/4, 0, 0;
++  0, 0, 0, 0, 0, 1, -4/3, 0;
++  0, 0, 0, 0, 0, 0, 1, -3/2;
++  0, 0, 0, 0, 0, 0, 0, 1]
++
++/-- ym_gap pin: the pivots of `e8_form_sos`. -/
++def D8 : Fin 8 → ℚ := ![2, 2, 3/2, 5/6, 4/5, 3/4, 2/3, 1/2]
++
++/-- ym_gap pin: `E₈ = Uᵀ D U` over `ℚ`. -/
++lemma e8_ldl : (Int.castRingHom ℚ).mapMatrix E₈ = U8ᵀ * Matrix.diagonal D8 * U8 := by
++  ext i j
++  fin_cases i <;> fin_cases j <;>
++    simp [U8, D8, E₈, Matrix.mul_apply, Fin.sum_univ_eight, Matrix.diagonal_apply, Matrix.transpose_apply] <;>
++    norm_num
++
++/-- ym_gap pin: `U8` is upper triangular. -/
++lemma upperTriangular_U8 : U8.BlockTriangular id := by
++  simp [Matrix.BlockTriangular, U8, Fin.forall_fin_succ]
++
++/-- ym_gap pin: `det E₈ = 1` (in place of Mathlib's `E₈_det`, which this Mathlib does not have). -/
++theorem E₈_det : E₈.det = 1 := by
++  have h := RingHom.map_det (Int.castRingHom ℚ) E₈
++  rw [e8_ldl, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose,
++    Matrix.det_of_upperTriangular upperTriangular_U8, Matrix.det_diagonal] at h
++  simp [U8, D8, Fin.prod_univ_eight] at h
++  norm_num at h
++  exact_mod_cast h
++
+ /-- **E₈ is unimodular**: `det = 1` (over `ℤ`, Mathlib's `E₈_det`; and over `ℝ`). -/
+ theorem e8_unimodular : E₈.det = 1 ∧ C8.det = 1 := by
+   refine ⟨E₈_det, ?_⟩
+@@ -717,7 +752,7 @@
+ /-- The roots of E₈ are exactly the search output. -/
+ theorem roots_eq_rootList : {v : Fin 8 → ℤ | v ⬝ᵥ (E₈ *ᵥ v) = 2} = {v | v ∈ rootList} := by
+   ext v
+-  simp only [Set.mem_ofPred_eq, mem_rootList]
++  simp only [Set.mem_setOf_eq, mem_rootList]
+   have hT := T0_eq v
+   constructor
+   · intro hq
+@@ -747,7 +782,7 @@
+   have h : {v : Fin 8 → ℤ | -latB (ι8 fun i => (v i : ℝ)) (ι8 fun i => (v i : ℝ)) = 2} =
+       {v : Fin 8 → ℤ | v ⬝ᵥ (E₈ *ᵥ v) = 2} := by
+     ext v
+-    simp only [Set.mem_ofPred_eq, height_int]
++    simp only [Set.mem_setOf_eq, height_int]
+     exact_mod_cast Iff.rfl
+   rw [h]
+   exact e8_roots_card.2

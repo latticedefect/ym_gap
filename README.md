@@ -3985,6 +3985,30 @@ are `128 = 1 + 28 + 70 + 28 + 1` and `112 = 56 + 56` (`pascal_columns`). The Fib
 are the icosian step: `Ico.up` sends `a + bφ` to `b + (a + b)φ`, so stepping up from `1` walks them; the identity
 `φⁿ⁺¹ = φ fₙ₊₁ + fₙ` is Mathlib's `Real.goldenRatio_mul_fib_succ_add_fib`, not in this folder's reading.
 
+**Joins: the Hecke step at 167, the golden tree, the Hodge model** (2026-11-18; Tom: "any releationship to a hodge
+solution or heck freuqnecies and the tree we have"; "Yes, (a) and (b)"; "ther version is tiny copy and move it to ym
+and just fix the errors"). The fold's step from the big 600-cell to the small, `Ico.down`, multiplies the golden
+coordinates by `ϕ` and the conjugate ones by `−φ` (`icoCoord_down`, `icoConj_down`), the two roots of `t² + t = 1`
+(`golden_unit_roots`), so `D² + D = 1` (`down_golden`, and on the eight integers `down_golden_int`). The half-steps
+at level 167 on the flip-odd observables satisfy the same `B² + B = 1` at `q = 2` and `q = 3` (`hecke167_golden`, from
+`Flip167`), and the two Frobenius traces at 2 of the genus-two curve of `GoldenCurve` are the same two roots
+(`frobenius167_golden`): the Hecke eigenvalues of `167.2.a.a` at 2 are the fold's two factors, one on each side of the
+Galois pair. A step down the ladder multiplies `par` by the golden tree's weight `u = φ⁻²` and `perp` by `u⁻¹`
+(`par_down`, `perp_down`; `goldenWeight_eq_ϕ_sq`), `n` steps by `uⁿ` (`par_down_iter`), the factor of `n` steps of
+the tree's transfer; the two 600-cells are one step of the tree apart (`shell_goldenWeight`), and the tree's `uⁿ`
+satisfies the recursion of `Ico.three_term` (`tree_three_term`). These join numbers; no map between the fold, the
+classes at 167 and the tree is built. rh-lean's `E8Hodge.lean` (`intake/raw/plans_2026-11-02/e8_hodge/`) is copied to
+`ym_gap/E8Hodge.lean` in the library `RHVendor`, adapted in `E8Hodge.pin.diff`: this Mathlib has only
+`proof_wanted E₈_det`, so `det E₈ = 1` is proved there from the file's own `LDLᵀ` factor (`U8`, `D8`, `e8_ldl`), the
+sphere-packing project's triangular route; `Set.mem_ofPred_eq` is `Set.mem_setOf_eq`. With it: the paper's Cartan
+matrix is Mathlib's `E₈` with its nodes relabelled (`E8Paths.cartan_eq_E8`, `paperNode`), and the 240 roots of the
+table are exactly rh-lean's `rootList` (`rows_eq_rootList`), each a section of Shioda height two in the Néron–Severi
+lattice `U ⊕ E₈(−1)` of a rational elliptic surface (`rows_shioda_height`), the solved model of the Hodge index:
+signature `(1, 9)`, ample-type class `H = e + f`, `E₈` positive on the complement of `U`. The model's own audit
+stands: its Hodge hypothesis is checked from the definiteness of `E₈`, not derived from geometry. For Yang–Mills the
+Hodge door needs `HodgeIndex.FamilyHodge` for the Wilson spectra, which stays open. Axioms of all the new statements:
+`propext`, `Classical.choice`, `Quot.sound` only (`scratch_e8_appendix/axioms.out`).
+
 **What it does not do.** Nothing here is about gauge fields or a step on `WordLossContraction`. The compression proved
 is of lattice vectors; the holonomy's compression of a word (`WordHalfStep.hol_halfStepF`) is a different one, and
 the two are not joined. The 600-cell's letters are traces; the operator statement needs the 120 units to be a group,

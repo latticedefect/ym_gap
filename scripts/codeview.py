@@ -338,6 +338,16 @@ column of weight, coloured by its kind. Click one to select it.</div><div id="c3
        'E8Block.Ico.down_up', 'E8Block.Ico.up_down', 'E8Block.Ico.par_up', 'E8Block.Ico.three_term',
        'E8Block.Ico.A_up_mul_A_down', F + 'small_eq_down_big'], "Lean: the ninth row, the codes' weights, the icosian step",
       {N + 'pascal_row_nine': 'By their number of ones the 256 words are `1, 8, 28, 56, 70, 56, 28, 8, 1`; the 16 left out are those of weight 1 and 7.'})}
+<h3>The ladder is the golden tree</h3>
+<p class="lede">A step down the icosian ladder multiplies <code>par</code>, the square length on the fold's side, by the
+golden tree's weight <span class="mono">u = φ⁻² = 3 − φ²</span> (<code>GoldenTree.goldenWeight</code>), and
+<span class="mono">n</span> steps by <span class="mono">uⁿ</span>, the factor of <span class="mono">n</span> steps of
+the tree's transfer; the fold's two 600-cells are one step of the tree apart, and the tree's
+<span class="mono">uⁿ</span> obeys the recursion of <code>Ico.three_term</code>. These join numbers; no map between the
+ladder and the tree is built.</p>
+{CARD([F + 'goldenWeight_eq_ϕ_sq', F + 'par_down', F + 'perp_down', F + 'par_down_iter', F + 'shell_goldenWeight',
+       F + 'tree_three_term', 'GoldenTree.goldenWeight_eq', 'GoldenTree.golden_trace', 'GoldenTree.golden_gap'],
+      'Lean: the ladder and the golden tree (H4Fold, GoldenTree)')}
 </section>
 
 <section id="code">
@@ -491,6 +501,18 @@ picture is not a statement of this folder's Lean.</div><div id="c13"></div>
       "Lean: the thesis's fold and the quarter turn (H4Fold)",
       {F + 'esR_eq_fold': "The thesis's `R` is `φ` times Moxness's fold, its rows and columns permuted and signed.",
        F + 'quarter_shells': 'The quarter turn exchanges the two shells on the 240 roots.'})}
+<h3>The golden unit: the fold's step and the Hecke step at 167</h3>
+<p class="lede"><code>Ico.down</code>, the step from the big shell to the small, multiplies the golden coordinates by
+<span class="mono">ϕ = 1/φ</span> and the conjugate ones by <span class="mono">−φ</span>, the two roots of
+<span class="mono">t² + t = 1</span>, so <span class="mono">D² + D = 1</span>. At level 167 the half-steps
+<span class="mono">B₂</span>, <span class="mono">B₃</span> on the flip-odd observables satisfy the same
+<span class="mono">B² + B = 1</span> (<code>Flip167</code>), and the two Frobenius traces at 2 of the genus-two curve of
+<code>GoldenCurve</code> are the same two numbers: the Hecke eigenvalues of <code>167.2.a.a</code> at 2 are the fold's
+two factors, one on each side of the Galois pair. The statements join the numbers; no map between the fold and the
+classes at 167 is built.</p>
+{CARD([F + 'golden_unit_roots', F + 'icoCoord_down', F + 'icoConj_down', F + 'down_golden', F + 'down_golden_int',
+       F + 'hecke167_golden', F + 'frobenius167_golden', 'Flip167.golden_two', 'GoldenCurve.sumTwo_eq',
+       'GoldenCurve.prodTwo_eq'], 'Lean: the golden unit (H4Fold, Flip167, GoldenCurve)')}
 <h3>The letters of the 600-cell</h3>
 <p class="lede">The sum over the 120 unit icosians (the big shell, halved) of the character of spin
 <span class="mono">n/2</span> is zero for <span class="mono">n = 1, …, 11</span>, and the first nonzero one is at spin 6;
@@ -551,6 +573,22 @@ eight rings of thirty is the browser's count, not a statement of this folder's L
 {CARD([F + 'fold_mul_foldInv', F + 'foldInv_mul_fold', F + 'fold_symm', P + 'cartan_eq_srm', N + 'root_eq_combo',
        N + 'root_shapes', N + 'root_count'], 'Lean: the inverse, and the roots from the simple roots',
       {P + 'cartan_eq_srm': 'The Cartan matrix is the Gram matrix of the simple roots of eq. (7) (doubled, so four times).'})}
+<h3>The 240 roots are Shioda's: rh-lean's Hodge model</h3>
+<p class="lede">rh-lean's <code>E8Hodge.lean</code> is copied to this folder (<code>ym_gap/E8Hodge.lean</code>, adapted in
+<code>E8Hodge.pin.diff</code>; its statements are in the library <code>RHVendor</code>, outside the reading of
+<code>YMGap/</code>, so they appear here by name only). It is the Néron–Severi lattice
+<span class="mono">U ⊕ E₈(−1)</span> of a rational elliptic surface: signature <span class="mono">(1, 9)</span>
+(<code>lattice_signature_1_9</code>), the ample-type class <span class="mono">H = e + f</span>, the Hodge index
+(<code>hodge_perp_negDef</code>), and Shioda's Mordell–Weil lattice <span class="mono">E₈</span> on the complement of
+<span class="mono">U</span>, with the Cartan form as height (<code>shioda_e8</code>) and 240 classes of height two
+(<code>e8_height_two_card</code>). The paper's Cartan matrix is Mathlib's <span class="mono">E₈</span> with its nodes
+relabelled, and the 240 roots of the table are exactly those 240 classes. The model's own audit: its Hodge hypothesis is
+checked from the definiteness of <span class="mono">E₈</span>, not derived from geometry; for the Wilson spectra the
+Hodge index (<code>HodgeIndex.FamilyHodge</code>) is open.</p>
+{CARD([P + 'paperNode_bijective', P + 'cartan_eq_E8', P + 'rows_eq_rootList', P + 'rows_shioda_height',
+       'HodgeIndex.hasIndex_iff_gap', 'YangMills.FamilyHodge'], 'Lean: the roots in the Hodge model (E8Paths), and the Hodge index of the transfer form (HodgeIndex)',
+      {P + 'rows_eq_rootList': "In Mathlib's coordinates the 240 roots of the table are exactly rh-lean's `rootList`, the integer vectors of `E₈` form two.",
+       P + 'rows_shioda_height': 'Every root of the table is a section of Shioda height two in `U ⊕ E₈(−1)`.'})}
 </section>
 
 <section id="paper">

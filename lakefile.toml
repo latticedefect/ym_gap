@@ -37,10 +37,13 @@ globs = ["OAI.+"]
 # mod 5, copied unchanged (Definitions/Def_RH_Golden_Chi5.lean), and
 # intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean, adapted to this pin: ten lines, recorded in
 # GoldenResidue.pin.diff (three renamed Mathlib identifiers, the swapped Ideal.mul_le_left/right, one cast step).
+# And intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (2026-11-18, Tom: "copy and move it to ym and just fix the
+# errors"): the Hodge model U ⊕ E8(-1), Shioda's E8, the 240 roots; adapted in E8Hodge.pin.diff (this Mathlib has only
+# `proof_wanted E₈_det`, proved here by a triangular factor; Set.mem_ofPred_eq is Set.mem_setOf_eq at this pin).
 [[lean_lib]]
 name = "RHVendor"
-roots = ["Definitions", "GoldenResidue"]
-globs = ["Definitions.Def_RH_Golden_Chi5", "GoldenResidue"]
+roots = ["Definitions", "GoldenResidue", "E8Hodge"]
+globs = ["Definitions.Def_RH_Golden_Chi5", "GoldenResidue", "E8Hodge"]
 
 # Our additions, stated against WilsonPublic, YMVendor and RHVendor.
 [[lean_lib]]

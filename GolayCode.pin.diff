@@ -1,0 +1,166 @@
+# The header docstring, the imports (narrowed to the Mathlib modules the four files import) and the namespace
+# YangMills.GolayCode (for SpherePacking.Dim24.Uniqueness.BS81.CodingTheory) are new; below, the bodies.
+# Changes: `public` and `@[expose]` dropped; `attribute [grind ...]` lines dropped; `squareSet_eq_squares` added;
+# in `minDist_eq_minWeight`, `simpa using congrArg weight (encode_add ..)` became `exact` (at this pin simp does
+# not fold `fun i => mx i + my i` into `mx + my`; the two are definitionally equal).
+--- rh-lean intake/raw/thesis_rh/lean_rh_final/SpherePacking/Dim24/Uniqueness/BS81/CodingTheory/{Defs,GolayBounds,GolayDefs (parts),GolayConcrete}.lean (Lean 4.28.0, module system), joined
++++ ym_gap/YMGap/GolayCode.lean (Lean 4.32.0, Mathlib 81a5d25), from the first definition to the end of the namespace
+@@ -1,7 +1,6 @@
+--- [Defs.lean]
+ /-- A binary word of length `n`. -/
+-public abbrev BinWord (n : ℕ) := Fin n → ZMod 2
++abbrev BinWord (n : ℕ) := Fin n → ZMod 2
+ 
+ /-- Hamming weight of a binary word. -/
+-@[expose] public def weight {n : ℕ} (w : BinWord n) : ℕ :=
++def weight {n : ℕ} (w : BinWord n) : ℕ :=
+   (Finset.univ.filter (fun i : Fin n => w i = 1)).card
+@@ -9,14 +8,10 @@
+ /-- Hamming distance between binary words, computed as the weight of the pointwise sum. -/
+-@[expose] public def hammingDist {n : ℕ} (w₁ w₂ : BinWord n) : ℕ :=
++def hammingDist {n : ℕ} (w₁ w₂ : BinWord n) : ℕ :=
+   weight (n := n) (fun i => w₁ i + w₂ i)
+ 
+-/-!
+-## Codes
+--/
+-
+ /-- A (binary) code of length `n`, as a set of words. -/
+-public abbrev Code (n : ℕ) := Set (BinWord n)
++abbrev Code (n : ℕ) := Set (BinWord n)
+ 
+ /-- Predicate asserting that a code is linear over `ZMod 2`. -/
+-@[expose] public def IsLinearCode {n : ℕ} (C : Code n) : Prop :=
++def IsLinearCode {n : ℕ} (C : Code n) : Prop :=
+   (0 : BinWord n) ∈ C ∧
+@@ -26,7 +21,13 @@
+ codewords. -/
+-@[expose] public def minDist {n : ℕ} (C : Code n) : ℕ :=
++def minDist {n : ℕ} (C : Code n) : ℕ :=
+   sInf {d : ℕ | ∃ x y : BinWord n, x ∈ C ∧ y ∈ C ∧ x ≠ y ∧ hammingDist x y = d}
+--- [GolayBounds.lean]
++
++/-!
++## `ZMod 2` (rh-lean `GolayBounds.lean`, and the part of `GolayDefs.lean` used)
++-/
++
++namespace GolayBounds
++
+ /-- Every element of `ZMod 2` is either `0` or `1`. -/
+-public lemma zmod2_eq_zero_or_eq_one (a : ZMod 2) : a = 0 ∨ a = 1 := by
++lemma zmod2_eq_zero_or_eq_one (a : ZMod 2) : a = 0 ∨ a = 1 := by
+   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 (Nat.lt_succ_iff.1 (ZMod.val_lt a)) with h | h
+@@ -35,4 +36,2 @@
+ 
+-
+--- [GolayDefs.lean, parts]
+ lemma zmod2_add_eq_zero_iff_eq (a b : ZMod 2) : a + b = 0 ↔ a = b := by
+@@ -41,5 +40,4 @@
+ 
+-attribute [grind =] zmod2_add_eq_zero_iff_eq
+ /-- Over `ZMod 2`, `u + v = 0` iff `u = v` for binary words. -/
+-public lemma binWord_add_eq_zero_iff_eq {n : ℕ} (u v : BinWord n) : u + v = 0 ↔ u = v := by
++lemma binWord_add_eq_zero_iff_eq {n : ℕ} (u v : BinWord n) : u + v = 0 ↔ u = v := by
+   constructor
+@@ -54,3 +52,8 @@
+ 
+-attribute [grind =] binWord_add_eq_zero_iff_eq
++end GolayBounds
++
++/-!
++## The Golay predicate (rh-lean `GolayDefs.lean`)
++-/
++
+ /--
+@@ -59,3 +62,3 @@
+ -/
+-public structure IsExtendedBinaryGolayCode (C : Code 24) : Prop where
++structure IsExtendedBinaryGolayCode (C : Code 24) : Prop where
+   linear : IsLinearCode C
+@@ -64,6 +67,4 @@
+ 
+-attribute [grind cases] IsExtendedBinaryGolayCode
+-
+ /-- An `IsExtendedBinaryGolayCode` has minimum distance at least `8`. -/
+-public lemma IsExtendedBinaryGolayCode.minDist_ge (C : Code 24) (hC : IsExtendedBinaryGolayCode C) :
++lemma IsExtendedBinaryGolayCode.minDist_ge (C : Code 24) (hC : IsExtendedBinaryGolayCode C) :
+     8 ≤ minDist C := by
+@@ -71,9 +72,11 @@
+ 
+-attribute [grind →] IsExtendedBinaryGolayCode.minDist_ge
+--- [GolayConcrete.lean]
++/-!
++## The concrete code (rh-lean `GolayConcrete.lean`)
++-/
++
+ /-- Messages for the systematic encoder: binary words of length `12`. -/
+-public abbrev Msg := BinWord 12
++abbrev Msg := BinWord 12
+ 
+ /-- Codewords produced by the encoder: binary words of length `24`. -/
+-public abbrev Word := BinWord 24
++abbrev Word := BinWord 24
+ 
+@@ -87,7 +90,13 @@
+ /-- The set of nonzero squares `{1,3,4,5,9}` in `ZMod 11`. -/
+-@[expose] public def squareSet : Finset (ZMod 11) :=
++def squareSet : Finset (ZMod 11) :=
+   { (1 : ZMod 11), 3, 4, 5, 9 }
+ 
++/-- **The biplane's set is the squares mod `11`** (added here): `{1, 3, 4, 5, 9}` is the set of nonzero squares in
++`ZMod 11`, so the blocks of `biplaneIncidence` are the translates of the quadratic residues. -/
++theorem squareSet_eq_squares :
++    squareSet = (Finset.univ.filter (fun x : ZMod 11 => x ≠ 0)).image (fun x => x ^ 2) := by
++  decide
++
+ /-- The biplane incidence matrix, encoded as a function `Fin 11 → Fin 11 → ZMod 2`. -/
+-@[expose] public def biplaneIncidence (i j : Fin 11) : ZMod 2 :=
++def biplaneIncidence (i j : Fin 11) : ZMod 2 :=
+   -- `j ∈ {1,3,4,5,9} + i` ↔ `j - i ∈ {1,3,4,5,9}`.
+@@ -106,3 +115,3 @@
+ /-- The `12×12` matrix `X` defining the right half of the systematic generator `(I | X)`. -/
+-@[expose] public def X (i j : Fin 12) : ZMod 2 :=
++def X (i j : Fin 12) : ZMod 2 :=
+   Fin.cases
+@@ -118,3 +127,3 @@
+ /-- Parity bits for a message `m`, given by multiplying `m` against the columns of `X`. -/
+-@[expose] public def parity (m : Msg) (j : Fin 12) : ZMod 2 :=
++def parity (m : Msg) (j : Fin 12) : ZMod 2 :=
+   ∑ i : Fin 12, m i * X i j
+@@ -122,3 +131,3 @@
+ /-- The systematic encoder associated to the generator matrix `(I | X)`. -/
+-@[expose] public def encode (m : Msg) : Word :=
++def encode (m : Msg) : Word :=
+   fun k : Fin 24 =>
+@@ -165,3 +174,3 @@
+ /-- The concrete extended binary Golay code, defined as the range of `encode`. -/
+-@[expose] public def extendedBinaryGolayConcrete : Code 24 :=
++def extendedBinaryGolayConcrete : Code 24 :=
+   Set.range encode
+@@ -169,3 +178,3 @@
+ /-- Unfolding lemma for `extendedBinaryGolayConcrete`. -/
+-public lemma extendedBinaryGolayConcrete_eq_range_encode :
++lemma extendedBinaryGolayConcrete_eq_range_encode :
+     extendedBinaryGolayConcrete = Set.range encode := by
+@@ -174,3 +183,3 @@
+ /-- The concrete code `extendedBinaryGolayConcrete` is a linear code. -/
+-public lemma extendedBinaryGolayConcrete_linear : IsLinearCode extendedBinaryGolayConcrete := by
++lemma extendedBinaryGolayConcrete_linear : IsLinearCode extendedBinaryGolayConcrete := by
+   refine ⟨⟨0, by simp [encode_zero]⟩, ?_⟩
+@@ -181,3 +190,3 @@
+ /-- The concrete code `extendedBinaryGolayConcrete` has `2^12` codewords. -/
+-public lemma extendedBinaryGolayConcrete_card :
++lemma extendedBinaryGolayConcrete_card :
+     Set.ncard extendedBinaryGolayConcrete = 2 ^ 12 := by
+@@ -676,3 +685,5 @@
+         have hwt : weight (encode (mx + my)) = weight (fun i => encode mx i + encode my i) := by
+-          simpa using congrArg weight (encode_add (m₁ := mx) (m₂ := my))
++          -- ym_gap pin: `simpa` no longer folds `fun i => mx i + my i` into `mx + my`; the two are
++          -- definitionally equal (`Pi.instAdd`), so the source's term closes the goal as it is.
++          exact congrArg weight (encode_add (m₁ := mx) (m₂ := my))
+         simpa [hammingDist] using hwt.symm
+@@ -694,3 +705,3 @@
+ /-- The concrete code `extendedBinaryGolayConcrete` satisfies `IsExtendedBinaryGolayCode`. -/
+-public theorem isExtendedBinaryGolayCode_extendedBinaryGolayConcrete :
++theorem isExtendedBinaryGolayCode_extendedBinaryGolayConcrete :
+     IsExtendedBinaryGolayCode extendedBinaryGolayConcrete := by

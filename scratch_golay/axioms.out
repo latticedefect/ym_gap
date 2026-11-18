@@ -1,0 +1,7 @@
+'YangMills.GolayCode.isExtendedBinaryGolayCode_extendedBinaryGolayConcrete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.GolayCode.minWeight_eq_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayCode.minDist_eq_minWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayCode.extendedBinaryGolayConcrete_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayCode.squareSet_eq_squares' depends on axioms: [propext, Classical.choice, Quot.sound]

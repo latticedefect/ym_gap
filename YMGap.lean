@@ -222,6 +222,7 @@ import YMGap.StartExact
 import YMGap.E8Names
 import YMGap.E8Paths
 import YMGap.H4Fold
+import YMGap.GolayCode
 import YMGap.TriangleLattice
 import YMGap.TriangleHodge
 import YMGap.PlaquetteAngle

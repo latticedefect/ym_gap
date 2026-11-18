@@ -1,0 +1,4 @@
+X: 12 x 12 = 144 entries; row weights [11, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] ; ones 88 ; zeros 56
+generator rows (I | X): weights [12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+codewords 4096 ; weight distribution {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+minimum nonzero weight 8

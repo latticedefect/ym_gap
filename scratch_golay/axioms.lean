@@ -1,0 +1,7 @@
+import YMGap.GolayCode
+
+#print axioms YangMills.GolayCode.isExtendedBinaryGolayCode_extendedBinaryGolayConcrete
+#print axioms YangMills.GolayCode.minWeight_eq_eight
+#print axioms YangMills.GolayCode.minDist_eq_minWeight
+#print axioms YangMills.GolayCode.extendedBinaryGolayConcrete_card
+#print axioms YangMills.GolayCode.squareSet_eq_squares

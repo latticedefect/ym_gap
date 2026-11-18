@@ -108,3 +108,14 @@ import YMGap.H4Fold
 #print axioms YangMills.sliceIsometry_iff_sliceHodge
 #print axioms YangMills.familyIsometry_iff_familyHodge
 #print axioms YangMills.jointExistenceWithGap_of_isometry
+#print axioms YangMills.TriangleHodge.starBilN_self
+#print axioms YangMills.TriangleHodge.starBilN_symm
+#print axioms YangMills.TriangleHodge.starBilN_nonneg_of_centre
+#print axioms YangMills.TriangleHodge.hodgeHyp_of_oneNeg
+#print axioms YangMills.TriangleHodge.starN_hodgeHyp
+#print axioms YangMills.TriangleHodge.starBilN_marks
+#print axioms YangMills.TriangleHodge.starN_neg_iff
+#print axioms YangMills.TriangleHodge.hasIndex_of_starN
+#print axioms YangMills.sliceHodge_of_sliceStarIsometry
+#print axioms YangMills.familyHodge_of_familyStarIsometry
+#print axioms YangMills.jointExistenceWithGap_of_starIsometry

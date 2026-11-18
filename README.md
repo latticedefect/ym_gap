@@ -4074,8 +4074,21 @@ exactly when the index holds (`hasIndex_iff_isometry`), so `FamilyIsometry` is `
 (`familyIsometry_iff_familyHodge`), line A's open input; content could only come from an isometry built from the
 gauge theory, for example an integral one into a lattice. Minus the `(2, 3, 7)` star has nine negative directions, so it
 receives transfer forms with at most nine; for the growing spectra of a family the stars of `(2, 3, n)` with large `n`
-would be the targets, and their bilinear forms are not written. Axioms: `propext`, `Classical.choice`, `Quot.sound`
-only.
+would be the targets. Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+
+**The stars of `(2, 3, n)` for every `n`** (2026-11-18; Tom: "Yes, all n"; `TriangleHodge`). A point of a star is its
+three arms and its centre (`Arms`); `starBilN n` is the bilinear form of the star of `(2, 3, n)`, for every `n`,
+symmetric, its diagonal the star's form (`starBilN_self`), nonnegative where the centre is zero
+(`starBilN_nonneg_of_centre`). `hodgeHyp_of_oneNeg`: a symmetric form nonnegative on the kernel of a linear functional
+and negative on one class `H` has the Hodge hypothesis with `H` after a change of sign (split `D` into a multiple of `H`
+and a part with centre zero). So for `n > 6` every class of negative square of the star is an ample class
+(`starN_hodgeHyp`), and a class of negative square exists exactly when `n > 6` (`starN_neg_iff`; the marks have square
+`excess n / π`, `starBilN_marks`). An isometry of the transfer form into minus the star of `(2, 3, m)`, `m > 6`, sending
+the top state to a class of negative square, gives the transfer form's index (`hasIndex_of_starN`), and along the family
+the door `jointExistenceWithGap_of_starIsometry : FamilyStarIsometry → FamilyPeriodDefect → JointExistenceWithGap`
+(through `familyHodge_of_familyStarIsometry`). The rung can grow with the spectra. Not proved: the converse (the index
+gives such an isometry into a large enough star; classical, the long arm supplying the orthogonal directions), so the
+door is shown to imply `FamilyHodge`, not to be equivalent to it; `FamilyHodge` stays open.
 
 **What it does not do.** Nothing here is about gauge fields or a step on `WordLossContraction`. The compression proved
 is of lattice vectors; the holonomy's compression of a word (`WordHalfStep.hol_halfStepF`) is a different one, and

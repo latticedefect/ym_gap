@@ -1,0 +1,5 @@
+'YangMills.VortexDecay.deficit_eq_vortexDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexDecay.area_le_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexDecay.side_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexDecay.splitStart_of_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VortexDecay.jointExistenceWithGap_of_halves' depends on axioms: [propext, Classical.choice, Quot.sound]

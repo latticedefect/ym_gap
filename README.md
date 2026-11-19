@@ -62,6 +62,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `PublicTheory.lean`, `PublicWilson.lean`, `ChallengeSpec.lean` | their public statement files, copied byte for byte from yang-mills-group/YM @ 55ba9fc, `submissions/openai-20261028/submission/`; hashes in `SPEC.sha256` (equal to their `SOURCES.sha256` entries); their licence and notice are `LICENSE.openai-ym`, `NOTICE.openai-ym` |
 | `YMGap/MassGap.lean` | the mass gap stated in their language, with its elementary consequences; no `sorry` |
 | `YMGap/PhaseUniqueness.lean` | clustering of the mixed state forces every phase to agree with it; no `sorry` |
+| `YMGap/CentrelessGroup.lean` | on `PlaquetteAngle.lean` and their `YM/Gauge/Lie.lean`: **a simple group with no centre, `O(3) ⊕ 1₄ ⊂ U(7)`, and what the doors may ask of every simple group**. Theorem. `isSimple`, `scalar_eq_one`, `one_le_re_trace`, `not_familyScalarCentreHalves` (`FamilyScalarCentreHalves` is false), `norm_integral_walkWilson_ge` (no area law in the defining representation for this group), `familyCoarseAreaAll_holds`, `jointExistenceWithGap_of_coarseClass` (the coarse-area door needs `CoarseClassInput` alone), `coarseClassInput_models`. A door (`jointExistenceWithGap_of_coarseClass`); no `sorry` |
 | `YMGap/WilsonLoop.lean` | paths, holonomy and the Wilson loop on their `Configuration`; gauge invariance, the bound by one, the Wilson energy as a sum over elementary loops; no `sorry` |
 | `YMGap/WilsonLaw.lean` | their `wilsonLaw` is a probability measure at every β; loop expectations exist and are bounded by one; no `sorry` |
 | `YMGap/ZeroCoupling.lean` | the exact results at β = 0: disjoint regions are uncorrelated; loops through a once-used link vanish; no `sorry` |
@@ -7146,6 +7147,42 @@ route.
 
 **Status.** Route status: not on a route. What is not here: the expansion of the real parts and the sum (since in
 `SevenNonzero.lean`).
+
+## A simple group with no centre (2026-11-19)
+
+Tom, 2026-11-19: "can we take a fresh look in ymgap in the lean proof please"; "Yes, write them"; "yeah we're trying
+to update and prove that". `YMGap/CentrelessGroup.lean`.
+
+**What the terminal quantifies over.** `JointExistenceWithGap` asks the gap for every `GaugeGroup` with `IsSimple`.
+`IsSimple` is a condition on the Lie algebra alone (`PublicTheory.lean`), so the class holds groups with no centre and
+groups whose defining representation has trivial summands; their construction covers all of them
+(`YangMills.constructed`). Nothing here is about their proof: their theorem is used, not changed.
+
+**The group.** `Centreless.gauge` is `O(3) ⊕ 1₄ ⊂ U(7)`: the real unitary matrices fixing the last four basis vectors.
+Its Lie algebra is their `YM.Gauge.lie`, so the field `generates` is `Iff.rfl`. `isSimple`: the three rotation
+generators are in it by their rotation curves `1 + sin t · J + (1 − cos t) · J²` (their `tangent_generates`); every
+element is real (the conjugation commutes with `exp`), skew (their `generates_skew`) and kills the last four
+coordinates, so it is a real combination of the three; two brackets with each generator bring all of `so(3)` into any
+nonzero ideal. It is the first concrete `GaugeGroup` proved simple here or in their library.
+
+**What follows.** Its only scalar is the identity (`scalar_eq_one`), so `WilsonAreaLaw.FamilyScalarCentreHalves`, which
+asks every simple group for a scalar `e^{2πi/(q+1)} · 1` with `q ≥ 1`, is false (`not_familyScalarCentreHalves`), and
+the door `jointExistenceWithGap_and_wilsonArea` cannot fire. The trace of each of its elements has real part at least
+one (`one_le_re_trace`), so every Wilson loop's mean has norm at least `1/7` in every Wilson law at every coupling
+(`norm_integral_walkWilson_ge`): no area law of the defining representation can be asked of every simple group.
+Separately, `FamilyCoarseAreaAll` holds trivially at the unit half-step, whose coarse loop is one plaquette
+(`familyCoarseAreaAll_holds`), so the door `jointExistenceWithGap_of_coarseArea` needs `CoarseClassInput` alone
+(`jointExistenceWithGap_of_coarseClass`); read at the unit half-step, that input asks class models of every family
+with link term below every `ε` (`coarseClassInput_models`).
+
+**For the routes.** For a simple group with no centre the flux half of the vortex line is impossible (the doors with a
+scalar centre of order at least two) or empty (the doors that allow the trivial centre, whose remaining input is the
+no-flux half on the whole partition function: a reading, not proved here). The gap has to come from an input that
+needs no centre: the start of line A, `ReferenceGapAbove` of line B, R1, R5 (`PLAN.md`, fact F7). Physics, not Lean:
+`G₂` and `SO(3)` are expected to be gapped with no area law in any representation.
+
+**Not here.** `FamilyWilsonArea` refuted along a family of this group (it needs the divisibility of the family's side,
+not read); `SO(3)` and `G₂` as `GaugeGroup`s.
 
 ## Build
 

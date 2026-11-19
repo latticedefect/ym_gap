@@ -54,3 +54,16 @@ step unfolds `comb` and times out), door `jointExistenceWithGap_of_twistSpectra`
 central element and the three directions chosen per group). Left on this thread: the sector spectra (the ratio and
 excited part in every joint sector of `heat`), at `SO(3) × ℤ/2` the `ℤ/2` sectors `e ≠ 0`. Bisection copies:
 `scratch_slabtwist/` (untracked, contain `sorry`).
+
+## The sector spectra, started (2026-11-19, `SectorRatio`; Tom: "Yes, start them")
+
+Ratio half done: `SectorQuad.ratio_of_defect`, `kernelSectorQuad_ratio`, `brickSumRep_ratio`, door
+`jointExistenceWithGap_of_twistDefect` (`FamilyTwistDefectGap`). `SectorSum.unitSpec` fixed (ratio 0).
+
+Next, two pieces:
+1. The excited part by sectors: line A's chain `periodDefect → chessDefect (familyChessBound) → quadThermal →
+   thermal` (`ChessRoute`, `ChessThermal`, `PenaltyOne`), redone with the sector spectra and sector pairs. Read
+   `ChessThermal` first (how the thermal part is bounded by the chessboard expectation times `D e^D`).
+2. The sectors' time defects at `SO(3) × ℤ/2`: the product of `TwistProduct` at general periods (`TorusTwist.xtwistZ`),
+   `SO(3) ⊕ 1₄`'s time defect (line A's input there), the `ℤ/2` sector time defect (time-direction covering, fibre 2;
+   characters for `e ≠ 0`).

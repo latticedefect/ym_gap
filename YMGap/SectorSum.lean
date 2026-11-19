@@ -205,13 +205,13 @@ structure SectorQuad (N k : ℕ) (P0 P1 P2 : ℝ) where
   tend2 : Tendsto (fun j => ∑ e, (trace (star (A e j) * H e j ^ (2 * k) * A e j * H e j ^ R)).re / z j) atTop
     (𝓝 P2)
 
-/-- The spectrum of one point. -/
+/-- The spectrum of one state (the others at `0`): the placeholder of a sector of trace `0`, with ratio `0`. -/
 def unitSpec {d : ℕ} (h : 0 < d) : Spectrum (Fin d) where
-  lam := fun _ => 1
-  nonneg := fun _ => zero_le_one
+  lam := fun i => if i = ⟨0, h⟩ then 1 else 0
+  nonneg := fun i => by split_ifs <;> norm_num
   top := ⟨0, h⟩
-  top_pos := one_pos
-  le_top := fun _ => le_rfl
+  top_pos := by rw [if_pos rfl]; exact one_pos
+  le_top := fun i => by rw [if_pos rfl]; split_ifs <;> norm_num
 
 /-- A positive semidefinite matrix of trace `0` is `0`. -/
 lemma eq_zero_of_trace {d : ℕ} {H : Matrix (Fin d) (Fin d) ℂ} (hH : H.PosSemidef) (h : ¬ 0 < (trace H).re) :

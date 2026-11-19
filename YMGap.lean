@@ -291,6 +291,7 @@ import YMGap.SectorSum
 import YMGap.SectorKernel
 import YMGap.SectorBrick
 import YMGap.SlabTwist
+import YMGap.SectorRatio
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

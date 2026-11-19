@@ -1,4 +1,4 @@
-import YMGap.SlabTwist
+import YMGap.SectorRatio
 
 #print axioms YangMills.SectorBridge.gap_form_ge_sectors
 #print axioms YangMills.SectorBridge.SectorRep.gap
@@ -26,3 +26,8 @@ import YMGap.SlabTwist
 #print axioms YangMills.SlabTwist.slabPairs_twist
 #print axioms YangMills.SlabTwist.brickSectorGap_of_twistSpectra
 #print axioms YangMills.SlabTwist.jointExistenceWithGap_of_twistSpectra
+#print axioms YangMills.SectorSum.SectorQuad.ratio_of_defect
+#print axioms YangMills.SectorRatio.kernelSectorQuad_ratio
+#print axioms YangMills.SectorRatio.brickSumRep_ratio
+#print axioms YangMills.SectorRatio.twistSpectraGap_of_defect
+#print axioms YangMills.SectorRatio.jointExistenceWithGap_of_twistDefect

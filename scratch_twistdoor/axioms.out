@@ -28,4 +28,9 @@
 'YangMills.SlabTwist.slabPairs_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SlabTwist.brickSectorGap_of_twistSpectra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SlabTwist.jointExistenceWithGap_of_twistSpectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorSum.SectorQuad.ratio_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorRatio.kernelSectorQuad_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorRatio.brickSumRep_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorRatio.twistSpectraGap_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorRatio.jointExistenceWithGap_of_twistDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

@@ -1,0 +1,8 @@
+'YangMills.TwistMirror.star_twTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistMirror.twTrace_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistMirror.gtwHeat_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistMirror.gtwHeat_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistMirror.xtwistZ_colour_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistMirror.red_eq_antired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistMirror.xtwistZ_colour_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistMirror.colourExchangeAt_inv' depends on axioms: [propext, Classical.choice, Quot.sound]

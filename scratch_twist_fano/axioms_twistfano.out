@@ -14,3 +14,7 @@
 'YangMills.TwistFano.test_planes_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.TwistFano.test_line' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.TwistFano.test_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistFano.kappa_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistFano.kappa_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistFano.matching_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistFano.exchange_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,3 +16,7 @@ open YangMills.TwistFano
 #print axioms test_planes_sum
 #print axioms test_line
 #print axioms test_images
+#print axioms kappa_single
+#print axioms kappa_pair
+#print axioms matching_kappa
+#print axioms exchange_kappa

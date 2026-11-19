@@ -1059,6 +1059,15 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   with `{i, j}` (planes differing by the tilt's plane): `d(z, z) − d(z, z⁻¹) = +0.066, +0.64, +1.95` at `β = 0.3, 1, 2`
   for `δ = +1` and the opposite for `δ = −1`. Not tested: `Q8` on `1×1×2` and larger slices, `2T` and `Δ(27)` with
   more than one site (so no non-abelian tilt), `ℤ₂` with no period one.
+  **Formalized (same day; Tom: "Formalize both"):** `TwistFano.kappa`, `kappa_pair`, `matching_kappa`,
+  `exchange_kappa`: the 't Hooft intersection `κ = n₀₁n₂₃ + n₀₂n₁₃ + n₀₃n₁₂` mod `2`; two planes intersect oddly exactly
+  when complementary (vectors adding to `ℓ`); of the three exchanges of the sheet's colour only the one through `ℓ`
+  lands in odd `κ`. `TwistMirror`: `star_twTrace` (for a Hermitian kernel, the conjugate of a twisted trace is the
+  trace with the inverse twist: the circle run backwards), `twTrace_neg`, `gtwHeat_sheet`, `gtwHeat_star`, and
+  **`xtwistZ_colour_neg`**, **`red_eq_antired`**, **`colourExchangeAt_inv`**: on every torus with four periods, at every
+  `β ≥ 0`, for `z` central of finite order, the sheet's colour with `zᵏ` gives the torus of `z⁻ᵏ`, and the exchange of
+  the sheet's colour holds with `z` exactly when with `z⁻¹` (the reflection of `j`). Standard axioms. Not proved: the
+  mirrors of the other axes, the tilted torus, the failure through `ℓ`.
   Not done: `VortexArea`; the whole plane `p = q' = 0`; `TYInequality` itself (its constant `2` is false for `Q8`).
 - To do: C4, `periodic_ode_ratio` (`openai-math/lean/OAI/Probability/ClassicalON/PeriodicODE.lean`): a positive
   periodic `F` with `F'' ≥ −δF` has `F(x)/F(y) ≥ 1 − δP²/2`. It is calculus only; copy it adapted to this pin

@@ -55,6 +55,12 @@ plane (`xsheetTwist_plane`), so a twist and a plaquette of the same plane have t
    by the planes of their vortex sheets they are (`testVec_inj`, `testVec_onto`, **`test_line`**). In that labelling
    (`test_images`, with `m` the fourth axis): the sheet's colour `100` is the plaquette `{j, m}`; `010`, `001` are
    `{a, m}`, `{i, m}`; `110`, `101`, `011` are `{a, j}`, `{i, j}`, `{i, a}`; `111` is `ℓ`.
+5. **The 't Hooft intersection** (Tom: "Formalize both"). `kappa`: `κ(n) = n₀₁n₂₃ + n₀₂n₁₃ + n₀₃n₁₂` mod `2` on the
+   twists of order two on the six planes. One plane has `κ = 0` (`kappa_single`); two planes have odd `κ` exactly
+   when they are complementary, their vectors adding to `ℓ` (**`kappa_pair`**); so the matchings through `ℓ` are the
+   pairs of odd intersection (**`matching_kappa`**), and of the three exchanges of the sheet's colour only the one
+   through `ℓ` lands in odd `κ` (**`exchange_kappa`**). This is the sorting of the tests below, now a theorem; the
+   failures themselves stay numerical. The mirror, red with red equal to red with anti-red, is `TwistMirror`.
 
 ## The tests in this picture
 
@@ -409,6 +415,44 @@ theorem test_images : ∀ i a j m : Fin 4, i ≠ a → i ≠ j → i ≠ m → a
       testVec i a j ![0, 0, 1] = axesVec i m ∧ testVec i a j ![1, 1, 0] = axesVec a j ∧
       testVec i a j ![1, 0, 1] = axesVec i j ∧ testVec i a j ![0, 1, 1] = axesVec i a ∧
       testVec i a j ![1, 1, 1] = ell := by
+  decide +kernel
+
+/-! ## 5. The 't Hooft intersection of two twists -/
+
+/-- A twist of order two on the six coordinate planes: one `ℤ₂` per plane (`SpatialClosedSet.plane`). -/
+abbrev Sector := Fin 6 → ZMod 2
+
+/-- **The 't Hooft intersection** `κ(n) = n·ñ/4 = n₀₁n₂₃ + n₀₂n₁₃ + n₀₃n₁₂` mod `2`: the planes `0, 1, 2` are `01, 02,
+03`, their complements `5, 4, 3` are `23, 13, 12`. Odd `κ` is the sector of half-integer topological charge. -/
+def kappa (n : Sector) : ZMod 2 := n 0 * n 5 + n 1 * n 4 + n 2 * n 3
+
+/-- The twist on one plane. -/
+def single (p : Fin 6) : Sector := Pi.single p 1
+
+/-- One plane has even intersection. -/
+theorem kappa_single : ∀ p : Fin 6, kappa (single p) = 0 := by decide +kernel
+
+set_option synthInstance.maxSize 1024 in
+/-- **Two planes have odd intersection exactly when they are complementary**, and then their vectors add to `ℓ`. -/
+theorem kappa_pair : ∀ p q : Fin 6, p ≠ q → (kappa (single p + single q) = 1 ↔ planeVec p + planeVec q = ell) := by
+  decide +kernel
+
+set_option synthInstance.maxSize 1024 in
+/-- **The matchings through `ℓ` are the pairs of odd intersection**: two plaquettes of a coarse surface, neither the
+extra one, lie on a line with the extra plaquette exactly when the twists on their two planes intersect oddly. -/
+theorem matching_kappa : ∀ k : Fin 6, ∀ i j : Fin 7, i ≠ j → ¬ IsExtra k i → ¬ IsExtra k j →
+    ((∃ L ∈ surfaceLines k, i ∈ L ∧ j ∈ L ∧ ∃ e ∈ L, IsExtra k e) ↔
+      kappa (single (planeOf k i) + single (planeOf k j)) = 1) := by
+  decide +kernel
+
+set_option synthInstance.maxSize 1024 in
+/-- **Of the three exchanges of the sheet's colour, only the one through `ℓ` lands in odd `κ`.** With the data of
+`SheetColour.ColourExchangeAt` (the sheet's colour on `{i, a}`, `a ≠ j`, `i ≠ j`; the colour on `{c, j}`), for the
+plane `p` of `{i, a}` and the plane `q` of `{c, j}`, the product of the two twists has odd intersection exactly when
+`c` is the fourth axis. -/
+theorem exchange_kappa : ∀ a j i c : Fin 4, i ≠ a → a ≠ j → i ≠ j → c ≠ j → ∀ p q : Fin 6,
+    planeVec p = axesVec i a → planeVec q = axesVec c j →
+    (kappa (single p + single q) = 1 ↔ (c ≠ i ∧ c ≠ a)) := by
   decide +kernel
 
 end YangMills.TwistFano

@@ -989,8 +989,19 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   tori; what the tests leave is the exchange inside the sheet's sublattice (`c = i, a`). Recorded in `TwistFano`'s
   header. **`Q8` on the slice `2×1×1`** (Tom: "test Q8 on a 2×1×1 slice"; `ell_q8_211.py`: `8⁶` states reduced to
   `8960` gauge orbits, checked against the full sum over the `8⁸` configurations of `2×1×1×1`): the exchange through
-  `ℓ` fails at every `β` and `L` there too (`−5·10⁻⁶` to `−12.9`), `c = i, a` hold, and the same `κ` pattern. Not
-  tested: `Q8` on `1×1×2` and larger slices, `2T` with more than one site, `ℤ₂` with no period one.
+  `ℓ` fails at every `β` and `L` there too (`−5·10⁻⁶` to `−12.9`), `c = i, a` hold, and the same `κ` pattern.
+  **Colour against anti-colour** (Tom: "only red with red … actually anti"; "Test Δ(27)"; `ell_delta27.py`): with
+  centre `ℤ₃` (`Δ(27) ⊂ SU(3)`, and `ℤ₃`), the 81 sectors checked against the full sums; red with red equals red with
+  anti-red for every pair of planes (`4·10⁻¹⁵`): reversing an axis reverses every plane through it, so on these tori
+  colour and anti-colour are mirror images. `Δ(27)`: the exchange through `ℓ` fails at every `β` (0.5 to 8) and `L`
+  (`−2·10⁻⁵` to `−8.7`), `c = i, a` hold, the same `κ` pattern mod `3`; `ℤ₃`: everything holds, through `ℓ` with
+  equality. **A forward tilt of time** (Tom: "Forward tilt"; "time is emergent … like an NMR magnet"; "Test the tilt";
+  `ell_tilt.py`, `ell_tilt_brute.py`; `ℤ₃`, going round `j` steps `δ` along an axis of period `3`): with the tilt along
+  `m` every twist stays closed and red equals anti-red (`5·10⁻¹⁵`); with the tilt along `a` the sheet's colour no
+  longer closes (an open edge, a 't Hooft loop, on the seam) and exactly one pair splits, the sheet's colour `{i, a}`
+  with `{i, j}` (planes differing by the tilt's plane): `d(z, z) − d(z, z⁻¹) = +0.066, +0.64, +1.95` at `β = 0.3, 1, 2`
+  for `δ = +1` and the opposite for `δ = −1`. Not tested: `Q8` on `1×1×2` and larger slices, `2T` and `Δ(27)` with
+  more than one site (so no non-abelian tilt), `ℤ₂` with no period one.
   Not done: `VortexArea`; the whole plane `p = q' = 0`; `TYInequality` itself (its constant `2` is false for `Q8`).
 - To do: C4, `periodic_ode_ratio` (`openai-math/lean/OAI/Probability/ClassicalON/PeriodicODE.lean`): a positive
   periodic `F` with `F'' ≥ −δF` has `F(x)/F(y) ≥ 1 − δP²/2`. It is calculus only; copy it adapted to this pin

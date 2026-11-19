@@ -1,0 +1,8 @@
+'YangMills.TwistProduct.twistZ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistProduct.twistZ_coc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistProduct.twistZ_eq₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistProduct.ZK₂_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistProduct.twistKeptDefect₂_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistProduct.twistKeptDefect₂_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistProduct.twistKeptDefect₂_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -7303,6 +7303,8 @@ character over them projects onto zero flux through the three time tori (`sum_sg
 sector (`allEven_iff`). Not done: the weights of the sectors in this language; the other three stars; a map from
 `TwistFano.xsheetTwist` to `cotorus`.
 
+**The product** (Tom: "Yes, build it"; `TwistProduct`, receipts `scratch_twistkept/axioms_product.out`). Their twisted torus `FluxSectors.twistZ τ β` for `ℤ/2` with the twist `sig ∘ c` is `2^{−4V} ∑_s e^{−2β|c + d1 s|}` (`twistZ_eq`), with `c = coc h` exactly `2^{−4V} Zt` (`twistZ_coc`). The twist of `SO(3) × ℤ/2` by its central element `diag(1₃, −1₄)` (`twist₂ τ p = Phi (1, τ p)`) touches the `ℤ/2` factor only, so the twisted torus factors through the same Haar product as `partition_eq₂`: `twistZ (twist₂ τ) β = partition SO β · twistZ τ (4β/7)` (`twistZ_eq₂`). The electric-flux-zero sector `ZK₂` is `partition SO · 2^{−4V} · ZK(e^{−8β/7})` (`ZK₂_eq`), and its doubling defect is `doublingDefect gaugeSO` plus the twist-kept `ℤ/2` defect (`twistKeptDefect₂_eq`), hence between `D_{SO} + dDual` minus and plus the Peierls terms of `TwistKept` (`twistKeptDefect₂_le`, `_ge`). So at `SO(3) × ℤ/2` the start with the twist kept is the start of the connected group `SO(3) ⊕ 1₄` plus the dual `ℤ/2` start at strong coupling; `TwoComponent`'s `(29/16) log 2` is not in this sector. Not built: the dual start; a door to the terminal from a twist-kept start (line A's doors use the plain torus).
+
 ## Letters as bits: the `ℤ/2` code of the torus and the codes of the doubling cell (2026-11-19)
 
 Tom, 2026-11-19: "the words is the code right"; "the code is letter the calender is time, and the words is that

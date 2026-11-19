@@ -278,5 +278,6 @@ import YMGap.TwoComponent
 import YMGap.ConnectedStart
 import YMGap.TwistKept
 import YMGap.Z2FluxFano
+import YMGap.TwistProduct
 import YMGap.FlatCode
 import YMGap.CellCode

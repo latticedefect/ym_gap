@@ -374,6 +374,63 @@ the loop round a period: read off the table. The word gravity for the tension. `
 ratio and the velocity (`velocity_cayley`); for `ℤ₂` it is the Kramers–Wannier duality `tanh β* = e^{−2β}`, in Lean
 only as `velocity_two_state`. The four thesis notes that mention surface gravity were read at those passages only.
 
+### How it closes against their proof: the mechanism on their points, the induction across scales, and the one-scale input (2026-11-18)
+
+Tom, 2026-11-18: "I don't think you've taken a step back and thought about how what we have connects and solves with
+their proof there is a lot of hidden connections we seem to have the overall mechanism down"; "Yes, write it". Read
+together, the rows above, the five lines of the start (`FluxSplit` … `BoxFromDirections`) and the vortex modules of the
+same day say one thing: the gap is one induction across scales, its steps are proved, and what is open is its start.
+
+**1. The mechanism on their points.**
+
+| Their point | The mechanism (rows M1–M6) | Lean |
+|---|---|---|
+| P1, the step `heat = D · kin · D` | a step is a flip (M1); the spatial plaquettes are the pull toward the vacuum (M5) | `LetterFlip.letter_eq_flip`, `heat_eq_evenPart_mul_kin` |
+| P2, P4, the running coupling | the letter at each scale is set by the coupling of that scale: at their family `β = bar + slope·log(1/a)` (`MixingExponent`; the slope is `11 C_A/(24π²)`) | `ReferenceCoupling.final_bar_gt` (`bar > 6.5·10⁵`) |
+| P5, P6, the limit with no rate | the rate is the gap: only the vacuum falls (M4) | `hasMassGap_of_contractsAt`, the doors |
+| P8, reconstruction | flips compose as boosts (M2, M6): energy gap ⟺ mass gap | `LorentzGap`, `SurfaceGravity`, `ZeroMomentumGap` |
+
+**2. The start's two halves are the mechanism's two halves.** The start of line A is the flux half plus the no-flux half
+(`FluxSplit.doublingDefect_split`, above; `FluxCost.vortexDeficit_le`, below: no proof of the start avoids the flux).
+*The flux half is the sheet tension* of M3: `VortexLetter.vortexArea_iff_letter` says `VortexArea` is exactly the area
+letter on the twist's sheet, one letter per plaquette of the cross-section, the same sheet as M3's "tension of the
+sheet"; the same statement gives the Wilson-loop area law (`WilsonAreaLaw.familyWilsonArea_of_vortexArea`). *The no-flux
+half is "only the vacuum falls"* in the sector with no flux: `BoxFromDirections` bounds its four-direction defect by the
+one-direction defects, and a defect of a spectrum dominated by a confined holonomy integral (every winding massive) by
+`2B`, `B = z/(1 − z)²` (`HolonomyTrace`, the Hawking–Page mechanism). Both halves are statements about letters.
+
+**3. The induction across scales: its steps are proved.**
+
+| Step | Lean |
+|---|---|
+| the deficit squares when the period doubles, at the price of the time defect | `VortexSquare.periodDeficit_double_le` |
+| both directions of the cross-section `(i, a)`, chained: `Φ(x_K) ≤ Φ(x_0)^{4^K} ∏ R_k^{4^{K−1−k}}`, the area letter with the start torus's deficit as the letter | `TorusTwist.xvortexDeficit_double_a`, `xvortexDeficit_double_i`, `xvortexDeficit_chain` |
+| the same along their odd blocks, with the sheet's own directions held | `VortexBlock.xvortexDeficit_block_step`, `xvortexDeficit_cube_chain`, `block_letter_chain` |
+| the defect and the flux, both ways | `FluxSplit.doublingDefect_split` (`D ≤ D₀ + Φ/(1 − Φ)`), `FluxCost.vortexDeficit_le` (`Φ ≤ 2D`) |
+| the no-flux defect by one-direction defects and letters | `BoxFromDirections.delta_four_le_letters`, `noFluxDecay_of_directions` |
+
+The factors `R_k` are doubling defects of the full partition functions, the quantity the start bounds; so the chain and
+the start feed each other. Closed, they are one induction carrying the pair `(Φ, D)` from scale to scale.
+
+**4. The template.** openai-math's two-dimensional `O(n)` proof (§2 D; Lean-verified: exponential decay for `n ≥ 3` at
+every temperature) has the same shape: a twisted partition function `Z(t)`, the one-scale bound `Z(π)/Z(0) ≥ 1 − ε`,
+and an iteration over disjoint annuli. Our `Φ = (1/q) Σ_k (1 − Z_twisted(z^k)/Z)` is its `1 − Z(π)/Z(0)` with the
+centre twist in place of the rotation, and the iteration of §3 is ours.
+
+**5. What is open: the start of the induction.** One scale: a torus where `Φ` and the no-flux defect are small, at the
+scale where their RG stops (level 0, `bar ≥ 8.9·10⁵`), and the defects `R_k` controlled along the chain from there.
+In letters: the bare letter at their family's coupling (classical asymptotics, for `SU(2)`: `I₂/I₁ ≈ 1 − 3/(2β)` per
+plaquette) is not the letter the area law needs (`p ≤ e^{−σa²}`, `VortexLetter.vortexArea_of_plaquetteLetter`); the
+exact runs show the difference (`scratch_vortex_letter/`: two-dimensional `SU(2)`, `Φ ≈ ℓ^A` with the sharp letter;
+three-dimensional `ℤ₂`, the letter is the bare `tanh β` only at strong coupling). The `O(n)` proof gets its one-scale
+bound from a fourth variation in two rotation directions that do not commute (§2 C, item C5); the exact symmetry of the
+gauge theory is the centre twist, which is discrete, and whether such a bound survives is not known. Any proof must be
+nonabelian: for `U(1)` in four dimensions the deficit cannot fall with the area (`VortexSquare`, "What it does not do").
+
+**Status.** Everything in §1–§4 is proved or a reading as marked; nothing here proves the start. The terminal
+`JointExistenceWithGap` rests on the project's one `sorry` (`wordLossContraction`), and every door has an open input
+(`dag/ROUTES.md`). This section is the map of how the open inputs are one statement: the start of the induction.
+
 ### The even and the odd trace: sign, count, magnitude (2026-11-17)
 
 Tom: "didn't we have the mass gap as a 2nd or 1st eigenvalue"; "it will be even odd trace and some weight count

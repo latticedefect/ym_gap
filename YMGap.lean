@@ -274,3 +274,4 @@ import YMGap.Z2Animals
 import YMGap.Z2Peierls
 import YMGap.Z2Gauge
 import YMGap.TwoComponent
+import YMGap.ConnectedStart

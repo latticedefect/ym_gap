@@ -1,0 +1,4 @@
+import YMGap.ConnectedStart
+#print axioms YangMills.ConnectedStart.jointExistenceWithGapConnected_of_start
+#print axioms YangMills.ConnectedStart.not_connected₂
+#print axioms YangMills.ConnectedStart.startAt₂_false

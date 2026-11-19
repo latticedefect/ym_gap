@@ -1,0 +1,5 @@
+'YangMills.ConnectedStart.jointExistenceWithGapConnected_of_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ConnectedStart.not_connected₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ConnectedStart.startAt₂_false' depends on axioms: [propext, Classical.choice, Quot.sound]

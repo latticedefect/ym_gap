@@ -7261,6 +7261,13 @@ field, whose partition function is the sum over boundaries. Line A has to be ask
 constant `(15/16) log |vacua|` removed. The sorry is not touched: `wordLossContraction` is about local words in infinite
 volume, which do not see the torus vacua, and `JointExistenceWithGap` for `gauge₂` is not refuted here.
 
+**Restated for connected groups** (Tom: "Yes, connected only"; `ConnectedStart`). `FamilyStartConnected` asks line A's
+start, at penalty one, only of the simple groups whose image is connected (`ConnectedGroup`). Its door
+`jointExistenceWithGapConnected_of_start` reaches `JointExistenceWithGapConnected`, the terminal at every simple
+connected group; each group has its own door (`jointExistenceWithGapAt_of_startAt`). `SO(3) × ℤ/2` is not connected
+(`not_connected₂`) and the start fails there (`startAt₂_false`). The connected start is open, and the terminal at a
+group with several components is not reached by it.
+
 ## Build
 
     lake exe cache get

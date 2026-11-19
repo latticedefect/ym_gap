@@ -67,6 +67,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/TorusStartConst.lean` | on `CentrelessDoors.lean`: **line A's start needs one constant, not every prefactor**. Theorem. `torusStartAt_iff_const`, `ownTorusStart_iff_const`, `ownStart_iff_torusStartConst` (`FamilyOwnStart ↔ FamilyTorusStartConst`: one `K` and one `Δ > 0` per family with the own torus's doubling defect at most `K e^{−ΔL}`), and the door `jointExistenceWithGap_of_torusStartConst`; no `sorry` |
 | `YMGap/PenaltyOne.lean` | on `TorusStartConst.lean`: **line A's input is needed only at the families their construction returns**. Theorem. The chain of line A at one family (`ownStartAt_of_torusStartAt`, `periodRateAt_of_ownStartAt`, `sliceGapAt_of_periodRateAt`, `periodDefectAt_of_periodRateAt`, `chessDefectAt`, `quadThermalAt`, `thermalAt`, `bridgeAt`), the door `jointExistenceWithGap_of_torusStartConstOne` from `FamilyTorusStartConstOne` (penalty one), and `doublingDefect_eq_levelZero` (line A's defect at their level 0 when a volume and its double share the bare coupling, which their history does not say); no `sorry` |
 | `YMGap/GolayTuryn.lean` | on `GolayQR.lean`, `E8Names.lean` and `Level23.lean`: **Golay is three Hamming blocks (Turyn), and the three classes at 23 are not read by the code's bits**. Theorem; Computation (`decide +kernel`). `hp_perm`, `hamming_meet`, `span_basisH`, `gen_mem`, `basis_eq`, `turyn_eq_golay`, `golay_eq_turyn`, `isExtendedBinaryGolayCode_turyn` (the `[8, 4, 4]` code three times gives the `[24, 12, 8]` code, so word → Hamming → Golay = QR mod 23 is a chain of theorems); `shift_at_classes`, `classes_restrict_onto` (the QR code restricted to the supersingular positions `0, 3, 19` is all of `𝔽₂³`). Not on a route; no `sorry` |
+| `YMGap/ThetaBrandt23.lean` | on `Level23.lean`: **the 2-isogeny walk at 23 is the theta series of six lattices**. Theorem; Computation (`decide +kernel`). `len_G1` … `len_G6` (sums of squares), `theta_eq_boxCount`, `theta_brandt23` (`B₂(23) i j · |O_j^×|` = the number of `x ∈ ℤ⁴` of norm 4 in LMFDB's lattice `4.4.529.2.0.*` of the pair), `theta_units`, `theta_brandt23three`, `B2_mul_B3`, `B3_charpoly` (`(B₃ − 4)(B₃² − 5) = 0`). Not on a route; no `sorry` |
 | `YMGap/WilsonLoop.lean` | paths, holonomy and the Wilson loop on their `Configuration`; gauge invariance, the bound by one, the Wilson energy as a sum over elementary loops; no `sorry` |
 | `YMGap/WilsonLaw.lean` | their `wilsonLaw` is a probability measure at every β; loop expectations exist and are bounded by one; no `sorry` |
 | `YMGap/ZeroCoupling.lean` | the exact results at β = 0: disjoint regions are uncorrelated; loops through a once-used link vanish; no `sorry` |
@@ -7217,8 +7218,8 @@ everything out". Data: `scratch_theta23/pull_2026-11-19.json` (LMFDB through its
 
 So the bits (Golay), the lattice (Leech), the class group of ℚ(√−23), the three supersingular curves and the golden walk
 at 23 are one chain of theta series. Every link is classical, and here it is checked on the data. The 2-isogeny walk is
-the norm-4 theta coefficient of six explicit lattices. Not in Lean yet: the theta counts of the six Gram matrices, which
-would join `Level23.brandt23` to the lattices by the kernel. Not touched: the transfer step of their theory; this chain
+the norm-4 theta coefficient of six explicit lattices. In Lean since the same day (`ThetaBrandt23.theta_brandt23`): the theta counts of the six Gram
+matrices, by the kernel, join `Level23.brandt23` to the lattices. Not touched: the transfer step of their theory; this chain
 is on the class side.
 
 ## Build

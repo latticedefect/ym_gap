@@ -461,7 +461,13 @@ three commuting twists iterate (`sector_invariant`), every joint sector `e ∈ (
 maximum over the `(q − 1)q²` joint sectors with flux along `i` (`time_sectors_le`, `gPeriodDeficit_sectors_le`), the
 degenerate `j, k` flux a count `q²` outside the power. Open: `FamilyAreaStart` itself (its start slab is long in the
 sheet, so `c₀` must grow like `√(log m)` in lattice units); the joint form of the area chain (along `i` the exchange
-moves the cut).
+moves the cut). *Measured (2026-11-19, `scratch_area_start/`, `RESULTS.md`):* on the only chain of the door that fits (`ℤ₂`,
+`m = 2`, `c₀ = 1`, slab `1 × 1 × 2 × 2` to the cube `2⁴`, exact) the steps hold with room and the start holds at
+`β = 0.1` (`θ = 0.437`, the cube's deficit `4·10⁻⁴` under the bound `0.036`) and fails from `β = 0.25`; at `c₀ = 1` an
+abelian start is frozen (`Φ = (1 − e^{−8β})/2` exactly, the `(i, a)` plaquettes are commutators of period-1 links), and
+`ℤ₂` deconfines, so its door input is false at weak coupling as it must be. The slab-only start `θ_J` (Jensen: every
+rate ≥ 1 in the Haar normalisation) holds to `β = 0.1` (`ℤ₂`) and `0.25` (`Q8`). The door's real start (`c₀ ≥ 2`,
+`m > c₀`, smallest slab `2 × 2 × 4 × 4`) is out of exact reach.
 
 **Status.** Everything in §1–§4 is proved or a reading as marked; nothing here proves the start. The terminal
 `JointExistenceWithGap` rests on the project's one `sorry` (`wordLossContraction`), and every door has an open input

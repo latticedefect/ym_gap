@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/Users/tomblackburn/Developer/new-physics/ym_gap/scratch_area_start/area_start.py", line 581, in <module>
+    {"check": run_check, "z2": run_z2, "q8": run_q8, "slabs": run_slabs}[sys.argv[1]]()
+  File "/Users/tomblackburn/Developer/new-physics/ym_gap/scratch_area_start/area_start.py", line 562, in run_slabs
+    thJ = P0 * math.exp(6 * beta * m * m) * Z[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: math range error
+       27.96 real        27.51 user         0.17 sys
+           744980480  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               46287  page reclaims
+                  78  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               22450  involuntary context switches
+         98163900199  instructions retired
+        116803482273  cycles elapsed
+           735151016  peak memory footprint

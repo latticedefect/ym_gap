@@ -1,0 +1,24 @@
+# z2_door.py: the start of FamilyAreaStart on exact Z2 tori (counting measure, price 1 - sigma)
+## validation: the transfer formulas against torus4.brute and an explicit transfer matrix
+transfer vs brute force, 6 tori x 2 couplings x (plain, twisted): worst relative difference 4.9e-16
+WHT formula vs explicit transfer matrix, slices of 12 links, L = 2: worst relative difference 4.6e-14
+(validation 14 s)
+
+## the chain x0 = (i1,a1,j2,k2) -> y0 = (i2,a1,j2,k2) -> x1 = cube 2^4
+Phi = (1 - Ztw/Z)/2; F = Phi Z the flux weight; rate = Z(x1)^{1/4}; theta = F(x0)/rate;
+thetaJ = Phi(x0) e^{beta Np} Z(x0)/2^{links} (Jensen: rate >= 1 in that normalisation, so thetaJ >= theta);
+frozen = (1 - e^{-8 beta})/2 (the (i, a) plaquettes of x0 are commutators of period-1 links).
+step_i = log(F(y0)/F(x0)^2), step_a = log(F(x1)/F(y0)^2) (both <= 0 by the Lean);
+sub_i = log(Z(y0)/Z(x0)^2), sub_a = log(Z(x1)/Z(y0)^2) (<= 0).
+      beta    Phi(x0)     frozen    Phi(y0)    Phi(x1)      theta    theta^4     thetaJ     step_i     step_a      sub_i      sub_a
+       0.1     0.2753     0.2753    0.04141  0.0003958     0.4369    0.03642     0.4928       -1.4     -1.722    -0.7952     -0.256
+      0.25     0.4323     0.4323     0.2665    0.01616      1.766      9.723      3.815     -1.421     -3.557     -1.776     -2.076
+      0.44     0.4852     0.4852     0.4612     0.3417      5.388      842.7      104.6     -1.764     -4.283     -2.436     -4.757
+       0.5     0.4908     0.4908      0.478     0.4374      4.915      583.5        352     -1.885     -3.427      -2.57     -4.076
+         1     0.4998     0.4998     0.4997     0.4993       2.65      49.32  2.883e+07     -1.588     -1.417     -2.281      -2.11
+         2        0.5        0.5        0.5        0.5      2.383      32.26  6.866e+17      -1.39     -1.386     -2.083     -2.079
+         3        0.5        0.5        0.5        0.5      2.379         32  1.815e+28     -1.386     -1.386      -2.08     -2.079
+         4        0.5        0.5        0.5        0.5      2.378         32  4.808e+38     -1.386     -1.386     -2.079     -2.079
+         6        0.5        0.5        0.5        0.5      2.378         32  3.374e+59     -1.386     -1.386     -2.079     -2.079
+         8        0.5        0.5        0.5        0.5      2.378         32  2.367e+80     -1.386     -1.386     -2.079     -2.079
+(total 25 s)

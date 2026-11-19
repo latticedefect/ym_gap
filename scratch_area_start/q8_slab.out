@@ -1,0 +1,19 @@
+# q8_slab.py: Q8 on the start slab (1, 1, 2, 2) of FamilyAreaStart
+## normalisation: tr(T^L), tr(T1^L) on the slice (1, 1, 2) against torus4.brute
+Z2, L = 2 (the slab itself): worst relative difference 7.2e-16
+Q8, L = 1 (the torus (1, 1, 2, 1), 8^8 configurations): worst relative difference 3.6e-16; 8960 orbits, kernel asymmetry 1.2e-16
+(normalisation 59 s)
+
+Phi = (1 - Ztw/Z)/2 on the slab; thetaJ = Phi e^{24 beta} Z / 8^16 (a sufficient start: thetaJ < 1).
+  beta      Phi(x0)   e^24b Z/8^16       thetaJ  Phi^(1/4)
+  0.10     0.090996          1.161      0.10565     0.5492   [   87 s]
+  0.25      0.20107         1.7607      0.35403     0.6696   [  115 s]
+  0.44       0.3099         4.3344       1.3432     0.7461   [  143 s]
+  0.50      0.33891          6.373       2.1599      0.763   [  171 s]
+  1.00      0.47371         1731.1       820.03     0.8296   [  200 s]
+  2.00      0.45741     1.4818e+12   6.7781e+11     0.8224   [  229 s]
+  3.00       0.4385     2.6399e+22   1.1576e+22     0.8138   [  258 s]
+  4.00      0.43528     6.6425e+32   2.8914e+32     0.8123   [  286 s]
+  6.00      0.43479     4.6257e+53   2.0112e+53      0.812   [  315 s]
+  8.00      0.43478     3.2453e+74    1.411e+74      0.812   [  343 s]
+(total 343 s)

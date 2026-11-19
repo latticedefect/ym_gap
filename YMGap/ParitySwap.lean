@@ -38,7 +38,8 @@ of every word's vector, and the even part of a word is the vector of a combinati
 mirror image), which `WordLossContraction` does not speak about. The odd sector contains no vacuum
 (`Swap.inner_omega_of_odd`); that alone does not give it a gap. What would make the split a reduction is a bound of
 the odd sector by the even one: two odd excitations far apart in space make an even one, so an even gap `Δ` gives
-the odd sector at least `Δ/2`. That needs spatial clustering in each phase of the mixed state, and is not here.
+the odd sector at least `Δ/2`. `OddFromEven` proves this without clustering, by doubling across a second spatial
+mirror, in a chamber with a unique vacuum (the selected phase): door `jointExistenceWithGap_of_selectedEvenGap`.
 
 The gauge enters only through the letters: they are colour-invariant already (`LetterBits.colour_glues`), so global
 colour rotations act trivially on the chamber and give no sectors. Their table has no charge-conjugation axiom

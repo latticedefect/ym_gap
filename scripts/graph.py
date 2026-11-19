@@ -42,7 +42,7 @@ AREAS = [
      "GapSupport EnergyGap Reduction Boost LorentzGap EuclideanGap ComplexTime ZeroMomentumGap"),
     ("construction", "On the submission's construction: the one-scale inequality and its forms",
      "ConstructedVectors ConstructedTransfer ConstructedPhases BlockContraction LatticeContraction SmearedVectors "
-     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction OpeningWord KreinPencil ParitySwap ReplicaArea HeckeStep GapCertificate"),
+     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction OpeningWord KreinPencil ParitySwap OddFromEven ReplicaArea HeckeStep GapCertificate"),
     ("levels", "The levels: the submission's renormalisation group, level by level",
      "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling ProjectedLocality LevelRoute RicciFlow"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",

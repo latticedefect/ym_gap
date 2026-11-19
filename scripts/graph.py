@@ -44,7 +44,7 @@ AREAS = [
      "ConstructedVectors ConstructedTransfer ConstructedPhases BlockContraction LatticeContraction SmearedVectors "
      "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction OpeningWord KreinPencil ReplicaArea HeckeStep GapCertificate"),
     ("levels", "The levels: the submission's renormalisation group, level by level",
-     "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling LevelRoute RicciFlow"),
+     "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling ProjectedLocality LevelRoute RicciFlow"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
      "WilsonLoop WilsonLaw ZeroCoupling ReflectionPositivity TimeReflection LinkClasses ReflectionSplit HalfEnergy "
      "Translation KreinSquares CenterSymmetry TwistedTrace FluxSectors TomboulisYaffe LatticeBridge ReflectionSchwarz WilsonDoubling VortexMerge VortexChain KanazawaTheorem2 KanazawaEndgame PinnedStiffness CornerTwist TwistCalculus TwoAxis CommutatorForm FourthWard CommutatorBound TwoSidedWard MixedWard CurrentMoment MixedObservable FamilyContraction RemainderBound PairTrade ModeGain StiffnessDoor StiffnessIteration ReferenceStiffness MixingExponent FluxSplit SplitDoor VortexDecay WilsonAreaLaw VortexSquare TorusTwist VortexLetter VortexBlock FluxTelescope JointFlux SheetKernel SheetPurity SheetArea SheetColour TwistFano TwistMirror SheetDoor BoxFromDirections DirectionalStart FamilyDoubling FluxCost StartExact WilsonSelection RectangleSpans CoarseSpans CoarseFano ClosedSeven SevenTerm LinkFusion SphereFusion SphereRun SphereCerts SphereValue SphereOrient SevenNonzero SevenUniform SevenTree SevenOpt ClosedEight SevenClosedTail ClosedNine SevenNine"),

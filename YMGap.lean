@@ -109,6 +109,7 @@ import YMGap.HalfStep
 import YMGap.HalfStepNoise
 import YMGap.HalfStepHaar
 import YMGap.ReferenceCoupling
+import YMGap.ProjectedLocality
 import YMGap.TraceFamily
 import YMGap.TraceCountable
 import YMGap.TraceDoublingFour

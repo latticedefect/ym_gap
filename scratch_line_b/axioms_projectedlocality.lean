@@ -1,0 +1,8 @@
+import YMGap.ProjectedLocality
+open YangMills.ProjectedLocality
+#print axioms norm_cov_sub_le
+#print axioms projectedDecay_of_slab
+#print axioms projectedInputRef_of_slab
+#print axioms referenceClusters_of_slab
+#print axioms referenceGapAbove_of_slab
+#print axioms jointExistenceWithGap_of_slabLocality

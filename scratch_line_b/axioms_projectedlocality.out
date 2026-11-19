@@ -1,0 +1,8 @@
+'YangMills.ProjectedLocality.norm_cov_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProjectedLocality.projectedDecay_of_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProjectedLocality.projectedInputRef_of_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProjectedLocality.referenceClusters_of_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProjectedLocality.referenceGapAbove_of_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProjectedLocality.jointExistenceWithGap_of_slabLocality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

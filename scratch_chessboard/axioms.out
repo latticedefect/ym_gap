@@ -1,0 +1,4 @@
+'YangMills.CubeChessboard.chessboard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeChessboard.comp_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSchwarz.corr_chessboard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSchwarz.selected_corr_chessboard' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -967,6 +967,18 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   sheet's colour hold in every case for `ℤ₂` (`sheet_fano.out`) and for `Q8`, `2T` (`fano_nonabelian.out`); the line
   exchanging two other colours fails for `2T` at `β ≥ 2`; random positive kernels violate every line about half the
   time (`fano_random.out`). Open: the exchange for the Wilson kernels; not joined to item (x) (lengths `L`, `2L`).
+  **The two Fano planes joined (same day, `TwistFano`; Tom: "join the two fano planes in lean"):** each coordinate
+  plane to its two axes in `F₂⁴` (an edge of the complete graph on the four axes to its ends). The coarse plaquette's
+  seven plaquettes (`CoarseFano`) are the seven nonzero even sets of axes, the extra one all four, and its lines the
+  triples that add to zero (`line_iff_sum`); the octonion product of two units is the sum (`unit_mul_iff_sum`).
+  SheetColour's colours, the planes through `j`, are a basis (`colourVec_inj`, `colourVec_onto`, `colour_line`): a
+  colour is the plaquette of its plane, the three together `ℓ` (`colourVec_all`). Each exchange of the sheet's colour
+  is a line of every coarse surface (`exchange_line`): the triangle of the sheet's sublattice for `c = i, a`, the
+  matching through `ℓ` for the fourth axis (`exchange_third`). The tests' sectors (the three planes of a sublattice)
+  are a Fano plane by their vortex sheets, not by their plaquettes (`test_planes_sum`, `test_line`, `test_images`): the
+  lines through the sheet's colour are the lines through `{j, m}`, the failing line the triangle of the sublattice
+  without `j`. Standard axioms. A join of incidence structures: no identity between the twisted partition functions
+  and the Fano surfaces' integrals.
   Not done: `VortexArea`; the whole plane `p = q' = 0`; `TYInequality` itself (its constant `2` is false for `Q8`).
 - To do: C4, `periodic_ode_ratio` (`openai-math/lean/OAI/Probability/ClassicalON/PeriodicODE.lean`): a positive
   periodic `F` with `F'' ≥ −δF` has `F(x)/F(y) ≥ 1 − δP²/2`. It is calculus only; copy it adapted to this pin

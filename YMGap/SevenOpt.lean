@@ -46,7 +46,8 @@ The order-seven term dominates the remainder for `|s|` below `≈ 3.2 · 10⁻²
 ## What is not here
 
 * **The tail is the whole constant.** It counts every linked set of eight or more plaquettes, although only those
-  that hold a closed set have a term; using that would need the closed sets of eight and more. `T = 72` is the
+  that hold a closed set have a term; using that would need the closed sets of eight and more (done since:
+  `ClosedEight`, `SevenClosedTail`: `|s|⁸` coefficient `≈ 5.5 · 10⁵`, the rest at `|s|⁹`). `T = 72` is the
   per-link bound, not the exact number of plaquettes on each coarse loop (which is smaller, and would lower
   `θ^T` and move the best `θ`).
 * The Haar kinetic law only (zero temporal coupling); one half-step; no infinite-volume limit is stated.

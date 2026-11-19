@@ -1,0 +1,14 @@
+plane 0: depth 8: 817 calls, 2 lists returned, 2 distinct sets, 0 not a closed 7-set, sizes [7] [0.1s]
+plane 1: depth 8: 7467 calls, 2 lists returned, 2 distinct sets, 0 not a closed 7-set, sizes [7] [0.8s]
+plane 2: depth 8: 11797 calls, 3 lists returned, 3 distinct sets, 0 not a closed 7-set, sizes [7] [1.4s]
+plane 3: depth 8: 4412 calls, 5 lists returned, 5 distinct sets, 0 not a closed 7-set, sizes [7] [0.4s]
+plane 4: depth 8: 10007 calls, 2 lists returned, 2 distinct sets, 0 not a closed 7-set, sizes [7] [1.2s]
+plane 5: depth 8: 3902 calls, 5 lists returned, 5 distinct sets, 0 not a closed 7-set, sizes [7] [0.4s]
+total calls 38402
+plane 0: depth 9: 4652 calls, 10 lists returned, 10 distinct sets, 8 not a closed 7-set, sizes [7, 9] [0.6s]
+plane 1: depth 9: 38369 calls, 13 lists returned, 13 distinct sets, 11 not a closed 7-set, sizes [7, 9] [5.4s]
+plane 2: depth 9: 60654 calls, 16 lists returned, 16 distinct sets, 13 not a closed 7-set, sizes [7, 9] [9.1s]
+plane 3: depth 9: 23537 calls, 23 lists returned, 23 distinct sets, 18 not a closed 7-set, sizes [7, 9] [2.9s]
+plane 4: depth 9: 51372 calls, 13 lists returned, 13 distinct sets, 11 not a closed 7-set, sizes [7, 9] [7.6s]
+plane 5: depth 9: 20652 calls, 23 lists returned, 23 distinct sets, 18 not a closed 7-set, sizes [7, 9] [2.5s]
+total calls 199236

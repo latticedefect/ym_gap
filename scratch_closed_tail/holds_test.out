@@ -1,0 +1,26 @@
+scratch_closed_tail/holds_test.lean:33:30: error: Application type mismatch: The argument
+  fun f => ?m.84
+has type
+  (f : ?m.82) → ?m.85 f
+but is expected to have type
+  ?m.80 = ?m.81
+in the application
+  @List.all_congr ?m.79 ?m.80 ?m.81 fun f => ?m.84
+       87.47 real        73.10 user         9.63 sys
+         20411564032  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2093062  page reclaims
+               21426  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   1  signals received
+               15691  voluntary context switches
+              219758  involuntary context switches
+            33888579  instructions retired
+            18951007  cycles elapsed
+             1196344  peak memory footprint

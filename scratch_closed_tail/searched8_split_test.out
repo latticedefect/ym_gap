@@ -1,0 +1,21 @@
+lean_check: waiting for YMGap/CubicClock.lean (pid 54412)
+lean_check: waiting for YMGap/PlaquetteAngle.lean (pid 82816)
+[((0, 0, 0, 0), 0), ((0, -1, 0, 0), 0), ((0, 0, 0, 0), 1), ((0, 0, -1, 0), 1), ((0, 0, 0, 0), 2), ((0, 0, 0, -1), 2)]
+      117.82 real        45.53 user         5.87 sys
+         15929688064  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1380496  page reclaims
+                1100  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  14  signals received
+                 281  voluntary context switches
+              128048  involuntary context switches
+            87540880  instructions retired
+            69726513  cycles elapsed
+             1196344  peak memory footprint

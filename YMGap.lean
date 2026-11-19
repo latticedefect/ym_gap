@@ -242,6 +242,8 @@ import YMGap.SevenNonzero
 import YMGap.SevenUniform
 import YMGap.SevenTree
 import YMGap.SevenOpt
+import YMGap.ClosedEight
+import YMGap.SevenClosedTail
 import YMGap.VortexLetter
 import YMGap.VortexBlock
 import YMGap.SheetKernel

@@ -1,0 +1,22 @@
+lean_check: waiting for YMGap/KanazawaTheorem2.lean (pid 76155)
+lean_check: waiting for YMGap/SevenUniform.lean (pid 34671)
+lean_check: waiting for YMGap/StiffnessDoor.lean (pid 73753)
+lean_check: waiting for YMGap/VortexSquare.lean (pid 25828)
+      320.40 real        74.53 user         8.67 sys
+         21043707904  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2019549  page reclaims
+                1384  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  43  signals received
+                 380  voluntary context switches
+              188986  involuntary context switches
+           226649742  instructions retired
+           234446203  cycles elapsed
+             1196344  peak memory footprint

@@ -40,7 +40,8 @@ mirror image across `c = 0` (reflected and conjugated) next to the word. Then:
   `evenGap_pow`, `even_bound`, `evenGap_of_gap`.
 * **`odd_bound`**: in a chamber with a unique vacuum, `EvenGap` with `κ` gives
   `‖e^{−nℓH} z_odd‖² ≤ κⁿ M` for the odd part of every placed word: the odd sector contracts by `√κ` per step.
-* The selected phase: `selectedSwap F` (the mirror of the axis `0` on `F.α.leaps`, which has a unique vacuum by
+* The selected phase: `diagonalDecay_of_placed` (a bound on every word placed in `t > 0, x₁ > 0` gives the decay of
+  the selected phase), `selectedSwap F` (the mirror of the axis `0` on `F.α.leaps`, which has a unique vacuum by
   their `Selection.Certificate.heat`), **`diagonalDecay_of_evenGap`** (decay of every word of the selected phase at
   the rate `−log κ / (2ℓ)`; the word is moved along the axis `1` first, by their translation invariance),
   `hasMassGap_of_evenGap`.
@@ -52,8 +53,9 @@ mirror image across `c = 0` (reflected and conjugated) next to the word. Then:
 phase (`evenGap_of_gap`): nothing is asked of the odd sector. It is a different statement from the `sorry`
 `WordLossContraction`, which is about the mixed state and single words; neither is shown to imply the other here.
 The mixed state is not treated: there the vacuum part of the doubled vector is the ground projection, and without
-a unique vacuum it does not vanish as the copies move apart. Only one mirror is used; the sectors of the other two
-spatial mirrors are not split. Nothing here is on the lattice.
+a unique vacuum it does not vanish as the copies move apart. Only one mirror is used here; `ThreeMirrors` uses all
+three (the gap of the fully even sector alone, door `jointExistenceWithGap_of_selectedFullEvenGap`). Nothing here is
+on the lattice.
 -/
 
 set_option autoImplicit false
@@ -327,30 +329,30 @@ end sums
 section chamber
 
 variable {G : YM.Gauge} {C : YM.Family G} {T : YM.Table C.book} (V : YM.OS.Chamber T YM.timeAxis)
-variable {c : Axis} (hc : c ≠ timeAxis) {m : ℕ}
+variable {c : Axis} (hc : c ≠ timeAxis) {ι : Type} [Fintype ι]
 
 lemma plant_congr {X Y : C.book.Word} (h : X = Y) (hX : Positive X timeAxis) (hY : Positive Y timeAxis) :
     V.GNS.plant ⟨X, hX⟩ = V.GNS.plant ⟨Y, hY⟩ := by
   subst h; rfl
 
 /-- The vector of a combination of words. -/
-def vec (w : Fin m → C.book.Word) (hw : ∀ i, Positive (w i) timeAxis) (f : Fin m → ℂ) : V.H :=
+def vec (w : ι → C.book.Word) (hw : ∀ i, Positive (w i) timeAxis) (f : ι → ℂ) : V.H :=
   ∑ i, f i • V.GNS.plant ⟨w i, hw i⟩
 
 /-- **The doubled vector**: the combination, over pairs of indices, of the pairs across the mirror `c = 0`. -/
-def pairVec (w : Fin m → C.book.Word) (hw : ∀ i, Placed (c := c) (w i)) (f : Fin m → ℂ) : V.H :=
+def pairVec (w : ι → C.book.Word) (hw : ∀ i, Placed (c := c) (w i)) (f : ι → ℂ) : V.H :=
   ∑ i, ∑ j, (star (f i) * f j) • V.GNS.plant ⟨pair c (w i) (w j), placed_pair hc (hw i) (hw j)⟩
 
 /-- The turned four-block vector at the time `s`. -/
-def quadVec (w : Fin m → C.book.Word) (hw : ∀ i, Placed (c := c) (w i)) (f : Fin m → ℂ) (s : ℝ≥0) : V.H :=
+def quadVec (w : ι → C.book.Word) (hw : ∀ i, Placed (c := c) (w i)) (f : ι → ℂ) (s : ℝ≥0) : V.H :=
   ∑ i, ∑ k, (star (f i) * f k) • V.GNS.plant ⟨quad c (w i) (w k) ((s : ℝ) • basis timeAxis),
     placed_quad hc (hw i) (hw k) (NNReal.coe_nonneg s)⟩
 
 /-- The turned vector: the combination with the axis `c` made time. -/
-def turnVec (w : Fin m → C.book.Word) (hw : ∀ i, Positive (w i) c) (f : Fin m → ℂ) : V.H :=
+def turnVec (w : ι → C.book.Word) (hw : ∀ i, Positive (w i) c) (f : ι → ℂ) : V.H :=
   ∑ i, f i • V.GNS.plant ⟨act (turn c) (w i), placed_turn (hw i)⟩
 
-variable {w : Fin m → C.book.Word} (hw : ∀ i, Placed (c := c) (w i)) (f : Fin m → ℂ)
+variable {w : ι → C.book.Word} (hw : ∀ i, Placed (c := c) (w i)) (f : ι → ℂ)
 
 /-- **The two copies, in the chamber**: the correlation of the doubled vector at the time `s` is the square norm of
 the turned four-block vector. -/
@@ -421,7 +423,7 @@ theorem inner_omega_pairVec (H : T.RealSpin) :
 
 /-! ### Moving the words apart along `c` -/
 
-lemma quadVec_along {w' : Fin m → C.book.Word} (hw' : ∀ i, Placed (c := c) (w' i)) (a : ℝ≥0)
+lemma quadVec_along {w' : ι → C.book.Word} (hw' : ∀ i, Placed (c := c) (w' i)) (a : ℝ≥0)
     (he : ∀ i, w' i = carry (w i) ((a : ℝ) • basis c)) (s : ℝ≥0) :
     quadVec V hc w' hw' f s = V.flow.E a (quadVec V hc w hw f s) := by
   unfold quadVec
@@ -433,7 +435,7 @@ lemma quadVec_along {w' : Fin m → C.book.Word} (hw' : ∀ i, Placed (c := c) (
   rw [he i, he k]
   exact quad_along hc (w i) (w k) a s
 
-lemma turnVec_along {w' : Fin m → C.book.Word} (hw' : ∀ i, Placed (c := c) (w' i)) (a : ℝ≥0)
+lemma turnVec_along {w' : ι → C.book.Word} (hw' : ∀ i, Placed (c := c) (w' i)) (a : ℝ≥0)
     (he : ∀ i, w' i = carry (w i) ((a : ℝ) • basis c)) :
     turnVec V w' (fun i => (hw' i).2) f = V.flow.E a (turnVec V w (fun i => (hw i).2) f) := by
   unfold turnVec
@@ -752,10 +754,13 @@ variable (F : Final C o S) (Q : Reader F.sector.derivatives F.sector.turns F.roo
 /-- The mirror of the axis `0` as a swap of the chamber of the selected phase. -/
 def selectedSwap : Swap F.α.leaps := swap F.α.leaps (F.phase.phase.states F.α.atPoint).spin 0 axis0_ne
 
-/-- **The even gap of the selected phase gives decay of every word of the selected phase**, at half the rate on the
-odd sector: the rate `−log κ / (2ℓ)`. -/
-theorem diagonalDecay_of_evenGap {ℓ : ℝ≥0} {κ : ℝ} (hℓ : 0 < ℓ) (hκ0 : 0 < κ) (hκ1 : κ < 1)
-    (hg : EvenGap F.α.leaps (selectedSwap F) ℓ κ) :
+/-- **Decay of the selected phase from a bound on placed words.** If every word placed in `t > 0, x₁ > 0` satisfies
+`‖e^{−NℓH} z‖² ≤ |⟪Ω, z⟫|² + κᴺ K` in the chamber of the selected phase, every word of the selected phase decays at
+the rate `−log κ / (2ℓ)` (the word is moved along the axis `1` first, by their translation invariance). -/
+theorem diagonalDecay_of_placed {ℓ : ℝ≥0} {κ : ℝ} (hℓ : 0 < ℓ) (hκ0 : 0 < κ) (hκ1 : κ < 1)
+    (hpl : ∀ (w' : C.book.Word) (h' : Placed (c := (1 : Axis)) w'), ∃ K : ℝ, 0 ≤ K ∧ ∀ N : ℕ,
+      ‖F.α.leaps.flow.E (N • ℓ) (F.α.leaps.GNS.plant ⟨w', h'.1⟩)‖ ^ 2
+        ≤ ‖inner ℂ F.α.leaps.omega (F.α.leaps.GNS.plant ⟨w', h'.1⟩)‖ ^ 2 + κ ^ N * K) :
     (hierarchy F Q).DiagonalDecay starTag (-Real.log κ / (2 * ℓ)) := by
   intro n a x hx
   have hs := (F.phase.phase.states F.α.atPoint).laws.toSymmetric
@@ -777,32 +782,9 @@ theorem diagonalDecay_of_evenGap {ℓ : ℝ≥0} {κ : ℝ} (hℓ : 0 < ℓ) (h�
     show 0 < (q.1 + (s₀ : ℝ) • basis (1 : Axis)) (1 : Axis)
     simpa [basis_eq] using hs₀ q hq
   set V := F.α.leaps with hV
+  obtain ⟨K, hK0, hN⟩ := hpl w' h'
   set z := V.GNS.plant ⟨w', h'.1⟩ with hz
-  set σ := selectedSwap F with hσ
-  set M := ‖quadVec V axis1_ne (oddWords 0 w') (placed_odd axis0_ne axis01 h') oddCoeff 0‖ with hM
   set c₀ := ‖inner ℂ V.omega z‖ ^ 2 with hc₀
-  set K := ‖z‖ ^ 2 + M with hK
-  have hK0 : 0 ≤ K := by positivity
-  have hN : ∀ N : ℕ, ‖V.flow.E (N • ℓ) z‖ ^ 2 ≤ c₀ + κ ^ N * K := by
-    intro N
-    have hsplit := σ.norm_sq_even_add_odd (V.flow.E (N • ℓ) z)
-    rw [← σ.E_even, ← σ.E_odd] at hsplit
-    have he : ‖V.flow.E (N • ℓ) (σ.even z)‖ ^ 2
-        ≤ ‖inner ℂ V.omega (σ.even z)‖ ^ 2 + (κ ^ N) ^ 2 * ‖σ.even z‖ ^ 2 :=
-      even_bound (F.phase.phase.states F.α.atPoint).laws hg hκ0.le N (σ.W_even z)
-    have ho : ‖V.flow.E (N • ℓ) (σ.odd z)‖ ^ 2 ≤ κ ^ N * M :=
-      odd_bound (F.phase.phase.states F.α.atPoint).laws (F.phase.phase.states F.α.atPoint).spin
-        F.phase.phase.heat axis1_ne axis0_ne axis01 hκ0.le hg h' N
-    rw [inner_omega_even'] at he
-    have hne : ‖σ.even z‖ ^ 2 ≤ ‖z‖ ^ 2 := by
-      have := σ.norm_sq_even_add_odd z
-      nlinarith [sq_nonneg ‖σ.odd z‖]
-    have hp1 : κ ^ N ≤ 1 := pow_le_one₀ hκ0.le hκ1.le
-    have hp0 : 0 ≤ κ ^ N := pow_nonneg hκ0.le N
-    have hsq : (κ ^ N) ^ 2 ≤ κ ^ N := by nlinarith
-    have h1 : (κ ^ N) ^ 2 * ‖σ.even z‖ ^ 2 ≤ κ ^ N * ‖z‖ ^ 2 := mul_le_mul hsq hne (sq_nonneg _) hp0
-    have h2 : κ ^ N * K = κ ^ N * ‖z‖ ^ 2 + κ ^ N * M := by rw [hK]; ring
-    linarith
   refine ⟨κ⁻¹ * K, 0, (c₀ : ℂ), fun t _ ht0 => ?_⟩
   obtain ⟨τ, hτ⟩ : ∃ τ : ℝ≥0, (τ : ℝ) = t / 2 := ⟨⟨t / 2, by linarith⟩, rfl⟩
   have htt : (⟨t, ht0⟩ : ℝ≥0) = τ + τ := by
@@ -837,6 +819,37 @@ theorem diagonalDecay_of_evenGap {ℓ : ℝ≥0} {κ : ℝ} (hℓ : 0 < ℓ) (h�
     Complex.norm_real, Real.norm_of_nonneg (by linarith)]
   calc ‖V.flow.E τ z‖ ^ 2 - c₀ ≤ κ⁻¹ * Real.exp (-(-Real.log κ / (2 * ℓ)) * t) * K := by linarith
     _ = κ⁻¹ * K * Real.exp (-(-Real.log κ / (2 * ℓ)) * t) := by ring
+
+/-- **The even gap of the selected phase gives decay of every word of the selected phase**, at half the rate on the
+odd sector: the rate `−log κ / (2ℓ)`. -/
+theorem diagonalDecay_of_evenGap {ℓ : ℝ≥0} {κ : ℝ} (hℓ : 0 < ℓ) (hκ0 : 0 < κ) (hκ1 : κ < 1)
+    (hg : EvenGap F.α.leaps (selectedSwap F) ℓ κ) :
+    (hierarchy F Q).DiagonalDecay starTag (-Real.log κ / (2 * ℓ)) := by
+  refine diagonalDecay_of_placed F Q hℓ hκ0 hκ1 fun w' h' => ?_
+  set V := F.α.leaps with hV
+  set z := V.GNS.plant ⟨w', h'.1⟩ with hz
+  set σ := selectedSwap F with hσ
+  set M := ‖quadVec V axis1_ne (oddWords 0 w') (placed_odd axis0_ne axis01 h') oddCoeff 0‖ with hM
+  set K := ‖z‖ ^ 2 + M with hK
+  refine ⟨K, by positivity, fun N => ?_⟩
+  have hsplit := σ.norm_sq_even_add_odd (V.flow.E (N • ℓ) z)
+  rw [← σ.E_even, ← σ.E_odd] at hsplit
+  have he : ‖V.flow.E (N • ℓ) (σ.even z)‖ ^ 2
+      ≤ ‖inner ℂ V.omega (σ.even z)‖ ^ 2 + (κ ^ N) ^ 2 * ‖σ.even z‖ ^ 2 :=
+    even_bound (F.phase.phase.states F.α.atPoint).laws hg hκ0.le N (σ.W_even z)
+  have ho : ‖V.flow.E (N • ℓ) (σ.odd z)‖ ^ 2 ≤ κ ^ N * M :=
+    odd_bound (F.phase.phase.states F.α.atPoint).laws (F.phase.phase.states F.α.atPoint).spin
+      F.phase.phase.heat axis1_ne axis0_ne axis01 hκ0.le hg h' N
+  rw [inner_omega_even'] at he
+  have hne : ‖σ.even z‖ ^ 2 ≤ ‖z‖ ^ 2 := by
+    have := σ.norm_sq_even_add_odd z
+    nlinarith [sq_nonneg ‖σ.odd z‖]
+  have hp1 : κ ^ N ≤ 1 := pow_le_one₀ hκ0.le hκ1.le
+  have hp0 : 0 ≤ κ ^ N := pow_nonneg hκ0.le N
+  have hsq : (κ ^ N) ^ 2 ≤ κ ^ N := by nlinarith
+  have h1 : (κ ^ N) ^ 2 * ‖σ.even z‖ ^ 2 ≤ κ ^ N * ‖z‖ ^ 2 := mul_le_mul hsq hne (sq_nonneg _) hp0
+  have h2 : κ ^ N * K = κ ^ N * ‖z‖ ^ 2 + κ ^ N * M := by rw [hK]; ring
+  linarith
 
 /-- The mass gap of the selected phase from its even gap. -/
 theorem hasMassGap_of_evenGap {order : ℕ → ℕ} (hT : (hierarchy F Q).Properties order) {ℓ : ℝ≥0} {κ : ℝ}

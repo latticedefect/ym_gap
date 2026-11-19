@@ -290,3 +290,4 @@ import YMGap.CellCode
 import YMGap.LetterBits
 import YMGap.ParitySwap
 import YMGap.OddFromEven
+import YMGap.ThreeMirrors

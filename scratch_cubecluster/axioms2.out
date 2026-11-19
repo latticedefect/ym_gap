@@ -1,0 +1,16 @@
+'YangMills.MixedToSelected.contracts_off_ground_of_plants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MixedToSelected.selectedGap_of_mixedLossContraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.MixedToSelected.selectedGapRead_of_wordLossContraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.MixedToSelected.selectedCubeGapRead_of_wordLossContraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.MixedToSelected.selectedCubeGapRead_of_selectedCubeGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.MixedToSelected.jointExistenceWithGap_of_selectedCubeGapRead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

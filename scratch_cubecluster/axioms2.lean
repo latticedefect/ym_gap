@@ -1,0 +1,8 @@
+import YMGap.MixedToSelected
+
+#print axioms YangMills.MixedToSelected.contracts_off_ground_of_plants
+#print axioms YangMills.MixedToSelected.selectedGap_of_mixedLossContraction
+#print axioms YangMills.MixedToSelected.selectedGapRead_of_wordLossContraction
+#print axioms YangMills.MixedToSelected.selectedCubeGapRead_of_wordLossContraction
+#print axioms YangMills.MixedToSelected.selectedCubeGapRead_of_selectedCubeGap
+#print axioms YangMills.MixedToSelected.jointExistenceWithGap_of_selectedCubeGapRead

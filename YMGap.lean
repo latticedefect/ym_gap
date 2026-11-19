@@ -224,6 +224,7 @@ import YMGap.E8Paths
 import YMGap.H4Fold
 import YMGap.GolayCode
 import YMGap.GolayQR
+import YMGap.GolayOctads
 import YMGap.TriangleLattice
 import YMGap.TriangleHodge
 import YMGap.PlaquetteAngle

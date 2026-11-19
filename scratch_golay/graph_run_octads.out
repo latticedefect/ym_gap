@@ -1,0 +1,3 @@
+ym_gap graph: 5701 theorems, 262 statements
+dag/: 5701 theorems, 89 closed statements, 173 predicates, 295 edges, 81 statements reach the terminal
+exit 0

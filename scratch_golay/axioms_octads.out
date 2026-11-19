@@ -1,0 +1,4 @@
+'YangMills.GolayCode.octads_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayCode.weight8Words_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayCode.count_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.GolayCode.weight8_messages' depends on axioms: [propext, Classical.choice, Quot.sound]

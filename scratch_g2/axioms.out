@@ -1,0 +1,12 @@
+'YangMills.G2Group.mem_lie_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.lie_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.isSimpleG2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.noCentreG2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.scalar_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.stab_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.not_familyScalarCentreHalves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.torusStartG2_of_familyCentreHalves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.torusStartG2_of_areaStartHalves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.torusStartG2_of_vortexTwistHalves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.G2Group.torusStartG2_of_sheetPurityHalves' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -260,6 +260,7 @@ import YMGap.TwistMirror
 import YMGap.SheetDoor
 import YMGap.CentrelessGroup
 import YMGap.CentrelessDoors
+import YMGap.G2Group
 import YMGap.TorusStartConst
 import YMGap.PenaltyOne
 import YMGap.GolayTuryn

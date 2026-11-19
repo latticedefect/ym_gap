@@ -276,5 +276,7 @@ import YMGap.Z2Peierls
 import YMGap.Z2Gauge
 import YMGap.TwoComponent
 import YMGap.ConnectedStart
+import YMGap.TwistKept
+import YMGap.Z2FluxFano
 import YMGap.FlatCode
 import YMGap.CellCode

@@ -1,0 +1,11 @@
+'YangMills.TwistKept.Zs_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistKept.Zt_le_Zs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistKept.ZK_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistKept.ZK_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistKept.plain_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistKept.twistKept_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistKept.twistKept_defect_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistKept.G_le_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistKept.Peven_ge_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwistKept.twistKept_defect_le_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

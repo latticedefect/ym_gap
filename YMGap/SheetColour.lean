@@ -46,9 +46,18 @@ through the sheet's colour: `Z(sheet) · Z(c) ≤ Z(sheet + c) · Z`.
 
 ## What it does not do
 
-It proves no side of the equivalence for the Wilson kernels. The exchange of the sheet's colour is the stated open
-input, in the sector form for the sheet kernels; it is tested, not derived. It is not joined to `SheetArea`'s item (x)
-(which compares sheet lengths `L` and `2L`; the exchange compares sectors at one length).
+It proves no side of the equivalence for the Wilson kernels. It is not joined to `SheetArea`'s item (x) (which
+compares sheet lengths `L` and `2L`; the exchange compares sectors at one length).
+
+## Since (same day): not an input
+
+The tests above have tori with three periods, so the colour off the sheet's sublattice does not occur in them. On tori
+with four periods (`TwistFano`, header; `scratch_vortex_letter/ell_*`) the exchange with that colour, the exchange
+through `ℓ` into odd 't Hooft intersection (`TwistFano.exchange_kappa`), **fails** for `Q8`, `2T` and `Δ(27)` at every
+coupling and sheet length tested, and holds with equality for `ℤ₂`, `ℤ₃`; the exchanges with the other two colours
+hold. So `SheetColourExchange` (every colour) is false for those groups there and is not an open input of any route.
+The exchange cannot tell a colour from its anti-colour (`TwistMirror.colourExchangeAt_inv`). The vortex line reaches
+the terminal through `SheetPurity`'s input instead (`SheetDoor.jointExistenceWithGap_of_sheetPurity`).
 -/
 
 set_option autoImplicit false

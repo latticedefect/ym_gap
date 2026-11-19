@@ -142,8 +142,9 @@ exchanged) and on larger slices, `2T` on slices with more than one site, and `�
 
 * **No identity of weights.** The join is of the two incidence structures by planes of `ℤ⁴`. Nothing relates the
   twisted partition functions of `SheetColour` to the Haar integrals of the Fano surfaces (`SevenTerm`, `SphereCerts`)
-  or to the octonion products; the exchange of the sheet's colour stays the open input of `SheetColour`, tested, not
-  derived.
+  or to the octonion products. The exchange of the sheet's colour, `SheetColour`'s candidate input, is false through
+  `ℓ` for the non-abelian groups tested (above), so it is no input; the vortex line's door is
+  `SheetDoor.jointExistenceWithGap_of_sheetPurity`.
 * **Two labellings.** The colours of `SheetColour` (a star) are a Fano plane by the planes of their plaquettes and not
   by those of their vortex sheets (the vortex sheets of a star at `j` are the three planes avoiding `j`, which close);
   the tests' sectors (a triangle) the other way round. The two differ by `ℓ` on the odd sectors (`sheetVec`). Which

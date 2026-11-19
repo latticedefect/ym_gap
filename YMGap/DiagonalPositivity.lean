@@ -34,12 +34,14 @@ turned words (`expect_reflectD`), an inner product in the chamber (`expect_refle
   **`expect_reflectD`**, `positive_rotW`, `expect_reflectD_inner`.
 * **`diagonalRP`**: reflection positivity across `x₀ = x₁` for any table covariant under the rotations, in the form of
   their `Table.RP`; **`selected_diagonalRP`**: for the selected phase of every family with the data of the
-  construction.
+  construction. `reflectAcross`, **`diagonalRP_moved`**, **`selected_diagonalRP_moved`**: across every plane
+  `g(x₀ = x₁)`, `g` a signed permutation (the six planes `x_a = ±x_b`).
 
 ## What it does not do
 
-One plane. The other five diagonal planes are images of `x₀ = x₁` under their signed permutations and follow from
-`RealSpin.mirror` in the same way; that is not written. No chessboard yet, and nothing here bounds a word. The mixed
+The other diagonal planes are images of `x₀ = x₁` under their signed permutations: `reflectAcross g`,
+**`diagonalRP_moved`**, **`selected_diagonalRP_moved`** (through `RealSpin.mirror` of the phase). No chessboard yet,
+and nothing here bounds a word. The mixed
 state is covariant too (`Algebra`'s `motion : X.turns.Oriented S`), but only the selected phase is stated here.
 -/
 
@@ -303,6 +305,48 @@ theorem diagonalRP (H : S.RealSpin) (P : DiffPlan S) (hL : R.Laws P H) (hs : T.S
 
 end chamber
 
+/-! ## Every diagonal plane: the images of `x₀ = x₁` under their signed permutations -/
+
+section moved
+
+variable {G : YM.Gauge} {C : YM.Family G} {S T : YM.Table C.book} (R : S.Rotation)
+  (V : YM.OS.Chamber T YM.timeAxis)
+
+/-- The mirror image across the plane `g(x₀ = x₁)`, for a signed permutation `g`. -/
+def reflectAcross (g : Signed) (A : C.book.Word) : C.book.Word := act g (reflectD (act g⁻¹ A))
+
+lemma act_act_inv (g : Signed) (A : C.book.Word) : act g (act g⁻¹ A) = A := by
+  rw [← act_mul', mul_inv_cancel, act_one']
+
+include V in
+open scoped ComplexOrder in
+/-- **Reflection positivity across every plane `g(x₀ = x₁)`.** The six diagonal planes `x_a = ±x_b` are such images;
+for words on the side `g(x₀ > x₁)`. -/
+theorem diagonalRP_moved (H : S.RealSpin) (P : DiffPlan S) (hL : R.Laws P H) (hs : T.Symmetric)
+    (hr : T.respects S) (hO : R.Oriented T) (HT : T.RealSpin) (g : Signed) {m : ℕ} (A : Fin m → C.book.Word)
+    (hA : ∀ i, distinct (A i))
+    (hA0 : ∀ i, ∀ p ∈ A i, Ortho.move g⁻¹.ortho p.1 1 < Ortho.move g⁻¹.ortho p.1 0) (c : Fin m → ℂ) :
+    0 ≤ ∑ i, ∑ j, star (c i) * c j * T.expect (reflectAcross g (A i) ++ A j) := by
+  have hA' : ∀ i, distinct (act g⁻¹ (A i)) := fun i => by
+    rw [locations, show (act g⁻¹ (A i)).map Prod.fst = ((A i).map Prod.fst).map (Ortho.move g⁻¹.ortho) from by
+      simp only [act, List.map_map]; rfl]
+    exact (locations.mp (hA i)).map (Ortho.move_injective _)
+  have hA0' : ∀ i, ∀ p ∈ act g⁻¹ (A i), p.1 1 < p.1 0 := fun i p hp => by
+    obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hp
+    exact hA0 i q hq
+  have e : ∀ i j, T.expect (reflectAcross g (A i) ++ A j)
+      = T.expect (reflectD (act g⁻¹ (A i)) ++ act g⁻¹ (A j)) := by
+    intro i j
+    unfold reflectAcross
+    conv_lhs => rw [← act_act_inv g (A j)]
+    rw [show act g (reflectD (act g⁻¹ (A i))) ++ act g (act g⁻¹ (A j))
+        = act g (reflectD (act g⁻¹ (A i)) ++ act g⁻¹ (A j)) from (List.map_append).symm]
+    exact acts_read g HT (twoSidesD (hA' i) (hA' j) (hA0' i) (hA0' j))
+  simp only [e]
+  exact diagonalRP R V H P hL hs hr hO (fun i => act g⁻¹ (A i)) hA' hA0' c
+
+end moved
+
 /-! ## The selected phase -/
 
 section main
@@ -321,6 +365,16 @@ theorem selected_diagonalRP {m : ℕ} (A : Fin m → C.book.Word) (hA : ∀ i, d
   diagonalRP F.sector.turns F.α.leaps F.room.kernel.spin F.sector.derivatives F.phase.transport.spots
     (F.phase.phase.states F.α.atPoint).laws.toSymmetric
     (fun d => (F.phase.phase.retains F.α.atPoint d).symm.le) (F.phase.phase.sym F.α.atPoint) A hA hA0 c
+
+open scoped ComplexOrder in
+/-- **The selected phase is reflection positive across every diagonal plane** `g(x₀ = x₁)`. -/
+theorem selected_diagonalRP_moved (g : Signed) {m : ℕ} (A : Fin m → C.book.Word) (hA : ∀ i, distinct (A i))
+    (hA0 : ∀ i, ∀ p ∈ A i, Ortho.move g⁻¹.ortho p.1 1 < Ortho.move g⁻¹.ortho p.1 0) (c : Fin m → ℂ) :
+    0 ≤ ∑ i, ∑ j, star (c i) * c j * (F.α.ensemble F.α.atPoint).expect (reflectAcross g (A i) ++ A j) :=
+  diagonalRP_moved F.sector.turns F.α.leaps F.room.kernel.spin F.sector.derivatives F.phase.transport.spots
+    (F.phase.phase.states F.α.atPoint).laws.toSymmetric
+    (fun d => (F.phase.phase.retains F.α.atPoint d).symm.le) (F.phase.phase.sym F.α.atPoint)
+    (F.phase.phase.states F.α.atPoint).spin g A hA hA0 c
 
 end main
 

@@ -286,3 +286,4 @@ import YMGap.TorusPoly
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits
+import YMGap.ParitySwap

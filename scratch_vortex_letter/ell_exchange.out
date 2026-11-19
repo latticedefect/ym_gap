@@ -1,0 +1,279 @@
+== 1. checks: the slice kernels against the sum over every configuration of the torus
+   Z2 slice (1, 1, 1) L=1: max relative difference over the 16 sectors 1.1e-14
+   Z2 slice (1, 1, 1) L=3: max relative difference over the 16 sectors 1.4e-15
+   Z2 slice (2, 1, 1) L=2: max relative difference over the 16 sectors 8.6e-14
+   Z2 slice (1, 2, 1) L=2: max relative difference over the 16 sectors 4.9e-14
+   Z2 slice (1, 1, 2) L=2: max relative difference over the 16 sectors 7.2e-14
+   Q8 slice (1, 1, 1) L=1: max relative difference over the 16 sectors 2.4e-15
+   Q8 slice (1, 1, 1) L=2: max relative difference over the 16 sectors 2.4e-15
+   2T slice (1, 1, 1) L=1: max relative difference over the 16 sectors 7.4e-15
+   Q8 slice (1,1,1): orbit reduction against the full kernel, beta 1.3, L 1..4: max relative difference 8.2e-15
+== 2. the exchanges of the sheet's colour, d_c = log Z(s+c) + log Z - log Z(s) - log Z(c) (holds when >= 0)
+Z2 slice (pi,pa,pm)=(1, 1, 1) (8 states) beta=0.1:
+    L=1: d_i +3.053e-16  d_a +3.608e-16  d_m(l) +3.608e-16   all 35 lines: min -8.05e-16 (hold)
+    L=2: d_i -1.388e-17  d_a -1.388e-17  d_m(l) +3.816e-17   all 35 lines: min -3.33e-16 (hold)
+    L=3: d_i -1.865e-17  d_a +3.144e-16  d_m(l) -2.411e-16   all 35 lines: min -3.33e-16 (hold)
+    L=4: d_i -1.328e-16  d_a -2.179e-17  d_m(l) -2.438e-16   all 35 lines: min -3.99e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 1) (8 states) beta=0.2:
+    L=1: d_i +8.882e-16  d_a +8.882e-16  d_m(l) +9.992e-16   all 35 lines: min -2.22e-16 (hold)
+    L=2: d_i +6.939e-17  d_a +1.943e-16  d_m(l) +9.714e-17   all 35 lines: min -2.08e-16 (hold)
+    L=3: d_i +5.725e-17  d_a +2.828e-16  d_m(l) +3.955e-16   all 35 lines: min -2.22e-16 (hold)
+    L=4: d_i +1.193e-16  d_a -1.028e-16  d_m(l) -1.028e-16   all 35 lines: min -2.24e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 1) (8 states) beta=0.3:
+    L=1: d_i +2.220e-16  d_a +2.220e-16  d_m(l) +8.882e-16   all 35 lines: min -8.88e-16 (hold)
+    L=2: d_i +1.665e-16  d_a -1.943e-16  d_m(l) -5.551e-17   all 35 lines: min -2.22e-16 (hold)
+    L=3: d_i -3.816e-16  d_a -4.996e-16  d_m(l) -3.816e-16   all 35 lines: min -4.44e-16 (hold)
+    L=4: d_i -1.353e-16  d_a -5.863e-16  d_m(l) -1.353e-16   all 35 lines: min -4.44e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 1) (8 states) beta=0.44:
+    L=1: d_i +3.331e-16  d_a +0.000e+00  d_m(l) +0.000e+00   all 35 lines: min -2.22e-15 (hold)
+    L=2: d_i +4.441e-16  d_a +4.441e-16  d_m(l) +6.106e-16   all 35 lines: min -2.22e-16 (hold)
+    L=3: d_i +1.110e-16  d_a -1.388e-16  d_m(l) -2.776e-17   all 35 lines: min -2.50e-16 (hold)
+    L=4: d_i -2.914e-16  d_a -2.914e-16  d_m(l) -2.914e-16   all 35 lines: min -4.44e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 1) (8 states) beta=0.6:
+    L=1: d_i +1.554e-15  d_a +2.220e-16  d_m(l) -2.220e-16   all 35 lines: min -8.22e-15 (hold)
+    L=2: d_i +1.332e-15  d_a +5.551e-16  d_m(l) +2.220e-16   all 35 lines: min -5.55e-16 (hold)
+    L=3: d_i +7.216e-16  d_a +1.110e-16  d_m(l) +3.886e-16   all 35 lines: min +0.00e+00 (hold)
+    L=4: d_i +1.110e-15  d_a -2.776e-17  d_m(l) +8.327e-17   all 35 lines: min +0.00e+00 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 1) (8 states) beta=1.0:
+    L=1: d_i -8.882e-16  d_a +6.661e-16  d_m(l) -2.887e-15   all 35 lines: min -5.46e-14 (hold)
+    L=2: d_i -8.882e-16  d_a +8.882e-16  d_m(l) -1.776e-15   all 35 lines: min -7.55e-15 (hold)
+    L=3: d_i +2.220e-16  d_a +8.882e-16  d_m(l) -7.772e-16   all 35 lines: min -2.22e-15 (hold)
+    L=4: d_i -6.661e-16  d_a -2.220e-16  d_m(l) -1.776e-15   all 35 lines: min -1.78e-15 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 1) (64 states) beta=0.1:
+    L=1: d_i +2.082e-17  d_a -7.772e-16  d_m(l) -9.437e-16   all 35 lines: min -2.02e-15 (hold)
+    L=2: d_i -4.958e-17  d_a +1.516e-03  d_m(l) -1.249e-16   all 35 lines: min -6.52e-16 (hold)
+    L=3: d_i -6.040e-17  d_a +4.577e-04  d_m(l) +3.469e-18   all 35 lines: min -3.92e-16 (hold)
+    L=4: d_i +3.698e-17  d_a +9.210e-05  d_m(l) +1.605e-16   all 35 lines: min -4.10e-16 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 1) (64 states) beta=0.2:
+    L=1: d_i -2.498e-16  d_a -2.442e-15  d_m(l) +8.882e-16   all 35 lines: min -3.01e-15 (hold)
+    L=2: d_i -4.090e-16  d_a +2.063e-02  d_m(l) -2.776e-17   all 35 lines: min -6.66e-16 (hold)
+    L=3: d_i -9.827e-17  d_a +1.256e-02  d_m(l) -6.939e-17   all 35 lines: min -3.82e-16 (hold)
+    L=4: d_i -1.914e-16  d_a +5.122e-03  d_m(l) -1.145e-16   all 35 lines: min -6.83e-16 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 1) (64 states) beta=0.3:
+    L=1: d_i -2.776e-17  d_a +0.000e+00  d_m(l) -6.661e-16   all 35 lines: min -1.67e-15 (hold)
+    L=2: d_i +2.550e-16  d_a +7.991e-02  d_m(l) -5.551e-17   all 35 lines: min -1.11e-16 (hold)
+    L=3: d_i +4.727e-16  d_a +7.225e-02  d_m(l) +1.388e-16   all 35 lines: min -3.33e-16 (hold)
+    L=4: d_i +1.924e-16  d_a +4.437e-02  d_m(l) +4.025e-16   all 35 lines: min +0.00e+00 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 1) (64 states) beta=0.44:
+    L=1: d_i +5.551e-17  d_a -6.661e-16  d_m(l) -2.220e-15   all 35 lines: min -2.89e-14 (hold)
+    L=2: d_i +3.816e-16  d_a +2.224e-01  d_m(l) -2.554e-15   all 35 lines: min -4.88e-15 (hold)
+    L=3: d_i -9.194e-17  d_a +2.720e-01  d_m(l) -2.331e-15   all 35 lines: min -2.89e-15 (hold)
+    L=4: d_i -2.051e-16  d_a +2.351e-01  d_m(l) -1.221e-15   all 35 lines: min -1.78e-15 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 1) (64 states) beta=0.6:
+    L=1: d_i -2.220e-16  d_a -4.441e-16  d_m(l) -4.885e-15   all 35 lines: min -2.33e-13 (hold)
+    L=2: d_i +4.163e-16  d_a +3.941e-01  d_m(l) -2.887e-15   all 35 lines: min -2.89e-15 (hold)
+    L=3: d_i +3.123e-16  d_a +5.593e-01  d_m(l) -3.331e-15   all 35 lines: min -3.11e-15 (hold)
+    L=4: d_i +2.238e-16  d_a +5.864e-01  d_m(l) -2.776e-15   all 35 lines: min -3.11e-15 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 1) (64 states) beta=1.0:
+    L=1: d_i -1.110e-15  d_a -3.908e-14  d_m(l) -2.665e-14   all 35 lines: min -7.85e-12 (FAIL r(ia+ij+aj+mj) < r(ij+aj+mj) r(ia))
+    L=2: d_i -4.441e-16  d_a +6.226e-01  d_m(l) -2.176e-14   all 35 lines: min -5.95e-14 (hold)
+    L=3: d_i +0.000e+00  d_a +9.695e-01  d_m(l) -2.309e-14   all 35 lines: min -3.91e-14 (hold)
+    L=4: d_i -8.327e-17  d_a +1.180e+00  d_m(l) -2.176e-14   all 35 lines: min -3.02e-14 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 1) (64 states) beta=0.1:
+    L=1: d_i +1.665e-16  d_a +6.592e-17  d_m(l) -3.886e-16   all 35 lines: min -1.17e-15 (hold)
+    L=2: d_i +1.516e-03  d_a +5.125e-16  d_m(l) +2.984e-16   all 35 lines: min -3.19e-16 (hold)
+    L=3: d_i +4.577e-04  d_a +7.144e-17  d_m(l) -8.760e-17   all 35 lines: min -2.78e-16 (hold)
+    L=4: d_i +9.210e-05  d_a +5.086e-17  d_m(l) -4.781e-17   all 35 lines: min -5.41e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 1) (64 states) beta=0.2:
+    L=1: d_i -1.554e-15  d_a +6.939e-17  d_m(l) -1.332e-15   all 35 lines: min -6.27e-15 (hold)
+    L=2: d_i +2.063e-02  d_a +1.475e-16  d_m(l) -3.331e-16   all 35 lines: min -5.00e-16 (hold)
+    L=3: d_i +1.256e-02  d_a +5.679e-16  d_m(l) -2.914e-16   all 35 lines: min -2.78e-16 (hold)
+    L=4: d_i +5.122e-03  d_a +3.637e-16  d_m(l) +3.313e-16   all 35 lines: min -1.25e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 1) (64 states) beta=0.3:
+    L=1: d_i +1.554e-15  d_a +1.665e-16  d_m(l) +6.661e-16   all 35 lines: min -8.27e-15 (hold)
+    L=2: d_i +7.991e-02  d_a +2.949e-17  d_m(l) +2.776e-16   all 35 lines: min -1.11e-16 (hold)
+    L=3: d_i +7.225e-02  d_a -1.936e-16  d_m(l) +2.498e-16   all 35 lines: min -5.55e-16 (hold)
+    L=4: d_i +4.437e-02  d_a +1.923e-16  d_m(l) +3.747e-16   all 35 lines: min -5.55e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 1) (64 states) beta=0.44:
+    L=1: d_i -1.110e-15  d_a +3.331e-16  d_m(l) +1.110e-15   all 35 lines: min -1.25e-14 (hold)
+    L=2: d_i +2.224e-01  d_a +7.286e-16  d_m(l) +9.992e-16   all 35 lines: min -6.66e-16 (hold)
+    L=3: d_i +2.720e-01  d_a +1.318e-16  d_m(l) +5.551e-16   all 35 lines: min -3.33e-16 (hold)
+    L=4: d_i +2.351e-01  d_a +1.282e-16  d_m(l) +2.776e-16   all 35 lines: min -4.44e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 1) (64 states) beta=0.6:
+    L=1: d_i -1.776e-15  d_a -5.551e-16  d_m(l) -4.441e-16   all 35 lines: min -1.40e-13 (hold)
+    L=2: d_i +3.941e-01  d_a -6.661e-16  d_m(l) -8.882e-16   all 35 lines: min -1.33e-15 (hold)
+    L=3: d_i +5.593e-01  d_a -5.759e-16  d_m(l) -8.882e-16   all 35 lines: min -8.88e-16 (hold)
+    L=4: d_i +5.864e-01  d_a -1.093e-16  d_m(l) +0.000e+00   all 35 lines: min -4.44e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 1) (64 states) beta=1.0:
+    L=1: d_i +1.510e-14  d_a -6.661e-16  d_m(l) +5.329e-15   all 35 lines: min -8.89e-12 (FAIL r(ij+aj+mj) < r(mj) r(ij+aj))
+    L=2: d_i +6.226e-01  d_a +3.331e-16  d_m(l) +7.105e-15   all 35 lines: min -1.45e-12 (FAIL r(ij+aj+mj) < r(mj) r(ij+aj))
+    L=3: d_i +9.695e-01  d_a +3.331e-16  d_m(l) +7.994e-15   all 35 lines: min -5.74e-13 (hold)
+    L=4: d_i +1.180e+00  d_a -8.327e-16  d_m(l) +9.770e-15   all 35 lines: min -3.35e-13 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 2) (64 states) beta=0.1:
+    L=1: d_i -5.551e-17  d_a -3.886e-16  d_m(l) -1.388e-17   all 35 lines: min -1.55e-15 (hold)
+    L=2: d_i +1.804e-16  d_a -1.665e-16  d_m(l) -1.328e-16   all 35 lines: min -4.44e-16 (hold)
+    L=3: d_i +2.880e-16  d_a +1.761e-16  d_m(l) +5.155e-16   all 35 lines: min -4.44e-16 (hold)
+    L=4: d_i -5.334e-16  d_a -2.004e-16  d_m(l) -4.765e-16   all 35 lines: min -5.21e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 2) (64 states) beta=0.2:
+    L=1: d_i +0.000e+00  d_a +6.661e-16  d_m(l) -4.857e-16   all 35 lines: min -1.11e-15 (hold)
+    L=2: d_i -1.665e-16  d_a +5.551e-17  d_m(l) -1.028e-16   all 35 lines: min -5.00e-16 (hold)
+    L=3: d_i +3.261e-16  d_a +3.261e-16  d_m(l) +1.793e-16   all 35 lines: min -4.44e-16 (hold)
+    L=4: d_i -2.203e-16  d_a +2.238e-16  d_m(l) +3.060e-17   all 35 lines: min -4.44e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 2) (64 states) beta=0.3:
+    L=1: d_i -4.441e-16  d_a -8.882e-16  d_m(l) -2.776e-16   all 35 lines: min -7.33e-15 (hold)
+    L=2: d_i +2.220e-16  d_a +2.776e-16  d_m(l) +1.960e-16   all 35 lines: min -6.66e-16 (hold)
+    L=3: d_i +2.776e-17  d_a +0.000e+00  d_m(l) +1.396e-16   all 35 lines: min -3.61e-16 (hold)
+    L=4: d_i +1.055e-15  d_a +4.025e-16  d_m(l) +3.034e-16   all 35 lines: min -8.88e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 2) (64 states) beta=0.44:
+    L=1: d_i -4.441e-16  d_a +1.332e-15  d_m(l) -8.327e-16   all 35 lines: min -4.17e-14 (hold)
+    L=2: d_i -2.220e-16  d_a +3.331e-16  d_m(l) -8.535e-16   all 35 lines: min -8.88e-15 (hold)
+    L=3: d_i -8.882e-16  d_a +1.110e-16  d_m(l) -2.047e-16   all 35 lines: min -4.44e-15 (hold)
+    L=4: d_i -2.220e-16  d_a -9.437e-16  d_m(l) +1.273e-16   all 35 lines: min -2.66e-15 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 2) (64 states) beta=0.6:
+    L=1: d_i +4.441e-16  d_a +4.441e-16  d_m(l) -2.220e-16   all 35 lines: min -9.41e-14 (hold)
+    L=2: d_i +1.110e-15  d_a +1.776e-15  d_m(l) -2.776e-17   all 35 lines: min -2.26e-14 (hold)
+    L=3: d_i +1.776e-15  d_a +1.554e-15  d_m(l) -1.388e-17   all 35 lines: min -1.15e-14 (hold)
+    L=4: d_i +2.442e-15  d_a +1.998e-15  d_m(l) +3.348e-16   all 35 lines: min -7.11e-15 (hold)
+Z2 slice (pi,pa,pm)=(1, 1, 2) (64 states) beta=1.0:
+    L=1: d_i -1.421e-14  d_a -2.132e-14  d_m(l) -4.441e-16   all 35 lines: min -4.00e-12 (FAIL r(ia+ij+aj) < r(aj) r(ia+ij))
+    L=2: d_i -8.882e-15  d_a -1.021e-14  d_m(l) +3.331e-16   all 35 lines: min -9.02e-13 (hold)
+    L=3: d_i -4.885e-15  d_a -7.105e-15  d_m(l) +3.331e-16   all 35 lines: min -3.55e-13 (hold)
+    L=4: d_i -5.773e-15  d_a -6.217e-15  d_m(l) +9.437e-16   all 35 lines: min -1.92e-13 (hold)
+Z2 slice (pi,pa,pm)=(2, 2, 1) (4096 states) beta=0.1:
+    L=1: d_i +1.429e-15  d_a +1.540e-15  d_m(l) +2.398e-14   all 35 lines: min +8.81e-16 (hold)
+    L=2: d_i +1.684e-07  d_a +1.684e-07  d_m(l) +8.049e-16   all 35 lines: min -3.41e-16 (hold)
+    L=3: d_i +4.922e-09  d_a +4.922e-09  d_m(l) -1.063e-15   all 35 lines: min -1.06e-15 (hold)
+    L=4: d_i +9.723e-11  d_a +9.723e-11  d_m(l) -1.380e-15   all 35 lines: min -1.38e-15 (hold)
+Z2 slice (pi,pa,pm)=(2, 2, 1) (4096 states) beta=0.2:
+    L=1: d_i +1.277e-15  d_a +1.554e-15  d_m(l) +4.086e-14   all 35 lines: min +1.28e-15 (hold)
+    L=2: d_i +4.889e-05  d_a +4.889e-05  d_m(l) +1.271e-14   all 35 lines: min +3.04e-17 (hold)
+    L=3: d_i +5.354e-06  d_a +5.354e-06  d_m(l) +7.799e-15   all 35 lines: min -5.07e-16 (hold)
+    L=4: d_i +4.115e-07  d_a +4.115e-07  d_m(l) +6.585e-15   all 35 lines: min -1.70e-16 (hold)
+Z2 slice (pi,pa,pm)=(2, 2, 1) (4096 states) beta=0.3:
+    L=1: d_i +5.107e-15  d_a +6.994e-15  d_m(l) -1.745e-13   all 35 lines: min -3.78e-13 (hold)
+    L=2: d_i +1.426e-03  d_a +1.426e-03  d_m(l) -7.061e-14   all 35 lines: min -7.27e-14 (hold)
+    L=3: d_i +3.304e-04  d_a +3.304e-04  d_m(l) -3.897e-14   all 35 lines: min -3.95e-14 (hold)
+    L=4: d_i +5.553e-05  d_a +5.553e-05  d_m(l) -2.331e-14   all 35 lines: min -2.39e-14 (hold)
+Z2 slice (pi,pa,pm)=(2, 2, 1) (4096 states) beta=0.44:
+    L=1: d_i -1.332e-15  d_a -3.997e-15  d_m(l) +3.082e-13   all 35 lines: min -1.06e-12 (FAIL r(ij+aj+mj) < r(mj) r(ij+aj))
+    L=2: d_i +2.976e-02  d_a +2.976e-02  d_m(l) +2.713e-13   all 35 lines: min -9.47e-14 (hold)
+    L=3: d_i +1.535e-02  d_a +1.535e-02  d_m(l) +2.061e-13   all 35 lines: min -2.20e-14 (hold)
+    L=4: d_i +5.486e-03  d_a +5.486e-03  d_m(l) +1.577e-13   all 35 lines: min -9.75e-15 (hold)
+Z2 slice (pi,pa,pm)=(2, 2, 1) (4096 states) beta=0.6:
+    L=1: d_i +2.665e-14  d_a +1.932e-14  d_m(l) -3.064e-13   all 35 lines: min -4.59e-12 (FAIL r(ia+ij+aj+mj) < r(ij+aj+mj) r(ia))
+    L=2: d_i +1.803e-01  d_a +1.803e-01  d_m(l) -3.624e-13   all 35 lines: min -4.13e-13 (hold)
+    L=3: d_i +1.949e-01  d_a +1.949e-01  d_m(l) -3.038e-13   all 35 lines: min -3.06e-13 (hold)
+    L=4: d_i +1.362e-01  d_a +1.362e-01  d_m(l) -2.474e-13   all 35 lines: min -2.48e-13 (hold)
+Z2 slice (pi,pa,pm)=(2, 2, 1) (4096 states) beta=1.0:
+    L=1: d_i +3.109e-14  d_a +2.665e-14  d_m(l) +2.852e-11   all 35 lines: min -1.22e-10 (FAIL r(aj+mj) < r(mj) r(aj))
+    L=2: d_i +4.092e-01  d_a +4.092e-01  d_m(l) +1.947e-11   all 35 lines: min -2.94e-11 (FAIL r(ij+mj) < r(mj) r(ij))
+    L=3: d_i +6.905e-01  d_a +6.905e-01  d_m(l) +1.694e-11   all 35 lines: min -1.14e-11 (FAIL r(ij+mj) < r(mj) r(ij))
+    L=4: d_i +8.649e-01  d_a +8.649e-01  d_m(l) +1.612e-11   all 35 lines: min -5.75e-12 (FAIL r(ij+mj) < r(mj) r(ij))
+Z2 slice (pi,pa,pm)=(2, 1, 2) (4096 states) beta=0.1:
+    L=1: d_i +1.131e-15  d_a +1.066e-14  d_m(l) +1.270e-15   all 35 lines: min -1.33e-15 (hold)
+    L=2: d_i -4.239e-16  d_a +3.956e-03  d_m(l) +5.198e-16   all 35 lines: min -9.71e-16 (hold)
+    L=3: d_i +2.364e-16  d_a +1.351e-03  d_m(l) +8.470e-16   all 35 lines: min -6.66e-16 (hold)
+    L=4: d_i +3.761e-16  d_a +3.134e-04  d_m(l) +9.867e-16   all 35 lines: min -5.27e-16 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 2) (4096 states) beta=0.2:
+    L=1: d_i +6.495e-15  d_a +7.283e-14  d_m(l) +6.994e-15   all 35 lines: min -3.39e-15 (hold)
+    L=2: d_i +7.537e-16  d_a +8.054e-02  d_m(l) +6.427e-16   all 35 lines: min -3.96e-16 (hold)
+    L=3: d_i +3.254e-16  d_a +6.619e-02  d_m(l) -2.297e-16   all 35 lines: min -2.22e-16 (hold)
+    L=4: d_i +4.128e-16  d_a +3.751e-02  d_m(l) +3.018e-16   all 35 lines: min -5.55e-16 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 2) (4096 states) beta=0.3:
+    L=1: d_i -1.332e-15  d_a -1.434e-13  d_m(l) -1.499e-15   all 35 lines: min -3.02e-13 (hold)
+    L=2: d_i +5.204e-16  d_a +3.458e-01  d_m(l) -1.596e-16   all 35 lines: min -4.44e-16 (hold)
+    L=3: d_i +5.772e-16  d_a +4.288e-01  d_m(l) +1.327e-16   all 35 lines: min -4.44e-16 (hold)
+    L=4: d_i +7.065e-16  d_a +3.882e-01  d_m(l) +3.735e-16   all 35 lines: min -4.44e-16 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 2) (4096 states) beta=0.44:
+    L=1: d_i +2.220e-15  d_a +2.793e-13  d_m(l) +1.554e-15   all 35 lines: min -7.39e-13 (hold)
+    L=2: d_i +1.055e-15  d_a +7.281e-01  d_m(l) +1.638e-15   all 35 lines: min -4.26e-14 (hold)
+    L=3: d_i +1.665e-16  d_a +1.031e+00  d_m(l) +2.845e-16   all 35 lines: min -5.81e-15 (hold)
+    L=4: d_i +6.765e-17  d_a +1.154e+00  d_m(l) -2.689e-16   all 35 lines: min -3.77e-15 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 2) (4096 states) beta=0.6:
+    L=1: d_i +3.286e-14  d_a +8.873e-13  d_m(l) +2.709e-14   all 35 lines: min -2.13e-11 (FAIL r(ia+ij+aj+mj) < r(ij+aj+mj) r(ia))
+    L=2: d_i +1.765e-14  d_a +8.546e-01  d_m(l) +1.477e-14   all 35 lines: min -4.10e-13 (hold)
+    L=3: d_i +1.005e-14  d_a +1.243e+00  d_m(l) +7.938e-15   all 35 lines: min -7.46e-14 (hold)
+    L=4: d_i +5.385e-15  d_a +1.484e+00  d_m(l) +5.246e-15   all 35 lines: min -1.95e-14 (hold)
+Z2 slice (pi,pa,pm)=(2, 1, 2) (4096 states) beta=1.0:
+    L=1: d_i +2.065e-13  d_a +5.086e-12  d_m(l) +2.003e-13   all 35 lines: min -1.16e-10 (FAIL r(aj+mj) < r(mj) r(aj))
+    L=2: d_i +1.164e-13  d_a +7.578e-01  d_m(l) +1.128e-13   all 35 lines: min -2.60e-11 (FAIL r(ij+aj) < r(aj) r(ij))
+    L=3: d_i +8.216e-14  d_a +1.163e+00  d_m(l) +7.860e-14   all 35 lines: min -1.06e-11 (FAIL r(aj+mj) < r(mj) r(aj))
+    L=4: d_i +6.439e-14  d_a +1.449e+00  d_m(l) +6.262e-14   all 35 lines: min -5.35e-12 (FAIL r(aj+mj) < r(mj) r(aj))
+Z2 slice (pi,pa,pm)=(1, 2, 2) (4096 states) beta=0.1:
+    L=1: d_i -8.549e-15  d_a -5.135e-16  d_m(l) -2.845e-16   all 35 lines: min -1.16e-14 (hold)
+    L=2: d_i +3.956e-03  d_a -5.488e-16  d_m(l) -6.737e-16   all 35 lines: min -6.80e-16 (hold)
+    L=3: d_i +1.351e-03  d_a -1.244e-16  d_m(l) +9.762e-17   all 35 lines: min -2.52e-16 (hold)
+    L=4: d_i +3.134e-04  d_a +2.096e-16  d_m(l) -1.246e-17   all 35 lines: min -4.41e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 2) (4096 states) beta=0.2:
+    L=1: d_i +5.285e-14  d_a +2.720e-15  d_m(l) +2.442e-15   all 35 lines: min +2.00e-15 (hold)
+    L=2: d_i +8.054e-02  d_a -2.429e-17  d_m(l) -2.463e-16   all 35 lines: min -5.00e-16 (hold)
+    L=3: d_i +6.619e-02  d_a -4.517e-16  d_m(l) -1.118e-15   all 35 lines: min -1.44e-15 (hold)
+    L=4: d_i +3.751e-02  d_a -3.643e-16  d_m(l) -9.194e-16   all 35 lines: min -1.33e-15 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 2) (4096 states) beta=0.3:
+    L=1: d_i -1.208e-13  d_a -4.108e-15  d_m(l) -4.385e-15   all 35 lines: min -2.55e-13 (hold)
+    L=2: d_i +3.458e-01  d_a -2.845e-16  d_m(l) -3.955e-16   all 35 lines: min -1.33e-15 (hold)
+    L=3: d_i +4.288e-01  d_a +4.666e-16  d_m(l) +3.552e-16   all 35 lines: min -4.44e-16 (hold)
+    L=4: d_i +3.882e-01  d_a +2.624e-16  d_m(l) +7.065e-16   all 35 lines: min -4.44e-16 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 2) (4096 states) beta=0.44:
+    L=1: d_i +5.826e-13  d_a +1.776e-15  d_m(l) +3.109e-15   all 35 lines: min -4.47e-13 (hold)
+    L=2: d_i +7.281e-01  d_a +1.443e-15  d_m(l) +1.443e-15   all 35 lines: min -7.55e-15 (hold)
+    L=3: d_i +1.031e+00  d_a +7.841e-16  d_m(l) +6.661e-16   all 35 lines: min +0.00e+00 (hold)
+    L=4: d_i +1.154e+00  d_a -3.712e-16  d_m(l) -3.712e-16   all 35 lines: min +0.00e+00 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 2) (4096 states) beta=0.6:
+    L=1: d_i +6.573e-13  d_a +2.776e-14  d_m(l) +3.308e-14   all 35 lines: min -1.30e-11 (FAIL r(ia+ij+aj+mj) < r(ij+aj+mj) r(ia))
+    L=2: d_i +8.546e-01  d_a +1.643e-14  d_m(l) +1.688e-14   all 35 lines: min -2.76e-13 (hold)
+    L=3: d_i +1.243e+00  d_a +9.437e-15  d_m(l) +9.992e-15   all 35 lines: min -5.68e-14 (hold)
+    L=4: d_i +1.484e+00  d_a +5.052e-15  d_m(l) +4.663e-15   all 35 lines: min -1.60e-14 (hold)
+Z2 slice (pi,pa,pm)=(1, 2, 2) (4096 states) beta=1.0:
+    L=1: d_i +2.746e-11  d_a +8.837e-14  d_m(l) +9.059e-14   all 35 lines: min -1.41e-10 (FAIL r(ij+aj) < r(aj) r(ij))
+    L=2: d_i +7.578e-01  d_a +4.796e-14  d_m(l) +5.285e-14   all 35 lines: min -3.32e-11 (FAIL r(ij+aj) < r(aj) r(ij))
+    L=3: d_i +1.163e+00  d_a +3.197e-14  d_m(l) +3.464e-14   all 35 lines: min -1.40e-11 (FAIL r(ij+aj) < r(aj) r(ij))
+    L=4: d_i +1.449e+00  d_a +2.354e-14  d_m(l) +2.665e-14   all 35 lines: min -7.01e-12 (FAIL r(ij+aj) < r(aj) r(ij))
+Q8 slice (pi,pa,pm)=(1, 1, 1) (512 states) beta=0.3:
+    L=1: d_i +6.919e-02  d_a +6.919e-02  d_m(l) -1.866e-02   all 35 lines: min -1.87e-02 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=2: d_i +1.180e-02  d_a +1.180e-02  d_m(l) -3.040e-03   all 35 lines: min -3.04e-03 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=3: d_i +1.568e-03  d_a +1.568e-03  d_m(l) -4.819e-04   all 35 lines: min -4.82e-04 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=4: d_i +1.876e-04  d_a +1.876e-04  d_m(l) -6.918e-05   all 35 lines: min -6.92e-05 (FAIL r(ia+mj) < r(mj) r(ia))
+Q8 slice (pi,pa,pm)=(1, 1, 1) (512 states) beta=1.0:
+    L=1: d_i +7.377e-01  d_a +7.377e-01  d_m(l) -3.269e-01   all 35 lines: min -3.27e-01 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=2: d_i +3.694e-01  d_a +3.694e-01  d_m(l) -4.121e-01   all 35 lines: min -4.12e-01 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=3: d_i +1.526e-01  d_a +1.526e-01  d_m(l) -3.417e-01   all 35 lines: min -3.42e-01 (FAIL r(ia+ij+aj+mj) < r(mj) r(ia+ij+aj))
+    L=4: d_i +6.523e-02  d_a +6.523e-02  d_m(l) -2.420e-01   all 35 lines: min -2.42e-01 (FAIL r(ia+ij+aj+mj) < r(mj) r(ia+ij+aj))
+Q8 slice (pi,pa,pm)=(1, 1, 1) (512 states) beta=2.0:
+    L=1: d_i +1.735e+00  d_a +1.735e+00  d_m(l) -1.495e+00   all 35 lines: min -1.50e+00 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=2: d_i +1.459e+00  d_a +1.459e+00  d_m(l) -1.755e+00   all 35 lines: min -1.75e+00 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=3: d_i +1.049e+00  d_a +1.049e+00  d_m(l) -1.772e+00   all 35 lines: min -1.77e+00 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=4: d_i +7.397e-01  d_a +7.397e-01  d_m(l) -1.793e+00   all 35 lines: min -1.79e+00 (FAIL r(ia+ij+mj) < r(mj) r(ia+ij))
+Q8 slice (pi,pa,pm)=(1, 1, 1) (512 states) beta=4.0:
+    L=1: d_i +2.031e+00  d_a +2.031e+00  d_m(l) -5.275e+00   all 35 lines: min -5.27e+00 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=2: d_i +2.022e+00  d_a +2.022e+00  d_m(l) -5.283e+00   all 35 lines: min -5.28e+00 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=3: d_i +2.003e+00  d_a +2.003e+00  d_m(l) -4.897e+00   all 35 lines: min -4.90e+00 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=4: d_i +1.975e+00  d_a +1.975e+00  d_m(l) -4.637e+00   all 35 lines: min -4.64e+00 (FAIL r(ia+mj) < r(mj) r(ia))
+2T slice (pi,pa,pm)=(1, 1, 1) (1312 states) beta=0.3:
+    L=1: d_i +2.446e-02  d_a +2.446e-02  d_m(l) -3.156e-03   all 35 lines: min -3.16e-03 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=2: d_i +4.013e-03  d_a +4.013e-03  d_m(l) -2.936e-04   all 35 lines: min -2.94e-04 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=3: d_i +4.857e-04  d_a +4.857e-04  d_m(l) -3.649e-05   all 35 lines: min -3.65e-05 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=4: d_i +5.229e-05  d_a +5.229e-05  d_m(l) -4.219e-06   all 35 lines: min -4.22e-06 (FAIL r(ia+mj) < r(mj) r(ia))
+2T slice (pi,pa,pm)=(1, 1, 1) (1312 states) beta=1.0:
+    L=1: d_i +2.702e-01  d_a +2.702e-01  d_m(l) -1.498e-01   all 35 lines: min -1.50e-01 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=2: d_i +1.656e-01  d_a +1.656e-01  d_m(l) -9.292e-02   all 35 lines: min -9.29e-02 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=3: d_i +7.523e-02  d_a +7.523e-02  d_m(l) -5.277e-02   all 35 lines: min -5.28e-02 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=4: d_i +3.089e-02  d_a +3.089e-02  d_m(l) -2.726e-02   all 35 lines: min -2.73e-02 (FAIL r(ia+ij+aj+mj) < r(mj) r(ia+ij+aj))
+2T slice (pi,pa,pm)=(1, 1, 1) (1312 states) beta=2.0:
+    L=1: d_i +1.214e+00  d_a +1.214e+00  d_m(l) -8.124e-01   all 35 lines: min -8.12e-01 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=2: d_i +9.787e-01  d_a +9.787e-01  d_m(l) -1.340e+00   all 35 lines: min -1.38e+00 (FAIL r(ia+ij+aj+mj) < r(mj) r(ia+ij+aj))
+    L=3: d_i +6.675e-01  d_a +6.675e-01  d_m(l) -1.471e+00   all 35 lines: min -1.50e+00 (FAIL r(ia+ij+aj+mj) < r(mj) r(ia+ij+aj))
+    L=4: d_i +4.691e-01  d_a +4.691e-01  d_m(l) -1.431e+00   all 35 lines: min -1.44e+00 (FAIL r(ia+ij+aj+mj) < r(mj) r(ia+ij+aj))
+2T slice (pi,pa,pm)=(1, 1, 1) (1312 states) beta=4.0:
+    L=1: d_i +3.543e+00  d_a +3.543e+00  d_m(l) -3.467e+00   all 35 lines: min -3.47e+00 (FAIL r(ia+mj) < r(mj) r(ia))
+    L=2: d_i +3.075e+00  d_a +3.075e+00  d_m(l) -4.216e+00   all 35 lines: min -4.22e+00 (FAIL r(ia+aj+mj) < r(mj) r(ia+aj))
+    L=3: d_i +2.386e+00  d_a +2.386e+00  d_m(l) -4.508e+00   all 35 lines: min -4.51e+00 (FAIL r(ia+ij+aj+mj) < r(mj) r(ia+ij+aj))
+    L=4: d_i +1.889e+00  d_a +1.889e+00  d_m(l) -4.717e+00   all 35 lines: min -4.72e+00 (FAIL r(ia+ij+aj+mj) < r(mj) r(ia+ij+aj))
+      283.33 real       271.62 user         3.20 sys
+          1377763328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               95631  page reclaims
+                 557  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 280  voluntary context switches
+              743080  involuntary context switches
+       1490036376967  instructions retired
+       1148867868460  cycles elapsed
+          1382303136  peak memory footprint

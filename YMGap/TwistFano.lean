@@ -65,6 +65,35 @@ lines through the sheet's colour `100` hold in every case; they are the three li
 triangle `{ {i, m}, {a, m}, {i, a} }`: the three planes of the sublattice that does not contain the sheet's direction
 `j`.
 
+## The exchange through `ℓ`, tested on tori with four periods (same day)
+
+Tom: "test the exchange through ℓ on a four-period torus". `scratch_vortex_letter/ell_exchange.py` (`.out`): cut along
+`j`, the slice is the three-period torus `(i, a, m)`; the sheet's colour sits in every slice, one `(i, a)` plaquette
+per `x_m`; a colour `c` is the centre symmetry `U_c` inserted once round the sheet. The sixteen sectors on the planes
+`{ia, ij, aj, mj}` agree with the sum over every configuration of the torus to `10⁻¹³` (`ℤ₂` on tori `1×1×1×1`,
+`1×1×1×3`, `2×1×1×2`, `1×2×1×2`, `1×1×2×2`; `Q8` on `1×1×1×1`, `1×1×1×2`; `2T` on `1×1×1×1`); `2T` is reduced to
+the orbits of conjugation, checked on `Q8` against the full kernel.
+
+* **`ℤ₂`** (seven slices, `1×1×1` up to `2×2×1`, `2×1×2`, `1×2×2`; `β = 0.1 … 1`; sheet lengths `1 … 4`): the
+  exchange through `ℓ` holds with equality, `|log Z(s+m) + log Z − log Z(s) − log Z(m)| ≤ 10⁻¹³` (`ell_dm.out`, by
+  matrix powers: sums of positive terms, no cancellation), and every one of the 35 lines holds to `10⁻¹³`
+  (`ell_kappa.out`).
+* **`Q8`, `2T`** (one-site slice, tori `1×1×1×L`, `β = 0.3, 1, 2, 4`, `L = 1 … 4`): **the exchange through `ℓ` fails
+  in every case**, by `−4·10⁻⁶` (`2T`, `β = 0.3`, `L = 4`) to `−5.3` (`Q8`, `β = 4`) (`ell_dm.out`); the exchanges
+  with `c = i, a` (the triangle of the sheet's sublattice) hold in every case.
+* **Why that line** (`ell_kappa.out`). The product of the sheet's colour `{i, a}` and the colour `{m, j}` is a twist
+  on two complementary planes, of odd 't Hooft intersection `κ = n·ñ/4 = n₀₁n₂₃ + n₀₂n₁₃ + n₀₃n₁₂` (the sector of
+  half-integer topological charge); the matchings through `ℓ` are exactly the pairs of complementary planes. Over all
+  35 lines in all orientations, the only exchanges that fail at sheet length one are those whose two factors have `κ`
+  even and whose product has `κ` odd, and for `β ≥ 2` (`Q8`) and `β = 4` (`2T`) every one of them fails; the
+  exchanges with a factor of odd `κ` hold everywhere; the exchanges with all three `κ` even fail only at lengths `3`,
+  `4` for some `β` (the kind of the failing line of the three-period tests).
+
+So `SheetColour.SheetColourExchange`, which asks the exchange for every colour `c ≠ j`, is false for `Q8` and `2T` on
+these tori through its colour `c = m`. What the tests leave is the exchange inside the sheet's sublattice, `c = i, a`.
+Not tested: non-abelian groups on slices with more than one site (`Q8` on `2×1×1` has `8⁶` states), and `ℤ₂` on a
+slice with no period one (`2×2×2` has `2²⁴` states).
+
 ## What is not here
 
 * **No identity of weights.** The join is of the two incidence structures by planes of `ℤ⁴`. Nothing relates the
@@ -75,8 +104,7 @@ triangle `{ {i, m}, {a, m}, {i, a} }`: the three planes of the sublattice that d
   by those of their vortex sheets (the vortex sheets of a star at `j` are the three planes avoiding `j`, which close);
   the tests' sectors (a triangle) the other way round. The two differ by `ℓ` on the odd sectors (`sheetVec`). Which
   of the two the transfer kernel sees is not decided here.
-* The exchange through `ℓ` with the colour `{m, j}` is not in the tests (their tori have three periods, so the colour
-  off the sheet's sublattice does not occur).
+* No theorem on the sector of odd `κ`: its suppression and the failure of the exchange through `ℓ` are numerical.
 * Nothing on `WordLossContraction`.
 -/
 

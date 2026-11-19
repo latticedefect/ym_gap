@@ -978,7 +978,16 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   are a Fano plane by their vortex sheets, not by their plaquettes (`test_planes_sum`, `test_line`, `test_images`): the
   lines through the sheet's colour are the lines through `{j, m}`, the failing line the triangle of the sublattice
   without `j`. Standard axioms. A join of incidence structures: no identity between the twisted partition functions
-  and the Fano surfaces' integrals.
+  and the Fano surfaces' integrals. **The exchange through `ℓ`, tested on tori with four periods** (same day; Tom:
+  "test the exchange through ℓ on a four-period torus"; `scratch_vortex_letter/ell_exchange.py`, `ell_kappa.py`,
+  `ell_dm.py`, the slice kernels checked against the sum over every configuration of small tori): for `ℤ₂` it holds
+  with equality (to `10⁻¹³`, seven slices up to `2×2×1`); for `Q8` and `2T` on tori `1×1×1×L` it **fails at every
+  `β` (0.3 to 4) and `L` (1 to 4)**, by `−4·10⁻⁶` to `−5.3`, while the exchanges with `c = i, a` hold. The product
+  `{i, a} + {m, j}` is a twist on complementary planes, of odd 't Hooft intersection `κ = n·ñ/4` (half-integer
+  topological charge); over all 35 lines, the exchanges that fail at length one are exactly those whose factors have
+  `κ` even and whose product has `κ` odd. So `SheetColourExchange` (every `c ≠ j`) is false for `Q8`, `2T` on those
+  tori; what the tests leave is the exchange inside the sheet's sublattice (`c = i, a`). Recorded in `TwistFano`'s
+  header. Not tested: non-abelian slices with more than one site, `ℤ₂` with no period one.
   Not done: `VortexArea`; the whole plane `p = q' = 0`; `TYInequality` itself (its constant `2` is false for `Q8`).
 - To do: C4, `periodic_ode_ratio` (`openai-math/lean/OAI/Probability/ClassicalON/PeriodicODE.lean`): a positive
   periodic `F` with `F'' ≥ −δF` has `F(x)/F(y) ≥ 1 − δP²/2`. It is calculus only; copy it adapted to this pin

@@ -244,6 +244,8 @@ import YMGap.SevenTree
 import YMGap.SevenOpt
 import YMGap.ClosedEight
 import YMGap.SevenClosedTail
+import YMGap.ClosedNine
+import YMGap.SevenNine
 import YMGap.VortexLetter
 import YMGap.VortexBlock
 import YMGap.FluxTelescope

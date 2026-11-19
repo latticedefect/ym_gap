@@ -1,0 +1,20 @@
+lean_check: waiting for YMGap/SheetDoor.lean (pid 28472)
+       80.74 real        64.80 user         4.20 sys
+         13194575872  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              965424  page reclaims
+                2646  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   4  signals received
+                2185  voluntary context switches
+               93040  involuntary context switches
+            48348226  instructions retired
+            32650074  cycles elapsed
+             1179960  peak memory footprint
+exit=0

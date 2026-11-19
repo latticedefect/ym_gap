@@ -1,0 +1,9 @@
+ym_gap graph: 6369 theorems, 287 statements
+dag/: 6369 theorems, 92 closed statements, 195 predicates, 299 edges, 84 statements reach the terminal
+graph exit=0
+wrote dag/viewer/index.html (3214 KB)
+statement graph: 6369 theorems in 260 modules, 287 statements (92 closed, 195 predicates), 12008 direct edges, 88 doors, 1 sorry, 139 on the root's path, 1466 on a route, 1413 end results, 41 equivalences; absent from the reading: none; read on 2026-11-19
+viewer exit=0
+wrote dag/viewer/area.html (108 KB)
+map: 10 statements, 13 arrows (9 from theorems); Q8 runs: 5 two-dimensional rows, four-dimensional limit read; two-dimensional family read; reading of 2026-11-19
+area exit=0

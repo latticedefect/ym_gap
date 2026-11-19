@@ -1,0 +1,20 @@
+lean_check: waiting for YMGap/JointFlux.lean (pid 80755)
+      914.83 real       858.97 user        43.35 sys
+         10944397312  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2135320  page reclaims
+              159056  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   7  signals received
+               12958  voluntary context switches
+             1360030  involuntary context switches
+            49423472  instructions retired
+            33561175  cycles elapsed
+             1212728  peak memory footprint
+exit=0

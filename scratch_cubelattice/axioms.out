@@ -1,0 +1,9 @@
+'YangMills.CubeLattice.smearedVec_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeLattice.tendsto_smearedVec_bulb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeLattice.mem_closure_smeared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeLattice.gapAboveOn_of_smearedCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeLattice.latticeCubeGapAbove_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeLattice.jointExistenceWithGap_of_latticeCubeGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CubeLattice.latticeCubeGap_of_oneScaleGap' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -58,6 +58,10 @@ one-top chain can work there.
 * **The inputs**: in every sector, the ratio and the vanishing of the excited part at the own period; the sector
   version of line A's chain from a start of each sector. `DualStart` gives the `ℤ/2` start of the sector `e = 0`
   at `SO(3) × ℤ/2`; the sectors `e ≠ 0` (the dual sum with characters) are not written.
+## On the route (2026-11-19)
+
+Valid, not used: the construction on their kernel gives a transfer form that is a sum over sectors (`SectorSum`), not
+one form with a sector map. The route is `QuarterTwist.jointExistenceWithGap_of_sectorDefect`.
 -/
 
 set_option autoImplicit false

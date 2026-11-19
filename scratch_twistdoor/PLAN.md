@@ -77,3 +77,12 @@ Next, two pieces:
 Left on this thread: the sectors' time defects at `SO(3) × ℤ/2`: the product of `TwistProduct` at general periods
 (`TorusTwist.xtwistZ`), `SO(3) ⊕ 1₄`'s time defect (line A's at the connected group), and the `ℤ/2` sectors' time
 defects (time-direction covering, fibre 2; characters for `e ≠ 0`).
+
+## Tidy and SectorStart (2026-11-19; Tom: "lets clean it up still continue")
+
+* Each sector module's docstring says its place on the route ("On the route"); README "The sector route, as it
+  stands"; PLAN row A4ᵉᶠ.
+* `SectorStart`: at `q = 1` the sector door's input is line A's time defect; `sectorDefectGap_of_startAt`.
+* No sector box recursion: sector partition functions are not reflection positive in spatial directions; a time-only
+  chain is not volume uniform. At `SO(3) × ℤ/2` use the product instead: next step there is `TwistProduct` at general
+  periods (`TorusTwist.xtwistZ`) and the `ℤ/2` sectors' time defects.

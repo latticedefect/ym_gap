@@ -1,3 +1,4 @@
-no compiled output for: CubeGap
-python3 scripts/graph.py  0.02s user 0.01s system 62% cpu 0.040 total
-exit 1
+ym_gap graph: 7514 theorems, 349 statements
+dag/: 7514 theorems, 105 closed statements, 244 predicates, 323 edges, 95 statements reach the terminal
+python3 scripts/graph.py  16.90s user 3.02s system 97% cpu 20.529 total
+exit 0

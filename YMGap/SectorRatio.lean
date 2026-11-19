@@ -39,6 +39,12 @@ functions of the sectors, the arena where `TwistKept` and `DualStart` work.
 * **The sectors' time defects at `SO(3) × ℤ/2`.** They should split as `SO(3) ⊕ 1₄`'s time defect plus the `ℤ/2`
   sector's (the product of `TwistProduct`, at general periods), the latter a cluster expansion with characters
   (`DualStart` is the doubling defect of the sector `e = 0`, not its time defect).
+
+## On the route (2026-11-19)
+
+The ratio (`brickSumRep_ratio`, `SectorQuad.ratio_of_defect`) is used by the route. The door here
+(`FamilyTwistDefectGap`) is valid but not the route, for the reason given in `SlabTwist` (its excited clause is stated
+for every invariant slab). The route is `QuarterTwist.jointExistenceWithGap_of_sectorDefect`.
 -/
 
 set_option autoImplicit false

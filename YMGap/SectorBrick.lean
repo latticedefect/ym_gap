@@ -36,6 +36,11 @@ its own top.
   lattices the support is small against the torus).
 * The inputs in every sector: the ratio of the spectrum of the sector kernel of `heat` and its excited part, at the
   torus's own period.
+
+## On the route (2026-11-19)
+
+`kernelSectorQuad`, `triple` and `brickSumRep` are used by the route; `BrickSectorGap` is the step that
+`QuarterTwist.brickSectorGap_of_sectorDefect` feeds. The route is `QuarterTwist.jointExistenceWithGap_of_sectorDefect`.
 -/
 
 set_option autoImplicit false

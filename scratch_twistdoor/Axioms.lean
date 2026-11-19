@@ -1,4 +1,4 @@
-import YMGap.QuarterTwist
+import YMGap.SectorStart
 
 #print axioms YangMills.SectorBridge.gap_form_ge_sectors
 #print axioms YangMills.SectorBridge.SectorRep.gap
@@ -40,3 +40,5 @@ import YMGap.QuarterTwist
 #print axioms YangMills.QuarterTwist.quarterSlab_twist
 #print axioms YangMills.QuarterTwist.brickSectorGap_of_sectorDefect
 #print axioms YangMills.QuarterTwist.jointExistenceWithGap_of_sectorDefect
+#print axioms YangMills.SectorStart.brickSectorDefect_one
+#print axioms YangMills.SectorStart.sectorDefectGap_of_startAt

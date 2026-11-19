@@ -29,6 +29,10 @@ side: a transfer form that is a **sum over sectors**, each with its own spectrum
 ## Not here
 
 The quadrature of their sector kernels and the identity that the sectors add up to the pair (`SectorKernel`).
+## On the route (2026-11-19)
+
+`SumRep`, `SectorQuad` and `jointExistenceWithGap_of_sumGap` are the last steps of the route
+`QuarterTwist.jointExistenceWithGap_of_sectorDefect`.
 -/
 
 set_option autoImplicit false

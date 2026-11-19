@@ -34,6 +34,13 @@ transfer form by sectors (`brickSumRep`) has every sector's ratio at most `e^{âˆ
 `Îµ`. **`brickSectorGap_of_twistSpectra`**, door **`jointExistenceWithGap_of_twistSpectra`**
 (`FamilyTwistSpectraGap`: at each simple group, some central `z` and three directions). With `z = 1` the sectors
 are trivial and the input is line A's.
+
+## On the route (2026-11-19)
+
+`testB_twist`, `extend_twist`, `spatial_margin` are used by `QuarterTwist`. The door here (`FamilyTwistSpectraGap`)
+is valid but not the route: it asks the excited part for every invariant slab observable, while the chessboard bound
+reaches only a slab that is a quarter of the torus; the route uses `QuarterTwist.quarterSlab_twist`, not
+`slabPairs_twist`. The route is `QuarterTwist.jointExistenceWithGap_of_sectorDefect`.
 -/
 
 set_option autoImplicit false

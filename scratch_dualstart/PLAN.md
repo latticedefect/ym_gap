@@ -139,3 +139,24 @@ Small `n` (below a threshold `N₀`): `dDual(n) ≤ log closedSum n ≤ 6 n⁴ y
   is linked (Tests + connected conflict graph) ⇒ at least `r + 1` sites ⇒ `coverNumber 0 ≥ r + 1` (radius 0) ⇒ by
   `connected_pay`/`pay_cover` and the per-site budgets, `Σ_z |(1 − ρ_z) term z| ≤ V K e^{−a (r+1)}`. Take
   `r = ⌊n/4⌋ − 2`.
+
+## Step 4b/4c tools located (after commit da31f9836)
+
+* `Ursell.coefficient R z = mass (pot R z)`, `pot R z` = pairs `{i, j}` with `R (z i) (z j)` (`Ursell.lean`): equal
+  conflict patterns ⇒ equal coefficient. `Gas.term R w z = coefficient R z.2 · ∏ w (z.2 i) / (z.1+1)!`.
+* Remainder: **`Ursell.log_hit_tail ht h ha m x`**: `SumBudget (z ↦ if m ≤ z.1 ∧ x ∈ unionOf X z.2 then
+  clusters R w z.2 · currency B a (unionOf X z.2) else 0) (γ q^m (1−q)⁻¹)`, `clusters R w z = |coefficient| ∏ w /(m+1)!`.
+  With `m = 0`, `x = f.1`: for clusters through `f` that are not near `f`, `currency 0 a (union) ≥ e^{a(r+1)}` once
+  `coverNumber 0 (union) ≥ r + 1`: radius-0 cover number ≥ size; the union is linked for a nonzero coefficient
+  (`Forest.rooted_paths`: `Ac.chain` of meeting supports along a spanning tree, as in `Clusters.connected_pay`; each
+  support linked, `ClosedGasReady.linked`); a linked set holding two sites at separation `d` has `≥ d + 1` sites
+  (values of `separation x ·` along a chain change by ≤ 1). So `|B(f)| ≤ e^{−a(r+1)} γ (1−q)⁻¹`.
+* Fibres of `projF`: 16 (surjective hom `proj`, `card (Site 2n) = 16 card (Site n)`).
+
+## Step 4b clusters, part 1 (commit after da31f9836)
+
+`TorusClusters`: `NearC`, `projClu`, `pot_projClu`, **`term_projClu`** (the Ursell term is kept). Remaining for the
+dual start: (i) `liftClu` and the equivalence of near clusters (with the faces `F z` of a cluster carried bijectively);
+(ii) the face-rooted decomposition of `Gas.logSum` (tsums; summability from `Gas.absolute` / `price_log`);
+(iii) fibres of `projF` have 16 faces; (iv) the remainder via `Ursell.log_hit_tail` and linkedness; (v) the bound on
+`dDual(n)`; (vi) the join into `TwistKept` / `TwistProduct`.

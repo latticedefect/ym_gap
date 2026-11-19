@@ -283,6 +283,7 @@ import YMGap.ClosedGas
 import YMGap.ClosedGasReady
 import YMGap.TorusCover
 import YMGap.TorusPoly
+import YMGap.TorusClusters
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

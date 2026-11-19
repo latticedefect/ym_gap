@@ -1,0 +1,47 @@
+# The ℤ/2 sectors' time defects at weak coupling — plan (2026-11-19)
+
+Tom: "Yes, start them" (after `SectorProduct`: at `SO(3) × ℤ/2` each sector's time defect is `SO(3) ⊕ 1₄`'s plus
+the `ℤ/2` sector's at `4β/7`; `jointExistenceWithGapAt₂` needs the second to fall like `e^{−ΔP}`).
+
+## The target
+
+For the `ℤ/2` gauge field `Z2G` at coupling `β'` (huge on their families), the spatial cube of side `n`, the three
+spatial sheets with the twist by `negEl`: for every joint sector `e ∈ (ZMod 2)³`,
+`δ_e(n) = 2 log Z_e(n) − log Z_e(2n) ≤ C n⁴ e^{−a n}`, `Z_e(M) = brickSectorZ (G := Z2G) β' negEl_sq … e M`, and
+`Z_e(n), Z_e(2n) > 0`.
+
+## The argument
+
+`y = e^{−2β'}`, `V = n³ M` sites of the torus `n³ × M`.
+
+1. **(A) slice → 4D.** `Z_e(M) = (1/8) Σ_k χ(k·e) Z_k(M)`, `Z_k` the partition function of the torus `n³ × M` with
+   the 't Hooft twist by `negEl^{k_i}` in the planes `(i, time)`. Slice half: **done**, `SectorFourier.joint_fourier`
+   (joint sector = character sum of twisted traces). 4D half: open — a three-sheet version of
+   `TorusTwist.xtwistZ_eq_twTrace` (one sheet there), and `gZ_const`-type `rfl`s identifying the cubic slice with the
+   general one (`TorusLeaf.gZ_const` is `rfl`).
+2. **(B) low temperature, general periods.** `Z_k = 2^{−4V} Σ_s y^{|c_k + d1 s|} = 2^{−4V} |ker d1| Σ_{ω closed,
+   flux(ω) = (k in time planes, 0 in spatial planes)} y^{|ω|}`. Needs `d1`, `d2`, closedness, the 6 coordinate fluxes
+   on `XSite` (today `Z2Torus` is cubic only). Cubic analogue: `TwistProduct.twistZ_eq`, `TwistKept`.
+3. **(C) a gas with characters.** Fourier over the spatial-plane constraint: `Z_e = c · Σ_m Σ_{ω closed}
+   y^{|ω|} χ((e, m)·flux(ω))`; each term is a hard-core gas of connected closed polymers with activities
+   `y^{|γ|} χ(·flux(γ))` (`|·| = y^{|γ|}`; flux is additive over the polymers; non-wrapping polymers have flux 0).
+   Cubic analogue: `ClosedGas` (`closedSum_eq_gas`), `ClosedGasReady` (`ready`, `log_closedSum`) — redo on `XSite`
+   with signed weights (their `Gas` takes any real/complex weights with `‖w‖` in `Ready`).
+4. **(D) the time covering, fibre two.** `n³ × 2M → n³ × M`: clusters that do not wrap in time go down with their term
+   and have two lifts, so `2 logSum(M) − logSum(2M)` is the time-wrapping clusters only, `≤ C n³ M e^{−aM}` by cover
+   number. Cubic analogue: `TorusCover`, `TorusPoly`, `TorusClusters`, `ClusterReach`, `DualStart` (fibre 16 there).
+   The characters: a cluster that does not wrap at all has character 1, so the gases for different `(e, m)` differ
+   only in wrapping clusters, `≤ C n³ M e^{−a min(n, M)}`.
+5. **(E) the constants.** Checked by hand: `2 log|ker d1(M)| − log|ker d1(2M)| = 3 log 2` (`|ker d1| = 2^{V+3}`),
+   the `1/8` of the sector average gives `−3 log 2`, the spatial constraint's `1/8` and `Σ_m e^{R_m} ≈ 8` cancel; the
+   Haar `2^{−4V}` cancels. So `δ_e(M) = [2 logSum(M) − logSum(2M)] + [2 log(Σ_m e^{R_m(M)}/8) − log(Σ_m e^{R_m(2M)}/8)]`,
+   both `≤ C n⁴ e^{−a n}` at `M = n`.
+
+## Size
+
+(A) 4D half ~ 150 lines; (B) ~ 300; (C)–(D) the eight DualStart modules on general periods with signed weights, the
+bulk; (E) ~ 150. Several sessions.
+
+## Order
+
+(A) 4D half → (B) → (C) → (D) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.

@@ -1,0 +1,4 @@
+'YangMills.SectorFourier.closedF_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorFourier.twTrace_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorFourier.joint_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

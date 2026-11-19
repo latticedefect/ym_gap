@@ -290,6 +290,7 @@ import YMGap.SectorBridge
 import YMGap.SectorSum
 import YMGap.SectorKernel
 import YMGap.SectorBrick
+import YMGap.SlabTwist
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

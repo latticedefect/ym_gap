@@ -45,3 +45,12 @@ family), `TimeDefectRoute` (`SliceRatio`, `FamilySliceGap`, `form`, `thermalPart
    centre twists of three sheets outside the smearing's support (read `YMGap/SlabPairs.lean`, `Brick`, `testB`).
 2. Inputs per sector at `SO(3) × ℤ/2`: the sector spectra of `heat`; the `ℤ/2` sectors `e ≠ 0` (dual sum with
    characters).
+
+## Slab invariance done (2026-11-19, `SlabTwist`; Tom: "Yes, prove it")
+
+`testB_twist`, `extend_twist`, `brickOf`, `value_brickOf`, `pulse_brickOf_twist`, `spatial_margin`, `seen_box`,
+`slabPairs_twist` (their `slabPairs` with the brick written out; the obtained brick must stay opaque, or the pair
+step unfolds `comb` and times out), door `jointExistenceWithGap_of_twistSpectra` (`FamilyTwistSpectraGap`, with the
+central element and the three directions chosen per group). Left on this thread: the sector spectra (the ratio and
+excited part in every joint sector of `heat`), at `SO(3) × ℤ/2` the `ℤ/2` sectors `e ≠ 0`. Bisection copies:
+`scratch_slabtwist/` (untracked, contain `sorry`).

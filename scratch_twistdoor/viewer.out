@@ -1,12 +1,12 @@
-wrote dag/viewer/index.html (3648 KB)
-statement graph: 7343 theorems in 300 modules, 336 statements (101 closed, 235 predicates), 15164 direct edges, 98 doors, 1 sorry, 139 on the root's path, 1715 on a route, 1532 end results, 49 equivalences; absent from the reading: none; read on 2026-11-19
+wrote dag/viewer/index.html (3684 KB)
+statement graph: 7409 theorems in 303 modules, 340 statements (102 closed, 238 predicates), 15340 direct edges, 99 doors, 1 sorry, 139 on the root's path, 1728 on a route, 1538 end results, 49 equivalences; absent from the reading: none; read on 2026-11-19
 wrote dag/viewer/area.html (108 KB)
 map: 10 statements, 14 arrows (10 from theorems); Q8 runs: 5 two-dimensional rows, four-dimensional limit read; two-dimensional family read; reading of 2026-11-19
-wrote dag/viewer/attack.html (751 KB)
-code spans of PLAN.md lines 17–256: 797 resolved to the reading (677 distinct), 0 in modules not in the reading (0 distinct), 1145 resolved to nothing (847 distinct), 216 theirs or rh-lean's (not looked up), 277 module names
+wrote dag/viewer/attack.html (756 KB)
+code spans of PLAN.md lines 17–256: 799 resolved to the reading (679 distinct), 0 in modules not in the reading (0 distinct), 1150 resolved to nothing (851 distinct), 216 theirs or rh-lean's (not looked up), 277 module names
 most frequent unresolved: 2 ×11, 1 ×10, 1 + i + j ×10, i ×10, 0 ×9, n ×9, ℤ⁴ ×9, ℤ₂ ×9, q ×9, ρ ×8
 not in the reading: 
-doors: 98, 98 distinct sets, 5 groups; routes diagram: 92 statements, 214 edges, 9 columns; connections: 35 rows, 25 solid; inputs marked: ['A5', 'B4', 'C4']; rate at: ['P5', 'P6']
+doors: 99, 99 distinct sets, 5 groups; routes diagram: 93 statements, 215 edges, 9 columns; connections: 35 rows, 25 solid; inputs marked: ['A5', 'B4', 'C4']; rate at: ['P5', 'P6']
   conn 0 ['forms'] 0/0 dashed []
   conn 1 ['trace', 'swap'] 2/2 solid ['tanh']
   conn 2 ['kerr', 'trace'] 11/11 solid []

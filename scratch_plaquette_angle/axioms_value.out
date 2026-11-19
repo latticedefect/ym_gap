@@ -1,0 +1,3 @@
+'YangMills.SphereValue.chain_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SphereValue.value_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SphereValue.integral_prodTr_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

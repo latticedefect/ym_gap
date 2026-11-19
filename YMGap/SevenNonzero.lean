@@ -7,7 +7,7 @@ import YMGap.SevenTerm
 
 ## Where this comes from
 
-Tom, 2026-11-18: "Finish the coefficient".
+Tom, 2026-11-18: "Finish the coefficient"; then "now do SU(2)".
 
 `YMGap/SevenTerm.lean`: through the potential `D` the coarse plaquette of `1 + i + j` moves first at order seven, with
 coefficient `termA`, a sum over the closed sets of seven plaquettes, which are the nineteen Fano spheres
@@ -35,27 +35,43 @@ One sphere, carried to any finite set of links by a map injective on its links.
   `d^{2−8}` (`SphereCerts`, `SphereOrient`; twenty links, eight words, `V − E + F = 2`), and the centre kills every
   other (`SphereValue.integral_prodTr_eq_zero`, `ω² ≠ 1`).
 
+Groups whose traces are real: `SU(2)`.
+
+* `star_trace_fin_two`, **`star_trace_su2`**: a `2 × 2` unitary of determinant one has `A* = adj A`, so its trace is
+  real.
+* `trW_revW_self`, **`prodTr_orientW_self`**: with real traces every orientation of a system has the same product of
+  traces; `prod_trW_div`.
+* **`found_integral`**: the found orientation of each sphere integrates to `(1/d)⁶` for any group with
+  `ScalarCommutant`, no centre.
+* **`sphere_integral_self`**: with real traces, `ret = tr/d` and the sphere integrates to `(1/d)⁸ (1/d)⁶`: all `2⁸`
+  orientations count, each `(1/d)⁶`, where with `ω² ≠ 1` only two do.
+
 The coefficient in a finite region.
 
 * `toRegion`, `restrictWord_eq_mapWord`, `toRegion_injOn`, `linkSet_sys_subset`: the region's words are the
   surface's words under one map, injective on the region.
 * `integral_ret_eq_zero`: the centre makes the Haar mean of `ret` zero (`LetterCoupling.letter_zero_eq_zero`).
-* `surfaceValue G = 2 (1/(2d))⁸ (1/d)⁶ > 0`.
-* **`term_closed`**: with `v_p = price = 1 − ret` and `φ = ret`, the price expands over the subsets; the proper
-  subsets have fewer than seven plaquettes and give nothing (`integral_prod_mul_sub`); the whole set gives
-  `(−1)⁷ · surfaceValue`.
-* **`coefficient_eq`**: `termA = −#(closed sets of seven) · surfaceValue`; **`coefficient_ne_zero`**: it is not zero
-  when the region holds one.
+* `surfaceValue G = 2 (1/(2d))⁸ (1/d)⁶ > 0`; `selfValue G = (1/d)⁸ (1/d)⁶ > 0`, `(1/2)¹⁴` for `SU(2)`.
+  `SphereValueIs G L k c`: every sphere of the plane `k`, carried into the region, has the value `c`;
+  `sphereValueIs_center` (`c = surfaceValue`), `sphereValueIs_self` (`c = selfValue`).
+* **`term_closed_of`**: with `v_p = price = 1 − ret` and `φ = ret` of mean zero, the price expands over the subsets;
+  the proper subsets have fewer than seven plaquettes and give nothing (`integral_prod_mul_sub`); the whole set
+  gives `(−1)⁷ · c`. `term_closed`: with the centre.
+* **`coefficient_eq_of`**: `termA = −#(closed sets of seven) · c`; `coefficient_eq` (with the centre),
+  **`coefficient_ne_zero_of`**, `coefficient_ne_zero`: it is not zero when the region holds one.
 * `exists_central_su_sq`: `SU(N)`, `N ≥ 3`, holds `e^{2πi/N} · 1`, whose square is not one.
   **`coefficient_ne_zero_su`**: for `SU(N)`, `N ≥ 3`, no hypothesis left but the surface in the region.
-* **`coarse_loop_seven_su`**: joined to `SevenTerm.coarse_seven_term`: the tilted mean of `ret` on the coarse loop
-  is `(s/2)⁷ · #(closed sets) · 2 (1/(2N))⁸ (1/N)⁶ + O(s⁸)`. It is positive at order seven for `s > 0`: the coarse
-  plaquette of `1 + i + j` sees the Fano surfaces, one term each, and nothing at a lower order.
+* **`coarse_loop_seven_of`**: joined to `SevenTerm.coarse_seven_term`: the tilted mean of `ret` on the coarse loop
+  is `(s/2)⁷ · #(closed sets) · c + O(s⁸)`; **`coarse_loop_seven_su`**: `c = 2 (1/(2N))⁸ (1/N)⁶`. It is positive at
+  order seven for `s > 0`: the coarse plaquette of `1 + i + j` sees the Fano surfaces, one term each, and nothing at
+  a lower order.
+* `SU(2)`: `integral_ret_su2` (the centre `−1`), `sphereValueIs_su2`; **`coefficient_eq_su2`**:
+  `termA = −(1/2)¹⁴ · #(closed sets)`; **`coefficient_ne_zero_su2`**; **`coarse_loop_seven_su2`**: the tilted mean
+  is `(s/2)⁷ · #(closed sets) · (1/2)¹⁴ + O(s⁸)`.
 
 ## What is not here
 
-* `SU(2)`: its centre is `±1`, `ω² = 1`, and the orientations with a link of net `±2` are not killed; the count
-  there is not done.
+* `U(N)` and other groups (the centre of `U(N)` is the whole circle, so `ω² ≠ 1` is available; not stated).
 * The constant of `O(s⁸)` grows with the number of plaquettes of the region (`SevenTerm`); the Haar kinetic law only
   (zero temporal coupling); one half-step.
 * Nothing on the weak-coupling levels below their reference coupling, nor on `WordLossContraction`.
@@ -331,6 +347,107 @@ theorem sphere_integral [Fintype ι] (hirr : ScalarCommutant G) {z : G.El} {ω :
 
 end sphere
 
+/-! ### Groups whose traces are real: `SU(2)` -/
+
+/-- **A `2 × 2` matrix of determinant one with `A* A = 1` has a real trace**: `A* = adj A`, whose trace is `tr A`. -/
+lemma star_trace_fin_two {A : Matrix (Fin 2) (Fin 2) ℂ} (hdet : A.det = 1) (hA : star A * A = 1) :
+    star A.trace = A.trace := by
+  have hinv : star A = A.adjugate := by
+    calc star A = star A * (A * A.adjugate) := by rw [Matrix.mul_adjugate, hdet, one_smul, Matrix.mul_one]
+      _ = (star A * A) * A.adjugate := by rw [Matrix.mul_assoc]
+      _ = A.adjugate := by rw [hA, Matrix.one_mul]
+  rw [← Matrix.trace_conjTranspose, ← Matrix.star_eq_conjTranspose, hinv, Matrix.adjugate_fin_two,
+    Matrix.trace_fin_two, Matrix.trace_fin_two]
+  simp
+  ring
+
+/-- **The traces of `SU(2)` are real.** -/
+lemma star_trace_su2 (g : (SpecialUnitary.suGauge 1).El) :
+    star ((SpecialUnitary.suGauge 1).mat g).trace = ((SpecialUnitary.suGauge 1).mat g).trace :=
+  star_trace_fin_two (A := (SpecialUnitary.suGauge 1).mat g) ((SpecialUnitary.mem_suSubgroup 1 g.1).mp g.2)
+    ((SpecialUnitary.suGauge 1).mat_star_mul g)
+
+omit [DecidableEq ι] in
+/-- With real traces, the reversed word has the same trace. -/
+lemma trW_revW_self (hself : ∀ g : G.El, star (G.mat g).trace = (G.mat g).trace) (X : ι → G.El) (w : Word ι) :
+    trW G (revW w) X = trW G w X := by
+  rw [trW_revW]
+  unfold trW
+  exact hself _
+
+omit [DecidableEq ι] in
+/-- **With real traces, every orientation has the same product of traces.** -/
+lemma prodTr_orientW_self (hself : ∀ g : G.El, star (G.mat g).trace = (G.mat g).trace) (X : ι → G.El) :
+    ∀ (σ : List Bool) (W : List (Word ι)), σ.length = W.length → prodTr G (orientW σ W) X = prodTr G W X
+  | [], [], _ => rfl
+  | [], _ :: _, h => by simp at h
+  | _ :: _, [], h => by simp at h
+  | b :: σ, w :: W, h => by
+    have ih := prodTr_orientW_self hself X σ W (by simpa using h)
+    simp only [orientW, prodTr] at ih ⊢
+    rw [List.zipWith_cons_cons, List.map_cons, List.prod_cons, ih, List.map_cons, List.prod_cons]
+    cases b
+    · simp only [Bool.false_eq_true, if_false]
+      rw [trW_revW_self G hself]
+    · simp only [if_true]
+
+omit [DecidableEq ι] in
+lemma prod_trW_div (X : ι → G.El) : ∀ W : List (Word ι),
+    (W.map fun w => trW G w X / (G.repDim : ℂ)).prod = (1 / (G.repDim : ℂ)) ^ W.length * prodTr G W X
+  | [] => by simp [prodTr]
+  | w :: W => by
+    rw [List.map_cons, List.prod_cons, prod_trW_div X W]
+    simp only [prodTr, List.map_cons, List.prod_cons, List.length_cons]
+    ring
+
+/-- **The found orientation of a Fano sphere**, carried to a finite set of links, integrates to `(1/d)⁶`, for any
+group with `ScalarCommutant` (the run of `SphereCerts`; no centre). -/
+theorem found_integral [Fintype ι] (hirr : ScalarCommutant G) (k : Fin 6) (Lst : List SpatialClosedSet.Face)
+    (hL : Lst ∈ ClosedSeven.closedSeven k) (m : SpatialClosedSet.Link → ι)
+    (hinj : Set.InjOn m (linkSet (sys k Lst))) :
+    ∫ X, prodTr G ((orientW (orientOf (sys k Lst)) (sys k Lst)).map (mapWord m)) X ∂(law G ι)
+      = (1 / (G.repDim : ℂ)) ^ 6 := by
+  obtain ⟨-, hcert⟩ := SphereCerts.sphere_certs k Lst hL
+  show ∫ X, prodTr G ((oriented k Lst).map (mapWord m)) X ∂(law G ι) = _
+  unfold SphereCerts.cert at hcert
+  revert hcert
+  cases autoRun (oriented k Lst) (allLinksOf (oriented k Lst)) with
+  | none => intro h; exact h.elim
+  | some p =>
+    intro h
+    obtain ⟨hch, hT, hl⟩ := h
+    rw [all_empty hT] at hch
+    rw [value_map G hirr m (oriented k Lst) p.1 p.2.length
+      (hinj.mono (linkSet_orientW (orientOf (sys k Lst)) (sys k Lst))) hch, hl, pow_add]
+    have hd : (G.repDim : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr G.dimPos.ne'
+    rw [show (1 / (G.repDim : ℂ)) ^ p.2.length * (1 / (G.repDim : ℂ)) ^ 6 * (G.repDim : ℂ) ^ p.2.length
+        = ((1 / (G.repDim : ℂ)) * G.repDim) ^ p.2.length * (1 / (G.repDim : ℂ)) ^ 6 by ring,
+      one_div, inv_mul_cancel₀ hd, one_pow, one_mul]
+
+/-- **One Fano sphere for a group whose traces are real** (`SU(2)`): every orientation has the same trace, so the
+eight real parts are `tr/d`, and the sphere integrates to `(1/d)⁸ (1/d)⁶`, with no centre. -/
+theorem sphere_integral_self [Fintype ι] (hirr : ScalarCommutant G)
+    (hself : ∀ g : G.El, star (G.mat g).trace = (G.mat g).trace)
+    (k : Fin 6) (Lst : List SpatialClosedSet.Face) (hL : Lst ∈ ClosedSeven.closedSeven k)
+    (m : SpatialClosedSet.Link → ι) (hinj : Set.InjOn m (linkSet (sys k Lst))) :
+    ∫ X, (((sys k Lst).map (mapWord m)).map fun w => ((ret G (hol G w X) : ℝ) : ℂ)).prod ∂(law G ι)
+      = (1 / (G.repDim : ℂ)) ^ 8 * (1 / (G.repDim : ℂ)) ^ 6 := by
+  obtain ⟨hlen, hσlen, -, -⟩ := sphere_orients k Lst hL
+  have hd : (G.repDim : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr G.dimPos.ne'
+  have hpt : ∀ X : ι → G.El, (((sys k Lst).map (mapWord m)).map fun w => ((ret G (hol G w X) : ℝ) : ℂ)).prod
+      = (1 / (G.repDim : ℂ)) ^ 8
+        * prodTr G ((orientW (orientOf (sys k Lst)) (sys k Lst)).map (mapWord m)) X := by
+    intro X
+    have e1 : ∀ w : Word ι, ((ret G (hol G w X) : ℝ) : ℂ) = trW G w X / (G.repDim : ℂ) := fun w => by
+      rw [ret_hol_eq, trW_revW_self G hself]
+      field_simp
+      ring
+    simp_rw [e1]
+    rw [prod_trW_div, List.length_map, hlen, ← orientW_map m,
+      prodTr_orientW_self G hself X _ _ (by rw [List.length_map, hlen, hσlen])]
+  simp_rw [hpt]
+  rw [integral_const_mul, found_integral G hirr k Lst hL m hinj]
+
 /-! ### The coarse loop in a finite region: the coefficient -/
 
 section region
@@ -369,11 +486,13 @@ lemma linkSet_sys_subset (k : Fin 6) (Lst : List Face) (hLF : ∀ f ∈ Lst, f �
   · exact Finset.mem_coe.mpr (hF f (hLF f hf) p hp)
   · exact Finset.mem_coe.mpr (hk p hp)
 
-/-- **The Haar mean of `ret` is zero** when the image holds a scalar `ω · 1` with `ω² ≠ 1` (`letter 0 = 0`). -/
-lemma integral_ret_eq_zero (G : Gauge) {z : G.El} {ω : ℂ} (hz : G.mat z = ω • (1 : G.Mat)) (hω2 : ω ^ 2 ≠ 1) :
+/-- **The Haar mean of `ret` is zero** when the image holds a scalar `ω · 1` with `ω ≠ 1` (`letter 0 = 0`). -/
+lemma integral_ret_eq_zero (G : Gauge) {z : G.El} {ω : ℂ} (hz : G.mat z = ω • (1 : G.Mat)) (hω1 : ω ≠ 1) :
     ∫ g, ret G g ∂G.probHaar = 0 := by
   rw [← letter_zero]
-  exact LetterCoupling.letter_zero_eq_zero G hz fun h => hω2 (by rw [h, one_pow])
+  exact LetterCoupling.letter_zero_eq_zero G hz hω1
+
+lemma ne_one_of_sq_ne_one {ω : ℂ} (hω2 : ω ^ 2 ≠ 1) : ω ≠ 1 := fun h => hω2 (by rw [h, one_pow])
 
 /-- The value of one Fano surface's term: `2 (1/(2d))⁸ (1/d)⁶`. -/
 def surfaceValue (G : Gauge) : ℝ := 2 * (1 / (2 * (G.repDim : ℝ))) ^ 8 * (1 / (G.repDim : ℝ)) ^ 6
@@ -383,18 +502,52 @@ lemma surfaceValue_pos (G : Gauge) : 0 < surfaceValue G := by
   have hd : (0 : ℝ) < G.repDim := Nat.cast_pos.mpr G.dimPos
   positivity
 
+/-- The value of one Fano surface's term for a group whose traces are real: `(1/d)⁸ (1/d)⁶`. -/
+def selfValue (G : Gauge) : ℝ := (1 / (G.repDim : ℝ)) ^ 8 * (1 / (G.repDim : ℝ)) ^ 6
+
+lemma selfValue_pos (G : Gauge) : 0 < selfValue G := by
+  unfold selfValue
+  have hd : (0 : ℝ) < G.repDim := Nat.cast_pos.mpr G.dimPos
+  positivity
+
+lemma selfValue_su2 : selfValue (SpecialUnitary.suGauge 1) = (1 / 2) ^ 14 := by
+  unfold selfValue
+  norm_num [Gauge.repDim, SpecialUnitary.suGauge]
+
+/-- Every Fano sphere of the plane `k`, carried into the region by a map injective on its links, has the value `c`. -/
+def SphereValueIs (k : Fin 6) (c : ℝ) : Prop :=
+  ∀ Lst ∈ ClosedSeven.closedSeven k, ∀ m : Link → {u : Link // u ∈ L}, Set.InjOn m (linkSet (sys k Lst)) →
+    ∫ X, (((sys k Lst).map (mapWord m)).map fun w => ((ret G (hol G w X) : ℝ) : ℂ)).prod
+      ∂(law G {u : Link // u ∈ L}) = (c : ℂ)
+
+/-- With a central `ω`, `|ω| = 1`, `ω² ≠ 1` (`SU(N)`, `N ≥ 3`): the value is `2 (1/(2d))⁸ (1/d)⁶`. -/
+lemma sphereValueIs_center (hirr : ScalarCommutant G) {z : G.El} {ω : ℂ} (hz : G.mat z = ω • (1 : G.Mat))
+    (hω : ‖ω‖ = 1) (hω2 : ω ^ 2 ≠ 1) (k : Fin 6) : SphereValueIs G L k (surfaceValue G) := by
+  intro Lst hLst m hinj
+  rw [sphere_integral G hirr hz hω hω2 k Lst hLst m hinj]
+  unfold surfaceValue
+  push_cast
+  ring
+
+/-- With real traces (`SU(2)`): the value is `(1/d)⁸ (1/d)⁶`. -/
+lemma sphereValueIs_self (hirr : ScalarCommutant G) (hself : ∀ g : G.El, star (G.mat g).trace = (G.mat g).trace)
+    (k : Fin 6) : SphereValueIs G L k (selfValue G) := by
+  intro Lst hLst m hinj
+  rw [sphere_integral_self G hirr hself k Lst hLst m hinj]
+  unfold selfValue
+  push_cast
+  ring
+
 /-- **The term of one closed set of seven.** With the Wilson potential `v_p = price` on every plaquette, the loop
-observable `φ = ret`, and a scalar `ω` with `|ω| = 1`, `ω² ≠ 1` in the image: every closed set of seven plaquettes of
-the region contributes `−2 (1/(2d))⁸ (1/d)⁶` to `termA`. -/
-theorem term_closed (hirr : ScalarCommutant G) {z : G.El} {ω : ℂ} (hz : G.mat z = ω • (1 : G.Mat))
-    (hω : ‖ω‖ = 1) (hω2 : ω ^ 2 ≠ 1)
-    (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) (S : Finset {f : Face // f ∈ F}) (hS7 : S.card = 7)
+observable `φ = ret` of mean zero, and every Fano sphere of value `c`: every closed set of seven plaquettes of the
+region contributes `−c` to `termA`. -/
+theorem term_closed_of (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) (c : ℝ) (hsph : SphereValueIs G L k c)
+    (hret : ∫ g, ret G g ∂G.probHaar = 0) (S : Finset {f : Face // f ∈ F}) (hS7 : S.card = 7)
     (hcl : ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S) :
     ∫ Y, (∏ p ∈ S, G.price (hol G (regionWord L F hF p) Y))
         * (ret G (hol G (restrictWord L (coarseLoop k) hk) Y) - ∫ y, ret G y ∂G.probHaar)
-        ∂(law G {u : Link // u ∈ L}) = -surfaceValue G := by
+        ∂(law G {u : Link // u ∈ L}) = -c := by
   classical
-  have hret := integral_ret_eq_zero G hz hω2
   -- the surface in `ℤ⁴`
   have hZ := closedOn_region L F hF hk S hcl
   obtain ⟨Lst, hLst, hLeq⟩ := ClosedSeven.closed_seven_eq k _ hZ (by rw [Finset.card_map, hS7])
@@ -448,9 +601,9 @@ theorem term_closed (hirr : ScalarCommutant G) {z : G.El} {ω : ℂ} (hz : G.mat
         rw [Finset.prod_map]; rfl, ← hLeq, List.prod_toFinset _ hnd, restrictWord_eq_mapWord L h₀]
       simp [sys, List.map_append, List.prod_append, List.map_map, hm, Function.comp_def]
     simp_rw [hlist]
-    have hc := sphere_integral G hirr hz hω hω2 k Lst hLst m hinj
+    have hc := hsph Lst hLst m hinj
     have hc2 : ∫ Y, (((sys k Lst).map (mapWord m)).map fun w => ret G (hol G w Y)).prod
-        ∂(law G {u : Link // u ∈ L}) = surfaceValue G := by
+        ∂(law G {u : Link // u ∈ L}) = c := by
       apply Complex.ofReal_injective
       rw [← integral_complex_ofReal]
       have e : ∀ Y : {u : Link // u ∈ L} → G.El,
@@ -459,9 +612,6 @@ theorem term_closed (hirr : ScalarCommutant G) {z : G.El} {ω : ℂ} (hz : G.mat
         exact (map_list_prod Complex.ofRealHom _).trans (by rw [List.map_map]; rfl)
       simp_rw [e]
       rw [hc]
-      unfold surfaceValue
-      push_cast
-      ring
     rw [hc2]
     ring
   · -- the proper subsets give nothing
@@ -480,43 +630,75 @@ theorem term_closed (hirr : ScalarCommutant G) {z : G.El} {ω : ℂ} (hz : G.mat
   · intro h
     exact absurd (Finset.mem_powerset.mpr (le_refl S)) h
 
+/-- **The term of one closed set of seven**, with a scalar `ω` with `|ω| = 1`, `ω² ≠ 1` in the image: `−2 (1/(2d))⁸
+(1/d)⁶`. -/
+theorem term_closed (hirr : ScalarCommutant G) {z : G.El} {ω : ℂ} (hz : G.mat z = ω • (1 : G.Mat))
+    (hω : ‖ω‖ = 1) (hω2 : ω ^ 2 ≠ 1)
+    (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) (S : Finset {f : Face // f ∈ F}) (hS7 : S.card = 7)
+    (hcl : ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S) :
+    ∫ Y, (∏ p ∈ S, G.price (hol G (regionWord L F hF p) Y))
+        * (ret G (hol G (restrictWord L (coarseLoop k) hk) Y) - ∫ y, ret G y ∂G.probHaar)
+        ∂(law G {u : Link // u ∈ L}) = -surfaceValue G :=
+  term_closed_of G L F hF k hk _ (sphereValueIs_center G L hirr hz hω hω2 k)
+    (integral_ret_eq_zero G hz (ne_one_of_sq_ne_one hω2)) S hS7 hcl
+
 open Classical in
 /-- **The coefficient of order seven.** With the Wilson potential on every plaquette of the region, the loop
-observable `ret`, and a scalar `ω` with `|ω| = 1`, `ω² ≠ 1` in the image (for `SU(N)`, `N ≥ 3`): `termA` is
-`−2 (1/(2d))⁸ (1/d)⁶` times the number of closed sets of seven plaquettes in the region. -/
+observable `ret` of mean zero, and every Fano sphere of value `c`: `termA` is `−c` times the number of closed sets of
+seven plaquettes in the region. -/
+theorem coefficient_eq_of (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) (c : ℝ) (hsph : SphereValueIs G L k c)
+    (hret : ∫ g, ret G g ∂G.probHaar = 0) :
+    termA G (fun _ => G.price) (regionWord L F hF) (ret G) (restrictWord L (coarseLoop k) hk) 7
+      = -(((Finset.univ : Finset {f : Face // f ∈ F}).powersetCard 7 |>.filter fun S =>
+          ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S).card : ℝ) * c := by
+  classical
+  rw [termA_eq_closed G (fun _ => G.price) (fun _ => G.continuous_price) (regionWord L F hF)
+    (regionWord_nodup L F hF) (continuous_ret G) _ (restrictWord_nodup L hk (coarseLoop_nodup k)) 7
+    (seven_le_card_region L F hF k hk)]
+  rw [Finset.sum_congr rfl fun S hS => term_closed_of G L F hF k hk c hsph hret S
+    (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hS).1).2 (Finset.mem_filter.mp hS).2]
+  rw [Finset.sum_const, nsmul_eq_mul]
+  ring
+
+open Classical in
+/-- **The coefficient of order seven**, with a scalar `ω` with `|ω| = 1`, `ω² ≠ 1` in the image (for `SU(N)`,
+`N ≥ 3`): `termA` is `−2 (1/(2d))⁸ (1/d)⁶` times the number of closed sets of seven plaquettes in the region. -/
 theorem coefficient_eq (hirr : ScalarCommutant G) {z : G.El} {ω : ℂ} (hz : G.mat z = ω • (1 : G.Mat))
     (hω : ‖ω‖ = 1) (hω2 : ω ^ 2 ≠ 1)
     (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) :
     termA G (fun _ => G.price) (regionWord L F hF) (ret G) (restrictWord L (coarseLoop k) hk) 7
       = -(((Finset.univ : Finset {f : Face // f ∈ F}).powersetCard 7 |>.filter fun S =>
-          ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S).card : ℝ) * surfaceValue G := by
-  classical
-  rw [termA_eq_closed G (fun _ => G.price) (fun _ => G.continuous_price) (regionWord L F hF)
-    (regionWord_nodup L F hF) (continuous_ret G) _ (restrictWord_nodup L hk (coarseLoop_nodup k)) 7
-    (seven_le_card_region L F hF k hk)]
-  rw [Finset.sum_congr rfl fun S hS => term_closed G L F hF hirr hz hω hω2 k hk S
-    (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hS).1).2 (Finset.mem_filter.mp hS).2]
-  rw [Finset.sum_const, nsmul_eq_mul]
-  ring
+          ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S).card : ℝ) * surfaceValue G :=
+  coefficient_eq_of G L F hF k hk _ (sphereValueIs_center G L hirr hz hω hω2 k)
+    (integral_ret_eq_zero G hz (ne_one_of_sq_ne_one hω2))
 
-/-- **The coefficient of order seven is not zero** as soon as the region holds a closed set of seven, a Fano
-surface. -/
-theorem coefficient_ne_zero (hirr : ScalarCommutant G) {z : G.El} {ω : ℂ} (hz : G.mat z = ω • (1 : G.Mat))
-    (hω : ‖ω‖ = 1) (hω2 : ω ^ 2 ≠ 1)
-    (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L)
+/-- **The coefficient of order seven is not zero** as soon as the region holds a closed set of seven, for every
+Fano sphere of a positive value `c`. -/
+theorem coefficient_ne_zero_of (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) (c : ℝ) (hc : 0 < c)
+    (hsph : SphereValueIs G L k c) (hret : ∫ g, ret G g ∂G.probHaar = 0)
     (hS : ∃ S : Finset {f : Face // f ∈ F}, S.card = 7 ∧
       ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S) :
     termA G (fun _ => G.price) (regionWord L F hF) (ret G) (restrictWord L (coarseLoop k) hk) 7 ≠ 0 := by
   classical
-  rw [coefficient_eq G L F hF hirr hz hω hω2 k hk]
+  rw [coefficient_eq_of G L F hF k hk c hsph hret]
   obtain ⟨S, hS7, hcl⟩ := hS
   have hpos : 0 < (((Finset.univ : Finset {f : Face // f ∈ F}).powersetCard 7 |>.filter fun S =>
       ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S).card : ℝ) := by
     exact_mod_cast Finset.card_pos.mpr ⟨S, Finset.mem_filter.mpr
       ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, hS7⟩, hcl⟩⟩
-  have := surfaceValue_pos G
   intro h
   nlinarith
+
+/-- **The coefficient of order seven is not zero** as soon as the region holds a closed set of seven, a Fano
+surface, with a scalar `ω` with `|ω| = 1`, `ω² ≠ 1` in the image. -/
+theorem coefficient_ne_zero (hirr : ScalarCommutant G) {z : G.El} {ω : ℂ} (hz : G.mat z = ω • (1 : G.Mat))
+    (hω : ‖ω‖ = 1) (hω2 : ω ^ 2 ≠ 1)
+    (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L)
+    (hS : ∃ S : Finset {f : Face // f ∈ F}, S.card = 7 ∧
+      ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S) :
+    termA G (fun _ => G.price) (regionWord L F hF) (ret G) (restrictWord L (coarseLoop k) hk) 7 ≠ 0 :=
+  coefficient_ne_zero_of G L F hF k hk _ (surfaceValue_pos G) (sphereValueIs_center G L hirr hz hω hω2 k)
+    (integral_ret_eq_zero G hz (ne_one_of_sq_ne_one hω2)) hS
 
 /-- `SU(n + 1)`, `n ≥ 2`, holds `e^{2πi/(n+1)} · 1`, of modulus one, whose square is not one. -/
 lemma exists_central_su_sq (n : ℕ) (hn : 2 ≤ n) :
@@ -546,10 +728,33 @@ theorem coefficient_ne_zero_su (n : ℕ) (hn : 2 ≤ n) (k : Fin 6) (hk : ∀ r 
   exact coefficient_ne_zero (SpecialUnitary.suGauge n) L F hF (SpecialUnitary.scalarCommutant_suGauge n) hz hω hω2 k hk hS
 
 open Classical in
-/-- **The coarse loop of `1 + i + j` first moves at order seven, by the Fano surfaces.** For `SU(N)`, `N ≥ 3`, on a
-finite region of `ℤ⁴` holding the coarse loop, with the Wilson action `s Σ_p price_p` on the plaquettes `F` and
-`|s| ≤ 1`: the tilted mean of `ret` on the coarse loop is `(s/2)⁷ · #(closed sets of seven) · 2 (1/(2N))⁸ (1/N)⁶` up
-to `K |s|⁸` (`SevenTerm.coarse_seven_term` with `M = 2`, `Mφ = 1`). -/
+/-- **The coarse loop of `1 + i + j` first moves at order seven, by the Fano surfaces**, for any group, given the
+value `c` of every sphere and the mean zero of `ret`: on a finite region of `ℤ⁴` holding the coarse loop, with the
+Wilson action `s Σ_p price_p` on the plaquettes `F` and `|s| ≤ 1`, the tilted mean of `ret` on the coarse loop is
+`(s/2)⁷ · #(closed sets of seven) · c` up to `K |s|⁸` (`SevenTerm.coarse_seven_term` with `M = 2`, `Mφ = 1`). -/
+theorem coarse_loop_seven_of (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) (c : ℝ) (hsph : SphereValueIs G L k c)
+    (hret : ∫ g, ret G g ∂G.probHaar = 0) {s : ℝ} (hs : |s| ≤ 1) (X : {u : Link // u ∈ L} → G.El) :
+    |SpatialFirstOrder.tilt G 0 s (fun Y => ∑ p, G.price (hol G (regionWord L F hF p) Y))
+        (fun Y => ret G (hol G (restrictWord L (coarseLoop k) hk) Y)) X
+        - (s / 2) ^ 7 * (((Finset.univ : Finset {f : Face // f ∈ F}).powersetCard 7 |>.filter fun S =>
+          ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S).card : ℝ) * c|
+      ≤ 2 * 1 * ((1 + (2 / 2 * Real.exp (2 / 2) + 2 ^ 2 / 4)) ^ F.card
+          + (1 + 2) ^ F.card * (F.card * 2 / 2 * Real.exp (F.card * 2 / 2)))
+        * Real.exp (F.card * 2 / 2) * |s| ^ 8 := by
+  have hprice : ∀ y : G.El, |G.price y| ≤ 2 := fun y => by
+    have h := ret_mem G y
+    simp only [ret] at h
+    exact abs_le.mpr ⟨by linarith [h.2], by linarith [h.1]⟩
+  have h := coarse_seven_term G L F hF k hk (fun _ => G.price) (fun _ => G.continuous_price)
+    (M := 2) (by norm_num) (fun _ y => hprice y) (continuous_ret _) (Mφ := 1)
+    (fun y => abs_le.mpr (ret_mem _ y)) hs (by linarith [hs]) X
+  rw [coefficient_eq_of G L F hF k hk c hsph hret, hret, sub_zero] at h
+  convert h using 3
+  ring
+
+open Classical in
+/-- **For `SU(N)`, `N ≥ 3`**: the tilted mean of `ret` on the coarse loop is
+`(s/2)⁷ · #(closed sets of seven) · 2 (1/(2N))⁸ (1/N)⁶` up to `K |s|⁸`. -/
 theorem coarse_loop_seven_su (n : ℕ) (hn : 2 ≤ n) (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) {s : ℝ}
     (hs : |s| ≤ 1) (X : {u : Link // u ∈ L} → (SpecialUnitary.suGauge n).El) :
     |SpatialFirstOrder.tilt (SpecialUnitary.suGauge n) 0 s
@@ -563,18 +768,57 @@ theorem coarse_loop_seven_su (n : ℕ) (hn : 2 ≤ n) (k : Fin 6) (hk : ∀ r �
           + (1 + 2) ^ F.card * (F.card * 2 / 2 * Real.exp (F.card * 2 / 2)))
         * Real.exp (F.card * 2 / 2) * |s| ^ 8 := by
   obtain ⟨z, ω, hz, hω, hω2⟩ := exists_central_su_sq n hn
-  have hprice : ∀ y : (SpecialUnitary.suGauge n).El, |(SpecialUnitary.suGauge n).price y| ≤ 2 := fun y => by
-    have h := ret_mem (SpecialUnitary.suGauge n) y
-    simp only [ret] at h
-    exact abs_le.mpr ⟨by linarith [h.2], by linarith [h.1]⟩
-  have h := coarse_seven_term (SpecialUnitary.suGauge n) L F hF k hk
-    (fun _ => (SpecialUnitary.suGauge n).price) (fun _ => (SpecialUnitary.suGauge n).continuous_price)
-    (M := 2) (by norm_num) (fun _ y => hprice y) (continuous_ret _) (Mφ := 1)
-    (fun y => abs_le.mpr (ret_mem _ y)) hs (by linarith [hs]) X
-  rw [coefficient_eq (SpecialUnitary.suGauge n) L F hF (SpecialUnitary.scalarCommutant_suGauge n) hz hω hω2 k hk,
-    integral_ret_eq_zero _ hz hω2, sub_zero] at h
-  convert h using 3
-  ring
+  exact coarse_loop_seven_of (SpecialUnitary.suGauge n) L F hF k hk _
+    (sphereValueIs_center _ L (SpecialUnitary.scalarCommutant_suGauge n) hz hω hω2 k)
+    (integral_ret_eq_zero _ hz (ne_one_of_sq_ne_one hω2)) hs X
+
+/-! ### `SU(2)` -/
+
+/-- The mean of `ret` under `SU(2)` is zero (its centre holds `−1`). -/
+lemma integral_ret_su2 : ∫ g, ret (SpecialUnitary.suGauge 1) g ∂(SpecialUnitary.suGauge 1).probHaar = 0 := by
+  obtain ⟨z, ω, hz, hω1⟩ := LetterCoupling.exists_central_su 1 le_rfl
+  exact integral_ret_eq_zero _ hz hω1
+
+/-- Every Fano sphere under `SU(2)` has the value `(1/2)¹⁴`. -/
+lemma sphereValueIs_su2 (k : Fin 6) : SphereValueIs (SpecialUnitary.suGauge 1) L k ((1 / 2) ^ 14) := by
+  rw [← selfValue_su2]
+  exact sphereValueIs_self _ L (SpecialUnitary.scalarCommutant_suGauge 1) star_trace_su2 k
+
+open Classical in
+/-- **The coefficient of order seven for `SU(2)`**: `termA = −(1/2)¹⁴ · #(closed sets of seven)`. The traces of
+`SU(2)` are real, so all `2⁸` orientations of a sphere count, each `2^{−6}`, where for `SU(N)`, `N ≥ 3`, only two
+do. -/
+theorem coefficient_eq_su2 (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) :
+    termA (SpecialUnitary.suGauge 1) (fun _ => (SpecialUnitary.suGauge 1).price) (regionWord L F hF)
+      (ret (SpecialUnitary.suGauge 1)) (restrictWord L (coarseLoop k) hk) 7
+      = -(((Finset.univ : Finset {f : Face // f ∈ F}).powersetCard 7 |>.filter fun S =>
+          ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S).card : ℝ) * (1 / 2) ^ 14 :=
+  coefficient_eq_of _ L F hF k hk _ (sphereValueIs_su2 L k) integral_ret_su2
+
+/-- **For `SU(2)`, the coefficient of order seven is not zero** in any region holding a closed set of seven
+plaquettes on the coarse loop, a Fano surface. -/
+theorem coefficient_ne_zero_su2 (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L)
+    (hS : ∃ S : Finset {f : Face // f ∈ F}, S.card = 7 ∧
+      ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S) :
+    termA (SpecialUnitary.suGauge 1) (fun _ => (SpecialUnitary.suGauge 1).price) (regionWord L F hF)
+      (ret (SpecialUnitary.suGauge 1)) (restrictWord L (coarseLoop k) hk) 7 ≠ 0 :=
+  coefficient_ne_zero_of _ L F hF k hk _ (by positivity) (sphereValueIs_su2 L k) integral_ret_su2 hS
+
+open Classical in
+/-- **For `SU(2)`**: the tilted mean of `ret` on the coarse loop is `(s/2)⁷ · #(closed sets of seven) · (1/2)¹⁴` up
+to `K |s|⁸`. -/
+theorem coarse_loop_seven_su2 (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) {s : ℝ} (hs : |s| ≤ 1)
+    (X : {u : Link // u ∈ L} → (SpecialUnitary.suGauge 1).El) :
+    |SpatialFirstOrder.tilt (SpecialUnitary.suGauge 1) 0 s
+        (fun Y => ∑ p, (SpecialUnitary.suGauge 1).price (hol (SpecialUnitary.suGauge 1) (regionWord L F hF p) Y))
+        (fun Y => ret (SpecialUnitary.suGauge 1)
+          (hol (SpecialUnitary.suGauge 1) (restrictWord L (coarseLoop k) hk) Y)) X
+        - (s / 2) ^ 7 * (((Finset.univ : Finset {f : Face // f ∈ F}).powersetCard 7 |>.filter fun S =>
+          ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S).card : ℝ) * (1 / 2) ^ 14|
+      ≤ 2 * 1 * ((1 + (2 / 2 * Real.exp (2 / 2) + 2 ^ 2 / 4)) ^ F.card
+          + (1 + 2) ^ F.card * (F.card * 2 / 2 * Real.exp (F.card * 2 / 2)))
+        * Real.exp (F.card * 2 / 2) * |s| ^ 8 :=
+  coarse_loop_seven_of _ L F hF k hk _ (sphereValueIs_su2 L k) integral_ret_su2 hs X
 
 end region
 

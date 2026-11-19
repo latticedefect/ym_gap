@@ -1,0 +1,10 @@
+'YangMills.SectorBridge.gap_form_ge_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorBridge.SectorRep.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorBridge.excited_toSectorRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorBridge.latticeGapAbove_of_sectorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorBridge.jointExistenceWithGapAt_of_sectorGapAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SectorBridge.jointExistenceWithGap_of_sectorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorBridge.sectorGapAt_of_startAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

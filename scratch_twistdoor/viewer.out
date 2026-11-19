@@ -1,0 +1,62 @@
+wrote dag/viewer/index.html (3619 KB)
+statement graph: 7305 theorems in 297 modules, 330 statements (99 closed, 231 predicates), 14999 direct edges, 96 doors, 1 sorry, 139 on the root's path, 1666 on a route, 1527 end results, 49 equivalences; absent from the reading: none; read on 2026-11-19
+wrote dag/viewer/area.html (108 KB)
+map: 10 statements, 14 arrows (10 from theorems); Q8 runs: 5 two-dimensional rows, four-dimensional limit read; two-dimensional family read; reading of 2026-11-19
+wrote dag/viewer/attack.html (743 KB)
+code spans of PLAN.md lines 17–256: 796 resolved to the reading (676 distinct), 0 in modules not in the reading (0 distinct), 1143 resolved to nothing (845 distinct), 216 theirs or rh-lean's (not looked up), 277 module names
+most frequent unresolved: 2 ×11, 1 ×10, 1 + i + j ×10, i ×10, 0 ×9, n ×9, ℤ⁴ ×9, ℤ₂ ×9, q ×9, ρ ×8
+not in the reading: 
+doors: 96, 96 distinct sets, 5 groups; routes diagram: 90 statements, 212 edges, 9 columns; connections: 35 rows, 25 solid; inputs marked: ['A5', 'B4', 'C4']; rate at: ['P5', 'P6']
+  conn 0 ['forms'] 0/0 dashed []
+  conn 1 ['trace', 'swap'] 2/2 solid ['tanh']
+  conn 2 ['kerr', 'trace'] 11/11 solid []
+  conn 3 [] 15/15 solid []
+  conn 4 [] 6/6 solid []
+  conn 5 ['classes'] 10/10 solid ['dag/viewer/lfun.html']
+  conn 6 ['flip'] 9/9 solid []
+  conn 7 ['trace', 'blocks'] 6/6 solid []
+  conn 8 ['kernel', 'triple'] 20/20 solid []
+  conn 9 [] 1/1 solid []
+  conn 10 [] 2/2 solid ['ladder', 'photonS', 'ladderS', 'rotEnergy']
+  conn 11 [] 4/4 solid ['oddTr', 'hyG']
+  conn 12 ['classes'] 6/6 solid ['Q4', 'normSq', 'mul', 'rotEnergy']
+  conn 13 ['classes'] 3/3 solid ['mul', 'oneClass', 'WeierstrassCurve.ofJ0', 'ofJ1728']
+  conn 14 ['classes'] 4/5 dashed ['F4', 'elts4', 'halfSteps', 'tr']
+  conn 15 ['classes'] 2/3 dashed ['heckeTr', 'points', 'pointsC', 'traceSum']
+  conn 16 ['classes'] 3/3 solid ['halfSteps', 'shell', 'mul']
+  conn 17 [] 0/0 dashed ['scratch_small_torus/RESULTS.md']
+  conn 18 ['triple'] 2/3 dashed []
+  conn 19 ['holonomy', 'trace'] 2/2 solid []
+  conn 20 ['classes', 'kernel'] 0/0 dashed []
+  conn 21 ['letters'] 0/0 dashed []
+  conn 22 ['letters'] 94/94 solid ['starBilN']
+  conn 23 ['holonomy', 'kernel'] 2/2 solid []
+  conn 24 ['kernel', 'letters'] 1/1 solid []
+  conn 25 ['letters', 'flip'] 1/1 solid []
+  conn 26 ['forms', 'hecke'] 1/1 solid []
+  conn 27 ['levels', 'classes'] 0/0 dashed []
+  conn 28 ['levels', 'terminal'] 3/3 solid []
+  conn 29 ['classes', 'levels'] 4/4 solid []
+  conn 30 ['curves', 'classes'] 6/6 solid []
+  conn 31 ['refc', 'levels'] 2/3 dashed []
+  conn 32 ['trace', 'kernel'] 0/0 dashed []
+  conn 33 ['trace', 'terminal'] 11/11 solid []
+  conn 34 ['trace', 'winding'] 6/6 solid []
+  line A [('A1', 'done'), ('A2', 'done'), ('A3', 'done'), ('A4', '—'), ('A4′', 'open'), ('A4″', 'open'), ('A4‴', 'open'), ('A4ᵇ', 'open'), ('A4ᶜ', 'open'), ('A4ᵖ', 'open'), ('A4ˣ', 'open'), ('A4ᶠ', 'open'), ('A4ˢ', 'open'), ('A4ᵛ', 'open'), ('A4ⁿ', 'open'), ('A4ᵈ', 'open'), ('A4ᶠᵈ', 'open'), ('A4ʳ', '—'), ('A4ᵉ', '—'), ('A4ᶻ', '—'), ('A4ᶜᶜ', '—'), ('A4ˢ', 'open'), ('A5', 'open'), ('lab', 'run')]
+  line B [('B1', 'open'), ('B2', 'open'), ('B3', 'follows'), ('B4', 'open'), ('B4′', 'open'), ('B4″', '—'), ('B4‴', '—'), ('B4ᶜ', '—'), ('B4⁗', '—'), ('lab', '—')]
+  line C [('C1', 'not started'), ('C2', '—'), ('C3', '—'), ('C4', 'open')]
+wrote dag/viewer/code.html (283 KB)
+212 Lean names on the page; not in the reading: none
+read: 256 rows, 41 names, 30 Fano planes, 120 positive roots; height_counts [8, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1], exponents [29, 23, 19, 17, 13, 11, 7, 1], icoTr 12 = 491520, heckeTr 6 1 = 24
+wrote dag/viewer/gap.html (170 KB)
+wrote dag/viewer/holonomy.html (236 KB)
+"not in the Lean reading": 0 badges, 0 names
+wrote dag/viewer/kerr.html (157 KB)
+wrote dag/viewer/lab.html (102 KB)
+wrote dag/viewer/lfun.html (580 KB)
+wrote dag/viewer/model.html (57 KB)
+wrote dag/viewer/plaquette.html (179 KB)
+143 Lean names on the page; not in the reading: none
+read from PLAN.md: window 0.0039, reference coupling 650000.0, sharp threshold 896677.2
+wrote dag/viewer/statement.html (187 KB)
+wrote dag/viewer/trace.html (316 KB)

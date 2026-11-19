@@ -67,3 +67,13 @@ Next, two pieces:
 2. The sectors' time defects at `SO(3) × ℤ/2`: the product of `TwistProduct` at general periods (`TorusTwist.xtwistZ`),
    `SO(3) ⊕ 1₄`'s time defect (line A's input there), the `ℤ/2` sector time defect (time-direction covering, fibre 2;
    characters for `e ≠ 0`).
+
+## Excited part done (2026-11-19, `SectorChess`, `QuarterTwist`; Tom: "Excited part")
+
+`SectorQuad.thermal_sq_le`, `SectorQuad.excited_le`, `sum_joint_chess`, `kernelSectorQuad_excited_of_bound`,
+`brickSumRep_excited`; `symbol_eq_extend`, `pulse_twist_of_value`, `seen_box_gen`, `quarterSlab_twist`; door
+`jointExistenceWithGap_of_sectorDefect` (`FamilySectorDefectGap`: the sectors' time defects only).
+
+Left on this thread: the sectors' time defects at `SO(3) × ℤ/2`: the product of `TwistProduct` at general periods
+(`TorusTwist.xtwistZ`), `SO(3) ⊕ 1₄`'s time defect (line A's at the connected group), and the `ℤ/2` sectors' time
+defects (time-direction covering, fibre 2; characters for `e ≠ 0`).

@@ -33,4 +33,15 @@
 'YangMills.SectorRatio.brickSumRep_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SectorRatio.twistSpectraGap_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SectorRatio.jointExistenceWithGap_of_twistDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorSum.SectorQuad.thermal_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorSum.SectorQuad.excited_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorChess.sum_joint_chess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorChess.kernelSectorQuad_excited_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorChess.brickSumRep_excited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuarterTwist.symbol_eq_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuarterTwist.quarterSlab_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuarterTwist.brickSectorGap_of_sectorDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuarterTwist.jointExistenceWithGap_of_sectorDefect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 exit 0

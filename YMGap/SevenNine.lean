@@ -16,7 +16,8 @@ those too, so the generic part moves to `|s|¹⁰`.
 
 ## The argument
 
-* The sets holding a Fano surface `R` and more: `Σ_{K ⊋ R}`, as in `SevenClosedTail` (`|s|⁸`).
+* The sets holding a Fano surface `R` and more: `Σ_{K ⊋ R}`, as in `SevenClosedTail`: one plaquette more by the
+  touching count (`|s|⁸`), two or more through the tree (`|s|⁹`, `rooted_bound_split`).
 * **The sets holding a closed set `R` of nine**, `R` itself included: `K ↦ K \ R` and the tree inequality,
   `Σ_{K ⊇ R} δ^{|K|} Z(Q_K) ≤ δ⁹ θ^{t_R} Z` (`SevenClosedTail.rooted_bound_incl`); `t_R ≤ 94` by the kernel.
 * **The others** hold no closed set of at most nine plaquettes, so they have at least ten and are paid at
@@ -36,8 +37,11 @@ those too, so the generic part moves to `|s|¹⁰`.
 
 ## The constants
 
-Radius `|s| ≤ 1/60`, `θ = 29/28`, `μ = (1/28)(28/29)²⁰`, `T = 61`, `T_R = 80`, `T_D = 94`: `K8c 1 ≈ 5.69 · 10³` (as
-in `SevenClosedTail`), `K9n 1 = 18 (60/59)⁹ θ⁹⁴ ≈ 5.67 · 10²` (was `K9c 1 ≈ 5.79 · 10¹⁶`), `K10n 1 ≈ 3.3 · 10¹⁸`.
+Radius `|s| ≤ 1/60`, `θ = 29/28`, `μ = (1/28)(28/29)²⁰`, `T = 61`, `T_R = 80`, `T_D = 94`: `K8c 1 ≈ 798` (as in
+`SevenClosedTail`), `K9n 1 = 5 (60/59)⁹ θ⁸⁰/μ² + 18 (60/59)⁹ θ⁹⁴ ≈ 3.08 · 10⁵` (a Fano surface and two plaquettes or more
+`≈ 3.07 · 10⁵`, the closed sets of nine `≈ 567`; was `K9c 1 ≈ 5.79 · 10¹⁶`), `K10n 1 ≈ 3.3 · 10¹⁸`. The order-seven term
+dominates the remainder for `|s|` below `≈ 6.0 · 10⁻¹⁰` (`SU(2)`), `1.6 · 10⁻¹⁴` (`SU(3)`), `2.3 · 10⁻⁸` (`U(1)`); the
+`|s|⁸` coefficient sets it for `SU(2)` and `SU(3)`, the `|s|¹⁰` one for `U(1)`.
 
 ## What is not here
 
@@ -214,8 +218,9 @@ lemma card_touch_rootsN (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) (n 
     exact (Finset.mem_powersetCard.mp hR1).2
   exact (card_touch_list L F hF k hk N R hNR).trans (hB N hN hlen)
 
-/-- The coefficient of `|s|⁹`: the sets holding a closed set of nine. -/
-def K9n (Mψ : ℝ) : ℝ := Mψ * (18 * (60 / 59) ^ 9 * (29 / 28) ^ 94)
+/-- The coefficient of `|s|⁹`: a Fano surface with two more plaquettes or more, through the tree, and the sets holding
+a closed set of nine. -/
+def K9n (Mψ : ℝ) : ℝ := Mψ * (5 * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80) + 18 * (60 / 59) ^ 9 * (29 / 28) ^ 94)
 
 /-- The coefficient of `|s|¹⁰`: the other sets, of ten plaquettes or more. -/
 def K10n (Mψ : ℝ) : ℝ := Mψ * (((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 10 * (29 / 28) ^ 61)
@@ -260,7 +265,8 @@ theorem coarse_seven_term_nine (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈
   refine h.trans ?_
   have hc : ((7 : ℕ) : ℝ) + ((61 : ℕ) : ℝ) + ((7 : ℕ) : ℝ) * (((20 : ℕ) : ℝ) + 1) = 215 := by norm_num
   have h5 : ((5 : ℕ) : ℝ) = 5 := by norm_num
-  rw [hc, h5, show (9 + 1 : ℕ) = 10 from rfl]
+  have h80 : ((80 : ℕ) : ℝ) = 80 := by norm_num
+  rw [hc, h5, h80, show (9 + 1 : ℕ) = 10 from rfl]
   simp only [one_pow, mul_one]
   have hcard7 : ((rootsN F k 7).card : ℝ) ≤ 5 := by
     exact_mod_cast (card_rootsN_le F k 7).trans (rootsL_count k).1
@@ -289,23 +295,35 @@ theorem coarse_seven_term_nine (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈
   have hδ8 : (Real.exp |s| - 1) ^ 8 ≤ (60 / 59) ^ 8 * |s| ^ 8 := by
     rw [← mul_pow, mul_comm]
     exact pow_le_pow_left₀ hδ0 hδ 8
-  have t3 : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80
-      ≤ Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8 := by
-    have e : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80
-        = Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) * (Real.exp |s| - 1) ^ 8 := by ring
-    rw [e]
-    calc Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) * (Real.exp |s| - 1) ^ 8
-        ≤ Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) * ((60 / 59) ^ 8 * |s| ^ 8) :=
-          mul_le_mul_of_nonneg_left hδ8 (by positivity)
-      _ = Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8 := by ring
-  have t3' : ((rootsN F k 7).card : ℝ) * (Mψ * (Real.exp |s| - 1) ^ 7
-      * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80)
-      ≤ 5 * (Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8) :=
-    mul_le_mul hcard7 t3 (by positivity) (by norm_num)
-  -- the sets holding a closed set of nine
   have hδ9 : (Real.exp |s| - 1) ^ 9 ≤ (60 / 59) ^ 9 * |s| ^ 9 := by
     rw [← mul_pow, mul_comm]
     exact pow_le_pow_left₀ hδ0 hδ 9
+  have t3 : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) * 80
+        + ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 2 * (29 / 28) ^ 80)
+      ≤ Mψ * (80 * (60 / 59) ^ 8) * |s| ^ 8
+        + Mψ * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80) * |s| ^ 9 := by
+    have e : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) * 80
+        + ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 2 * (29 / 28) ^ 80)
+        = Mψ * 80 * (Real.exp |s| - 1) ^ 8
+          + Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (Real.exp |s| - 1) ^ 9 := by ring
+    rw [e]
+    have a : Mψ * 80 * (Real.exp |s| - 1) ^ 8 ≤ Mψ * 80 * ((60 / 59) ^ 8 * |s| ^ 8) :=
+      mul_le_mul_of_nonneg_left hδ8 (by positivity)
+    have b : Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (Real.exp |s| - 1) ^ 9
+        ≤ Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * ((60 / 59) ^ 9 * |s| ^ 9) :=
+      mul_le_mul_of_nonneg_left hδ9 (by positivity)
+    calc Mψ * 80 * (Real.exp |s| - 1) ^ 8
+          + Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (Real.exp |s| - 1) ^ 9
+        ≤ Mψ * 80 * ((60 / 59) ^ 8 * |s| ^ 8)
+          + Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * ((60 / 59) ^ 9 * |s| ^ 9) := add_le_add a b
+      _ = Mψ * (80 * (60 / 59) ^ 8) * |s| ^ 8
+          + Mψ * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80) * |s| ^ 9 := by ring
+  have t3' : ((rootsN F k 7).card : ℝ) * (Mψ * (Real.exp |s| - 1) ^ 7
+      * ((Real.exp |s| - 1) * 80 + ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 2 * (29 / 28) ^ 80))
+      ≤ 5 * (Mψ * (80 * (60 / 59) ^ 8) * |s| ^ 8
+        + Mψ * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80) * |s| ^ 9) :=
+    mul_le_mul hcard7 t3 (by positivity) (by norm_num)
+  -- the sets holding a closed set of nine
   have t5 : ((rootsN F k 9).card : ℝ) * (Mψ * (Real.exp |s| - 1) ^ 9 * (29 / 28) ^ 94)
       ≤ Mψ * (18 * (60 / 59) ^ 9 * (29 / 28) ^ 94) * |s| ^ 9 := by
     have hin : Mψ * (Real.exp |s| - 1) ^ 9 * (29 / 28) ^ 94 ≤ Mψ * (29 / 28) ^ 94 * ((60 / 59) ^ 9 * |s| ^ 9) := by
@@ -328,11 +346,12 @@ theorem coarse_seven_term_nine (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈
       _ = ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 10 * (29 / 28) ^ 61 * |s| ^ 10 := by rw [mul_pow]; ring
   calc 5 * Mψ * (|s| ^ 7 * ((1 + |s|) ^ 7 - 1) + (|s| / 2) ^ 7 * (|s| * 215 * Real.exp (|s| * 215)))
         + ((rootsN F k 7).card : ℝ) * (Mψ * (Real.exp |s| - 1) ^ 7
-          * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80)
+          * ((Real.exp |s| - 1) * 80 + ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 2 * (29 / 28) ^ 80))
         + ((rootsN F k 9).card : ℝ) * (Mψ * (Real.exp |s| - 1) ^ 9 * (29 / 28) ^ 94)
         + Mψ * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 10 * (29 / 28) ^ 61
       ≤ 5 * Mψ * (7 * (61 / 60) ^ 6 * |s| ^ 8 + (1 / 2) ^ 7 * 215 * Real.exp (215 / 60) * |s| ^ 8)
-        + 5 * (Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8)
+        + 5 * (Mψ * (80 * (60 / 59) ^ 8) * |s| ^ 8
+          + Mψ * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80) * |s| ^ 9)
         + Mψ * (18 * (60 / 59) ^ 9 * (29 / 28) ^ 94) * |s| ^ 9
         + Mψ * (((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 10 * (29 / 28) ^ 61 * |s| ^ 10) := by
         rw [mul_assoc Mψ (((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 10)]

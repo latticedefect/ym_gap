@@ -20,15 +20,21 @@ In `YMGap/SevenOpt.lean` the tail, the linked sets of eight plaquettes or more, 
 * **The sets holding a surface `R`, rooted at `R`.** `K ↦ K \ R` takes them, one to one, to the sets linked to the word
   and the links of `R` (`linkedX_sdiff`, `QX_sdiff`), and the tree inequality of `SevenTree` bounds those:
   `Σ_{K ⊋ R} δ^{|K|} Z(Q_K) ≤ δ^{|R|} (δ/μ) θ^{t_R} Z` (`rooted_bound`), `t_R ≤ T + |R| κ` (`card_touch_sdiff_le`).
+  **Split (Tom, 2026-11-19: "Split one-plaquette sets"):** a set `R` and one plaquette more is `R` and one of the
+  `t_R` plaquettes touching the word or `R`, so those are paid by their number, `δ^{|R|} δ t_R Z`
+  (`rooted_bound_one`), and only the sets with two plaquettes more or more go through the tree, with two factors
+  `δ/μ`: `δ^{|R|} (δ/μ)² θ^{t_R} Z` (`rooted_bound_ge`, `rooted_bound_split`).
 * **The others** have at least nine plaquettes and are paid as in `SevenOpt`, one order higher: `(δ/μ)⁹ θ^T`.
 
 ## What is here
 
 * `lnkS`, `lnkS_insert`, **`linkedX_sdiff`**, **`QX_sdiff`**, **`card_touch_sdiff_le`**, **`rooted_bound`**
-  (`K ⊋ R`), **`rooted_bound_incl`** (`K ⊇ R`: `δ^{|R|} θ^{t_R} Z`).
+  (`K ⊋ R`), **`rooted_bound_ge`** (`n` plaquettes more or more: `δ^{|R|} (δ/μ)^n θ^{t_R} Z`), **`rooted_bound_one`**
+  (one more: `δ^{|R|} δ t_R Z`), **`rooted_bound_split`** (`K ⊋ R`: `δ^{|R|} (δ t_R + (δ/μ)² θ^{t_R}) Z`),
+  **`rooted_bound_incl`** (`K ⊇ R`: `δ^{|R|} θ^{t_R} Z`).
 * **`abs_tilt_sub_term_le_closed`**: `SevenOpt.abs_tilt_sub_term_le_opt` with a family `𝒞` of roots of `k` plaquettes
   and a family `𝒟` of roots of `j` plaquettes such that every closed set of at most `n₁` plaquettes holds one of
-  either: the tail is `|𝒞| Mψ δ^k (δ/μ) θ^{T_R} + |𝒟| Mψ δ^j θ^{T_D} + Mψ (δ/μ)^{n₁+1} θ^T`, `T_R`, `T_D` bounds on the
+  either: the tail is `|𝒞| Mψ δ^k (δ T_R + (δ/μ)² θ^{T_R}) + |𝒟| Mψ δ^j θ^{T_D} + Mψ (δ/μ)^{n₁+1} θ^T`, `T_R`, `T_D` bounds on the
   plaquettes outside each root touching the word or the root. Here `𝒟 = ∅`; `YMGap/SevenNine.lean` takes the closed
   sets of nine for `𝒟`.
 * In a finite region of `ℤ⁴`: `roots` (the Fano surfaces of the plane in the region), `roots_card`,
@@ -42,18 +48,21 @@ In `YMGap/SevenOpt.lean` the tail, the linked sets of eight plaquettes or more, 
 ## The constants
 
 For the coarse loop with the Wilson price (radius `|s| ≤ 1/60`, `θ = 29/28`, `μ = (1/28)(28/29)²⁰`, `T = 61`,
-`T_R = 80`): `K8c 1 ≈ 5.69 · 10³` (the closed sets of seven `≈ 341`, the sets holding a Fano surface `≈ 5.35 · 10³`)
-and `K9c 1 ≈ 5.79 · 10¹⁶`. With the per-link bounds `T = 72`, `T_R = 212` they were `≈ 5.50 · 10⁵` and `≈ 8.52 · 10¹⁶`;
-in `SevenOpt` the coefficient of `|s|⁸` was `≈ 1.48 · 10¹⁵`. The order-seven term dominates the remainder for `|s|`
-below `≈ 2.8 · 10⁻¹²` (`SU(2)`), `2.2 · 10⁻¹⁵` (`SU(3)`), `3.2 · 10⁻¹¹` (`U(1)`); for `SU(2)` and `U(1)` the `|s|⁹` part
-now sets it.
+`T_R = 80`): `K8c 1 ≈ 798` (the closed sets of seven `≈ 341`, a Fano surface and one plaquette `5 · 80 · (60/59)⁸
+≈ 458`) and `K9c 1 ≈ 5.79 · 10¹⁶` (of which a Fano surface and two plaquettes or more, `5 (60/59)⁹ θ⁸⁰/μ² ≈ 3.1 · 10⁵`).
+Before the split, the sets holding a Fano surface were paid `5 (60/59)⁸ θ⁸⁰/μ ≈ 5.35 · 10³` at `|s|⁸` (`K8c 1 ≈ 5.69 · 10³`);
+with the per-link bounds `T = 72`, `T_R = 212`, `≈ 5.50 · 10⁵`; in `SevenOpt` the coefficient of `|s|⁸` was
+`≈ 1.48 · 10¹⁵`. The order-seven term dominates the remainder for `|s|` below `≈ 2.9 · 10⁻¹²` (`SU(2)`), `9.5 · 10⁻¹⁵`
+(`SU(3)`; was `2.2 · 10⁻¹⁵`), `3.2 · 10⁻¹¹` (`U(1)`); for `SU(2)` and `U(1)` the `|s|⁹` part sets it, which
+`YMGap/SevenNine.lean` removes.
 
 ## What is not here
 
 * **Depth nine**: in `YMGap/ClosedNine.lean` (every closed set of at most nine plaquettes holds a Fano surface or one
   of 79 closed sets of nine) and `YMGap/SevenNine.lean` (the tail rooted at both, the generic part at `|s|¹⁰`).
-* One `θ`, `μ` for both the rooted part and the rest; the best pair for each differs (the rooted part, with exponent
-  `80`, would take a smaller `μ` and a smaller radius).
+* One `θ`, `μ` for the tree in the rooted part and in the rest. A separate pair for the rooted part needs `μ ≥ δ`;
+  at the radius `1/60` the best (`θ ≈ 1.0315`) gains a quarter of that part, and `θ = 100/99` would need
+  `|s| ≤ 1/122`; the split above gains more at the same radius.
 * The Haar kinetic law only (zero temporal coupling); one half-step; no infinite-volume limit is stated.
 * Nothing on the levels below their reference coupling, nor on `WordLossContraction`.
 -/
@@ -205,6 +214,148 @@ theorem rooted_bound [Fintype I] (Zf : Finset I → ℝ) (hmono : ∀ P P' : Fin
           (mul_nonneg (pow_nonneg hδ0 _) hq0)
     _ = δ ^ R.card * (δ / μ) * θ ^ ((Q \ R).filter (TouchX π XR)).card * Zf Q := by ring
 
+/-- **The sets holding `R` and at least `n` more plaquettes, rooted at `R`**:
+`Σ δ^{|K|} Z(Q_K) ≤ δ^{|R|} (δ/μ)^n θ^{t} Z(Q)`, when `1 + μ θ^κ ≤ θ` and `δ ≤ μ`. -/
+theorem rooted_bound_ge [Fintype I] (Zf : Finset I → ℝ) (hmono : ∀ P P' : Finset I, P ⊆ P' → Zf P ≤ Zf P')
+    (hnn : ∀ P, 0 ≤ Zf P) {κ : ℕ} (hκ : ∀ p, (Finset.univ.filter fun q => q ≠ p ∧ Adj π p q).card ≤ κ)
+    {μ θ δ : ℝ} (hμ : 0 < μ) (hθ : 1 ≤ θ) (hstep : 1 + μ * θ ^ κ ≤ θ) (hδ0 : 0 ≤ δ) (hδμ : δ ≤ μ)
+    (Q : Finset I) (X : Finset ι) (R : Finset I) (n : ℕ) :
+    ∑ K ∈ (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ n ≤ (K \ R).card),
+        δ ^ K.card * Zf (QX π Q X K)
+      ≤ δ ^ R.card * (δ / μ) ^ n * θ ^ ((Q \ R).filter (TouchX π (X ∪ lnkS π R))).card * Zf Q := by
+  set XR := X ∪ lnkS π R with hXR
+  have hq0 : 0 ≤ δ / μ := div_nonneg hδ0 hμ.le
+  have hq1 : δ / μ ≤ 1 := (div_le_one hμ).mpr hδμ
+  have hterm : ∀ K ∈ (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ n ≤ (K \ R).card),
+      δ ^ K.card * Zf (QX π Q X K)
+        ≤ δ ^ R.card * (δ / μ) ^ n * (μ ^ (K \ R).card * Zf (QX π (Q \ R) XR (K \ R))) := by
+    intro K hK
+    obtain ⟨-, hRK, hn⟩ := Finset.mem_filter.mp hK
+    have hcard : K.card = R.card + (K \ R).card := by
+      rw [add_comm, Finset.card_sdiff_add_card_eq_card hRK]
+    have hpow : δ ^ (K \ R).card ≤ (δ / μ) ^ n * μ ^ (K \ R).card := by
+      have e : δ ^ (K \ R).card = (δ / μ) ^ (K \ R).card * μ ^ (K \ R).card := by
+        rw [← mul_pow, div_mul_cancel₀ _ hμ.ne']
+      rw [e]
+      exact mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hq0 hq1 hn) (pow_nonneg hμ.le _)
+    rw [QX_sdiff R hRK, hcard, pow_add]
+    have hZ := hnn (QX π (Q \ R) XR (K \ R))
+    calc δ ^ R.card * δ ^ (K \ R).card * Zf (QX π (Q \ R) XR (K \ R))
+        ≤ δ ^ R.card * ((δ / μ) ^ n * μ ^ (K \ R).card) * Zf (QX π (Q \ R) XR (K \ R)) :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hpow (pow_nonneg hδ0 _)) hZ
+      _ = δ ^ R.card * (δ / μ) ^ n * (μ ^ (K \ R).card * Zf (QX π (Q \ R) XR (K \ R))) := by ring
+  refine (Finset.sum_le_sum hterm).trans ?_
+  rw [← Finset.mul_sum]
+  have hinj : Set.InjOn (fun K => K \ R)
+      ((Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ n ≤ (K \ R).card) : Set (Finset I)) := by
+    intro K hK K' hK' h
+    have h1 := (Finset.mem_filter.mp hK).2.1
+    have h2 := (Finset.mem_filter.mp hK').2.1
+    simp only at h
+    rw [← Finset.union_sdiff_of_subset h1, ← Finset.union_sdiff_of_subset h2, h]
+  rw [← Finset.sum_image (f := fun K' => μ ^ K'.card * Zf (QX π (Q \ R) XR K')) hinj]
+  have hsub : ((Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ n ≤ (K \ R).card)).image
+      (fun K => K \ R) ⊆ (Q \ R).powerset.filter (LinkedX π XR) := by
+    intro K' hK'
+    obtain ⟨K, hK, rfl⟩ := Finset.mem_image.mp hK'
+    obtain ⟨hK1, hRK, -⟩ := Finset.mem_filter.mp hK
+    obtain ⟨hKQ, hKl⟩ := Finset.mem_filter.mp hK1
+    exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.sdiff_subset_sdiff (Finset.mem_powerset.mp hKQ)
+      le_rfl), linkedX_sdiff hKl R hRK⟩
+  have htree := tree_bound (π := π) Zf hmono hnn hκ hμ.le hθ hstep (Q \ R) XR
+  have hθ0 : 0 ≤ θ := le_trans zero_le_one hθ
+  have hc0 : 0 ≤ δ ^ R.card * (δ / μ) ^ n := mul_nonneg (pow_nonneg hδ0 _) (pow_nonneg hq0 _)
+  calc δ ^ R.card * (δ / μ) ^ n * ∑ K' ∈ ((Q.powerset.filter (LinkedX π X)).filter
+        (fun K => R ⊆ K ∧ n ≤ (K \ R).card)).image (fun K => K \ R), μ ^ K'.card * Zf (QX π (Q \ R) XR K')
+      ≤ δ ^ R.card * (δ / μ) ^ n * ∑ K' ∈ (Q \ R).powerset.filter (LinkedX π XR),
+          μ ^ K'.card * Zf (QX π (Q \ R) XR K') :=
+        mul_le_mul_of_nonneg_left (Finset.sum_le_sum_of_subset_of_nonneg hsub fun K' _ _ =>
+          mul_nonneg (pow_nonneg hμ.le _) (hnn _)) hc0
+    _ ≤ δ ^ R.card * (δ / μ) ^ n * (θ ^ ((Q \ R).filter (TouchX π XR)).card * Zf (Q \ R)) :=
+        mul_le_mul_of_nonneg_left htree hc0
+    _ ≤ δ ^ R.card * (δ / μ) ^ n * (θ ^ ((Q \ R).filter (TouchX π XR)).card * Zf Q) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hmono _ _ Finset.sdiff_subset) (pow_nonneg hθ0 _))
+          hc0
+    _ = δ ^ R.card * (δ / μ) ^ n * θ ^ ((Q \ R).filter (TouchX π XR)).card * Zf Q := by ring
+
+/-- **The sets holding `R` and exactly one more plaquette**: each is `R` and one plaquette of `Q \ R` touching `X` or
+the links of `R`, so `Σ δ^{|K|} Z(Q_K) ≤ δ^{|R|} δ t Z(Q)`, `t` the number of those. -/
+theorem rooted_bound_one [Fintype I] (Zf : Finset I → ℝ) (hmono : ∀ P P' : Finset I, P ⊆ P' → Zf P ≤ Zf P')
+    (hnn : ∀ P, 0 ≤ Zf P) {δ : ℝ} (hδ0 : 0 ≤ δ) (Q : Finset I) (X : Finset ι) (R : Finset I) :
+    ∑ K ∈ (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ (K \ R).card = 1),
+        δ ^ K.card * Zf (QX π Q X K)
+      ≤ δ ^ R.card * (δ * ((Q \ R).filter (TouchX π (X ∪ lnkS π R))).card) * Zf Q := by
+  have hterm : ∀ K ∈ (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ (K \ R).card = 1),
+      δ ^ K.card * Zf (QX π Q X K) ≤ δ ^ (R.card + 1) * Zf Q := by
+    intro K hK
+    obtain ⟨-, hRK, h1⟩ := Finset.mem_filter.mp hK
+    have hcard : K.card = R.card + 1 := by
+      rw [← h1, add_comm, Finset.card_sdiff_add_card_eq_card hRK]
+    rw [hcard]
+    have hQX : QX π Q X K ⊆ Q := fun x hx => by
+      simp only [QX, Finset.mem_filter] at hx
+      exact hx.1
+    exact mul_le_mul_of_nonneg_left (hmono _ _ hQX) (pow_nonneg hδ0 _)
+  have hsub : (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ (K \ R).card = 1)
+      ⊆ ((Q \ R).filter (TouchX π (X ∪ lnkS π R))).image (fun q => insert q R) := by
+    intro K hK
+    obtain ⟨hK1, hRK, h1⟩ := Finset.mem_filter.mp hK
+    obtain ⟨hKQ, hKl⟩ := Finset.mem_filter.mp hK1
+    obtain ⟨q, hq⟩ := Finset.card_eq_one.mp h1
+    have hqK : q ∈ K \ R := by rw [hq]; exact Finset.mem_singleton_self q
+    obtain ⟨hqK', hqR⟩ := Finset.mem_sdiff.mp hqK
+    have hl := linkedX_sdiff hKl R hRK
+    rw [hq] at hl
+    obtain ⟨q', hq', hT, -⟩ := hl q (Finset.mem_singleton_self q)
+    rw [Finset.mem_singleton.mp hq'] at hT
+    refine Finset.mem_image.mpr ⟨q, Finset.mem_filter.mpr
+      ⟨Finset.mem_sdiff.mpr ⟨Finset.mem_powerset.mp hKQ hqK', hqR⟩, hT⟩, ?_⟩
+    rw [Finset.insert_eq, Finset.union_comm, ← hq, Finset.union_sdiff_of_subset hRK]
+  have hc0 : 0 ≤ δ ^ (R.card + 1) * Zf Q := mul_nonneg (pow_nonneg hδ0 _) (hnn _)
+  calc ∑ K ∈ (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ (K \ R).card = 1),
+        δ ^ K.card * Zf (QX π Q X K)
+      ≤ ∑ K ∈ (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ (K \ R).card = 1),
+          δ ^ (R.card + 1) * Zf Q := Finset.sum_le_sum hterm
+    _ = ((Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ (K \ R).card = 1)).card
+          * (δ ^ (R.card + 1) * Zf Q) := by rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ ((Q \ R).filter (TouchX π (X ∪ lnkS π R))).card * (δ ^ (R.card + 1) * Zf Q) := by
+        refine mul_le_mul_of_nonneg_right ?_ hc0
+        exact_mod_cast (Finset.card_le_card hsub).trans Finset.card_image_le
+    _ = δ ^ R.card * (δ * ((Q \ R).filter (TouchX π (X ∪ lnkS π R))).card) * Zf Q := by ring
+
+/-- **The sets holding `R` properly, split**: those with one more plaquette counted (`rooted_bound_one`), the others
+through the tree with two factors `δ/μ` (`rooted_bound_ge`): `Σ_{K ⊋ R} δ^{|K|} Z(Q_K) ≤ δ^{|R|} (δ t + (δ/μ)² θ^t) Z(Q)`.
+-/
+theorem rooted_bound_split [Fintype I] (Zf : Finset I → ℝ) (hmono : ∀ P P' : Finset I, P ⊆ P' → Zf P ≤ Zf P')
+    (hnn : ∀ P, 0 ≤ Zf P) {κ : ℕ} (hκ : ∀ p, (Finset.univ.filter fun q => q ≠ p ∧ Adj π p q).card ≤ κ)
+    {μ θ δ : ℝ} (hμ : 0 < μ) (hθ : 1 ≤ θ) (hstep : 1 + μ * θ ^ κ ≤ θ) (hδ0 : 0 ≤ δ) (hδμ : δ ≤ μ)
+    (Q : Finset I) (X : Finset ι) (R : Finset I) :
+    ∑ K ∈ (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ R ≠ K), δ ^ K.card * Zf (QX π Q X K)
+      ≤ δ ^ R.card * (δ * ((Q \ R).filter (TouchX π (X ∪ lnkS π R))).card
+          + (δ / μ) ^ 2 * θ ^ ((Q \ R).filter (TouchX π (X ∪ lnkS π R))).card) * Zf Q := by
+  rw [← Finset.sum_filter_add_sum_filter_not _ (fun K => (K \ R).card = 1)]
+  have h1 : ((Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ R ≠ K)).filter (fun K => (K \ R).card = 1)
+      ⊆ (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ (K \ R).card = 1) := by
+    intro K hK
+    obtain ⟨hK1, hK2⟩ := Finset.mem_filter.mp hK
+    obtain ⟨hK3, hRK, -⟩ := Finset.mem_filter.mp hK1
+    exact Finset.mem_filter.mpr ⟨hK3, hRK, hK2⟩
+  have h2 : ((Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ R ≠ K)).filter
+      (fun K => ¬ (K \ R).card = 1) ⊆ (Q.powerset.filter (LinkedX π X)).filter (fun K => R ⊆ K ∧ 2 ≤ (K \ R).card) := by
+    intro K hK
+    obtain ⟨hK1, hK2⟩ := Finset.mem_filter.mp hK
+    obtain ⟨hK3, hRK, hne⟩ := Finset.mem_filter.mp hK1
+    have hpos : 1 ≤ (K \ R).card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr fun h =>
+      hne (Finset.Subset.antisymm hRK (Finset.sdiff_eq_empty_iff_subset.mp h)))
+    exact Finset.mem_filter.mpr ⟨hK3, hRK, by omega⟩
+  have hnn' : ∀ K, 0 ≤ δ ^ K.card * Zf (QX π Q X K) := fun K => mul_nonneg (pow_nonneg hδ0 _) (hnn _)
+  have a1 := (Finset.sum_le_sum_of_subset_of_nonneg h1 fun K _ _ => hnn' K).trans
+    (rooted_bound_one Zf hmono hnn hδ0 Q X R)
+  have a2 := (Finset.sum_le_sum_of_subset_of_nonneg h2 fun K _ _ => hnn' K).trans
+    (rooted_bound_ge Zf hmono hnn hκ hμ hθ hstep hδ0 hδμ Q X R 2)
+  refine (add_le_add a1 a2).trans (le_of_eq ?_)
+  ring
+
 /-- **The sets holding `R`, rooted at `R`, `R` itself included**: `Σ_{K ⊆ Q linked to X, R ⊆ K} δ^{|K|} Z(Q_K)
 ≤ δ^{|R|} θ^{t} Z(Q)`, when `1 + μ θ^κ ≤ θ` and `δ ≤ μ`. -/
 theorem rooted_bound_incl [Fintype I] (Zf : Finset I → ℝ) (hmono : ∀ P P' : Finset I, P ⊆ P' → Zf P ≤ Zf P')
@@ -271,10 +422,11 @@ closed set of at most `n₁` plaquettes holds one of them. With `δ = e^{|s| M} 
 
   `|⟨φ(hol γ)⟩_s − ∫ φ − (−s/2)^k termA|`
     `≤ N Mψ (|s|^k ((M + |s| M²)^k − M^k) + (|s| M/2)^k |s| M m e^{|s| M m})`
-      `+ |𝒞| Mψ δ^k (δ/μ) θ^{T_R} + Mψ (δ/μ)^{n₁+1} θ^T`,
+      `+ |𝒞| Mψ δ^k (δ T_R + (δ/μ)² θ^{T_R}) + |𝒟| Mψ δ^j θ^{T_D} + Mψ (δ/μ)^{n₁+1} θ^T`,
 
 `T_R` a bound on the plaquettes outside each root touching the word or the root (at most `T + k κ`,
-`card_touch_sdiff_le`). -/
+`card_touch_sdiff_le`); a root of `𝒞` with one plaquette more is paid by `T_R`, with two or more through the tree
+(`rooted_bound_split`); a root of `𝒟` is paid with itself (`rooted_bound_incl`). -/
 theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → ℝ)
     (hv : ∀ p, Continuous (v p)) {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ p y, |v p y| ≤ M)
     (π : I → List (ι × Bool)) (hπ : ∀ p, ((π p).map Prod.fst).Nodup) {φ : G.El → ℝ} (hφ : Continuous φ)
@@ -294,7 +446,8 @@ theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → 
         - (-s / 2) ^ k * termA G v π φ γ k|
       ≤ N * Mψ * (|s| ^ k * ((M + |s| * M ^ 2) ^ k - M ^ k)
           + (|s| * M / 2) ^ k * (|s| * M * (k + T + k * (κ + 1)) * Real.exp (|s| * M * (k + T + k * (κ + 1)))))
-        + 𝒞.card * (Mψ * (Real.exp (|s| * M) - 1) ^ k * ((Real.exp (|s| * M) - 1) / μ) * θ ^ TR)
+        + 𝒞.card * (Mψ * (Real.exp (|s| * M) - 1) ^ k
+          * ((Real.exp (|s| * M) - 1) * TR + ((Real.exp (|s| * M) - 1) / μ) ^ 2 * θ ^ TR))
         + 𝒟.card * (Mψ * (Real.exp (|s| * M) - 1) ^ j * θ ^ TD)
         + Mψ * ((Real.exp (|s| * M) - 1) / μ) ^ (n₁ + 1) * θ ^ T := by
   obtain ⟨c, hc⟩ : ∃ c : ℝ, c = ∫ y, φ y ∂G.probHaar := ⟨_, rfl⟩
@@ -634,32 +787,44 @@ theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → 
   -- the sets holding a root
   have hrootsum : ∀ R ∈ 𝒞, ∑ K ∈ linked (π := π) (γ := γ), (if R ⊆ K ∧ R ≠ K then
       Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) else 0)
-        ≤ Mψ * δ ^ k * (δ / μ) * θ ^ TR := by
+        ≤ Mψ * δ ^ k * (δ * TR + (δ / μ) ^ 2 * θ ^ TR) := by
     intro R hR
     rw [← Finset.sum_filter]
-    have hrb := rooted_bound (π := π) (Zp G v' π s) (fun P P' h => Zp_mono G v' hv'c π s hx0 h)
+    have hrb := rooted_bound_split (π := π) (Zp G v' π s) (fun P P' h => Zp_mono G v' hv'c π s hx0 h)
       (fun P => (Zp_pos G v' hv'c hM' π s P).le) hκ hμ hθ hstep hδ0 hδμ Finset.univ (γ.map Prod.fst).toFinset R
     rw [← linked_eq π γ, hroot R hR] at hrb
     simp_rw [← Qset_eq π γ] at hrb
     have hθt : θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
         ≤ θ ^ TR := pow_le_pow_right₀ hθ (hTR R hR)
-    have hc0 : 0 ≤ Mψ * δ ^ k * (δ / μ) := mul_nonneg (mul_nonneg hMψ0 (pow_nonneg hδ0 _)) hq0
+    have htR : (((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card : ℝ)
+        ≤ TR := by exact_mod_cast hTR R hR
+    have hin : δ * ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+          + (δ / μ) ^ 2 * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+        ≤ δ * TR + (δ / μ) ^ 2 * θ ^ TR :=
+      add_le_add (mul_le_mul_of_nonneg_left htR hδ0) (mul_le_mul_of_nonneg_left hθt (pow_nonneg hq0 _))
+    have hc0 : 0 ≤ Mψ * δ ^ k := mul_nonneg hMψ0 (pow_nonneg hδ0 _)
     calc ∑ K ∈ (linked (π := π) (γ := γ)).filter (fun K => R ⊆ K ∧ R ≠ K),
           Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)
         = Mψ / Zp G v' π s Finset.univ * ∑ K ∈ (linked (π := π) (γ := γ)).filter (fun K => R ⊆ K ∧ R ≠ K),
             δ ^ K.card * Zp G v' π s (Qset π γ K) := by
           rw [Finset.mul_sum]
           exact Finset.sum_congr rfl fun K _ => by ring
-      _ ≤ Mψ / Zp G v' π s Finset.univ * (δ ^ k * (δ / μ)
-            * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+      _ ≤ Mψ / Zp G v' π s Finset.univ * (δ ^ k
+            * (δ * ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+              + (δ / μ) ^ 2
+                * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card)
             * Zp G v' π s Finset.univ) := mul_le_mul_of_nonneg_left hrb (div_nonneg hMψ0 hZ.le)
-      _ = Mψ * δ ^ k * (δ / μ)
-            * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+      _ = Mψ * δ ^ k
+            * (δ * ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+              + (δ / μ) ^ 2
+                * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card)
             * (Zp G v' π s Finset.univ / Zp G v' π s Finset.univ) := by ring
-      _ = Mψ * δ ^ k * (δ / μ)
-            * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card := by
+      _ = Mψ * δ ^ k
+            * (δ * ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+              + (δ / μ) ^ 2
+                * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card) := by
           rw [div_self hZ.ne', mul_one]
-      _ ≤ Mψ * δ ^ k * (δ / μ) * θ ^ TR := mul_le_mul_of_nonneg_left hθt hc0
+      _ ≤ Mψ * δ ^ k * (δ * TR + (δ / μ) ^ 2 * θ ^ TR) := mul_le_mul_of_nonneg_left hin hc0
   -- the sets holding a root of `𝒟`
   have hrootsumD : ∀ R ∈ 𝒟, ∑ K ∈ linked (π := π) (γ := γ), (if R ⊆ K then
       Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) else 0)
@@ -718,7 +883,7 @@ theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → 
     exact_mod_cast h.trans hN
   have hroots : ∑ K ∈ linked (π := π) (γ := γ), ∑ R ∈ 𝒞, (if R ⊆ K ∧ R ≠ K then
       Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) else 0)
-        ≤ 𝒞.card * (Mψ * δ ^ k * (δ / μ) * θ ^ TR) := by
+        ≤ 𝒞.card * (Mψ * δ ^ k * (δ * TR + (δ / μ) ^ 2 * θ ^ TR)) := by
     rw [Finset.sum_comm]
     have h := Finset.sum_le_card_nsmul 𝒞 _ _ hrootsum
     rwa [nsmul_eq_mul] at h
@@ -735,7 +900,7 @@ theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → 
           Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) else 0)
         + ∑ K ∈ linked (π := π) (γ := γ), (if n₁ < K.card then Mψ * (δ / μ) ^ (n₁ + 1)
           * (μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)) else 0)
-      ≤ N * A + 𝒞.card * (Mψ * δ ^ k * (δ / μ) * θ ^ TR) + 𝒟.card * (Mψ * δ ^ j * θ ^ TD)
+      ≤ N * A + 𝒞.card * (Mψ * δ ^ k * (δ * TR + (δ / μ) ^ 2 * θ ^ TR)) + 𝒟.card * (Mψ * δ ^ j * θ ^ TD)
         + Mψ * (δ / μ) ^ (n₁ + 1) * θ ^ T :=
         add_le_add (add_le_add (add_le_add (mul_le_mul_of_nonneg_right hcount hA0) hroots) hrootsD) hgen
     _ = _ := by rw [hA]; ring
@@ -882,12 +1047,15 @@ lemma card_touch_root_exact (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L)
   · intro q _ q' _ h
     exact Subtype.ext h
 
-/-- The coefficient of `|s|⁸`: the closed sets of seven and the sets holding a Fano surface. -/
+/-- The coefficient of `|s|⁸`: the closed sets of seven, and a Fano surface with one more plaquette (at most 80
+for each surface). -/
 def K8c (Mψ : ℝ) : ℝ := Mψ * (5 * (7 * (61 / 60) ^ 6 + (1 / 2) ^ 7 * 215 * Real.exp (215 / 60))
-    + 5 * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80)
+    + 5 * (80 * (60 / 59) ^ 8))
 
-/-- The coefficient of `|s|⁹`: the other sets, of nine plaquettes or more. -/
-def K9c (Mψ : ℝ) : ℝ := Mψ * (((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61)
+/-- The coefficient of `|s|⁹`: a Fano surface with two more plaquettes or more, through the tree, and the other sets,
+of nine plaquettes or more. -/
+def K9c (Mψ : ℝ) : ℝ := Mψ * (5 * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80)
+    + ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61)
 
 /-- **The term of order seven of the coarse plaquette, uniformly in the volume, with the tail counted through the
 closed sets.** On any finite set `L` of links of `ℤ⁴` holding the coarse loop of `1 + i + j`, with one coupling `s` on
@@ -923,13 +1091,14 @@ theorem coarse_seven_term_closed (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 �
     (θ := 29 / 28) (μ := (1 / 28) * (28 / 29) ^ 20) (by norm_num) hμ (by norm_num) (roots F k) (roots_card F k)
     (∅ : Finset (Finset {f : Face // f ∈ F})) (j := 8) (fun R hR => absurd hR (Finset.notMem_empty R))
     (n₁ := 8) (fun C hC h8 => Or.inl (roots_cert L F hF k hk C hC h8))
-    (fun R hR => by convert card_touch_root_exact L F hF k hk R hR) (TD := 0)
+    (TR := 80) (fun R hR => by convert card_touch_root_exact L F hF k hk R hR) (TD := 0)
     (fun R hR => absurd hR (Finset.notMem_empty R)) (by linarith) hδμ X
   rw [Finset.card_empty, Nat.cast_zero, zero_mul, add_zero] at h
   refine h.trans ?_
   have hc : ((7 : ℕ) : ℝ) + ((61 : ℕ) : ℝ) + ((7 : ℕ) : ℝ) * (((20 : ℕ) : ℝ) + 1) = 215 := by norm_num
   have h5 : ((5 : ℕ) : ℝ) = 5 := by norm_num
-  rw [hc, h5, show (8 + 1 : ℕ) = 9 from rfl]
+  have h80 : ((80 : ℕ) : ℝ) = 80 := by norm_num
+  rw [hc, h5, h80, show (8 + 1 : ℕ) = 9 from rfl]
   simp only [one_pow, mul_one]
   have hcard : ((roots F k).card : ℝ) ≤ 5 := by exact_mod_cast card_roots_le F k
   -- the closed sets of seven
@@ -955,18 +1124,33 @@ theorem coarse_seven_term_closed (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 �
   have hδ8 : (Real.exp |s| - 1) ^ 8 ≤ (60 / 59) ^ 8 * |s| ^ 8 := by
     rw [← mul_pow, mul_comm]
     exact pow_le_pow_left₀ hδ0 hδ 8
-  have t3 : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80
-      ≤ Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8 := by
-    have e : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80
-        = Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) * (Real.exp |s| - 1) ^ 8 := by ring
+  have hδ9 : (Real.exp |s| - 1) ^ 9 ≤ (60 / 59) ^ 9 * |s| ^ 9 := by
+    rw [← mul_pow, mul_comm]
+    exact pow_le_pow_left₀ hδ0 hδ 9
+  have t3 : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) * 80
+        + ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 2 * (29 / 28) ^ 80)
+      ≤ Mψ * (80 * (60 / 59) ^ 8) * |s| ^ 8
+        + Mψ * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80) * |s| ^ 9 := by
+    have e : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) * 80
+        + ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 2 * (29 / 28) ^ 80)
+        = Mψ * 80 * (Real.exp |s| - 1) ^ 8
+          + Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (Real.exp |s| - 1) ^ 9 := by ring
     rw [e]
-    calc Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) * (Real.exp |s| - 1) ^ 8
-        ≤ Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) * ((60 / 59) ^ 8 * |s| ^ 8) :=
-          mul_le_mul_of_nonneg_left hδ8 (by positivity)
-      _ = Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8 := by ring
+    have a : Mψ * 80 * (Real.exp |s| - 1) ^ 8 ≤ Mψ * 80 * ((60 / 59) ^ 8 * |s| ^ 8) :=
+      mul_le_mul_of_nonneg_left hδ8 (by positivity)
+    have b : Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (Real.exp |s| - 1) ^ 9
+        ≤ Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * ((60 / 59) ^ 9 * |s| ^ 9) :=
+      mul_le_mul_of_nonneg_left hδ9 (by positivity)
+    calc Mψ * 80 * (Real.exp |s| - 1) ^ 8
+          + Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (Real.exp |s| - 1) ^ 9
+        ≤ Mψ * 80 * ((60 / 59) ^ 8 * |s| ^ 8)
+          + Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * ((60 / 59) ^ 9 * |s| ^ 9) := add_le_add a b
+      _ = Mψ * (80 * (60 / 59) ^ 8) * |s| ^ 8
+          + Mψ * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80) * |s| ^ 9 := by ring
   have t3' : ((roots F k).card : ℝ) * (Mψ * (Real.exp |s| - 1) ^ 7
-      * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80)
-      ≤ 5 * (Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8) :=
+      * ((Real.exp |s| - 1) * 80 + ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 2 * (29 / 28) ^ 80))
+      ≤ 5 * (Mψ * (80 * (60 / 59) ^ 8) * |s| ^ 8
+        + Mψ * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80) * |s| ^ 9) :=
     mul_le_mul hcard t3 (by positivity) (by norm_num)
   -- the others, of nine or more
   have t4 : ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61
@@ -981,10 +1165,11 @@ theorem coarse_seven_term_closed (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 �
       _ = ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61 * |s| ^ 9 := by rw [mul_pow]; ring
   calc 5 * Mψ * (|s| ^ 7 * ((1 + |s|) ^ 7 - 1) + (|s| / 2) ^ 7 * (|s| * 215 * Real.exp (|s| * 215)))
         + ((roots F k).card : ℝ) * (Mψ * (Real.exp |s| - 1) ^ 7
-          * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80)
+          * ((Real.exp |s| - 1) * 80 + ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 2 * (29 / 28) ^ 80))
         + Mψ * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61
       ≤ 5 * Mψ * (7 * (61 / 60) ^ 6 * |s| ^ 8 + (1 / 2) ^ 7 * 215 * Real.exp (215 / 60) * |s| ^ 8)
-        + 5 * (Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8)
+        + 5 * (Mψ * (80 * (60 / 59) ^ 8) * |s| ^ 8
+          + Mψ * ((60 / 59) ^ 9 / ((1 / 28) * (28 / 29) ^ 20) ^ 2 * (29 / 28) ^ 80) * |s| ^ 9)
         + Mψ * (((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61 * |s| ^ 9) := by
         rw [mul_assoc Mψ (((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9)]
         exact add_le_add (add_le_add (mul_le_mul_of_nonneg_left (add_le_add t1 t2) (by positivity)) t3')

@@ -2613,8 +2613,9 @@ the price; done since for every `SU(N)`, `N ≥ 2`, and `U(N)`, `N ≥ 1`, with 
 cluster induction in `SevenTree.coarse_seven_term_tree`, radius `1/452 ≈ 2.2 · 10⁻³` and constant `≈ 4.3 · 10²¹`;
 optimised in `SevenOpt.coarse_seven_term_opt`, radius `1/60` and constant `≈ 1.48 · 10¹⁵`; with the tail counted
 through the closed sets and the exact touching counts in `SevenClosedTail.coarse_seven_term_closed`,
-`≈ 5.7 · 10³ |s|⁸ + 5.8 · 10¹⁶ |s|⁹`; rooted to depth nine, the 79 closed sets of nine with the Fano
-surfaces (`ClosedNine.closed_holds_root`), in `SevenNine.coarse_seven_term_nine`, `≈ 5.7 · 10³ |s|⁸ + 5.7 · 10² |s|⁹ + 3.3 · 10¹⁸ |s|¹⁰`); a coarse law, so "the coarse coupling begins at the seventh power of the fine one" is a statement about
+`≈ 798 |s|⁸ + 5.8 · 10¹⁶ |s|⁹`, a Fano surface with one plaquette more paid by the touching count
+(`SevenClosedTail.rooted_bound_split`); rooted to depth nine, the 79 closed sets of nine with the Fano
+surfaces (`ClosedNine.closed_holds_root`), in `SevenNine.coarse_seven_term_nine`, `≈ 798 |s|⁸ + 3.1 · 10⁵ |s|⁹ + 3.3 · 10¹⁸ |s|¹⁰`); a coarse law, so "the coarse coupling begins at the seventh power of the fine one" is a statement about
 the mean of one coarse plaquette and not yet about a coupling; nonzero temporal coupling, where one common link
 already correlates a plaquette with a word and these closed sets are not the right notion; other coarse sites
 (translation, not written) and the blocked field on a finite lattice; the reference coupling of the submission,

@@ -246,6 +246,8 @@ import YMGap.ClosedEight
 import YMGap.SevenClosedTail
 import YMGap.VortexLetter
 import YMGap.VortexBlock
+import YMGap.FluxTelescope
+import YMGap.JointFlux
 import YMGap.SheetKernel
 import YMGap.SheetPurity
 import YMGap.SheetArea

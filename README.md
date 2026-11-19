@@ -267,6 +267,8 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/TorusTwist.lean` | on `TorusLeaf.lean` and `VortexSquare.lean`: **the 't Hooft twist on the tori with four periods**. Theorem; Reading. `gheat_sheet`, `xtwistZ_eq_twTrace`, `xvortexDeficit_eq_period`, `xvortexDeficit_swap`, `xvortexDeficit_double_i`, `xvortexDeficit_chain`. Not on a route |
 | `YMGap/VortexLetter.lean` | on `PlaquetteAngle.lean`: **the vortex area law is the area letter on the twist's sheet**. Theorem; Conjecture. `vortexArea_iff_letter`, `vortexArea_of_letter`, `vortexArea_of_plaquetteLetter`, `tensionLetter_pow_four`, `familyWilsonArea_of_letter`. Not on a route |
 | `YMGap/VortexBlock.lean` | on `TorusTwist.lean` and `WilsonAreaLaw.lean`: **the vortex chain on their blocks**. Theorem; Identification; Conjecture. `closed_replicate_mul_le`, `xvortexDeficit_sheet_le`, `sheetDefect_le_of_twist`, `block_letter_chain`, `xvortexDeficit_cube_chain`, `vortexArea_of_blocks`. Not on a route |
+| `YMGap/FluxTelescope.lean` | on `VortexBlock.lean`: **the chain's defects telescope; the start is the flux sectors below the vacuum**. Theorem; Conjecture. `defect_sum_eq`, `margin_eq`, `prod_telescope`, `deficit_le`, `rate_antitone`, `below_iff_letter`, `sectors_le_card`, `timeChain`, `areaChain`, `xvortexDeficit_chain_eq`, `vortexArea_of_areaStart`, `jointExistenceWithGap_of_areaStart`. Door from an open hypothesis |
+| `YMGap/JointFlux.lean` | on `FluxTelescope.lean`: **the flux sectors along all three directions, the action of `(ZMod q)³`**. Theorem. `sector_invariant`, `Triple.nn_joint`, `joint_nonneg`, `joint_mul_le`, `marginal`, `sum_joint`, `excited_eq`, `time_sectors_le`, `gtriple`, `gPeriodDeficit_eq_joint`, `gPeriodDeficit_sectors_le`. Not on a route |
 | `YMGap/SheetKernel.lean` | on `VortexBlock.lean`: **the twisted kernel along the twist's sheet**. Theorem; Conjecture. `gtwHeat_positive`, `xtwistZ_eq_sheet`, `xtwistZ_mul_le`, `twistDefect_le_twistWind`, `neg_wind_le_twistDefect`, `vortexArea_of_twists`. Not on a route |
 | `YMGap/SheetPurity.lean` | on `SheetKernel.lean`: **`ω ≤ 0` from the excited weight**. Theorem; Conjecture; Reading. `wb_eq_s`, `wb_le_of_weight`, `wind_le_of_weightBelow`, `twistDefect_nonpos`. Not on a route |
 | `YMGap/SheetArea.lean` | on `SheetPurity.lean` and `EvenOddTrace.lean`: **`ω ≤ 0` as the contraction of two-copy areas**. Theorem; Reading. `oddPair_div_evenPair`, `defect_le_iff_area_le`, `twistDefect_two_nonpos_iff`, `twistDefect_nonpos_iff_purity`, `wb_two_le_iff_area`. Not on a route |
@@ -2609,7 +2611,8 @@ the price; done since for every `SU(N)`, `N ≥ 2`, and `U(N)`, `N ≥ 1`, with 
 cluster induction in `SevenTree.coarse_seven_term_tree`, radius `1/452 ≈ 2.2 · 10⁻³` and constant `≈ 4.3 · 10²¹`;
 optimised in `SevenOpt.coarse_seven_term_opt`, radius `1/60` and constant `≈ 1.48 · 10¹⁵`; with the tail counted
 through the closed sets and the exact touching counts in `SevenClosedTail.coarse_seven_term_closed`,
-`≈ 5.7 · 10³ |s|⁸ + 5.8 · 10¹⁶ |s|⁹`); a coarse law, so "the coarse coupling begins at the seventh power of the fine one" is a statement about
+`≈ 5.7 · 10³ |s|⁸ + 5.8 · 10¹⁶ |s|⁹`; rooted to depth nine, the 79 closed sets of nine with the Fano
+surfaces (`ClosedNine.closed_holds_root`), in `SevenNine.coarse_seven_term_nine`, `≈ 5.7 · 10³ |s|⁸ + 5.7 · 10² |s|⁹ + 3.3 · 10¹⁸ |s|¹⁰`); a coarse law, so "the coarse coupling begins at the seventh power of the fine one" is a statement about
 the mean of one coarse plaquette and not yet about a coupling; nonzero temporal coupling, where one common link
 already correlates a plaquette with a word and these closed sets are not the right notion; other coarse sites
 (translation, not written) and the blocked field on a finite lattice; the reference coupling of the submission,
@@ -6413,6 +6416,93 @@ docstring relates the start of the chain to `FamilyOwnStart ⟹ FamilyVortexStar
 the area letter; `SheetKernel.lean` proves only `−W ≤ ω_k ≤ W_k`, at the linear rate. On the exact `ℤ₂` tori `ω_k < 0` in the
 confined phase (a test). Open also: the start and the loss from `FamilyOwnStart`, which the docstring calls bookkeeping
 not written here; it leaves `ρ (a c₀)² ≤ 1 + Δ a c₀`, and `FamilyOwnStart` does not bound the start cube's physical size.
+
+### `FluxTelescope.lean`: The chain's defects telescope; the start is the flux sectors below the vacuum
+
+**Kind.** Theorem (main ones: `defect_sum_eq`, `margin_eq`, `prod_telescope`, `weight_le`, `deficit_le`,
+`rate_antitone`, `deficit_le_of_below`, `below_iff_letter`, `sectors_le_card`, `timeChain`, `areaChain`,
+`xvortexDeficit_chain_eq`, `xvortexDeficit_chain_telescoped`, `vortexArea_of_areaStart`,
+`familyWilsonArea_of_areaStart`, `jointExistenceWithGap_of_areaStart`); Conjecture (`FamilyAreaStart`,
+`FamilyAreaStartHalves`, open; `FluxBelowVacuum`, a predicate on any chain).
+
+**What it proves.** Tom: "Yes, start there"; "Yes, write them". The lab `scratch_start_lab/` found that the chain's
+defects telescope; this is that, as theorems. **1.** In logarithms, **`defect_sum_eq`**:
+`Σ_{k<K} (E_k f_k − f_{k+1})/W_{k+1} = f_0 − f_K/W_K`, `W_K = ∏_{k<K} E_k`; **`margin_eq`**: the chain's margin
+`−log Φ₀ − Σ_k d_k/W_{k+1}` is `−log(Φ₀ Z₀) + log Z_K/W_K`. In products, **`prod_telescope`**:
+`∏_{k<K} (Z_k^b/Z_{k+1})^{b^{K−1−k}} = Z_0^{b^K}/Z_K`. **2.** `Chain E Φ Z`: each step raises the flux weight `Φ Z` to
+the power `E_k`, and `Z` at most so. **`weight_le`**: `Φ_K Z_K ≤ (Φ₀ Z₀)^{W_K}`; **`deficit_le`**:
+`Φ_K ≤ (Φ₀ Z₀)^{W_K}/Z_K`. `rate K = Z_K^{1/W_K}`, **`rate_antitone`**, `vac` its infimum. **`deficit_le_of_rate`**,
+**`deficit_le_of_below`**: `Φ₀ Z₀ ≤ θ · vac` gives `Φ_K ≤ θ^{W_K}`; **`below_iff_letter`**: the chain's bound is
+eventually at most `θ^{W_K}`, `θ < 1`, exactly when `FluxBelowVacuum`. **`sectors_le`**, **`sectors_le_card`**: with
+sectors each on its own chain, `Φ_K ≤ |S| θ^{W_K}` once every sector of the start is below `θ · rate K`. **3.** On
+the torus: **`timeChain`** (the period along `a` wound by their blocks, `E_k = b_k`), **`areaChain`** (`i` and then
+`a`, `E_k = b_k²`), **`xvortexDeficit_chain_eq`**: the bound of `TorusTwist.xvortexDeficit_chain` is exactly
+`(Φ(x₀) Z(x₀))^{4^K}/Z(x_K)`; **`xvortexDeficit_chain_telescoped`**. **4.** `crossTorus` (periods `c'` along `a`, `c`
+along `i`, `m` along the sheet), `FamilyAreaStart`, **`vortexArea_of_areaStart`**: `FamilyAreaStart` gives
+`VortexDecay.VortexArea` for scalar centre data in the time axis; **`familyWilsonArea_of_areaStart`**: the area law of
+every Wilson rectangle. `FamilyAreaStartHalves` (`FamilyAreaStart` and `NoFluxDecay`, scalar centre data in the time
+axis), **`jointExistenceWithGap_of_areaStart`**: the terminal.
+
+**The proof, in words.** A step `Φ' ≤ Φ^E · Z^E/Z'` multiplied by `Z'` is `Φ' Z' ≤ (Φ Z)^E` (`step_of_le`), so the
+defects never appear: iterating gives `weight_le`, and dividing by `Z_K` gives `deficit_le`. The logarithmic and the
+product identities are inductions on `K` whose last term cancels the new one. The rate falls because
+`Z_{k+1} ≤ Z_k^{E_k}`: both sides raised to `W_{k+1}` are `Z_{k+1}` and `(Z_k^{1/W_k})^{W_k E_k} = Z_k^{E_k}`
+(`pow_le_pow_iff_left₀`). With `Φ₀ Z₀ ≤ θ · rate K`, `(Φ₀ Z₀)^{W_K} ≤ θ^{W_K} Z_K`. Conversely, a letter `θ` eventually
+gives `Φ₀ Z₀ ≤ max(θ, ½) · rate K` at every large `K`, hence at every `K` by `rate_antitone`, hence against the
+infimum (`le_ciInf`). On the torus the steps are `VortexBlock.xvortexDeficit_mul_a` and `_mul_i` with `boxZ_mul_le`;
+the intermediate torus of each area step cancels (`area_factor_eq`). The door runs the area chain through
+`crossTorus m (c_k) (c_k)` and `crossTorus m (c_{k+1}) (c_k)`, ends at the cube (`crossTorus_cube`), turns
+`e^{−ρ(ac₀)²}` to the power `W_K²` into `e^{−ρ(am)²}` (`W_sq`, `cube_side_eq`, `Real.exp_nat_mul`), and moves every
+sheet to `−1` as `VortexBlock.vortexArea_of_blocks` does. The terminal door feeds `vortexArea_of_areaStart` to
+`VortexDecay.jointExistenceWithGap_of_halves`.
+
+**Route.** A door: `jointExistenceWithGap_of_areaStart` concludes the terminal from
+`FluxTelescope.FamilyAreaStartHalves` (status hypothesis), through `VortexDecay.jointExistenceWithGap_of_halves` and
+`SplitDoor`. Its other arrows are `FluxTelescope.FamilyAreaStart ⟹ VortexDecay.VortexArea`
+(`vortexArea_of_areaStart`) and `⟹ WilsonAreaLaw.FamilyWilsonArea` (`familyWilsonArea_of_areaStart`), with
+`IsScalar`, and the arrows between `Chain`, `FluxBelowVacuum` and `ChainLetter`. `JointFlux` uses
+`sectors_le_card`.
+
+**Status.** Route status: on a route, as a door from an open hypothesis. Proved, standard axioms
+(`scratch_flux_telescope/axioms.out`). Open: `FamilyAreaStart`, and `NoFluxDecay` with it. Its start slab has the sheet at the final size `m`, so in the dilute picture `Φ(x₀) ≈ m² ℓ^{c₀²}` and
+the start cross-section must grow like `√(log m)` lattice units (to zero in physical units). `vac` is an infimum; that
+it is `λ^{L₀}` for the time chain needs the spectral theory of the transfer operator, not used. Along `i` the exchange
+moves the cut, so the door uses the whole flux weight, not the sectors of `JointFlux`.
+
+### `JointFlux.lean`: The flux sectors along all three directions, the action of `(ZMod q)³`
+
+**Kind.** Theorem (main ones: `sector_invariant`, `Triple.nn_joint`, `joint_nonneg`, `joint_mul_le`, `marginal`,
+`sum_joint`, `excited_eq`, `time_sectors_le`, `gcentreTwists_commutes`, `gtriple`, `gjoint_nonneg`, `gjoint_mul_le`,
+`sum_gjoint`, `gPeriodDeficit_eq_joint`, `gPeriodDeficit_sectors_le`).
+
+**What it proves.** `FluxSplit` split the start by the flux along one direction and left the flux along the other two
+in its no-flux sector ("the split by all three needs the action of `(ZMod q)³`, not written"); the lab found the start
+failing there. **1.** `Commutes`, **`sector_invariant`**: a sector kernel `T P_e` of one twist is a symmetry of any
+twist commuting with it. `Triple`, `jointKernel e = T P⁰_{e₀} P¹_{e₁} P²_{e₂}`, `joint N e`. **`Triple.nn_joint`**: every
+joint kernel is positive; **`joint_nonneg`**, **`joint_mul_le`** (`Z_e(bP) ≤ Z_e(P)^b`). **`marginal`**:
+`Σ_{e₁,e₂} Z_{(e₀,e₁,e₂)} = Z_{e₀}`; **`sum_joint`**: `Σ_e Z_e = Z`; **`excited_eq`**: the excited sectors of the first
+twist are the joint sectors with `e₀ ≠ 0`. **`time_sectors_le`**: along their blocks, if every joint sector with flux
+along the first twist is below `θ · rate K` at the start period, the excited share at `W_K P₀` is at most
+`(q − 1) q² θ^{W_K}`. **2.** On their slices: **`gcentreTwists_commutes`**, **`gtriple`**, `gjoint`,
+**`gjoint_nonneg`**, **`gjoint_mul_le`**, **`sum_gjoint`**, **`gPeriodDeficit_eq_joint`** (the vortex deficit is the share
+of the joint sectors with flux along `i`), **`gPeriodDeficit_sectors_le`**.
+
+**The proof, in words.** `sector ρ T e` is `Σ_k c_k T(x, κᵏ y)`; a commuting twist `κ'` moves through `κᵏ` and is a
+symmetry of `T`, so it is a symmetry of the sector kernel. Applying `FluxCost.sector_nn` three times then gives a
+positive joint kernel, whose traces are nonnegative and gain the power `b` (`SliceGaussLaw.closed_replicate_nonneg`,
+`VortexBlock.closed_replicate_mul_le`). The sums are `FluxCost.closed_sector` and `closed_eq_sum_flux` for the last
+twist, then the middle one, then the first. The time chain is `FluxTelescope.sectors_le_card` with the joint sectors
+as the sectors and `|S₁| = (q − 1) q²` (`card_S₁`). On their slices the twists act by central fields, which commute
+pointwise (`TorusTwist.gsheetField_central`), and each is a symmetry of their kernel (`TorusTwist.gheat_sheet`).
+
+**Route.** No door's proof uses it. Its arrows are structural: `JointFlux.Commutes ⟹ FluxCost.Invariant`
+(`sector_invariant`) and `JointFlux.Triple ⟹ FluxCost.Invariant`, `⟹ JointFlux.Commutes` (the fields of `Triple`).
+It refines the one-direction split of `FluxSplit` and the time chain of `FluxTelescope`.
+
+**Status.** Route status: not on a route. Proved, standard axioms (`scratch_flux_telescope/axioms_joint.out`). Not
+joined to a door: the time chain bounds the deficit at long time periods on a fixed slice, and the area door also winds
+`i`, where the exchange moves the cut and the joint sectors of the new cut are not those of the old. Nothing here
+bounds a sector at the family's coupling.
 
 ### `SheetKernel.lean`: The twisted kernel along the twist's sheet, and the sheet's defect
 

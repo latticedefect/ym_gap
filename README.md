@@ -63,6 +63,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/MassGap.lean` | the mass gap stated in their language, with its elementary consequences; no `sorry` |
 | `YMGap/PhaseUniqueness.lean` | clustering of the mixed state forces every phase to agree with it; no `sorry` |
 | `YMGap/CentrelessGroup.lean` | on `PlaquetteAngle.lean` and their `YM/Gauge/Lie.lean`: **a simple group with no centre, `O(3) ⊕ 1₄ ⊂ U(7)`, and what the doors may ask of every simple group**. Theorem. `isSimple`, `scalar_eq_one`, `one_le_re_trace`, `not_familyScalarCentreHalves` (`FamilyScalarCentreHalves` is false), `norm_integral_walkWilson_ge` (no area law in the defining representation for this group), `familyCoarseAreaAll_holds`, `jointExistenceWithGap_of_coarseClass` (the coarse-area door needs `CoarseClassInput` alone), `coarseClassInput_models`. A door (`jointExistenceWithGap_of_coarseClass`); no `sorry` |
+| `YMGap/CentrelessDoors.lean` | on `CentrelessGroup.lean`, `StartExact.lean`, `FluxTelescope.lean` and `SheetDoor.lean`: **the vortex doors at a group with no centre ask line A's start**. Theorem. `noFlux_one`, `deficit_one` (the trivial twist), `noFluxDecay_iff` (`NoFluxDecay ↔ TorusStartAt` for centre element `1`), `familyCentreHalves_of_ownStart`, `torusStart_of_noFluxDecay`, `isSimpleSO`, `noCentreSO` (`SO(3) ⊕ 1₄` is simple with no centre), `torusStartSO_of_familyCentreHalves` and the three like it. Not a door; no `sorry` |
 | `YMGap/WilsonLoop.lean` | paths, holonomy and the Wilson loop on their `Configuration`; gauge invariance, the bound by one, the Wilson energy as a sum over elementary loops; no `sorry` |
 | `YMGap/WilsonLaw.lean` | their `wilsonLaw` is a probability measure at every β; loop expectations exist and are bounded by one; no `sorry` |
 | `YMGap/ZeroCoupling.lean` | the exact results at β = 0: disjoint regions are uncorrelated; loops through a once-used link vanish; no `sorry` |
@@ -7181,8 +7182,20 @@ no-flux half on the whole partition function: a reading, not proved here). The g
 needs no centre: the start of line A, `ReferenceGapAbove` of line B, R1, R5 (`PLAN.md`, fact F7). Physics, not Lean:
 `G₂` and `SO(3)` are expected to be gapped with no area law in any representation.
 
-**Not here.** `FamilyWilsonArea` refuted along a family of this group (it needs the divisibility of the family's side,
-not read); `SO(3)` and `G₂` as `GaugeGroup`s.
+**At a group with no centre at all (same day, `YMGap/CentrelessDoors.lean`; Tom: "Yes, prove it").** With the trivial
+twist every twisted trace is the trace, so the excited flux sectors vanish, the no-flux sector is the whole partition
+function (`noFlux_one`) and the vortex deficit is zero (`deficit_one`); for centre data with element `1`,
+`NoFluxDecay` is exactly line A's start at that family (`noFluxDecay_iff`, `TorusStartAt`). So line A's start gives
+`FamilyCentreHalves` for every group (`familyCentreHalves_of_ownStart`), and at a group whose only central element is
+the identity each vortex input carrying `NoFluxDecay` (`FamilyCentreHalves`, `FamilyAreaStartHalves`,
+`FamilyVortexTwistHalves`, `FamilySheetPurityHalves`) asks line A's start (`torusStart_of_noFluxDecay`).
+`Centreless.gaugeSO`, `SO(3) ⊕ 1₄`, is such a group: simple (`isSimpleSO`; its rotation curves have determinant one
+because `rot J t = rot J (t/2)²`) and with no centre (`noCentreSO`: commuting with four rotations makes an element
+diagonal with equal first entries `λ`, and `λ² = λ³ = 1`). Each of the four inputs then gives line A's start along a
+family of `SO(3) ⊕ 1₄` that their construction makes (`torusStartSO_of_familyCentreHalves` and the three like it).
+
+**Not here.** `FamilyWilsonArea` refuted along a family of `O(3) ⊕ 1₄` (it needs the divisibility of the family's
+side, not read); `G₂` as a `GaugeGroup`.
 
 ## Build
 

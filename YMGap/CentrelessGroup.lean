@@ -47,7 +47,8 @@ Wilson loops in the defining representation. A group with neither is in the clas
 Nothing here is about their proof: `YangMills.jointExistence` is untouched, and their construction is used. It is
 about this project's inputs. For a simple group with no nontrivial scalar centre the flux half of the vortex line
 (route R7) is impossible (the doors that ask a scalar centre with `q ≥ 1`) or empty (the doors that allow `q = 0`,
-`VortexDecay.FamilyCentreHalves`, `FluxTelescope.FamilyAreaStartHalves`, whose twist is then trivial). So the vortex
+`VortexDecay.FamilyCentreHalves`, `FluxTelescope.FamilyAreaStartHalves`, whose twist is then trivial, so that they
+ask line A's start: `CentrelessDoors`). So the vortex
 line cannot carry the gap for every simple group, and the gap has to come from an input that needs no centre: the
 start of line A, `ReferenceGapAbove` of line B, R1, R5.
 
@@ -59,9 +60,9 @@ failure of the defining-representation area law exact.
 
 * `FamilyWilsonArea` refuted along a family of `gauge`: it needs rectangles of the door's shape (`2^p R = side`,
   `p + q' ≥ 1`) of growing physical area, so the divisibility of the family's side, which was not read.
-* The doors that allow `q = 0`, reduced in Lean to the no-flux half on the whole partition function: a reading here,
-  not a theorem.
-* `SO(3)` and `G₂` themselves as `GaugeGroup`s.
+* The doors that allow `q = 0`: proved to ask line A's start at a group with no centre in `CentrelessDoors`, which
+  also builds `SO(3) ⊕ 1₄` (`isSimpleSO`, `noCentreSO`).
+* `G₂` as a `GaugeGroup`.
 -/
 
 set_option autoImplicit false

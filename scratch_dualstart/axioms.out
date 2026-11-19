@@ -1,0 +1,10 @@
+'YangMills.TorusCover.logSum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusCover.sum_anear_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusCover.bfar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusCover.closedSum_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusCover.dDual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusCover.twistKept_defect_le_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusCover.twistKeptDefect₂_le_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusCover.twistKept_defect_ge_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusCover.twistKeptDefect₂_ge_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

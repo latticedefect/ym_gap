@@ -168,3 +168,12 @@ dual start: (i) `liftClu` and the equivalence of near clusters (with the faces `
   `≥ separation a b + 1` sites), `coverNumber 0 X ≥ |X|` (`coverNumber_realized`, `halo_zero`).
 * Note: `graph.py` stops while another session's uncommitted `YMGap/OddFromEven.lean` has no compiled output; the
   TorusClusters commits did not regenerate the dag graph (regenerate once that module is compiled or committed).
+
+## Step 4 done and joined (2026-11-19, `DualStart`)
+
+`share` (one definition for every share: the earlier `if P z` with an arbitrary `P` against the `if` of a specific
+condition timed out in `whnf` on the decidability instances), `logSum_split`, `nearEquiv`, `anear_proj`, `card_fibre`,
+`sum_projF`, `sum_anear_double`, `bfar_le`, **`closedSum_defect_le`**, `Zs_dual_eq`, **`dDual_eq`**,
+`twistKept_defect_le_dual` / `_ge_dual`, `twistKeptDefect₂_le_dual` / `_ge_dual`. Receipt `axioms.out` (standard).
+Logs: `check_split.log`, `check_near.log`, `check_join.log`, `olean.log`. Next on this thread: the door from a
+twist-kept start (read `PenaltyOne`, `BoxDoor`, `ChessBound` first; Tom's colour-plane reading above).

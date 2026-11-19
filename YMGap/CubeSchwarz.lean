@@ -36,11 +36,10 @@ holds for every marking (`schwarz_marking`), the chessboard gives `‖⟨X⟩‖
 
 ## What it does not do
 
-The vector `v` of the 48 copies is fixed by the cube (its configuration is), but its vacuum part is not controlled
-here: a gap on the cube-invariant sector bounds `⟪v, e^{−τH} v⟫` by `|⟪Ω, v⟫|² + κ^{2n}‖v‖²`, and the bound on the
-word needs `⟪Ω, v⟫` to tend to the product of the copies' vacuum parts and `‖v‖` to stay bounded as the copies move
-apart (`a → ∞`): clustering of 48 groups. That is open, and so is the door to the terminal from the cube-invariant
-gap. Nothing here is on the lattice.
+Nothing here controls the vacuum part of `v`, or its norm, as the copies move apart (`a → ∞`). Nothing here says
+which sector `v` lies in. `CubeCluster` gives the clustering of the 48 groups. `CubeGap` gives the door from the gap
+of the cube-invariant sector. There `v` is cube-invariant only for a real word, one whose tokens are their own
+conjugates, and every word is a sum of real words. Nothing here is on the lattice.
 -/
 
 set_option autoImplicit false

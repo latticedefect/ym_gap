@@ -1,0 +1,7 @@
+'YangMills.GroundCube.ground_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSector.contracts_of_gapAboveOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSector.place_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSector.selected_fixed_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSector.cubeGap_of_gapAboveOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSector.jointExistenceWithGap_of_mixedCubeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSector.mixedCubeGap_of_oneScaleGap' depends on axioms: [propext, Classical.choice, Quot.sound]

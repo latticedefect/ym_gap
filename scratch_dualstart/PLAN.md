@@ -119,3 +119,7 @@ faces `(x, q) ↦ (π x, q)`, `Adj`/`d2`/closedness/`Clash` preserved inside a b
 cluster bijection (restrict to clusters with nonzero coefficient: their union is linked, by `Tests` and the connected
 conflict graph, hence inside a ball once it has `< n/8` sites; `pot R (π ∘ z) = pot R z` ⇒ same coefficient).
 Small `n` (below a threshold `N₀`): `dDual(n) ≤ log closedSum n ≤ 6 n⁴ y` (all subsets), absorbed in the constant.
+* (later, uncommitted) `TorusCover`: `projF`, `projQ`, **`d2_proj`** (sep + 1 < n), `sep_of_d2`, `projF_inj`,
+  **`adj_proj`** (n > 4), `liftF`, `projF_liftF`, **`adj_lift`** (n > 4). Next: closedness of `projF '' γ` and of the
+  lifted set for a polymer whose bases lie within `r` of a site (`2r + 2 < n`), polymers down/up (`projPoly`,
+  `liftPoly`), `Clash` both ways, then clusters.

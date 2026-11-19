@@ -81,18 +81,28 @@ the orbits of conjugation, checked on `Q8` against the full kernel.
 * **`Q8`, `2T`** (one-site slice, tori `1×1×1×L`, `β = 0.3, 1, 2, 4`, `L = 1 … 4`): **the exchange through `ℓ` fails
   in every case**, by `−4·10⁻⁶` (`2T`, `β = 0.3`, `L = 4`) to `−5.3` (`Q8`, `β = 4`) (`ell_dm.out`); the exchanges
   with `c = i, a` (the triangle of the sheet's sublattice) hold in every case.
+* **`Q8` on the slice `2×1×1`** (Tom: "test Q8 on a 2×1×1 slice"; `ell_q8_211.py`, `.out`): `8⁶` states, reduced to
+  the `8960` orbits of the gauge group `Q8 × Q8`; the reduction checked against the full kernel (`ℤ₂` on `2×1×1`,
+  `Q8` on `1×1×1`) and the sixteen sectors against the sum over the `8⁸` configurations of the torus `2×1×1×1`
+  (`4·10⁻¹⁶`); at `L = 1` the torus is `1×1×1×2` with `i` and `j` exchanged, and the numbers agree with it. On the
+  new tori `2×1×1×L`, `L = 2, 3, 4`, and at `L = 1`, for `β = 0.3, 1, 2, 4`: **the exchange through `ℓ` fails in every
+  case**, by `−5·10⁻⁶` (`β = 0.3`, `L = 4`) to `−12.9` (`β = 4`, `L = 3`); the exchanges with `c = i, a` hold in every
+  case.
 * **Why that line** (`ell_kappa.out`). The product of the sheet's colour `{i, a}` and the colour `{m, j}` is a twist
   on two complementary planes, of odd 't Hooft intersection `κ = n·ñ/4 = n₀₁n₂₃ + n₀₂n₁₃ + n₀₃n₁₂` (the sector of
   half-integer topological charge); the matchings through `ℓ` are exactly the pairs of complementary planes. Over all
   35 lines in all orientations, the only exchanges that fail at sheet length one are those whose two factors have `κ`
   even and whose product has `κ` odd, and for `β ≥ 2` (`Q8`) and `β = 4` (`2T`) every one of them fails; the
   exchanges with a factor of odd `κ` hold everywhere; the exchanges with all three `κ` even fail only at lengths `3`,
-  `4` for some `β` (the kind of the failing line of the three-period tests).
+  `4` for some `β` (the kind of the failing line of the three-period tests). On `Q8`'s slice `2×1×1` the same:
+  only the exchanges into odd `κ` from even factors fail at length one, every one of them for `β ≥ 2`; those with a
+  factor of odd `κ` hold everywhere; those with all three `κ` even fail at `β = 1` from length `2`.
 
 So `SheetColour.SheetColourExchange`, which asks the exchange for every colour `c ≠ j`, is false for `Q8` and `2T` on
 these tori through its colour `c = m`. What the tests leave is the exchange inside the sheet's sublattice, `c = i, a`.
-Not tested: non-abelian groups on slices with more than one site (`Q8` on `2×1×1` has `8⁶` states), and `ℤ₂` on a
-slice with no period one (`2×2×2` has `2²⁴` states).
+Not tested: `Q8` on the slice `1×1×2` (the colour's own direction doubled; `1×2×1` is `2×1×1` with `i` and `a`
+exchanged) and on larger slices, `2T` on slices with more than one site, and `ℤ₂` on a slice with no period one
+(`2×2×2` has `2²⁴` states).
 
 ## What is not here
 

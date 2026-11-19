@@ -987,7 +987,10 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   topological charge); over all 35 lines, the exchanges that fail at length one are exactly those whose factors have
   `κ` even and whose product has `κ` odd. So `SheetColourExchange` (every `c ≠ j`) is false for `Q8`, `2T` on those
   tori; what the tests leave is the exchange inside the sheet's sublattice (`c = i, a`). Recorded in `TwistFano`'s
-  header. Not tested: non-abelian slices with more than one site, `ℤ₂` with no period one.
+  header. **`Q8` on the slice `2×1×1`** (Tom: "test Q8 on a 2×1×1 slice"; `ell_q8_211.py`: `8⁶` states reduced to
+  `8960` gauge orbits, checked against the full sum over the `8⁸` configurations of `2×1×1×1`): the exchange through
+  `ℓ` fails at every `β` and `L` there too (`−5·10⁻⁶` to `−12.9`), `c = i, a` hold, and the same `κ` pattern. Not
+  tested: `Q8` on `1×1×2` and larger slices, `2T` with more than one site, `ℤ₂` with no period one.
   Not done: `VortexArea`; the whole plane `p = q' = 0`; `TYInequality` itself (its constant `2` is false for `Q8`).
 - To do: C4, `periodic_ode_ratio` (`openai-math/lean/OAI/Probability/ClassicalON/PeriodicODE.lean`): a positive
   periodic `F` with `F'' ≥ −δF` has `F(x)/F(y) ≥ 1 − δP²/2`. It is calculus only; copy it adapted to this pin

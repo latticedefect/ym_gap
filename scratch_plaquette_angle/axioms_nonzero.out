@@ -13,3 +13,7 @@
 'YangMills.SevenNonzero.coefficient_eq_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SevenNonzero.coefficient_ne_zero_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SevenNonzero.coarse_loop_seven_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.exists_central_unitary_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.coefficient_eq_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.coefficient_ne_zero_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.coarse_loop_seven_u' depends on axioms: [propext, Classical.choice, Quot.sound]

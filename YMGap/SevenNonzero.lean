@@ -7,7 +7,7 @@ import YMGap.SevenTerm
 
 ## Where this comes from
 
-Tom, 2026-11-18: "Finish the coefficient"; then "now do SU(2)".
+Tom, 2026-11-18: "Finish the coefficient"; then "now do SU(2)"; then "now do U(N)".
 
 `YMGap/SevenTerm.lean`: through the potential `D` the coarse plaquette of `1 + i + j` moves first at order seven, with
 coefficient `termA`, a sum over the closed sets of seven plaquettes, which are the nineteen Fano spheres
@@ -69,9 +69,13 @@ The coefficient in a finite region.
   `termA = −(1/2)¹⁴ · #(closed sets)`; **`coefficient_ne_zero_su2`**; **`coarse_loop_seven_su2`**: the tilted mean
   is `(s/2)⁷ · #(closed sets) · (1/2)¹⁴ + O(s⁸)`.
 
+* `U(N)`, every `N ≥ 1`: `exists_central_unitary_sq` (`i · 1`, `i² = −1`); **`coefficient_eq_u`**,
+  **`coefficient_ne_zero_u`**, **`coarse_loop_seven_u`**: the value of `SU(N)`, `N ≥ 3`, `2 (1/(2N))⁸ (1/N)⁶`.
+
 ## What is not here
 
-* `U(N)` and other groups (the centre of `U(N)` is the whole circle, so `ω² ≠ 1` is available; not stated).
+* Other gauge groups (any closed subgroup of `U(N)` is a `Gauge`): the results above need `ScalarCommutant`, the mean
+  of `ret` zero, and either a central `ω` with `|ω| = 1`, `ω² ≠ 1` or real traces; no other group is checked here.
 * The constant of `O(s⁸)` grows with the number of plaquettes of the region (`SevenTerm`); the Haar kinetic law only
   (zero temporal coupling); one half-step.
 * Nothing on the weak-coupling levels below their reference coupling, nor on `WordLossContraction`.
@@ -819,6 +823,62 @@ theorem coarse_loop_seven_su2 (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ 
           + (1 + 2) ^ F.card * (F.card * 2 / 2 * Real.exp (F.card * 2 / 2)))
         * Real.exp (F.card * 2 / 2) * |s| ^ 8 :=
   coarse_loop_seven_of _ L F hF k hk _ (sphereValueIs_su2 L k) integral_ret_su2 hs X
+
+/-! ### `U(N)` -/
+
+/-- `U(n + 1)` holds `i · 1`, of modulus one, whose square is `−1`. -/
+lemma exists_central_unitary_sq (n : ℕ) :
+    ∃ (z : (UnitaryCommutant.unitaryGauge n).El) (ω : ℂ),
+      (UnitaryCommutant.unitaryGauge n).mat z = ω • 1 ∧ ‖ω‖ = 1 ∧ ω ^ 2 ≠ 1 := by
+  have hωs : Complex.I * star Complex.I = 1 := by
+    rw [Complex.star_def, Complex.conj_I, mul_neg, Complex.I_mul_I, neg_neg]
+  refine ⟨⟨⟨Complex.I • 1, LetterCoupling.scalar_mem_unitary hωs⟩, Subgroup.mem_top _⟩, Complex.I, rfl,
+    Complex.norm_I, ?_⟩
+  rw [Complex.I_sq]
+  norm_num
+
+open Classical in
+/-- **The coefficient of order seven for `U(N)`**, every `N ≥ 1`: `termA = −2 (1/(2N))⁸ (1/N)⁶ · #(closed sets of
+seven)`. The centre of `U(N)` is the whole circle; `i · 1` kills every orientation but the two. -/
+theorem coefficient_eq_u (n : ℕ) (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) :
+    termA (UnitaryCommutant.unitaryGauge n) (fun _ => (UnitaryCommutant.unitaryGauge n).price) (regionWord L F hF)
+      (ret (UnitaryCommutant.unitaryGauge n)) (restrictWord L (coarseLoop k) hk) 7
+      = -(((Finset.univ : Finset {f : Face // f ∈ F}).powersetCard 7 |>.filter fun S =>
+          ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S).card : ℝ)
+          * surfaceValue (UnitaryCommutant.unitaryGauge n) := by
+  obtain ⟨z, ω, hz, hω, hω2⟩ := exists_central_unitary_sq n
+  exact coefficient_eq _ L F hF (UnitaryCommutant.scalarCommutant_unitaryGauge n) hz hω hω2 k hk
+
+/-- **For `U(N)`, `N ≥ 1`, the coefficient of order seven is not zero** in any region holding a closed set of seven
+plaquettes on the coarse loop, a Fano surface. -/
+theorem coefficient_ne_zero_u (n : ℕ) (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L)
+    (hS : ∃ S : Finset {f : Face // f ∈ F}, S.card = 7 ∧
+      ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S) :
+    termA (UnitaryCommutant.unitaryGauge n) (fun _ => (UnitaryCommutant.unitaryGauge n).price) (regionWord L F hF)
+      (ret (UnitaryCommutant.unitaryGauge n)) (restrictWord L (coarseLoop k) hk) 7 ≠ 0 := by
+  obtain ⟨z, ω, hz, hω, hω2⟩ := exists_central_unitary_sq n
+  exact coefficient_ne_zero _ L F hF (UnitaryCommutant.scalarCommutant_unitaryGauge n) hz hω hω2 k hk hS
+
+open Classical in
+/-- **For `U(N)`, `N ≥ 1`**: the tilted mean of `ret` on the coarse loop is
+`(s/2)⁷ · #(closed sets of seven) · 2 (1/(2N))⁸ (1/N)⁶` up to `K |s|⁸`. -/
+theorem coarse_loop_seven_u (n : ℕ) (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) {s : ℝ} (hs : |s| ≤ 1)
+    (X : {u : Link // u ∈ L} → (UnitaryCommutant.unitaryGauge n).El) :
+    |SpatialFirstOrder.tilt (UnitaryCommutant.unitaryGauge n) 0 s
+        (fun Y => ∑ p, (UnitaryCommutant.unitaryGauge n).price
+          (hol (UnitaryCommutant.unitaryGauge n) (regionWord L F hF p) Y))
+        (fun Y => ret (UnitaryCommutant.unitaryGauge n)
+          (hol (UnitaryCommutant.unitaryGauge n) (restrictWord L (coarseLoop k) hk) Y)) X
+        - (s / 2) ^ 7 * (((Finset.univ : Finset {f : Face // f ∈ F}).powersetCard 7 |>.filter fun S =>
+          ClosedOn (regionWord L F hF) (restrictWord L (coarseLoop k) hk) S).card : ℝ)
+          * surfaceValue (UnitaryCommutant.unitaryGauge n)|
+      ≤ 2 * 1 * ((1 + (2 / 2 * Real.exp (2 / 2) + 2 ^ 2 / 4)) ^ F.card
+          + (1 + 2) ^ F.card * (F.card * 2 / 2 * Real.exp (F.card * 2 / 2)))
+        * Real.exp (F.card * 2 / 2) * |s| ^ 8 := by
+  obtain ⟨z, ω, hz, hω, hω2⟩ := exists_central_unitary_sq n
+  exact coarse_loop_seven_of _ L F hF k hk _
+    (sphereValueIs_center _ L (UnitaryCommutant.scalarCommutant_unitaryGauge n) hz hω hω2 k)
+    (integral_ret_eq_zero _ hz (ne_one_of_sq_ne_one hω2)) hs X
 
 end region
 

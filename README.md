@@ -2506,7 +2506,7 @@ a surface: every link of the loop on one of its plaquettes, every other link on 
 lattice area of the tilted coarse plaquette, seven, and not its flat area, three.
 
 Not here: that the seventh order is not zero (the bound is one-sided; the coefficient depends on the group and
-the price; done since for every `SU(N)`, `N ≥ 2`, with the Wilson price: `SevenNonzero.coarse_loop_seven_su`, `coarse_loop_seven_su2`); a constant uniform in the volume (it grows with `|F|`; combining with `tilt_cluster_couplings` is not
+the price; done since for every `SU(N)`, `N ≥ 2`, and `U(N)`, `N ≥ 1`, with the Wilson price: `SevenNonzero.coarse_loop_seven_su`, `coarse_loop_seven_su2`, `coarse_loop_seven_u`); a constant uniform in the volume (it grows with `|F|`; combining with `tilt_cluster_couplings` is not
 done); a coarse law, so "the coarse coupling begins at the seventh power of the fine one" is a statement about
 the mean of one coarse plaquette and not yet about a coupling; nonzero temporal coupling, where one common link
 already correlates a plaquette with a word and these closed sets are not the right notion; other coarse sites

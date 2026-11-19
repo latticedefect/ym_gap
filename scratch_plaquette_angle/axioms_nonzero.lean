@@ -15,3 +15,7 @@ open YangMills YangMills.SevenNonzero
 #print axioms coefficient_eq_su2
 #print axioms coefficient_ne_zero_su2
 #print axioms coarse_loop_seven_su2
+#print axioms exists_central_unitary_sq
+#print axioms coefficient_eq_u
+#print axioms coefficient_ne_zero_u
+#print axioms coarse_loop_seven_u

@@ -7271,6 +7271,45 @@ connected group; each group has its own door (`jointExistenceWithGapAt_of_startA
 (`not_connected₂`) and the start fails there (`startAt₂_false`). The connected start is open, and the terminal at a
 group with several components is not reached by it.
 
+## Letters as bits: the `ℤ/2` code of the torus and the codes of the doubling cell (2026-11-19)
+
+Tom, 2026-11-19: "the words is the code right"; "the code is letter the calender is time, and the words is that
+ordering"; "CAN YOU try and make that connections"; "doubling the torus gives the more matrixes and stack and increases
+dimensions up". Modules `FlatCode`, `CellCode`; axioms receipt `scratch_z2vacua/compile_code.out` (standard).
+
+**What their letters are.** A letter of their words (`Register.Token`) is a degree and a coefficient vector in the
+space of local gauge-invariant field polynomials (`Labels.Frame`), placed at strictly increasing times: words are
+letters in time order. They are not bits, and no theorem makes them so for a general group.
+
+**Where the letters are bits.** In the `ℤ/2` sector of `TwoComponent` a link variable is a bit, a plaquette is a
+parity check (`Z2Torus.d1` is the parity-check matrix), the Wilson action is twice the weight of the syndrome
+(`Z2Gauge.energy_sig`), the partition function is its weight enumerator (`Z2Gauge.partition_eq`), and the duality of
+`Z2Vacua` is the MacWilliams identity (`Zs_cycles`, from `Z2Poisson.poisson`). `FlatCode` counts the code: the flat
+fields number exactly `2^{n⁴+3}` (`card_flat`); every flat field is a gauge field plus `∑ h_ν theta_ν`, its four
+holonomies (`flat_decomp`); a flat field with trivial holonomy is a gauge field (`exact_of_hol`). Up to gauge there
+are sixteen code words, `(ℤ/2)⁴`; on a slice, the three spatial ones are the eight vacua of the counterexample. Doubling
+`n → 2n` keeps them and lengthens every circle.
+
+**The doubling cell carries the codes.** Doubling the torus puts a cell of side two under each site; their `Site 2`
+is that cell, `(ℤ/2)⁴`. `CellCode`: a `ℤ/2` field on `(ℤ/2)^m` whose four corners sum to zero on every plaquette is
+exactly an affine field, in every dimension (`plaqEven_iff_affine`, the Reed–Muller code `RM(1, m)`, `2^{m+1}`
+words, `card_plaqEven`). On the cell `2³`, sites in binary order, these are the Hamming code `[8, 4, 4]` of
+`E8Names` (`hamming_eq_cell`, by the kernel): Turyn's generators `255, 240, 204, 170` are the constant and the three
+coordinates of the cell. On `2⁴`, their `Site 2`, every nonconstant word has weight `8` (`weights_four`):
+`[16, 5, 8]`. Doubling the cell in one direction is Plotkin's `(u, u + v)` (`doubling`): length `×2`, dimension `+1`,
+distance `×2`. Three cells `2³` give the Golay code (`golay_three_cells`, with `GolayTuryn.turyn_eq_golay`).
+
+| Object | Code | Lean |
+|---|---|---|
+| the coarse plaquette's closed surface (7 plaquettes) | Fano, `[7, 4, 3]` | `CoarseFano.surface_code_eq_hamming_puncture` |
+| the doubling cell `2³` | Hamming `[8, 4, 4]` = `RM(1, 3)` | `CellCode.hamming_eq_cell` |
+| their `Site 2` (`2⁴`) | `RM(1, 4)` = `[16, 5, 8]` | `CellCode.weights_four`, `doubling` |
+| three cells `2³` | Golay `[24, 12, 8]` | `CellCode.golay_three_cells` |
+| the flat `ℤ/2` fields on their torus | `[4n⁴, n⁴ + 3]`, sixteen classes up to gauge | `FlatCode.card_flat`, `flat_decomp` |
+
+**Not here.** The cell's code is a set of `ℤ/2` fields on sites, not a set of their letters; it is not the Wilson
+weight of a cell. Nothing here is on the route to the sorry.
+
 ## Build
 
     lake exe cache get

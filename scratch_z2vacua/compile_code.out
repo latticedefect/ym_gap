@@ -1,0 +1,9 @@
+== FlatCode
+== CellCode
+'YangMills.Z2Torus.card_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Z2Torus.exact_of_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellCode.plaqEven_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellCode.hamming_eq_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellCode.weights_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellCode.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellCode.golay_three_cells' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+import YMGap.SheetDoor
+open YangMills.SheetDoor
+#print axioms jointExistenceWithGap_of_vortexTwists
+#print axioms familyVortexTwists_of_purity
+#print axioms vortexTwistHalves_of_purity
+#print axioms jointExistenceWithGap_of_sheetPurity

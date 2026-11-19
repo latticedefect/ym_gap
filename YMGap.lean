@@ -252,3 +252,4 @@ import YMGap.SheetArea
 import YMGap.SheetColour
 import YMGap.TwistFano
 import YMGap.TwistMirror
+import YMGap.SheetDoor

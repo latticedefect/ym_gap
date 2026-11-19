@@ -1,0 +1,4 @@
+'YangMills.SheetDoor.jointExistenceWithGap_of_vortexTwists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetDoor.familyVortexTwists_of_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetDoor.vortexTwistHalves_of_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetDoor.jointExistenceWithGap_of_sheetPurity' depends on axioms: [propext, Classical.choice, Quot.sound]

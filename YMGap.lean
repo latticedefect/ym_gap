@@ -237,6 +237,7 @@ import YMGap.SphereFusion
 import YMGap.SphereRun
 import YMGap.SphereCerts
 import YMGap.SphereValue
+import YMGap.SphereOrient
 import YMGap.VortexLetter
 import YMGap.VortexBlock
 import YMGap.SheetKernel

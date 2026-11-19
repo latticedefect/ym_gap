@@ -16,9 +16,12 @@ spatial sheets with the twist by `negEl`: for every joint sector `e ∈ (ZMod 2)
 
 1. **(A) slice → 4D.** `Z_e(M) = (1/8) Σ_k χ(k·e) Z_k(M)`, `Z_k` the partition function of the torus `n³ × M` with
    the 't Hooft twist by `negEl^{k_i}` in the planes `(i, time)`. Slice half: **done**, `SectorFourier.joint_fourier`
-   (joint sector = character sum of twisted traces). 4D half: open — a three-sheet version of
-   `TorusTwist.xtwistZ_eq_twTrace` (one sheet there), and `gZ_const`-type `rfl`s identifying the cubic slice with the
-   general one (`TorusLeaf.gZ_const` is `rfl`).
+   (joint sector = character sum of twisted traces). 4D half: **done**, `SectorTorus` (2026-11-19): the one-sheet
+   proof of `TorusTwist.xtwistZ_eq_twTrace` for any central leaf keeping the spatial plaquettes
+   (`xleafZ_eq_twTrace`); three sheets (`xtripleTwist`, the product of the three 't Hooft twists,
+   `xtripleZ_eq_twTrace`); carried to the cube by a cast (`twTrace_eq_xleafZ_of_rest`); and
+   **`brickSectorZ_xtwist`**: `brickSectorZ … e M = Re[(1/q³) Σ_r χ(−r·e) xtwistZ (slabX n M) (xtripleTwist …)]`, the
+   torus with periods `(M; n, n, n)` (`slabX`). Receipt `axioms_torus.out`.
 2. **(B) low temperature, general periods.** `Z_k = 2^{−4V} Σ_s y^{|c_k + d1 s|} = 2^{−4V} |ker d1| Σ_{ω closed,
    flux(ω) = (k in time planes, 0 in spatial planes)} y^{|ω|}`. Needs `d1`, `d2`, closedness, the 6 coordinate fluxes
    on `XSite` (today `Z2Torus` is cubic only). Cubic analogue: `TwistProduct.twistZ_eq`, `TwistKept`.
@@ -44,4 +47,4 @@ bulk; (E) ~ 150. Several sessions.
 
 ## Order
 
-(A) 4D half → (B) → (C) → (D) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
+(A) 4D half (done, `SectorTorus`) → (B) → (C) → (D) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.

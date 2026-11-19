@@ -297,6 +297,7 @@ import YMGap.QuarterTwist
 import YMGap.SectorStart
 import YMGap.SectorProduct
 import YMGap.SectorFourier
+import YMGap.SectorTorus
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

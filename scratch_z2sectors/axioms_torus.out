@@ -1,0 +1,6 @@
+'YangMills.SectorTorus.xleafZ_eq_twTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorTorus.xleafTwist_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorTorus.xtripleZ_eq_twTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorTorus.twTrace_eq_xleafZ_of_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorTorus.joint_xtwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorTorus.brickSectorZ_xtwist' depends on axioms: [propext, Classical.choice, Quot.sound]

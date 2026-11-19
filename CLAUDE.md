@@ -22,15 +22,23 @@ Facts only, in the manner of the repository's own `CLAUDE.md`. Written 2026-11-1
   its changes recorded in a `.pin.diff`.
 - **Not ours, never edited.** `YM/`, the eleven top-level files of the submission, `OAI/`, `Definitions/`: byte for
   byte, hashes in `SPEC.sha256` and `OAI.sha256`. `shasum -a 256 -c SPEC.sha256 | grep -v ': OK$'` prints nothing.
-- **Checking Lean.** One module at a time: `lake env lean YMGap/<M>.lean`; to let later files import it,
-  `lake env lean -o .lake/build/lib/lean/YMGap/<M>.olean YMGap/<M>.lean`. The Lean MCP (`lean-lsp`) gives
-  diagnostics and goals. A whole `lake build YMGap` compiles their 9,467 modules first (about two and a half hours,
+- **Checking Lean.** One module at a time, through the shared queue: `scripts/lean_check.sh YMGap/<M>.lean`; to let
+  later files import it, `scripts/lean_check.sh -o YMGap/<M>.lean` (writes `.lake/build/lib/lean/YMGap/<M>.olean`).
+  The script lets one command-line check run at a time across all sessions and waits until 30% of memory is free
+  (several sessions' checks at once filled swap on 2026-11-18). The Lean MCP (`lean-lsp`) gives
+  diagnostics and goals; it refuses a file whose imports were compiled by `lake env lean -o` ("imports are out of
+  date"), so test such a file with a scratch file through `scripts/lean_check.sh`. A whole `lake build YMGap` compiles their 9,467 modules first (about two and a half hours,
   41 GB): only on Tom's ask.
 - **The graph is generated.** `python3 scripts/graph.py` reads the compiled project and writes `dag/`; no status is
   typed by hand. `dag/THEIR_LIBRARY.md` comes from `python3 scripts/their_library.py`,
   `dag/THEIR_WIRING.md` from `python3 scripts/their_wiring.py`.
 - **A new module** gets, in the commit that adds it: its `import` in `YMGap.lean`, its area in `scripts/graph.py`
   (`AREAS`), a regenerated `dag/`. `dag/INVENTORY.md` §Checks lists what is missing.
+- **Shared files.** `YMGap.lean`, `scripts/graph.py`, `PLAN.md`, `README.md` and `dag/` are edited by several sessions
+  at once. Commit only your own lines: when another session has uncommitted lines in such a file, stage HEAD's version
+  plus your edit (`git hash-object -w --stdin`, then `git update-index --cacheinfo 100644,<hash>,<path>`) and commit
+  without a pathspec; `git commit -- <path>` takes their lines too. Regenerate `dag/` and the viewer in the commit
+  that adds your module, and say in the message when the reading includes another session's uncommitted modules.
 - **Where prose goes.** In this folder. Results in prose: the sections of `README.md`. The record of a step: its
   commit message and the docstring of its module. Experiments: `scratch_<name>/` in this folder, with the script
   and its receipts. A step of this work writes nothing in `thesis_final/`: no chapter edit and no entry in

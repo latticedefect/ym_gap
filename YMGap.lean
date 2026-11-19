@@ -292,3 +292,4 @@ import YMGap.LetterBits
 import YMGap.ParitySwap
 import YMGap.OddFromEven
 import YMGap.ThreeMirrors
+import YMGap.DiagonalPositivity

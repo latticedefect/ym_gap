@@ -240,6 +240,7 @@ import YMGap.SphereValue
 import YMGap.SphereOrient
 import YMGap.SevenNonzero
 import YMGap.SevenUniform
+import YMGap.SevenTree
 import YMGap.VortexLetter
 import YMGap.VortexBlock
 import YMGap.SheetKernel

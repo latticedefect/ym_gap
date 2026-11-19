@@ -61,7 +61,8 @@ plaquettes. This file removes the growth.
   (2026-11-15) bound covariances of `wilsonLaw` on their torus uniformly in the volume, one plaquette at a time,
   with `κ ≤ 21` (`PlaquetteCount`), for `|β| < 3.9 · 10⁻³`, with no counting of connected sets. They bound a
   covariance; they do not give a mean to a fixed order with its coefficient, and they are on their torus, not on a
-  region of `ℤ⁴`. Whether their recursion gives this expansion with their constants is not tried.
+  region of `ℤ⁴`. Their recursion, carried to this expansion, is `YMGap/SevenTree.lean`: radius `1/452`, constant
+  `≈ 4.3 · 10²¹`.
 * The Haar kinetic law only (zero temporal coupling); one half-step; no infinite-volume limit is stated (the
   uniformity is what one would need for it).
 * Nothing on the levels below their reference coupling, nor on `WordLossContraction`.

@@ -2605,7 +2605,8 @@ lattice area of the tilted coarse plaquette, seven, and not its flat area, three
 
 Not here: that the seventh order is not zero (the bound is one-sided; the coefficient depends on the group and
 the price; done since for every `SU(N)`, `N ≥ 2`, and `U(N)`, `N ≥ 1`, with the Wilson price: `SevenNonzero.coarse_loop_seven_su`, `coarse_loop_seven_su2`, `coarse_loop_seven_u`); a constant uniform in the volume (it grows with `|F|`; done since in
-`SevenUniform.coarse_seven_term_uniform`, by the linked sets and their count, with a radius `≈ 4.9 · 10⁻¹⁶`); a coarse law, so "the coarse coupling begins at the seventh power of the fine one" is a statement about
+`SevenUniform.coarse_seven_term_uniform`, by the linked sets and their count, with a radius `≈ 4.9 · 10⁻¹⁶`; by the
+cluster induction in `SevenTree.coarse_seven_term_tree`, radius `1/452 ≈ 2.2 · 10⁻³` and constant `≈ 4.3 · 10²¹`); a coarse law, so "the coarse coupling begins at the seventh power of the fine one" is a statement about
 the mean of one coarse plaquette and not yet about a coupling; nonzero temporal coupling, where one common link
 already correlates a plaquette with a word and these closed sets are not the right notion; other coarse sites
 (translation, not written) and the blocked field on a finite lattice; the reference coupling of the submission,

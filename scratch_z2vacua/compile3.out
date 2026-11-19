@@ -1,0 +1,12 @@
+== Z2Vacua
+== Z2Peierls
+== Z2Gauge
+== TwoComponent
+== CMReduction23
+== axioms
+'YangMills.TwoComponent.not_torusStartConstOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwoComponent.not_ownStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwoComponent.doublingDefect₂_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Z2Gauge.z2_defect_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Z2Torus.vacuum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Z2Torus.Peven_ge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -63,13 +63,13 @@ AREAS = [
      "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace BrickPairs SlabPairs "
      "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate HodgeIndex ConfinedTrace SpaceTick TorusLeaf TorusLattice TorusExtension TorusStartConst PenaltyOne BoxWinding TorusWinding FactorChange TorusFactor BoxDoor "
      "OpeningGrowth OpeningSize KerrOrbits SurfaceGravity BlockRoute SpectralTriple TripleRatio TripleJoin "
-     "TraceLadder CubicClock CubicRoute"),
+     "TraceLadder CubicClock CubicRoute Z2Poisson Z2Torus Z2Count Z2Vacua Z2Animals Z2Peierls Z2Gauge TwoComponent"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
      "HalfBlock HalfBlockKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy WordHalfStep "
      "Flip167 Level167Curves Ramanujan167a Ramanujan167b QuaternionLadder BlockAndCurve "
      "HurwitzOrder FrobeniusPoints GoldenCurve HalfStepLetters HalfStepOperators "
-     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair E8Names E8Paths H4Fold TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23"),
+     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair E8Names E8Paths H4Fold TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23 CMReduction23"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
      "HagedornGibbsBias LadderBridge"),

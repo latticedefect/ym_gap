@@ -7212,7 +7212,7 @@ everything out". Data: `scratch_theta23/pull_2026-11-19.json` (LMFDB through its
 |---|---|---|
 | Golay → Leech → Δ | the Golay theta is Leech's, `Θ_Λ = E₁₂ − (65520/691) Δ` | rh-lean, sealed (`TwoSheets.golay_theta_eq_leech`) |
 | Δ → 23 (Wilton) | in Lean for every `n` (`Wilton23.tau_mod_23`, by Frobenius), and on the data `τ(n) ≡ a_n(23.1.b.a)` mod 23 for every `n ≤ 40` prime to 23; `23.1.b.a = η(z)η(23z)` is the weight-one form of the class group of ℚ(√−23), whose three classes are the forms `x² + xy + 6y²`, `2x² ± xy + 3y²` | `map23.out`, Wilton's congruence |
-| ℚ(√−23) → the three curves | `H₋₂₃(x) ≡ (x − 3)(x − 19)²` mod 23: the three CM curves reduce to `j = 1728` once and to `j = 19` twice, and never to `j = 0` | `map23.out` (Deuring reduction; not a bijection) |
+| ℚ(√−23) → the three curves | `H₋₂₃(x) ≡ (x − 3)(x − 19)²` mod 23: the three CM curves reduce to `j = 1728` once and to `j = 19` twice, and never to `j = 0`. In Lean (`CMReduction23`): `H₋₂₃ = (X − 3)(X − 19)² + 23·R` over `ℤ` (`H23_eq`), so `H₋₂₃ mod 23 = ∏ (X − ssJ23 i)^(0,1,2)` (`H23_mod23_ssJ23`); Gross–Zagier at the two special points, `H₋₂₃(0) = (5³·11·17)³` and `H₋₂₃(1728) = 7⁶·11⁴·19²·23` (`H23_eval_zero`, `H23_eval_1728`); the CM divisor off the Eisenstein part, `(−6, 2, 4)`, is cyclic for `B₂ᵀ` (minor `−44`) and has height `132` | `map23.out`, `scratch_cm23/` (Deuring reduction; `H₋₂₃` is Sage's data, not proved to be the class polynomial) |
 | the curves → the lattices | the genus `4.4.529.2.0` has six classes: the right orders of the three curves (`.1`, `.2`, `.6`; kissing numbers `6, 4, 2` = their units) and the three lattices joining them (`.3`: 0–1728, `.4`: 0–19, `.5`: 1728–19) | LMFDB `lat_lattices_new` |
 | the lattices → the walk | the theta coefficient at norm 4, divided by the units, is `B₂(23)` = `Level23.brandt23` exactly (`[[0,0,3],[0,1,2],[1,1,1]]`, from `Φ₂`); at norm 6 it is `B₃(23)`, with charpoly `(x − 4)(x² − 5)`; the two commute | `map23.out` |
 | the walk → the newform | off the constants `B₂` is the golden pair (`x² + x − 1`, the field of `23.2.a.a`, `tr a₂ = −1`) and `B₃` is `±√5` (`tr a₃ = 0`) | `map23.out`, LMFDB `mf_newforms` |
@@ -7222,6 +7222,44 @@ at 23 are one chain of theta series. Every link is classical, and here it is che
 the norm-4 theta coefficient of six explicit lattices. In Lean since the same day (`ThetaBrandt23.theta_brandt23`): the theta counts of the six Gram
 matrices, by the kernel, join `Level23.brandt23` to the lattices. Not touched: the transfer step of their theory; this chain
 is on the class side.
+
+## Line A's start is false for `SO(3) × ℤ/2` (2026-11-19)
+
+Tom, 2026-11-19: "Yes, prove it"; "if its degenerate doesn't noether theory with the momentum give positivty?";
+"ultimately the mass gap is about alignment to the 111". Modules `Z2Poisson`, `Z2Torus`, `Z2Count`, `Z2Vacua`,
+`Z2Animals`, `Z2Peierls`, `Z2Gauge`, `TwoComponent`; receipts in `scratch_z2vacua/` (`z2count.sage`: the flat
+`ℤ/2` fields on the tori of side 2, 3, 4 number `2^{V+3}`; `axioms.lean`, `compile3.out`).
+
+**The result.** `TwoComponent.not_torusStartConstOne : ¬ PenaltyOne.FamilyTorusStartConstOne`, hence
+`not_torusStartConst : ¬ FamilyTorusStartConst` and `not_ownStart : ¬ FamilyOwnStart`. Line A's start is false as
+stated. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+**Why.** Their `GaugeGroup` asks only that the Lie algebra be simple. `SO(3) × ℤ/2`, the matrices `diag(R, ±1₄)` with
+`R ∈ SO(3)` inside `U(7)`, qualifies (`gauge₂`, `isSimple₂`: a curve `exp(tX)` cannot jump from `+E` to `−E`, so the Lie
+algebra is that of `SO(3) ⊕ 1₄`). Its Haar measure is the image of the product (`probHaar₂`, by `haarMeasure_unique`), so
+its partition function factors, `Z = Z_{SO(3)⊕1₄}(β) · Z_{ℤ/2}(4β/7)` (`partition_eq₂`), and its doubling defect is
+that of `SO(3) ⊕ 1₄` (at least `0`, their positivity) plus that of a `ℤ/2` gauge field. At weak coupling the `ℤ/2`
+field is deconfined: on each slice of the torus it has eight degenerate vacua, one per `ℤ/2` holonomy class, and the
+defect keeps `(15/16) log 8 = (45/16) log 2` instead of falling like `e^{−ΔL}`.
+
+| Step | Statement | Where |
+|---|---|---|
+| Poisson over `ℤ/2` | `|ker Mᵀ| ∑_v f(c + Mv) = |ker M| ∑_{Mᵀη = 0} f̂(η) sgn(η·c)`; separation by a dual functional, no dimension count | `Z2Poisson.poisson` |
+| the complex on their torus | `d2 d1 = 0`; the coordinate 2-tori are cycles; the co-tori are closed and pair to `δ`; the flux of a closed field is the same through every translate | `Z2Torus` |
+| the count | the closed link fields number at most `2^{n⁴+3}` (comb tree and four links, by propagation); cubes and links are dual | `Z2Count.card_kerM_d1_le`, `d2T_eq_d1` |
+| Kramers–Wannier | `Zs(n, q) ≥ 2^{3+3V} Peven Zs(n, r)/(1+r)^{6V}` and `Zs(m, q) ≤ 2^{3+3V} Zs(m, r)/(1+r)^{6V}`, `r = (1−q)/(1+q)`: the 64 classes of 2-cycles are distinct, their sum is `64 · evenSum` | `Z2Vacua.Zs_lower`, `Zs_upper` |
+| the vacuum bound | `D_q(n) ≥ (45/16) log 2 + log Peven + D_r(n)` | `Z2Vacua.vacuum_bound` |
+| lattice animals | the connected sets of `k` faces through a face number at most `486^{2(k−1)}` (a closed walk grown by detours; no spanning tree) | `Z2Animals.card_conn_le` |
+| Peierls | an odd flux needs a connected closed piece meeting all `n²` translates: `Peven ≥ 1 − 24·486²·y` for every `n` | `Z2Peierls.Peven_ge` |
+| their `ℤ/2` | `{1, −1} ⊂ U(1)` is a `Gauge`; its Haar measure is uniform; `partition = 2^{−4V} Zs`; positivity for every `Gauge` in cube form; `D ≥ (29/16) log 2` once `24·486² e^{−2β} ≤ 1/2` | `Z2Gauge.z2_defect_ge` |
+| the family | `constructed gauge₂ isSimple₂ 1`: coupling `≥ hatBeta/2 ≥ bar/2 > 3.25·10⁵` on every lattice, `L → ∞`, so `(29/16) log 2 ≤ D ≤ K e^{−ΔL} → 0` | `TwoComponent.not_torusStartConstOne` |
+
+**What it means.** The constant term of the doubling defect counts the degenerate vacua; the start needs one. That is
+Tom's "alignment to the 111": at 23 the top eigenvector `(1,1,1)` of `B₂(23)` is simple, the class walk is connected.
+Positivity holds sector by sector (Tom's Noether question); in the Lean it enters as the positivity of the dual `ℤ/2`
+field, whose partition function is the sum over boundaries. Line A has to be asked of connected groups, or with the
+constant `(15/16) log |vacua|` removed. The sorry is not touched: `wordLossContraction` is about local words in infinite
+volume, which do not see the torus vacua, and `JointExistenceWithGap` for `gauge₂` is not refuted here.
 
 ## Build
 

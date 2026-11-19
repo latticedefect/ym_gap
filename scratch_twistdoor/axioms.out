@@ -7,4 +7,18 @@
  Quot.sound]
 'YangMills.SectorBridge.jointExistenceWithGap_of_sectorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SectorBridge.sectorGapAt_of_startAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorSum.SumRep.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorSum.jointExistenceWithGap_of_sumGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorSum.sumGapAt_of_startAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorSum.SectorQuad.form_eqE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorKernel.closedF_twisted_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorKernel.sum_sector_closedF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorKernel.sum_joint_closedF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorKernel.sum_joint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorBrick.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorBrick.brickSumRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorBrick.sumGapFamily_of_brickSectorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorBrick.jointExistenceWithGap_of_brickSectorGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 exit 0

@@ -1,12 +1,12 @@
-wrote dag/viewer/index.html (3619 KB)
-statement graph: 7305 theorems in 297 modules, 330 statements (99 closed, 231 predicates), 14999 direct edges, 96 doors, 1 sorry, 139 on the root's path, 1666 on a route, 1527 end results, 49 equivalences; absent from the reading: none; read on 2026-11-19
+wrote dag/viewer/index.html (3648 KB)
+statement graph: 7343 theorems in 300 modules, 336 statements (101 closed, 235 predicates), 15164 direct edges, 98 doors, 1 sorry, 139 on the root's path, 1715 on a route, 1532 end results, 49 equivalences; absent from the reading: none; read on 2026-11-19
 wrote dag/viewer/area.html (108 KB)
 map: 10 statements, 14 arrows (10 from theorems); Q8 runs: 5 two-dimensional rows, four-dimensional limit read; two-dimensional family read; reading of 2026-11-19
-wrote dag/viewer/attack.html (743 KB)
-code spans of PLAN.md lines 17–256: 796 resolved to the reading (676 distinct), 0 in modules not in the reading (0 distinct), 1143 resolved to nothing (845 distinct), 216 theirs or rh-lean's (not looked up), 277 module names
+wrote dag/viewer/attack.html (751 KB)
+code spans of PLAN.md lines 17–256: 797 resolved to the reading (677 distinct), 0 in modules not in the reading (0 distinct), 1145 resolved to nothing (847 distinct), 216 theirs or rh-lean's (not looked up), 277 module names
 most frequent unresolved: 2 ×11, 1 ×10, 1 + i + j ×10, i ×10, 0 ×9, n ×9, ℤ⁴ ×9, ℤ₂ ×9, q ×9, ρ ×8
 not in the reading: 
-doors: 96, 96 distinct sets, 5 groups; routes diagram: 90 statements, 212 edges, 9 columns; connections: 35 rows, 25 solid; inputs marked: ['A5', 'B4', 'C4']; rate at: ['P5', 'P6']
+doors: 98, 98 distinct sets, 5 groups; routes diagram: 92 statements, 214 edges, 9 columns; connections: 35 rows, 25 solid; inputs marked: ['A5', 'B4', 'C4']; rate at: ['P5', 'P6']
   conn 0 ['forms'] 0/0 dashed []
   conn 1 ['trace', 'swap'] 2/2 solid ['tanh']
   conn 2 ['kerr', 'trace'] 11/11 solid []
@@ -42,7 +42,7 @@ doors: 96, 96 distinct sets, 5 groups; routes diagram: 90 statements, 212 edges,
   conn 32 ['trace', 'kernel'] 0/0 dashed []
   conn 33 ['trace', 'terminal'] 11/11 solid []
   conn 34 ['trace', 'winding'] 6/6 solid []
-  line A [('A1', 'done'), ('A2', 'done'), ('A3', 'done'), ('A4', '—'), ('A4′', 'open'), ('A4″', 'open'), ('A4‴', 'open'), ('A4ᵇ', 'open'), ('A4ᶜ', 'open'), ('A4ᵖ', 'open'), ('A4ˣ', 'open'), ('A4ᶠ', 'open'), ('A4ˢ', 'open'), ('A4ᵛ', 'open'), ('A4ⁿ', 'open'), ('A4ᵈ', 'open'), ('A4ᶠᵈ', 'open'), ('A4ʳ', '—'), ('A4ᵉ', '—'), ('A4ᶻ', '—'), ('A4ᶜᶜ', '—'), ('A4ˢ', 'open'), ('A5', 'open'), ('lab', 'run')]
+  line A [('A1', 'done'), ('A2', 'done'), ('A3', 'done'), ('A4', '—'), ('A4′', 'open'), ('A4″', 'open'), ('A4‴', 'open'), ('A4ᵇ', 'open'), ('A4ᶜ', 'open'), ('A4ᵖ', 'open'), ('A4ˣ', 'open'), ('A4ᶠ', 'open'), ('A4ˢ', 'open'), ('A4ᵛ', 'open'), ('A4ⁿ', 'open'), ('A4ᵈ', 'open'), ('A4ᶠᵈ', 'open'), ('A4ʳ', '—'), ('A4ᵉ', '—'), ('A4ᶻ', '—'), ('A4ᶜᶜ', '—'), ('A4ᵉᶠ', 'open'), ('A5', 'open'), ('lab', 'run')]
   line B [('B1', 'open'), ('B2', 'open'), ('B3', 'follows'), ('B4', 'open'), ('B4′', 'open'), ('B4″', '—'), ('B4‴', '—'), ('B4ᶜ', '—'), ('B4⁗', '—'), ('lab', '—')]
   line C [('C1', 'not started'), ('C2', '—'), ('C3', '—'), ('C4', 'open')]
 wrote dag/viewer/code.html (283 KB)

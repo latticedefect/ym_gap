@@ -287,6 +287,9 @@ import YMGap.TorusClusters
 import YMGap.ClusterReach
 import YMGap.DualStart
 import YMGap.SectorBridge
+import YMGap.SectorSum
+import YMGap.SectorKernel
+import YMGap.SectorBrick
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

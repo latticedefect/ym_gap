@@ -28,3 +28,20 @@ family), `TimeDefectRoute` (`SliceRatio`, `FamilySliceGap`, `form`, `thermalPart
 2. Inputs per sector: the sector chain (period rate → sector ratio, sector chess defect → excited part) from a
    start of each joint sector; at `SO(3) × ℤ/2` the `ℤ/2` sector `e = 0` is `DualStart`; the sectors `e ≠ 0` need
    the dual sum with characters (Poisson with `sgn(η·c)`), only wrapping clusters change.
+
+## Construction done (2026-11-19, `SectorSum`, `SectorKernel`, `SectorBrick`; Tom: "Yes, build it")
+
+* The tiles of their quadrature (`YM.Analysis.Quad`) are not permuted by the twists, so the split is at the kernels:
+  `closedF_twisted_gen`, `sum_sector_closedF`, `sum_joint_closedF`, `op_sector`, `op_joint`, `sum_joint_pair`.
+* Quadrature by sectors: `kernelSectorQuad` (any compact space), `SectorQuad.toSumRep` (a spectrum and top per
+  sector; zero-trace sectors add nothing), the bridge in sum form `SumRep.gap`, `jointExistenceWithGap_of_sumGap`.
+* Their kernel: `triple` (cubic `heat`, three sheet twists), `brickSumRep` (slab observable with invariant kernel),
+  door `jointExistenceWithGap_of_brickSectorGap` (`FamilyBrickSectorGap`).
+* PLAN row relabelled A4ᵉᶠ (A4ˢ was already `SplitDoor`'s).
+
+## Next
+
+1. Invariance: the slab observable of `SlabPairs.slabPairs` (smeared local words) has a kernel invariant under the
+   centre twists of three sheets outside the smearing's support (read `YMGap/SlabPairs.lean`, `Brick`, `testB`).
+2. Inputs per sector at `SO(3) × ℤ/2`: the sector spectra of `heat`; the `ℤ/2` sectors `e ≠ 0` (dual sum with
+   characters).

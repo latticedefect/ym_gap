@@ -53,10 +53,10 @@ A new module gets, in the commit that adds it: its `import` in `YMGap.lean`, its
 
 ## Layout, file by file (written by hand; kept as the record)
 
-The generated table is `dag/INVENTORY.md`. This one is written as the files are added; thirteen
-modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`, `LinkHolonomy`,
-`NormTwo`, `PlaquetteCell`, `PolyakovClasses`, `RectangleSpans`, `SliceDoubling`, `SliceGap`, `TwoPlaces`,
-`WilsonSelection`, `WindingCopies`, `ZeroMomentumGap`).
+The generated table is `dag/INVENTORY.md`. This one is written as the files are added. The rows of 64 modules of
+2026-11-16 to 2026-11-18 were drafted on 2026-11-18 from the modules' docstrings and Lean, with the route
+status from `dag/`, each with a section below that walks through its proof. 34 modules have no row here and are
+described in the sections only: `BlockRoute`, `BoxDoor`, `CubicRoute`, `FluxCost`, `FluxSectors`, `GapCertificate`, `GoldenCurve`, `HalfStepLetters`, `HolonomyTrace`, `HorizonFlip`, `HurwitzOrder`, `KanazawaEndgame`, `KanazawaTheorem2`, `LevelLatticeTransfer`, `OpeningTrace`, `OpeningTraceWilson`, `Ramanujan167a`, `Ramanujan167b`, `ReferenceCoupling`, `SevenNonzero`, `SevenUniform`, `SliceGaussLaw`, `SurfaceGravity`, `TomboulisYaffe`, `TorusExtension`, `TraceCountable`, `TraceDoublingFour`, `TraceFamily`, `TriangleHodge`, `TriangleLattice`, `TwistFano`, `VortexChain`, `VortexMerge`, `WilsonAreaLaw`.
 
 | File | What it is |
 |---|---|
@@ -219,6 +219,70 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/Level167Curves.lean` | on `Flip167.lean` and `Level23.lean`: **the fifteen supersingular curves mod 167**, ported from rh-lean `Brandt167Isogeny.lean` onto ym_gap's `brandt167`. `F167 = 𝔽₁₆₇[i]`, `ssJ167`, `brandt167_eq_card_isoNbr`, `fibrePoly_phiTwo_ssJ167` (`B₂(167)` is the `Φ₂`-correspondence), `flip167_is_frobenius` (the flip of `Flip167.lean` is `j ↦ j¹⁶⁷`), `flip167_fixed_iff`, `level167_two_flipOdd_iterate`, `level167_two_kappa_lt`; doors `jointExistenceWithGap_of_classTime167`, `jointExistenceWithGap_of_classBlock167` | `YMGap` |
 | `YMGap/Ramanujan167a.lean`, `YMGap/Ramanujan167b.lean` | on `LatticeClasses.lean`, written by `scripts/ramanujan167.sage`: **the bound of Ramanujan at level 167 for the half-steps of every prime norm from 5 to 97**. For each of the 23 norms: the table `brandt167q<q>` of the fifteen classes, the family `level167q<q>`, an exact certificate checked entry by entry by the kernel, and **`level167q<q>_ramanujan`**; `ramanujan_5_to_43`, `ramanujan_47_to_97`. With the norms 2 and 3 already in `LatticeClasses.lean`: the 25 primes below 100. Not here: all primes at once (Deligne); that the tables are the Brandt matrices; LMFDB's polynomials. |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | their pins: Lean 4.32.0, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`, their Lean options |
+| `YMGap/SliceGap.lean` | on `SliceGaussLaw.lean`: **a gap in time for the Wilson transfer kernel at small `β`, one box**. Theorem. `quadZ_mem`, `closed_replicate_bounds`, `periodZ_bounds`, `periodZ_defect_one`, `gap_of_bounds`, `slice_spectrum_gap`. On a route (14 of its 18 theorems are used by a door's proof) |
+| `YMGap/SliceDoubling.lean` | on `SliceGap.lean`: **the doubling defect of the Wilson partition functions**. Theorem. `closed_defect_double_le`, `defect_double_le`, `defect_one_le`, `defect_pow_two_le`, `periodZ_pow_two_ge`. On a route (4 of its 8 theorems are used by a door's proof) |
+| `YMGap/WindingCopies.lean` | on `TraceConcentration.lean`: **copies, winding, and why a prime cannot be folded**. Theorem; Computation; Reading. `copies_trace`, `winding_trace`, `winding_le_copies`, `prime_no_fold`, `flip_three`, `flip_four`. Not on a route |
+| `YMGap/ChargeConjugation.lean` | on `SliceGaussLaw.lean` and `SpecialUnitary.lean`: **charge conjugation on the lattice**. Theorem; Reading. `Conjugation.preserve`, `Conjugation.law_conj`, `Conjugation.heat_conj`, `Conjugation.transfer_conj`, `suConjugation`, `heat_conj_su`. Not on a route |
+| `YMGap/WilsonSelection.lean` | on `TwistedTrace.lean`: **a selection rule for Wilson loops, the order of vanishing at strong coupling**. Theorem. `integral_wilsonLoop_mul_eq_zero`, `integral_wilsonLoop_mul_plaqProd_eq_zero`, `integral_wilsonLoop_mul_energy_pow_eq_zero`, `norm_integral_wilsonLoop_mul_exp_le`. Not on a route |
+| `YMGap/RectangleSpans.lean` | on `WilsonSelection.lean`: **a planar rectangle needs its area in plaquettes**. Theorem. `linkPairing_strip_rect`, `plaqCoboundary_strip_eq_zero`, `spans_rect`, `norm_integral_wilsonLoop_rect_le`. Not on a route |
+| `YMGap/ZeroMomentumGap.lean` | on `LorentzGap.lean`: **the rigidity of the light cone, at zero momentum**. Theorem (conditional). `nearZero_cover`, `WightmanTheory.hasMassGap_of_zero_momentum_gap`, `WightmanTheory.hasMassGap_iff_zero_momentum_gap`. Not on a route |
+| `YMGap/PlaquetteCell.lean` | on Mathlib and their `YM.Slice.Hamilton`: **plaquettes, the three planes and the Fano plane: counts**. Computation; Theorem; Reading. `card_pair_eq_spinCount`, `card_union_two_plaquettes`, `one_of_two_plaquettes_is_a_line`, `line_iff_sum`, `quaternion_is_line`, `doubled_is_not_line`. Not on a route |
+| `YMGap/NormTwo.lean` | on `HalfBlock.lean`, `E8Block.lean` and `PlaquetteCell.lean`: **the half-step of norm two: three planes, the `D₄` roots, the octonion product**. Computation; Theorem; Identification (proved). `count_two`, `three_classes`, `class_planes`, `unit_product`, `norm_two_split`, `count_oct_two`. Not on a route |
+| `YMGap/PolyakovClasses.lean` | on `LatticeClasses.lean`: **Polyakov-loop phases on the lattice classes**. Theorem; Imported (not used by a proof). `Walk.phaseEnergy_shift`, `Walk.phaseExcess_le_loss`, `Walk.loss_le_phaseExcess_add`, `HalfStepFamily.loss_mul`, `HalfStepFamily.phase_stiffness`, `level167_two_phase_stiffness`. Not on a route |
+| `YMGap/LinkHolonomy.lean` | on `PolyakovClasses.lean`: **link holonomies on a walk: flat links are extremal, and the index pair**. Theorem; Reading; Imported (not used by a proof). `norm_phased_pow_le`, `re_trace_phased_pow_le`, `index_pair_term_nonneg`, `Walk.linkEnergy_le_norm`, `Walk.boson_form_ge`, `Walk.linkEnergy_gauge`. Not on a route |
+| `YMGap/TwoPlaces.lean` | on `LatticeClasses.lean`: **letters at two places: the constant mode goes soft first**. Theorem. `Walk.ip_step_le`, `HalfStepFamily.hecke_form_le`, `two_place_form_ge`, `two_place_hagedorn`, `level167_two_three_hagedorn`. Not on a route |
+| `YMGap/HagedornGibbsBias.lean` | on Mathlib only: **the free Hagedorn points on `S³` as the two Gibbs biases**. Theorem; Imported (not used by a proof); Identification (not proved). `letter_poly_gauge`, `letter_tanh_form`, `gibbs_odds_111`, `hagedorn_root_golden`, `letter_reflection`, `quartic_closed_form`. Not on a route |
+| `YMGap/LadderBridge.lean` | on `KerrOrbits.lean` and `LadderGap.lean`: **the transfer step on the (2,3,∞) triangle**. Theorem; Identification (proved); Reading. `ladder_pow`, `four_lt_ladder`, `corner_six`, `rotEnergy_two_corner`, `hyG_sub`, `hyG_axis_sq`. Not on a route |
+| `YMGap/TraceLadder.lean` | on `LadderBridge.lean`: **the ladder value of a trace and Hartnoll–Yang's table**. Theorem; Identification (proved); Reading. `exp_p_ladder`, `card_le`, `le_of_top`, `top_simple`, `table_iff`, `traceLadder_eq_hyG`. Not on a route |
+| `YMGap/QuaternionLadder.lean` | on `NormTwo.lean` and `LadderBridge.lean`: **the half-step on the ladder**. Theorem; Computation; Identification (proved); Reading. `rotEnergy_eq_normSq`, `ladderOf_le_four`, `one_le_normSq_sub_one`, `tr_lt_edge_of_norm_two`, `hurwitzUnits_ladder`, `unit_corner`. Not on a route |
+| `YMGap/HalfStepClock.lean` | on `HurwitzOrder.lean` and `HorizonFlip.lean`: **the half-step of the torus as the clock**. Theorem; Computation; Identification (proved); Reading. `trace_zero_cuboctahedron`, `trace_two_octahedron`, `two_halfSteps`, `ladder_tick`, `tick_stays`, `tick_grows`. Not on a route |
+| `YMGap/HalfStepOperators.lean` | on `HalfStepLetters.lean`: **the half-steps on `SU(2)` as operators**. Computation; Identification (proved, and by receipt); Imported (not used by a proof). `design`, `units_projection`, `hecke_spin_three`, `hecke_spin_six`, `hecke_spin_seven`, `trace_link`. Not on a route |
+| `YMGap/FrobeniusPoints.lean` | on `HurwitzOrder.lean` and `Level167Curves.lean`: **`N(π − 1)` as a number of points**. Computation; Theorem; Identification (proved); Imported (Deuring, `N(π − 1)` as the number of points). `points_two`, `points_two_hurwitz`, `points_four_hurwitz`, `points_1728`, `points_0`, `trace_167`. Not on a route |
+| `YMGap/SupersingularCounts.lean` | on `FrobeniusPoints.lean`: **the two curves with trace zero over every field of the right size**. Theorem. `card_j1728`, `cube_bijective`, `card_j0`, `points_ofJ1728`, `points_ofJ0`, `trace_zero`. Not on a route |
+| `YMGap/GoldenJacobian.lean` | on `GoldenCurve.lean` and `Ramanujan167a.lean`: **the golden curve at 167 and its Frobenius at 5, 7, 11, 13**. Computation; Theorem; Identification (in number and sign); Imported (Deligne–Rapoport, Ribet, Eichler–Shimura). `sextic_factor`, `nodes_nonsplit`, `nodes_eq_pairs`, `frobenius_of_quad`, `walk_five_frobenius`, `walk_thirteen_frobenius`. Not on a route |
+| `YMGap/EvenOddTrace.lean` | on `HolonomyTrace.lean`: **the even and the odd trace: sign, count, magnitude**. Theorem. `oddTr_nonneg`, `oddTr_ge`, `odd_div_even`, `abs_zs_le`, `confinedS_le`, `p_le_of_dominatedS`. Not on a route |
+| `YMGap/KerrOrbits.lean` | on `EvenOddTrace.lean`: **the horizons and the orbits: doubling and tripling**. Theorem; Reading (`PhotonOrbit`). `horizon_factor`, `cubic_form`, `photonOrbit_of_angle`, `orbit_param`, `triple_le`, `defect_between`. Not on a route |
+| `YMGap/OpeningGrowth.lean` | on `OpeningTraceWilson.lean`: **input (a), the shape: reductions and a model class**. Theorem; Conjecture (`WilsonDiagonalGrowth`, `WilsonDiagonalSquare`). `diagonalGrowth_iff_space`, `diagonalSquare_of_growth`, `square_iterate`, `wilson_gap_of_square`, `growth_of_imageSum`, `fock_growth`. Not on a route |
+| `YMGap/OpeningSize.lean` | on `EigenRatio.lean` and `OpeningTraceWilson.lean`: **input (b) at a tall box, at every coupling**. Theorem; Conjecture (`WilsonDiagonalGrowth`); Reading (the tall-box reading of (a)). `eigenvalue_le_of_floor`, `p_le_of_ratio`, `sample_eigenvalue_le`, `defect_le_explicit`, `exists_tall`, `wilson_gap_tall`. On a route (8 of 23 theorems used by a door's proof) |
+| `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
+| `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
+| `YMGap/SpaceTick.lean` | on `CubicRoute.lean`: **the tick for any transfer kernel, and along every axis**. Theorem. `odd_double_le`, `dfc_double_le`, `lineL_sq`, `axisOdd_double_le`, `axis_tick`, `axis_defect_double_le`. Not on a route |
+| `YMGap/SpectralTriple.lean` | on `FiniteVolumeGap.lean`: **the transfer step as a spectral triple in the vacuum's frame**. Theorem; Reading (the Connes dictionary). `energy_eq`, `gap_iff_poincare`, `poincare_variance`, `sliceEnergy_eq`, `slice_gap_iff_poincare`. On a route (3 of 11 theorems used by a door's proof) |
+| `YMGap/TripleRatio.lean` | on `SpectralTriple.lean`, `OpeningSize.lean` and `TimeDefectRoute.lean`: **the Poincaré inequality in finite volume, joined to the ratio**. Theorem; Conjecture (`FamilyQuadPoincare`). `slice_poincare`, `eigenvalue_le_of_poincare`, `sliceRatio_of_defect_decay`, `sliceRatio_finite_volume`, `sliceRatio_of_quadPoincare`. Doors `jointExistenceWithGap_of_quadPoincare`, `jointExistenceWithGap_of_quadPoincare_thermal` |
+| `YMGap/TripleJoin.lean` | on `TripleRatio.lean`: **the Poincaré inequality on the slice gives the ratio**. Theorem; Conjecture (`FamilySlicePoincare`). `quad_err2`, `cubic_le`, `eigenvalue_le_of_cubic`, `eventually_ratio`, `sliceRatio_of_slicePoincare`, `sliceRatio_of_finite_volume_poincare`. Doors `jointExistenceWithGap_of_slicePoincare`, `jointExistenceWithGap_of_slicePoincare_thermal` |
+| `YMGap/ConfinedTrace.lean` | on `ChessBound.lean`: **the confined trace: letters and words on the thermal door**. Theorem; Identification (`own_z`, `familyConfined_iff`); Conjecture (`FamilyConfined`). `own_z`, `dominated_own`, `defect_le_of_confinedAt`, `confinedAt_of_defect`, `familyConfined_iff`. Door `jointExistenceWithGap_of_confined` |
+| `YMGap/OpeningWord.lean` | on `LossContraction.lean`: **the open statement read off a dyadic drop of one word**. Theorem; Conjecture (`WordDyadicDrop`, `WordLossRate`). `lower_of_not_contract`, `contract_of_frequently_le_pow`, `wordLossRate_iff_lossContraction`, `wordDyadicDrop_iff_lossContraction`. Door `jointExistenceWithGap_of_dyadicDrop` |
+| `YMGap/RicciFlow.lean` | on `ReferenceCoupling.lean`: **the running coupling as a Ricci flow of the gauge group**. Theorem; Imported (`ricciForm`, Milnor's formula). `ricciForm_eq`, `hatBeta_coarse`, `transfer_ricci`, `extinction_gt`, `accumulated_tendsto`. Not on a route |
+| `YMGap/TorusLeaf.lean` | on `SpaceTick.lean`: **the transfer kernel on a cross-section with three periods**. Theorem; Identification. `gheat_cont`, `gstep_positive`, `gZ_bounds`, `gL_nonneg`, `gL_sq`, `gZ_const`. On a route (34 of 39 theorems used by a door's proof) |
+| `YMGap/TorusLattice.lean` | on `TorusLeaf.lean`: **the lattice with four periods and its cyclic identity along each axis**. Theorem; Identification. `closed_eq_integral_circle`, `xcalendar`, `xtotal`, `xtotalWeight`, `boxZ_eq_gZ`. On a route (34 of 35 theorems used by a door's proof) |
+| `YMGap/BoxWinding.lean` | on `SpaceTick.lean` and `BlockRoute.lean`: **the box recursion for a factor `b` in every direction**. Theorem. `box_wind`, `nd_wind`, `nd_wind_iterate`, `exchange`, `wb_pow`, `dfc_le_wind`. On a route (53 of 61 theorems used by a door's proof) |
+| `YMGap/TorusWinding.lean` | on `TorusExtension.lean` and `BoxWinding.lean`: **the clock on their lattice for any factor `b`**. Theorem; Identification; Conjecture. `torus_windPositivity`, `nd_cube`, `windStart_iff`, `wilson_wind_clock`, `wilson_wind_ratio`. On a route (6 of 9 theorems used by a door's proof) |
+| `YMGap/FactorChange.lean` | on `BoxWinding.lean`: **the change of factor**. Theorem. `tile`, `dens_le`, `dens_pow_le`, `change_of_factor`, `nd_change_of_factor`. On a route (19 of 19 theorems used by a door's proof) |
+| `YMGap/TorusFactor.lean` | on `TorusWinding.lean` and `FactorChange.lean`: **the change of factor on their lattice and the recursion along changing blocks**. Theorem; Computation. `torus_subadd`, `torus_lower`, `torus_change_of_factor`, `block_chain`, `reserveBudget_of_log_le`, `wilson_block_ratio`. On a route (21 of 25 theorems used by a door's proof) |
+| `YMGap/StartExact.lean` | on `FluxCost.lean` and `VortexDecay.lean`: **the start is one statement**. Theorem; Conjecture. `own_doubling_le`, `ownStart_iff_ownTorusStart`, `splitStartEvery_of_ownTorusStart`, `ownStart_iff_splitStart`, `ownStart_iff_splitStartEvery`, `jointExistenceWithGap_of_ownTorusStart`. Door: `jointExistenceWithGap_of_ownTorusStart` |
+| `YMGap/PeriodRate.lean` | on `ChessBound.lean` and `CubicRoute.lean`: **the own-period defect with a rate**. Theorem; Conjecture. `familyPeriodRate_of_blockStart`, `PeriodRate.sliceRatio_of_rate`, `familySliceGapInput_of_periodRate`, `familyPeriodDefect_of_periodRate`, `jointExistenceWithGap_of_periodRate`. Door: `jointExistenceWithGap_of_periodRate` |
+| `YMGap/LatticeBridge.lean` | on `FluxSectors.lean` and `TwistedTrace.lean`: **the public twisted partition function as their twisted trace**. Identification; Theorem. `faceValue_eq`, `twistedEnergy_eq`, `twistedPartition_eq_twistZ`, `twistedPartition_sheet_eq_twTrace`, `abs_twistedPartition_sheet_le`. Not on a route |
+| `YMGap/ReflectionSchwarz.lean` | on `HalfEnergy.lean`: **the Schwarz inequality of reflection positivity, fibre by fibre**. Theorem. `integral_mul_conj_reflected₂`, `integral_mul_sq_le`, `WilsonReflection.integral_pos_neg`, `WilsonReflection.schwarz_sum`, `schwarz_sum_wilsonLaw`, `schwarz_sum_one`. Not on a route |
+| `YMGap/WilsonDoubling.lean` | on `ReflectionSchwarz.lean`, `Translation.lean` and `TomboulisYaffe.lean`: **the Tomboulis–Yaffe doubling on the joined lattice**. Theorem; Identification; Conjecture. `doubling_step`, `time_doubling`, `space_doubling`, `chessboard_rpow`, `rect_filled`, `tyInequality_iff_filled`. Not on a route |
+| `YMGap/VortexSquare.lean` | on `FluxCost.lean`: **the vortex deficit squares when the period doubles**. Theorem; Identification; Imported; Reading. `excited_double_le`, `excited_share_double_le`, `periodDeficit_double_le`, `periodDeficit_side`, `periodDeficit_cubic_double_le`. Not on a route |
+| `YMGap/TorusTwist.lean` | on `TorusLeaf.lean` and `VortexSquare.lean`: **the 't Hooft twist on the tori with four periods**. Theorem; Reading. `gheat_sheet`, `xtwistZ_eq_twTrace`, `xvortexDeficit_eq_period`, `xvortexDeficit_swap`, `xvortexDeficit_double_i`, `xvortexDeficit_chain`. Not on a route |
+| `YMGap/VortexLetter.lean` | on `PlaquetteAngle.lean`: **the vortex area law is the area letter on the twist's sheet**. Theorem; Conjecture. `vortexArea_iff_letter`, `vortexArea_of_letter`, `vortexArea_of_plaquetteLetter`, `tensionLetter_pow_four`, `familyWilsonArea_of_letter`. Not on a route |
+| `YMGap/VortexBlock.lean` | on `TorusTwist.lean` and `WilsonAreaLaw.lean`: **the vortex chain on their blocks**. Theorem; Identification; Conjecture. `closed_replicate_mul_le`, `xvortexDeficit_sheet_le`, `sheetDefect_le_of_twist`, `block_letter_chain`, `xvortexDeficit_cube_chain`, `vortexArea_of_blocks`. Not on a route |
+| `YMGap/SheetKernel.lean` | on `VortexBlock.lean`: **the twisted kernel along the twist's sheet**. Theorem; Conjecture. `gtwHeat_positive`, `xtwistZ_eq_sheet`, `xtwistZ_mul_le`, `twistDefect_le_twistWind`, `neg_wind_le_twistDefect`, `vortexArea_of_twists`. Not on a route |
+| `YMGap/SheetPurity.lean` | on `SheetKernel.lean`: **`ω ≤ 0` from the excited weight**. Theorem; Conjecture; Reading. `wb_eq_s`, `wb_le_of_weight`, `wind_le_of_weightBelow`, `twistDefect_nonpos`. Not on a route |
+| `YMGap/SheetArea.lean` | on `SheetPurity.lean` and `EvenOddTrace.lean`: **`ω ≤ 0` as the contraction of two-copy areas**. Theorem; Reading. `oddPair_div_evenPair`, `defect_le_iff_area_le`, `twistDefect_two_nonpos_iff`, `twistDefect_nonpos_iff_purity`, `wb_two_le_iff_area`. Not on a route |
+| `YMGap/SheetColour.lean` | on `SheetArea.lean`: **the exchange of the sheet's colour**. Theorem; Conjecture; Reading. `exchange_iff`, `colourExchange_identity`, `colourExchange_iff`, `xtwistZ_colour_eq`, `colourExchangeAt_iff`, `sheetColourExchange_iff`. Not on a route |
+| `YMGap/PlaquetteAngle.lean` | on `LetterFlip.lean`, `LadderGap.lean`, `ClassClock.lean`, `CoarseLoopPairs.lean` and `WilsonAreaLaw.lean`: **the plaquette's angle, the two areas of a coarse plaquette, and the coupling of the class walk**. Theorem; Computation; Identification; Conjecture (`AreaClassInput`, `FamilyCoarseAreaAll`, `CoarseClassInput`, `FamilyCoarseArea`, open); Reading (the angle and the corner, Tom's). `block_gap`, `curve_ratio_sq_le_kappa`, `normSq_pow_le_latticeArea`, `familyWilsonArea_iff_letter`, `coarseSmall_of_area`, `areaClassInput_of_coarse`. Doors: `jointExistenceWithGap_of_area`, `jointExistenceWithGap_of_coarseArea` |
+| `YMGap/CoarseSpans.lean` | on `RectangleSpans.lean` and `PlaquetteAngle.lean`: **`Spans` for the coarse loop of `1 + i + j` on their torus**. Theorem; Computation (the certificate `cert`). `plaqCoboundary_stripP`, `linkPairing_coarseSteps`, `cert_pair`, `cert_disj`, `spans_coarse`, `norm_integral_wilsonLoop_coarse_le`. Not on a route |
+| `YMGap/CoarseFano.lean` | on `CoarseSpans.lean`, `E8Names.lean`, `NormTwo.lean`, `ProjectedAreas.lean` and `HalfStepOperators.lean`: **the coarse plaquette's surface as the Fano plane, its code and its octonion units**. Computation; Identification (`surface_eq_thesisFano`, `surface_code`); Theorem (Tom's reading of 2026-11-16, proved here). `surface_fano`, `surface_eq_thesisFano`, `surface_code_eq_hamming_puncture`, `surface_lines_mul`, `line_iso`, `q8_design`. Not on a route |
+| `YMGap/ClosedSeven.lean` | on `CoarseFano.lean`: **every closed set of seven on the coarse loop, nineteen Fano spheres**. Theorem; Computation; Identification (`closedSeven_fano`). `allClosed_complete`, `closedSeven_length`, `closed_seven_eq`, `closedSeven_fano`, `closedSeven_sphere`. Not on a route |
+| `YMGap/SevenTerm.lean` | on `ClosedSeven.lean`: **the term of order seven through `D` as a sum over the closed sets**. Theorem. `abs_tilt_sub_term_le`, `termA_eq_closed`, `coarse_seven_term`, `coarse_term_fano`. Not on a route |
+| `YMGap/LinkFusion.lean` | on `LatticeLetter.lean`: **the second moment of one Haar link: fusion and splitting**. Theorem; Imported (`ScalarCommutant`, a hypothesis). `conjAvg_comm`, `second_moment`, `integral_entry_mul_entry`, `integral_trace_conj`, `integral_trace_mul_trace`. Not on a route |
+| `YMGap/SphereFusion.lean` | on `LinkFusion.lean` and `WordHalfStep.lean`: **fusion and splitting under the product law**. Theorem; Imported (`ScalarCommutant`, a hypothesis). `integral_update`, `trW_rotate`, `integral_fuse`, `integral_split`. Not on a route |
+| `YMGap/SphereRun.lean` | on `SphereFusion.lean`: **a checked run of fusions and splittings and its value**. Theorem; Imported (`ScalarCommutant`, a hypothesis). `Step.sound`, `prodTr_perm`, `Chain.sound`, `Chain.value`. Not on a route |
+| `YMGap/SphereCerts.lean` | on `SphereRun.lean` and `ClosedSeven.lean`: **the kernel-checked runs of the nineteen Fano spheres**. Computation. `autoRun`, `orientOf`, `CertOk`, `sphere_certs`. Not on a route |
+| `YMGap/SphereValue.lean` | on `SphereCerts.lean`: **a run carried to any finite set of links, and the orientations the centre kills**. Theorem; Imported (`ScalarCommutant`, a hypothesis). `chain_map`, `value_map`, `prodTr_shift`, `integral_shift`, `integral_prodTr_eq_zero`. Not on a route |
+| `YMGap/SphereOrient.lean` | on `SphereCerts.lean`: **the orientations of the nineteen Fano spheres**. Computation. `signs`, `certFlip`, `OrientOk`, `sphere_orients`. Not on a route |
 
 ## What `YMGap/MassGap.lean` proves
 
@@ -4299,6 +4363,2658 @@ relabelling). Joins nothing to the gauge field or to the classes at 23 of `Level
 `3 · 11 · 23`, arithmetic only. Not here: the Steiner system `S(5, 8, 24)` (it follows from 759 and minimum distance 8
 with rh-lean's bound `weight8_codewords_le_759_of_minDist_ge`, not ported), the other weights as theorems, the
 uniqueness, the Leech lattice. Not on a route.
+
+
+## The slice, the loop, the cell and the classes (2026-11-16)
+
+These thirteen modules were added on one day, and until now the README named them only in a note. Two are on a
+route. `SliceGap.lean` bounds the submission's transfer kernel between `e^{−βE}` and `1` and gives the Wilson
+partition functions of one box a gap in time at small `β`; `SliceDoubling.lean`, on it, carries the doubling
+inequality of `TraceConcentration.lean` to those partition functions. The trace route's doors use their bounds.
+`WindingCopies.lean` and `ChargeConjugation.lean` are an identity of the same traces and a symmetry of the same
+kernel. `WilsonSelection.lean` and `RectangleSpans.lean` show that a planar Wilson loop vanishes at strong coupling
+to the order of its area, and `ZeroMomentumGap.lean` narrows what the mass gap asks under the Wightman axioms.
+`PlaquetteCell.lean` and `NormTwo.lean` count plaquettes, the Fano plane and the half-step of norm two;
+`PolyakovClasses.lean`, `LinkHolonomy.lean` and `TwoPlaces.lean` put phases, links and letters on the lattice classes
+of `LatticeClasses.lean`; `HagedornGibbsBias.lean` is a thesis file of polynomial identities. None of them proves the
+mass gap: every door the two on-route modules feed assumes statements that are not proved here (closed statements of
+status "hypothesis", or predicates), and the terminal
+`YangMills.JointExistenceWithGap` rests on the project's one `sorry`, `YangMills.wordLossContraction`.
+
+### `SliceGap.lean`: A gap in the time direction for the Wilson transfer kernel at small `β`
+
+**Kind.** Theorem (main ones: `quadZ_mem`, `closed_replicate_bounds`, `periodZ_bounds`, `periodZ_defect_one`,
+`gap_of_bounds`, `slice_spectrum_gap`). No step is a kernel Computation, and nothing is Imported.
+
+**What it proves.** One time step costs at most `E = stepEnergy a n`, twice the number of spatial plaquettes plus
+twice the number of spatial links of a slice. `potential_mem`, `transition_mem`, `weight_le_one`, `exp_le_weight`,
+`heat_eq_heatR`, `heatR_le_one`, `exp_le_heatR`: for `β ≥ 0` the transfer kernel `heat` is real and lies in
+`[e^{−βE}, 1]`. **`quadZ_mem`**: `cᴺ ≤ Tr Aᴺ ≤ Cᴺ` for every quadrature matrix of a real kernel with values in
+`[c, C]`; **`closed_replicate_bounds`**: the same for the cyclic integrals. **`periodZ_bounds`**:
+`e^{−βEN} ≤ Z(N) ≤ 1` for the Wilson partition functions with time period `N ≥ 1`. **`periodZ_defect_one`**:
+`Z(1)² ≤ e^{2βE} Z(2)`. `p_one_le`, `gap_of_bounds`: a spectrum with `Z 1 ≤ C` and `c² ≤ Z 2` has
+`p 1 ≤ 2(log C − log c)`, and a gap when that is at most `1/4`. **`slice_spectrum_gap`**: for `β ≥ 0` with
+`8βE ≤ 1` there are finite spectra whose traces converge to `Z(N)`, each with every other eigenvalue at most `4βE`
+times its largest.
+
+**The proof, in words.** `trace_pow_succ` writes `Tr Aᵐ⁺¹` as a sum over index sequences of products of quadrature
+masses times a cyclic product of kernel values (their `TimeKernel.measureWeight`). The masses are nonnegative and sum
+to one (`mass_sum`), so the trace is an average of products of `N` kernel values, each in `[c, C]`: that is
+`quadZ_mem`. `closed_replicate_bounds` passes to the limit with `SliceGaussLaw.quadZ_tendsto`. For the Wilson kernel,
+`weight_eq_exp` writes the weight as `exp(−β(potential/2 + transition + potential/2))`; each plaquette price is in
+`[0, 2]` (`G.price_range`), and integrating over the threads (`integral_mono`) gives the kernel bounds.
+`periodZ_bounds` is `closed_replicate_bounds` with `c = e^{−βE}`, `C = 1`; `periodZ_defect_one` combines its cases
+`N = 1` and `N = 2`. For `slice_spectrum_gap`, `SliceGaussLaw.eventually_spectrum` gives a spectrum for each large
+quadrature, `quadZ_mem` gives `Z 1 ≤ 1` and `e^{−2βE} ≤ Z 2`, and `gap_of_bounds` (through
+`TraceConcentration.Spectrum.ratio_pow_le`) turns the defect `2βE ≤ 1/4` into the ratio `4βE`.
+
+**Route.** On a route (14 of its 18 theorems are used by a door's proof). The proofs of 37 doors use it. The four
+theorems no door uses are `p_one_le`, `gap_of_bounds`, `periodZ_defect_one` and the headline `slice_spectrum_gap`:
+the routes use the bounds, not the gap. `periodZ_bounds` is used by `SliceDoubling.periodZ_pos`, and
+`closed_replicate_bounds` by `TorusLeaf.gZ_bounds` (11 doors). One chain, from `dag/graph.jsonl`: `periodZ_bounds` →
+`SliceDoubling.periodZ_pos` → `TimeDefectRoute.sliceRatio_of_timeDefect` (assumes the predicates
+`OpeningTraceWilson.WilsonDiagonalGrowth` and `OpeningTraceWilson.WilsonTimeDefectSmall`, concludes the predicate
+`TimeDefectRoute.SliceRatio`) → `TimeDefectRoute.familySliceGapInput_of_timeDefect` (assumes
+`TimeDefectRoute.FamilyTimeDefect`, concludes `TimeDefectRoute.FamilySliceGapInput`) → the door
+`jointExistenceWithGap_of_timeDefect`, which assumes `TimeDefectRoute.FamilyTimeDefect` and
+`TimeDefectRoute.SliceTransferBridge`, both "hypothesis" in `dag/ROUTES.md`. The module itself proves and assumes no
+closed statement.
+
+**Status.** On a route. What it is not: the bound depends on the box through `E`, which grows like the spatial
+volume `n³`. It is the strong-coupling gap of one finite box at `β ≲ 1/(8E)`, in the time direction, for the
+quadrature spectra; it is not uniform in the volume, says nothing at the couplings of the continuum limit, and is not
+a step on `wordLossContraction`. It is the first case in which the trace route's hypothesis, a small doubling defect,
+is proved for the Wilson kernel itself.
+
+### `SliceDoubling.lean`: The doubling defect of the Wilson partition functions
+
+**Kind.** Theorem (main ones: `closed_defect_double_le`, `defect_double_le`, `defect_one_le`, `defect_pow_two_le`,
+`periodZ_pow_two_ge`). No Computation, nothing Imported.
+
+**What it proves.** **`closed_defect_double_le`**: for the cyclic integrals `Z(N)` of a positive continuous kernel,
+all positive, if `2 log Z(N) − log Z(2N) < 1/4` then `2 log Z(2N) − log Z(4N) ≤ 4 (2 log Z(N) − log Z(2N))²`. For the
+Wilson partition functions, `defect a β N = 2 log Z(N) − log Z(2N)`, with `periodZ_pos`, `defect_nonneg` and
+`defect_one_le` (`defect 1 ≤ 2βE`). **`defect_double_le`**: if `defect N < 1/4` then `defect (2N) ≤ 4 (defect N)²`.
+**`defect_pow_two_le`**: for `8βE < 1`, `defect (2^j) ≤ (8βE)^(2^j)/4`, a doubly exponential decrease along the
+periods `1, 2, 4, 8, …`. **`periodZ_pow_two_ge`**: `exp(−(8βE)^(2^j)/4) · Z(2^j)² ≤ Z(2^(j+1)) ≤ Z(2^j)²`.
+
+**The proof, in words.** `closed_defect_double_le` is the limit of `Spectrum.p_double_le` along the quadrature
+spectra: the logarithms of the quadrature traces converge (`quadZ_tendsto`, with the positivity hypothesis), so the
+approximating defects at `N` and `2N` converge; since the limit at `N` is below `1/4`, so are the approximations
+eventually, and there `SliceGaussLaw.eventually_spectrum` supplies a spectrum to which `p_double_le` applies;
+`le_of_tendsto_of_tendsto` carries the inequality to the limit. `periodZ_pos` is the lower half of
+`SliceGap.periodZ_bounds`; `defect_nonneg` is `SliceGaussLaw.periodZ_double_le` (`Z(2N) ≤ Z(N)²`); `defect_one_le`
+takes logarithms in `SliceGap.periodZ_defect_one`. `defect_double_le` applies `closed_defect_double_le` to the Wilson
+kernel (`step_positive`, `heat_cont`). `defect_pow_two_le` is an induction on `j`: the base is `defect_one_le`, and the
+step uses `defect_double_le` with the induction bound, which is below `1/4`, and squares it. `periodZ_pow_two_ge`
+exponentiates that bound.
+
+**Route.** On a route (4 of its 8 theorems are used by a door's proof): `periodZ_pos` (37 doors), `defect_nonneg`
+(33), `closed_defect_double_le` and `defect_double_le` (12 each). Its headline results `defect_one_le`,
+`defect_pow_two_le` and `periodZ_pow_two_ge` are used by no door. `defect_double_le` is used by
+`OpeningTraceWilson.timeConcentrates`, which concludes the predicate `OpeningTrace.TimeConcentrates` for the Wilson
+kernel at every `β ≥ 0`. One chain: `defect_double_le` → `OpeningTraceWilson.timeConcentrates` →
+`BlockRoute.blockConcentrates` → `BlockRoute.sliceRatio_of_block` (assumes `BlockRoute.BlockDefectSmall`,
+`BlockRoute.BlockGrowth`, `BlockRoute.Budget`; concludes `TimeDefectRoute.SliceRatio`) →
+`BlockRoute.familySliceGapInput_of_blockDefect` (assumes `BlockRoute.FamilyBlockDefect`) → the door
+`jointExistenceWithGap_of_blockDefect`, which assumes `BlockRoute.FamilyBlockDefect` and
+`TimeDefectRoute.SliceTransferBridge`, both "hypothesis"; the same chain is in the proof of
+`jointExistenceWithGap_of_blockStart` (assumes `FamilyBlockStart`, a hypothesis). `periodZ_pos` is in the proofs of
+all 37 doors that use `SliceGap.lean`, among them `jointExistenceWithGap_of_timeDefect` and
+`SplitDoor.jointExistenceWithGap_of_split` (assumes `SplitDoor.FamilySplitStart`, a hypothesis).
+
+**Status.** On a route. The hypothesis `8βE < 1` is the strong coupling of one finite box (`E` grows like the
+spatial volume). Nothing here is uniform in the volume, and none of it is a step on `wordLossContraction`. It is the
+doubling criterion's recursion (`TraceDoubling.lean`), in the time direction, proved for the Wilson theory at one
+box.
+
+### `WindingCopies.lean`: Copies, winding, and why a prime cannot be folded
+
+**Kind.** Theorem (main ones: `copies_trace`, `winding_trace`, `winding_le_copies`, `prime_no_fold`, `flip_two`,
+`flip_three`, `flip_four`); Computation (`composite_fold`, by `decide`); Reading (Tom's proposal that the dimensions
+`8, 16, 24` of the thesis's cascade are winding numbers; the comparison with rh-lean's `Winding.lean`, which the
+docstring says is not the same statement).
+
+**What it proves.** Tom: "could the increase in dimensions be the winding number around the torus"; "and primes you
+can't fold and flip them". For a spectrum, `weight S n x` is the weight of a configuration of `k` copies and
+`turn m x` the cyclic swap applied `m` times. **`copies_trace`**: the sum of all weights is `(Z n)^k`.
+**`winding_trace`**: the sum over the configurations fixed by the swap is `Z (k n)`: `k` copies with the swap are one
+copy wound `k` times. `copies_sub_winding`, **`winding_le_copies`**: `Z (k n) ≤ (Z n)^k`. **`prime_no_fold`**: for
+prime `k`, a configuration fixed by a nontrivial power of the swap is constant; `composite_fold`: for `k = 4`,
+`(a, b, a, b)` is a fold. **`flip_two`**, **`flip_three`**, **`flip_four`**: reversing the order of two, three, four
+copies gives `Z (2n)`, `Z n · Z (2n)`, `Z (2n)²`.
+
+**The proof, in words.** `copies_trace` expands a product of `k` sums into a sum over configurations
+(`Fintype.prod_sum`, `ZMod.card`). For `winding_trace`, `turn_fixed_mul` shows a configuration fixed by `turn m` is
+invariant under adding any multiple of `m`, so `turn_one_fixed_iff` makes the fixed configurations the constant ones,
+and the filtered sum is `Σᵢ (λᵢⁿ)^k = Z (k n)` (`Finset.sum_image`, `pow_mul`). `winding_le_copies` adds the weights of
+the moved configurations, which are nonnegative (`weight_nonneg`, from `Spectrum.nonneg`). In `prime_no_fold`, `m ≠ 0`
+is invertible in `ZMod k`, so `j = (j m⁻¹) m` and `turn_fixed_mul` gives `x j = x 0`. The flips rewrite sums over
+pairs, triples and quadruples with `Finset.sum_ite_eq` and `Finset.sum_mul_sum`.
+
+**Route.** Not on a route: none of its 14 theorems is used by a door's proof (area "The trace route"; 8 are end
+results), and no other module uses them. Its one outside theorem is `TraceConcentration.Spectrum.nonneg`, which the
+proofs of 41 doors use. It proves and assumes no closed statement. The docstring relates the case `k = 2` to
+`Spectrum.Z_sq_sub_Z_two_mul` and `Spectrum.Z_two_mul_le_sq` of `TraceConcentration.lean`, the doubling defect.
+
+**Status.** Not on a route. Not here: the flipped trace for general `k`; for prime `k`, that `(Z n)^k − Z (k n)` is
+`k` times a sum over orbits (Fermat's little theorem for integer traces), of which `copies_sub_winding` and
+`prime_no_fold` are the two ingredients; any statement that `8, 16, 24` are winding numbers, which is Tom's proposal.
+
+### `ChargeConjugation.lean`: Charge conjugation on the lattice
+
+**Kind.** Theorem (main ones: `Conjugation.preserve`, `Conjugation.law_conj`, `Conjugation.heat_conj`,
+`Conjugation.transfer_conj`, `law_conj_su`, `heat_conj_su`); Reading (that every lift of the thesis's sheet swap to
+the octonions is colour charge conjugation: the thesis's receipt, cited and not proved here).
+
+**What it proves.** `PLAN.md` item G5 asks for a swap of the chamber from a lattice symmetry, to instantiate `Swap`
+of `KreinPencil.lean`. `read_map`, `travel_map`, `faceValue_map`: a group homomorphism applied to every link commutes
+with transport and with the value of a plaquette. `Conjugation G` is a continuous automorphism of the gauge group that
+preserves the plaquette price; **`Conjugation.preserve`**: it preserves Haar measure. `prior_conj`, `energy_conj`,
+**`law_conj`**, `moment_conj`: applied to every link it preserves the product Haar measure, the Wilson energy, the
+Wilson law and every expectation. `potential_conj`, `transition_conj`, `weight_conj`, **`heat_conj`**: the transfer
+kernel is invariant; **`transfer_conj`**: the transfer operator commutes with it. `conjMat`, `conjU`,
+`Conjugation.ofClosed`, `ofClosed_invol`, **`unitaryConjugation`**, **`suConjugation`**: the entrywise complex
+conjugate is a charge conjugation of `U(d)` and of `SU(d)`, an involution.
+
+**The proof, in words.** `travel_map` is an induction on the walk, `faceValue_map` its case for a plaquette. For
+`preserve`, the image of Haar measure under a continuous automorphism is a left-invariant probability measure
+(`isMulLeftInvariant_map`), hence Haar measure by uniqueness (`haarMeasure_eq_iff`). `prior_conj` takes the product
+of these maps (`measurePreserving_pi`); `energy_conj` maps each plaquette term by `faceValue_map` and the price
+condition; `law_conj` follows by their `law_preserved`. `heat_conj` and `transfer_conj` change variables by the
+homeomorphisms of threads and leaves (`integral_comp` of a measure-preserving embedding) and use `weight_conj`. For
+`ofClosed`, conjugation is multiplicative and continuous and keeps the real part of the trace (`trace_conjMat`,
+`Complex.conj_re`), hence the price; `suConjugation` adds `det_conjMat`, so determinant one is kept.
+
+**Route.** Not on a route: none of its 31 theorems is used by a door's proof (area "The submission's transfer kernel
+on a time slice"; 5 are end results), and no other module uses them. It uses `SpecialUnitary.mem_suSubgroup` and
+`SpecialUnitary.isClosed_suSubgroup`, which no door uses, and proves or assumes no closed statement or predicate. The
+docstring aims at `Swap` of `KreinPencil.lean`; that module holds the doors `jointExistenceWithGap_of_kreinIndexOne`
+(assumes `ConstructedKreinIndexOne`) and `jointExistenceWithGap_of_areaContraction` (assumes
+`ConstructedAreaContraction`), both "hypothesis", and `Swap.contractsAt_iff_even_odd` is used by no door. This module
+builds no `Swap`.
+
+**Status.** Not on a route. Not here: a `Swap` of the chamber, a statement about the limit theory (the conjugation has
+to act on the submission's field labels and preserve its Schwinger functions); this file is the lattice half, at every
+spacing and coupling. Any bound: with a swap the one-scale inequality splits into a charge-odd and a charge-even
+sector, and neither is proved. The octonion statement itself.
+
+### `WilsonSelection.lean`: A selection rule for Wilson loops, and the order of vanishing at strong coupling
+
+**Kind.** Theorem (main ones: `integral_wilsonLoop_mul_eq_zero`, `integral_wilsonLoop_mul_plaqProd_eq_zero`,
+`integral_wilsonLoop_mul_energy_pow_eq_zero`, `norm_integral_wilsonLoop_mul_exp_le`), the last two with the
+geometric predicate `Spans` as a hypothesis (proved for one rectangle in `RectangleSpans.lean`).
+
+**What it proves.** `wilsonLoop_square_linkTwist`: a plaquette on which the coboundary of `k` vanishes is unchanged
+by the twist of the links by the scalar `z = ω · 1`. **`integral_wilsonLoop_mul_eq_zero`** (the selection rule): if
+`F` is unchanged by the twist by `k` and `ω ^ ⟨k, γ⟩ ≠ 1`, then `∫ W_γ · F = 0` against the product of left-invariant
+measures. **`integral_wilsonLoop_mul_plaqProd_eq_zero`**: in particular for a product of plaquette energies over
+plaquettes on which `δk = 0`, the terms of the strong-coupling expansion. `Spans ω γ A`: every family of fewer than
+`A` plaquettes is missed by the coboundary of some such `k`. **`integral_wilsonLoop_mul_energy_pow_eq_zero`**: under
+`Spans`, `∫ W_γ · Eⁿ = 0` for `n < A`. **`norm_integral_wilsonLoop_mul_exp_le`**: under `Spans`,
+`‖∫ W_γ e^{−βE}‖ ≤ (2|β|P)^A e^{2|β|P}`, `P` the number of plaquettes.
+
+**The proof, in words.** The twist preserves the product measure (`measurePreserving_linkTwist`), so the integral
+equals that of the twisted integrand; the twist multiplies `W_γ` by `ω ^ ⟨k, γ⟩` (`wilsonLoop_linkTwist`) and leaves
+`F` alone, so `I = ω ^ ⟨k, γ⟩ I` and `I = 0`. For the moments, `E` is the sum of the plaquette energies
+(`wilsonEnergy_eq_sum_wilsonLoop`), so `Eⁿ` is the sum over families of `n` plaquettes of `plaqProd`
+(`Finset.prod_univ_sum`); for `n < A`, `Spans` supplies for each family a `k` for the selection rule, and each term is
+integrable because a plaquette energy is at most `2`. For the norm bound, the Taylor polynomial of `e^{−βE}` of degree
+below `A` integrates to zero against `W_γ` by the moments; the remainder is at most `‖x‖^A e^{‖x‖}` pointwise
+(`Complex.norm_exp_sub_sum_le_norm_mul_exp`) with `‖βE‖ ≤ 2|β|P` (`wilsonEnergy_le`), and `|W_γ| ≤ 1` on a
+probability space.
+
+**Route.** Not on a route: none of its 11 theorems is used by a door's proof (area "Wilson's lattice law"; 1 is an
+end result). It defines the predicate `Spans` and assumes the predicate `IsScalar` of `CenterSymmetry.lean`; in
+"Which statement gives which", `IsScalar` gives `VortexDecay.VortexArea` and `WilsonAreaLaw.FamilyWilsonArea` through
+theorems of other modules, none of this one. Of what it uses, `continuous_wilsonLoop`, `continuous_wilsonEnergy` and
+`wilsonEnergy_eq_sum_wilsonLoop` are each in one door's proof (`StiffnessIteration.jointExistenceWithGap_of_iterationByGroup`)
+and `wilsonLoop_linkTwist`, `measurePreserving_linkTwist` in none. Its `norm_integral_wilsonLoop_mul_exp_le` is used by
+`RectangleSpans.lean` and `CoarseSpans.lean`, both off route. The docstring names no statement on a route.
+
+**Status.** Not on a route. Exact, for every real `β`, every lattice size and the submission's own lattice measure.
+The exponent is the area, but the constant contains `P` and is not uniform in the volume; the area law with a uniform
+constant needs the cluster expansion of the loop, which is not done. `Spans` is proved for the planar rectangle through
+the origin only, and the gauge group must contain a nontrivial scalar (`SU(N)` does). Not a step on
+`WordLossContraction`.
+
+### `RectangleSpans.lean`: A planar rectangle needs its area in plaquettes
+
+**Kind.** Theorem (main ones: `linkPairing_strip_rect`, `plaqCoboundary_strip_eq_zero`, `spans_rect`,
+`norm_integral_wilsonLoop_rect_le`).
+
+**What it proves.** `rect l R T`: the four sides of the `R × T` rectangle in the plane of the axes `0` and `1` through
+the origin, as steps. `strip l a₀ c d`: one on the links in the direction `0` at `x₀ = a₀` with height `c < x₁ ≤ d`.
+**`linkPairing_strip_rect`**: the loop crosses the strip once, `⟨k, γ⟩ = −1`. **`plaqCoboundary_strip_eq_zero`**: the
+coboundary of a strip lives on the plaquettes of the plane `(0, 1)` over the column `a₀` at the heights `c` and `d`.
+**`spans_rect`**: `Spans ω (rect l R T) (R · min(T, l − T))` for `ω ≠ 1`, `R ≤ l`, `T < l`.
+**`norm_integral_wilsonLoop_rect_le`**: for a gauge group with a scalar `ω · 1`, `ω ≠ 1`, and every real `β`,
+`‖∫ W_rect e^{−βE}‖ ≤ (2|β|P)^A e^{2|β|P}` with `A = R · min(T, l − T)`.
+
+**The proof, in words.** `linkPairing_strip_rect` splits the list into its four sides (`linkPairing_append`,
+`linkPairing_reverse`, `linkPairing_map_range`): the bottom side is at height `0`, below the strip; the two vertical
+sides run in the direction `1`, where the strip is zero (`strip_of_ne`); the top side, at height `T`, meets the strip
+at the column `a₀` only, with sign `−1`. `plaqCoboundary_strip_eq_zero` is a case analysis on the plane and position
+of the plaquette, with `TwistedTrace.plaqCoboundary_eq` and arithmetic mod `l`. In `spans_rect`, a family of fewer
+than `R · min(T, l − T)` plaquettes has, by pigeonhole (`Fintype.exists_card_fiber_lt_of_card_lt_mul`), a column `a₀`
+holding fewer than `min(T, l − T)` of them; so a height `c < T` and a height `d` in `[T, l)` are unused there
+(`Finset.exists_mem_notMem_of_card_lt_card`), and the strip of `(a₀, c, d)` has pairing `−1`, with `ω⁻¹ ≠ 1`, and
+misses the family. The last theorem is `WilsonSelection.norm_integral_wilsonLoop_mul_exp_le` with `spans_rect`.
+
+**Route.** Not on a route: none of its 9 theorems is used by a door's proof (area "Wilson's lattice law"; 1 is an end
+result). It concludes the predicate `Spans` (`spans_rect`, with no statement hypothesis) and assumes `IsScalar` in
+`norm_integral_wilsonLoop_rect_le`. Its proofs use `WilsonSelection.norm_integral_wilsonLoop_mul_exp_le` and
+`TwistedTrace.plaqCoboundary_eq`, neither on a route; `CoarseSpans.lean` builds on it and is off route.
+
+**Status.** Not on a route. Not here: that `rect l R T` is a closed path (`IsLoop`; the statements use only its
+pairing with functions on the links); the area law with a constant uniform in the volume, and the division by the
+partition function; rectangles in other planes or at other base points.
+
+### `ZeroMomentumGap.lean`: The rigidity of the light cone, at zero momentum
+
+**Kind.** Theorem, conditional (main ones: `nearZero_cover`, `WightmanTheory.hasMassGap_of_zero_momentum_gap`,
+`WightmanTheory.hasMassGap_iff_zero_momentum_gap`): statements about an abstract Wightman theory under `W0` and a
+spectral hypothesis, which is not proved for the submission's theory.
+
+**What it proves.** `nearZero Δ ε`: the nonzero momenta with energy below `Δ` and spatial length below `ε`
+(`mem_nearZero_iff`). **`nearZero_cover`**: a nonzero momentum of the forward cone with `p² < Δ²` is in
+`nearZero Δ ε` or is carried there by a boost, for every `ε > 0`. **`WightmanTheory.hasMassGap_of_zero_momentum_gap`**:
+under `W0`, if the energy–momentum projection of `nearZero Δ ε` is zero for some `ε > 0`, the theory has the mass gap
+`Δ`. `WightmanTheory.hasMassGap_iff_zero_momentum_gap`: the two are equivalent. So the mass gap is a statement about
+the states of small total momentum only.
+
+**The proof, in words.** In `nearZero_cover`, a momentum along time is already in the window. Otherwise, with `r` the
+spatial length, `m = √(t² − r²) < Δ` the invariant mass and `η = min(ε, Δ − m)/2`, the boost along the spatial
+direction with `e^θ = (m + η)/(t + r)` gives energy `(m + η + q)/2` with `q = m²/(m + η)` (`time_lorentzBoost`,
+`Real.cosh_log`, `Real.sinh_log`), which is below `Δ`, and spatial length `(m + η − q)/2 ≤ η < ε`, from the Minkowski
+square the boost keeps (`minkowskiSquare_lorentzBoost`); it is nonzero because a boost is invertible
+(`lorentzBoost_neg_apply`). In `hasMassGap_of_zero_momentum_gap`, every point of `belowGap Δ ∩ forwardCone` has a
+neighbourhood of measure zero, the window or its preimage under a boost (`WightmanTheory.diagonal_boost_preimage`,
+the covariance from `W0`), so the set is null (`measure_null_of_locally_null`); outside the cone the positivity of the
+energy finishes (`projection_eq_zero_of_subset_union`). The converse is `WightmanTheory.hasMassGap_iff_energy_gap` of
+`LorentzGap.lean` with `nearZero ⊆ energyBelow`.
+
+**Route.** Not on a route: none of its 7 theorems is used by a door's proof (area "The reduction"; 2 are end
+results). It concludes the predicate `WightmanTheory.HasMassGap` with no statement hypothesis, so it adds no pair to
+"Which statement gives which", and `IsSpatialUnit` in `nearZero_cover`. Its proofs use theorems that the proofs of 83
+doors use (`WightmanTheory.diagonal_boost_preimage`, `EnergyMomentumMeasure.projection_eq_zero_of_diagonal`,
+`time_lorentzBoost` and others), and `WightmanTheory.hasMassGap_iff_energy_gap`, which no door uses. The docstring
+relates its hypothesis to the open statement along the route of `EuclideanGap.lean`, whose doors
+`jointExistenceWithGap_of_euclidean` (assumes `ClusteringInput`, `EuclideanInput`, `TransferInput`) and
+`jointExistenceWithGap_of_vectors` (assumes `ClusteringInputWithVectors`, `TransferInput`) assume statements that are
+all "hypothesis".
+
+**Status.** Not on a route. The hypothesis is not proved for the submission's theory; it is a weaker form of the
+energy gap, which is equivalent to the open statement of `Challenge.lean` along the route of `EuclideanGap.lean`. The
+file shortens what has to be shown; it does not show it.
+
+### `PlaquetteCell.lean`: Plaquettes, the three planes and the Fano plane: counts
+
+**Kind.** Computation (main ones: `card_axis`, `card_flat`, `card_pair`, `flags`, `two_points_one_line`,
+`one_of_two_plaquettes_is_a_line`, `line_iff_sum`, `quaternion_is_line`, `doubled_is_not_line`, by `decide`); Theorem
+(`card_union_two_plaquettes`, `card_pair_eq_spinCount`, `card_axis_eq`); Reading (Tom's proposal that a plaquette is
+the eight-dimensional Myers–Perry cell and two plaquettes the Fano plane, "not a theorem here").
+
+**What it proves.** Tom: "a plaquette is the Myers–Perry black hole at d = 8?"; "two plaquettes is the Fano plane".
+On the lattice of `YM/Slice/`: four axes, three transverse to time, three orientations of a spatial plaquette
+(`card_axis`, `card_flat`, `card_pair`); **`card_pair_eq_spinCount`**, **`card_axis_eq`**, `spatial_split`: three
+plaquette planes, the spin count `⌊7/2⌋` of the eight-dimensional cell, and the time axis, with `7 = 1 + 2·3`.
+`card_union_two_plaquettes`: two plaquettes glued along a link have seven links. The Fano plane on `Fin 7`
+(`fanoLine`): `fanoLine_card`, `lines_through`, `two_points_one_line`, `flags` (21 incidences),
+`lines_through_centre`, `lines_off_centre`, `mirror`. **`one_of_two_plaquettes_is_a_line`**: with the shared link as
+the centre, exactly one of the two plaquettes has its three own links on a Fano line. The doubling `𝕆 = ℍ ⊕ ℍℓ`:
+`code`, **`line_iff_sum`** (three points are on a line exactly when their indices add to zero), `code_centre`,
+`code_mirror`, **`quaternion_is_line`**, **`doubled_is_not_line`**, `doubled_product`.
+
+**The proof, in words.** The axis counts are `decide` on the submission's finite types. `card_union_two_plaquettes`
+is `Finset.card_union_add_card_inter` and `omega`. The Fano statements are `decide` on `Fin 7`; for
+`one_of_two_plaquettes_is_a_line` the kernel runs through the eight choices of one link from each pair, using
+`choice_not` (the complementary choice is the mirror image). The doubling statements are `decide` on the indices in
+`Fin 2 × Fin 2 × Fin 2`. No step uses a theorem of the project.
+
+**Route.** Not on a route: none of its 28 theorems is used by a door's proof (area "The submission's transfer kernel
+on a time slice"; 24 are end results). Its proofs use no theorem of the project, and it proves or assumes no closed
+statement or predicate. `NormTwo.lean` and `E8Names.lean` build on it, both off route.
+
+**Status.** Not on a route. The counts are proved; the identification with the cell is Tom's proposal. Not here: that
+the four links of a lattice plaquette are distinct and that two neighbouring plaquettes share exactly one link (true
+for side at least three; `PlaquetteCount.lean` has the bounds 6 and 21); any statement that the transfer kernel or the
+letter sees the Fano structure; `E₈ ⊃ D₄ ⊕ D₄`.
+
+### `NormTwo.lean`: The half-step of norm two: three planes, the `D₄` roots and the octonion product
+
+**Kind.** Computation (main ones: `count_two`, `three_classes`, `class_planes`, `unit_product`, `unit_sq`,
+`unit_anticomm`, `mul_ell`, by `decide`); Theorem (`mem_ofNorm`, `normSq_join`, `norm_two_split`, `count_oct_two`);
+Identification, proved (`unit_product` with `PlaquetteCell.line_iff_sum`: the Fano lines of the seven links are the
+products of the octonion units of `E8Block.lean`).
+
+**What it proves.** `mem_ofNorm`: for `q ≤ 7`, `HalfBlock.ofNorm q` lists all integer quaternions of norm `q`.
+`count_zero`, `count_one`, **`count_two`**: one, eight and twenty-four, the roots of `D₄`. **`three_classes`**: the
+twenty-four are the three classes of `1 + i`, `1 + j`, `1 + k` under the units, `24 = 8 · (2 + 1)`, the degree `q + 1`
+at `q = 2`. **`class_planes`**: one class for each way to split the four coordinates into two planes. `unitO`: the
+seven imaginary octonion units indexed by the seven links of `PlaquetteCell`; **`unit_product`**: the product of two
+units is, up to sign, the unit of the link whose index is the sum; `unit_sq`, `unit_anticomm`,
+`first_plaquette_ofQ4`, `mul_ell`. `join`, `normSq_join`, **`norm_two_split`**: an integer octonion of norm two is
+`(2, 0)`, `(0, 2)` or `(1, 1)` in its quaternion halves; **`count_oct_two`**: `112 = 48 + 64`.
+
+**The proof, in words.** `mem_ofNorm` uses `HalfBlock.coord_bound` (every coordinate of a quaternion of norm at most
+`7` lies in `[−2, 2]`), so every such quaternion is in the enumerated box, and `omega` places it. The counts, the
+classes, the planes and the octonion products are `decide`, the last with a decidable equality on `E8Block.Oct ℤ`.
+`norm_two_split` is `normSq_join`, nonnegativity of the two norms and `omega`; `count_oct_two` rewrites with
+`count_two`, `count_zero`, `count_one`.
+
+**Route.** Not on a route: none of its 16 theorems is used by a door's proof (area "Blocks and lattice classes"; 9
+are end results). It uses `HalfBlock.coord_bound`, off route; `mem_ofNorm` is used by `QuaternionLadder.lean` and
+`count_oct_two` by `E8Names.lean`, and `CoarseFano.lean` imports it, all off route. It proves or assumes no closed
+statement or predicate.
+
+**Status.** Not on a route. Not here: `E₈` itself and its `240 = 48 + 192` (the other roots have half-integer
+coordinates); Barnes–Wall and theta series; any statement about gauge fields. The submission's blocks have odd side,
+so the norm-two step is not one of its levels.
+
+### `PolyakovClasses.lean`: Polyakov-loop phases on the lattice classes
+
+**Kind.** Theorem (main ones: `Walk.phaseEnergy_shift`, `Walk.phaseEnergy_ge`, `Walk.phaseExcess_le_loss`,
+`Walk.loss_le_phaseExcess_add`, `HalfStepFamily.loss_mul`, `HalfStepFamily.phase_stiffness`,
+`level167_two_phase_stiffness`, `level167_three_phase_stiffness`); Imported, not used by a proof (the coupling as the
+leading strong-coupling form of a Polyakov-loop effective action: Polónyi–Szlachányi, Green–Karsch, cited by name in
+the thesis).
+
+**What it proves.** On any reversible walk, `phaseEnergy χ = −Σ cᵢⱼ cos(χᵢ − χⱼ)`. **`Walk.phaseEnergy_shift`**: the
+centre rotation `χᵢ ↦ χᵢ + α` is an exact symmetry. **`Walk.phaseEnergy_ge`**, `phaseEnergy_const`,
+`phaseEnergy_add_total`: the minimum `−Σ πᵢ` is at the flat phase, with excess `Σ cᵢⱼ (1 − cos(χᵢ − χⱼ))`.
+**`Walk.phaseExcess_le_loss`**, **`Walk.loss_le_phaseExcess_add`**: the excess is the walk's loss up to a quartic
+remainder `(5/96) Σ cᵢⱼ (χᵢ − χⱼ)⁴`, from above exactly and from below for differences of at most one radian.
+`var_eq_zero_of_loss_eq_zero`: the only flat direction is the centre rotation. **`HalfStepFamily.loss_mul`**: the
+loss is the form of `(q + 1) − B_q`. **`HalfStepFamily.phase_stiffness`**: with the bound of Ramanujan and Deligne,
+`(√q − 1)²/(q + 1) · var χ` minus the quartic remainder is at most the excess. **`level167_two_phase_stiffness`**,
+**`level167_three_phase_stiffness`**: at level 167, norms 2 and 3, with no hypothesis.
+
+**The proof, in words.** `phaseEnergy_shift`: the differences do not change. The excess uses that each row of `c`
+sums to `πᵢ` (`Walk.sum_c_row`); `phaseEnergy_ge` is `1 − cos ≥ 0` with `c ≥ 0`. `phaseExcess_le_loss` is
+`1 − cos x ≤ x²/2` (`Real.one_sub_sq_div_two_le_cos`), and `loss_le_phaseExcess_add` is Mathlib's `Real.cos_bound`
+for `|x| ≤ 1`. `var_eq_zero_of_loss_eq_zero` is `Walk.poincare` at zero loss. `loss_mul` expands `Walk.loss_eq` with the
+step `B_q/(q + 1)`. `phase_stiffness` chains `HalfStepFamily.poincare` (loss at least `(√q − 1)²/(q + 1)` times the
+variance, given `Ramanujan`) with `loss_le_phaseExcess_add`. At 167 the hypothesis is `level167_two_ramanujan` or
+`level167_three_ramanujan`, the kernel-checked certificates of `LatticeClasses.lean`.
+
+**Route.** Not on a route: none of its 13 theorems is used by a door's proof (area "Blocks and lattice classes"; 9 are
+end results), and no other module uses them. It assumes the predicates `HalfStepFamily.Ramanujan` (in
+`phase_stiffness`) and `Walk.Contracts` (in `var_eq_zero_of_loss_eq_zero`) and concludes none. It rests on theorems
+that are on a route: `level167_two_ramanujan`, in the proofs of the two doors at 167
+(`jointExistenceWithGap_of_classBlock167`, `jointExistenceWithGap_of_classTime167`), and `HalfStepFamily.ward`,
+`HalfStepFamily.balance`, `HalfStepFamily.mass_pos` (12 doors each); `level167_three_ramanujan` and
+`HalfStepFamily.poincare` are on no route. The docstring names no statement on a route.
+
+**Status.** Not on a route. The holonomies are placed on the classes by hand: no gauge field, no transfer matrix in
+time, no measure on the phases. The coupling is cited, not derived. Not a step on `WordLossContraction`.
+
+### `LinkHolonomy.lean`: Link holonomies on a walk: flat links are extremal, and the index pair
+
+**Kind.** Theorem (main ones: `norm_phased_pow_le`, `re_trace_phased_pow_le`, `index_pair_term_nonneg`,
+`Walk.linkEnergy_le_flat`, `Walk.linkEnergy_le_norm`, `Walk.boson_form_ge`, `Walk.linkEnergy_gauge`); Reading (the
+thesis's Chapter 5 §5.5.5 item (xxx): the Grassmann sign as the index fermion, the boson's `r > q + 1` as the
+existence condition of the link model); Imported, not used by a proof (the logarithm series of the determinant).
+
+**What it proves.** `phased B A`: link phases `(B_A)ᵢⱼ = Bᵢⱼ e^{iAᵢⱼ}`. **`norm_phased_pow_le`**: every entry of
+`B_Aᵏ` has modulus at most the entry of `Bᵏ`. **`re_trace_phased_pow_le`**: `Re Tr B_Aᵏ ≤ Tr Bᵏ`, so flat links
+maximise every closed-walk sum. **`index_pair_term_nonneg`**, `index_pair_term_eq_zero`: for `0 < r ≤ z` each term
+`(r⁻ᵏ − z⁻ᵏ)(Tr Bᵏ − Re Tr B_Aᵏ)` of the link potential is nonnegative, and at `r = z` it vanishes for every link
+field. `Walk.linkEnergy`: the hopping term of a charged field. **`Walk.linkEnergy_le_flat`**,
+**`Walk.linkEnergy_le_norm`**: it is at most its value at flat links, which is at most `Σ πᵢ rᵢ²` (the diamagnetic
+inequality). **`Walk.boson_form_ge`**: the charged boson's form is at least `(ρ − 1) Σ πᵢ rᵢ²` in every link field.
+`Walk.linkEnergy_gauge`, `Walk.linkEnergy_unit`: gauge invariance, and the Polyakov coupling at unit modulus.
+
+**The proof, in words.** `norm_phased` is `|e^{iA}| = 1`; `norm_phased_pow_le` is an induction on `k` with the
+triangle inequality in the matrix product; `re_trace_phased_pow_le` bounds each diagonal entry by its modulus.
+`index_pair_term_nonneg` multiplies two nonnegative factors (`z⁻ᵏ ≤ r⁻ᵏ` from `r ≤ z`). `linkEnergy_le_flat` uses
+`cos ≤ 1` and `rᵢ ≥ 0`; `flat_le_norm` is the nonnegativity of the loss (`Walk.loss_nonneg`, `Walk.loss_eq`);
+`boson_form_ge` follows by `linarith`. `linkEnergy_gauge` is algebra inside the cosine.
+
+**Route.** Not on a route: none of its 11 theorems is used by a door's proof (area "Blocks and lattice classes"; 5
+are end results), and no other module uses them. It uses `Walk.c_nonneg`, `Walk.loss_eq`, `Walk.loss_nonneg` of
+`WalkEntropy.lean`, none on a route, and proves or assumes no closed statement or predicate. The docstring names no
+statement on a route.
+
+**Status.** Not on a route. Not here: the determinant identities themselves, a measure on the link field, a plaquette
+term, any non-abelian link. The links are abelian phases on a finite graph. Not a step on `WordLossContraction`.
+
+### `TwoPlaces.lean`: Letters at two places: the constant mode goes soft first
+
+**Kind.** Theorem (main ones: `Walk.ip_step_le`, `HalfStepFamily.hecke_form_le`, `two_place_form_ge`,
+`two_place_hagedorn`, `level167_two_three_hagedorn`), with the bound of Ramanujan and Deligne as a hypothesis at each
+place, discharged at 167 by the certificates of `LatticeClasses.lean`.
+
+**What it proves.** `Walk.ip_step_le`: a step that contracts by `r²` off the constants has `⟪u, P u⟫ ≤ r ⟪u, u⟫`
+there. `HalfStepFamily.hecke_form_le`: with the bound, `⟪u, B_q u⟫ ≤ 2√q ⟪u, u⟫` off the constants;
+`hecke_form_const`: `q + 1` on them. **`two_place_form_ge`**: for two families on the same classes with the same
+masses, both with the bound, and `z ≥ 0`, off the constants `⟪u, (1 − z (B_q + B_{q'})) u⟫ ≥ (1 − z (2√q + 2√q'))
+⟪u, u⟫`. **`two_place_hagedorn`**: at `z = 1/(q + q' + 2)`, where the form vanishes on the constants
+(`two_place_form_const`), it is at least `((√q − 1)² + (√q' − 1)²)/(q + q' + 2) · ⟪u, u⟫` off them.
+`level167_two_three_hagedorn`: at level 167, norms 2 and 3, the constant vanishes at `z = 1/7` and every other mode
+keeps at least `((√2 − 1)² + (√3 − 1)²)/7`, with no hypothesis.
+
+**The proof, in words.** `ip_step_le` is Cauchy–Schwarz (`Walk.ip_sq_le`) with the contraction, then a square root.
+`hecke_form_le` feeds `HalfStepFamily.contracts` (rate `r = 2√q/(q + 1)`, `HalfStepFamily.r_sq`) to it;
+`hecke_form_const` is that the step fixes constants (`step_const`, from `Walk.ward`). In `two_place_form_ge`, equal
+masses make the two inner products and weighted sums the same, and the two bounds, times `z ≥ 0`, add.
+`two_place_hagedorn` sets `z = 1/(q + q' + 2)` and uses `((√q − 1)² + (√q' − 1)²)/(q + q' + 2) = 1 − z(2√q + 2√q')`.
+At 167 the hypotheses are `level167_two_ramanujan`, `level167_three_ramanujan`, and the masses agree by `rfl`.
+
+**Route.** Not on a route: none of its 8 theorems is used by a door's proof (area "Blocks and lattice classes"; 3 are
+end results), and no other module uses them. It assumes the predicates `HalfStepFamily.Ramanujan` and
+`Walk.Contracts` and concludes none. It rests on theorems on a route: `HalfStepFamily.contracts` (12 doors),
+`level167_two_ramanujan` (the two doors at 167) and `Walk.ip_sq_le` (2 doors); `level167_three_ramanujan` is on no
+route. The docstring names no statement on a route.
+
+**Status.** Not on a route. Not here: a gauge field, a transfer step in time, and the model with opposite statistics
+(at level 167, norms 2 and 3, a mode off the constants vanishes first; computed in the thesis, not here). Not a step
+on `WordLossContraction`.
+
+### `HagedornGibbsBias.lean`: The free Hagedorn points on `S³` are the two Gibbs biases of §4.5.2d
+
+**Kind.** Theorem (all 49 are polynomial identities, the docstring's "theorem-grade"; main ones: `letter_poly_gauge`,
+`letter_tanh_form`, `hagedorn_root_sqrt3`, `gibbs_odds_111`, `hagedorn_root_golden`, `tanh_at_golden`,
+`letter_reflection`, `dynkin_A4_split`, `quartic_closed_form`); Imported, not used by a proof (that `z_V`, the sector
+letter contents and the Hopf-charge resolution are the stated functions, from the paper and the oscillator
+construction; the inputs `Q₄`, `c₃` computed by the engine; the black-hole formulas; the Dynkin determinants, checked
+numerically); Identification, not proved (the Hagedorn points as the Gibbs biases: the numbers and their type agree,
+a common mechanism is not proved; the docstring's own tag).
+
+**What it proves.** For the free gauge field on `ℝ × S³` with letter function `z_V = 2x²(3 − x)/(1 − x)³`:
+`letter_poly_gauge` (`1 − z_V = (1 + x)(1 − 4x + x²)/(1 − x)³`), `hagedorn_root_sqrt3` (root `2 − √3`),
+**`letter_tanh_form`** (`1 − z_V = (3t² − 1)/(2t³)` in `t = tanh(β/2)`), `tanh_at_sqrt3` (`t = 1/√3` at the Hagedorn
+point) and **`gibbs_odds_111`** (odds `2 + √3`). For `su(1|2)`, `su(1,1|1)`: the golden factor `1 − y − y²`
+(`letter_poly_su12`, `letter_poly_su111`), root `1/φ` (**`hagedorn_root_golden`**), `t = 1/√5` (`golden_sqrt5`,
+`tanh_at_golden`). Further: `letter_poly_su23`, `letter_poly_su112`, `letter_reflection` (`z(y) + z(1/y) = 2`),
+`hopf_closed_form_zero`, `hopf_closed_form_pi`, `hopf_five_sixths`, `letter_count`, `dynkin_A4_split`,
+`orbit_a_det`, `dynkin_E6_split`, `antipodal_density`, `chebyshev_doubling`, `quartic_closed_form`,
+`hyper_quartic_closed_form`, the backtrack family (`bartholdi_ihara_end`, `bartholdi_golden`,
+`backtrack_eisenstein_factor`), the ordered phase (`ordered_saddle`, `ordered_radial_eisenstein`), and the identities
+of the gravitational side named `hp_…`, `golden_pair_…` and `wilson_…`.
+
+**The proof, in words.** Every theorem is `ring`, or `linear_combination` with an explicit multiple of its hypothesis:
+the roots enter as relations (`r² = 3`, `p² + p = 1`), the change of variable as `x(1 + t) = 1 − t`, the reflection as
+`y · w = 1`, the Hagedorn point of the `k`-letter model as `k · x = 1`. They hold over any commutative ring, and
+`hopf_five_sixths` over a field of characteristic zero. There is no kernel computation and no analysis.
+
+**Route.** Not on a route: none of its 49 theorems is used by a door's proof, and all 49 are end results (area
+"Thesis mechanisms carried to this pin"). It builds on Mathlib only, in the thesis's namespace
+`Framework.Substrate.HagedornGibbsBias`, and proves or assumes no closed statement or predicate. The docstring names no
+statement on a route.
+
+**Status.** Not on a route. The identities are exact; that the functions are the paper's is taken from the paper and
+not formalised; "the Hagedorn points are the Gibbs biases" is an identification of numbers and type, not a mechanism.
+The docstring records it as checked against Mathlib alone and not yet imported from `Framework.lean`.
+
+## Ladders, half-steps and curves (2026-11-17)
+
+These eight modules carry the ladder value `s` of `LadderGap.lean` and `KerrOrbits.lean` (`s = (x + y)²/(xy)` for a
+pair, `4cos²(π/n)` on the rungs, `4` at the edge) to three places. `LadderBridge.lean` puts a pair of eigenvalues of a
+transfer step on the imaginary axis of the `(2,3,∞)` triangle, where the square of Hartnoll and Yang's function is the
+ladder value, and `TraceLadder.lean`, on it, does the same for the trace of any finite spectrum and reads three
+eigenvalues as a point of their table. `QuaternionLadder.lean` puts a half-step of a block, a quaternion of norm `q`,
+on the same ladder; `HalfStepClock.lean` and `HalfStepOperators.lean`, on the Hurwitz order of `HurwitzOrder.lean`
+and the letters of `HalfStepLetters.lean`, prove that squaring a half-step is the tick `s ↦ (s − 2)²` and that the
+half-step weight on `SU(2)` is the zero operator up to spin `5/2` and a Hecke eigenvalue times a projection from spin
+3. `FrobeniusPoints.lean`, `SupersingularCounts.lean` and `GoldenJacobian.lean` read the distance `N(π − 1)` as a
+number of points of a curve: over `𝔽₂`, `𝔽₄` and `𝔽₁₆₇`, then over every field of the right size, then for the
+genus-two curve of `GoldenCurve.lean` at 167 and at `5, 7, 11, 13` against the tables of `Ramanujan167a.lean`. None
+of the eight is on a route to `YangMills.JointExistenceWithGap`, which rests on the project's one `sorry`,
+`YangMills.wordLossContraction`.
+
+### `LadderBridge.lean`: The transfer step on the (2,3,∞) triangle: the ladder, the corners, Hartnoll–Yang's function
+
+**Kind.** Theorem (main ones: `ladder_pow`, `four_lt_ladder`, `hyG_sub`, `hyG_eq_iff`); Identification, proved (`ladder_eq_photonS`; `hyG_axis_sq`: Hartnoll and Yang's `g²` on the imaginary axis is the ladder value of a pair); Reading (the time axis `[111]` as the imaginary axis and the direction of gravity as the direction to the cusp, the thesis's identifications; that Hartnoll and Yang's eq. (3) gives `g`, taken from the thesis note).
+
+**What it proves.** `KerrOrbits.ladder x y` is `LadderGap.photonS (x/y)` (`ladder_eq_photonS`); for the pair
+`g e^τ`, `g e^{−τ}` it is `4cosh² τ` (`ladder_param`), and two different positive eigenvalues are beyond the edge
+(`four_lt_ladder`). **`ladder_pow`**: for eigenvalues `a, b` to the power of the period `N` the ladder value is
+`4cosh²(N (log a − log b)/2)`: the rapidity is half the gap times the period. The corners: `ladderS_two`, …,
+`ladderS_six` give `0, 1, 2, 3`, where the trace, the even, the doubled and the tripled trace of a rotation vanish
+(`corner_i`, `corner_rho`, `corner_four`, `corner_six`); so `(2,3,∞)` is the values `0, 1, 4`, and the doubling and
+tripling of the trace route are the third corners of `(2,3,4)` and `(2,3,6)`. At `q = 2`, `rotEnergy_two_corner`,
+`rotEnergy_two_cusp`, `two_lt_edge`: `2` against `2√2`. For Hartnoll and Yang's `hyG`: **`hyG_sub`** (minimum `√3`,
+only at `ρ`: `hyG_ge`, `hyG_eq_iff`), `hyG_i`, and **`hyG_axis_sq`**: on the imaginary axis `hyG²` is the ladder value
+of the pair; `hyG_ratio`: `g(ρ)/g(i)` is the contraction factor `2√q/(q + 1)` at `q = 3`.
+
+**The proof, in words.** `ladder_pow` writes `a^N` and `b^N` as `G e^{τ}` and `G e^{−τ}`, with `log G` the mean and
+`τ` half the difference of `N log a` and `N log b`, and applies `ladder_param`, which is `KerrOrbits.sum_param` and
+`prod_param`. `four_lt_ladder` is `ladder_sub_four`, `ladder − 4 = (x − y)²/(xy) > 0`. The corners are algebra on
+`σ²/p` with Mathlib's values of the cosine; `rot_tripled` is `KerrOrbits.cheb3_cos`. `hyG_sub` clears the denominator
+and uses `√3² = 3`; `hyG_eq_iff` reads a sum of two squares over `y > 0`. `hyG_axis_sq` is `hyG_axis_exp`
+(`y + 1/y` at `e^τ` is `2cosh τ`) squared, against `ladder_param`. No step is a kernel computation and no hypothesis
+is carried.
+
+**Route.** No door's proof uses it: none of its 37 theorems is on a route (`dag/ROUTES.md`, "Proved, on no route to the terminal", area "Thesis mechanisms carried to this pin"; 20 are end results). It proves no closed statement or predicate and assumes none. Its proofs use `KerrOrbits.sum_param`, `prod_param` and `cheb3_cos`, none on a route; its theorems are used by `QuaternionLadder.lean` and `FrobeniusPoints.lean`, also off route. The docstring names no statement on a route; the map of §3.20 point 4 that would join it to the transfer step is not stated in Lean.
+
+**Status.** Not on a route. In the text and not in Lean: `hyG = √3 cosh d(τ, ρ)`; that Hartnoll and Yang's eq. (3)
+gives `g` is taken from the thesis note and not checked here. Not established: that the thesis's time axis `[111]` is
+the imaginary axis of this triangle, and that the bulk direction and the direction of gravity are the direction to the
+cusp. The match with the transfer step is for two eigenvalues; it gives no bound on the gap.
+
+### `TraceLadder.lean`: The ladder value of a trace, and Hartnoll–Yang's table as three eigenvalues
+
+**Kind.** Theorem (main ones: `exp_p_ladder`, `card_le`, `le_of_top`, `top_simple`, `table_iff`, `gap_level_iff`); Identification, proved (`hyG_sq`, `traceLadder_eq_hyG`: the ladder value of the trace of three eigenvalues is Hartnoll and Yang's `g²`); Reading (the four flux sectors holding the trace at `8/3`; eigenvalues as scale factors of a universe; the three functions of eq. (3), not compared with the paper).
+
+**What it proves.** For any finite spectrum, `traceLadder S n` is the square of the trace over the odd trace of two
+copies (for two eigenvalues, the ladder of the pair: `traceLadder_pair`). **`exp_p_ladder`**: `e^p = s/(s − 2)`, so the
+doubling defect of the trace route is a function of the ladder value (`p_eq_log`). **`card_le`**: with `k` eigenvalues
+`s ≥ 2k/(k − 1)`; **`le_of_top`**: a top eigenvalue attained `k` times keeps `s ≤ 2k/(k − 1)` at every period
+(`traceLadder_const`: `4`, `3`, `8/3` for two, three, four equal states). **`top_gt_half`**, **`top_simple`**: if
+`s > 4` at one period, the top eigenvalue holds more than half of the trace and is simple. For the table: `beta1`,
+`beta2`, `beta3`, with **`hyG_sq`** (`g²` is the ladder value of the trace of the three scale factors), **`table_iff`**
+(the table is the chamber `0 ≤ β₁ ≤ β₂ ≤ β₃`) and **`gap_level_iff`** (the ratio of the two largest is constant on a
+geodesic ending at `1`). **`traceLadder_eq_hyG`**: for three eigenvalues the ladder value of the trace is `g²` at the
+point (`pointX`, `pointY`) of `(λ₀ⁿ, λ₁ⁿ, λ₂ⁿ)`.
+
+**The proof, in words.** `exp_p_ladder` takes `TraceConcentration`'s `exp_p` (`e^p = Z(n)²/Z(2n)`), writes
+`Z(2n) = (s − 2) O` (`Z_two_mul_eq`, from `O = (Z² − Z(2n))/2`) and `Z² = s O`, and cancels `O > 0`. `card_le` is
+Cauchy–Schwarz, `Z(n)² ≤ k Z(2n)` (`Z_sq_le_card`), rearranged. `le_of_top` goes the other way: the `k` top terms give
+`k λ_topⁿ ≤ Z(n)`, and `Spectrum.Z_two_mul_le_top` gives `Z(2n) ≤ λ_topⁿ Z(n)`, so `k Z(2n) ≤ Z(n)²`. `top_gt_half`:
+`s > 4` is `Z(n)² < 2 Z(2n) ≤ 2 λ_topⁿ Z(n)`; `top_simple` adds a second term of that size (`top_add_le`) for a
+contradiction. The table is field algebra. `traceLadder_eq_hyG` is `traceLadder_three` with `hyG_point_sq`; the
+positivity of `λ₀ⁿ + λ₁ⁿ` and of the pair sum are hypotheses.
+
+**Route.** No door's proof uses it: none of its 40 theorems is on a route (area "The trace route"; 18 are end results). It rests on three theorems that are on a route, `TraceConcentration.Spectrum.exp_p`, `Spectrum.Z_two_mul_le_top` and `Spectrum.one_add_s_le_exp`, each used by the proofs of 37 doors. Its own theorems are used by six theorems of `CubicClock.lean`, by `CubicRoute.sliceRatio_of_pole` (which concludes the predicate `TimeDefectRoute.SliceRatio`) and by `BlockAndCurve.wilsonOdd_nonneg`; no door uses any of these. It proves and assumes no closed statement. The docstring relates it to the trace route's input T8 (`p ≤ 1/4` is `s ≥ 9.04`), stated there in prose only.
+
+**Status.** Not on a route. The values on the exact `ℤ₂` tori (`scratch_trace_ladder/`) are a computation, not Lean.
+Readings, not theorems: that the four flux sectors hold the trace at `8/3` on the deconfined side (the tops are close,
+not equal, so `le_of_top` does not apply), and that eigenvalues are scale factors of a universe. Not established: the
+three functions of Hartnoll and Yang's eq. (3) against the paper; nothing for the Wilson partition functions (T6); no
+bound on a gap.
+
+### `QuaternionLadder.lean`: The half-step on the ladder: the rotation energy is the norm of `α − 1`
+
+**Kind.** Theorem (main ones: `rotEnergy_eq_normSq`, `ladderOf_le_four`, `one_le_normSq_sub_one`, `tr_le_two_of_norm_two`, `unit_corner`); Computation (`hurwitzUnits_length`, `hurwitzUnits_ladder`, `onePlusI_sq`, `onePlusOmega_cube`, by `decide`); Identification, proved (`rotEnergy_eq_normSq`: the energy of the plan's row Γ2 is `N(α − 1)`); Reading (`N(π − 1)` as a number of points, classical and not used here; the trace of a half-step as an eigenvalue of a walk on classes).
+
+**What it proves.** A quaternion `α` of norm `N` is the rotation by `angle α`, scaled by `√N`, with
+`tr α = 2√N cos θ` (`tr_eq_angle`).
+**`rotEnergy_eq_normSq`**: `rotEnergy (N α) θ = N(α − 1)`: the energy `q + 1 − 2√q cos θ` of the plan's row Γ2 is the
+squared distance from the half-step to the identity, and `gap_le_normSq` is the bound `(√q − 1)²`. `ladderOf α = tr²/N`
+is `4cos² θ` and at most `4` (`ladderOf_angle`, `ladderOf_le_four`): every half-step is on the rotation side.
+**`one_le_normSq_sub_one`**: an integer quaternion `α ≠ 1` has `N(α − 1) ≥ 1`; `tr_lt_edge_of_norm_two`: a half-step of
+norm two has trace at most `2` where the edge is `2√2`. `onePlusI` and `onePlusOmega` are at distance one, with ladder
+values `ladderS 4 = 2` and `ladderS 6 = 3` (`onePlusI_ladder`, `onePlusOmega_ladder`). **`hurwitzUnits_ladder`**: of
+the 24 Hurwitz units, six have ladder value `0`, sixteen `1`, two `4`; **`unit_corner`**: every unit sits on the
+corner `i`, the corner `ρ` or the cusp of `(2,3,∞)`.
+
+**The proof, in words.** `normSq_sub_one` expands `N(α − 1) = N(α) − tr α + 1`. `tr_eq_angle` uses `tr_sq_le`
+(`tr² ≤ 4N`) to put `tr/(2√N)` in `[−1, 1]`, where `cos ∘ arccos` is the identity. `rotEnergy_eq_normSq` unfolds
+`rotEnergy`, replaces `2√N cos(angle α)` by `tr α` and applies `normSq_sub_one`; `gap_le_normSq` carries
+`LadderGap.gap_le_rotEnergy` across. `ladderOf_le_four` is `tr_sq_le` divided by `N`. `one_le_normSq_sub_one` rests on
+`one_le_normSq`: an integer norm below one is zero and forces the four coordinates to vanish. The facts about `1 + i`,
+`1 + ω` (in doubled coordinates, `IsHurwitz`) and the units are `decide`: `hurwitzUnits` filters `HalfBlock.ofNorm 4`,
+complete by `NormTwo.mem_ofNorm`. `unit_corner` uses `ladderOf_unit` and `HalfBlock.coord_bound` to leave five values
+of the first coordinate, each giving `0`, `1` or `4`.
+
+**Route.** No door's proof uses it: none of its 35 theorems is on a route (area "Blocks and lattice classes"; 19 are end results). It defines the predicate `IsHurwitz` (concluded by `onePlusOmega_hurwitz` and `mem_hurwitzUnits`, assumed by `HurwitzOrder.Hur.exists_double`) and assumes no closed statement. Its proofs use `LadderGap.gap_le_rotEnergy`, `NormTwo.mem_ofNorm`, `HalfBlock.coord_bound` and six theorems of `LadderBridge.lean`, none on a route; `HurwitzOrder.lean` and `BlockAndCurve.lean` use its theorems and are off route. The docstring sets it against `SurfaceGravity.lean`, which has 10 theorems on a route and the closed statement `SurfaceGravity.FamilySliceVelocityInput` (a hypothesis; door `jointExistenceWithGap_of_surfaceGravity` with `TimeDefectRoute.SliceTransferBridge`), and says the two bounds `s ≤ 4` are different statements.
+
+**Status.** Not on a route. Readings, not theorems: that `N(π − 1) = q + 1 − t` is the number of points of a curve with
+Frobenius `π` (classical), and that the trace of a half-step is an eigenvalue of a walk on classes (here `s ≤ 4` is
+Cauchy–Schwarz for one quaternion, not Ramanujan). The product of Hurwitz quaternions and the count by trace were left
+to `HurwitzOrder.lean` and `FrobeniusPoints.lean`. Nothing about a gauge field, a measure or the transfer step.
+
+### `HalfStepClock.lean`: The half-step of the torus is the clock
+
+**Kind.** Theorem (main ones: `mem_halfStep_iff`, `two_halfSteps`, `eight_halfSteps`, `ladder_tick`, `tick_stays`, `tick_grows`); Computation (`trace_zero_cuboctahedron`, `trace_two_octahedron` by `decide +kernel`; `halfStep_generators`, `diag_sq` by `decide`); Identification, proved (the two shell statements: the half-steps of norm two, by trace, are shells of the face-centred cubic lattice); Reading (the jitterbug between the two shells; the gauge field's torus moving by half-steps).
+
+**What it proves.** Tom: "the half step of the torus is the clock"; "it does 12-6 and doubles".
+**`trace_zero_cuboctahedron`**: the twelve Hurwitz half-steps of norm two and trace `0` have, as twice their imaginary
+parts (`imag2`), the points of `HorizonFlip.shell 8`, the cuboctahedron doubled; **`trace_two_octahedron`**: the six of
+trace `2` and the six of trace `−2` each give `HorizonFlip.shell 4`, the octahedron. With `alpha = 1 + i`:
+**`mem_halfStep_iff`**: `α ℤ⁴` is `x₀ ≡ x₁`, `x₂ ≡ x₃ (mod 2)`; **`two_halfSteps`**: `α(αx) = 2 · quarter x`, the
+doubling with a quarter turn; `eight_halfSteps`: `α⁸x = 16x`. At norm three, `three_halfSteps` and `diag_sq`: three
+half-steps turn the torus onto the axis `[111]`. On the ladder: **`ladder_tick`**: squaring sends `s` to `(s − 2)²`;
+`tick_orbits` (`2 ↦ 0 ↦ 4`, `3 ↦ 1 ↦ 1`); **`tick_stays`**: on `[0, 4]` the clock never leaves; **`tick_grows`**: past
+the cusp it runs away.
+
+**The proof, in words.** The two shell statements are kernel computations (`decide +kernel`): `Hur.halfSteps 2` is
+filtered by trace, mapped by `imag2` and compared as a permutation with the listed shell. `two_halfSteps` and
+`four_halfSteps` unfold `HalfBlock.mul` and close each coordinate with `ring`; `eight_halfSteps` applies
+`four_halfSteps` twice; `mem_halfStep_iff` is `omega` one way and the explicit preimage
+`((p + q)/2, (q − p)/2, (r + s)/2, (s − r)/2)` the other; `three_halfSteps` is `Hur.onePlusOmega_cube`. `ladder_tick`
+writes `tr(α²) = tr² − 2N` (`tr_mul_self`) and `N(α²) = N²` (`Hur.norm_mul`), so `(tr² − 2N)²/N² = (s − 2)²`;
+`tick_stays` and `tick_grows` are `nlinarith` on `(s − 2)²`.
+
+**Route.** No door's proof uses it: none of its 17 theorems is on a route (14 are end results; no other module uses them). Its proofs use `Hur.norm_mul` and `Hur.onePlusOmega_cube` of `HurwitzOrder.lean`, off route; it proves and assumes no closed statement. Its chain cites two theorems that are on a route, `TraceConcentration.Spectrum.p_double_le` and `OpeningTraceWilson.timeConcentrates`, each used by the proofs of 12 doors (among them `jointExistenceWithGap_of_blockDefect` and `jointExistenceWithGap_of_blockStart`), and two that are not, `OpeningSize.exists_tall` and `LadderBridge.four_lt_ladder`. What it leaves, the plan's T8 with T6 before it, is stated in prose and not in this module.
+
+**Status.** Not on a route. The docstring's chain: every half-step is on the rotation side, where its clock does not
+run away; a transfer step with a gap is past the cusp, where it does; two ticks turn time into a space direction. What
+it leaves: that the Wilson torus is past the cusp in every direction at one box of fixed physical size along the family
+(the plan's T8, with T6 before it). On the exact `ℤ₂` tori (`scratch_half_step_clock/`, numerics) this holds on the
+confined side and fails from the critical coupling on. Readings, not theorems: the jitterbug between the two shells,
+and that the gauge field's torus moves by half-steps (no block kernel for a half-step is built on their objects).
+
+### `HalfStepOperators.lean`: The half-steps on the gauge group, as operators: zero up to spin `5/2`, a Hecke eigenvalue from spin 3
+
+**Kind.** Computation (all nine, by `decide +kernel`; main ones: `design`, `units_projection`, `hecke_spin_three`, `hecke_spin_six`, `hecke_spin_seven`); Identification, proved (`trace_link`: the traces are `HalfStepLetters.heckeTr`), and by receipt only (the multiples are LMFDB's `a₂`, `a₃`, `scratch_half_step_letters/lmfdb_rows.json`); Imported, not used by a proof (Eichler, Jacquet and Langlands: the vectors fixed by the units are the forms of level 2; Deligne's bound).
+
+**What it proves.** Tom, on `HalfStepLetters.lean`: "so why aren't you proving the rest in lean". A doubled Hurwitz
+quaternion acts on the plane by a matrix over the Gaussian integers (`Gi`), and on binary forms of degree `n` by
+substitution (`symMat n x`). `opSum n p` sums these matrices over the Hurwitz quaternions of norm `p`. **`design`**: for
+`n = 1, …, 5` and `p = 1, 2, 3`, `opSum n p` is the zero matrix: the half-step average is the zero operator on spin
+`1/2, …, 5/2`, as the Haar average is. **`units_projection`**: for
+`n = 6, 8, 12, 14` the sum over the units squares to `2ⁿ·24` times itself, a multiple of a projection of rank
+`1, 1, 2, 1` (`units_trace`). **`hecke_spin_three`**: `opSum 6 2 = −8 · opSum 6 1` and `opSum 6 3 = 12 · opSum 6 1`;
+`hecke_spin_four` (`16`, `−156`), `hecke_spin_seven` (`−128`, `6252`), and `hecke_spin_six`, on the rank-two
+projection: eigenvalues `±64` at norm 2 and `−1836`, `1236` at norm 3. `trace_link` joins `heckeTr` of `HalfStepLetters`.
+
+**The proof, in words.** Every theorem is a kernel computation (`decide +kernel`) on integer data. `symMat n x` is
+built column by column from `ppow` and `pmul`, products of binary forms stored as lists of `Gi`; `opSum` folds `madd`
+over `Hur.halfSteps p`. The shape of each statement carries its meaning: `P² = cP` with `c = 2ⁿ·24` makes `P/c` idempotent;
+`opSum n p = a_p · opSum n 1` says the norm-`p` half-steps act as `a_p` times that projection; at spin 6 the relations
+`T² = 64²·cP` and `T² + 600T = 1836·1236·cP` give the eigenvalues as roots. The statements hold at the listed `n` and
+`p` only.
+
+**Route.** No door's proof uses it: none of its 9 theorems is on a route, and all nine are end results. Its proofs use no theorem of the project (each is `decide +kernel` on definitions of `HurwitzOrder.lean` and `HalfStepLetters.lean`), and it proves and assumes no closed statement. `CoarseFano.lean` imports it and is off route. The docstring compares it with the submission's one-link weight, `RepLetter.repMatrix_eq` and `RepLetter.numC_zero_of_nontrivial`, neither of which a door uses.
+
+**Status.** Not on a route. Settled, as operators on the representations of `SU(2)`: letter zero up to spin `5/2` for
+norms `1, 2, 3`, and from spin 3 a multiple of a projection, the multiples being the numbers LMFDB lists as `a₂`, `a₃`
+of `2.8.a.a`, `2.10.a.a`, `2.16.a.a` and the two forms of weight 14. Still classical: that the vectors fixed by the
+units are the forms of level 2 and weight `n + 2` (Eichler; Jacquet and Langlands), and Deligne's bound. Not here:
+norms above three, spins above seven, that `symMat` is multiplicative, a kinetic step with this weight on the
+submission's objects.
+
+### `FrobeniusPoints.lean`: The distance `N(π − 1)` as a number of points: curves over `𝔽₂`, `𝔽₄` and `𝔽₁₆₇`
+
+**Kind.** Computation (main ones: `points_two`, `disc_two`, `points_two_hurwitz`, `points_four_hurwitz`, `points_1728`, `points_0`, by `decide +kernel`); Theorem (`energy_range`, `trace_167`); Identification, proved (`j_1728`, `j_0`: Mathlib's two curves have the invariants of the classes `0` and `11`; `points_two_hurwitz`: the distances `N(α − 1)` agree with the numbers of points); Imported, not proved (that the number of points is `N(π − 1)` for a Frobenius `π`; Deuring's theorem that the Hurwitz order is the endomorphism ring of `E3`; supersingularity of the classes' curves).
+
+**What it proves.** Tom, on the list "Not done" of `QuaternionLadder.lean`: "chase this". `points W` counts the
+solutions of the Weierstrass equation over a finite ring, plus the point at infinity. **`points_two`**: the five curves
+`E1`, …, `E5` over `𝔽₂` have `1, …, 5` points (`disc_two`: discriminant `1`); `energy_range`: these are the integers
+the rotation energy at `q = 2` allows. **`points_two_hurwitz`**: the Hurwitz half-steps of norm two have `N(α − 1)`
+equal to the number of points of `E1`, `E3` or `E5` (the curves with `a₁ = 0`), for `6`, `12`, `6` of them.
+**`points_four_hurwitz`**: `N(α² − 1)` is the number of points over `𝔽₄` of the curve whose count over `𝔽₂` is
+`N(α − 1)` (`points_four`: `5, 9, 5`): doubling the period is extending the field. **`points_1728`**, **`points_0`**:
+Mathlib's `ofJ1728` and `ofJ0` over `𝔽₁₆₇` have `168` points; `j_1728`, `j_0`: their invariants are those of the
+classes `0` and `11` of `Level167Curves.lean`; `trace_167`: trace `0`, the corner `i`.
+
+**The proof, in words.** The counts are kernel computations (`decide +kernel`): `points` is the cardinality of a filter
+of `univ : Finset (F × F)`, four pairs over `𝔽₂` and 27 889 pairs for each curve over `𝔽₁₆₇`; `points4` filters the
+sixteen pairs of the list `elts4`, which is complete (`elts4_complete`, by `fin_cases`). `points_two_hurwitz` and
+`points_four_hurwitz` evaluate `Hur.norm (Hur.sub α Hur.one)` and the same for `α²` on each element of
+`Hur.halfSteps 2`. `energy_range` uses `LadderBridge.rotEnergy_two_cusp`, `cos π = −1` and `LadderBridge.two_lt_edge`.
+`j_1728` and `j_0` are Mathlib's `ofJ1728_j`, `ofJ0_j` against `Level167.ssJ167_zero` and `ssJ167_eleven`.
+
+**Route.** No door's proof uses it: none of its 16 theorems is on a route (12 are end results). Its proofs use `LadderBridge.rotEnergy_two_cusp`, `LadderBridge.two_lt_edge` and, from `Level167Curves.lean`, `fact167`, `factNotSquare`, `ssJ167_zero` and `ssJ167_eleven`; none is on a route. `Level167Curves.lean` has five theorems on a route (`level167_two_kappa_lt`, `classTimeInput_of_level167`, `classBlockInput_of_level167` and the doors `jointExistenceWithGap_of_classTime167`, `jointExistenceWithGap_of_classBlock167`), and this module uses none of them. It proves and assumes no closed statement; `SupersingularCounts.lean` and `GoldenCurve.lean` build on it, off route.
+
+**Status.** Not on a route. Exact: the numbers of points, the discriminants, the counts of half-steps, the invariants.
+Classical and not proved here: that the number of points is `N(π − 1)` for a Frobenius `π` in the endomorphism ring;
+that the Hurwitz order is the endomorphism ring of `E3` over the algebraic closure (Deuring); that the curves of the
+classes with invariant in `𝔽₁₆₇` are supersingular. What is proved is that the numbers agree. Not established: the
+other nine classes with invariant in `𝔽₁₆₇`, the count over `𝔽₁₆₇²`, the fifteen orders.
+
+### `SupersingularCounts.lean`: The two curves with trace zero, over every field of the right size
+
+**Kind.** Theorem (all eleven; main ones: `card_j1728`, `cube_bijective`, `card_j0`, `points_ofJ1728`, `points_ofJ0`, `trace_zero`). No step is a kernel Computation, and nothing is Imported: the one classical input, the number of square roots by the quadratic character, is Mathlib's `quadraticChar_card_sqrts`.
+
+**What it proves.** Tom, on counts made one field at a time by the kernel: "so why aren't you proving the rest in
+lean". For any finite field `F` with `q` elements: **`card_j1728`**: if `q ≡ 3 (mod 4)`, `y² = x³ + a x` has exactly
+`q` solutions, for every `a`. **`cube_bijective`**: if `q ≡ 2 (mod 3)`, cubing is a bijection of `F`; **`card_j0`**:
+then `y² + y = x³` has exactly `q` solutions. **`points_ofJ1728`**, **`points_ofJ0`**: Mathlib's `ofJ1728 F` and
+`ofJ0 F` have `q + 1` points; **`trace_zero`**: the trace is zero, the ladder value of the Frobenius is `0`, the corner
+`i`, at every such field. `points_1728_167`, `points_0_167`: the counts of `FrobeniusPoints.lean` at 167 without the
+enumeration; `points_0_two`: the three points of `E3`.
+
+**The proof, in words.** `card_j1728`: `q` is odd, so the characteristic is not two. The number of solutions is the sum
+over `x` of the number of square roots of `x³ + a x` (`card_sq_eq`), and `c` has `χ(c) + 1` square roots for the
+quadratic character (`card_sqrts`, from Mathlib's `quadraticChar_card_sqrts`). Since `q ≡ 3 (mod 4)`, `χ(−1) = −1`;
+`x ↦ −x` changes the sign of `x³ + a x`, so reindexing by `Equiv.neg` shows the sum of `χ` is its own negative, hence
+zero, and the count is `q`. `cube_bijective`: with `3e = 1 + 2(q − 1)`, `(x³)^e = x` by
+`FiniteField.pow_card_sub_one_eq_one` (`x = 0` apart), so cubing is injective, hence surjective on a finite type.
+`card_j0` maps a solution `(x, y)` to `y` (`Finset.card_bij`): injective because `x³ = y² + y` fixes `x`, surjective
+because cubing is onto. `points_ofJ1728` and `points_ofJ0` match the filter of `FrobeniusPoints.points` with Mathlib's
+coefficients by `simp`. No step is an enumeration.
+
+**Route.** No door's proof uses it: none of its 11 theorems is on a route (4 are end results; no other module uses them). From the project it uses only the theorem `Level167.fact167`, off route, and the definition `FrobeniusPoints.points`; it proves and assumes no closed statement. The docstring names no statement on a route.
+
+**Status.** Not on a route. It is the elementary proof that these two curves have trace zero at these primes. It is not
+Hasse's theorem for a general curve, nor Weil's for the curve of genus two, nor the statement that the number of points
+is `N(π − 1)` for a Frobenius in an endomorphism ring: Mathlib at this pin has the group law of an elliptic curve and no
+Frobenius endomorphism, no degree of an isogeny and no zeta function of a curve, and none is built here.
+
+### `GoldenJacobian.lean`: The Jacobian of the golden plane: its reduction at 167, and its Frobenius at 5, 7, 11, 13
+
+**Kind.** Computation (main ones: `sextic_factor`, `nodes_nonsplit`, `singular_eq`, `points_167`, `points_more`, `quad_five`, …, `quad_thirteen`, by `decide +kernel`); Theorem (`flipOdd_iff`, `frobenius_of_quad`, `walk_five_frobenius`, …, `walk_thirteen_frobenius`); Identification, proved in number and sign (`nodes_eq_pairs`; the `walk_…_frobenius`: the walk on the odd plane satisfies the curve's Frobenius equation at `5, 7, 11, 13`); Imported, not proved (the curve as the quotient of the modular curve of level 167 by its involution; Deligne and Rapoport, Ribet; Eichler and Shimura).
+
+**What it proves.** On the genus-two curve of `GoldenCurve.lean` (LMFDB `27889.a.27889.1`, discriminant `167²`). At
+167: **`sextic_factor`**: `4f + h² = (x − 6)²(x − 24)²(x² + 64x + 149)` over `𝔽₁₆₇`; `singular_eq`, `singular_167`:
+exactly two singular points, nodes over `x = 6` and `x = 24`; **`nodes_nonsplit`**: at each node Frobenius exchanges
+the branches; `points_167`, `bad_trace`: `170` points, trace `−2`. Against the fifteen classes: **`flipOdd_iff`** (the
+flip-odd plane has one coordinate per exchanged pair) and **`nodes_eq_pairs`**: the nodes are as many as the exchanged
+pairs, two, the genus. At more primes: **`traces_five`**, `traces_seven`, `traces_eleven`, `traces_thirteen`: from the
+numbers of points, the two Frobenius traces have sum and product `(−2, 1)`, `(−5, 5)`, `(0, 0)`, `(−5, 5)`.
+**`frobenius_of_quad`**: if `B² − sB + π` (`quad`) does not see the flip of its second class, it vanishes on the odd
+plane. **`walk_five_frobenius`**, …, **`walk_thirteen_frobenius`**: the half-step of norm `p` on the odd plane satisfies
+the equation of the Frobenius traces of the curve over `𝔽_p`.
+
+**The proof, in words.** The facts at 167 are kernel computations over `ZMod 167` (`decide +kernel`): the
+factorisation at each of the 167 values, the absence of roots and square roots, the singular set as a filter of all
+pairs, the count of 168 solutions. `flipOdd_iff` uses `Flip167.flip167_pairs`, `cases_flip` (kernel) and
+`Flip167.flipOdd_fixed`. The counts at `5, …, 13` are `GoldenCurve.pointsC` over the lists `eltsP p` and `eltsQ p a b`,
+by the kernel; `sumAt` and `prodAt` evaluate `traceSum` and `traceProd` on them. `quad_sum` exchanges the sums so that `quad` against `u` is `B(Bu) − sBu + πu`;
+`frobenius_of_quad` applies `Flip167.sum_mul_odd` (flip-invariant coefficients kill an odd observable). The invariance
+on `brandt167q5`, …, `brandt167q13` of `Ramanujan167a.lean` is checked by the kernel (`quad_five`, …,
+`quad_thirteen`).
+
+**Route.** No door's proof uses it: none of its 38 theorems is on a route (16 are end results; no other module uses them). It assumes the predicate `Flip167.FlipOdd` in `frobenius_of_quad` and in `walk_five_frobenius`, …, `walk_thirteen_frobenius`, and characterises it in `flipOdd_iff`; none of their conclusions is a statement, so no pair with `FlipOdd` is listed in "Which statement gives which". Its proofs use `Flip167.flip167_pairs`, `Flip167.flipOdd_fixed`, `Flip167.sum_mul_odd` and `Level167.fact167`, none on a route; the tables are definitions of `Ramanujan167a.lean`, none of whose 73 theorems is on a route. The docstring names no statement on a route.
+
+**Status.** Not on a route. Classical, not proved here: that the curve is the quotient of the modular curve of level
+167 by its involution, that the lattice of its nodes at 167 is the odd plane with the half-steps acting on it (Deligne
+and Rapoport; Ribet), and that the agreement at every prime follows (Eichler and Shimura). What is proved is the
+agreement in number and sign at 167, and of the equations at six primes (with `GoldenCurve.walk_two_frobenius`,
+`walk_three_frobenius`); the tables are Sage's. Not determined: which node belongs to which pair. Weil's bound is
+checked by inspection (`weil_checked`). The primes above 13 are not done.
+
+## The trace route and the transfer step: traces, openings, clocks, Poincaré (2026-11-17, 2026-11-18)
+
+These thirteen modules work on the time transfer spectra of the submission's slice kernel, finite quadrature
+spectra whose power sums converge to their partition functions `periodZ` (`SliceGaussLaw.slice_spectrum`), and on
+the passage from a ratio of those spectra to the doors of `TimeDefectRoute`. `EvenOddTrace` writes the doubling
+defect of a trace as the odd trace of two copies and `KerrOrbits` puts the tripling defect beside it; `CubicClock`,
+`BlockAndCurve` and `SpaceTick` turn the same odd trace into the tick `(s − 2)² ≤ s(2n)` of the ladder value, for
+every finite spectrum, on their kernel in time, and along every axis of their lattice. `OpeningGrowth` and
+`OpeningSize` work the two inputs of the time-defect route of `OpeningTrace` and `OpeningTraceWilson`: (a), the
+shape, is restated and shown to hold in a model class (image sums of a nonnegative kernel, which contains
+independent bosonic modes with nonnegative mode coefficients); (b), the size, is proved at a tall box at every
+coupling. `SpectralTriple`, `TripleRatio` and `TripleJoin` state the gap of the transfer step as a Poincaré
+inequality for a jump energy in the vacuum's measure, prove it in every finite volume, and join it to
+`TimeDefectRoute.SliceRatio` and to doors; `ConfinedTrace` joins the letters of `HolonomyTrace` to the thermal door
+of `ChessBound`, `OpeningWord` restates the open statement as a dyadic drop of one word, and `RicciFlow` reads their
+running coupling as a Ricci flow of the gauge group. Every door below proves the terminal
+`YangMills.JointExistenceWithGap` from named hypotheses that are open; the terminal itself rests on the project's one
+`sorry`, `YangMills.wordLossContraction` (`YMGap/Challenge.lean`), which none of these modules proves.
+
+### `EvenOddTrace.lean`: The even and the odd trace: sign, count, magnitude
+
+**Kind.** Theorem (main ones: `oddTr_nonneg`, `oddTr_ge`, `odd_div_even`, `abs_zs_le`, `confinedS_le`,
+`p_le_of_dominatedS`).
+
+Tom: "it will be even odd trace and some weight count sign magnitude that ensures it's positive".
+
+**What it proves.** For a finite spectrum `S` (`TraceConcentration.Spectrum`, eigenvalues `λᵢ ≥ 0`,
+`Z n = Σ λᵢⁿ`), two copies split under their swap into `evenTr` and `oddTr`, with `Z n² = E + O` (`even_add_odd`)
+and `Z(2n) = E − O` (`even_sub_odd`). Sign: `oddTr_eq` (`O = ½ Σ_{i ≠ j} λᵢⁿ λⱼⁿ`), **`oddTr_nonneg`**,
+`oddTr_lt_evenTr`. Count: the vacuum pair is in the even part (`top_le_even_sub_odd`), and the odd trace is at least
+the pairs (vacuum, excited state), `λ₁^{2n} · s n ≤ O` (**`oddTr_ge`**). Magnitude: **`odd_div_even`**,
+`O/E = tanh(p n / 2)` with `p n = 2 log Z n − log Z(2n)` the doubling defect; so "the doubling defect is small" is
+exactly "the odd trace is a small fraction of the even trace". Part 2 adds the statistics sign of a letter to the
+holonomy integral of `HolonomyTrace`: `zs` is bosons plus fermions on odd windings, minus on even ones;
+**`abs_zs_le`**, `one_sub_zs_pos`, **`confinedS_le`**, and `p_le_of_dominatedS`: a trace dominated with the signs has
+doubling defect at most `2B` of the bosonic count.
+
+**The proof, in words.** `E` and `O` are `(Z n² ± Z(2n))/2`, so the splitting is `ring`. `oddTr_eq` is
+`Spectrum.Z_sq_sub_Z_two_mul`; nonnegativity uses only that every eigenvalue is nonnegative, a field of `Spectrum`
+(for the Wilson theory that is reflection positivity); `O < E` because `E − O = Z(2n) > 0`. For `oddTr_ge` the proof
+writes `Z n² = λ₁^{2n}(1 + s n)²`, `Z(2n) = λ₁^{2n}(1 + s(2n))` and uses `s(2n) ≤ s(n)²` (`Spectrum.s_two_mul_le`).
+For `odd_div_even`, `e^{p} = (E + O)/(E − O)` (`exp_p_eq`, from `Spectrum.exp_p`); with `a = e^{p/2}`,
+`tanh(p/2) = (a² − 1)/(a² + 1) = O/E`. In part 2, `abs_zs_le` splits on the parity of the winding, and `confinedS_le`
+compares the products factor by factor, the bosonic count at the winding `(k + 1)n` staying below one
+(`HolonomyTrace.Letters.z_winding_le`); `p_le_of_dominatedS` is `HolonomyTrace.p_le_of_dominated` for that count.
+
+**Route.** No door's proof uses this module; `dag/ROUTES.md` lists it under "Proved, on no route to the terminal".
+The arrow it adds is `EvenOddTrace.DominatedS ⟹ HolonomyTrace.Dominated` (`EvenOddTrace.dominated_of_dominatedS`),
+and `p_le_of_dominatedS` carries it to the doubling defect through `HolonomyTrace.p_le_of_dominated`. Its docstring
+places the open magnitude at the input T8 of `PLAN.md`.
+
+**Status.** Route status: not on a route. The sign and the count are proved; the magnitude is the open statement.
+That the odd trace is a small fraction of the even one at one box is the input T8 of `PLAN.md`, and nothing here
+proves it. Not here: the Wilson partition functions as these traces in four directions (T6), or a swap of the
+chamber itself. Pure Yang–Mills has no fermionic letters; part 2 is stated for both statistics because the source is.
+
+### `KerrOrbits.lean`: The horizons and the orbits on the trace route: doubling and tripling
+
+**Kind.** Theorem (main ones: `horizon_factor`, `cubic_form`, `orbit_param`, `triple_le`, `defect_between`,
+`p_le_p3`); Reading (`PhotonOrbit`, `photonOrbit_of_angle`: the Kerr formula in these symbols with no metric, a
+reading exact for two eigenvalues only).
+
+Tom: "the horizons and the orbits of the kerr".
+
+**What it proves.** Two eigenvalues `x, y > 0` with `2M = x + y`, `a² = xy` are two horizons
+(**`horizon_factor`**: `r² − 2Mr + a² = (r − x)(r − y)`); the ladder value `ladder x y = (x + y)²/(xy)` is at least
+`4`, with equality exactly at `x = y` (`ladder_ge_four`, `ladder_eq_four_iff`). In units of the odd trace `xy` the
+even, doubled and tripled traces are `s − 1`, `s − 2` and `(s − 3)(x + y)` (`even_form`, `square_form`,
+**`cubic_form`**); `double_ratio`, `triple_ratio`; with `x = g e^τ`, `y = g e^{−τ}`, `a²/M² = 1/cosh²τ`
+(`spin_param`). The orbits: `PhotonOrbit M a² r` is `r(r − 3M)² = 4a²M`, the circular equatorial photon orbit of a
+Kerr hole in either sense; **`photonOrbit_of_angle`** (if `cos² 3φ = a²/M²` then `r = 4M cos²φ` is an orbit),
+`triple_param` (the tripled trace is the same cubic `cheb3` at the imaginary angle), **`orbit_param`**
+(`cos² 3φ · cosh² τ = 1`), with the zero-spin and extremal cases (`schwarzschild_orbit`, `extremal_meet`). For any
+finite spectrum, with the tripling defect `p3`: **`triple_ge`**, **`triple_le`** (`2 Z O ≤ Z(n)³ − Z(3n) ≤ 3 Z O`),
+**`defect_between`** (`1 − e^{−p} ≤ 1 − e^{−p₃} ≤ (3/2)(1 − e^{−p})`), `p_le_p3`.
+
+**The proof, in words.** The two-eigenvalue statements are algebra (`ring`, `field_simp`; `ladder_ge_four` is
+`(x − y)² ≥ 0`). For the orbit, at `r = 4M cos²φ`, `r(r − 3M)² = M³ cheb3(2cos φ)² = 4M³ cos² 3φ` (`cheb3_cos`, from
+`Real.cos_three_mul`), which is `4a²M` under the hypothesis; `orbit_param` feeds `spin_param` into it. The orbit is
+the formula in these symbols; no metric is in the file. The spectral part rests on `power_sums`, proved by induction
+on the finite set: for nonnegative numbers `Σx³ ≤ (Σx)(Σx²)` and `3(Σx)(Σx²) ≤ (Σx)³ + 2Σx³`. At `xᵢ = λᵢⁿ` the
+first is `Z(3n) ≤ Z(n) Z(2n)`, which with `Z(2n) = Z(n)² − 2O` is `triple_ge`; the second is `triple_le`. Since
+`1 − e^{−p} = 2ZO/Z³` and `1 − e^{−p₃} = (Z³ − Z(3n))/Z³`, dividing by `Z³` gives `defect_between`.
+
+**Route.** No door's proof uses this module (listed under "Proved, on no route to the terminal"). The only
+predicate it concludes is `KerrOrbits.PhotonOrbit`, which no arrow of `dag/ROUTES.md` uses. Its docstring relates it
+to input (a), `OpeningTrace.DiagonalGrowth`, which it does not give; on the route that input enters as
+`OpeningTraceWilson.WilsonDiagonalGrowth ⟹ TimeDefectRoute.SliceRatio` (`TimeDefectRoute.sliceRatio_of_timeDefect`).
+
+**Status.** Route status: not on a route. The doubling and the tripling measure the same quantity within the factor
+`3/2`, so a recursion on triplings (their blocks are odd and at least 3) has an input of the size of the recursion
+on doublings. Open: it gives neither input (a) (`OpeningTrace.DiagonalGrowth`) nor `OpeningGrowth.DiagonalSquare`;
+no recursion for the tripling defect (the counterpart of `Spectrum.p_double_le`) is proved. The Kerr reading is exact
+for two eigenvalues; for a longer spectrum the horizon and the orbit are not defined.
+
+### `OpeningGrowth.lean`: Input (a) of the time-defect route, the shape: reductions and a model class
+
+**Kind.** Theorem (main ones: `diagonalGrowth_iff_space`, `diagonalSquare_of_growth`, `square_iterate`,
+`wilson_gap_of_square`, `growth_of_imageSum`, `torus_sum_cosSeries`, `fock_growth`); Conjecture
+(`OpeningTraceWilson.WilsonDiagonalGrowth`, `WilsonDiagonalSquare`, open on their theory).
+
+**What it proves.** The time-defect route asks (b), the size of the time defect `D(N, n) = 2 log Z(N; n) −
+log Z(2N; n)` at one box, and (a), `DiagonalGrowth D c N₀ n₀`: along one diagonal, doubling the spatial side
+multiplies the time defect by at most `c`. This file is about (a). Part 1, for any log-partition function:
+`mixed_time_space`, **`diagonalGrowth_iff_space`** ((a) iff `S(4M; n) − 2S(2M; n) ≤ (c − s) D(2M; n)`, `S` the
+space defect with `s` copies), `diagonalGrowth_extensive_iff` (at `c = s`: doubling the time period at most doubles
+the space defect), and on their kernel `wilsonDiagonalGrowth_iff_space` (`s = 8`). Part 2, the hypothesis the
+recursion uses: **`DiagonalSquare D K N₀ n₀`** (once `K·D(M, n) < 1`, `D(2M, 2n) ≤ K·D(M, n)²`),
+**`diagonalSquare_of_growth`** (`K = 4c`; the converse is not claimed), `square_iterate`, `gap_of_square`, and
+**`wilson_gap_of_square`** (their `wilson_gap` with (a) and (b) replaced by `WilsonDiagonalSquare a β K` and
+`K·defect ≤ ρ`). Part 3, a model class where (a) holds at every box with `c = 2^d`: `ImageSum`,
+**`growth_of_imageSum`**, `fock_timeDefect` (independent bosonic modes: `D = Σ_p log coth(Nω_p/2)`),
+**`torus_sum_cosSeries`** (Poisson summation on the torus), **`fock_growth`**.
+
+**The proof, in words.** `mixed_time_space` is the ring identity `D(N; 2n) − s D(N; n) = S(2N; n) − 2S(N; n)`; at
+`N = 2M` it moves the inequality of (a) across. `diagonalSquare_of_growth`: `4c·D(M, n) < 1` gives `D(M, n) < 1/4`,
+the time concentration (proved on their kernel, `OpeningTraceWilson.timeConcentrates`) gives `D(2M, n) ≤ 4D(M, n)²`,
+and (a) multiplies by `c`. `square_iterate` is an induction (`K D` at the next box is at most `(K D)²`), and
+`gap_of_square` turns `r^M ≤ 2D ≤ ρ^{2ᵏ}` at `M = 2ᵏN₀` into `r ≤ exp(log ρ / N₀)` by an `M`-th root;
+`wilson_gap_of_square` runs this on the quadrature spectra of `slice_spectrum`. In part 3, `growth_of_imageSum` uses
+that `2nℤ^d` is the image of `nℤ^d` under `x ↦ 2x`, so with `κ ≥ 0` its sum is the smaller
+(`tsum_comp_le_tsum_of_inj`), and `(2n)^d = 2^d n^d`. `torus_sum_cosSeries` is proved from the character sums of
+`(ℤ/n)^d` (`charSum_one`, geometric sums of roots of unity), which vanish unless `n` divides every coordinate.
+`fock_growth` assembles these. For the free lattice scalar, the hypothesis of `fock_growth` (nonnegative Fourier
+coefficients of `log coth(N E/2)`) follows from a standard argument (a Bernstein function, Schoenberg) that is not
+formalised; `scratch_opening_growth/` checks it numerically, and on 2D Ising (exact, Kaufman) finds the route
+through (a) closing on 16 of 70 diagonals and the route through the square on 33.
+
+**Route.** No door's proof uses this module (listed under "Proved, on no route to the terminal"). Its arrows in
+`dag/ROUTES.md`: `OpeningGrowth.ImageSum ⟹ OpeningTrace.DiagonalGrowth` (`OpeningGrowth.diagonalGrowth_of_imageSum`);
+`OpeningTrace.DiagonalGrowth ⟹ OpeningGrowth.DiagonalSquare` and `OpeningTrace.TimeConcentrates ⟹
+OpeningGrowth.DiagonalSquare` (`OpeningGrowth.diagonalSquare_of_growth`); `OpeningTraceWilson.WilsonDiagonalGrowth ⟹
+OpeningGrowth.WilsonDiagonalSquare` (`OpeningGrowth.wilsonDiagonalSquare_of_growth`). The nearest statement on a route
+is the one it restates, `OpeningTraceWilson.WilsonDiagonalGrowth ⟹ TimeDefectRoute.SliceRatio`
+(`TimeDefectRoute.sliceRatio_of_timeDefect`). No arrow leaves `WilsonDiagonalSquare`.
+
+**Status.** Route status: not on a route. Open: (a) itself on their theory, and `WilsonDiagonalSquare`, at any `β`
+beyond what strong-coupling bounds give. Reflection positivity gives lower bounds on defects and the squaring in
+time; (a) asks an upper bound on the defect of the larger box. Exchanging time with a space direction leads to boxes
+with unequal spatial periods, and positivity and symmetry alone cannot give one `c` for every diagonal (2D Ising
+needs `c ≥ 188` at `(16, 2)`, `β = 0.3`). The model class is free and bosonic and does not contain the Wilson theory.
+`DiagonalSquare` does not replace (b).
+
+### `OpeningSize.lean`: Input (b) of the time-defect route at a tall box, at every coupling
+
+**Kind.** Theorem (main ones: `eigenvalue_le_of_floor`, `p_le_of_ratio`, `sample_eigenvalue_le`,
+`defect_le_explicit`, `exists_tall`, `wilson_gap_tall`); Conjecture (`OpeningTraceWilson.WilsonDiagonalGrowth`, open,
+the one input of `wilson_gap_tall`); Reading (input (a) at a tall box as a statement on the finite-size gap, "a
+reading, not a theorem").
+
+**What it proves.** Input (b), `WilsonTimeDefectSmall a β c ρ N₀ n₀` (`4c · D(N₀, n₀) ≤ ρ`), was proved before only
+at the box `(1, n₀)` and for `8cβE ≤ ρ`. Here it holds at every `β ≥ 0` at a box tall in time. Linear algebra:
+**`eigenvalue_le_of_floor`** (a Hermitian matrix with real entries `c f_a f_b ≤ s_ab ≤ f_a f_b` has every non-top
+eigenvalue at most `(1 − c)` times the top one), from `eigenvalue_le_of_form` and `form_le_of_floor`. Spectra:
+**`p_le_of_ratio`** (ratio `r` gives `p N ≤ 2 e^{p 1} r^{N−1}`). Their kernel, with
+`ratioR = 1 − e^{−2β·#links}`: **`sample_eigenvalue_le`** (every quadrature matrix of `heat` has that ratio),
+`slice_spectrum_ratio`, **`defect_le_explicit`** (`defect N ≤ 2 e^{2βE} ratioR^{N−1}`). Input (b):
+`timeDefectSmall_of_tall`, `timeDefectSmall_of_period` (`(N₀ − 1) e^{−2β·#links} ≥ 2βE + log(8c/ρ)` suffices),
+**`exists_tall`** ((b) at `(N₀, n₀)` for all large `N₀`), **`wilson_gap_tall`** (`wilson_gap` with (a) the only input).
+
+**The proof, in words.** The Doeblin floor of `EigenRatio` is applied to each quadrature matrix instead of the
+operator, because `periodZ` is known only as a limit of the quadrature traces. `form_le_of_floor` splits
+`s = (s − c f⊗f) + c f⊗f`: the rank-one part vanishes on `w ⟂ f`, and the rest has nonnegative entries at most
+`(1 − c)s`, so its form is at most `(1 − c) M ‖w‖²`; `eigenvalue_le_of_form` finds a nonzero `w ⟂ f` in the span of
+two eigenvectors. `sample_eigenvalue_le` takes `f_i = √m_i evenPart(tag i)`, the floor from `EigenRatio.remR_nonneg`
+and the ceiling from `EigenRatio.heatR_le`. `p_le_of_ratio`: the excited part of `Z(N)` is at most
+`(rλ)^{N−1} Z(1)`, `Z(1)/λ ≤ e^{p 1}`, `Z(2N) ≥ λ^{2N}`, so `p N ≤ 2 log(1 + u) ≤ 2u`. `defect_le_ratio_pow` takes a
+spectrum at each large quadrature (`exists_spectrum`), applies both, and passes to the limit (`quadZ_tendsto`);
+`SliceDoubling.defect_one_le` gives the explicit form, and `1 − f ≤ e^{−f}` the period.
+
+**Route.** Four doors use eight of its theorems, all linear algebra and spectra (`p_le_of_ratio`,
+`eigenvalue_le_of_form`, `re_form_eq`, `re_form_le`, `form_expand`, `inner_basis_apply`, `inner_basis_basis`,
+`toEuclideanLin_basis`): `jointExistenceWithGap_of_quadPoincare`, `jointExistenceWithGap_of_quadPoincare_thermal`,
+`jointExistenceWithGap_of_slicePoincare` and `jointExistenceWithGap_of_slicePoincare_thermal`. The chain:
+`TripleRatio.SliceQuadPoincare ⟹ TimeDefectRoute.SliceRatio` (`TripleRatio.sliceRatio_of_quadPoincare`, through
+`TripleRatio.defect_le_of_quadPoincare`, which uses `p_le_of_ratio`) or `TripleJoin.SlicePoincare ⟹
+TimeDefectRoute.SliceRatio` (`TripleJoin.sliceRatio_of_slicePoincare`); `TripleRatio.FamilyQuadPoincare` or
+`TripleJoin.FamilySlicePoincare ⟹ TimeDefectRoute.FamilySliceGapInput`
+(`TripleRatio.familySliceGapInput_of_quadPoincare`, `TripleJoin.familySliceGapInput_of_slicePoincare`);
+`FamilySliceGapInput` with `TimeDefectRoute.SliceTransferBridge ⟹ JointExistenceWithGap`
+(`jointExistenceWithGap_of_sliceGap`), the thermal doors adding `TimeDefectRoute.ThermalVanishes ⟹
+TimeDefectRoute.SliceTransferBridge` (`TimeDefectRoute.sliceTransferBridge_of_thermalVanishes`). Open on the chain,
+status hypothesis: `FamilyQuadPoincare`, `FamilySlicePoincare`, `SliceTransferBridge`, `ThermalVanishes`. Its own
+input (b) concludes `OpeningTraceWilson.WilsonTimeDefectSmall`, whose arrow `WilsonTimeDefectSmall ⟹
+TimeDefectRoute.SliceRatio` (`TimeDefectRoute.sliceRatio_of_timeDefect`) no door's proof takes from this file.
+
+**Status.** Route status: on a route (8 of its 23 theorems are used by a door's proof). Open: input (a) at the tall
+box and with the same `c`; the tall box makes it harder. There (a) reads, up to `O(1/N₀)`, as "the finite-size gap
+does not decrease under spatial doubling and the multiplicity of the low states grows by at most `c`": a reading,
+not a theorem. The ratio delivered is about the Doeblin ratio of the starting side, a gap exponentially small in its
+volume. The tall box costs `N₀ ~ e^{2β·#links(n₀)}`, so this does not supply `TimeDefectRoute.FamilyTimeDefect` (a
+box of fixed physical size), only (b) at fixed `β`. On the exact `ℤ₂` tori of `scratch_opening_size/`, past the
+transition no `N₀ ≤ 2000` satisfies (b) and the first step of (a) at side 2 together.
+
+### `CubicClock.lean`: The clock from a cubic start, and the pole as its threshold
+
+**Kind.** Theorem (main ones: `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`,
+`cube_above_pole`, `gap_every_cube`); Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`,
+`poleSpectrum_tick`: the pencil's metric, the doubling defect and the pole pair in the ladder variable, proved);
+Conjecture (`CubicStart`, not proved at any box of the Wilson family).
+
+Tom: "the cubic start is intersting though does it connect"; "we alos have the 2x2 at the pole".
+
+**What it proves.** One direction, for every finite spectrum with ladder value `s(n) = Z(n)²/O(n)`
+(`TraceLadder.traceLadder`): **`oddTr_double_le`** (`O(2n) ≤ O(n)²`), **`tick_le`** (`s(2n) ≥ (s(n) − 2)²`, an
+equality for two states), `ladder_grows`, `tick_iterate`, **`ratio_pow_le_exp`** (if `s(n) ≥ 4cosh²τ`, every other
+eigenvalue has `(λⱼ/λ_top)ⁿ ≤ e^{−2τ}`), `ladderOfDefect` and `four_lt_ladderOfDefect_iff` (past the cusp `4`
+exactly when the defect is below `log 2`). The pole, for the pencil step of `WilsonPencil` at `λ = q + 1`:
+`det_metric_ladder` and `metric_nonneg_iff_ladder` (the sign of the pencil's metric is the cusp), `four_lt_pole`,
+`poleSpectrum_tick` (the pole is the equality case of `tick_le`), **`ratio_pow_le_pole`** and
+**`gapForm_nonneg_of_ladder`**: a ladder value at least the pole's, `(q + 1)²/q`, gives every excited
+`t = (λⱼ/λ_top)ⁿ ≤ 1/q` and the gap form `κ − (1 + κ)t + t² ≥ 0` at `κ = 1/q`, the hypothesis of
+`TimeDefectRoute.gap_form_ge`. The turned torus, for `L` the log-partition function of a torus with periods
+`x : ι → ℕ`: `PeriodSymmetric`, `HasTransfer`, `timePositive_of_transfer`, **`positivity_of_time`** (the symmetry and
+the time direction give `TraceDoublingFour.Positivity L`). The cubic start `CubicStart L n` (box defect of the cube
+of side `n` at most `4^{−(d+3)}`): `clock_every_direction`, **`cube_above_pole`** (every direction at the cube of side
+`2ᵏn` is above the pole at `q = 16^{2ᵏ}`), **`gap_every_cube`** (ratio at most `exp(−log 16 / n)` there, every `k`).
+By the docstring, `four_lt_pole`, `poleSpectrum_tick` and `det_metric_ladder` restate `LadderBridge.four_lt_ladder`,
+`TraceLadder.ladder_sq` and `WilsonPencil.det_metric`, and the cubic start is `TraceDoublingFour.delta_iterate` and
+`gap_of_delta` with the positivity derived instead of assumed.
+
+**The proof, in words.** `pair_sq_le` proves `e₂(a²) ≤ e₂(a)²` for `aᵢ ≥ 0`: each term `aᵢ²(P₂ − aᵢ²)` is at most
+`cᵢ² = (aᵢ(P₁ − aᵢ))²`, the `cᵢ` sum to `P₁² − P₂`, and each is at most half that sum. At `aᵢ = λᵢⁿ` this is
+`oddTr_double_le`. `tick_le` uses `Z(2n) = (s(n) − 2) O(n)` (`TraceLadder.Z_two_mul_eq`):
+`(s − 2)² O(2n) ≤ (s − 2)² O(n)² = Z(2n)²`. `ratio_pow_mul_le` is by contradiction: if `t w > 1`, the iterated tick
+gives `w^{2ᵏ} ≤ s(2ᵏn) − 2`, the excited trace is at most `2/(s − 2)` (`TraceLadder.excited_le`), so `(t w)^{2ᵏ} ≤ 2`
+for every `k`, against unbounded powers. `ratio_pow_le_exp` takes `w = e^{2τ}`, `ratio_pow_le_pole` takes `w = q`, and
+the gap form is `(t − 1/q)(t − 1) ≥ 0`. `positivity_of_time` swaps a direction with time (`D_comp`) and applies the
+time direction there. `clock_of_positivity` is `delta_iterate` at the cube with `D_le_delta`; `cube_above_pole` adds
+`2/p ≤ ladderOfDefect p`; `gap_every_cube` applies `Spectrum.ratio_pow_le` to the clock's bound and takes a root.
+
+**Route.** Four doors use one of its theorems, `clock_of_positivity`, through `CubicRoute.defect_own_period_le`:
+`jointExistenceWithGap_of_cubicStart`, `jointExistenceWithGap_of_cubicStart_thermal`,
+`jointExistenceWithGap_of_cubicStart_byDefect` and `jointExistenceWithGap_of_cubicStart_chessBound`. The chain:
+`CubicClock.CubicStart` with `CubicRoute.CubicExtension ⟹ TimeDefectRoute.SliceRatio`
+(`CubicRoute.sliceRatio_of_cubicStart`); `CubicRoute.FamilyCubicStart ⟹ TimeDefectRoute.FamilySliceGapInput`
+(`CubicRoute.familySliceGapInput_of_cubicStart`); `FamilySliceGapInput` with `TimeDefectRoute.SliceTransferBridge ⟹
+JointExistenceWithGap` (`jointExistenceWithGap_of_sliceGap`). Its predicates feed the extension:
+`CubicClock.HasTransfer ⟹ CubicClock.TimePositive` (`CubicClock.timePositive_of_transfer`), and
+`CubicClock.PeriodSymmetric` with `CubicClock.TimePositive ⟹ TraceDoublingFour.Positivity`
+(`CubicClock.positivity_of_time`) and `⟹ CubicRoute.CubicExtension` (`CubicRoute.cubicExtension_of_time`); also
+`CubicClock.CubicStart ⟺ CubicRoute.WilsonCubicStart` (`CubicRoute.cubicStart_iff_wilson`). Open on the chain, status
+hypothesis: `CubicRoute.FamilyCubicStart`, and by door `SliceTransferBridge`, `ThermalVanishes` or `ThermalByDefect`;
+`FamilyChessBound`, the second input of `jointExistenceWithGap_of_cubicStart_chessBound`, is proved.
+
+**Status.** Route status: on a route (1 of its 36 theorems are used by a door's proof); the door is in
+`CubicRoute.lean`. Open: `L` is a hypothesis, and the module proves nothing about the Wilson partition functions on
+tori with unequal periods; on their kernel it relies only on the time direction over a cubic spatial torus
+(`OpeningTraceWilson.timeConcentrates`), and the extension it needs is stated as `CubicRoute.CubicExtension`.
+`CubicStart` is not proved at any box of the Wilson family; its threshold is sufficient, not sharp, and on the
+`ℤ₂` tori it is not checked at any cube where it could hold. The pole statements place the threshold and do not show
+that a box is past it. The one-direction part bounds the gap of one transfer operator and is not uniform in the
+volume. The cubic start is an alternative to input (a), not a proof of it. `PLAN.md` row A4ᶜ (corrected 2026-11-18, `AsDivisors`): every builder of their families takes `YM.RG.Supply.AsDivisors S`, which fails for every calendar whose periods have a bounded odd part, so the dyadic doors are vacuous for every family their builders can produce; the start that fits reaches the side through the family's own odd blocks (row A4ᵇ).
+
+### `BlockAndCurve.lean`: The block and the curve: the half-step along the diagonal, and its tick on their kernel
+
+**Kind.** Theorem (main ones: `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`, `sin_sq_two_angle_of_diag`,
+`ladderOf_sq_of_diag`); Computation (`diag_norm`, `diag_tr`, by `decide`); Reading (`cos_two_angle_of_diag`,
+`ladderOf_sq_of_diag` read as the velocity of the fold rung and the heat of a flip; what joins the quaternions to
+their traces is the ladder value, not a map of gauge fields).
+
+Tom: "can't you see the block and the curve its the gap".
+
+**What it proves.** At the norm `q` the pencil `x² − tx + q` has the block pair `q, 1` (trace `q + 1`) and the
+curve pairs of trace at most `2√q`; the gap is `(√q − 1)²`, and in the ladder variable the block is `(q + 1)²/q`
+and the curve ends at `4`. Part 1, integer quaternions: a quaternion of real part one and norm `D` turns by `θ` with
+`cos²θ = 1/D` (`cos_sq_angle_of_tr_two`); for the diagonal half-step of norm `q + 1`, **`sin_sq_two_angle_of_diag`**
+(`sin²2θ = 4q/(q + 1)²`, the contraction of one Hecke step), `cos_two_angle_of_diag`
+(`cos 2θ = −(q − 1)/(q + 1)`), **`ladderOf_sq_of_diag`** (its square has ladder value `4((q − 1)/(q + 1))²`);
+`ladderOf_mul_self` (the tick on quaternions, an equality); `diagThree_magic` (`1 + i + j`: `cos²θ = 1/3`, the magic
+angle), `diagFour_angle`, `diagTwo_angle` (`q = 1`: block and curve coincide, no gap). Part 2, their kernel in time,
+at every `β ≥ 0` and every spatial side: **`wilsonOdd_double_le`** (`O(2N) ≤ O(N)²`), **`wilson_tick`**
+(`(s(N) − 2)² ≤ s(2N)`), `four_lt_wilsonLadder_iff` (past the cusp exactly when the time defect is below `log 2`),
+**`wilson_pole_double`** (past the pole of norm `q` at `N`, past the pole of norm `q²` at `2N`).
+
+**The proof, in words.** At trace `2`, `ladderOf x = tr²/N = 4/N`, and `QuaternionLadder.ladderOf_angle`
+(`ladderOf x = 4cos²(angle x)`) gives `cos²θ = 1/N`; the double-angle formulas give the rest, and
+`ladderOf_mul_self` follows from `tr_mul_self` and `normSq_mul`. `diag_norm` and `diag_tr` are kernel computations
+(`decide`). `wilsonOdd_double_le` applies `CubicClock.oddTr_double_le` to each quadrature spectrum of
+`slice_spectrum` and passes to the limit (`tendsto_oddTr`). `wilson_tick`: `Z(2N) = Z(N)² − 2O(N)`, so
+`s(N) − 2 = Z(2N)/O(N)` and `(s − 2)² ≤ Z(2N)²/O(2N) = s(2N)`. `wilson_pole_double`: `(q + 1)²/q = 2 + q + 1/q`, so
+`s(N) − 2 ≥ q + 1/q`, and the tick gives `s(2N) ≥ (q + 1/q)² = (q² + 1)²/q²`.
+
+**Route.** No door's proof uses this module (listed under "Proved, on no route to the terminal"), and its theorems
+state no closed statement or predicate of the graph. Its docstring names the open input it leaves unchanged, the
+block start `FamilyBlockStart` (`BlockPeriod.lean`): in `dag/ROUTES.md` that statement has status hypothesis and
+reaches the terminal by `jointExistenceWithGap_of_blockStart`.
+
+**Status.** Route status: not on a route. Shown: their time direction obeys the tick of the half-step as an
+inequality at every coupling and in every volume, so a box past the cusp moves away from it at least as fast as the
+half-step's square. Open, and it is the open input unchanged: a box past the cusp far enough to start, in a space
+direction as well as in time (`HalfStepClock`, item 3 of its chain; `BlockPeriod`, `FamilyBlockStart`). The tick here
+is for the time period only. The half-step is not a step of their theory: what joins the two parts is the ladder
+value, not a map of gauge fields.
+
+### `SpaceTick.lean`: The tick for any transfer kernel, and along every axis of their lattice
+
+**Kind.** Theorem (main ones: `odd_double_le`, `dfc_double_le`, `lineL_sq`, `axisOdd_double_le`, `axis_tick`,
+`axis_defect_double_le`).
+
+Tom, to "Build the tick in a space direction next?": "Yes, build it".
+
+**What it proves.** Part 1, for a compact metric space with a finite measure and a continuous positive kernel `T`
+whose cyclic integrals `Zc μ T N` are positive (their `YM.TimeKernel` setting): **`odd_double_le`**
+(`O(2N) ≤ O(N)²`), `odd_nonneg`, `dfc_nonneg`, **`dfc_double_le`** (`D(N) ≤ 1/4` gives `D(2N) ≤ 4D(N)²`, the
+threshold included), and `lineL_nonneg`, **`lineL_sq`**: the line `N ↦ log Z(N)` has the two properties of
+`TraceDoublingFour.Positivity` in its direction at every `N`. So any construction that writes a torus's partition
+function as the cyclic integral of a continuous positive kernel along one direction gets the tick and the positivity
+in that direction. Part 2, along any axis `a` of their lattice (period `N` along `a`, side `n` in the other three),
+at every `β ≥ 0`: **`axisOdd_double_le`**, **`axis_tick`**, **`axis_defect_double_le`**; `BlockAndCurve.wilson_tick`
+is the case `a = YM.timeAxis`.
+
+**The proof, in words.** `odd_double_le`: `SliceGaussLaw.eventually_spectrum` gives finite spectra whose power sums
+are the quadrature traces, `CubicClock.oddTr_double_le` holds for each, and `quadZ_tendsto` carries it to the cyclic
+integrals. `dfc_nonneg` is `Z(2N) ≤ Z(N)²` (`closed_replicate_double_le`). `dfc_double_le` splits at the threshold:
+below it, `SliceDoubling.closed_defect_double_le` applies; at `D(N) = 1/4` exactly, by contradiction, with
+`t = e^{−1/4}` one has `Z(2N) = Z(N)² t`, a defect `D(2N) > 1/4` would give `Z(4N) < Z(2N)² t`, and with
+`odd_double_le` this makes `Z(N)⁴ (t²(1 − t) − (1 − t)²/2)` negative, while `t ≥ 3/4` makes the bracket
+nonnegative. Part 2 instantiates part 1 with `trans n G a` on `Leaf G a n` and the kernel `heat` (`step_positive`,
+`heat_cont`, `periodZ_pos`).
+
+**Route.** No door's proof uses this module (listed under "Proved, on no route to the terminal"), and its theorems
+state no closed statement or predicate of the graph: `lineL_nonneg` and `lineL_sq` are the two fields of
+`TraceDoublingFour.Positivity` in one direction, stated pointwise. Its docstring points to `CubicRoute.CubicExtension`,
+which `dag/ROUTES.md` reaches by `CubicClock.PeriodSymmetric` and `CubicClock.TimePositive ⟹
+CubicRoute.CubicExtension` (`CubicRoute.cubicExtension_of_time`) and carries on by `CubicRoute.CubicExtension ⟹
+TimeDefectRoute.SliceRatio` (`CubicRoute.sliceRatio_of_cubicStart`).
+
+**Status.** Route status: not on a route. Not here: the tori the plan's T6 asks for, with two different space
+periods, for instance `(2n, 2n, n, n)`. Of the sixteen boxes with periods in `{n, 2n}`, the six with two doubled
+directions are not on their lattice (`YM.Lattice.Site n = Four (ZMod n)`), the box recursion passes through them, and
+no assignment of values from the others can stand in. With them and part 1, `CubicRoute.CubicExtension` follows by
+`cubicExtension_of_time`. This module does not build them.
+
+### `SpectralTriple.lean`: The transfer step as a spectral triple in the vacuum's frame
+
+**Kind.** Theorem (main ones: `energy_eq`, `gap_iff_poincare`, `poincare_variance`, `sliceEnergy_eq`,
+`slice_gap_iff_poincare`); Reading (the dictionary with the spectral triple of Connes, Consani and Moscovici: the
+Hilbert space and the operator are not packaged as Lean structures, and the operator conditions are not checked).
+
+Tom: "so this is like the spectral triple from connes"; "Yes, write it".
+
+**What it proves.** Read against Connes, Consani, Moscovici, *Zeta spectral triples* (arXiv:2511.22755) and the
+thesis's Brandt-graph triple (`D² = 3·1 − B₂(167)` on the vertices). On a finite space with a symmetric kernel `k`
+and `k Ω = λ Ω`: the incidence differential `d`, the jump energy `energy k Ω f = ½ Σ cond · (d f)²` with conductance
+`cond = Ω k Ω`; `d_mul` (the commutator of `d` with a function is its jump); **`energy_eq`**
+(`energy k Ω f = λ Σ Ω² f² − form k (f Ω)`: in the vacuum's frame the square of the operator is `λ` minus the step);
+**`gap_iff_poincare`** (for `Ω > 0`, the form at most `κλ` off `Ω` is the same statement as
+`(1 − κ) λ Σ Ω² f² ≤ energy f` for `f` of mean zero in `Ω²`); `poincare_variance`. On their slice: `sliceEnergy`
+(`½ ∬ Ω(X) heat(X, Y) Ω(Y)(f(Y) − f(X))²`), **`sliceEnergy_eq`**, **`slice_gap_iff_poincare`** (the gap of the step
+with ratio `κ` on continuous functions orthogonal to `Ω` is the Poincaré inequality
+`(1 − κ) λ ∫ Ω² f² ≤ sliceEnergy Ω f` on continuous `f` with `∫ Ω² f = 0`).
+
+**The proof, in words.** `energy_eq` expands `(f y − f x)²`: each diagonal term gives `λ Σ Ω² f²` by the eigenvector
+equation (one after the symmetry of `k`), and the cross term is the form at `fΩ`. `gap_iff_poincare` substitutes
+`v = fΩ` one way and `f = v/Ω` the other, which needs `Ω > 0`. `poincare_variance` applies it to `f` minus its mean
+(`energy_add_const`). `sliceEnergy_eq` is the same computation with integrals: Fubini (`integral_prod`,
+`integral_prod_symm`), the eigenfunction equation from `transfer_ofReal`, `heatR_symm`, and integrability of
+continuous functions on the compact slice; `slice_gap_iff_poincare` follows through it.
+
+**Route.** Four doors use three of its theorems: `energy_eq` in the proofs of `jointExistenceWithGap_of_quadPoincare`
+and `jointExistenceWithGap_of_quadPoincare_thermal` (through `TripleRatio.form_le_of_poincare` and
+`TripleRatio.eigenvalue_le_of_poincare`), and `slice_gap_iff_poincare` and `sliceEnergy_eq` in those of
+`jointExistenceWithGap_of_slicePoincare` and `jointExistenceWithGap_of_slicePoincare_thermal` (through
+`TripleJoin.sliceRatio_of_slicePoincare`). The module states no closed statement of its own; the chains are those of
+`TripleRatio.lean` and `TripleJoin.lean` below. Open on them, status hypothesis: `TripleRatio.FamilyQuadPoincare` or
+`TripleJoin.FamilySlicePoincare`, with `TimeDefectRoute.SliceTransferBridge` or `TimeDefectRoute.ThermalVanishes`.
+
+**Status.** Route status: on a route (3 of its 11 theorems are used by a door's proof). The equivalences are
+restatements: the Poincaré form is not weaker than the gap of the step. The Hilbert space and the operator are not
+packaged as Lean structures, and the operator conditions of a spectral triple (closure, compact resolvent) are not
+checked. That the paper's operator and this one are the same operator is not a statement of this file. The
+inequality in a finite volume and the join to `TimeDefectRoute.SliceRatio` are in `TripleRatio.lean` and
+`TripleJoin.lean`.
+
+### `TripleRatio.lean`: The Poincaré inequality of the transfer step: proved in finite volume, joined to the ratio
+
+**Kind.** Theorem (main ones: `slice_poincare`, `eigenvalue_le_of_poincare`, `sliceRatio_of_defect_decay`,
+`sliceRatio_finite_volume`, `sliceRatio_of_quadPoincare`, `jointExistenceWithGap_of_quadPoincare`); Conjecture
+(`FamilyQuadPoincare`, open).
+
+Tom: "prove the inequality in finite volume and join it to the ratio".
+
+**What it proves.** **`slice_poincare`**: for `β ≥ 0`, over every spatial torus, there are a positive continuous
+`Ω` and `λ > 0` with `transfer Ω = λΩ` and `e^{−2β·#links} · λ ∫ Ω² f² ≤ sliceEnergy Ω f` for every continuous `f`
+with `∫ Ω² f = 0`, with no hypothesis. **`eigenvalue_le_of_poincare`**: for a Hermitian matrix with real symmetric
+entries, the Poincaré inequality with ratio `κ` in the frame of a nonnegative eigenvector gives every non-top
+eigenvalue at most `κ` times the largest. **`sliceRatio_of_defect_decay`** (`defect N ≤ C κ^{N−1}` gives
+`SliceRatio G β n r` for `κ < r ≤ 1`) and **`sliceRatio_finite_volume`** (`SliceRatio` for every
+`1 − e^{−2β·#links} < r ≤ 1`, no hypothesis). The join on the quadrature matrices: `QuadPoincare`,
+`SliceQuadPoincare`, `defect_le_of_quadPoincare`, **`sliceRatio_of_quadPoincare`**. To the terminal:
+`FamilyQuadPoincare` (open), `familySliceGapInput_of_quadPoincare`, **`jointExistenceWithGap_of_quadPoincare`** (with
+T7), `jointExistenceWithGap_of_quadPoincare_thermal` (with T7c).
+
+**The proof, in words.** `FiniteVolumeGap.finite_volume_gap` bounds the form by `(1 − e^{−2β·#links}) λ ∫ g²` on
+functions orthogonal to the half weight `evenPart`, not to `Ω`. For `g ⟂ Ω`, `slice_poincare` subtracts the multiple
+`sΩ` that makes `g − sΩ ⟂ evenPart`; since `∫ gΩ = 0`, the form gains `s²λ∫Ω²` (`formR_sub`) and the norm gains
+`s²∫Ω²` (`integral_sq_sub`), so the extra terms only help, and `slice_gap_iff_poincare` converts the result.
+`eigenvalue_le_of_poincare`: the finite equivalence (`form_le_of_poincare`, with the kernel vanishing where `Ω`
+does), extended to complex vectors by real and imaginary parts (`re_form_le_of_real`), then
+`OpeningSize.eigenvalue_le_of_form` bounds the other eigenvalues by `κλ`, and the Rayleigh quotient at `Ω` gives
+`λ ≤ λ_top`. `sliceRatio_of_defect_decay` picks `m` with `C κ^m < r^{m+1}/4`; along any family of spectra with the
+Wilson traces the doubling defect at `m + 1` is eventually below that, and `Spectrum.ratio_pow_le` gives
+`(λᵢ/λ_top)^{m+1} < r^{m+1}`. `sliceRatio_finite_volume` feeds it `OpeningSize.defect_le_ratio_pow`. The doors are
+`TimeDefectRoute.jointExistenceWithGap_of_sliceGap` and `sliceTransferBridge_of_thermalVanishes`.
+
+**Route.** Its own doors are `jointExistenceWithGap_of_quadPoincare` and
+`jointExistenceWithGap_of_quadPoincare_thermal`; four of its theorems (`eigen_row`, `norm_sq_split`, `re_form_split`,
+`sliceRatio_of_defect_decay`) are also used by the two doors of `TripleJoin`. The chain:
+`TripleRatio.SliceQuadPoincare ⟹ TimeDefectRoute.SliceRatio` (`TripleRatio.sliceRatio_of_quadPoincare`);
+`TripleRatio.FamilyQuadPoincare ⟹ TimeDefectRoute.FamilySliceGapInput`
+(`TripleRatio.familySliceGapInput_of_quadPoincare`); `FamilySliceGapInput` with
+`TimeDefectRoute.SliceTransferBridge ⟹ JointExistenceWithGap` (`jointExistenceWithGap_of_sliceGap`); for the thermal
+door, `TimeDefectRoute.ThermalVanishes ⟹ TimeDefectRoute.SliceTransferBridge`
+(`TimeDefectRoute.sliceTransferBridge_of_thermalVanishes`). Open on the chain, status hypothesis:
+`FamilyQuadPoincare`, `SliceTransferBridge`, `ThermalVanishes`. `sliceRatio_finite_volume` concludes `SliceRatio`
+with no hypothesis, at a finite-volume ratio, and no door's proof uses it.
+
+**Status.** Route status: door(s): `jointExistenceWithGap_of_quadPoincare`,
+`jointExistenceWithGap_of_quadPoincare_thermal`. The doors ask `FamilyQuadPoincare` (open) and T7
+(`SliceTransferBridge`) or T7c (`ThermalVanishes`, open). On these matrices `QuadPoincare` with ratio `κ` is
+equivalent to the ratio itself (one direction written, the other not), so `FamilyQuadPoincare` is `FamilySliceGap`
+on the quadrature spectra in other words, not a different input. The finite-volume constants tend to one with the
+volume; nothing here is uniform in it, and no comparison with a reference energy form of volume-independent constant
+(plan line B) is made.
+
+### `TripleJoin.lean`: The Poincaré inequality on the slice gives the ratio
+
+**Kind.** Theorem (main ones: `quad_err2`, `cubic_le`, `eventually_ratio`, `sliceRatio_of_slicePoincare`,
+`sliceRatio_of_finite_volume_poincare`, `jointExistenceWithGap_of_slicePoincare`); Conjecture
+(`FamilySlicePoincare`, open).
+
+Tom, on `TripleRatio.lean`: "can you think a little more carefully".
+
+**What it proves.** The passage from the inequality on the slice to the quadrature matrices, which `TripleRatio`
+first called out of reach. Quadrature errors on a compact metric space: `eventually_fine` (the mesh tends to zero),
+**`quad_err`**, **`quad_err2`** (the error of a quadrature sum in one and two variables is at most the oscillation of
+the function under `Quad.map`). The sample of the step: **`cubic_le`** (for `w` orthogonal to the sample of `Ω`,
+`form (M w) ≤ κλ Σ (M w)² + (2κλB + 4B²) ε Σ w²`), **`top_ge`** (the largest eigenvalue is at least `λ − ε/ω`).
+Eigenvalues: **`eigenvalue_le_of_cubic`**, **`eventually_ratio`** (a gap of the form on the slice with ratio `κ` gives,
+for every `r > κ`, every other eigenvalue of the quadrature matrices eventually at most `r` times the largest). Their
+kernel: `defect_le_of_sliceGap`, `SlicePoincare`, **`sliceRatio_of_slicePoincare`**,
+**`sliceRatio_of_finite_volume_poincare`** (the finite-volume ratio derived from the finite-volume inequality). To the
+terminal: `FamilySlicePoincare` (open), **`jointExistenceWithGap_of_slicePoincare`** (with T7),
+`jointExistenceWithGap_of_slicePoincare_thermal` (with T7c).
+
+**The proof, in words.** Their quadrature is integration against `Quad.map`, which sends each point to the tag of its
+cell. For a real vector `w`, `cubic_le` puts `g(x) = Σ_j H(x, x_j) √m_j w_j`: `g` is continuous, `M w` is its sample,
+and `∫ g Ω = λ Σ_j w_j √m_j Ω(x_j)` exactly, so for `w` orthogonal to the sample of `Ω` the gap on the slice applies
+to `g`. Its two sides are `⟨w, M³w⟩` and `κλ ⟨w, M²w⟩` up to quadrature errors, which `quad_err2` bounds by `ε` times
+bounds of `g`, and those are bounds of `H` times `Σ_j √m_j |w_j| ≤ ‖w‖` (Cauchy–Schwarz; the masses sum to one).
+`top_ge` is the Rayleigh quotient at the sample of `Ω`. `eigenvalue_le_of_cubic` finds a nonzero `w` orthogonal to
+the sample in the span of two eigenvectors and shows, in the eigenbasis, that an eigenvalue `θ_j > R + η` forces
+`θ_j² η ≤ e`. `eventually_ratio` chooses `ε` small against `r − κ`, the bound `B` and `ω = min Ω > 0`, takes the mesh
+fine (`modulus`), and chains `θ_j ≤ κλ + λ(r − κ)/4 ≤ r(λ − ε/ω) ≤ r θ_top`. `sliceRatio_of_slicePoincare` takes
+`κ' = (κ + r)/2`, converts by `slice_gap_iff_poincare`, bounds the defect (`defect_le_of_sliceGap`, as
+`OpeningSize.defect_le_ratio_pow`) and applies `TripleRatio.sliceRatio_of_defect_decay`.
+
+**Route.** Its doors are `jointExistenceWithGap_of_slicePoincare` and
+`jointExistenceWithGap_of_slicePoincare_thermal`, whose proofs use 21 of its 23 theorems. The chain:
+`TripleJoin.SlicePoincare ⟹ TimeDefectRoute.SliceRatio` (`TripleJoin.sliceRatio_of_slicePoincare`);
+`TripleJoin.FamilySlicePoincare ⟹ TimeDefectRoute.FamilySliceGapInput`
+(`TripleJoin.familySliceGapInput_of_slicePoincare`); `FamilySliceGapInput` with
+`TimeDefectRoute.SliceTransferBridge ⟹ JointExistenceWithGap` (`jointExistenceWithGap_of_sliceGap`); for the thermal
+door, `TimeDefectRoute.ThermalVanishes ⟹ TimeDefectRoute.SliceTransferBridge`
+(`TimeDefectRoute.sliceTransferBridge_of_thermalVanishes`). Open on the chain, status hypothesis:
+`FamilySlicePoincare`, `SliceTransferBridge`, `ThermalVanishes`. The two finite-volume results
+(`slicePoincare_finite_volume`, `sliceRatio_of_finite_volume_poincare`) are the theorems no door's proof uses.
+
+**Status.** Route status: door(s): `jointExistenceWithGap_of_slicePoincare`,
+`jointExistenceWithGap_of_slicePoincare_thermal`. The doors ask `FamilySlicePoincare` (open) and T7
+(`SliceTransferBridge`) or T7c (`ThermalVanishes`, open). The Poincaré inequality on the slice is now an input stated
+on the transfer step itself, with no quadrature in it. It is a restatement of the gap of the step:
+`FamilySlicePoincare` is of the strength of `TimeDefectRoute.FamilySliceGap`. The constants proved are finite-volume
+ones (`1 − e^{−2β·#links}`), and nothing here is uniform in the volume.
+
+### `ConfinedTrace.lean`: The confined trace: letters and words on the thermal door
+
+**Kind.** Theorem (main ones: `own_z`, `dominated_own`, `defect_le_of_confinedAt`, `confinedAt_of_defect`,
+`familyConfined_iff`, `jointExistenceWithGap_of_confined`); Identification (`own_z`, `familyConfined_iff`: the
+letter statement and the thermal statement, proved to be one); Conjecture (`FamilyConfined`, open).
+
+Tom: "so put it in lean then and see"; "its there trust me".
+
+**What it proves.** Since `ChessBound.lean` the terminal follows from a gap of the time transfer spectra along the
+family (`FamilySliceGapInput`) and the vanishing of the time defect at the torus's own period
+(`FamilyPeriodDefect`), by `jointExistenceWithGap_of_sliceGap_periodDefect`. `TimeDefectRoute` had half of the join
+from the letters; this file adds the other half and the converse. `own S`: one letter of weight `λᵢ/λ_top` for each
+state other than the top one; **`own_z`** (its letter function at the period `n` is the excited trace `S.s n`),
+**`dominated_own`** (where `s < 1`, the spectrum is dominated by its own letters with one winding). At one lattice,
+with `SliceConfinedAt G β n N η`: **`defect_le_of_confinedAt`** (letters to heat: defect at most `2η/(1 − η)²`),
+**`confinedAt_of_defect`** (heat to letters: defect below `δ` gives `η = δ e^δ`), `sliceDominated_iff_ratio`. Along
+the family: `FamilyConfined`, **`familyConfined_iff`** (`FamilyConfined ↔ FamilySliceGapInput ∧
+FamilyPeriodDefect`), **`jointExistenceWithGap_of_confined`**, and `familyConfined_of_blockStart` (from
+`FamilyBlockStart` of `BlockPeriod.lean`).
+
+**The proof, in words.** `own_z` rewrites the excited trace as the sum of `(λᵢ/λ_top)ⁿ` over the states other than
+the top one (`TimeDefectRoute.sum_erase_mu_pow`); the top letter weighs zero. `dominated_own` is `1 + s ≤ (1 − s)⁻¹`
+times `λ_topⁿ`. `defect_le_of_confinedAt` applies `HolonomyTrace.p_le_of_dominated` (`p ≤ 2B`, `B = z/(1 − z)²`) to
+each quadrature spectrum of `slice_spectrum` and passes to the limit of the doubling defects (`tendsto_p`);
+`confinedAt_of_defect` goes back with `Spectrum.s_le` (`s ≤ p e^p`) and the spectrum's own letters. Along the family,
+`familyPeriodDefect_of_confined` takes `η = min(½, ε/16)`, for which `2η/(1 − η)² ≤ 8η ≤ ε/2`, and
+`familyConfined_of_gap_periodDefect` takes `δ = min(η, ½)/2`. The door is
+`jointExistenceWithGap_of_sliceGap_periodDefect` on the two halves.
+
+**Route.** Its door is `jointExistenceWithGap_of_confined`, whose proof uses six of its theorems. The chain:
+`FamilyConfined ⟹ TimeDefectRoute.FamilyDominated` (`familyDominated_of_confined`) `⟹
+TimeDefectRoute.FamilySliceGapInput` (`TimeDefectRoute.familySliceGapInput_of_dominated`); `FamilyConfined ⟹
+FamilyPeriodDefect` (`familyPeriodDefect_of_confined`, through `defect_le_of_confinedAt`); `FamilyPeriodDefect` with
+`FamilySliceGapInput ⟹ JointExistenceWithGap` (`jointExistenceWithGap_of_sliceGap_periodDefect`, whose proof runs
+`FamilyPeriodDefect ⟹ FamilyChessDefect ⟹ TimeDefectRoute.ThermalVanishes` by `familyChessDefect_of_periodDefect`
+and `thermalVanishes_of_chessDefect`, then `jointExistenceWithGap_of_sliceGap_thermal`). The input left open is
+`FamilyConfined`, status hypothesis; the statements between it and the terminal also have status hypothesis and are
+supplied by it. Into it: `FamilyBlockStart ⟹ FamilyConfined` (`familyConfined_of_blockStart`), with
+`FamilyBlockStart` hypothesis.
+
+**Status.** Route status: door(s): `jointExistenceWithGap_of_confined`. The door asks `FamilyConfined`, which is
+open. Settled: the letter statement and the thermal statement are one statement. Not settled, and said plainly
+because of the equivalence: `FamilyConfined` is of the same strength as the two inputs it replaces; it is not a
+reduction. The letters may depend on the spectrum they dominate, and `own S` takes every excited state as a letter;
+content would come from letters fixed in advance (the modes of the theory, with their count), which is `Dominated`
+as PLAN I1 means it and is not proved for any transfer operator of the Wilson theory. Not here: their
+renormalisation group, whose exact channel (`History.partition_eq`) does not carry the defect across the levels as
+these doors state it. `WordLossContraction` is not reduced.
+
+### `OpeningWord.lean`: The open statement read off a dyadic drop of one word
+
+**Kind.** Theorem (main ones: `lower_of_not_contract`, `contract_of_frequently_le_pow`,
+`wordLossRate_iff_lossContraction`, `wordDyadicDrop_iff_lossContraction`, `jointExistenceWithGap_of_dyadicDrop`);
+Conjecture (`WordDyadicDrop`, `WordLossRate`, open, each equivalent to `WordLossContraction`).
+
+**What it proves.** `WordLossContraction` (the one `sorry`) asks, for every word `W` with `C(t) = S(θW · τ_t W)`
+and `D_k = Re C(ks) − Re C((k + 1)s)`, the step inequality `D_{m+1} ≤ κ D_m` at arbitrarily late `m`. On real
+sequences: **`lower_of_not_contract`** (for a nonnegative, nonincreasing, log-convex sequence, one failure of the
+contraction at ratio `q` gives a geometric lower bound at a ratio `r > q` from that step on) and
+**`contract_of_frequently_le_pow`** (an upper bound `K q^m` with any constant at arbitrarily sparse steps is the
+contraction at every step). On the public correlations: `Hierarchy.MixedLossRate` (each word with its own `K`),
+**`wordLossRate_iff_lossContraction`**; `Hierarchy.MixedDyadicDrop` (each word has `K` with
+`Re C(2ᵏt₀) − Re C(2ᵏ⁺¹t₀) ≤ K e^{−Δ 2ᵏ t₀}` for arbitrarily large `k`), `WordDyadicDrop`,
+`wordLossContraction_of_dyadicDrop`, **`wordDyadicDrop_iff_lossContraction`**, and the door
+**`jointExistenceWithGap_of_dyadicDrop`**.
+
+**The proof, in words.** The engine is log-convexity of the loss, `D_{k+1}² ≤ D_k D_{k+2}` (`wordLoss_sq_le`), with
+`contract_of_later` of `LossContraction`: a contraction at a later step gives it at every earlier one. In
+`lower_of_not_contract`, if `q D_j < D_{j+1}`, a `κ` strictly between `q` and `D_{j+1}/D_j` fails at every later step
+(else `contract_of_later` would bring it back to `j`), so `κⁿ D_j ≤ D_{j+n}` by induction.
+`contract_of_frequently_le_pow` is by contradiction: that lower bound outgrows `K qⁿ`. The pair is nonincreasing
+(`pairRe_antitone`, from `wordLoss_nonneg`), so the loss at step `2ᵏ` is at most the drop from `2ᵏt₀` to `2ᵏ⁺¹t₀`,
+which gives the rate from the drop (`mixedLossRate_of_dyadicDrop`); conversely the contraction gives `D_j ≤ κʲ D_0`
+and a geometric window gives the drop at the rate `−log κ / s` (`sub_le_geom_of_contract`). The door is
+`jointExistenceWithGap_of_lossContraction` after `wordLossContraction_of_dyadicDrop`.
+
+**Route.** Its door is `jointExistenceWithGap_of_dyadicDrop`, whose proof uses nine of its theorems. The chain:
+`Hierarchy.MixedDyadicDrop ⟹ Hierarchy.MixedLossRate` (`mixedLossRate_of_dyadicDrop`) `⟹
+Hierarchy.MixedLossContraction` (`mixedLossContraction_of_lossRate`), assembled as `WordDyadicDrop ⟹
+WordLossContraction` (`wordLossContraction_of_dyadicDrop`); then `WordLossContraction ⟹ JointExistenceWithGap`
+(`jointExistenceWithGap_of_lossContraction`). Status in `dag/ROUTES.md`: `WordDyadicDrop` and `WordLossRate`
+hypothesis, `WordLossContraction` open: the sorry. The equivalences `WordDyadicDrop ⟺ WordLossContraction`
+(`wordDyadicDrop_iff_lossContraction`) and `WordLossRate ⟺ WordLossContraction` (`wordLossRate_iff_lossContraction`)
+are listed among the equivalences between closed statements.
+
+**Status.** Route status: door(s): `jointExistenceWithGap_of_dyadicDrop`. The door asks `WordDyadicDrop`, which is
+open and equivalent to `WordLossContraction` (both directions are proved), so the `sorry` of `YMGap/Challenge.lean` is
+not reduced in strength. What changes is the form: a single-word, two-time, arbitrary-amplitude asymptotic bound, the
+form in which a correlator fit `C(t) − C(2t) ≲ A e^{−mt}` reports a mass. The uniformity of `Δ` in the word is kept
+and cannot be dropped. It is not a finite certificate, and not a lattice statement: it is on the limit correlations
+of the mixed state.
+
+### `RicciFlow.lean`: The submission's running coupling as a Ricci flow of the gauge group
+
+**Kind.** Theorem (main ones: `ricciForm_eq`, `hatBeta_coarse`, `transfer_ricci`, `extinction_gt`,
+`accumulated_tendsto`); Imported (`ricciForm`: Milnor's formula taken as the definition; that it is the Ricci tensor
+of the bi-invariant metric is the standard fact and is not in Lean).
+
+Tom: "gravity dilation and the fields are being ricci flowed".
+
+**What it proves.** On the submission's own definitions (`Gauge.trace_adjoint`, `Gauge.slopeConstant`,
+`Calendar.hatBeta`, `History.Transfer`). `ricci G = casimir/4` and `ricciForm G x = ¼ Σᵢ ‖[x, bᵢ]‖²` (Milnor's
+formula); **`ricciForm_eq`**: for a simple group the Ricci form is `ricci G · ‖x‖²`, so the group is Einstein.
+`slope_eq` (`slopeConstant = 11/(6π²) · ricci`) and `flow β₀ ρ t = β₀ − 2ρt` (the metric's size under
+`∂_t g = −2 Ric` when `Ric(g₀) = ρ g₀`); **`hatBeta_coarse`**: one block step toward the coarser lattice is the Ricci
+flow of the group's metric for the time `11/(12π²) · log(block)`. **`transfer_ricci`**: their `Transfer` in this form,
+`|β_{m+1} − β_m − 11/(6π²) · ricci · log(block m)| ≤ drift`; `running_ricci`. `extinction`, `flow_extinction`,
+**`extinction_gt`** (for every family their theorem delivers, the linear flow has more than `650000/slopeConstant` to
+run below the reference level). `curvature S m = ricci/hatBeta m`, `curvature_anti`, `accumulated`,
+**`accumulated_tendsto`** (the curvature summed along the levels, each weighted by the log of its block, is
+unbounded as the cutoff is removed).
+
+**The proof, in words.** `ricciForm_eq` combines their `minusKilling_sq` (the sum of `‖[x, bᵢ]‖²` over an orthonormal
+basis is minus the Killing form) with `trace_adjoint` (minus the Killing form is `casimir` times the colour inner
+product). `hatBeta_coarse` and `hatBeta_eq_flow` are algebra on `hatBeta m = bar + slopeConstant · scale m` with
+`scale_succ`; `transfer_ricci` and `running_ricci` are their `Transfer` and `Running` rewritten by `slope_eq`.
+`extinction_gt` divides `ReferenceCoupling.final_bar_gt` (`bar > 650000`) by the positive slope. `accumulated`: at
+each level `log(β_{m+1}/β_m) ≤ β_{m+1}/β_m − 1 = 11/(6π²) · curvature m · log(block m)`, and the left side
+telescopes; `accumulated_tendsto` uses that `hatBeta` tends to infinity because the schedule's `scale` diverges.
+
+**Route.** No door's proof uses this module (listed under "Proved, on no route to the terminal"), and its theorems
+state no closed statement or predicate of the graph. It works on their definitions (`Calendar.hatBeta`,
+`History.Transfer`, `History.Running`) and on `ReferenceCoupling.final_bar_gt`. Its docstring relates it to the
+plan's line B (the stretch below the reference level) and to a Bakry–Émery bound that would give a Poincaré
+inequality; neither is stated here.
+
+**Status.** Route status: not on a route. `ricciForm` is Milnor's formula taken as the definition; that it is the
+Ricci tensor of the bi-invariant metric is the standard fact and is not in Lean. The coefficient `11` is the one-loop
+coefficient of the gauge theory, not a geometric constant of the group. Not here: the coupling of a history is within
+the drift of `hatBeta`, not equal to it; their proof follows the flow only above the reference level
+(`bar > 6.5·10⁵`), `extinction` is where the linear flow would end if continued below it (the stretch of the plan's
+line B), and nothing here continues it. The curvature is one of the two terms of a Bakry–Émery bound; the other, the
+Hessian of minus the log of the vacuum's density, is not bounded here, so no Poincaré inequality and no gap follow.
+
+## The start of line A on their tori: the flux, the vortex and the sheet (2026-11-18)
+
+`TorusLeaf.lean` and `TorusLattice.lean` build the tori with four different periods: the transfer kernel on a
+cross-section with any three periods, and the identity that the partition function of the torus is the cyclic
+integral of that kernel along every axis. On those tori (through `TorusExtension.torusL`), `BoxWinding.lean`,
+`TorusWinding.lean`, `FactorChange.lean` and `TorusFactor.lean` run the box recursion for any factor `b` and along
+their changing blocks, and `StartExact.lean` uses it to show that four open forms of the start of line A
+(`BoxDoor.FamilyOwnStart`, its form on the family's own torus, and the split by the centre for one or for every centre
+datum) are one statement; `PeriodRate.lean` is a second door, from the own-period defect with a rate.
+`LatticeBridge.lean`, `ReflectionSchwarz.lean` and `WilsonDoubling.lean` join the public lattice to theirs, prove the
+Schwarz inequality of reflection positivity and the Tomboulis–Yaffe doubling, and reduce the Tomboulis–Yaffe
+inequality to its case at the filled plane. `VortexSquare.lean`, `TorusTwist.lean`, `VortexLetter.lean` and
+`VortexBlock.lean` carry the 't Hooft twist to the tori with four periods and grow the vortex deficit along their
+blocks, which reduces `VortexDecay.VortexArea` to one input along the twist's sheet; `SheetKernel.lean`,
+`SheetPurity.lean`, `SheetArea.lean` and `SheetColour.lean` restate that input on the twisted kernel along the sheet,
+and none of their forms is proved for the Wilson kernels.
+
+### `TorusLeaf.lean`: The transfer kernel on a cross-section with three different periods
+
+**Kind.** Theorem (main ones: `gstep_positive`, `gZ_bounds`, `gL_nonneg`, `gL_sq`); Identification (`gtrans_const`,
+`gheat_const`, `gZ_const`: at equal periods the measure, the kernel and its cyclic integrals are theirs).
+
+**What it proves.** Their transfer kernel along an axis `a` lives on a leaf whose cross-section has one period `n`;
+none of the four files it comes from (`YM/Slice/Levels.lean`, `Hamilton.lean`, `Mirror.lean`, `Positive.lean`) uses
+that the three periods are equal. Here the cross-section has its own periods `y : Flat a → Side`
+(`GRow a y = ∀ i, ZMod (y i)`), and their text is repeated with `Row a n` replaced by `GRow a y`. The kernel
+`gheat a β X Y = ∫ gweight a β X Y u du` is continuous (`gheat_cont`) and, for `β ≥ 0`, positive
+(**`gstep_positive`**), real and between `e^{−β E}` and `1` (`gheat_eq_heatR`, `gexp_le_heatR`, `gheatR_le_one`). Its
+cyclic integrals `gZ G a y β N` are the partition functions with period `N` along `a` over `y` (`gZ_bounds`,
+`gZ_pos`), and the line `gL` has a nonnegative doubling defect (`gL_nonneg`) that squares from `1/4` down (`gL_sq`). At
+equal periods everything is theirs: `gtrans_const`, `gheat_const`, `gZ_const`.
+
+**The proof, in words.** The weight of one step is the even part of each leaf times the exponential of the
+transition (`gweight`), and reversing the threads takes its adjoint (`gweight_reflect`). Positivity goes in two steps.
+At the identity thread the weight is a positive kernel (`gpositive_weight`): the transition is a constant minus
+`Σ_p Re tr(X_p Y_p^*)/d`, so the weight is a constant, times the Gram kernel of the even parts, times the exponential
+of a sum of Gram kernels. A gauge transformation of the leaves by the threads (`grepaint`) leaves the potential
+unchanged (`gcost_same`) and moves the thread into the leaf (`gweight_second`, `gtogether`), so the kernel is the
+average of the identity-thread weight over two independent gauge transformations (`gaveraged`), and an average of a
+positive kernel over a compact group of transformations is positive (`NNKernel.accumulate`). The bounds come from
+each price lying in `[0, 2]` (`gpotential_mem`, `gtransition_mem`), and `gZ_bounds` is `closed_replicate_bounds`. The
+two properties of the line are `SpaceTick.lineL_nonneg` and `SpaceTick.lineL_sq` applied to this kernel. The
+agreement at equal periods is `rfl`.
+
+**Route.** Eleven doors use its theorems (`dag/graph.jsonl`): `jointExistenceWithGap_of_ownStart`,
+`jointExistenceWithGap_of_boxStart`, `jointExistenceWithGap_of_ownTorusStart`,
+`SplitDoor.jointExistenceWithGap_of_split`, `VortexDecay.jointExistenceWithGap_of_halves`,
+`DirectionalStart.jointExistenceWithGap_of_directional`, `DirectionalStart.jointExistenceWithGap_of_directionalMixing`,
+`MixingExponent.jointExistenceWithGap_of_mixingByGroup`, `StiffnessDoor.jointExistenceWithGap_of_pinnedMixing`,
+`StiffnessIteration.jointExistenceWithGap_of_iterationByGroup` and
+`ReferenceStiffness.jointExistenceWithGap_of_referenceIteration`. The kernel enters through
+`TorusWinding.torus_windPositivity` (which proves the predicate `BoxWinding.WindPositivity` for their extension),
+`TorusFactor.torus_subadd` (`FactorChange.Subadd`), and the proofs of `familyPeriodRate_of_ownStart` (`FamilyOwnStart ⟹
+FamilyPeriodRate`), `familyPeriodRate_of_boxStart` (`FamilyBoxStart ⟹ FamilyPeriodRate`) and
+`DirectionalStart.ownStart_of_directional` (`DirectionalStart.FamilyDirectionalStart ⟹ FamilyOwnStart`). From
+`FamilyPeriodRate` the chain is `FamilyPeriodRate ⟹ TimeDefectRoute.FamilySliceGapInput`
+(`familySliceGapInput_of_periodRate`) and `FamilyPeriodRate ⟹ FamilyPeriodDefect` (`familyPeriodDefect_of_periodRate`),
+the two together ⟹ `JointExistenceWithGap` (`jointExistenceWithGap_of_sliceGap_periodDefect`); the other doors first
+reach `FamilyOwnStart`, for instance by `ownStart_of_ownTorusStart` (`FamilyOwnTorusStart ⟹ FamilyOwnStart`) and
+`SplitDoor.ownStart_of_split` (`SplitDoor.FamilySplitStart ⟹ FamilyOwnStart`). Every closed statement on the chain
+(`FamilyOwnStart`, `FamilyBoxStart`, `FamilyPeriodRate`, `FamilyPeriodDefect`, `TimeDefectRoute.FamilySliceGapInput`,
+and each one the other doors assume) has status hypothesis in `dag/ROUTES.md`, where the terminal is proved only from
+the sorry. `gL_nonneg`, `gL_sq`, `gtrans_const`, `gheat_const` and `gweight_pos` are on no door's proof.
+
+**Status.** Route status: on a route (34 of its 39 theorems are used by a door's proof). The module leaves the lattice
+whose partition function the cyclic integrals are, and the joining of the lines of different axes, to the next
+module, `TorusLattice.lean`.
+
+### `TorusLattice.lean`: The lattice with four periods, and its cyclic identity along each axis
+
+**Kind.** Theorem (main ones: `closed_eq_integral_circle`, `xcalendar`, `xtotal`, `xtotalWeight`); Identification
+(`boxZ_eq_gZ`: the partition function of the torus is the cyclic integral of the kernel along every axis).
+
+**What it proves.** The torus with periods `x : Axis → Side`: its sites `XSite x`, its gauge fields `XConfig`, the
+plaquette holonomy `xface`, the Wilson energy `xenergy`, the Haar product `xprior`, and its partition function
+**`boxZ G x β`**. **`boxZ_eq_gZ`**: for every axis `a`, `boxZ G x β = gZ G a (rest a x) β (x a)`, the cyclic integral
+of the kernel of `TorusLeaf.lean` along `a` with the period `x a` over the cross-section transverse to `a`. So the four
+cyclic integrals, one for each axis, are one number. Their lattice is the case of equal periods; the comparison with
+their `YM.Wilson.partition` goes through the kernel, in `TorusExtension.lean`.
+
+**The proof, in words.** First, measure theory with no lattice in it. For compact spaces of leaves and threads and a
+continuous weight `w X Y u`, the integral over a circle of layers of the product of consecutive weights is the cyclic
+integral of `K X Y = ∫ w X Y u du`: the layers split as leaves times threads (a measure-preserving equivalence),
+Fubini separates the two, and the thread integral factorises over the layers (`integral_cycle_threads`); the cyclic
+integral of `m + 1` copies is written on `Fin (m + 1)` with its successor (`closed_replicate_eq`); together they give
+**`closed_eq_integral_circle`**. Second, the layering along `a`. `xslice` is an isomorphism of groups from the gauge
+fields to the circle `ZMod (x a)` of layers (leaf and threads), so it preserves the Haar products (`xleaves_volume`,
+`xchain_volume`). `xcalendar` proves that every plaquette of the torus is a plaquette of exactly one layer
+(`xspatialFace`) or joins two consecutive layers (`xtimely`), once; with `xraw_cost` and `xrecurring` this gives
+**`xtotal`** (the energy is the sum over the layers of the potential and the transition) and **`xtotalWeight`** (the
+Wilson weight is the product of the layer weights). `boxZ_eq_gZ` is then a change of variables by `xchain`, the
+product formula, and `closed_eq_integral_circle`.
+
+**Route.** The same eleven doors as for `TorusLeaf.lean` use its theorems, through the same entries:
+`TorusWinding.torus_windPositivity`, `TorusFactor.torus_subadd`, and the proofs of `familyPeriodRate_of_ownStart`
+(`FamilyOwnStart ⟹ FamilyPeriodRate`), `familyPeriodRate_of_boxStart` (`FamilyBoxStart ⟹ FamilyPeriodRate`) and
+`DirectionalStart.ownStart_of_directional` (`DirectionalStart.FamilyDirectionalStart ⟹ FamilyOwnStart`). From
+`FamilyPeriodRate` the chain to `JointExistenceWithGap` is `familySliceGapInput_of_periodRate`,
+`familyPeriodDefect_of_periodRate` and `jointExistenceWithGap_of_sliceGap_periodDefect`. The open hypotheses on it are
+the closed statements the doors assume, all with status hypothesis; only `xleaves_volume` is on no door's proof.
+
+**Status.** Route status: on a route (34 of its 35 theorems are used by a door's proof). Not here: the symmetry of
+`boxZ` under permutations of the periods; the docstring notes it is not needed for the positivity in every direction,
+which comes from the identity along each axis (`TorusExtension.torus_positivity`).
+
+### `BoxWinding.lean`: The box recursion for a factor `b` in every direction
+
+**Kind.** Theorem (main ones: `box_wind`, `nd_wind`, `nd_wind_iterate`, `exchange`, `wb_pow`, `wind_pow`,
+`dfc_le_wind`).
+
+**What it proves.** `TraceDoublingFour.lean` is the recursion for doubling every period; their lattices have sides
+four times odd numbers and grow by odd blocks, so doubling does not follow them. This module is the recursion for any
+factor `b ≥ 2`, with `L x` the logarithm of the partition function of the torus with periods `x`, and the defects taken
+per copy: `u b L i x` (one direction wound), `Nb b L S x` (the directions of `S` wound), `nd b L x` (every direction).
+The input is a hypothesis, `WindPositivity b L`: every winding defect `W` is nonnegative, and per copy it gains the
+power `b` when its own direction is wound once more, `u ≤ 1/4 ⟹ u ≤ (4u)^b`. From it: **`box_wind`**: with
+`κ = kap b |S| = 4 · 3^{|S|−1} · b^{2(|S|−1)}`, `κ · Nb S x ≤ 1` gives `Nb S (mulS S x) ≤ 2 (κ · Nb S x)^b`. The threshold
+is `theta d b = 1/(K_d κ)`, `K_d = 16 · 12^{d−1}` (`Kd`); in four directions `theta 4 b = 1/(2985984 b⁶)`. The
+docstring records that a first version had the threshold `1/(64 b^{b d})`. **`nd_wind_sharp`**, **`nd_wind`**,
+`nd_wind_mono`, **`nd_wind_iterate`**: `nd x ≤ θ ρ` with `0 ≤ ρ ≤ 1` gives `nd (b x) ≤ 2 (ρ/K_d)^b ≤ θ ρ^b`, and
+`nd (bᵏ x) ≤ θ ρ^{bᵏ}`. `u_le_nd`, `W_le_delta`: a one-direction defect at a box is at most its box defect.
+**`exchange`**: for two factors, `b^d Δc x + Δb (c x) = c^d Δb x + Δc (b x)`. For a finite spectrum, with
+`wb S b n = b log Z(n) − log Z(bn)`: `wb_nonneg`, **`log_s_le_wb`** (`(b − 1) log(1 + s(n)) ≤ wb(n)`, `s` the excited
+trace), `wb_mul_le`, **`wb_pow`**. For any positive transfer kernel, with `wind μ T b N`: `wind_nonneg`,
+**`wind_pow`**, **`dfc_le_wind`** (the doubling defect is at most `2(e^{wind/(b−1)} − 1)`), and the line of a kernel at
+every period (`lineL_wind_nonneg`, `lineL_wind_pow`).
+
+**The proof, in words.** The defects telescope: winding one more direction adds a one-direction defect
+(`Bb_insert_last`, `Bb_insert_first`, and per copy `Nb_insert_first`, `Nb_insert_last`), and positivity makes every box
+defect nonnegative (`Bb_nonneg`). A one-direction defect with the other directions of `S` wound is at most
+`b^{|S|−1}` times the box defect, because its cross-section is that much larger (`u_le_Nb`). `Nb_step`: winding one
+direction of a box multiplies its box defect by at most `3b`, since the box defect of the other directions grows by at
+most `b` (`Nb_erase_le`) and the new one-direction term gains the power `b` from the hypothesis and is at most four
+times the box defect; iterated over a subset, `Nb_grow` gives the factor `(3b)^{|T|}`. `box_wind` is an induction over
+the subsets `R ⊆ S`: the box defect of the wound box is the sum, over the directions in any order, of one-direction
+defects in which that direction has been wound once, each applied where the other directions have been wound at most
+twice; there the one-direction law gives `(κ N)^b`, and the remainder of the sum, divided by `b ≥ 2`, is at most
+another `(κ N)^b`. `four_kap_le` (`4κ(b, d) ≤ K_d^{b−1}`, by `three_sq_le`) turns `2(ρ/K_d)^b` into `θ ρ^b`, which
+gives `nd_wind`; `nd_wind_iterate` is induction on `k`. `exchange` is algebra: both sides are `(bc)^d L x − L(bc x)`.
+For a spectrum, `Z(bn) ≤ λ_top^{(b−1)n} Z(n)` gives `log_s_le_wb`; `wb_mul_le` uses `s(bn) ≤ s(n)^b`; and
+`s ≤ 2 log(1 + s) ≤ 4 wb/b` (with `e^{3/5} ≤ 2`, `exp_three_fifths_le_two`) gives `wb_pow` with no `b` in the constant.
+For a kernel, the cyclic integrals are limits of the traces of quadrature matrices with finite spectra
+(`eventually_spectrum`, `quadZ_tendsto`), and each inequality passes to the limit; `dfc_le_wind` adds
+`BlockRoute.p_le_two_s`.
+
+**Route.** The same eleven doors as for `TorusLeaf.lean` use its theorems. They enter through
+`TorusWinding.torus_windPositivity` (the predicate `BoxWinding.WindPositivity` for their extension),
+`TorusFactor.reserveBudget_of_log_le` (the predicate `TorusFactor.ReserveBudget`), and the proofs of
+`familyPeriodRate_of_ownStart` (`FamilyOwnStart ⟹ FamilyPeriodRate`) and `familyPeriodRate_of_boxStart` (`FamilyBoxStart
+⟹ FamilyPeriodRate`); from `FamilyPeriodRate` the chain is that of `TorusLeaf.lean`
+(`familySliceGapInput_of_periodRate`, `familyPeriodDefect_of_periodRate`,
+`jointExistenceWithGap_of_sliceGap_periodDefect`). The open hypotheses on it are `FamilyOwnStart`, `FamilyBoxStart` and
+the closed statements the other doors assume, all with status hypothesis. `nd_wind_iterate`, `W_le_delta` and
+`dfc_le_wind` are on no door's proof.
+
+**Status.** Route status: on a route (53 of its 61 theorems are used by a door's proof). The docstring's "Why a power
+of `b` remains": the one-direction law loses the multiplicity of the excited states to the power `b − 1`, which grows
+with the cross-section, and that is the power `b^{2(|S|−1)}` in `κ`; this proof does not remove it, and it is not
+shown that no argument from positivity and this law can. The change of factor, the recursion along changing blocks and
+the door are in other modules.
+
+### `TorusWinding.lean`: The clock on their lattice for any factor `b`
+
+**Kind.** Theorem (main ones: `torus_windPositivity`, `wilson_wind_clock`, `wilson_wind_ratio`); Identification
+(`torusL_cube`, `nd_cube`: on a cube the extension is the logarithm of their `YM.Wilson.partition`); Conjecture
+(`WilsonWindStart`, open: not proved at any coupling of their family).
+
+**What it proves.** It joins `BoxWinding.lean` to the extension `TorusExtension.torusL` of their partition functions.
+`gL_wind_nonneg`, `gL_wind_pow`: on every cross-section and along every axis, the defect of winding the period by `b`
+is nonnegative and per copy gains the power `b` from `1/4` down. **`torus_windPositivity`**:
+`BoxWinding.WindPositivity b (torusL G β)` for `β ≥ 0` and `b ≥ 2`. `torusL_cube`: on a cube the extension is the
+logarithm of their `YM.Wilson.partition`; `nd_cube`: the box defect per copy at a cube is `log Z(n) − log Z(b n)/b⁴`.
+`WilsonWindStart G β b n n'` is the inequality `log Z(n) − log Z(n')/b⁴ ≤ θ(b)/16`, and `windStart_iff` shows it is the
+start of the recursion at the cube. **`wilson_wind_clock`**: from the start at the side `n₀`, at the side `n = bᵏ n₀`
+the defect per copy of winding their time period by `b`, at the torus's own period, is at most `θ(b) (1/16)^{bᵏ}`.
+**`wilson_wind_ratio`**: and every eigenvalue of the time transfer spectrum over the cube of side `bᵏ n₀`, other than
+the top one, is at most `exp(−log 16 / n₀)` times it, for every factor, odd ones included.
+
+**The proof, in words.** `gL_wind_nonneg` and `gL_wind_pow` are `BoxWinding.lineL_wind_nonneg` and `lineL_wind_pow`
+on the positive continuous kernel of `TorusLeaf.lean` (`gstep_positive`, `gheat_possible`, `gZ_pos`). For
+`torus_windPositivity`, `TorusExtension.torusL_line` writes the extension along any direction as the line of a
+cross-section that does not change along the line, so each winding defect is one of these; when some period is zero the
+extension is `0` and both properties are trivial (`not_pos_update_mul`). `torusL_cube` is `torus_agrees` at a cube.
+`wilson_wind_clock` applies `nd_wind_iterate` with `ρ = 1/16` to the start (rewritten by `windStart_iff`), then
+`u_le_nd` in the direction `0` and `torus_agrees` to read the one-direction defect as their time partition functions.
+`wilson_wind_ratio` adds `BoxWinding.dfc_le_wind` for their time kernel and `e^t − 1 ≤ 2t` for `t ≤ 1/2`, so that four
+times the doubling defect is at most `ε = (1/16)^{bᵏ}`, and then `CubicRoute.sliceRatio_of_defect`.
+
+**Route.** The same eleven doors as for `TorusLeaf.lean` use it. `torus_windPositivity` proves the predicate
+`BoxWinding.WindPositivity` for `torusL`, and `nd_cube` is in the proof of `familyPeriodRate_of_ownStart`
+(`FamilyOwnStart ⟹ FamilyPeriodRate`) and, through `TorusFactor.wilson_block_defect`, of `familyPeriodRate_of_boxStart`
+(`FamilyBoxStart ⟹ FamilyPeriodRate`). From `FamilyPeriodRate` the chain is that of `TorusLeaf.lean`, and its open
+hypotheses are the closed statements the doors assume (status hypothesis). The clock itself, `wilson_wind_clock`,
+`wilson_wind_ratio` and `windStart_iff`, is on no door's proof; `TorusWinding.WilsonWindStart ⟹
+TimeDefectRoute.SliceRatio` (`wilson_wind_ratio`) is an arrow between predicates.
+
+**Status.** Route status: on a route (6 of its 9 theorems are used by a door's proof). Open: the start is not proved at
+any coupling of their family. One factor is not their schedule: their blocks change with the level; the change of
+factor and the recursion along changing blocks are in `FactorChange.lean` and `TorusFactor.lean`.
+
+### `FactorChange.lean`: The change of factor
+
+**Kind.** Theorem (main ones: `tile`, `dens_le`, `dens_pow_le`, `change_of_factor`, `nd_change_of_factor`).
+
+**What it proves.** The recursion has to pass from one factor to the next at a box. Two more properties than the
+positivity, both true of a trace `Z(N) = Σ λᵢᴺ` with `0 ≤ λᵢ` and `Z ≤ 1`, are taken as a hypothesis, `Subadd L`:
+`L ≤ 0`, and `L` subadditive in the period of each direction; and a bound below, `L x ≥ −c · vol x`. From them:
+`tile_one`, **`tile`**: a box `x` is tiled by copies of a box `y`, `L x ≤ (∏ᵢ ⌊xᵢ/yᵢ⌋) · L y`, the remainders costing
+nothing because `L ≤ 0`. **`dens_le`**: the density `L/vol` at `x` is at most the density at `y` plus `c Σᵢ yᵢ/xᵢ`, so
+along any sequence of boxes whose periods all grow the density tends to its infimum, independent of the sequence;
+`dens_pow_le` along the powers of a factor. **`change_of_factor`**: for `b ≥ 2` with `WindPositivity b L`, a positive
+box `y` with `nd b L y ≤ θ(b)` and every factor `c ≥ 1`, `Δc y ≤ 2 (c/b)^d Δb y`; per copy
+(**`nd_change_of_factor`**), `nd c L y ≤ 2 nd b L y`. The box defect of any factor is controlled by that of one.
+
+**The proof, in words.** `tile_one` writes a period as `q m + r`, uses subadditivity `q` times (`sub_mul`) and drops
+the remainder by `L ≤ 0`; `tile_set` repeats this over the directions. `dens_le` divides `tile` by the volume, with
+`1 − ∏ rᵢ ≤ Σ (1 − rᵢ)` (`one_sub_prod_le`) for the fraction of `x` the copies of `y` cover. `change_of_factor` has four
+steps. (a) Along the powers of `b` the box defects `a_k = Δb(bᵏ y)` decrease and stay below the threshold
+(`BoxWinding.nd_wind_mono`, by induction). (b) The identity `BoxWinding.exchange`, with `Δb(c z) ≥ 0`, gives
+`Δc z ≤ (c^d/b^d) Δb z + Δc(b z)/b^d`; iterated `K` times it bounds `Δc y` by `(c/b)^d Σ_{k<K} a_k / b^{dk}` plus
+`Δc(b^K y)/b^{dK}`. (c) The sum is at most `2 a_0`, because `a_k ≤ a_0` and `b^d ≥ 2`. (d) The remainder tends to zero:
+it is `c^d vol y` times the difference of the densities at `b^K y` and at `c b^K y`; the first comes as close as wished
+to the infimum of the densities (`dens_pow_le`, with a box chosen near the infimum) and the second is at least the
+infimum.
+Letting `ε → 0` gives the bound. `nd_change_of_factor` divides by `c^d`.
+
+**Route.** The same eleven doors as for `TorusLeaf.lean` use all nineteen of its theorems, through
+`TorusFactor.torus_change_of_factor` and `TorusFactor.block_chain` in the proofs of `familyPeriodRate_of_ownStart`
+(`FamilyOwnStart ⟹ FamilyPeriodRate`) and `familyPeriodRate_of_boxStart` (`FamilyBoxStart ⟹ FamilyPeriodRate`). From
+`FamilyPeriodRate` the chain is that of `TorusLeaf.lean`, to `JointExistenceWithGap` by
+`jointExistenceWithGap_of_sliceGap_periodDefect`. Its own hypotheses `FactorChange.Subadd` and `FactorChange.Pos` are
+predicates, `Subadd` proved for the extension by `TorusFactor.torus_subadd`; the open hypotheses on the chain are the
+closed statements the doors assume (status hypothesis).
+
+**Status.** Route status: on a route (19 of its 19 theorems are used by a door's proof). By itself it bounds nothing on
+their lattice: the properties `Subadd`, the bound below and `WindPositivity` are hypotheses here, proved for their
+extension in `TorusFactor.lean` and `TorusWinding.lean`, where the recursion along changing blocks also is.
+
+### `TorusFactor.lean`: The change of factor on their lattice, and the recursion along changing blocks
+
+**Kind.** Theorem (main ones: `torus_subadd`, `torus_lower`, `torus_change_of_factor`, `block_chain`,
+`reserveBudget_of_log_le`, `torus_block_defect`, `wilson_block_ratio`); Computation (`card_axPair`, the six planes, by
+`decide`).
+
+**What it proves.** **1.** A trace is submultiplicative: for a spectrum (`Z_add_le`), for any transfer kernel
+(`Zc_add_le`), for the line of a cross-section (`gL_add_le`, with `gL_nonpos`). **2.** **`torus_subadd`**: `torusL G β`
+is nonpositive and subadditive in each period; **`torus_lower`**: `torusL G β x ≥ −12 β · vol x`;
+**`torus_change_of_factor`**: for `β ≥ 0`, `b ≥ 2`, `c ≥ 1` and a positive box below the threshold of `b`,
+`nd c y ≤ 2 nd b y`. **3.** The recursion along changing blocks, in any number of directions. `Budget d b`: each block
+is at least two and `4 κ(b_{j+1}) ≤ K_d^{b_j − 1}` (in four directions `432 b_{j+1}⁶ ≤ 27648^{b_j − 1}`; a constant
+block keeps it, `budget_const`). `ReserveBudget d b τ`: the same with a reserve `τ_j ≥ 0` out of which a large block is
+paid, `4 κ(b_{j+1}) ≤ K_d^{b_j − 1} exp(W_{j+1}(τ_j − τ_{j+1}))`, `W_{j+1} = b₀ ⋯ b_j` (`reserve_of_budget`: `Budget` is
+`τ = 0`). **`block_chain`**: from `nd_{b₀} x₀ ≤ θ(b₀) ρ e^{−τ₀}` with `0 ≤ ρ ≤ 1`, at the box `x_k = (b₀ ⋯ b_{k−1}) x₀`,
+`nd_{b_k} x_k ≤ θ(b_k) ρ^{W_k} e^{−W_k τ_k}`. **`reserveBudget_of_log_le`**: if every block is at most a constant times the
+product of the earlier ones, `log b_{j+1} ≤ log(b₀ ⋯ b_j) + B₀`, the blocks keep the budget with the reserve
+`τ_k = (A + e (B₀ + 2 + log W_k))/W_k` (`reserve`, `reserve_step`). **4.** On their lattice:
+**`torus_block_defect`** (with a reserve), **`wilson_block_defect`** and **`wilson_block_ratio`**: if
+`log Z(n₀) − log Z(b₀ n₀)/b₀⁴ ≤ θ(b₀) ρ` at one coupling and the blocks keep the budget, then at the side
+`n = n₀ b₀ ⋯ b_{k−1}` the time defect at the torus's own period is at most `ρ^{b₀ ⋯ b_{k−1}}/16`, and the time transfer
+spectrum over the cube of side `n` has ratio `ρ^{1/n₀}`.
+
+**The proof, in words.** `Z(N + M) ≤ Z(N) Z(M)` holds for each finite spectrum term by term and passes to the cyclic
+integrals through the quadrature limit (`eventually_spectrum`, `quadZ_tendsto`); its logarithm is the
+subadditivity of the line, and `gL ≤ 0` is `gZ ≤ 1`. `torus_subadd` reads each direction of the extension as a line by
+`torusL_line_of_others`. `torus_lower` bounds every plaquette's price by `2`, with six planes at each site
+(`card_axPair`, a `decide`), so `boxZ ≥ e^{−12 β vol}` (`boxZ_ge`). `torus_change_of_factor` is
+`FactorChange.nd_change_of_factor` with these and `TorusWinding.torus_windPositivity`. `block_chain` is an induction:
+one winding by the present block (`BoxWinding.nd_wind_sharp`, and `nd_wind_mono` to stay below the threshold), one
+change of factor to the next (`FactorChange.nd_change_of_factor`), and the reserve budget to bring
+`2 · 2 (ρ^{W_k} e^{−W_k τ_k}/K_d)^{b_k}` under `θ(b_{k+1}) ρ^{W_{k+1}} e^{−W_{k+1} τ_{k+1}}`; the rate `ρ` is kept and the
+reserve is paid once, in the start. `reserve_step` computes `W_{j+1}(τ_j − τ_{j+1})` and bounds it below by
+`A + e(log W_{j+1} + B₀)` with `log b ≤ b − 1`; exponentiating against `log(4κ(b_{j+1})) = A + e log b_{j+1}` gives
+`reserveBudget_of_log_le`. `torus_block_defect` runs `block_chain` on `torusL`, drops the reserve left over, changes the
+factor to `2`, and uses `W_two_cube` (the time defect at the cube is the winding defect `W 2` in the direction `0`)
+with `u_le_nd`: the time defect is at most `4 nd_{b_k} ≤ 4θ ρ^{W_k} ≤ ρ^{W_k}/16`. `wilson_block_defect` is the case
+`τ = 0` with the start read in their partition functions by `nd_cube`; `wilson_block_ratio` adds
+`CubicRoute.sliceRatio_of_defect` with `ε = ρ^{W_k}`.
+
+**Route.** The same eleven doors as for `TorusLeaf.lean` use it. `torus_block_defect` and `torus_change_of_factor` are
+in the proof of `familyPeriodRate_of_ownStart` (`FamilyOwnStart ⟹ FamilyPeriodRate`), `wilson_block_defect` in that of
+`familyPeriodRate_of_boxStart` (`FamilyBoxStart ⟹ FamilyPeriodRate`), `reserveBudget_of_log_le` proves the predicate
+`TorusFactor.ReserveBudget` that `family_reserveBudget` supplies, and `torus_subadd` proves `FactorChange.Subadd`. From
+`FamilyPeriodRate` the chain is that of `TorusLeaf.lean`; the open hypotheses are the closed statements the doors assume
+(status hypothesis). `wilson_block_ratio` (`TorusFactor.Budget ⟹ TimeDefectRoute.SliceRatio`), `budget_const` and
+`reserve_zero` are on no door's proof.
+
+**Status.** Route status: on a route (21 of its 25 theorems are used by a door's proof). Open: the start inequality at
+a coupling of their family. The door along the family is in the next module of the chain.
+
+### `StartExact.lean`: The start is one statement: with their blocks, on the family's own torus, and split by the centre
+
+**Kind.** Theorem (main ones: `own_doubling_le`, `ownTorusStart_of_ownStart`, `splitStartEvery_of_ownTorusStart`,
+`ownStart_iff_splitStart`, `ownStart_iff_splitStartEvery`, `jointExistenceWithGap_of_ownTorusStart`); Conjecture
+(`FamilyOwnTorusStart`, `FamilySplitStartEvery`, open, each equivalent to `FamilyOwnStart`).
+
+**What it proves.** Four statements of line A written in different sessions (`BoxDoor.FamilyOwnStart`,
+`SplitDoor.FamilySplitStart`, the vortex start forced by `familyVortexStart_of_ownStart` in `FluxCost.lean`, and the halves from
+the area law in `VortexDecay` and `WilsonAreaLaw`) are stitched together (Tom: "we should have all this stuff you are
+not closing and stiching adn seeing what we have"). **`own_doubling_le`**: the box recursion
+along their blocks followed by the change of factor back to the doubling bounds the doubling defect of the family's own
+torus, not only its time defect: at the side `n = n₀ b₀ ⋯ b_{k−1}`, `log Z(n) − log Z(2n)/16 ≤ ρ^{b₀ ⋯ b_{k−1}}/32`.
+`FamilyOwnTorusStart` is the start with `k = 0`, on the family's own torus; **`ownStart_iff_ownTorusStart`**.
+`FamilySplitStartEvery` is the split start for every centre datum in the time axis; **`splitStartEvery_of_ownTorusStart`**,
+`splitStart_of_every` (the datum `z = 1`), **`ownStart_iff_splitStart`**, **`ownStart_iff_splitStartEvery`**: the four forms
+are equivalent. **`jointExistenceWithGap_of_ownTorusStart`**: the door from the own-torus start. Also `delta_cube` (the
+box defect of the extension at a cube is sixteen times the doubling defect), `doublingDefect_nonneg`, and
+`doublingDefect_double_le` (`D(2n) ≤ 16384 D(n)²` below `1/262144`).
+
+**The proof, in words.** `own_doubling_le` follows `TorusFactor.torus_block_defect`: `TorusFactor.block_chain` on
+`torusL` with the reserve budget, the reserve left over dropped, and `TorusFactor.torus_change_of_factor` to the factor
+`2` at the final cube, where `TorusWinding.nd_cube` reads `nd 2` as `log Z(n) − log Z(2n)/16 ≤ 2θρ^{W_k} ≤ ρ^{W_k}/32`.
+`ownStart_of_ownTorusStart` takes `k = 0`. `ownTorusStart_of_ownStart` takes the reserve budget of their own blocks
+(`BoxDoor.family_reserveBudget`), applies `FamilyOwnStart` with the constant `θ(b₀) e^{−τ₀}/2`, changes the factor from
+`2` to their first block (below the threshold of `2` by `BoxDoor.theta_anti`), runs `own_doubling_le`, reads
+`ρ^{W_k} = e^{−Δ a n₀ W_k} = e^{−ΔL}`, and absorbs the prefactor `1/32` by halving `Δ` once the period is large
+(`eventually_period_ge`). `splitStartEvery_of_ownTorusStart` uses the own-torus start with `c' = min(c/8, 1/262144)`:
+`FluxCost.vortexDeficit_le` gives `Φ(n) ≤ 2D(n)` and `Φ(2n) ≤ 2D(2n)`; `doublingDefect_double_le` (from
+`TraceDoublingFour.delta_double` on `TorusExtension.torus_positivity`, through `delta_cube`) makes `Φ(2n)` quadratic in
+`c'E` and below `1/2`; and `FluxSplit.doublingDefect_split` with `SplitDoor.ratio_le` bounds the no-flux defect
+`D₀(n) ≤ D(n) + Φ(2n)/(16(1 − Φ(2n)))`. The converse direction is `SplitDoor.ownStart_of_split`. The door is
+`jointExistenceWithGap_of_ownStart` composed with `ownStart_of_ownTorusStart`.
+
+**Route.** One door uses it, its own `jointExistenceWithGap_of_ownTorusStart`: `FamilyOwnTorusStart ⟹ FamilyOwnStart`
+(`ownStart_of_ownTorusStart`), then `jointExistenceWithGap_of_ownStart`, which is `FamilyOwnStart ⟹ FamilyPeriodRate`
+(`familyPeriodRate_of_ownStart`) followed by `familySliceGapInput_of_periodRate`, `familyPeriodDefect_of_periodRate` and
+`jointExistenceWithGap_of_sliceGap_periodDefect`. `dag/ROUTES.md` lists the equivalences `FamilyOwnStart ↔
+FamilyOwnTorusStart` (`ownStart_iff_ownTorusStart`), `FamilyOwnStart ↔ FamilySplitStartEvery`
+(`ownStart_iff_splitStartEvery`) and `FamilyOwnStart ↔ SplitDoor.FamilySplitStart` (`ownStart_iff_splitStart`), and
+`FamilySplitStartEvery ⟹ SplitDoor.FamilySplitStart` (`splitStart_of_every`). `FamilyOwnTorusStart`,
+`FamilySplitStartEvery` and every closed statement on the chain have status hypothesis. The other ten theorems,
+`own_doubling_le` and the equivalences among them, are on no door's proof.
+
+**Status.** Route status: door(s): `jointExistenceWithGap_of_ownTorusStart`. The door is an implication from an open
+input and does not prove `JointExistenceWithGap`. The docstring: neither half is proved; this joins open statements and
+adds no input; one flux direction at a time, in the time axis (`FluxCost` is stated there). Its reading: the split of
+the start along the centre is exact, and a proof of the start is a proof of both halves on the family's own torus, at
+the linear rate `c e^{−ΔL}`.
+
+### `PeriodRate.lean`: The time defect at the torus's own period, with a rate: one input for line A
+
+**Kind.** Theorem (main ones: `PeriodRate.sliceRatio_of_rate`, `familySliceGapInput_of_periodRate`,
+`familyPeriodDefect_of_periodRate`, `jointExistenceWithGap_of_periodRate`); Conjecture (`FamilyPeriodRate`, open).
+
+**What it proves.** `BlockPeriod.periodDefect_le_exp` proves, from the block start, that the time defect
+`2 log Z(n) − log Z(2n)` at the torus's own time period decays with the physical period. This module takes that
+conclusion as the input, `FamilyPeriodRate` (at all large lattices of the order, `periodDefect C x ≤ e^{−Δ · period}`),
+and shows that it gives both inputs of `jointExistenceWithGap_of_sliceGap_periodDefect` (Tom: "Yes, write it").
+`familyPeriodRate_of_blockStart`: the block start gives it. **`PeriodRate.sliceRatio_of_rate`**: at one lattice, the
+own-period defect below `e^{−ΔP}` with `ΔP ≥ 2 log 4` gives `SliceRatio` with ratio `exp(−(Δ/2)a)`.
+**`familySliceGapInput_of_periodRate`** (gap `Δ/2`), **`familyPeriodDefect_of_periodRate`**, and
+**`jointExistenceWithGap_of_periodRate`**.
+
+**The proof, in words.** At one lattice with side `n`, spacing `a` and physical period `P = a n`
+(`C.S.span_side`), take `ε = 4e^{−ΔP}`, which is below `1` once `ΔP > log 4`. Four times the defect is at most `ε`, so
+`CubicRoute.sliceRatio_of_defect` at the time period `n` bounds every excited eigenvalue of the slice spectra by
+`exp(log ε / n) = exp(log 4/n − Δa)` times the top one, and this is at most `exp(−(Δ/2)a)` once `ΔP ≥ 2 log 4`
+(`TimeDefectRoute.sliceRatio_mono`). The periods of an order grow (`eventually_period_ge`), so the condition holds at
+all large lattices: that is `familySliceGapInput_of_periodRate`; and `e^{−ΔP} → 0` is
+`familyPeriodDefect_of_periodRate`. The door composes the two with `jointExistenceWithGap_of_sliceGap_periodDefect`.
+
+**Route.** Twelve doors use it: its own `jointExistenceWithGap_of_periodRate`, and the eleven of `TorusLeaf.lean`, which
+all pass through `jointExistenceWithGap_of_ownStart` or `jointExistenceWithGap_of_boxStart`, whose proofs are
+`familyPeriodRate_of_ownStart` (`FamilyOwnStart ⟹ FamilyPeriodRate`) or `familyPeriodRate_of_boxStart` (`FamilyBoxStart
+⟹ FamilyPeriodRate`) followed by `jointExistenceWithGap_of_periodRate`. Its chain is `FamilyPeriodRate ⟹
+TimeDefectRoute.FamilySliceGapInput` (`familySliceGapInput_of_periodRate`, through `PeriodRate.sliceRatio_of_rate` and
+the predicate `TimeDefectRoute.SliceRatio`), `FamilyPeriodRate ⟹ FamilyPeriodDefect`
+(`familyPeriodDefect_of_periodRate`), and both ⟹ `JointExistenceWithGap`
+(`jointExistenceWithGap_of_sliceGap_periodDefect`). `FamilyPeriodRate`, `FamilyPeriodDefect` and
+`TimeDefectRoute.FamilySliceGapInput` all have status hypothesis. `familyPeriodRate_of_blockStart` (`FamilyBlockStart ⟹
+FamilyPeriodRate`, `FamilyBlockStart` a hypothesis) is on no door's proof.
+
+**Status.** Route status: door(s): `jointExistenceWithGap_of_periodRate`. Open: `FamilyPeriodRate` itself. It is
+implied by `FamilyBlockStart` and implies `FamilySliceGapInput` and `FamilyPeriodDefect`; the converses are not claimed.
+`Z(2n)` is not a torus of the family (their tori are cubic and the bare coupling is chosen per volume), so their
+`History.partition_eq` does not carry it across the levels. `WordLossContraction` is not reduced; this is another door
+to the same terminal, an implication from an open input.
+
+### `LatticeBridge.lean`: The public lattice and theirs are one: the twisted partition function as a trace
+
+**Kind.** Identification (`faceValue_eq`, `twistedEnergy_eq`, `twistedPartition_eq_twistZ`,
+`twistedPartition_sheet_eq_twTrace`: the public plaquette, twisted energy and twisted partition function are theirs);
+Theorem (`abs_twistedPartition_sheet_le`).
+
+**What it proves.** Tom: "they should be the same things the YM and ours we can connect them". Their `WilsonBridge.lean`
+(a top-level file of the submission) makes `YangMills.Configuration g l` and `YM.Wilson.Config g.core l` one type and
+proves `energy_eq` and `law_eq`; this module carries the twist across. `faceValue_eq`: their face value is the public
+plaquette. **`twistedEnergy_eq`**: for a scalar `z = ω · 1`, the public twisted energy with the integer twist `n`
+(`TwistedTrace.twistedEnergy`) is `FluxSectors.twEnergy` with the twist `z^{n f}` on every face.
+**`twistedPartition_eq_twistZ`**: so the public twisted partition function with their Haar measure is
+`FluxSectors.twistZ`. `sheetInt` writes the sheet of `FluxSectors.sheetTwist` as an integer twist, with
+`zpow_sheetInt`. **`twistedPartition_sheet_eq_twTrace`**: on the cubic torus of side `N + 1`, the public twisted
+partition function with the sheet twist is `Tr(κᵏ K^{N+1})`, the twisted trace of their transfer kernel (plan item C1
+on the public lattice). **`abs_twistedPartition_sheet_le`**: `|Z_twisted| ≤ Z` at every even side.
+
+**The proof, in words.** `faceValue_eq` unfolds both plaquettes into their steps and matches the site arithmetic by
+`abel_nf`. `twistedEnergy_eq` goes face by face: the face value is the plaquette, the Wilson loop of the square is its
+holonomy, and for a scalar `z` the trace of `z^n U` is `ω^n tr U` (`IsScalar.zpow` with `trace_mul`); the normalisation
+by the dimension `g.n + 1` is their price's. `twistedPartition_eq_twistZ` unfolds the two integrals and rewrites the
+integrand by `twistedEnergy_eq`. `zpow_sheetInt` is a case split on the orientation. The trace identity is the chain
+`twistedPartition_eq_twistZ`, `zpow_sheetInt`, `FluxSectors.twistZ_eq_twTrace`; the bound is the same rewriting into
+`FluxSectors.abs_twistZ_le`, with the untwisted function identified by `FluxSectors.twistZ_one`.
+
+**Route.** No door's proof uses it. Its theorems take the predicate `IsScalar` as a hypothesis and conclude equalities,
+not closed statements; `twistedPartition_eq_twistZ` and `zpow_sheetInt` are used by `WilsonAreaLaw`, which is also on no
+route (`dag/ROUTES.md`, last section). The docstring relates it to the Tomboulis–Yaffe doubling, which
+`WilsonDoubling.lean` does, also on no route.
+
+**Status.** Route status: not on a route. What the docstring leaves for later: with `law_eq` the public reflection
+positivity is a statement about their law and their `YM.Slice.reflected_positive` one about the public law, so the
+Tomboulis–Yaffe doubling can use the first in time and, through the axis symmetry of the energy, in space; that is not
+done in this module (`WilsonDoubling.lean` does the doubling).
+
+### `ReflectionSchwarz.lean`: The Schwarz inequality of reflection positivity, fibre by fibre
+
+**Kind.** Theorem (main ones: `integral_mul_conj_reflected₂`, `integral_mul_sq_le`, `WilsonReflection.schwarz_sum`,
+`schwarz_sum_wilsonLaw`, `schwarz_sum_one`).
+
+**What it proves.** The doubling of a Wilson loop across a reflection plane (Tomboulis–Yaffe; Kanazawa, (34)–(39)) is
+the Schwarz inequality of reflection positivity with the links of the loop that lie in the plane kept as coefficients.
+`integral_mul_conj_reflected₂`: reflected products of two functions integrate to the pairing of their half integrals.
+`integral_mul_sq_le`: the Cauchy–Schwarz inequality for integrals, squared. `WilsonReflection.halfInt`,
+`WilsonReflection.integral_pos_neg`: for a reflection splitting, `E[f(pos) · conj h(neg)] = Z⁻¹ ∫ Φ_f · conj Φ_h`, `Φ_f`
+the half integral over the fibre. **`WilsonReflection.schwarz_sum`**: for coefficients `c_j` of the shared part with
+`Σ_j |c_j|² ≤ K`, `|E[(Σ_j c_j A_j)(pos) · conj B(neg)]|² ≤ K · Σ_j Re E[A_j(pos) conj A_j(neg)] · Re E[B(pos) conj B(neg)]`.
+On the public lattice of side `2L` with the time reflection: `HalfLocal`, `SharedLocal`, `abs_halfEnergy_le`,
+`re_reflected_nonneg`, **`schwarz_sum_wilsonLaw`**, and **`schwarz_sum_one`** (the case `B = 1`, the form the doubling
+uses).
+
+**The proof, in words.** `integral_mul_conj_reflected₂` is Fubini on `X₀ × X₁ × X₁` (`integral_prod`) with the product
+formula on the two copies of the half. `integral_mul_sq_le` is the discriminant of `t ↦ ∫ (u − t v)² ≥ 0`. In
+`integral_pos_neg` the Wilson density splits as `e^{−β E(pos)} e^{−β E(neg)}` (the field `energy_eq` of the splitting),
+the splitting map preserves the measure, and the two-function identity finishes. For `schwarz_sum`: since the `c_j`
+read only the shared links, the half integral of `Σ c_j A_j` is `Σ c_j Φ_j` (`halfInt_sum`); pointwise
+`|Σ c_j Φ_j|² ≤ (Σ |c_j|²)(Σ |Φ_j|²) ≤ K Σ |Φ_j|²`; Cauchy–Schwarz on the shared integral pairs this with `|Ψ_B|²`; and
+`Re E[A(pos) conj A(neg)] = Z⁻¹ ∫ |Φ_A|²` (`re_integral_pos_neg_self`) turns the integrals back into expectations. On
+the public lattice the time-reflection splitting `HalfEnergy.wilsonReflection` supplies the structure; `HalfLocal`
+and `SharedLocal` say an observable is a function of the glued half (`glueHalf_restrict`,
+`glueHalf_restrict_reflect`), and the half energy is bounded by twice the number of plaquettes
+(`abs_halfEnergy_le`). `schwarz_sum_one` sets `B = 1`.
+
+**Route.** No door's proof uses it. It takes the predicates `HalfLocal`, `SharedLocal`, `IsFixedLink` and `IsPosLink` as
+hypotheses and proves no closed statement; its theorems are used by `WilsonDoubling` (`schwarz_sum_one`),
+`KanazawaTheorem2` and `KanazawaEndgame`, all three on no route.
+
+**Status.** Route status: not on a route. The docstring states the inequality and its two forms on the public lattice;
+it does not apply them (the doubling is `WilsonDoubling.lean`).
+
+### `WilsonDoubling.lean`: The Tomboulis–Yaffe doubling on the joined lattice
+
+**Kind.** Theorem (main ones: `doubling_step`, `time_doubling`, `space_doubling`, `chessboard_rpow`, `rect_filled`,
+`tyInequality_iff_filled`); Identification (`reflectConfig_eq_pull`: the public time reflection is their pull by the
+time mirror; `law_coreHaar`); Conjecture (`TYFilled`, open).
+
+**What it proves.** Tom: "Yes, build it". On the lattice that is the public one and theirs at once
+(`WilsonBridge.law_eq`), for a rectangle `R × T` in the plane (`i`, time) with its bottom leg in the reflection plane,
+`T ≤ L`, on the torus of side `2L`: **`doubling_step`**: `|E[O · W(R × T)]|² ≤ Re E[O · conj (O ∘ θ) · W(R × 2T)]`, for an
+insertion `O` of the shared and positive links and any Haar probability invariant under inversion.
+**`time_doubling`**, **`space_doubling`**: `|⟨W(R × T)⟩|² ≤ |⟨W(R × 2T)⟩|` and `≤ |⟨W(2R × T)⟩|`. **`chessboard`**,
+**`chessboard_rpow`**: for `n = 2L = 2^p R = 2^q T`, `|⟨W(R × T)⟩| ≤ |⟨W(n × n)⟩|^{RT/n²}`. **`rect_filled`**: the rectangle
+that fills the plane is `(1/d) tr (Q P Q⁻¹ P⁻¹)`, `Q`, `P` the two winding loops through its corner. `TYFilled`
+(**open**): the Tomboulis–Yaffe inequality at the filled plane, `|⟨W(n × n)⟩| ≤ 2 (1 − ⟨F^{[0]}[V]⟩)`.
+**`tyInequality_of_filled`**, **`tyInequality_iff_filled`**: on the cubic torus of even side,
+`TomboulisYaffe.TYInequality` (every rectangle in the plane of the vortex) is equivalent to `TYFilled`.
+
+**The proof, in words.** The holonomy of the rectangle is `b · z`, `b` the bottom leg and `z` the rest. A holonomy
+reads only the links its walk uses (`usedLinks`, `travel_congr`); the bottom leg reads shared links (`bottom_fixed`)
+and the rest shared and positive links when `T ≤ L` (`rest_half`). With `c_{αβ} = b_{αβ}/d` and `A_{αβ} = O · z_{βα}`,
+`O · W = Σ c_{αβ} A_{αβ}`, and `Σ |c_{αβ}|² = 1/d` because the rows of a unitary matrix have norm one (`row_norm_sq`,
+`sum_norm_sq`). `ReflectionSchwarz.schwarz_sum_one` then bounds `|E[O W]|²` by
+`(1/d) Σ Re E[A_{αβ} conj (A_{αβ} ∘ θ)] = Re E[O conj(O ∘ θ) (1/d) tr(z (θz)⁻¹)]`. The public time reflection is their
+pull by the mirror of the time axis (`reflectConfig_eq_pull`), so the holonomy of a reflected configuration is the
+holonomy along the time-flipped walk (`travel_reflectConfig`), and `trace_doubled` identifies `tr(z (θz)⁻¹)` with the
+trace of the holonomy of `R × 2T` from `x − T t̂` (by cyclicity of the trace). `time_doubling` takes `O = 1` and moves
+the corner by translation invariance (`integral_rect_corner`). `space_doubling` exchanges the legs
+(`loopValue_symm`: an axis swap by their `moment_pull`, `integral_rect_perm`, and the reversed rectangle is the
+conjugate, `rect_reverse`). `chessboard` iterates the two doublings (`time_iter`, `space_iter`), and `chessboard_rpow`
+takes the root. `rect_filled` uses that a walk round a whole circle closes (`nsmul_side`, `travel_winding_back`). For
+`tyInequality_of_filled`, the plane of the vortex is carried to a plane through the time axis (`loopValue_plane`),
+`chessboard_rpow` bounds every rectangle by the filled plane to the power `e = RT/n² ≤ 1`, and `(2Φ)^e ≤ 2 Φ^e`; the
+converse is the case `R = T = n`.
+
+**Route.** No door's proof uses it. Its arrows are between predicates: `WilsonDoubling.TYFilled ⟹
+TomboulisYaffe.TYInequality` (`tyInequality_of_filled`) and `TomboulisYaffe.TYInequality ⟺ WilsonDoubling.TYFilled`
+(`tyInequality_iff_filled`). Its theorems are used by `VortexMerge`, `VortexChain`, `KanazawaTheorem2`,
+`KanazawaEndgame`, `WilsonAreaLaw` and `VortexBlock`, all on no route; the docstring says `WordLossContraction` is not
+reduced.
+
+**Status.** Route status: not on a route. Not here: `TYFilled`. The doubling reduces Theorem 2 of Kanazawa to its own
+case at the filled plane, and the reduction goes both ways, so nothing is lost and nothing is gained about the closing.
+Kanazawa's proof carries the vortex projection through the doubling (`doubling_step` takes the insertion) and merges the
+vortex with its reflection at each step; that merging, with a Wilson loop present, is not written here.
+`WordLossContraction` is not reduced: the chessboard bounds Wilson loops (confinement), not the gap.
+
+### `VortexSquare.lean`: The vortex deficit squares when the period doubles
+
+**Kind.** Theorem (main ones: `excited_double_le`, `excited_share_double_le`, `periodDeficit_double_le`,
+`periodDeficit_cubic_double_le`); Identification (`periodDeficit_side`: at the cubic period it is
+`TomboulisYaffe.vortexDeficit`); Imported (the perimeter law of `U(1)` at weak coupling, recalled in the docstring, not
+in the Lean); Reading (the Lee–Yang paragraph: `VortexArea` in the class model).
+
+**What it proves.** Tom: "okay keep going to close vortex area". The electric flux sectors of `FluxSectors` are traces
+of their own positive kernels, so each squares when the period doubles. **`excited_double_le`**:
+`Σ_{e≠0} Z_e(2P) ≤ (Σ_{e≠0} Z_e(P))²` for any positive kernel with the twists as symmetries;
+**`excited_share_double_le`**: the excited share squares up to `Z(P)²/Z(2P)`, the exponential of the time defect. On
+their slice, `periodDeficit` is the vortex deficit `Φ(n; P)` of the torus of spatial side `n` and time period `P`;
+**`periodDeficit_double_le`**: `Φ(n; 2P) ≤ Φ(n; P)² · Z(n; P)²/Z(n; 2P)` at every `β ≥ 0`, every central `z` of finite
+order, every sheet; **`periodDeficit_side`**: at `P = n` it is `TomboulisYaffe.vortexDeficit`;
+**`periodDeficit_cubic_double_le`**: `Φ(n; 2n) ≤ Φ(n)² e^{2 log Z(n) − log Z(n; 2n)}`. This is the time half of an area
+exponent.
+
+**The proof, in words.** Each flux sector is the cyclic integral of a positive continuous sector kernel
+(`FluxCost.closed_sector`, `sector_nn`), so it is nonnegative (`flux_re_nonneg`) and, by
+`closed_replicate_double_le`, squares when the period doubles (`flux_double_le`). Summing over the excited sectors
+and using `Σ a_e² ≤ (Σ a_e)²` for nonnegative terms gives `excited_double_le`; dividing by the trace at `2P` gives the
+share. On their slice the centre twist is a symmetry of their kernel (`FluxSectors.heat_sheet`), which makes the twists
+an invariant action, and `periodDeficit_double_le` is the abstract statement there. `periodDeficit_side` writes the
+trace at `P = n` as the partition function, splits it into the excited sectors and the sector with no flux
+(`closed_eq_sum_flux`), and identifies the no-flux sector with `noFluxZ` through `FluxSectors.twistZ_eq_twTrace`.
+`periodDeficit_cubic_double_le` rewrites the ratio as an exponential.
+
+**Route.** No door's proof uses it. Its theorems assume the predicate `FluxCost.Invariant` (the twists are symmetries of
+the kernel) and conclude inequalities, no closed statement; `TorusTwist` and `VortexBlock` use them, both on no route.
+The docstring relates it to the predicate `VortexDecay.VortexArea`.
+
+**Status.** Route status: not on a route. What it does not do: the `i` half (it needs the twist on tori with four
+periods, which `TorusTwist.lean` builds); the sheet's own extent, where positivity gives only the lower bound; and
+nothing here is specific to a nonabelian group. For `U(1)` in four dimensions at weak coupling the Wilson loops have a
+perimeter law (recalled, not proved), so by `WilsonAreaLaw.wilson_le_vortexDeficit` the deficit cannot fall with the
+area; the nonabelian input enters only through the defects. The docstring's Lee–Yang paragraph (Tom: "no lee yang is
+stated wrong with ruele time") is a reading in the class model, not a theorem; the bridge from their lattice to the
+class model is the open input of the class doors.
+
+### `TorusTwist.lean`: The 't Hooft twist on the tori with four periods, and the `i` half of the vortex area exponent
+
+**Kind.** Theorem (main ones: `gheat_sheet`, `xtwistZ_eq_twTrace`, `xvortexDeficit_eq_period`, `xvortexDeficit_swap`,
+`xvortexDeficit_double_i`, `xvortexDeficit_quad`, `xvortexDeficit_chain`); Reading (`xvortexDeficit_chain` as the area
+letter on the twist's sheet).
+
+**What it proves.** Tom: "Build the twist". **1.** On every cross-section `y`: the sheet field `gsheetField`, and
+**`gheat_sheet`**: the centre twist is a symmetry of the kernel; **`gcentreTwists`**: the action of `ZMod q` on the leaves;
+`gPeriodDeficit`, the vortex deficit at spatial periods `y` and time period `P`; **`gPeriodDeficit_double_le`**: it squares
+when `P` doubles, up to `Z(P)²/Z(2P)`. **2.** On the torus with four periods: `xsheetTwist`, `xtwEnergy`, `xtwistZ`;
+**`xtwistZ_eq_twTrace`**: the twisted partition function of the torus with periods `x` is the twisted trace of the kernel
+of `rest a x` along `a`, for every axis `a`; `xvortexDeficit`, and **`xvortexDeficit_eq_period`**: cut along `a` it is
+`gPeriodDeficit` at the period `x a`. **3.** **`xsheetTwist_swap`**, **`xvortexDeficit_swap`**: the vortex deficit is the same
+cut along `a` or along `i`. **4.** **`xvortexDeficit_double_a`**, **`xvortexDeficit_double_i`**: for two tori that agree off
+that axis, `Φ(x') ≤ Φ(x)² · Z(x)²/Z(x')`. **5.** `xvortexDeficit_nonneg`; **`xvortexDeficit_quad`** (both doublings);
+**`pow_four_chain`** (`φ_{k+1} ≤ φ_k⁴ r_k` gives `φ_K ≤ φ_0^{4^K} ∏ r_k^{4^{K−1−k}}`); **`xvortexDeficit_chain`**: along a chain
+of tori whose cross-section `(i, a)` doubles in both directions at each step, `Φ(x K) ≤ Φ(x 0)^{4^K} ∏_k R_k^{4^{K−1−k}}`.
+
+**The proof, in words.** The proofs are those of `FluxSectors` with `Row a n` replaced by `GRow a y`. A central field on
+the links along `i` in one plane passes through every plaquette of the cross-section (`gsmallLoop_sheet`) and every
+connection between two twisted slices (`gconnect_sheet`), so the weight and the kernel are unchanged
+(`gweight_sheet`, `gheat_sheet`); twisting only the later slice puts the 't Hooft twist on the temporal plaquettes of
+the sheet (`gconnect_sheet_right`). `gPeriodDeficit_double_le` is `VortexSquare.excited_share_double_le` on this
+kernel. On the torus, `xtwCost_spatial` and `xtwCost_timely` show that, layered along `a`, the twist sits only on the
+step from `−1` to `0` as a twist of the later slice; `xtwEnergy_chain` and `xtwBare_chain` follow as in
+`TorusLattice.xtotal`, and `xtwistZ_eq_twTrace` is the circle-of-layers identity with one twisted step
+(`FluxSectors.integral_circle_twisted`, `closedF_last`). `xvortexDeficit_eq_period` splits the trace into flux sectors and
+reads the no-flux sector as the mean of the twisted traces. `xsheetTwist_swap` checks, face by face, that the twist at
+the corner `(−1, −1)` seen from `i` is the sheet of `i` in the direction `a` with `w⁻¹`; `xvortexDeficit_swap` then
+reindexes `k ↦ −k` (`pow_val_neg`). `xvortexDeficit_double_i` is the swap followed by the doubling along `i` used as a
+time axis; `xvortexDeficit_quad` composes the two doublings, and `xvortexDeficit_chain` is `pow_four_chain` on it.
+
+**Route.** No door's proof uses it, and its theorems neither assume nor conclude a closed statement or a predicate of
+the graph; `VortexBlock` and `SheetColour` use them, both on no route. The docstring relates the chain to
+`VortexDecay.VortexArea` and to the start `FamilyVortexStart` (in `FluxCost.lean`), which
+`familyVortexStart_of_ownStart` gives from `FamilyOwnStart` (`FamilyOwnStart ⟹ FamilyVortexStart`; in `dag/ROUTES.md`
+`FamilyVortexStart` has status defined and `FamilyOwnStart` status hypothesis).
+
+**Status.** Route status: not on a route. What it does not do: the sheet's own directions `(j, k)`, where positivity
+bounds the deficit from below only, so the chain holds them fixed; the defects `R_k` of the steps are not bounded; and
+the family's sides are their blocks times the start cube, not doublings, so the `b`-fold form of the squaring is needed
+to put the chain on their blocks (that is `VortexBlock.lean`). The docstring reads `xvortexDeficit_chain` as the area
+letter on the twist's sheet with the start torus's deficit as the letter.
+
+### `VortexLetter.lean`: The vortex area law is the area letter on the twist's sheet
+
+**Kind.** Theorem (main ones: `vortexArea_iff_letter`, `vortexArea_of_letter`, `vortexArea_of_plaquetteLetter`,
+`familyWilsonArea_of_letter`); Conjecture (`VortexAreaLetter`, open: `VortexArea` restated).
+
+**What it proves.** Tom: "VortexArea is the area letter on the twist's sheet. YES prove"; "don't assume anything about
+string tension.. chase the math and test". `VortexAreaLetter`, **`vortexArea_iff_letter`**: `VortexDecay.VortexArea`
+(`Φ ≤ K e^{−ρL²}`) is exactly `Φ ≤ K · areaLetter(tensionLetter ρ a, n · n)`, the tension letter of `PlaquetteAngle`
+(`e^{−ρa²/4}`, whose fourth power is `e^{−ρa²}`, `tensionLetter_pow_four`) once for each of the `n²` plaquettes of the
+cross-section `(i, time)` of the twist. **`vortexArea_of_letter`**, **`vortexArea_of_plaquetteLetter`**: a letter at most the
+tension letter, as `areaLetter` (four letters per plaquette) or as one factor `p` per plaquette, gives `VortexArea`.
+`familyWilsonArea_of_letter`: on to every Wilson rectangle, through `WilsonAreaLaw.familyWilsonArea_of_vortexArea`.
+
+**The proof, in words.** `exp_physSide_sq` rewrites `e^{−ρ(a n)²}` as `areaLetter (tensionLetter ρ a) (n · n)` by
+`PlaquetteAngle.exp_area_eq_areaLetter`, so `vortexArea_iff_letter` is a rewriting under the quantifiers. The two
+sufficient conditions are monotonicity of powers of nonnegative numbers (`pow_le_pow_left₀`), with
+`tensionLetter_pow_four` for the one-letter form. The tests in the docstring (`scratch_vortex_letter/`): in two
+dimensions for `SU(2)`, exactly, `Φ ≤ ℓ^A` with `ℓ = I₂/I₁` the sharp letter and `Φ/ℓ^A → 1`, while against
+`areaLetter ℓ A = (ℓ⁴)^A` it fails by factors up to `e^{600}`: on the twist's sheet a plaquette carries one letter, not
+four. On the exact `ℤ₂` tori in three dimensions the exchange `i ↔ time` is an identity in all 153 pairs, and the letter
+per plaquette is stable across slices; it is the bare letter `tanh β` only at strong coupling.
+
+**Route.** No door's proof uses it. Its arrows are `VortexDecay.VortexArea ⟺ VortexLetter.VortexAreaLetter`
+(`vortexArea_iff_letter`) and `VortexLetter.VortexAreaLetter ⟹ WilsonAreaLaw.FamilyWilsonArea`
+(`familyWilsonArea_of_letter`, with `IsScalar`), between predicates. `VortexDecay.VortexArea` is one half of the closed
+statement `VortexDecay.FamilyCentreHalves` (by its definition), which gives the terminal by
+`VortexDecay.jointExistenceWithGap_of_halves` and has status hypothesis; no theorem here proves that half.
+
+**Status.** Route status: not on a route. What it does not do: the bound itself, `Φ ≤ K p^{n²}` with `p ≤ e^{−ρa²}` along
+the family, is not proved for any letter; it is `VortexArea` restated. The tests are `ℤ₂` and two-dimensional `SU(2)`, not
+the family's groups and couplings.
+
+### `VortexBlock.lean`: The vortex chain on their blocks
+
+**Kind.** Theorem (main ones: `closed_replicate_mul_le`, `xvortexDeficit_mul_a`, `xvortexDeficit_mul_i`,
+`xvortexDeficit_sheet_le`, `sheetDefect_le_of_twist`, `block_letter_chain`, `xvortexDeficit_cube_chain`,
+`crossDefect_le_box`, `vortexArea_of_blocks`); Identification (`xvortexDeficit_cube`, `boxZ_cube`: at four equal periods
+the deficit and the partition function are theirs); Conjecture (`FamilyVortexBlocks`, open).
+
+**What it proves.** Tom: "we should have this done already search for it again please". **1.** The `b`-fold law:
+`quadZ_mul_le`, **`closed_replicate_mul_le`** (`Z(bN) ≤ Z(N)^b` for the cyclic integrals of any positive kernel),
+**`flux_mul_le`**, **`excited_mul_le`**, **`excited_share_mul_le`**. **2.** On every cross-section and on the torus:
+**`gPeriodDeficit_mul_le`**, **`xvortexDeficit_mul_a`**, **`xvortexDeficit_mul_i`**: `Φ(x') ≤ Φ(x)^b · Z(x)^b/Z(x')`, the steps
+their odd blocks take; also `gZ_mul_le`, `boxZ_mul_le`. **3.** Along the sheet: `xnoFluxZ`, `xvortexDeficit_eq_noFlux`
+(`Φ = 1 − Z₀/Z`), and **`xvortexDeficit_sheet_le`**: `Φ(x') ≤ b Φ(x) + max 0 (W₀ − W)`, `W` and `W₀` the winding defects of the
+full and the no-flux traces; `twistDefect`, **`sheetDefect_le_of_twist`**: the sheet's defect is at most the largest defect of
+one twist. **4.** **`block_letter_chain`**: if `φ₀ ≤ e^{−λ₀}` and `φ_{k+1} ≤ (b_k² φ_k + ε_k)^{b_k²} e^{d_k}` with
+`ε_k ≤ e^{−W_k² λ₀}`, `d_k ≥ 0`, then `φ_K ≤ exp(−W_K² (λ₀ − Σ_{k<K} blockLoss))`. **5.** **`xvortexDeficit_block_step`**:
+`Φ(b c) ≤ (b² Φ(c) + b ε_j + ε_k)^{b²} · Z(v)^{b²}/Z(b c)`; **`xvortexDeficit_cube_chain`**; **`crossDefect_le_box`**: the
+cross-section's defect is at most `b⁴` times their box defect per copy at the cube; `boxZ_cube`. **6.**
+**`xvortexDeficit_cube`** (at four equal periods the deficit is `TomboulisYaffe.vortexDeficit`), **`vortexDeficit_sheet_indep`**.
+**7.** `FamilyVortexBlocks` (the inputs along the family), **`vortexArea_of_blocks`** (it gives `VortexDecay.VortexArea`),
+**`familyWilsonArea_of_blocks`** (the area law of every Wilson rectangle).
+
+**The proof, in words.** `Z(bN) ≤ Z(N)^b` holds for each quadrature spectrum (`BlockRoute.sum_pow_le_pow_sum`) and
+passes to the limit; on the sector kernels it gives `flux_mul_le`, and summing with the same inequality gives the
+excited sectors. The torus statements follow as in `TorusTwist.lean`, with `xvortexDeficit_swap` for the `i` half.
+Along the sheet, `sheet_algebra` is exact up to Bernoulli: `1 − Φ(x') = (1 − Φ(x))^b e^{W − W₀}`, and
+`1 − r^b ≤ b(1 − r)`. `sheetDefect_le_of_twist`: a bound `ω_k ≤ M` on each twist gives
+`Z_k(x') ≥ e^{−M} Z(x') (Z_k(x)/Z(x))^b`, and the power mean over the twists
+(`Real.pow_arith_mean_le_arith_mean_pow`) carries it to the no-flux trace, so averaging never costs.
+`block_letter_chain` is an induction on `K`, with `b_K² φ_K + ε_K ≤ (b_K² + 1) e^{−W_K² λ_K}`. One block,
+`xvortexDeficit_block_step`, winds in turn the sheet's `j` and `k` (`xvortexDeficit_sheet_le` twice) and the
+cross-section's `i` and `a` (`xvortexDeficit_mul_i`, `xvortexDeficit_mul_a`). `xvortexDeficit_cube_chain` feeds it to
+`block_letter_chain`, with `d_m ≥ 0` from `boxZ_mul_le`. `crossDefect_le_box` winds `j` and `k` with `boxZ_mul_le` and
+compares logarithms. `xvortexDeficit_cube` is `rfl` after the cut (`TorusLeaf.gheat_const`), and
+`vortexDeficit_sheet_indep` is translation invariance of the Wilson law (`Translation.integral_wilsonLaw_shiftConfig`,
+`VortexChain.shiftTwist_sheet`). The door runs the chain to the family's side and its double, writes the physical side
+as `W_K · a c₀` (`cube_side_eq`), uses `chainLoss_mono`, and moves every sheet to `−1`.
+
+**Route.** No door's proof uses it. Its arrows are `VortexBlock.FamilyVortexBlocks ⟹ VortexDecay.VortexArea`
+(`vortexArea_of_blocks`) and `VortexBlock.FamilyVortexBlocks ⟹ WilsonAreaLaw.FamilyWilsonArea`
+(`familyWilsonArea_of_blocks`), each with `IsScalar`, all between predicates. `VortexDecay.VortexArea` is one half of
+`VortexDecay.FamilyCentreHalves` (status hypothesis, door `VortexDecay.jointExistenceWithGap_of_halves`), and the
+docstring relates the start of the chain to `FamilyOwnStart ⟹ FamilyVortexStart` (`familyVortexStart_of_ownStart`).
+`SheetKernel`, `SheetPurity` and `SheetArea` use its theorems, on no route.
+
+**Status.** Route status: not on a route. The door gives `VortexArea`, not the terminal. Open: the sheet's defects,
+`ε_m ≤ e^{−W_m² λ₀}`, which ask that the no-flux and the full traces have the same defect of winding along the sheet up to
+the area letter; `SheetKernel.lean` proves only `−W ≤ ω_k ≤ W_k`, at the linear rate. On the exact `ℤ₂` tori `ω_k < 0` in the
+confined phase (a test). Open also: the start and the loss from `FamilyOwnStart`, which the docstring calls bookkeeping
+not written here; it leaves `ρ (a c₀)² ≤ 1 + Δ a c₀`, and `FamilyOwnStart` does not bound the start cube's physical size.
+
+### `SheetKernel.lean`: The twisted kernel along the twist's sheet, and the sheet's defect
+
+**Kind.** Theorem (main ones: `gtwHeat_positive`, `xtwistZ_eq_sheet`, `xtwistZ_mul_le`, `twistDefect_le_twistWind`,
+`neg_wind_le_twistDefect`, `familyVortexBlocks_of_twists`, `vortexArea_of_twists`); Conjecture (`FamilyVortexTwists`,
+open).
+
+**What it proves.** Tom: "commit it and build the sheet defect". Cut the torus along a direction `j` of the sheet: every
+twisted plaquette lies in a slice transverse to `j`, the same ones in every slice, and none joins two slices. So the
+twisted torus is the trace of one kernel. `gsliceTwist`, `gtwPotential`, `gtwFactor` (`e^{−β(V_τ − V)/2}`), **`gtwHeat`**
+(`ρ(X) · gheat(X, Y) · ρ(Y)`), `gtwWeight`. **`gtwHeat_positive`**: a positive kernel for `β ≥ 0`; `gtwHeat_cont`,
+`gtwHeat_eq_integral`. `xsheetTwist_spatialFace`, `xsheetTwist_timely`; **`xtwEnergy_sheet`**, `xtwBare_sheet`.
+**`xtwistZ_eq_sheet`**: `Z_k(x) = Tr(T_k^{x_j})`. **`xtwistZ_mul_le`**: winding the sheet's direction `b` times,
+`Z_k(x') ≤ Z_k(x)^b`, so each twisted trace has a nonnegative defect along the sheet (`twistWind_nonneg`);
+**`twistDefect_le_twistWind`**, **`neg_wind_le_twistDefect`**: `−W ≤ ω_k ≤ W_k`. `blockSheet_le_of_twist`; and the door twist
+by twist: `FamilyVortexTwists`, **`familyVortexBlocks_of_twists`**, **`vortexArea_of_twists`**, `familyWilsonArea_of_twists`.
+
+**The proof, in words.** `gtwHeat_positive` is the Schur product of their kernel `gheat` with the Gram kernel of the
+real factor `gtwFactor`. `xsheetTwist_spatialFace` reads the twist on a plaquette of a slice as the slice twist, and
+`xsheetTwist_timely` shows that a plaquette joining two slices has `j` in its plane, which is neither `i` nor `a`, so it
+carries `1`. With the calendar of `TorusLattice.lean` this gives `xtwEnergy_sheet` and `xtwBare_sheet`, and
+`xtwistZ_eq_sheet` is `TorusLattice.closed_eq_integral_circle` for the twisted weight. `xtwistZ_mul_le` is
+`VortexBlock.closed_replicate_mul_le` on the twisted kernel. `ω_k ≤ W_k` is `boxZ_mul_le` (the untwisted defect is
+nonnegative); `ω_k ≥ −W` is `twistWind_nonneg`. `blockSheet_le_of_twist` applies `VortexBlock.sheetDefect_le_of_twist`
+on both steps along the sheet, and `familyVortexBlocks_of_twists` turns the twists' inputs into the blocks' inputs, so
+`vortexArea_of_twists` is `VortexBlock.vortexArea_of_blocks`.
+
+**Route.** No door's proof uses it. Its arrows are `SheetKernel.FamilyVortexTwists ⟹ VortexBlock.FamilyVortexBlocks`
+(`familyVortexBlocks_of_twists`), `SheetKernel.FamilyVortexTwists ⟹ VortexDecay.VortexArea` (`vortexArea_of_twists`) and
+`SheetKernel.FamilyVortexTwists ⟹ WilsonAreaLaw.FamilyWilsonArea` (`familyWilsonArea_of_twists`), all between
+predicates, the last two with `IsScalar`. `SheetPurity` and `SheetColour` use its kernel, both on no route.
+
+**Status.** Route status: not on a route. What it does not do: bound `ω_k` above by anything area-small. Positivity gives
+`W_k ≥ 0` and `W ≥ 0`, hence `−W ≤ ω_k ≤ W_k` at the linear rate only; the input `ω_k ≤ e^{−W_m² λ₀}` (or `ω_k ≤ 0`, as the
+exact tori have it in the confined phase, a test) compares two positive kernels, `T_k` and `T`, and is open.
+
+### `SheetPurity.lean`: `ω ≤ 0` from the excited weight: the twisted sector carries less along the sheet
+
+**Kind.** Theorem (main ones: `wb_le_of_weight`, `wind_le_of_weightBelow`, `twistDefect_nonpos`); Conjecture
+(`WeightBelow`, `SheetWeightBelow` for the Wilson kernels, open); Reading (the rh mechanism in trace form).
+
+**What it proves.** Tom: "commit it and prove ω ≤ 0 take a look at the rh work". `wb_eq_s`: the winding defect of a
+finite spectrum through its excited weight, `wb(L) = b log(1 + s(L)) − log(1 + s(bL))`. **`wb_le_of_weight`**: if
+`s′(L) ≤ s(L) − s(L)^b (1 + s(L))/b`, the winding defect of `S′` is at most that of `S`. `WeightBelow`: the same, eventually
+for the quadrature spectra of two positive kernels; **`wind_le_of_weightBelow`**: then `wind T′ ≤ wind T`.
+`SheetWeightBelow`, **`twistDefect_nonpos`**: `WeightBelow` for the twisted kernel along the sheet against the untwisted
+one gives `ω_k ≤ 0`; on the way, `ω_k = wind(T_k) − wind(T)` along the sheet's direction `j` at the period `x_j`.
+`twistDefect_le_of_nonpos`: then the sheet's input of `SheetKernel.FamilyVortexTwists` holds with room.
+
+**The proof, in words.** `wb_eq_s`: the top eigenvalue cancels. In `wb_le_of_weight`, the twisted side is at most
+`b log(1 + s′)`; the untwisted side has `log(1 + s(bL)) ≤ s(bL) ≤ s^b` (`BlockRoute.s_mul_le`); and
+`log(1 + s) − log(1 + s′) ≥ (s − s′)/(1 + s) ≥ s^b/b` by the hypothesis. `wind_le_of_weightBelow` passes the inequality
+through the quadrature limit (`tendsto_wb`, `eventually_spectrum`). `twistDefect_nonpos` writes the four traces as
+cyclic integrals along `j` (`SheetKernel.xtwistZ_eq_sheet`, `TorusLattice.boxZ_eq_gZ`), so `ω_k` is the difference of two
+`wind`s, with positivity of the twisted cyclic integrals from `gtwHeat_Zc_pos`.
+
+**Route.** No door's proof uses it, and no other module uses its theorems. It assumes the predicates
+`SheetPurity.WeightBelow` and `SheetPurity.SheetWeightBelow` and concludes `ω_k ≤ 0`, which is not a statement of the
+graph; the docstring relates it to the sheet's input of `SheetKernel.FamilyVortexTwists` (`twistDefect_le_of_nonpos`).
+
+**Status.** Route status: not on a route. What it does not do: `WeightBelow` is not proved for the Wilson kernels. It is
+the twisted sector's smaller excited weight along the sheet, the rh mechanism in trace form, tested on the exact `ℤ₂`
+tori, not derived. The docstring records that `ω ≤ 0` is not true without a hypothesis (it fails at and past the
+transition, and at sheet length `L = 1` even at strong coupling), that the spectral form level by level is false past
+the first level, and that the condition is on the quadrature spectra, the kernel's own top eigenvalue not being defined
+in this library.
+
+### `SheetArea.lean`: `ω ≤ 0` is the twisted kernel contracting the areas of two copies at least as much
+
+**Kind.** Theorem (main ones: `defect_le_iff_area_le`, `twistDefect_two_nonpos_iff`, `twistDefect_nonpos_iff_purity`,
+`wb_two_le_iff_area`); Reading (item (x) of Chapter 5 §5.5.5, with Deligne's theorem as its analogue).
+
+**What it proves.** Tom: "Yes, write it". Two copies of a system along a period `n`, with the swap of the copies, have
+trace `Z(n)²` without the swap and `Z(2n)` with it (`EvenOddTrace`); the even and odd parts are
+`E = (Z(n)² + Z(2n))/2` and `O = (Z(n)² − Z(2n))/2`, and the odd part is the trace on the antisymmetric tensors, the
+areas. `evenPair`, `oddPair`, `evenPair_spectrum`, `oddPair_spectrum`. `oddPair_div_evenPair`: `O/E = (u − 1)/(u + 1)`,
+`u = Z(n)²/Z(2n)`. **`defect_le_iff_area_le`**: for two pairs of positive traces, the doubling defect of one is at most
+that of the other exactly when its fraction on the areas is. **`twistDefect_two_nonpos_iff`**: for the twist `z^k`,
+`ω_k ≤ 0` ⟺ `O_k/E_k ≤ O/E`. `twistDefect_nonpos_iff_purity`: for any `b`, `ω_k ≤ 0` ⟺
+`Z(x′)/Z(x)^b ≤ Z_k(x′)/Z_k(x)^b`, the twisted torus at least as pure under the cyclic shift of `b` copies.
+`wb_two_le_iff_area`: the same equivalence for finite spectra.
+
+**The proof, in words.** `oddPair_div_evenPair` is field algebra; `ratio_le_iff` shows that `u ↦ (u − 1)/(u + 1)` is
+increasing for `u > 0`; and the doubling defect is `log u`, so `defect_le_iff_area_le` is monotonicity of the logarithm.
+`twistDefect_two_nonpos_iff` unfolds `twistDefect` at `b = 2` and applies `defect_le_iff_area_le` to the twisted and the
+untwisted pairs (positivity from `VortexBlock.boxZ_pos`, `xtwistZ_pos`). The purity form takes logarithms of the two
+ratios. The finite-spectrum form reads `evenTr`, `oddTr` as `evenPair`, `oddPair`.
+
+**Route.** No door's proof uses it, no other module uses its theorems, and it assumes and concludes no closed statement
+or predicate of the graph: its theorems are equivalences between inequalities of traces.
+
+**Status.** Route status: not on a route. What it does not do: it proves no side of the equivalence for the Wilson
+kernels. On the exact `ℤ₂` tori the right side holds sector by sector in both phases and fails at sheet length `1` and
+past the transition (tests). The docstring reads it as the thesis's item (x) of Chapter 5 §5.5.5, "no twisted sector
+softens before the untwisted one", whose analogue there is Deligne's theorem; for the Wilson transfer kernels no such
+theorem is here.
+
+### `SheetColour.lean`: The exchange of the sheet's colour
+
+**Kind.** Theorem (main ones: `exchange_iff`, `colourExchange_identity`, `colourExchange_iff`, `xtwistZ_colour_eq`,
+`colourExchangeAt_iff`, `sheetColourExchange_iff`); Conjecture (`ColourExchangeAt`, `SheetColourExchange` for the Wilson
+kernels, open); Reading (the colours as the Miller planes, the exchange as the Fano line).
+
+**What it proves.** Tom: "we have colour on the miller planes so that is what is being exchanged"; "Write it in Lean".
+The sheet's colour is the twist in the twist's own plane `(i, a)`; a colour `c` is the twist in a plane `(c, j)` containing
+the sheet's direction `j`; their exchange is the Fano line through the sheet's colour,
+`Z(sheet) · Z(c) ≤ Z(sheet + c) · Z`. **`exchange_iff`**: in even and odd traces,
+`(Q₊ + Q₋)(P₊ − P₋) ≤ (Q₊ − Q₋)(P₊ + P₋)` ⟺ `Q₋ P₊ ≤ Q₊ P₋`. `chi_two_one`, `twTrace_zero_eq`, `twTrace_one_eq`;
+**`colourExchange_identity`**, **`colourExchange_iff`**: for two kernels with one twist of order two,
+`tr(κT′) tr(T) − tr(T′) tr(κT) = 2 (Z′₀ Z₁ − Z′₁ Z₀)`. `mulTwist`, **`ColourExchangeAt`**, **`SheetColourExchange`**.
+`gtwPotential_sheet`, `xtwEnergy_colour`, `xtwBare_colour`, **`xtwistZ_colour_eq`**: cut along `j`, the torus with both
+colours is the twisted trace of the sheet kernel `gtwHeat` with the centre twist of `c`. **`colourExchangeAt_iff`**,
+**`sheetColourExchange_iff`**: for central `z` with `z² = 1`, the exchange holds exactly when the twisted sheet kernel
+carries relatively less weight than `gheat` in the odd sector of `c`, `Z′₁ Z₀ ≤ Z′₀ Z₁`.
+
+**The proof, in words.** `exchange_iff` is the identity `exchange_identity` (a `ring`). `chi_two_one` evaluates the
+character of `ZMod 2` at `1` from `sum_chi_neg`, with the finite facts about `ZMod 2` by `decide`. With it, the trace
+without the twist is the even sector plus the odd one and with the twist the even minus the odd
+(`twTrace_zero_eq`, `twTrace_one_eq`, from `twTrace_eq_sum_flux`), and `colourExchange_identity` is algebra. On the
+torus, cut along `j`: the sheet's colour sits in the potential of every slice (`SheetKernel.xsheetTwist_spatialFace`,
+`xsheetTwist_timely`), and the colour `c` on the step from `−1` to `0` as a twist of the later slice
+(`TorusTwist.xtwCost_timely`); a central twist leaves the twisted potential unchanged (`gtwPotential_sheet`). So
+`xtwEnergy_colour` and `xtwBare_colour` hold, and `xtwistZ_colour_eq` is `FluxSectors.integral_circle_twisted` with one
+twisted step. `colourExchangeAt_iff` writes the four partition functions of `ColourExchangeAt` as twisted traces of
+`gtwHeat` and `gheat` under the centre twists of `c` (`xtwistZ_colour_eq`, `TorusTwist.xtwistZ_eq_twTrace`,
+`SheetKernel.xtwistZ_eq_sheet`, `TorusLattice.boxZ_eq_gZ`) and applies `colourExchange_iff`.
+
+**Route.** No door's proof uses it and no theorem of another module uses it; `dag/ROUTES.md` lists `TwistFano` as
+building on it, also on no route. Its equivalences have the predicates `SheetColour.ColourExchangeAt` and
+`SheetColour.SheetColourExchange` on their left side (`colourExchangeAt_iff`, `sheetColourExchange_iff`); neither is
+joined to a closed statement.
+
+**Status.** Route status: not on a route. What it does not do: it proves no side of the equivalence for the Wilson
+kernels; the exchange of the sheet's colour is the stated open input, in the sector form for the sheet kernels, tested
+and not derived (in `scratch_vortex_letter/` the lines through the sheet's colour hold in every exact case tried, and
+positivity with the symmetries does not force any line). It is not joined to the item (x) of `SheetArea.lean`, which
+compares sheet lengths `L` and `2L` where the exchange compares sectors at one length.
+
+## The coarse plaquette, the Fano plane and the spheres (2026-11-18)
+
+These eleven modules take the coarse plaquette of the half-step by `1 + i + j` (twelve links, seven plaquettes in a
+smallest closed set: `SpatialClosedSet`, `CoarseLoopPairs`) from three sides and join them by one computation.
+`PlaquetteAngle.lean` reads the submission's plaquette letter as the angle of a curve, gives the coarse plaquette two
+areas of one bivector (Euclidean `qⁿ`, lattice seven for `1 + i + j`), and states the area law for coarse loops with
+two doors to the terminal; `CoarseSpans.lean`, on it, proves on their torus that the coarse loop vanishes at strong
+coupling to the order of its lattice area. `CoarseFano.lean` finds the Fano plane, its `[7, 4, 3]` code and seven
+octonion units on the seven plaquettes of one surface, and `ClosedSeven.lean` finds every closed set of seven on the
+loop (nineteen) and shows each is such a Fano surface and, with the loop, a sphere; `SevenTerm.lean` makes the term
+of order seven through the potential `D` a sum over those nineteen. The sphere chain `LinkFusion` → `SphereFusion` →
+`SphereRun` → `SphereCerts`, with `SphereValue` and `SphereOrient`, integrates one sphere: one Haar link at a time by
+fusion or splitting, a kernel-checked run per sphere, and the orientations the centre kills; `SevenNonzero.lean`,
+which imports `SevenTerm`, `SphereValue` and `SphereOrient`, puts the pieces together into the coefficient. Only
+`PlaquetteAngle` is on a route, and nothing here is a step on `WordLossContraction`.
+
+### `PlaquetteAngle.lean`: The plaquette's angle: the letter, the curve, the corner, and the coupling of the class walk
+
+**Kind.** Theorem (main ones: `block_gap`, `curve_ratio_sq_le_kappa`, `euclidArea_sq`, `normSq_pow_le_latticeArea`,
+`coarseSmall_of_area`, `areaClassInput_of_coarse`, and the doors `jointExistenceWithGap_of_area`,
+`jointExistenceWithGap_of_coarseArea`); Computation (`latticeArea_table`, `coarseWalk_closed_α₃`,
+`length_coarseWalk_α₃`); Identification (`block_sub_curve`, `coarseWord_α₃`, `coarseWalk_two`,
+`familyWilsonArea_iff_letter`, proved); Conjecture (`AreaClassInput`, `FamilyCoarseAreaAll`, `CoarseClassInput`,
+`FamilyCoarseArea`, open); Reading (the plaquette weight as a function of the angle of its holonomy, and the
+triangle's corner as that rotation: Tom's; `ladder_of_corner` takes the corner as a hypothesis).
+
+Tom, on the triangle Lean and the class model of `ClassClock.lean`: "connect this and solve"; on the two areas of a
+coarse plaquette, "could be the same thing check"; on the area law for the coarse loop, "Yes, state it"; and "connect
+it to the class route and the door". The reading that the plaquette weight is a function of the angle of the
+plaquette's holonomy, and that the triangle's corner is that rotation, is Tom's; the file proves statements about one
+number, `LatticeLetter.letter G β`, and states two open inputs.
+
+**What it proves.**
+
+- *The letter as the curve's angle.* `letterAngle G β = arccos (letter G β)`; `cos_letterAngle`: its cosine is the
+  letter; `flipFraction_eq_sin_sq`: the flip fraction is `sin²(θ/2)`. `curve_le`, `abs_curve_le`: the curve trace
+  `2√q · letter` lies in `[−2√q, 2√q]` for every `β ≥ 0` and every `q`. **`block_sub_curve`**:
+  `(q + 1) − 2√q · letter = LadderGap.rotEnergy q (letterAngle G β)`; **`block_gap`**: at least `(√q − 1)²` at every
+  coupling; **`block_sub_curve_eq_cusp_add`**: it is `(√q − 1)² + 4√q · flipFraction`. **`curve_ratio_sq_le`**,
+  `curve_ratio_sq_le_kappa`: `(2√q · letter/(q + 1))² ≤ 4q/(q + 1)² = F.kappa`, and `kappa_eq_ratio_sq` writes
+  `F.kappa` as that square. `ladder_of_corner`: if the angle is `π/n`, then `4 · letter² = LadderGap.ladderS n`.
+- *The area letter.* `areaLetter ℓ A = (ℓ⁴)^A`; `areaLetter_one`, `areaLetter_mul`, `areaLetter_nonneg`,
+  `areaLetter_anti`; **`areaLetter_tendsto_zero`**: for `|ℓ| < 1`, `q ≥ 2`, `areaLetter ℓ (q^k) → 0`.
+- *The two areas.* **`euclidArea_sq`**: the squares of the six projected areas of the coarse plaquette after `n`
+  half-steps by `a` add to `N(a)^{2n}`, for every quaternion and plane. `latticeArea` adds their absolute values;
+  **`normSq_pow_le_latticeArea`**: it is at least `N(a)ⁿ`. `latticeArea_α₃`: seven for `1 + i + j`;
+  `latticeArea_table`: `2, 4, 4, 4, 4, 2` for `1 + i`, `5, 9, 9, 9, 9, 5` for `2 + i`, eight for `1 + i + j + k`.
+  **`latticeArea_le_closed`**, `surface_card_eq_latticeArea`: for `1 + i + j` every closed set on the coarse loop has
+  at least `latticeArea` plaquettes and the surface of `CoarseLoopPairs` has exactly that many.
+  **`coarse_areaLetter_le`**, `coarse_areaLetter_tendsto_zero`.
+- *The area law on their lattice.* `tensionLetter σ a = e^{−σa²/4}`; **`exp_area_eq_areaLetter`**;
+  **`familyWilsonArea_iff_letter`**: `WilsonAreaLaw.FamilyWilsonArea` says every rectangle is at most `K` times its
+  area letter. `tensionLetter_mem`, **`tensionLetter_tendsto`** (to `1` as `a → 0`), `block_gap_of_le_one`,
+  **`tension_block_gap`**.
+- *The coarse loop as a walk.* `coarseWord`, `coarseWalk`, `walkWilson`, `wilsonRect_eq_walkWilson`;
+  **`coarseWord_α₃`** (it is `CoarseLoopPairs.steps`), `length_coarseWalk_α₃` (twelve), `coarseWalk_closed_α₃`,
+  **`coarseWalk_two`** (the scalar half-step by `2` gives `TomboulisYaffe.rectWalk` of the `2 × 2` square).
+  **`FamilyCoarseArea`** (open): along the family every coarse Wilson loop shorter than the side is at most
+  `K e^{−σa²·latticeArea}`; `FamilyCoarseEuclidArea`, **`familyCoarseEuclidArea_of_lattice`**.
+- *The class rate and the doors.* `linkTerm G β = 1 − e^{−2β}/linkZ β`; `linkZ_zero`, `linkTerm_zero`,
+  **`rate_eq_kappa_iff`**, `rate_zero`, **`decayRate_eq_of_link`** (the decay rate is `−½ log max(F.kappa, ½)`).
+  **`AreaClassInput`** (open), `classBlockInput_of_area`, **`jointExistenceWithGap_of_area`**, `area_rate`.
+  `areaLetter_tension`, `CoarseSmall`, **`coarseSmall_of_area`**, `FamilyCoarseAreaAll` (open),
+  **`CoarseClassInput`** (open), **`areaClassInput_of_coarse`**, **`jointExistenceWithGap_of_coarseArea`**.
+
+**The proof, in words.**
+
+1. *Angle and block.* `letter_mem` puts the letter in `[−1, 1]` for `β ≥ 0`, so `Real.cos_arccos` gives
+   `cos_letterAngle`, and `LetterFlip.flip_fraction_real_angle` turns `(1 − cos θ)/2` into `sin²(θ/2)`.
+   `block_sub_curve` is the definition of `rotEnergy` after that rewrite, and `block_gap` is
+   `LadderGap.gap_le_rotEnergy` (`cos θ ≤ 1`). `block_sub_curve_eq_cusp_add` is algebra with
+   `flipFraction = (1 − letter)/2` and `(√q)² = q`. `curve_ratio_sq_le` uses `letter² ≤ 1` and `(2√q)² = 4q`, then
+   divides by `(q + 1)²`. `ladder_of_corner` takes the corner as a hypothesis, `letterAngle G β = π/n`.
+2. *Area letter.* `|ℓ⁴| < 1`, so its powers tend to `0`; composed with `q^k → ∞` this is
+   `areaLetter_tendsto_zero`. With `0 ≤ ℓ⁴ ≤ 1` the powers decrease, `areaLetter_anti`.
+3. *Two areas.* `lagrange` (the four-dimensional Lagrange identity) and `dot_mul` (multiplication by `a` scales
+   inner products by `N(a)`) are ring identities on components. By induction on `n` with `HalfBlock.normSq_mul`,
+   the two sides `side a n μ`, `side a n ν` have norm `N(a)ⁿ` and stay orthogonal (`normSq_side`, `dot_side`), so
+   Lagrange gives `euclidArea_sq`. `sum_sq_le_sq_sum` (`Σ x² ≤ (Σ x)²` for `x ≥ 0`, by `nlinarith`) then gives
+   `(N(a)ⁿ)² ≤ latticeArea²`, hence `normSq_pow_le_latticeArea`. `latticeArea_α₃` is `CoarseLoopPairs.area_seven`;
+   `latticeArea_table` is a kernel computation (`decide +kernel`); `latticeArea_le_closed` is
+   `SpatialClosedSet.seven_le_card`, `surface_card_eq_latticeArea` is `CoarseLoopPairs.surface_card`.
+   `coarse_areaLetter_le` is `areaLetter_anti` on the inequality of areas, and `coarse_areaLetter_tendsto_zero`
+   squeezes between `0` and `areaLetter ℓ (qⁿ)`.
+4. *Area law.* `exp_area_eq_areaLetter` and `areaLetter_tension` are exponent arithmetic;
+   `familyWilsonArea_iff_letter` unfolds `FamilyWilsonArea` and rewrites with it. `tensionLetter_tendsto` is
+   continuity at `0`; `tension_block_gap` is `block_gap_of_le_one`, since `e^{−σa²/4} ≤ 1`. The walk facts
+   (`coarseWord_α₃`, `coarseWalk_two`, closure, length) are checked by `rfl` or by the kernel.
+   `familyCoarseEuclidArea_of_lattice` multiplies `coarse_areaLetter_le` by `K` (`abs_tensionLetter_le`).
+5. *Rate.* `ClassClock.rate` is a `max`, so `rate_eq_kappa_iff` is `max_eq_left_iff`; `decayRate_eq_of_link`
+   rewrites with it. At `β = 0` the link weight is one and the link term is `0`.
+6. *Doors.* `classBlockInput_of_area` forgets the condition on the coupling and returns a
+   `ClassClock.ClassBlockModel`, and `jointExistenceWithGap_of_area` is `jointExistenceWithGap_of_classBlock` on it
+   (that door goes through uniform clustering, `constructedUniformClustering_of_classBlock`). `coarseSmall_of_area`
+   takes `A₀ = log(K/ε)/σ`: beyond it `K e^{−σa²L} ≤ K e^{−log(K/ε)} = ε`. `areaClassInput_of_coarse` takes
+   `ε = F.kappa > 0`: `FamilyCoarseAreaAll` makes the coarse loops `CoarseSmall` at that `ε`, and
+   `CoarseClassInput` then returns a model with link term squared at most `F.kappa`, which is `AreaClassInput`.
+
+**Route.** `dag/ROUTES.md` lists two doors here: `jointExistenceWithGap_of_area`, which assumes `AreaClassInput`, and
+`jointExistenceWithGap_of_coarseArea`, which assumes `CoarseClassInput` and `FamilyCoarseAreaAll`; the kernel reports
+`Classical.choice`, `Quot.sound`, `propext` for both. The chain of closed statements is `FamilyCoarseAreaAll` and
+`CoarseClassInput` ⟹ `AreaClassInput` (`areaClassInput_of_coarse`, through the predicate arrow
+`PlaquetteAngle.FamilyCoarseArea` ⟹ `PlaquetteAngle.CoarseSmall`, `coarseSmall_of_area`) ⟹ `ClassBlockInput`
+(`classBlockInput_of_area`) ⟹ `ConstructedUniformClustering` (`constructedUniformClustering_of_classBlock`) ⟹
+`JointExistenceWithGap` (`jointExistenceWithGap_of_uniformClustering`); `jointExistenceWithGap_of_area` is
+`classBlockInput_of_area` followed by `jointExistenceWithGap_of_classBlock`, and `jointExistenceWithGap_of_coarseArea`
+is `areaClassInput_of_coarse` followed by `jointExistenceWithGap_of_area` (`dag/graph.jsonl`, `deps`). Every statement
+on the chain has status hypothesis (`FamilyCoarseAreaAll`, `CoarseClassInput`, `AreaClassInput`, `ClassBlockInput`,
+`ConstructedUniformClustering`), and `JointExistenceWithGap` has status from the sorry. The doors use six theorems of
+this file (`areaLetter_tension`, `coarseSmall_of_area`, `areaClassInput_of_coarse`, `classBlockInput_of_area` and the
+two doors); the angle, the block gap, the two areas and the walk facts are used by no door, and the arrow
+`FamilyCoarseArea` ⟹ `FamilyCoarseEuclidArea` (`familyCoarseEuclidArea_of_lattice`) is off the chain.
+
+**Status.** Route status: door(s): `jointExistenceWithGap_of_area`, `jointExistenceWithGap_of_coarseArea`.
+`jointExistenceWithGap_of_area` proves the terminal from `AreaClassInput`, and
+`jointExistenceWithGap_of_coarseArea` from `FamilyCoarseAreaAll` and `CoarseClassInput`; all three are open, so the
+terminal is not proved here. What is not here: the area statement on their lattice (that the half-step carries the
+letter `ℓ⁴` to `(ℓ⁴)^7` on the coarse plaquette; no coarse law is defined, and `areaLetter` is a number, not a Wilson
+loop); `FamilyCoarseArea` is not derived from `FamilyWilsonArea` or `VortexDecay.VortexArea`, which are about
+rectangles in one plane, while the coarse loop of `1 + i + j` projects on all six; `CoarseClassInput` still contains
+the model (the bounds `proj`, `cond` of the descent by the class walk are as open as in `ClassBlockInput`), and
+reading the model's coupling where the coarse loops are small is the renormalisation step, not proved;
+`AreaClassInput` is stronger than `ClassBlockInput`, not the converse; the smallest closed set equals the lattice area
+here for `1 + i + j` only (false for `1 + i + j + k`, by `HalfStepPairs`' script); the ratio of eigenvalues with the
+potential is unchanged; `block_gap` and `curve_ratio_sq_le` say nothing about the spectrum of the transfer step. The
+docstring also lists the seventh order of the coarse plaquette's mean as not proved nonzero; that is done since in
+`SevenNonzero.lean`, in the Haar kinetic law (`coarse_loop_seven_su`, `coarse_loop_seven_su2`).
+
+### `CoarseSpans.lean`: The coarse plaquette's loop needs seven plaquettes: `Spans` on their torus
+
+**Kind.** Theorem (main ones: `plaqCoboundary_stripP`, `linkPairing_coarseSteps`, `spans_coarse`,
+`norm_integral_wilsonLoop_coarse_le`); Computation (`cert_pair`, `cert_disj`, `loopN_bound`, `length_loopN`, on the
+certificate table `cert`).
+
+Tom: "Yes, strong coupling"; "is spans already done?"; "Prove Spans". `WilsonSelection.lean` reduces the order of
+vanishing of a Wilson loop at strong coupling, on the submission's lattice, to `Spans ω γ A`: every family of fewer
+than `A` plaquettes is missed by the coboundary of some integer function `k` on the links with `ω ^ ⟨k, γ⟩ ≠ 1`.
+`RectangleSpans.lean` proves it for the planar rectangle; this file proves it for the coarse loop of `1 + i + j`.
+
+**What it proves.** `loopN k`, `coarseSteps l k`: the coarse loop of `PlaquetteAngle.coarseWalk` laid out from the
+base `(2, 2, 2, 2)`, every coordinate at most six (`loopN_bound`), twelve steps (`length_loopN`), as steps of their
+lattice. **`plaqCoboundary_stripP`**: the coboundary of a strip vanishes off its two ends. **`linkPairing_coarseSteps`**:
+on a torus of side at least eight the pairing of a strip with the loop is the computation `pairN`.
+**`spans_coarse`**: `Spans ω (coarseSteps l k) 7` for `ω ≠ 1`, `8 ≤ l`, in each of the six planes;
+`spans_coarse_latticeArea`: the order is `PlaquetteAngle.latticeArea`. **`norm_integral_wilsonLoop_coarse_le`**: for a
+gauge group with a scalar `z = ω · 1`, `ω ≠ 1`, and every real `β`, `‖∫ W_coarse e^{−βE}‖ ≤ (2|β|P)^7 e^{2|β|P}`, `P`
+the number of plaquettes.
+
+**The proof, in words.** A strip `stripP l μ ν a h d` is one on the links along `μ` at `x_μ = a` with
+`h < x_ν ≤ d`. Its coboundary on a plaquette is a case analysis on the plaquette's plane, with `ZMod` arithmetic; the
+condition `d + 1 < l` rules out the wrap round the torus, and only plaquettes in the plane `(μ, ν)` at `x_μ = a`,
+`x_ν ∈ {h, d}` (`InSupp`) can see it. The pairing of a step of the loop with a strip reduces, on coordinates below
+the side, to `stripN` (`stepPairing_toStep`, `linkPairing_map_toStep`). The certificate `cert` lists seven strips for
+each plane (found by `scratch_plaquette_angle/strips.py`); the kernel checks that each pairs to `±1` with its loop
+(`cert_pair`) and that their supports are pairwise disjoint (`cert_disj`, `inSupp_disjoint`). In `spans_coarse`, given
+`n < 7` plaquettes, suppose every strip is met by one of them; choosing one for each strip gives a map from seven
+strips to `n` plaquettes, injective because the supports are disjoint, which cannot exist. So some strip is missed by
+every plaquette of the family, its pairing is `±1`, and `ω^{±1} ≠ 1`. The bound is
+`WilsonSelection.norm_integral_wilsonLoop_mul_exp_le` with this `Spans`: the energy's powers below seven pair to zero
+with the loop (the selection rule under the twist by the scalar), and the rest of the exponential series is bounded.
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 15
+theorems, 2 end results). In `dag/graph.jsonl` it proves the predicate `Spans` (`spans_coarse`,
+`spans_coarse_latticeArea`), takes `IsScalar` as a hypothesis (`norm_integral_wilsonLoop_coarse_le`), and uses its own
+`InSupp` and `DisjN` (`plaqCoboundary_stripP`, `cert_disj`, `inSupp_disjoint`). The nearest statement on a route that
+the docstring names is `PlaquetteAngle.FamilyCoarseArea`, the predicate inside the open input `FamilyCoarseAreaAll` of
+the door `jointExistenceWithGap_of_coarseArea`; this module is not that statement (strong coupling, a constant that
+grows with the volume).
+
+**Status.** Route status: not on a route. What is not here: a constant uniform in the volume (the constant contains
+`P`; the cluster expansion of the loop is not done), so this is not `PlaquetteAngle.FamilyCoarseArea` at strong
+coupling and does not reach the family's coupling (`β > 6.5·10⁵`); the division by the partition function; other
+half-steps, more steps, other base points; that the Wilson loops of `coarseSteps` and of `coarseWalk` (read by
+`YM.Lattice.travel`) agree.
+
+### `CoarseFano.lean`: The coarse plaquette is the Fano plane
+
+**Kind.** Computation (main ones: `surface_fano`, `doubled_plane`, `surface_lines_mul`, `line_quaternion`,
+`line_assoc`, `not_assoc_off_line`, `unitOf_e8`, `line_iso`, `q8_design`, `q8_spin_two`); Identification
+(`surface_eq_thesisFano`, `surface_code`, `surface_code_eq_hamming_puncture`, `dbl_area`, `points_eq_latticeArea`,
+proved); Theorem (`points_eq_spans`, from `CoarseSpans`). That two plaquettes are the Fano plane began as Tom's
+reading (2026-11-16, "two plaquettes is the Fano plane"); here it is a theorem (`surface_eq_thesisFano`).
+
+Tom: "yes the plaqueet is the fano structure I keep telling you that!"; "yes and we have e8 and s3 and the s7"; "now
+connect it to the transfer kernel". That the coarse plaquette is the Fano structure is Tom's reading. What is
+proved: the six coordinate planes of `ℤ⁴` are the six edges of the complete graph on the four axes, and with one
+more point the four triangles and the three perfect matchings are the seven lines of a Fano plane; the seven
+plaquettes of the surface of `CoarseLoopPairs`, with lines defined from their planes, carry exactly that.
+
+**What it proves.** `surface_length` (seven plaquettes); `dbl`, `dbl_area` (the plane of projected area two of
+`ProjectedAreas.seven_is_six_and_one`); **`doubled_plane`**: that plane carries two plaquettes, every other plane
+one. `triLines`, `matchLines`, `surfaceLines`; **`surface_fano`**: seven lines of three, two plaquettes on exactly one
+line. `label`, `label_nodup`, **`surface_eq_thesisFano`**: the labelling carries the lines to `E8Names.thesisFano`.
+**`surface_code`**: the code of the lines is `E8Names.thesisCode`, the `[7, 4, 3]` code;
+**`surface_code_eq_hamming_puncture`**: it is the appendix's `[8, 4, 4]` code of `E₈` with the axis `0` deleted.
+`points_eq_latticeArea`, `points_eq_spans`; `line_card_eq_normSq` (three points per line, the norm of `1 + i + j`).
+The octonions: `tau`, **`tau_lines`**, `unitOf`, `unitOf_normSq` (on `S⁷`), **`unitOf_extra`** (the extra plaquette
+is the doubling unit `ℓ`), **`surface_lines_mul`** (two plaquettes of a line multiply, up to sign, to the third),
+**`line_quaternion`**, **`line_assoc`**, **`not_assoc_off_line`**, `e8Roots_spec`, `e8Roots_norm`,
+**`unitOf_e8`** (twice each unit is one of the 240 roots of `E₈`). The lines as one-link steps of the transfer
+kernel: **`line_iso`** (each line is `Q₈`),
+`q8_eq_stdQ8`, `q8_units`, **`q8_design`** (the average over `Q₈` kills spins `1/2`, `1`, `3/2`),
+**`q8_spin_two`** (at spin `2` it is `2⁴ · 8` times a projection of rank two).
+
+**The proof, in words.** Almost every statement is a finite check run by the kernel (`decide +kernel`) on the lists
+of `CoarseLoopPairs.surface`, the planes, the labels and the integer octonions of `E8Block`. The units are assigned
+through the labelling: `unitOf k i = NormTwo.unitO (tau (label k i))`, so `unitOf_extra` and the product theorems
+check that this chosen labelling makes the lines the octonion products. `surface_code_eq_hamming_puncture` composes
+`surface_code` with `E8Names.hamming_puncture`. `points_eq_latticeArea` rewrites with `PlaquetteAngle.latticeArea_α₃`,
+and `points_eq_spans` is `CoarseSpans.spans_coarse_latticeArea`. `q8_design` and `q8_spin_two` compute the spin
+`n/2` matrices of `Q₈` as Hurwitz quaternions (`HalfStepOperators.symMat`) and add them.
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 27
+theorems, 23 end results). In `dag/graph.jsonl` its only statement-headed conclusion is the predicate `Spans`
+(`points_eq_spans`, from `CoarseSpans.spans_coarse_latticeArea`), and its only statement-headed hypothesis is its own
+`IsExtra` (`unitOf_extra`). Its docstring names no statement on a route; the transfer kernel it compares the lines with
+(`heat = D · kin · D`) is the submission's, and the docstring says nothing here is on `WordLossContraction`.
+
+**Status.** Route status: not on a route. What is not here: that the lines are seen by the geometry of the surface
+(they are defined from the planes; the plaquettes of a line meet at a common site on two to five of the seven lines,
+by `scratch_plaquette_angle/fano_check.py`; which plaquette of the doubled plane is the extra point is a choice); the
+rest of the transfer kernel (the lines' weight is not the Wilson weight, and `Q₈` is not central, so the step acts by
+projections, not one letter per spin); `ℓ` as the kernel's step from one leaf to the next; Golay and Leech. The
+docstring also lists the order-seven coefficient through `D` over every closed set of seven; that enumeration and
+that coefficient are in `ClosedSeven.lean`, `SevenTerm.lean` and `SevenNonzero.lean`. The equality of three points
+per line with the Euclidean area three is recorded; no map takes one to the other.
+
+### `ClosedSeven.lean`: Every closed set of seven on the coarse loop is a Fano surface
+
+**Kind.** Theorem (main ones: `allClosed_complete`, `closed_seven_eq`, `closed_seven_fano`); Computation
+(`searched7_0` … `searched7_5`, `closedSeven_length`, `closedSeven_sphere`); Identification (`closedSeven_fano`, each
+closed set of seven carries `E8Names.thesisFano`, proved by the kernel).
+
+Tom, on joining the Fano plane to the transfer kernel through `D`: "Yes, the D term". Through the plaquette couplings
+in the Haar kinetic law, a word moves only through the closed sets on it (`SpatialClosedSet.integral_prod_mul_sub`),
+so the term of order seven of the coarse plaquette is a sum over the closed sets of exactly seven. This file finds
+them all.
+
+**What it proves.** `allClosed A cap n P`: the search of `SpatialClosedSet.noClosed`, collecting instead of refusing.
+**`allClosed_complete`**: every set closed on `A` that contains `P` and has at most `P.length + n` plaquettes
+contains one of its lists. `closedSeven k`, `Searched7`, `searched7`: each list found is closed, has seven different
+plaquettes, one in each coordinate plane and two in the plane `CoarseFano.dbl k`. `closedSeven_length`: two, two,
+three, five, two and five in the six planes. **`closed_seven_eq`**: every set of seven plaquettes closed on the coarse
+loop is one of them; `closedOn_closedSeven`: each is closed. **`closedSeven_fano`**, `closed_seven_fano`: each carries
+`E8Names.thesisFano` by the labelling of `CoarseFano`. **`closedSeven_sphere`**: each, with the loop, is a sphere:
+every link lies on exactly two of the eight loops, and `V − E + F = 2`.
+
+**The proof, in words.** `allClosed_complete` is by induction on the depth. At depth zero, if `P` has a deficient link
+(a free link of one of its plaquettes, or a link of the loop not yet covered), a closed `C ⊇ P` contains a plaquette
+on that link not in `P` (`SpatialClosedSet.exists_new_face`), so `C` is too large. At depth `n + 1`, the pruning
+cannot cut `C` off: by `uncov_length_le` the uncovered links of the loop are at most `cap` times the plaquettes of
+`C` still to add (`capOK` checks the cap of links per plaquette). If `P` has no deficient link it is returned;
+otherwise `exists_new_face` gives a plaquette of `C` around that link, outside `P`, and the induction runs on it. For
+`closed_seven_eq`, the search from the empty list to depth seven returns some `Q ⊆ C`; `Q` has seven different
+plaquettes (`Searched7`), so its finset is `C` by cardinality. `Searched7`, `closedSeven_length`, `closedSeven_fano` and
+`closedSeven_sphere` are kernel computations (`decide +kernel`), one lemma per plane for `Searched7`.
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 14
+theorems, 4 end results). In `dag/graph.jsonl` it proves the predicate `SpatialClosedSet.ClosedOn`
+(`closedOn_closedSeven`) and its own `Searched7` (`searched7`, `searched7_0` … `searched7_5`), and takes `ClosedOn` as a
+hypothesis (`closed_seven_eq`, `closed_seven_fano`). Its docstring names no statement on a route.
+
+**Status.** Route status: not on a route. What is not here: the coefficient of order seven and that it is not zero
+(since in `SevenTerm.lean` and `SevenNonzero.lean`); the Haar kinetic law (zero temporal coupling) only, as in
+`SpatialClosedSet`; one half-step, `1 + i + j`.
+
+### `SevenTerm.lean`: The term of order seven through `D`: the sum over the Fano surfaces
+
+**Kind.** Theorem (main ones: `abs_tilt_sub_term_le`, `termA_eq_closed`, `coarse_seven_term`, `coarse_term_fano`).
+
+Tom: "Yes, the coefficient". `SpatialClosedSet.abs_tilt_haar_sub_le` bounds how far the tilted Haar mean of a word
+moves when every closed set on it has at least `k` plaquettes. This file gives the term of order `k` itself.
+
+**What it proves.** `termA G v π φ γ k`: the sum over the sets `S` of `k` plaquettes of
+`∫ (∏_{p ∈ S} v_p(hol π_p)) (φ(hol γ) − ∫ φ)`. **`abs_tilt_sub_term_le`**: if every closed set has at least `k`
+plaquettes, then for `|s| ≤ 1`, `|s| M ≤ 2`, with `n` plaquettes,
+`|⟨φ(hol γ)⟩_s − ∫ φ − (−s/2)^k · termA| ≤ 2 Mφ ((1 + a + b)ⁿ + (1 + M)ⁿ (nM/2) e^{nM/2}) e^{nM/2} |s|^{k+1}`, with
+`a = (M/2) e^{M/2}`, `b = M²/4`. **`termA_eq_closed`**: only the closed sets of `k` plaquettes contribute.
+**`coarse_seven_term`**: for the coarse loop of `1 + i + j` in a finite region, the term of order seven is
+`(−s/2)⁷ termA` up to `K |s|⁸`. **`coarse_term_fano`**: every set of seven plaquettes whose integral is not zero is one
+of the nineteen of `ClosedSeven.closedSeven`, each a Fano surface.
+
+**The proof, in words.** For `abs_tilt_sub_term_le`: the weight is `e^{−sV/2} = ∏_p (1 + f_p) = Σ_S ∏_{p ∈ S} f_p`
+with `f_p = e^{−s v_p/2} − 1`. Write `y_p = −s v_p/2`; then `|f_p| ≤ |s| a` and, by `|e^x − 1 − x| ≤ x²`
+(`abs_exp_sub_one_sub_le'`, Mathlib's `Real.abs_exp_sub_one_sub_id_le`), `|f_p − y_p| ≤ s² b`. A set of fewer than
+`k` plaquettes has no closed subset and integrates to zero against the centred word (`integral_prod_mul_sub`). For a
+set of exactly `k`, `∏ y_p = (−s/2)^k ∏ v_p`, and `abs_prod_sub_prod_le` (expanding `∏ (y_p + r_p)` over the subsets
+of the `r_p`) bounds the rest by `|s|^{k+1} (a + b)^k`. A set of more than `k` is at most `|s|^{k+1} (a + b)^{|S|}`.
+Summed over the subsets this bounds the numerator less `(−s/2)^k termA` by `2 Mφ |s|^{k+1} (1 + a + b)ⁿ`; `termA` is
+at most `2 Mφ (1 + M)ⁿ`; the denominator `D` is at least `e^{−nM/2}` and within `|s| (nM/2) e^{nM/2}` of one. The
+identity `tilt − ∫φ − (−s/2)^k A = ((N − (−s/2)^k A) + (−s/2)^k A (1 − D))/D` puts them together. `termA_eq_closed`
+and `coarse_term_fano` use `integral_prod_mul_sub` on a non-closed set of `k` (a closed subset would have to be the
+whole set); `coarse_term_fano` then carries the set to `ℤ⁴` (`closedOn_region`) and applies
+`ClosedSeven.closed_seven_eq`. `coarse_seven_term` is the general bound with `seven_le_card_region`.
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 7
+theorems, 1 end result). In `dag/graph.jsonl` it takes the predicate `SpatialClosedSet.ClosedOn` as a hypothesis
+(`abs_tilt_sub_term_le`, `termA_eq_closed`) and concludes no statement-headed predicate. Its docstring names no
+statement on a route; the module it feeds, `SevenNonzero`, is also on no route.
+
+**Status.** Route status: not on a route. What is not here: that the coefficient is not zero (in
+`SevenNonzero.lean`); the constant `K` grows with the number of plaquettes; the Haar kinetic law only (zero temporal
+coupling); one half-step.
+
+### `LinkFusion.lean`: One link integrated out of two traces: the second moment, fusion and splitting
+
+**Kind.** Theorem (main ones: `conjAvg_comm`, `second_moment`, `integral_entry_mul_entry`, `integral_trace_conj`,
+`integral_trace_mul_trace`); Imported (`LatticeLetter.ScalarCommutant`, Schur's lemma, a hypothesis here; proved for
+`SU(N)` elsewhere, `SpecialUnitary.scalarCommutant_suGauge`).
+
+Tom, on the coefficient of order seven being carried by nineteen Fano spheres: "Yes, nonzero"; "Yes, build it".
+Every link of such a sphere lies on exactly two of its eight loops, so its Haar integral needs the second moment of
+the defining representation. The folder had the first moments only (`LatticeLetter.linkMatrix_eq`). This file proves
+the second moment from the hypothesis `LatticeLetter.ScalarCommutant` (only the scalars commute with the defining
+representation: Schur's lemma, taken as a hypothesis here).
+
+**What it proves.** `avg F` (the Haar average entry by entry), `mul_avg`, `avg_mul`, `avg_mul_left`, `trace_avg`.
+`conjAvg X = ∫ ρ(g) X ρ(g)⁻¹ dg`; **`conjAvg_comm`**: it commutes with the representation. **`second_moment`**:
+`conjAvg X = (tr X / d) · 1`. **`integral_entry_mul_entry`**: `∫ ρ(g)_{ab} ρ(g⁻¹)_{ce} dg = [b = c ∧ a = e] / d`.
+**`integral_trace_conj`** (splitting): `∫ tr(A ρ(g) B ρ(g)⁻¹) dg = tr A · tr B / d`. **`integral_trace_mul_trace`**
+(fusion): `∫ tr(A ρ(g)) tr(ρ(g)⁻¹ B) dg = tr(A B) / d`.
+
+**The proof, in words.** `conjAvg_comm`: multiplying the average by `ρ(h)` on the left and on the right moves inside
+the integral (`mul_avg`, `avg_mul`), and left invariance of the Haar measure (`avg_mul_left`) replaces `g` by `h g`,
+which turns one into the other. `second_moment`: by `ScalarCommutant` the average is `c · 1`; its trace is `tr X`,
+because each `ρ(g) X ρ(g)⁻¹` has trace `tr X` (`ρ(g)* ρ(g) = 1`), so `c d = tr X`. `integral_entry_mul_entry` is the
+second moment of the matrix unit at `(b, c)` read at the entry `(a, e)`. Splitting pulls `A` out of the average and
+applies `second_moment` to `B`. Fusion expands both traces into entries, integrates each product of two entries by
+`integral_entry_mul_entry`, and collapses the delta functions to `tr(A B) / d`.
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 15
+theorems, 2 end results). In `dag/graph.jsonl` its four main theorems (`second_moment`, `integral_entry_mul_entry`,
+`integral_trace_conj`, `integral_trace_mul_trace`) take the predicate `LatticeLetter.ScalarCommutant` as a hypothesis
+and conclude no statement-headed predicate. Downstream, `dag/ROUTES.md` records `LatticeLetter.ScalarCommutant` ⟹
+`SevenNonzero.SphereValueIs` (`SevenNonzero.sphereValueIs_center`, `SevenNonzero.sphereValueIs_self`), also on no
+route; the docstring names no statement on a route.
+
+**Status.** Route status: not on a route. What is not here: the integral of a link appearing twice with the same
+orientation (`∫ ρ(g) ⊗ ρ(g)`), which the hypothesis does not fix (for `SU(N)`, `N ≥ 3`, the centre makes it zero:
+`SphereValue.lean`); the product law over many links and the reduction of a sphere (`SphereFusion.lean`,
+`SphereRun.lean`).
+
+### `SphereFusion.lean`: One link integrated out of a product of traces, under the product law
+
+**Kind.** Theorem (main ones: `integral_update`, `integral_fuse`, `integral_split`); Imported
+(`LatticeLetter.ScalarCommutant`, a hypothesis here).
+
+Tom: "Yes, build it" (step two of the nonzero coefficient of order seven). This file does the fusion and splitting
+of `LinkFusion` inside the product law over all the links, for a product of traces of holonomies of words
+(`WordHolonomy.hol`).
+
+**What it proves.** **`integral_update`**: `∫ F = ∫ (∫ F(X with the link v set to g) dg) dX` for continuous complex
+`F`. `trW w X = tr ρ(hol w X)`, `trW_rotate` (rotating a word keeps its trace), `prodTr`, `prodTr_update_of_ne`.
+**`integral_fuse`**: a link once forward in `A ++ (e, +) :: B` and once backward in `C ++ (e, −) :: D`, and nowhere
+else, joins the two words into `B ++ A ++ D ++ C`, with a factor `1/d`. **`integral_split`**: a link once each way in
+`A ++ (e, +) :: B ++ (e, −) :: C`, and nowhere else, splits it into `C ++ A` and `B`, with a factor `1/d`.
+
+**The proof, in words.** `integral_update`: resampling one link preserves the product measure
+(`SliceTensor.measurePreserving_update`), so the integral is one over the product of the law and one Haar factor;
+the integrand is continuous on a compact space, so Fubini (`integral_prod`) applies. In `integral_fuse` the link `e`
+is integrated first. The other words do not contain it, so their traces are constant in it (`prodTr_update_of_ne`).
+By cycling, `tr(A g B) = tr(B A g)` and `tr(C g⁻¹ D) = tr(g* D C)`, so `LinkFusion.integral_trace_mul_trace` gives
+`tr(B A D C)/d`, which is `trW (B ++ A ++ D ++ C) / d`. In `integral_split`, `tr(A g B g⁻¹ C) = tr((C A)(g B g*))`,
+and `LinkFusion.integral_trace_conj` gives `tr(C A) tr(B)/d`. Both rest on the hypothesis `ScalarCommutant`.
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 10
+theorems, 0 end results: every one is used by another theorem of `YMGap/`). In `dag/graph.jsonl` `integral_fuse` and
+`integral_split` take the predicate `LatticeLetter.ScalarCommutant` as a hypothesis and conclude no statement-headed
+predicate. The docstring names no statement on a route.
+
+**Status.** Route status: not on a route. What is not here: the run of these steps over all the links of a sphere and
+its value `d^{V − E}`, the nineteen Fano spheres, the expansion of the real parts into orientations (since in
+`SphereRun.lean`, `SphereCerts.lean`, `SphereOrient.lean` and `SevenNonzero.lean`).
+
+### `SphereRun.lean`: A run of fusions and splittings, and the value of a product of traces
+
+**Kind.** Theorem (main ones: `Step.sound`, `Chain.sound`, `Chain.value`); Imported (`LatticeLetter.ScalarCommutant`,
+a hypothesis here).
+
+Tom: "Yes, continue". A sphere of eight loops on twenty links is reduced by twenty steps of `SphereFusion`. This file
+makes the run a certificate: each step is given with its pieces, and the run is checked step by step against the
+system it acts on.
+
+**What it proves.** `Step`: a fusion `(R, A, B, C, D, e)`, a splitting `(R, A, B, C, e)`, or a rotation `(R, A, B)`
+that integrates no link; `Step.src`, `Step.tgt`, `Step.isRot`; `Step.Ok`: the link `e` appears in the pieces only
+where the step says. **`Step.sound`**: `∫ ∏ tr(src) = (1/d) ∫ ∏ tr(tgt)`, and a rotation changes nothing.
+`prodTr_perm` (the product of traces does not depend on the order of the words), `prodTr_empty` (`k` empty words give
+`dᵏ`). `Chain S sts T`: the steps take `S` to `T`, each acting on the current system up to order; it is decidable.
+`links`: the steps that integrate a link. **`Chain.sound`**: `∫ ∏ tr(S) = (1/d)^{links} ∫ ∏ tr(T)`;
+**`Chain.value`**: when `T` is `k` empty words, it is `(1/d)^{links} dᵏ`.
+
+**The proof, in words.** `Step.sound` is by cases on the step. A rotation is `SphereFusion.trW_rotate`. For a fusion or
+a splitting the product of traces of `src` and of `tgt` is rewritten as the product over the untouched words times
+the one or two words of the step (`prodTr_append`), and the statement is `SphereFusion.integral_fuse` or
+`integral_split`, with the side conditions supplied by `Step.Ok`. `Chain.sound` is by induction on the list of steps:
+the current system is a permutation of the step's source, so the integrand is unchanged (`prodTr_perm`); then
+`Step.sound`, then the induction, counting one factor `1/d` for each step that is not a rotation. `Chain.value` is
+`Chain.sound` with `prodTr_empty`.
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 8
+theorems, 2 end results). In `dag/graph.jsonl` `Step.sound` takes `LatticeLetter.ScalarCommutant` and the module's
+own `SphereRun.Step.Ok`, and `Chain.sound`, `Chain.value` take `ScalarCommutant` and `SphereRun.Chain`, as
+hypotheses; none concludes a statement-headed predicate. The docstring names no statement on a route.
+
+**Status.** Route status: not on a route. What is not here: the chains for the nineteen Fano spheres and their
+transfer to a finite region of links (since in `SphereCerts.lean` and `SphereValue.lean`).
+
+### `SphereCerts.lean`: The runs of the nineteen Fano spheres
+
+**Kind.** Computation (main ones: `sphere_certs`, `sphere_certs_0` … `sphere_certs_5`; the runs of `autoRun` are
+checked, not proved correct).
+
+Tom: "Yes, continue". `SphereRun` reduces a product of traces by a checked run; `ClosedSeven` has the nineteen closed
+sets of seven, each with the loop a sphere. This file computes a run for each and has the kernel check it.
+
+**What it proves.** `autoStep`, `autoRun`: a step for one link (a fusion when it lies on two words; a splitting when
+it lies twice on one, after a rotation if its first occurrence runs backwards) and the run over all the links. They
+are not proved correct; their output is checked. `revW`, `orientW`, `consistent`, `bits`, `orientOf`: the reversal of a
+word, the words oriented by signs, the test that every link appears exactly twice, once each way, and a search over
+the `2⁸` orientations. `sys k L` (the seven plaquettes of `L` and the coarse loop), `oriented k L`, `cert k L`, `CertOk`.
+**`sphere_certs`**: for every one of the nineteen, the orientation is consistent, the run is a `SphereRun.Chain`
+ending in empty words, and the number of links integrated exceeds the number of empty words by six: `20` and `14` in
+four planes, `19` and `13` in the two where the coarse loop has ten links.
+
+**The proof, in words.** `CertOk` is decidable, since `Chain` is. For each plane a lemma (`sphere_certs_0` …
+`sphere_certs_5`) evaluates the search for an orientation, runs `autoRun`, and checks the result by `decide +kernel`
+(with `maxHeartbeats 0`); `sphere_certs` collects the six by `fin_cases`. With `SphereRun.Chain.value` a run of
+`links = k + 6` steps ending in `k` empty words gives `(1/d)^{k+6} dᵏ = d^{−6} = d^{2−8}`: so each sphere's oriented
+product of eight traces integrates to `d^{2−8}`, once the words are carried to a finite type of links (the links of
+`ℤ⁴` are not finite; the carrying is `SphereValue.value_map`).
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 7
+theorems, 0 end results). In `dag/graph.jsonl` it proves its own predicate `SphereCerts.CertOk` (`sphere_certs`,
+`sphere_certs_0` … `sphere_certs_5`) with no statement-headed hypothesis. The docstring names no statement on a route.
+
+**Status.** Route status: not on a route. What is not here: the carrying of the runs to a finite region of links, the
+real parts of the action and the loop (`2⁸` orientations, the inconsistent ones zero for `SU(N)`, `N ≥ 3`), and the sum
+over the nineteen (since in `SphereValue.lean`, `SphereOrient.lean` and `SevenNonzero.lean`).
+
+### `SphereValue.lean`: The value of an oriented sphere on any finite set of links, and the orientations the centre kills
+
+**Kind.** Theorem (main ones: `chain_map`, `value_map`, `prodTr_shift`, `integral_shift`, `integral_prodTr_eq_zero`);
+Imported (`LatticeLetter.ScalarCommutant`, a hypothesis of `value_map`).
+
+Tom: "Finish the coefficient". The term of order seven (`SevenTerm`) is an integral over the links of a finite region;
+the runs of `SphereCerts` are on the links of `ℤ⁴`. This file carries a run along a map of the links, injective on the
+links it uses, and kills the orientations in which some link is used twice the same way.
+
+**What it proves.** `mapWord`, `Step.map`, `linkSet`; **`chain_map`**: a run carried along a map injective on its
+links is a run. **`value_map`**: the carried system integrates to `(1/d)^{links} dᵏ`. `net`, `netS` (the net forward
+use of a link); `mat_hol_shift`, `prodTr_shift`: multiplying one link by `z` with `ρ(z) = ω · 1`, `|ω| = 1`, multiplies
+a product of traces by `ω` to the net use; `integral_shift`: it does not change the product law.
+**`integral_prodTr_eq_zero`**: when `ω^{net} ≠ 1` for some link, the product of traces integrates to zero.
+
+**The proof, in words.** `chain_map` is by induction on the run. A permutation of the source maps to a permutation;
+`Step.Ok` survives the map because two different links of the source cannot land on one (`map_ok`, from injectivity
+on `linkSet`); and the target's links are among the source's (`linkSet_tgt_subset`), so injectivity passes to the rest
+of the run. `value_map` is `chain_map`, then `SphereRun.Chain.value`, with `links_map` (the count of integrated links
+does not change). For the centre: `mat_hol_shift`, by induction on the word, multiplies each forward use of the link
+by `ω` and each backward use by `ω⁻¹ = ω̄`; `integral_shift` integrates the link first (`SphereFusion.integral_update`)
+and uses left invariance of the Haar measure under `z`. So `∫ ∏ tr = ω^{net} ∫ ∏ tr`, that is
+`(ω^{net} − 1) ∫ ∏ tr = 0`, and the integral is zero. The theorem is stated for any scalar; the docstring's case is
+`SU(N)`, `N ≥ 3`, with `ω = e^{2πi/N}`, where a net use `±2` has `ω^{±2} ≠ 1` (the central element is produced in
+`SevenNonzero.exists_central_su_sq`).
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 16
+theorems, 2 end results). In `dag/graph.jsonl` `chain_map` takes `SphereRun.Chain` to `SphereRun.Chain`, `map_ok`
+takes `SphereRun.Step.Ok` to `SphereRun.Step.Ok`, and `value_map` takes `LatticeLetter.ScalarCommutant` and
+`SphereRun.Chain` as hypotheses; `integral_prodTr_eq_zero` has no statement-headed hypothesis (the scalar enters as
+`G.mat z = ω • 1`). The docstring names no statement on a route.
+
+**Status.** Route status: not on a route. What is not here: the real parts of the action and the loop expanded over
+the `2⁸` orientations, and the sum (since in `SevenNonzero.lean`).
+
+### `SphereOrient.lean`: The orientations of the nineteen Fano spheres
+
+**Kind.** Computation (main ones: `sphere_orients`, `sphere_orients_0` … `sphere_orients_5`).
+
+Tom: "Finish the coefficient". The real parts of the plaquette action and of the loop expand each sphere's integrand
+over the `2⁸` orientations of its eight words. `SphereCerts` has one consistent orientation and its run;
+`SphereValue` kills an orientation that uses some link twice the same way, when the centre has an `ω` with
+`ω² ≠ 1`. This file checks, for each of the nineteen, which orientations are left.
+
+**What it proves.** `signs n` (the `2ⁿ` lists of `n` signs), `netW`, `netSys` (the net forward use of a link), `flipS`
+(the complementary orientation), `certFlip k L` (the run for the complement), `OrientOk`. **`sphere_orients`**: for
+every one of the nineteen, the system has eight words; the run of the complementary orientation is a
+`SphereRun.Chain` to empty words with six more links integrated than words left; and every one of the `2⁸`
+orientations is the one found, its complement, or uses some link with net `±2`.
+
+**The proof, in words.** `OrientOk` is decidable; one lemma per plane (`sphere_orients_0` … `sphere_orients_5`) checks it
+by `decide +kernel` over the closed sets of `ClosedSeven.closedSeven`, running `autoRun` on the complement and
+computing the net use of every link for all `256` sign lists; `sphere_orients` collects the six planes by `fin_cases`.
+With `SphereValue.integral_prodTr_eq_zero`, only two orientations of each sphere survive for a group whose centre has
+`ω² ≠ 1`, and each runs to `d^{2−8}`; that combination is drawn in `SevenNonzero.sphere_integral`.
+
+**Route.** No door's proof uses a theorem of this module (`dag/ROUTES.md`, "Proved, on no route to the terminal": 7
+theorems, 0 end results). In `dag/graph.jsonl` it proves its own predicate `SphereOrient.OrientOk` (`sphere_orients`,
+`sphere_orients_0` … `sphere_orients_5`) with no statement-headed hypothesis. The docstring names no statement on a
+route.
+
+**Status.** Route status: not on a route. What is not here: the expansion of the real parts and the sum (since in
+`SevenNonzero.lean`).
 
 ## Build
 

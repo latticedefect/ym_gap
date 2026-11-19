@@ -427,6 +427,22 @@ bound from a fourth variation in two rotation directions that do not commute (§
 gauge theory is the centre twist, which is discrete, and whether such a bound survives is not known. Any proof must be
 nonabelian: for `U(1)` in four dimensions the deficit cannot fall with the area (`VortexSquare`, "What it does not do").
 
+**Measured: the start on exact tori** (Tom: "Yes, start there"; `scratch_start_lab/`, `RESULTS.md`; finite groups `ℤ₂`,
+`Q8`, `2T`, `ℤ₃`, `Δ(27)` on tori `p_i × 1 × 1 × L`, `p_i ≤ 4`, the transfer-matrix code of `scratch_vortex_letter/`
+frozen at `02841f120`; every proved step of §3 holds on every number with room). *The chain's defects telescope*
+(algebra, checked on the numbers): the margin of the time chain from period `L₀` is
+`m(L₀, K) = −log Φ(x₀) − Σ_{k<K} 2^{−k−1} d_k = −log Z_e(L₀) + 2^{−K} log Z(2^K L₀) → −log(Z_e(L₀)/λ^{L₀})`, with
+`Z_e = Φ Z` the weight of the flux sectors and `λ` the vacuum's eigenvalue. So the start of the induction in time is one
+inequality, `Z_e(L₀) < λ^{L₀}`: the flux sectors below the vacuum, which holds at a long enough period whenever they have
+a gap. On these tori a start exists at every coupling tested, at `L₀ = 1` up to `β ≈ 0.5` and at longer periods above
+(for `ℤ₂`, `L* ≈ 0.38 e^{2β}`); where it fails, the flux sector is nearly degenerate with the vacuum, and the no-flux
+defect is carried mostly by flux along the other two directions `j, k`. Restricted to flux along `i` alone the `ℤ₂`
+margin is `−L₀ log tanh β > 0` at every `β`: the three-direction split of the flux sectors (the action of `(ZMod q)³`,
+not written, `FluxSplit`) matters. The area chain (both doublings) is harder than the time chain. The finite groups
+freeze at large `β` (every flat class degenerate with the vacuum), unlike `SU(2)`; nothing here is `SU(2)` at weak
+coupling. In these terms the open start is: the flux gap of the slice's transfer operator, at the family's coupling,
+large enough against the number of flux classes, as the slice grows.
+
 **Status.** Everything in §1–§4 is proved or a reading as marked; nothing here proves the start. The terminal
 `JointExistenceWithGap` rests on the project's one `sorry` (`wordLossContraction`), and every door has an open input
 (`dag/ROUTES.md`). This section is the map of how the open inputs are one statement: the start of the induction.

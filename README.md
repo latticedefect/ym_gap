@@ -7200,6 +7200,27 @@ family of `SO(3) ⊕ 1₄` that their construction makes (`torusStartSO_of_famil
 **Not here.** `FamilyWilsonArea` refuted along a family of `O(3) ⊕ 1₄` (it needs the divisibility of the family's
 side, not read); `G₂` as a `GaugeGroup`.
 
+## The theta chain at 23, from LMFDB (2026-11-19)
+
+Tom, 2026-11-19: "Through the theta series"; "you have LMFDB we know the structure the physical can you just pull and map
+everything out". Data: `scratch_theta23/pull_2026-11-19.json` (LMFDB through its connector, with the queries); checks:
+`scratch_theta23/map23.sage`, output `map23.out`. Exact integers throughout; no Lean in this step.
+
+| Link | What the data say | Where |
+|---|---|---|
+| Golay → Leech → Δ | the Golay theta is Leech's, `Θ_Λ = E₁₂ − (65520/691) Δ` | rh-lean, sealed (`TwoSheets.golay_theta_eq_leech`) |
+| Δ → 23 (Wilton) | `τ(n) ≡ a_n(23.1.b.a)` mod 23 for every `n ≤ 40` prime to 23; `23.1.b.a = η(z)η(23z)` is the weight-one form of the class group of ℚ(√−23), whose three classes are the forms `x² + xy + 6y²`, `2x² ± xy + 3y²` | `map23.out`, Wilton's congruence |
+| ℚ(√−23) → the three curves | `H₋₂₃(x) ≡ (x − 3)(x − 19)²` mod 23: the three CM curves reduce to `j = 1728` once and to `j = 19` twice, and never to `j = 0` | `map23.out` (Deuring reduction; not a bijection) |
+| the curves → the lattices | the genus `4.4.529.2.0` has six classes: the right orders of the three curves (`.1`, `.2`, `.6`; kissing numbers `6, 4, 2` = their units) and the three lattices joining them (`.3`: 0–1728, `.4`: 0–19, `.5`: 1728–19) | LMFDB `lat_lattices_new` |
+| the lattices → the walk | the theta coefficient at norm 4, divided by the units, is `B₂(23)` = `Level23.brandt23` exactly (`[[0,0,3],[0,1,2],[1,1,1]]`, from `Φ₂`); at norm 6 it is `B₃(23)`, with charpoly `(x − 4)(x² − 5)`; the two commute | `map23.out` |
+| the walk → the newform | off the constants `B₂` is the golden pair (`x² + x − 1`, the field of `23.2.a.a`, `tr a₂ = −1`) and `B₃` is `±√5` (`tr a₃ = 0`) | `map23.out`, LMFDB `mf_newforms` |
+
+So the bits (Golay), the lattice (Leech), the class group of ℚ(√−23), the three supersingular curves and the golden walk
+at 23 are one chain of theta series. Every link is classical, and here it is checked on the data. The 2-isogeny walk is
+the norm-4 theta coefficient of six explicit lattices. Not in Lean yet: the theta counts of the six Gram matrices, which
+would join `Level23.brandt23` to the lattices by the kernel. Not touched: the transfer step of their theory; this chain
+is on the class side.
+
 ## Build
 
     lake exe cache get

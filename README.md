@@ -7344,6 +7344,19 @@ distance `×2`. Three cells `2³` give the Golay code (`golay_three_cells`, with
 **Not here.** The cell's code is a set of `ℤ/2` fields on sites, not a set of their letters; it is not the Wilson
 weight of a cell. Nothing here is on the route to the sorry.
 
+**Their letters carry the bits, for every gauge group** (Tom: "letters = bits, general group"; "prove it"; "so its the
+strong force that glues the plaquets together"; `LetterBits`, receipt `scratch_z2vacua/compile_letters.out`). Their
+letters are polynomials in the radial Taylor jets of the potential (`YM.Labels.Taylor G j`). The jets of order zero
+are the plaquette components of the field strength, `F_{μν} = A_μ(e_ν)` with values in the Lie algebra: the radial
+gauge makes them antisymmetric (`radial_antisymm`) and they determine the jet (`order_zero_is_plaquettes`). Their
+reflections act on each by its plane's vector (`plaquette_letter`: `F_{μν} ↦ (−1)^{s·(e_μ+e_ν)} F_{μν}`,
+`plaquette_letter_face`: the word `Z2FluxFano.faceVec q`, a point of `TwistFano`'s Fano plane). A gauge rotation
+commutes with every reflection (`colour_glues`): colour, what a gauge-invariant letter contracts, acts inside each word;
+the bits are the planes'. Words add under products (`word_mul`), and three plaquette letters make a reflection-invariant
+word exactly when their planes close (`triple_invariant_iff`, a Fano line); two complementary planes give all four axes
+`ℓ`, the pseudoscalar `F_{01}F_{23}`. Not here: the words of the higher jets, and their chosen basis letters (which
+need not be reflection eigenvectors).
+
 ## Build
 
     lake exe cache get

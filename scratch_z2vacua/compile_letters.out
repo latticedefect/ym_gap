@@ -1,0 +1,5 @@
+'YangMills.LetterBits.plaquette_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LetterBits.order_zero_is_plaquettes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LetterBits.colour_glues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LetterBits.word_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LetterBits.triple_invariant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,411 @@
+set_option maxHeartbeats 2000000 in
+/-- **The term of order `k`, uniformly in the volume, with the tail counted through the closed sets.** As
+`SevenOpt.abs_tilt_sub_term_le_opt`, and moreover a family `𝒞` of sets of `k` plaquettes (the roots) such that every
+closed set of at most `n₁` plaquettes holds one of them. With `δ = e^{|s| M} − 1`:
+
+  `|⟨φ(hol γ)⟩_s − ∫ φ − (−s/2)^k termA|`
+    `≤ N Mψ (|s|^k ((M + |s| M²)^k − M^k) + (|s| M/2)^k |s| M m e^{|s| M m})`
+      `+ |𝒞| Mψ δ^k (δ/μ) θ^{T + k κ} + Mψ (δ/μ)^{n₁+1} θ^T`. -/
+theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → ℝ)
+    (hv : ∀ p, Continuous (v p)) {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ p y, |v p y| ≤ M)
+    (π : I → List (ι × Bool)) (hπ : ∀ p, ((π p).map Prod.fst).Nodup) {φ : G.El → ℝ} (hφ : Continuous φ)
+    {Mψ : ℝ} (hψ : ∀ y, |φ y - ∫ y, φ y ∂G.probHaar| ≤ Mψ) (γ : List (ι × Bool)) (hγ : (γ.map Prod.fst).Nodup)
+    (k : ℕ) (hk : ∀ C : Finset I, ClosedOn π γ C → k ≤ C.card) {N : ℕ}
+    (hN : (((Finset.univ : Finset I).powersetCard k).filter (ClosedOn π γ)).card ≤ N) {T κ : ℕ}
+    (hT : (Finset.univ.filter fun q => Touch π γ q).card ≤ T)
+    (hκ : ∀ p, (Finset.univ.filter fun q => q ≠ p ∧ Adj π p q).card ≤ κ)
+    {θ μ : ℝ} (hθ : 1 ≤ θ) (hμ : 0 < μ) (hstep : 1 + μ * θ ^ κ ≤ θ)
+    (𝒞 : Finset (Finset I)) (hroot : ∀ R ∈ 𝒞, R.card = k) {n₁ : ℕ}
+    (hcert : ∀ C : Finset I, ClosedOn π γ C → C.card ≤ n₁ → ∃ R ∈ 𝒞, R ⊆ C)
+    {s : ℝ} (hsM : |s| * M ≤ 1) (hδμ : Real.exp (|s| * M) - 1 ≤ μ) (X : ι → G.El) :
+    |tilt G 0 s (fun Y => ∑ p, v p (hol G (π p) Y)) (fun Y => φ (hol G γ Y)) X - ∫ y, φ y ∂G.probHaar
+        - (-s / 2) ^ k * termA G v π φ γ k|
+      ≤ N * Mψ * (|s| ^ k * ((M + |s| * M ^ 2) ^ k - M ^ k)
+          + (|s| * M / 2) ^ k * (|s| * M * (k + T + k * (κ + 1)) * Real.exp (|s| * M * (k + T + k * (κ + 1)))))
+        + 𝒞.card * (Mψ * (Real.exp (|s| * M) - 1) ^ k * ((Real.exp (|s| * M) - 1) / μ) * θ ^ (T + k * κ))
+        + Mψ * ((Real.exp (|s| * M) - 1) / μ) ^ (n₁ + 1) * θ ^ T := by
+  obtain ⟨c, hc⟩ : ∃ c : ℝ, c = ∫ y, φ y ∂G.probHaar := ⟨_, rfl⟩
+  have hphic : ∀ Y : ι → G.El, |φ (hol G γ Y) - c| ≤ Mψ := fun Y => by rw [hc]; exact hψ _
+  have hMψ0 : 0 ≤ Mψ := le_trans (abs_nonneg _) (hphic (fun _ => 1))
+  have hs0 : 0 ≤ |s| := abs_nonneg s
+  have hwc : Continuous fun Y : ι → G.El => φ (hol G γ Y) := hφ.comp (continuous_hol G γ)
+  -- the shift of the potential
+  obtain ⟨a, ha⟩ : ∃ a : ℝ, a = if 0 ≤ s then M else -M := ⟨_, rfl⟩
+  have hsa : s * a = |s| * M := by
+    rw [ha]
+    split_ifs with h
+    · rw [abs_of_nonneg h]
+    · rw [abs_of_neg (lt_of_not_ge h)]
+      ring
+  have hab : |a| = M := by
+    rw [ha]
+    split_ifs <;> simp [abs_of_nonneg hM0]
+  obtain ⟨v', hv'⟩ : ∃ v' : I → G.El → ℝ, v' = fun p y => v p y - a := ⟨_, rfl⟩
+  have hv'c : ∀ p, Continuous (v' p) := fun p => by rw [hv']; exact (hv p).sub continuous_const
+  have hM' : ∀ p y, |v' p y| ≤ 2 * M := fun p y => by
+    rw [hv']
+    calc |v p y - a| ≤ |v p y| + |a| := abs_sub _ _
+      _ ≤ 2 * M := by rw [hab]; linarith [hM p y]
+  have hyb : ∀ p y, |-s * v p y / 2| ≤ |s| * M / 2 := fun p y => by
+    rw [abs_div, abs_mul, abs_neg, abs_of_pos (two_pos : (0 : ℝ) < 2)]
+    have := mul_le_mul_of_nonneg_left (hM p y) hs0
+    linarith
+  have hxe : ∀ p y, -s * v' p y / 2 = -s * v p y / 2 + |s| * M / 2 := fun p y => by
+    rw [hv', ← hsa]
+    ring
+  have hx0 : ∀ p y, 0 ≤ -s * v' p y / 2 := fun p y => by
+    rw [hxe]
+    linarith [neg_abs_le (-s * v p y / 2), hyb p y]
+  have hx1 : ∀ p y, -s * v' p y / 2 ≤ |s| * M := fun p y => by
+    rw [hxe]
+    linarith [le_abs_self (-s * v p y / 2), hyb p y]
+  -- the decomposition and the term
+  have hts : tilt G 0 s (fun Y => ∑ p, v' p (hol G (π p) Y)) (fun Y => φ (hol G γ Y)) X
+      = tilt G 0 s (fun Y => ∑ p, v p (hol G (π p) Y)) (fun Y => φ (hol G γ Y)) X := by
+    rw [hv']
+    exact tilt_shift G v π _ a s X
+  have hdec := tilt_sub_eq_sum G v' hv'c hM' π hφ γ s X
+  rw [hts, ← hc] at hdec
+  have hterm := term_eq_linked G v hv π hπ hφ γ hγ k hk s
+  rw [← hc] at hterm
+  rw [← hc, hdec, hterm, Finset.sum_filter, ← Finset.sum_sub_distrib]
+  -- the activities
+  obtain ⟨δ, hδdef⟩ : ∃ δ : ℝ, δ = Real.exp (|s| * M) - 1 := ⟨_, rfl⟩
+  rw [← hδdef]
+  rw [← hδdef] at hδμ
+  have hδ0 : 0 ≤ δ := by rw [hδdef]; linarith [Real.one_le_exp (mul_nonneg hs0 hM0)]
+  have hgb : ∀ p y, |Real.exp (-s * v' p y / 2) - 1| ≤ δ := fun p y => by
+    rw [abs_of_nonneg (by linarith [Real.one_le_exp (hx0 p y)]), hδdef]
+    linarith [Real.exp_le_exp.mpr (hx1 p y)]
+  have hprodc : ∀ (g : I → G.El → ℝ), (∀ p, Continuous (g p)) → ∀ A : Finset I,
+      Continuous fun Y : ι → G.El => ∏ p ∈ A, g p (hol G (π p) Y) := fun g hg A =>
+    continuous_finsetProd _ fun p _ => (hg p).comp (continuous_hol G (π p))
+  have hgc : ∀ p, Continuous fun z => Real.exp (-s * v' p z / 2) - 1 := fun p =>
+    (Real.continuous_exp.comp ((continuous_const.mul (hv'c p)).div_const 2)).sub continuous_const
+  have hxc : ∀ p, Continuous fun z => -s * v' p z / 2 := fun p => (continuous_const.mul (hv'c p)).div_const 2
+  have hyc : ∀ p, Continuous fun z => -s * v p z / 2 := fun p => (continuous_const.mul (hv p)).div_const 2
+  -- the terms of the sets
+  have hnc : ∀ K : Finset I, K.card ≤ k → ¬ ClosedOn π γ K → ∀ C, C ⊆ K → ¬ ClosedOn π γ C := by
+    intro K hK hncl C hC hclC
+    have h1 := hk C hclC
+    have h2 := Finset.card_le_card hC
+    have hCK : C = K := Finset.eq_of_subset_of_card_le hC (by omega)
+    exact hncl (hCK ▸ hclC)
+  have hlt : ∀ K : Finset I, K.card < k → ∀ C, C ⊆ K → ¬ ClosedOn π γ C := fun K hK C hC hclC => by
+    have := hk C hclC
+    have := Finset.card_le_card hC
+    omega
+  have hw0 : ∀ K : Finset I, (∀ C, C ⊆ K → ¬ ClosedOn π γ C) →
+      ∫ Y, (∏ p ∈ K, (Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1)) * (φ (hol G γ Y) - c) ∂(law G ι) = 0 := by
+    intro K hK
+    have h0 := integral_prod_mul_sub G π hπ (fun p z => Real.exp (-s * v' p z / 2) - 1) hgc hφ γ hγ K hK
+    rw [← hc] at h0
+    exact h0
+  have hY0 : ∀ K : Finset I, (∀ C, C ⊆ K → ¬ ClosedOn π γ C) →
+      ∫ Y, (∏ p ∈ K, (-s * v p (hol G (π p) Y) / 2)) * (φ (hol G γ Y) - c) ∂(law G ι) = 0 := by
+    intro K hK
+    have h0 := integral_prod_mul_sub G π hπ (fun p z => -s * v p z / 2) hyc hφ γ hγ K hK
+    rw [← hc] at h0
+    exact h0
+  have hwb : ∀ K : Finset I,
+      |∫ Y, (∏ p ∈ K, (Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1)) * (φ (hol G γ Y) - c) ∂(law G ι)|
+        ≤ Mψ * δ ^ K.card := fun K => by
+    apply abs_integral_law_le G
+    intro Y
+    rw [abs_mul, Finset.abs_prod]
+    calc (∏ p ∈ K, |Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1|) * |φ (hol G γ Y) - c|
+        ≤ δ ^ K.card * Mψ := by
+          refine mul_le_mul ?_ (hphic Y) (abs_nonneg _) (pow_nonneg hδ0 _)
+          rw [← Finset.prod_const]
+          exact Finset.prod_le_prod (fun _ _ => abs_nonneg _) fun p _ => hgb p _
+      _ = Mψ * δ ^ K.card := by ring
+  have hYb : ∀ K : Finset I,
+      |∫ Y, (∏ p ∈ K, (-s * v p (hol G (π p) Y) / 2)) * (φ (hol G γ Y) - c) ∂(law G ι)|
+        ≤ Mψ * (|s| * M / 2) ^ K.card := fun K => by
+    apply abs_integral_law_le G
+    intro Y
+    rw [abs_mul, Finset.abs_prod]
+    calc (∏ p ∈ K, |-s * v p (hol G (π p) Y) / 2|) * |φ (hol G γ Y) - c|
+        ≤ (|s| * M / 2) ^ K.card * Mψ := by
+          refine mul_le_mul ?_ (hphic Y) (abs_nonneg _) (pow_nonneg (by positivity) _)
+          rw [← Finset.prod_const]
+          exact Finset.prod_le_prod (fun _ _ => abs_nonneg _) fun p _ => hyb p _
+      _ = Mψ * (|s| * M / 2) ^ K.card := by ring
+  have hwY : ∀ K : Finset I, K.card = k →
+      |(∫ Y, (∏ p ∈ K, (Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1)) * (φ (hol G γ Y) - c) ∂(law G ι))
+        - ∫ Y, (∏ p ∈ K, (-s * v p (hol G (π p) Y) / 2)) * (φ (hol G γ Y) - c) ∂(law G ι)|
+        ≤ Mψ * (|s| ^ k * ((M + |s| * M ^ 2) ^ k - M ^ k)) := by
+    intro K hK
+    have hadd := integral_prod_add_const G π hπ (fun p z => -s * v p z / 2) hyc hφ γ hγ k hk (|s| * M / 2) K hK
+    rw [← hc] at hadd
+    rw [← hadd]
+    simp_rw [← hxe]
+    have i1 : Integrable (fun Y : ι → G.El =>
+        (∏ p ∈ K, (Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1)) * (φ (hol G γ Y) - c)) (law G ι) :=
+      integrable_compact _ ((hprodc _ hgc K).mul (hwc.sub continuous_const))
+    have i2 : Integrable (fun Y : ι → G.El =>
+        (∏ p ∈ K, (-s * v' p (hol G (π p) Y) / 2)) * (φ (hol G γ Y) - c)) (law G ι) :=
+      integrable_compact _ ((hprodc _ hxc K).mul (hwc.sub continuous_const))
+    rw [← integral_sub i1 i2]
+    apply abs_integral_law_le G
+    intro Y
+    rw [← sub_mul, abs_mul]
+    have h1 := prod_sub_prod_le K (fun p => Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1)
+      (fun p => -s * v' p (hol G (π p) Y) / 2) (mul_nonneg hs0 hM0) (sq_nonneg (|s| * M))
+      (fun p _ => ⟨hx0 p _, hx1 p _⟩)
+      (fun p _ => by
+        have h0 := hx0 p (hol G (π p) Y)
+        have h1 := hx1 p (hol G (π p) Y)
+        constructor
+        · linarith [Real.add_one_le_exp (-s * v' p (hol G (π p) Y) / 2)]
+        · have hxp1 : |-s * v' p (hol G (π p) Y) / 2| ≤ 1 := by rw [abs_of_nonneg h0]; linarith
+          have h2 := abs_exp_sub_one_sub_le' hxp1
+          have h3 : (-s * v' p (hol G (π p) Y) / 2) ^ 2 ≤ (|s| * M) ^ 2 := pow_le_pow_left₀ h0 h1 2
+          have h4 := le_abs_self (Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1 - -s * v' p (hol G (π p) Y) / 2)
+          linarith)
+    rw [hK, abs_of_nonneg h1.1] at *
+    have e : (|s| * M + (|s| * M) ^ 2) ^ k - (|s| * M) ^ k = |s| ^ k * ((M + |s| * M ^ 2) ^ k - M ^ k) := by
+      rw [show |s| * M + (|s| * M) ^ 2 = |s| * (M + |s| * M ^ 2) by ring, mul_pow, mul_pow]
+      ring
+    calc (∏ p ∈ K, (Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1) - ∏ p ∈ K, (-s * v' p (hol G (π p) Y) / 2))
+          * |φ (hol G γ Y) - c|
+        ≤ ((|s| * M + (|s| * M) ^ 2) ^ k - (|s| * M) ^ k) * Mψ :=
+          mul_le_mul h1.2 (hphic Y) (abs_nonneg _) (by linarith [h1.1, h1.2])
+      _ = Mψ * (|s| ^ k * ((M + |s| * M ^ 2) ^ k - M ^ k)) := by rw [e]; ring
+  -- the ratios
+  have hD : ∀ p, (Finset.univ.filter fun q => Adj π p q).card ≤ κ + 1 := fun p => by
+    refine (Finset.card_le_card (t := insert p (Finset.univ.filter fun q => q ≠ p ∧ Adj π p q)) ?_).trans
+      ((Finset.card_insert_le _ _).trans (by have := hκ p; omega))
+    intro q hq
+    by_cases hqp : q = p
+    · exact hqp ▸ Finset.mem_insert_self _ _
+    · exact Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hqp, (Finset.mem_filter.mp hq).2⟩)
+  have hZ := Zp_pos G v' hv'c hM' π s (Finset.univ : Finset I)
+  have hρ : ∀ K : Finset I,
+      0 ≤ Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ ∧
+        Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ ≤ 1 ∧
+        1 - Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ
+          ≤ Real.exp (|s| * M * (K.card + T + K.card * (κ + 1))) - 1 := by
+    intro K
+    have hZP := Zp_pos G v' hv'c hM' π s (Qset π γ K)
+    have hle : Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ ≤ 1 :=
+      (div_le_one hZ).mpr (Zp_mono G v' hv'c π s hx0 (Finset.subset_univ _))
+    refine ⟨(div_pos hZP hZ).le, hle, ?_⟩
+    obtain ⟨-, h2⟩ := Zp_ratio G v' hv'c hM' π s (Qset π γ K)
+    have hc' : ((Finset.univ \ Qset π γ K).card : ℝ) ≤ K.card + T + K.card * (κ + 1) := by
+      exact_mod_cast card_sdiff_Q_le π γ hT hD K
+    have he : Real.exp (|s| * (2 * M) * ((Finset.univ \ Qset π γ K).card : ℝ) / 2)
+        ≤ Real.exp (|s| * M * (K.card + T + K.card * (κ + 1))) := by
+      apply Real.exp_le_exp.mpr
+      have := mul_le_mul_of_nonneg_left hc' (mul_nonneg hs0 hM0)
+      linarith
+    have h3 : 1 ≤ Real.exp (|s| * M * (K.card + T + K.card * (κ + 1)))
+        * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) := by
+      rw [← mul_div_assoc, le_div_iff₀ hZ, one_mul]
+      exact h2.trans (mul_le_mul_of_nonneg_right he hZP.le)
+    have hpos : (0 : ℝ) ≤ (K.card : ℝ) + (T : ℝ) + (K.card : ℝ) * ((κ : ℝ) + 1) :=
+      add_nonneg (add_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+        (mul_nonneg (Nat.cast_nonneg _) (add_nonneg (Nat.cast_nonneg _) zero_le_one))
+    have hE := Real.one_le_exp (mul_nonneg (mul_nonneg hs0 hM0) hpos)
+    obtain ⟨E, hE'⟩ : ∃ E, E = Real.exp (|s| * M * (K.card + T + K.card * (κ + 1))) := ⟨_, rfl⟩
+    obtain ⟨ρ, hρ'⟩ : ∃ ρ, ρ = Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ := ⟨_, rfl⟩
+    rw [← hE', ← hρ'] at h3
+    rw [← hE'] at hE
+    rw [← hE', ← hρ']
+    rw [← hρ'] at hle
+    have h4 : (E - 1) * ρ ≤ E - 1 := mul_le_of_le_one_right (by linarith) hle
+    linarith
+  -- the tree inequality
+  have hS : ∑ K ∈ linked (π := π) (γ := γ),
+      μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) ≤ θ ^ T := by
+    have htb := tree_bound (π := π) (Zp G v' π s) (fun P P' h => Zp_mono G v' hv'c π s hx0 h)
+      (fun P => (Zp_pos G v' hv'c hM' π s P).le) hκ hμ.le hθ hstep Finset.univ (γ.map Prod.fst).toFinset
+    rw [← linked_eq π γ, ← touch_eq π γ] at htb
+    simp_rw [← Qset_eq π γ] at htb
+    have hθT : θ ^ (Finset.univ.filter fun q => Touch π γ q).card ≤ θ ^ T := pow_le_pow_right₀ hθ hT
+    simp_rw [← mul_div_assoc]
+    rw [← Finset.sum_div, div_le_iff₀ hZ]
+    exact htb.trans (mul_le_mul_of_nonneg_right hθT hZ.le)
+  -- the bound on each linked set
+  obtain ⟨A, hA⟩ : ∃ A : ℝ, A = Mψ * (|s| ^ k * ((M + |s| * M ^ 2) ^ k - M ^ k)
+      + (|s| * M / 2) ^ k * (|s| * M * (k + T + k * (κ + 1)) * Real.exp (|s| * M * (k + T + k * (κ + 1))))) :=
+    ⟨_, rfl⟩
+  have hm0 : 0 ≤ |s| * M * (k + T + k * (κ + 1)) := mul_nonneg (mul_nonneg hs0 hM0) (by positivity)
+  have hA0 : 0 ≤ A := by
+    rw [hA]
+    refine mul_nonneg hMψ0 (add_nonneg (mul_nonneg (pow_nonneg hs0 _) ?_)
+      (mul_nonneg (pow_nonneg (by positivity) _) (mul_nonneg hm0 (Real.exp_pos _).le)))
+    have : M ^ k ≤ (M + |s| * M ^ 2) ^ k :=
+      pow_le_pow_left₀ hM0 (le_add_of_nonneg_right (mul_nonneg hs0 (sq_nonneg M))) _
+    linarith
+  have hq0 : 0 ≤ δ / μ := div_nonneg hδ0 hμ.le
+  have hq1 : δ / μ ≤ 1 := (div_le_one hμ).mpr hδμ
+  have hK : ∀ K ∈ linked (π := π) (γ := γ),
+      |(∫ Y, (∏ p ∈ K, (Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1)) * (φ (hol G γ Y) - c) ∂(law G ι))
+          * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)
+        - (if K.card = k then
+            ∫ Y, (∏ p ∈ K, (-s * v p (hol G (π p) Y) / 2)) * (φ (hol G γ Y) - c) ∂(law G ι) else 0)|
+        ≤ (if K.card = k ∧ ClosedOn π γ K then A else 0)
+          + ∑ R ∈ 𝒞, (if R ⊆ K ∧ R ≠ K then
+              Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) else 0)
+          + (if n₁ < K.card then
+              Mψ * (δ / μ) ^ (n₁ + 1) * (μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ))
+              else 0) := by
+    intro K _
+    obtain ⟨hρ0, hρle, hρ1⟩ := hρ K
+    have hw := hwb K
+    have hYK := hYb K
+    have h0 := hw0 K
+    have hY := hY0 K
+    have hwYK := hwY K
+    generalize Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ = ρ at hρ0 hρle hρ1 ⊢
+    generalize (∫ Y, (∏ p ∈ K, (Real.exp (-s * v' p (hol G (π p) Y) / 2) - 1)) * (φ (hol G γ Y) - c)
+      ∂(law G ι)) = w at hw h0 hwYK ⊢
+    generalize (∫ Y, (∏ p ∈ K, (-s * v p (hol G (π p) Y) / 2)) * (φ (hol G γ Y) - c) ∂(law G ι)) = Yv
+      at hYK hY hwYK ⊢
+    have hR0 : 0 ≤ ∑ R ∈ 𝒞, (if R ⊆ K ∧ R ≠ K then Mψ * δ ^ K.card * ρ else 0) :=
+      Finset.sum_nonneg fun R _ => by
+        split_ifs
+        · exact mul_nonneg (mul_nonneg hMψ0 (pow_nonneg hδ0 _)) hρ0
+        · exact le_rfl
+    have hG0 : 0 ≤ (if n₁ < K.card then Mψ * (δ / μ) ^ (n₁ + 1) * (μ ^ K.card * ρ) else 0) := by
+      split_ifs
+      · exact mul_nonneg (mul_nonneg hMψ0 (pow_nonneg hq0 _)) (mul_nonneg (pow_nonneg hμ.le _) hρ0)
+      · exact le_rfl
+    have hI0 : 0 ≤ (if K.card = k ∧ ClosedOn π γ K then A else 0) := by split_ifs <;> simp [hA0]
+    rcases lt_trichotomy K.card k with hlt' | heq | hgt
+    · rw [h0 (hlt K hlt'), zero_mul, if_neg (show ¬ K.card = k by omega), sub_zero, abs_zero]
+      exact add_nonneg (add_nonneg hI0 hR0) hG0
+    · rw [if_pos heq]
+      by_cases hcl : ClosedOn π γ K
+      · rw [if_pos ⟨heq, hcl⟩]
+        rw [heq] at hρ1 hYK
+        have hm : Real.exp (|s| * M * (k + T + k * (κ + 1))) - 1
+            ≤ |s| * M * (k + T + k * (κ + 1)) * Real.exp (|s| * M * (k + T + k * (κ + 1))) := by
+          have h := abs_exp_sub_one_le (|s| * M * (k + T + k * (κ + 1)))
+          rw [abs_of_nonneg hm0] at h
+          linarith [le_abs_self (Real.exp (|s| * M * (k + T + k * (κ + 1))) - 1)]
+        have h1ρ : |1 - ρ| ≤ |s| * M * (k + T + k * (κ + 1)) * Real.exp (|s| * M * (k + T + k * (κ + 1))) := by
+          rw [abs_of_nonneg (by linarith)]
+          linarith
+        calc |w * ρ - Yv| = |(w - Yv) * ρ - Yv * (1 - ρ)| := by ring_nf
+          _ ≤ |(w - Yv) * ρ| + |Yv * (1 - ρ)| := abs_sub _ _
+          _ = |w - Yv| * ρ + |Yv| * |1 - ρ| := by rw [abs_mul, abs_mul, abs_of_nonneg hρ0]
+          _ ≤ |w - Yv| * 1 + |Yv| * |1 - ρ| := by gcongr
+          _ ≤ Mψ * (|s| ^ k * ((M + |s| * M ^ 2) ^ k - M ^ k))
+                + Mψ * (|s| * M / 2) ^ k
+                  * (|s| * M * (k + T + k * (κ + 1)) * Real.exp (|s| * M * (k + T + k * (κ + 1)))) := by
+              rw [mul_one]
+              exact add_le_add (hwYK heq) (mul_le_mul hYK h1ρ (abs_nonneg _)
+                (mul_nonneg hMψ0 (pow_nonneg (by positivity) _)))
+          _ = A := by rw [hA]; ring
+          _ ≤ A + ∑ R ∈ 𝒞, (if R ⊆ K ∧ R ≠ K then Mψ * δ ^ K.card * ρ else 0)
+                + (if n₁ < K.card then Mψ * (δ / μ) ^ (n₁ + 1) * (μ ^ K.card * ρ) else 0) := by
+              linarith
+      · rw [if_neg (fun h => hcl h.2), h0 (hnc K heq.le hcl), hY (hnc K heq.le hcl), zero_mul, sub_zero,
+          abs_zero, zero_add]
+        exact add_nonneg hR0 hG0
+    · rw [if_neg (show ¬ K.card = k by omega), sub_zero, abs_mul, abs_of_nonneg hρ0,
+        if_neg (show ¬ (K.card = k ∧ ClosedOn π γ K) from fun h => by omega), zero_add]
+      by_cases hhold : ∃ C, C ⊆ K ∧ ClosedOn π γ C
+      · obtain ⟨C, hCK, hC⟩ := hhold
+        have hwρ : |w| * ρ ≤ Mψ * δ ^ K.card * ρ := mul_le_mul_of_nonneg_right hw hρ0
+        by_cases hCn : C.card ≤ n₁
+        · obtain ⟨R, hR𝒞, hRC⟩ := hcert C hC hCn
+          have hRK : R ⊆ K := hRC.trans hCK
+          have hRne : R ≠ K := fun h => by
+            have := hroot R hR𝒞
+            rw [h] at this
+            omega
+          have hsingle := Finset.single_le_sum
+            (f := fun R' => if R' ⊆ K ∧ R' ≠ K then Mψ * δ ^ K.card * ρ else 0) (fun R' _ => by
+              show 0 ≤ (if R' ⊆ K ∧ R' ≠ K then Mψ * δ ^ K.card * ρ else 0)
+              split_ifs
+              · exact mul_nonneg (mul_nonneg hMψ0 (pow_nonneg hδ0 _)) hρ0
+              · exact le_rfl) hR𝒞
+          simp only [if_pos (show R ⊆ K ∧ R ≠ K from ⟨hRK, hRne⟩)] at hsingle
+          linarith
+        · have hn : n₁ < K.card := lt_of_lt_of_le (not_le.mp hCn) (Finset.card_le_card hCK)
+          rw [if_pos hn]
+          have hpow : δ ^ K.card = (δ / μ) ^ K.card * μ ^ K.card := by
+            rw [← mul_pow, div_mul_cancel₀ _ hμ.ne']
+          have hle : (δ / μ) ^ K.card ≤ (δ / μ) ^ (n₁ + 1) := pow_le_pow_of_le_one hq0 hq1 (by omega)
+          have h2 : Mψ * δ ^ K.card * ρ ≤ Mψ * (δ / μ) ^ (n₁ + 1) * (μ ^ K.card * ρ) := by
+            rw [hpow]
+            calc Mψ * ((δ / μ) ^ K.card * μ ^ K.card) * ρ = Mψ * (δ / μ) ^ K.card * (μ ^ K.card * ρ) := by ring
+              _ ≤ Mψ * (δ / μ) ^ (n₁ + 1) * (μ ^ K.card * ρ) :=
+                  mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hle hMψ0)
+                    (mul_nonneg (pow_nonneg hμ.le _) hρ0)
+          linarith
+      · have hnone : ∀ C, C ⊆ K → ¬ ClosedOn π γ C := fun C hC hclC => hhold ⟨C, hC, hclC⟩
+        rw [h0 hnone, abs_zero, zero_mul]
+        exact add_nonneg hR0 hG0
+  -- the sets holding a root
+  have hrootsum : ∀ R ∈ 𝒞, ∑ K ∈ linked (π := π) (γ := γ), (if R ⊆ K ∧ R ≠ K then
+      Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) else 0)
+        ≤ Mψ * δ ^ k * (δ / μ) * θ ^ (T + k * κ) := by
+    intro R hR
+    rw [← Finset.sum_filter]
+    have hrb := rooted_bound (π := π) (Zp G v' π s) (fun P P' h => Zp_mono G v' hv'c π s hx0 h)
+      (fun P => (Zp_pos G v' hv'c hM' π s P).le) hκ hμ hθ hstep hδ0 hδμ Finset.univ (γ.map Prod.fst).toFinset R
+    rw [← linked_eq π γ, hroot R hR] at hrb
+    simp_rw [← Qset_eq π γ] at hrb
+    have ht := card_touch_sdiff_le hκ Finset.univ (γ.map Prod.fst).toFinset R
+    rw [← touch_eq π γ, hroot R hR] at ht
+    have hθt : θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+        ≤ θ ^ (T + k * κ) := pow_le_pow_right₀ hθ (by omega)
+    have hc0 : 0 ≤ Mψ * δ ^ k * (δ / μ) := mul_nonneg (mul_nonneg hMψ0 (pow_nonneg hδ0 _)) hq0
+    calc ∑ K ∈ (linked (π := π) (γ := γ)).filter (fun K => R ⊆ K ∧ R ≠ K),
+          Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)
+        = Mψ / Zp G v' π s Finset.univ * ∑ K ∈ (linked (π := π) (γ := γ)).filter (fun K => R ⊆ K ∧ R ≠ K),
+            δ ^ K.card * Zp G v' π s (Qset π γ K) := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun K _ => by ring
+      _ ≤ Mψ / Zp G v' π s Finset.univ * (δ ^ k * (δ / μ)
+            * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+            * Zp G v' π s Finset.univ) := mul_le_mul_of_nonneg_left hrb (div_nonneg hMψ0 hZ.le)
+      _ = Mψ * δ ^ k * (δ / μ)
+            * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
+            * (Zp G v' π s Finset.univ / Zp G v' π s Finset.univ) := by ring
+      _ = Mψ * δ ^ k * (δ / μ)
+            * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card := by
+          rw [div_self hZ.ne', mul_one]
+      _ ≤ Mψ * δ ^ k * (δ / μ) * θ ^ (T + k * κ) := mul_le_mul_of_nonneg_left hθt hc0
+  -- the other sets of more than `n₁`
+  have hgen : ∑ K ∈ linked (π := π) (γ := γ), (if n₁ < K.card then Mψ * (δ / μ) ^ (n₁ + 1)
+      * (μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)) else 0)
+        ≤ Mψ * (δ / μ) ^ (n₁ + 1) * θ ^ T := by
+    calc ∑ K ∈ linked (π := π) (γ := γ), (if n₁ < K.card then Mψ * (δ / μ) ^ (n₁ + 1)
+          * (μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)) else 0)
+        ≤ ∑ K ∈ linked (π := π) (γ := γ), Mψ * (δ / μ) ^ (n₁ + 1)
+          * (μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)) := by
+          refine Finset.sum_le_sum fun K _ => ?_
+          obtain ⟨hρ0, -, -⟩ := hρ K
+          split_ifs
+          · exact le_rfl
+          · exact mul_nonneg (mul_nonneg hMψ0 (pow_nonneg hq0 _)) (mul_nonneg (pow_nonneg hμ.le _) hρ0)
+      _ = Mψ * (δ / μ) ^ (n₁ + 1) * ∑ K ∈ linked (π := π) (γ := γ),
+          μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) := by rw [Finset.mul_sum]
+      _ ≤ Mψ * (δ / μ) ^ (n₁ + 1) * θ ^ T := mul_le_mul_of_nonneg_left hS (mul_nonneg hMψ0 (pow_nonneg hq0 _))
+  -- the sum
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_sum hK).trans ?_)
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul,
+    Finset.sum_comm]
+  have hcount : (((linked (π := π) (γ := γ)).filter fun K => K.card = k ∧ ClosedOn π γ K).card : ℝ) ≤ N := by
+    have h : ((linked (π := π) (γ := γ)).filter fun K => K.card = k ∧ ClosedOn π γ K).card
+        ≤ (((Finset.univ : Finset I).powersetCard k).filter (ClosedOn π γ)).card := by
+      refine Finset.card_le_card fun K hK => ?_
+      obtain ⟨-, hKk, hKc⟩ := Finset.mem_filter.mp hK
+      exact Finset.mem_filter.mpr ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, hKk⟩, hKc⟩
+    exact_mod_cast h.trans hN
+  have hroots := Finset.sum_le_card_nsmul 𝒞 _ _ hrootsum
+  rw [nsmul_eq_mul] at hroots
+  calc (((linked (π := π) (γ := γ)).filter fun K => K.card = k ∧ ClosedOn π γ K).card : ℝ) * A
+        + ∑ R ∈ 𝒞, ∑ K ∈ linked (π := π) (γ := γ), (if R ⊆ K ∧ R ≠ K then
+          Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) else 0)
+        + ∑ K ∈ linked (π := π) (γ := γ), (if n₁ < K.card then Mψ * (δ / μ) ^ (n₁ + 1)
+          * (μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)) else 0)
+      ≤ N * A + 𝒞.card * (Mψ * δ ^ k * (δ / μ) * θ ^ (T + k * κ)) + Mψ * (δ / μ) ^ (n₁ + 1) * θ ^ T :=
+        add_le_add (add_le_add (mul_le_mul_of_nonneg_right hcount hA0) hroots) hgen
+    _ = _ := by rw [hA]; ring
+

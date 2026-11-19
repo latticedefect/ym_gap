@@ -1,0 +1,7 @@
+'YangMills.SevenNonzero.prod_ret_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.sphere_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.term_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.coefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.coefficient_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.coefficient_ne_zero_su' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenNonzero.coarse_loop_seven_su' depends on axioms: [propext, Classical.choice, Quot.sound]

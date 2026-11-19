@@ -31,9 +31,8 @@ loop of `1 + i + j`: nineteen, each a Fano surface. This file gives the term of 
 
 ## What is not here
 
-* **That the coefficient is not zero.** Each surface is a disc with seven independent plaquette holonomies
-  (`E − V + 1 = 7`), so each term is a Haar integral of a product of characters; it is not computed here, and the
-  sum over the surfaces is not shown to be nonzero.
+* **That the coefficient is not zero**: in `YMGap/SevenNonzero.lean` (each surface with the loop is a sphere, and
+  for `SU(N)`, `N ≥ 3`, with the Wilson price, `termA = −#(surfaces) · 2 (1/(2N))⁸ (1/N)⁶`).
 * The constant `K` grows with the number of plaquettes (as in `abs_tilt_haar_sub_le`); the Haar kinetic law only
   (zero temporal coupling); one half-step.
 * Nothing on `WordLossContraction`.

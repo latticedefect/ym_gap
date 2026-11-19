@@ -173,6 +173,9 @@ modules of 2026-11-16 have no row here (`ChargeConjugation`, `HagedornGibbsBias`
 | `YMGap/E8Names.lean` | on `PlaquetteCell.lean`, `ProjectedAreas.lean` and `NormTwo.lean`, data by `scratch_e8_appendix/gen_lean.py`: **the names of `E₈`, Moxness's appendix B** (256 rows: word, quantum bits, doubled vector, root, height, 41 named structures, octonions). `rows`, `norm_cases`, `root_count`, `ortho8_iff`, `vecs_nodup`, `bits_all`, `root_shapes`, `half_bits`, `name_counts`; **`hamming_code`**, **`hamming_half`**, `idempot_code`, **`support_code`**, **`support_relabel`** (`ProjectedAreas.supports` is the appendix's Hamming code with axes 3, 4 exchanged); **`paperFano_eq`** (the paper's octonion is `PlaquetteCell`'s Fano plane), `fanoTable_fano`, `fanoTable_eleven`, **`fanoTable_seven`**; `thesisFano_eq`, `thesisCode_weights`, `thesisKernel`, **`hamming_puncture`**, **`hamming_extend`** (the appendix's code is the thesis's Hamming code of Ch 8 §8.5.3b with a parity digit, no relabelling), **`codeLabellings_length`** (168 orderings carry the one to the other); **`slots_nodup`** (480 octonions, one to each root and flip bit); **`pascal_row_nine`**, **`nine_bits`**; `cell24_split`, `H4_split`, `H4_partition`; `D8_norm_two`, **`D8_split`**, `D8_count_eq_normTwo`, `D4_iff`, `cube6_half`; **`root_eq_combo`**, `height_eq`. No door |
 | `YMGap/E8Paths.lean` | on `E8Names.lean`: **the paths of `E₈`, Moxness's appendix A**: every positive root a word in the eight simple roots. `cartan_eq_srm`, `posRoots_norm`, `simple_mem`, **`path_word`**, **`path_length`**, **`path_steps`** (every prefix a root), **`height_counts`**, **`exponents`** (`29, 23, 19, 17, 13, 11, 7, 1`), **`highest`**, `rows_on_paths`, `rows_positive`, `hamming_heights`. No door |
 | `YMGap/H4Fold.lean` | on `E8Block.lean`, `E8Names.lean` and `HalfStepLetters.lean`: **the fold of `E₈` onto `H₄` (the paper's eq. (1))**. `fold_symm`, **`fold_mul_foldInv`** (invertible, against the paper's remark), **`fold_eigen`**, `top_bottom`, `top_twin`; `foldIco`, **`fold_top`**, `twin_coord`, **`par_foldIco`**, `perp_foldIco`; **`unfold_fold`**, `foldIco_injective`, `golden_int_eq`, **`fold_top_injective`** (four golden coordinates determine the vector of `ℤ⁸`); **`images_nodup`**, `shells`, `shell_counts`, **`small_eq_down_big`** (the small shell is `Ico.down` of the big one), **`shell_ratio`**, `par_big`, `par_small`; `big_halves`, **`cell24H4_hurwitz`** (the Hurwitz units), **`H4_shells`**; `icoTr`, **`ico_design`** (letters zero up to spin `11/2`), **`ico_spin_six`**, `ico_after`, **`tetra_vs_ico`**; **`esR_eq_fold`**, **`esRbar_eq_twin`** (the thesis's Elser–Sloane `R` is `φ` times eq. (1) after a signed permutation of `E₈`, `R̄` is `ψ` times the twin), `esR_mulVec`, `esR_sq`, `esPerm_roots`; `quarter`, `quarter_quarter`, `quarter_roots`, `U3_orth`, **`twin_quarter`**, `quarter_AB`, **`quarter_par`**, **`quarter_shells`** (a quarter turn of `E₈` carries the fold to its Galois partner and exchanges the two shells). No door |
+| `YMGap/GolayCode.lean` | Mathlib only; copied from rh-lean (the sphere-packing project's dimension-24 layer, `GolayConcrete.lean` and what it uses), changes in `GolayCode.pin.diff`: **the extended binary Golay code `[24, 12, 8]`**. The systematic encoder `m ↦ (m \| m X)` from 12 letters to 24, `X` the `12 × 12` matrix of the Paley biplane on `ℤ/11`; `squareSet_eq_squares` (added: its blocks are the translates of the nonzero squares mod 11); **`isExtendedBinaryGolayCode_extendedBinaryGolayConcrete`** (linear, `2¹²` words, minimum distance `8` by the kernel). Not on a route |
+| `YMGap/GolayQR.lean` | on `GolayCode.lean`: **the Golay code is the extended quadratic-residue code mod 23**. `qrSet_eq_squares`, `qrCode` (the span of the 23 cyclic shifts of the indicator of the nonzero squares mod 23), `extendL` (parity), `sigma` (a relabelling of the 24 coordinates, `sigma_bijective`); `shift_mem`, `basis_eq` (by the kernel); **`extQRCode_eq_golay`**, **`golay_eq_extendedQR`**, `isExtendedBinaryGolayCode_extQR`. Not on a route |
+| `YMGap/GolayOctads.lean` | on `GolayCode.lean`: **the 759 octads**. `msgOfNat`, `countFrom` (counting by recursion on `ℕ`), `chunk0` … `chunk15` (`decide +kernel`, 256 messages each), `countFrom_step`, **`count_total`**; `msgEquiv`, `msgOfNat_val`, `weight8_messages`; **`weight8Words_card`** (759 words of weight 8), `support_injective`, **`octads_card`** (759 supports). Not on a route |
 | `YMGap/TimeDefectRoute.lean` | on `OpeningTraceWilson.lean`, `HolonomyTrace.lean` and `PhaseGap.lean`: **the time transfer spectra on the route to the terminal**. T7 stated as `SliceTransferBridge` (a gap `Δ` of the slice spectra along the family, `FamilySliceGap`, gives `LatticeGapAbove`); the time-defect inputs of row A4′ along the family at a box of fixed physical size (`FamilyTimeDefect`) and a confined holonomy integral (`FamilyDominated`) each give that gap (`familySliceGapInput_of_timeDefect` from `wilson_gap`, `familySliceGapInput_of_dominated` from `ratio_le_max_letter`); doors `jointExistenceWithGap_of_sliceGap`, `_of_timeDefect`, `_of_dominated`; `beta_nonneg`; T7 split in three, T7b proved (`gap_form_ge`), T7 from T7c (`sliceTransferBridge_of_thermalVanishes`), doors `_of_*_thermal`, `_of_timeDefect_byDefect` |
 | `YMGap/TransferTrace.lean` | on `TimeDefectRoute.lean`: **T7a, first half: a transfer form from quadrature matrices**. `trace_pair` (`tr(A* Hᵘ A Hᵛ) = Σ |B_{nm}|² λ_nᵘ λ_mᵛ` for Hermitian `H`, `B = U* A U`), `trace_pow`, `specOf` (the spectrum of a positive semidefinite matrix of positive trace), `QuadPairs`, `QuadPairs.toPairRep`; `QuadratureForm` (T7a-ii, open), `transferForm_of_quadrature`; `QuadThermal`, `thermalVanishes_of_quadThermal`; door `jointExistenceWithGap_of_timeDefect_quad` |
 | `YMGap/BrickPairs.lean` | on `TransferTrace.lean`: **T7a, second half: the reflected pair of a slab observable is a trace of the kernel**. `pair_trace_tendsto` (`tr(A* Hᵘ A Hᵛ)` of the quadrature matrices converges to the cyclic integral of `P*, Tᵘ, P, Tᵛ`), `pair_closed` (for their `Brick` on a torus of period `2·width + u + v`, that integral is the partition function times the expectation of `(θD)(b) · D(b + width + u)`), `brickQuad` (quadrature pairs at the separations `0, k, 2k`; so every slab observable has a transfer form with `w ≥ 0`). `SlabPairs` (the family's smeared insertions are one slab observable) is proved in `SlabPairs.lean`. Open: `SlabThermal`. Door `jointExistenceWithGap_of_timeDefect_slab` |
@@ -4253,6 +4256,49 @@ native doubling, which would run the trace route at level 0 (positivity of the l
 Checked 2026-11-18: `FluxSplit.lean` compiled alone with `lake env lean -M 20000 -o`, no errors, no warnings;
 `#print axioms` (`scratch_own_start/axioms_fluxsplit.out`) gives only `propext`, `Classical.choice`, `Quot.sound`. It
 imports `FluxSectors.lean`, which is another session's and not committed.
+
+## The Golay code: the rung after E₈ (2026-11-18)
+
+Tom, on the code page's `[7, 4, 3]` and `[8, 4, 4]` (`E8Names`): "look up the golay code and see if that is there as
+well at higher compression or lower"; then "port the golay code into ym_gap", "Yes, prove it" (the construction from 23)
+and "prove the 759 octads in lean". The extended binary Golay code `[24, 12, 8]` keeps the rate of `E₈`'s code (half
+the letters carry the message) at three times the length, and has minimum distance `8` against `4`: it corrects three
+errors where `E₈`'s code corrects one. It is the next rung of the ladder `[7, 4, 3]`, `[8, 4, 4]` (`E₈`), `[24, 12, 8]`
+(Leech), not a different compression.
+
+**The port** (`GolayCode.lean`). rh-lean carries the sphere-packing project's dimension-24 uniqueness layer
+(`intake/raw/thesis_rh/lean_rh_final/SpherePacking/Dim24/Uniqueness/BS81/CodingTheory/`, Lean 4.28 with the module
+system). Its `GolayConcrete.lean` is copied whole with the five definitions and three lemmas it uses from `Defs.lean`,
+`GolayBounds.lean` and `GolayDefs.lean`; at this pin the module markers (`module`, `public`, `@[expose]`) go, and one
+`simpa` becomes `exact` (simp no longer folds `fun i => mx i + my i` into `mx + my`; the two are definitionally equal),
+all in `GolayCode.pin.diff`. The code is the range of the systematic encoder `m ↦ (m | m X)`, `X` the `12 × 12` matrix
+of the Paley biplane `2-(11, 5, 2)` on `ℤ/11`, whose blocks are the translates of `{1, 3, 4, 5, 9}`, the nonzero squares
+mod 11 (`squareSet_eq_squares`, added). `isExtendedBinaryGolayCode_extendedBinaryGolayConcrete`: linear, `2¹²` words,
+minimum distance `8`, the last by the kernel over the 4095 nonzero messages in sixteen chunks.
+
+**The construction from 23** (`GolayQR.lean`). The span of the 23 cyclic shifts of the indicator of the nonzero
+squares mod 23 (`qrSet_eq_squares`) is, by Sage, `QuadraticResidueCode(23, GF(2))`, the cyclic code with generator
+polynomial `x¹¹ + x⁹ + x⁷ + x⁶ + x⁵ + x + 1` (the Lean takes the span as the definition). Extended by a parity digit and
+relabelled by a bijection `sigma` of the 24 coordinates (found by Sage), it is the code built from 11:
+`extQRCode_eq_golay`, `golay_eq_extendedQR`. The two inclusions are kernel checks: each shift lands in the Golay code
+(`shift_mem`; the code is systematic, so membership is a finite check) and each of the twelve Golay generators is a sum
+of shifts (`basis_eq`); linearity does the rest. So the prime 23 gives the code of length `23 + 1 = 24` directly.
+
+**The 759 octads** (`GolayOctads.lean`). `weight8Words_card`: exactly 759 words of weight 8; `octads_card`: 759
+different supports. The messages are numbered by `ℕ` (bit `i` of `n` is letter `i`); `countFrom` counts by recursion
+on `ℕ`; the sixteen chunks of 256 are counted by the kernel (`130, 80, 80, 40, 80, 40, 40, 16, 80, 40, 40, 16, 40, 16,
+16, 5`) and taken off one at a time (`countFrom_step`, `count_total`). Two things learned on the way: a single
+`Finset` count over `Fin 4096` stalls the kernel; and a step that regroups the sum (`simp`, `norm_num`, or a `show`
+comparing `130 + (80 + X)` with `210 + X`) makes the kernel evaluate `countFrom` itself and run out of memory, so the sum
+is left nested and the kernel only adds numerals. The count reaches the messages through `Fin.valEmbedding` and
+Mathlib's `finFunctionFinEquiv` (`msgEquiv`, `msgOfNat_val`).
+
+Receipts: `scratch_golay/` (the compile logs, `#print axioms` of each module, standard axioms only; `weights.py`, the
+weight distribution `1, 759, 2576, 759, 1` by enumeration; `qr23.sage`, `qr23_name.sage`, the QR code and the
+relabelling). Joins nothing to the gauge field or to the classes at 23 of `Level23`; the 759 count is
+`3 · 11 · 23`, arithmetic only. Not here: the Steiner system `S(5, 8, 24)` (it follows from 759 and minimum distance 8
+with rh-lean's bound `weight8_codewords_le_759_of_minDist_ge`, not ported), the other weights as theorems, the
+uniqueness, the Leech lattice. Not on a route.
 
 ## Build
 

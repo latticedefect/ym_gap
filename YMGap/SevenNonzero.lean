@@ -76,8 +76,8 @@ The coefficient in a finite region.
 
 * Other gauge groups (any closed subgroup of `U(N)` is a `Gauge`): the results above need `ScalarCommutant`, the mean
   of `ret` zero, and either a central `ω` with `|ω| = 1`, `ω² ≠ 1` or real traces; no other group is checked here.
-* The constant of `O(s⁸)` grows with the number of plaquettes of the region (`SevenTerm`); the Haar kinetic law only
-  (zero temporal coupling); one half-step.
+* The constant of `O(s⁸)` grows with the number of plaquettes of the region (`SevenTerm`); uniform in the volume in
+  `YMGap/SevenUniform.lean`. The Haar kinetic law only (zero temporal coupling); one half-step.
 * Nothing on the weak-coupling levels below their reference coupling, nor on `WordLossContraction`.
 -/
 

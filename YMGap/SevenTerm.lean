@@ -33,8 +33,8 @@ loop of `1 + i + j`: nineteen, each a Fano surface. This file gives the term of 
 
 * **That the coefficient is not zero**: in `YMGap/SevenNonzero.lean` (each surface with the loop is a sphere, and
   for `SU(N)`, `N ≥ 3`, with the Wilson price, `termA = −#(surfaces) · 2 (1/(2N))⁸ (1/N)⁶`).
-* The constant `K` grows with the number of plaquettes (as in `abs_tilt_haar_sub_le`); the Haar kinetic law only
-  (zero temporal coupling); one half-step.
+* The constant `K` grows with the number of plaquettes (as in `abs_tilt_haar_sub_le`); uniform in the volume in
+  `YMGap/SevenUniform.lean`. The Haar kinetic law only (zero temporal coupling); one half-step.
 * Nothing on `WordLossContraction`.
 -/
 

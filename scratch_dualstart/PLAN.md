@@ -123,3 +123,19 @@ Small `n` (below a threshold `N₀`): `dDual(n) ≤ log closedSum n ≤ 6 n⁴ y
   **`adj_proj`** (n > 4), `liftF`, `projF_liftF`, **`adj_lift`** (n > 4). Next: closedness of `projF '' γ` and of the
   lifted set for a polymer whose bases lie within `r` of a site (`2r + 2 < n`), polymers down/up (`projPoly`,
   `liftPoly`), `Clash` both ways, then clusters.
+
+## Step 4b/4c design, final (after commit a010cb5d6)
+
+* `near x r γ := ∀ p ∈ γ.1, separation x p.1 ≤ r`. `projPoly` (image under `projF`; nonempty, `Conn` via `adj_proj`,
+  closed via `closed_proj`) and `liftPoly` (image under `liftS x`; `Conn` via `adj_lift` plus `liftF p b = liftS x b`
+  by `proj_inj`, closed via `closed_lift`), inverse to each other for near polymers, sizes kept. `Clash` both ways
+  for polymers near `x` (shared face via `projF_inj`; adjacency via `adj_proj`/`adj_lift`).
+* **Root at faces, not sites** (avoids the halo under `proj`): `F z` = union of the face sets of a cluster's polymers;
+  `term z = Σ_{f ∈ F z} term z / |F z|`. `ρ_z = (1/|F z|) Σ_{f ∈ F z} [∀ i, near f.1 r (z i)] ∈ [0, 1]`;
+  `Σ_z term z = Σ_f R_m(f) + Σ_z (1 − ρ_z) term z`, `R_m(f) = Σ_{z : f ∈ F z, ∀ i, near f.1 r (z i)} term z/|F z|`.
+  Through the covering `R_{2n}(f) = R_n(projF f)` (cluster bijection componentwise; `F` maps bijectively; `pot` and so
+  the coefficient kept), and each fibre of `projF` has 16 faces: `Σ_f R_{2n} = 16 Σ_f R_n`.
+* Remainder: `1 − ρ_z > 0` ⇒ two faces of `F z` at base separation `> r`; nonzero coefficient ⇒ the union of supports
+  is linked (Tests + connected conflict graph) ⇒ at least `r + 1` sites ⇒ `coverNumber 0 ≥ r + 1` (radius 0) ⇒ by
+  `connected_pay`/`pay_cover` and the per-site budgets, `Σ_z |(1 − ρ_z) term z| ≤ V K e^{−a (r+1)}`. Take
+  `r = ⌊n/4⌋ − 2`.

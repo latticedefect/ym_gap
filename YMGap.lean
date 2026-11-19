@@ -240,3 +240,5 @@ import YMGap.VortexLetter
 import YMGap.VortexBlock
 import YMGap.SheetKernel
 import YMGap.SheetPurity
+import YMGap.SheetArea
+import YMGap.SheetColour

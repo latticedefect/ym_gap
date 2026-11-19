@@ -945,6 +945,28 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   (`u′_n ≤ u_n`) fails past the first level; the trace form `s′(L) < s(L)` holds in the confined phase at `L ≥ 2`,
   with `ω < 0` there, and the margin condition of `wb_le_of_weight` holds in most of those cases (every case at
   `L ≥ 3` for `β ≤ 0.5`). Open: `SheetWeightBelow` for the Wilson kernels along the family.
+  **`ω ≤ 0` in the areas of two copies (same day, `SheetArea`; Tom: "dilation, thermo ghost"; "Yes, write it"):**
+  with `EvenOddTrace`'s two copies and swap (`E = (Z(n)² + Z(2n))/2`, `O = (Z(n)² − Z(2n))/2`, the odd part the
+  antisymmetric tensors, `KreinPencil`'s areas), `twistDefect_two_nonpos_iff`: `ω_k ≤ 0` ⟺ `O_k/E_k ≤ O/E`, the
+  twisted torus carrying less of two copies on the areas than the untwisted one; `twistDefect_nonpos_iff_purity` for
+  any `b` (cyclic shift of `b` copies); `wb_two_le_iff_area` for finite spectra. It is the thesis's Ch 5 §5.5.5 item
+  (x), "no twisted sector softens before the untwisted one" (Deligne's bound there), for the transfer kernel along the
+  sheet; rh-lean's `hawking_page` has it in its letter model. Searched (dilation, thermo, ghost, Krein, parity,
+  even/odd, doubling, compression; ym_gap, rh-lean notes, thesis): no theorem gives it for the Wilson kernels. Exact
+  `ℤ₂` sectors (`scratch_vortex_letter/sheet_sectors.out`): every nonzero twisted sector sits lower relative to its own
+  vacuum, both phases; with random or anisotropic couplings the sheet inequality fails at `L = 2, 3`
+  (`sheet_structure.out`, `sheet_symmetric.out`), with random positive kernels at every `L` (`sheet_general.out`).
+  **The exchange of the sheet's colour (same day, `SheetColour`; Tom: "the pairs coming together and exchanging";
+  "colour on the miller planes … is what is being exchanged"; "Write it in Lean"):** a twist with `z² = 1` is one
+  colour per coordinate plane, a point of `F₂³` (the untwisted one and the seven of the Fano plane; lines = triples that
+  close). `ColourExchangeAt`, `SheetColourExchange`: the Fano lines through the sheet's colour,
+  `Z(sheet)·Z(c) ≤ Z(sheet + c)·Z` for every colour `c` on a plane `(c, j)`. `xtwistZ_colour_eq`: cut along `j`, the
+  torus with both colours is the twisted trace of the sheet kernel `gtwHeat` with the centre twist of `c`;
+  `colourExchangeAt_iff`, `sheetColourExchange_iff`: the exchange holds exactly when `gtwHeat` carries relatively less
+  weight than `gheat` in the odd sector of `c`, `Z′₁ Z₀ ≤ Z′₀ Z₁`; standard axioms. Tested: the lines through the
+  sheet's colour hold in every case for `ℤ₂` (`sheet_fano.out`) and for `Q8`, `2T` (`fano_nonabelian.out`); the line
+  exchanging two other colours fails for `2T` at `β ≥ 2`; random positive kernels violate every line about half the
+  time (`fano_random.out`). Open: the exchange for the Wilson kernels; not joined to item (x) (lengths `L`, `2L`).
   Not done: `VortexArea`; the whole plane `p = q' = 0`; `TYInequality` itself (its constant `2` is false for `Q8`).
 - To do: C4, `periodic_ode_ratio` (`openai-math/lean/OAI/Probability/ClassicalON/PeriodicODE.lean`): a positive
   periodic `F` with `F'' ≥ −δF` has `F(x)/F(y) ≥ 1 − δP²/2`. It is calculus only; copy it adapted to this pin

@@ -1,0 +1,2 @@
+(a) random sector spectra, 2000 draws: violations at L=1..4: [974, 978, 986, 988]
+(b) T = D K D, K a positive convolution, D invariant, 1000 draws: violations at L=1..4: [476, 484, 484, 482]

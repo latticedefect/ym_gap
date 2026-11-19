@@ -1,0 +1,22 @@
+2x2 beta=0.2: top eigenvalue per sector (normalised by T's vacuum), and dims
+   T   (00) 1.000000 n=8  (01) 0.042466 n=8  (10) 0.042466 n=8  (11) 0.003114 n=8
+   T1  (00) 0.996915 n=8  (01) 0.039054 n=8  (10) 0.039054 n=8  (11) 0.002087 n=8
+2x2 beta=0.5: top eigenvalue per sector (normalised by T's vacuum), and dims
+   T   (00) 1.000000 n=8  (01) 0.360516 n=8  (10) 0.360516 n=8  (11) 0.185623 n=8
+   T1  (00) 0.872922 n=8  (01) 0.205936 n=8  (10) 0.205936 n=8  (11) 0.068287 n=8
+2x2 beta=1.0: top eigenvalue per sector (normalised by T's vacuum), and dims
+   T   (00) 1.000000 n=8  (01) 0.920911 n=8  (10) 0.920911 n=8  (11) 0.853599 n=8
+   T1  (00) 0.230500 n=8  (01) 0.157552 n=8  (10) 0.157552 n=8  (11) 0.115522 n=8
+2x3 beta=0.2: top eigenvalue per sector (normalised by T's vacuum), and dims
+   T   (00) 1.000000 n=32  (01) 0.007911 n=32  (10) 0.042592 n=32  (11) 0.000660 n=35
+   T1  (00) 0.999878 n=32  (01) 0.007761 n=32  (10) 0.040754 n=32  (11) 0.000512 n=35
+2x3 beta=0.5: top eigenvalue per sector (normalised by T's vacuum), and dims
+   T   (00) 1.000000 n=32  (01) 0.182366 n=32  (10) 0.398595 n=32  (11) 0.127427 n=32
+   T1  (00) 0.959544 n=32  (01) 0.121355 n=32  (10) 0.276510 n=32  (11) 0.056903 n=32
+2x3 beta=1.0: top eigenvalue per sector (normalised by T's vacuum), and dims
+   T   (00) 1.000000 n=32  (01) 0.886374 n=32  (10) 0.985993 n=32  (11) 0.876658 n=32
+   T1  (00) 0.241743 n=32  (01) 0.156643 n=32  (10) 0.193636 n=32  (11) 0.132459 n=32
+python3 sheet_sectors.py 2>&1  151.05s user 8.27s system 91% cpu 2:53.31 total
+tee sheet_sectors.out  0.00s user 0.00s system 0% cpu 2:53.31 total
+
+[exited with code 0]

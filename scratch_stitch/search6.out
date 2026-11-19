@@ -1,0 +1,903 @@
+### [YangMills.TraceConcentration.Spectrum.s, LE.le] (theorems): 17 hits
+YangMills.BlockPeriod.s_le_ratio_pow : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) {r : ℝ},
+  (∀ (i : ι), i ≠ S.top → S.lam i / S.lam S.top ≤ r) → ∀ {N N' : ℕ}, N ≤ N' → S.s N' ≤ r ^ (N' - N) * S.s N
+YangMills.TraceConcentration.Spectrum.one_add_s_le_exp : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) (n : ℕ), 1 + S.s n ≤ Real.exp (S.p n)
+YangMills.ChessThermal.thermalPart_sq_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) (w : ι → ι → ℝ) (k R : ℕ),
+  YangMills.TimeDefectRoute.thermalPart S w k R ^ 2 ≤ (∑ m, (∑ n, w m n) ^ 2) * S.s (2 * (R + 2 * k))
+YangMills.HolonomyTrace.s_le_of_dominated : ∀ {α : Type u_1} [inst : Fintype α] (L : YangMills.HolonomyTrace.Letters α)
+  {ι : Type u_2} [inst_1 : Fintype ι] (S : YangMills.TraceConcentration.Spectrum ι) {n K : ℕ},
+  L.z n < 1 → YangMills.HolonomyTrace.Dominated L S n K → S.s n ≤ Real.exp (L.B n) - 1
+YangMills.BlockRoute.s_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] (S : YangMills.TraceConcentration.Spectrum ι)
+  (b N : ℕ), 1 ≤ b → S.s (b * N) ≤ S.s N ^ b
+YangMills.CubicClock.ratio_pow_le_s : ∀ {κ : Type u_1} [inst : Fintype κ] (S : YangMills.TraceConcentration.Spectrum κ)
+  (N : ℕ) {j : κ}, j ≠ S.top → (S.lam j / S.lam S.top) ^ N ≤ S.s N
+YangMills.TraceConcentration.Spectrum.s_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) (n : ℕ), 0 ≤ S.s n
+YangMills.EvenOddTrace.oddTr_ge : ∀ {ι : Type u_1} [inst : Fintype ι] (S : YangMills.TraceConcentration.Spectrum ι)
+  (n : ℕ), S.lam S.top ^ (2 * n) * S.s n ≤ YangMills.EvenOddTrace.oddTr S n
+YangMills.BoxWinding.wb_mul_le : ∀ {κ : Type u_1} [inst : Fintype κ] (S : YangMills.TraceConcentration.Spectrum κ)
+  (b n : ℕ), 1 ≤ b → YangMills.BoxWinding.wb S b (b * n) ≤ ↑b * S.s n ^ b
+YangMills.ConfinedTrace.exists_s_lt_one : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) {r : ℝ},
+  0 ≤ r → r < 1 → (∀ (i : ι), i ≠ S.top → S.lam i / S.lam S.top ≤ r) → ∃ N₀, 0 < N₀ ∧ ∀ (N : ℕ), N₀ ≤ N → S.s N < 1
+YangMills.BlockRoute.p_le_two_s : ∀ {ι : Type u_1} [inst : Fintype ι] (S : YangMills.TraceConcentration.Spectrum ι)
+  (N : ℕ), S.p N ≤ 2 * S.s N
+YangMills.SheetPurity.wb_le_of_weight : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]
+  (S : YangMills.TraceConcentration.Spectrum ι) (S' : YangMills.TraceConcentration.Spectrum κ) {b L : ℕ},
+  1 ≤ b → S'.s L ≤ S.s L - S.s L ^ b * (1 + S.s L) / ↑b → YangMills.BoxWinding.wb S' b L ≤ YangMills.BoxWinding.wb S b L
+YangMills.TraceConcentration.Spectrum.s_le : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) (n : ℕ), S.s n ≤ S.p n * Real.exp (S.p n)
+YangMills.BoxWinding.log_s_le_wb : ∀ {κ : Type u_1} [inst : Fintype κ] (S : YangMills.TraceConcentration.Spectrum κ)
+  (b n : ℕ), 1 ≤ b → (↑b - 1) * Real.log (1 + S.s n) ≤ YangMills.BoxWinding.wb S b n
+YangMills.TraceConcentration.Spectrum.s_two_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) [DecidableEq ι] (n : ℕ), S.s (2 * n) ≤ S.s n ^ 2
+YangMills.TimeDefectRoute.thermalPart_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) (w : ι → ι → ℝ) (k R : ℕ) {W : ℝ},
+  (∀ (m : ι), ∑ n, w m n ≤ W) → YangMills.TimeDefectRoute.thermalPart S w k R ≤ W * S.s (R + 2 * k)
+YangMills.TraceLadder.excited_le : ∀ {ι : Type u_1} [inst : Fintype ι] (S : YangMills.TraceConcentration.Spectrum ι)
+  (n : ℕ), 0 < YangMills.EvenOddTrace.oddTr S n → S.s n ≤ 2 / (YangMills.TraceLadder.traceLadder S n - 2)
+### [YangMills.TraceConcentration.Spectrum.s, LT.lt] (theorems): 5 hits
+YangMills.HolonomyTrace.s_le_of_dominated : ∀ {α : Type u_1} [inst : Fintype α] (L : YangMills.HolonomyTrace.Letters α)
+  {ι : Type u_2} [inst_1 : Fintype ι] (S : YangMills.TraceConcentration.Spectrum ι) {n K : ℕ},
+  L.z n < 1 → YangMills.HolonomyTrace.Dominated L S n K → S.s n ≤ Real.exp (L.B n) - 1
+YangMills.ConfinedTrace.dominated_own : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) {n : ℕ},
+  0 < n → S.s n < 1 → YangMills.HolonomyTrace.Dominated (YangMills.ConfinedTrace.own S) S n 1
+YangMills.ConfinedTrace.exists_s_lt_one : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) {r : ℝ},
+  0 ≤ r → r < 1 → (∀ (i : ι), i ≠ S.top → S.lam i / S.lam S.top ≤ r) → ∃ N₀, 0 < N₀ ∧ ∀ (N : ℕ), N₀ ≤ N → S.s N < 1
+YangMills.ConfinedTrace.own_z : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (S : YangMills.TraceConcentration.Spectrum ι) {n : ℕ}, 0 < n → (YangMills.ConfinedTrace.own S).z n = S.s n
+YangMills.TraceLadder.excited_le : ∀ {ι : Type u_1} [inst : Fintype ι] (S : YangMills.TraceConcentration.Spectrum ι)
+  (n : ℕ), 0 < YangMills.EvenOddTrace.oddTr S n → S.s n ≤ 2 / (YangMills.TraceLadder.traceLadder S n - 2)
+### [YM.Analysis.NNKernel, YM.TimeKernel.closed, LE.le] (theorems): 9 hits
+YangMills.SliceDoubling.closed_defect_double_le : ∀ {X : Type u_1} [inst : MeasurableSpace X]
+  (μ : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X]
+  [CompactSpace X] [SecondCountableTopology X] (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < (YM.TimeKernel.closed μ (List.replicate M T)).re) →
+        ∀ {N : ℕ},
+          0 < N →
+            2 * Real.log (YM.TimeKernel.closed μ (List.replicate N T)).re -
+                  Real.log (YM.TimeKernel.closed μ (List.replicate (2 * N) T)).re <
+                1 / 4 →
+              2 * Real.log (YM.TimeKernel.closed μ (List.replicate (2 * N) T)).re -
+                  Real.log (YM.TimeKernel.closed μ (List.replicate (2 * (2 * N)) T)).re ≤
+                4 *
+                  (2 * Real.log (YM.TimeKernel.closed μ (List.replicate N T)).re -
+                      Real.log (YM.TimeKernel.closed μ (List.replicate (2 * N) T)).re) ^
+                    2
+YangMills.VortexBlock.excited_share_mul_le : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  {q : ℕ} [inst_6 : NeZero q] {ρ : YangMills.FluxSectors.Twists μ q} {T : YM.TimeKernel.K X},
+  YangMills.FluxCost.Invariant ρ T →
+    YM.Analysis.NNKernel T →
+      Continuous (Function.uncurry T) →
+        ∀ {N N' b : ℕ},
+          1 ≤ b →
+            N' + 1 = b * (N + 1) →
+              0 < (YM.TimeKernel.closed μ (List.replicate (N + 1) T)).re →
+                0 < (YM.TimeKernel.closed μ (List.replicate (N' + 1) T)).re →
+                  YangMills.VortexSquare.excited ρ T N' / (YM.TimeKernel.closed μ (List.replicate (N' + 1) T)).re ≤
+                    (YangMills.VortexSquare.excited ρ T N / (YM.TimeKernel.closed μ (List.replicate (N + 1) T)).re) ^
+                        b *
+                      ((YM.TimeKernel.closed μ (List.replicate (N + 1) T)).re ^ b /
+                        (YM.TimeKernel.closed μ (List.replicate (N' + 1) T)).re)
+YangMills.FluxCost.double_le_noFlux : ∀ {X : Type u_1} [inst : MeasurableSpace X] [inst_1 : MetricSpace X]
+  [BorelSpace X] [CompactSpace X] [SecondCountableTopology X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] {q : ℕ} [inst_6 : NeZero q] {ρ : YangMills.FluxSectors.Twists μ q}
+  {T : YM.TimeKernel.K X},
+  YangMills.FluxCost.Invariant ρ T →
+    YM.Analysis.NNKernel T →
+      Continuous (Function.uncurry T) →
+        ∀ (N : ℕ) (r : ZMod q → ℝ),
+          (∀ (k : ZMod q), YangMills.FluxSectors.twTrace μ T (ρ.act k) N = ↑(r k)) →
+            (∀ (k : ZMod q), 0 ≤ r k) →
+              (YM.TimeKernel.closed μ (List.replicate (2 * (N + 1)) T)).re ≤
+                ((↑q)⁻¹ * ∑ k, r k) * (YM.TimeKernel.closed μ (List.replicate (N + 1) T)).re
+YangMills.SliceGaussLaw.closed_replicate_nonneg : ∀ {X : Type u_1} [inst : MeasurableSpace X]
+  (μ : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X]
+  [CompactSpace X] [SecondCountableTopology X] (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) → ∀ {N : ℕ}, 0 < N → 0 ≤ (YM.TimeKernel.closed μ (List.replicate N T)).re
+YangMills.SliceGap.closed_replicate_bounds : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X]
+  [SecondCountableTopology X] (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      ∀ (t : X → X → ℝ),
+        (∀ (x y : X), T x y = ↑(t x y)) →
+          ∀ {c C : ℝ},
+            0 ≤ c →
+              (∀ (x y : X), c ≤ t x y) →
+                (∀ (x y : X), t x y ≤ C) →
+                  ∀ (m : ℕ),
+                    c ^ (m + 1) ≤ (YM.TimeKernel.closed μ (List.replicate (m + 1) T)).re ∧
+                      (YM.TimeKernel.closed μ (List.replicate (m + 1) T)).re ≤ C ^ (m + 1)
+YangMills.VortexSquare.excited_share_double_le : ∀ {X : Type u_1} [inst : MeasurableSpace X] [inst_1 : MetricSpace X]
+  [BorelSpace X] [CompactSpace X] [SecondCountableTopology X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] {q : ℕ} [inst_6 : NeZero q] {ρ : YangMills.FluxSectors.Twists μ q}
+  {T : YM.TimeKernel.K X},
+  YangMills.FluxCost.Invariant ρ T →
+    YM.Analysis.NNKernel T →
+      Continuous (Function.uncurry T) →
+        ∀ (N : ℕ),
+          0 < (YM.TimeKernel.closed μ (List.replicate (2 * (N + 1)) T)).re →
+            YangMills.VortexSquare.excited ρ T (2 * N + 1) /
+                (YM.TimeKernel.closed μ (List.replicate (2 * (N + 1)) T)).re ≤
+              (YangMills.VortexSquare.excited ρ T N / (YM.TimeKernel.closed μ (List.replicate (N + 1) T)).re) ^ 2 *
+                ((YM.TimeKernel.closed μ (List.replicate (N + 1) T)).re ^ 2 /
+                  (YM.TimeKernel.closed μ (List.replicate (2 * (N + 1)) T)).re)
+YM.TimeKernel.passage : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsFiniteMeasure μ] {n : ℕ} (T : YM.TimeKernel.K X) [inst_2 : MetricSpace X] [BorelSpace X]
+  [CompactSpace X] [SecondCountableTopology X] (B : Fin n → YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    YM.TimeKernel.possible T →
+      (∀ (i : Fin n), YM.TimeKernel.possible (B i)) →
+        ∀ {width N p m : ℕ},
+          N = (p + p) * width →
+            0 < p →
+              0 < width →
+                ∀ (R : ℝ),
+                  0 < R →
+                    YM.TimeKernel.closed μ (List.replicate N T) = ↑R →
+                      ∀ {Y Z : Fin n → ℕ},
+                        n * width + ∑ i, Y i = N →
+                          ∀ (i j : Fin n),
+                            i ≠ j →
+                              Y i + m = Z i →
+                                Z j + m = Y j →
+                                  (∀ (a : Fin n), a ≠ i → a ≠ j → Y a = Z a) →
+                                    ∀ (r : ℝ),
+                                      0 < r →
+                                        (∀ (i : Fin n), 2 * r < ↑(Y i)) →
+                                          ↑m ≤ r →
+                                            ∀ (K : Fin n → ℝ),
+                                              (∀ (i : Fin n),
+                                                  ‖YM.TimeKernel.closed μ (YM.TimeKernel.multiply (B i) p)‖ ^
+                                                      YM.Holder.rate p ≤
+                                                    K i * R ^ YM.Holder.rate p) →
+                                                ‖YM.TimeKernel.closed μ (YM.TimeKernel.along T B Z) -
+                                                      YM.TimeKernel.closed μ (YM.TimeKernel.along T B Y)‖ ≤
+                                                  (R * ∏ i, K i) / r * ↑m
+YangMills.SliceGaussLaw.closed_replicate_double_le : ∀ {X : Type u_1} [inst : MeasurableSpace X]
+  (μ : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X]
+  [CompactSpace X] [SecondCountableTopology X] (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      ∀ {N : ℕ},
+        0 < N →
+          (YM.TimeKernel.closed μ (List.replicate (2 * N) T)).re ≤ (YM.TimeKernel.closed μ (List.replicate N T)).re ^ 2
+YangMills.VortexBlock.closed_replicate_mul_le : ∀ {X : Type u_1} [inst : MeasurableSpace X]
+  (μ : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X]
+  [CompactSpace X] [SecondCountableTopology X] (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      ∀ {N : ℕ},
+        0 < N →
+          ∀ {b : ℕ},
+            1 ≤ b →
+              (YM.TimeKernel.closed μ (List.replicate (b * N) T)).re ≤
+                (YM.TimeKernel.closed μ (List.replicate N T)).re ^ b
+### [YangMills.SpaceTick.Zc, LE.le] (theorems): 14 hits
+YangMills.SpaceTick.odd_double_le : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {N : ℕ}, 0 < N → YangMills.SpaceTick.odd μ T (2 * N) ≤ YangMills.SpaceTick.odd μ T N ^ 2
+YangMills.SpaceTick.dfc_double_le : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {N : ℕ},
+          0 < N →
+            YangMills.SpaceTick.dfc μ T N ≤ 1 / 4 →
+              YangMills.SpaceTick.dfc μ T (2 * N) ≤ 4 * YangMills.SpaceTick.dfc μ T N ^ 2
+YangMills.BoxWinding.tendsto_wb : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [inst_3 : BorelSpace X] [inst_4 : CompactSpace X]
+  [SecondCountableTopology X] (T : YM.TimeKernel.K X) (h : YM.Analysis.NNKernel T),
+  Continuous (Function.uncurry T) →
+    (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+      ∀ {b N : ℕ},
+        1 ≤ b →
+          0 < N →
+            Filter.Tendsto
+              (fun k =>
+                ↑b * Real.log (YangMills.SliceGaussLaw.quadZ μ T h k N) -
+                  Real.log (YangMills.SliceGaussLaw.quadZ μ T h k (b * N)))
+              Filter.atTop (nhds (YangMills.BoxWinding.wind μ T b N))
+YangMills.TorusFactor.lineL_add_le : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ (N M : ℕ),
+          YangMills.SpaceTick.lineL μ T (N + M) ≤ YangMills.SpaceTick.lineL μ T N + YangMills.SpaceTick.lineL μ T M
+YangMills.SpaceTick.lineL_sq : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ (N : ℕ),
+          2 * YangMills.SpaceTick.lineL μ T N - YangMills.SpaceTick.lineL μ T (2 * N) ≤ 1 / 4 →
+            2 * YangMills.SpaceTick.lineL μ T (2 * N) - YangMills.SpaceTick.lineL μ T (2 * (2 * N)) ≤
+              4 * (2 * YangMills.SpaceTick.lineL μ T N - YangMills.SpaceTick.lineL μ T (2 * N)) ^ 2
+YangMills.BoxWinding.dfc_le_wind : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b N : ℕ},
+          2 ≤ b →
+            0 < N → YangMills.SpaceTick.dfc μ T N ≤ 2 * (Real.exp (YangMills.BoxWinding.wind μ T b N / (↑b - 1)) - 1)
+YangMills.TorusFactor.Zc_add_le : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {N M : ℕ},
+          0 < N →
+            0 < M → YangMills.SpaceTick.Zc μ T (N + M) ≤ YangMills.SpaceTick.Zc μ T N * YangMills.SpaceTick.Zc μ T M
+YangMills.SheetPurity.wind_le_of_weightBelow : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [inst_3 : BorelSpace X] [inst_4 : CompactSpace X]
+  [SecondCountableTopology X] (T T' : YM.TimeKernel.K X) (h : YM.Analysis.NNKernel T) (h' : YM.Analysis.NNKernel T'),
+  Continuous (Function.uncurry T) →
+    Continuous (Function.uncurry T') →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T' M) →
+          ∀ {b L : ℕ},
+            1 ≤ b →
+              0 < L →
+                YangMills.SheetPurity.WeightBelow T T' h h' b L →
+                  YangMills.BoxWinding.wind μ T' b L ≤ YangMills.BoxWinding.wind μ T b L
+YangMills.BoxWinding.lineL_wind_nonneg : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b : ℕ}, 1 ≤ b → ∀ (N : ℕ), 0 ≤ ↑b * YangMills.SpaceTick.lineL μ T N - YangMills.SpaceTick.lineL μ T (b * N)
+YangMills.BoxWinding.wind_nonneg : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b N : ℕ}, 1 ≤ b → 0 < N → 0 ≤ YangMills.BoxWinding.wind μ T b N
+YangMills.SpaceTick.lineL_nonneg : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ (N : ℕ), 0 ≤ 2 * YangMills.SpaceTick.lineL μ T N - YangMills.SpaceTick.lineL μ T (2 * N)
+YangMills.BoxWinding.lineL_wind_pow : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b : ℕ},
+          2 ≤ b →
+            ∀ (N : ℕ),
+              (↑b * YangMills.SpaceTick.lineL μ T N - YangMills.SpaceTick.lineL μ T (b * N)) / ↑b ≤ 1 / 4 →
+                (↑b * YangMills.SpaceTick.lineL μ T (b * N) - YangMills.SpaceTick.lineL μ T (b * (b * N))) / ↑b ≤
+                  (4 * ((↑b * YangMills.SpaceTick.lineL μ T N - YangMills.SpaceTick.lineL μ T (b * N)) / ↑b)) ^ b
+YangMills.BoxWinding.wind_pow : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b N : ℕ},
+          2 ≤ b →
+            0 < N →
+              YangMills.BoxWinding.wind μ T b N / ↑b ≤ 1 / 4 →
+                YangMills.BoxWinding.wind μ T b (b * N) / ↑b ≤ (4 * (YangMills.BoxWinding.wind μ T b N / ↑b)) ^ b
+YangMills.SpaceTick.dfc_nonneg : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) → ∀ {N : ℕ}, 0 < N → 0 ≤ YangMills.SpaceTick.dfc μ T N
+### [YangMills.BoxWinding.wind, LE.le] (theorems): 5 hits
+YangMills.BoxWinding.tendsto_wb : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [inst_3 : BorelSpace X] [inst_4 : CompactSpace X]
+  [SecondCountableTopology X] (T : YM.TimeKernel.K X) (h : YM.Analysis.NNKernel T),
+  Continuous (Function.uncurry T) →
+    (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+      ∀ {b N : ℕ},
+        1 ≤ b →
+          0 < N →
+            Filter.Tendsto
+              (fun k =>
+                ↑b * Real.log (YangMills.SliceGaussLaw.quadZ μ T h k N) -
+                  Real.log (YangMills.SliceGaussLaw.quadZ μ T h k (b * N)))
+              Filter.atTop (nhds (YangMills.BoxWinding.wind μ T b N))
+YangMills.BoxWinding.dfc_le_wind : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b N : ℕ},
+          2 ≤ b →
+            0 < N → YangMills.SpaceTick.dfc μ T N ≤ 2 * (Real.exp (YangMills.BoxWinding.wind μ T b N / (↑b - 1)) - 1)
+YangMills.SheetPurity.wind_le_of_weightBelow : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [inst_3 : BorelSpace X] [inst_4 : CompactSpace X]
+  [SecondCountableTopology X] (T T' : YM.TimeKernel.K X) (h : YM.Analysis.NNKernel T) (h' : YM.Analysis.NNKernel T'),
+  Continuous (Function.uncurry T) →
+    Continuous (Function.uncurry T') →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T' M) →
+          ∀ {b L : ℕ},
+            1 ≤ b →
+              0 < L →
+                YangMills.SheetPurity.WeightBelow T T' h h' b L →
+                  YangMills.BoxWinding.wind μ T' b L ≤ YangMills.BoxWinding.wind μ T b L
+YangMills.BoxWinding.wind_nonneg : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b N : ℕ}, 1 ≤ b → 0 < N → 0 ≤ YangMills.BoxWinding.wind μ T b N
+YangMills.BoxWinding.wind_pow : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] [inst_2 : MetricSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X]
+  (T : YM.TimeKernel.K X),
+  YM.Analysis.NNKernel T →
+    Continuous (Function.uncurry T) →
+      (∀ (M : ℕ), 0 < M → 0 < YangMills.SpaceTick.Zc μ T M) →
+        ∀ {b N : ℕ},
+          2 ≤ b →
+            0 < N →
+              YangMills.BoxWinding.wind μ T b N / ↑b ≤ 1 / 4 →
+                YangMills.BoxWinding.wind μ T b (b * N) / ↑b ≤ (4 * (YangMills.BoxWinding.wind μ T b N / ↑b)) ^ b
+### names [sheet,
+ corner,
+ swap,
+ flip,
+ mirror,
+ dual,
+ soft,
+ massive,
+ excited,
+ gapabove,
+ upper_gap,
+ trial,
+ variational] under [YangMills]: 523 hits
+[YangMills.CommutatorBound.abs_cornerAvg_le,
+ YangMills.CommutatorBound.cornerAvg,
+ YangMills.CommutatorBound.cornerAvg.eq_1,
+ YangMills.CommutatorForm.I11_swap,
+ YangMills.CommutatorForm.commBase_swap,
+ YangMills.CornerTwist.Corners,
+ YangMills.CornerTwist.Corners.a,
+ YangMills.CornerTwist.Corners.b,
+ YangMills.CornerTwist.Corners.base,
+ YangMills.CornerTwist.Corners.c,
+ YangMills.CornerTwist.Corners.casesOn,
+ YangMills.CornerTwist.Corners.ctorIdx,
+ YangMills.CornerTwist.Corners.d,
+ YangMills.CornerTwist.Corners.exact_mul,
+ YangMills.CornerTwist.Corners.ext,
+ YangMills.CornerTwist.Corners.ext.match_1,
+ YangMills.CornerTwist.Corners.ext_iff,
+ YangMills.CornerTwist.Corners.mk,
+ YangMills.CornerTwist.Corners.mk.inj,
+ YangMills.CornerTwist.Corners.mk.injEq,
+ YangMills.CornerTwist.Corners.mk.noConfusion,
+ YangMills.CornerTwist.Corners.mk.sizeOf_spec,
+ YangMills.CornerTwist.Corners.move,
+ YangMills.CornerTwist.Corners.move.eq_1,
+ YangMills.CornerTwist.Corners.move_move,
+ YangMills.CornerTwist.Corners.noConfusion,
+ YangMills.CornerTwist.Corners.noConfusionType,
+ YangMills.CornerTwist.Corners.one,
+ YangMills.CornerTwist.Corners.one.eq_1,
+ YangMills.CornerTwist.Corners.rec,
+ YangMills.CornerTwist.Corners.recOn,
+ YangMills.CornerTwist.biTwist,
+ YangMills.CornerTwist.cellZ_eq_cornerZ_moved,
+ YangMills.CornerTwist.continuous_cornerEnergy,
+ YangMills.CornerTwist.continuous_cornerPlaquette,
+ YangMills.CornerTwist.cornerEnergy,
+ YangMills.CornerTwist.cornerEnergy_base,
+ YangMills.CornerTwist.cornerEnergy_biTwist,
+ YangMills.CornerTwist.cornerPlaquette,
+ YangMills.CornerTwist.cornerPlaquette_base,
+ YangMills.CornerTwist.cornerPlaquette_biTwist,
+ YangMills.CornerTwist.cornerZ,
+ YangMills.CornerTwist.cornerZ_base,
+ YangMills.CornerTwist.cornerZ_biTwist,
+ YangMills.CornerTwist.cornerZ_exact,
+ YangMills.CornerTwist.cornerZ_free,
+ YangMills.CornerTwist.cornerZ_pinned,
+ YangMills.CornerTwist.measurePreserving_biTwist,
+ YangMills.CornerTwist.pin_biTwist,
+ YangMills.CornerTwist.pinnedLaw_biTwist,
+ YangMills.E8Names.Name.dualSnub24,
+ YangMills.E8Names.Name.dualSnub24.elim,
+ YangMills.E8Names.Name.dualSnub24.sizeOf_spec,
+ YangMills.E8Names.swap34,
+ YangMills.FirstFlip.abs_integral_mul_le_of_floor,
+ YangMills.FirstFlip.abs_integral_mul_le_of_link_floor,
+ YangMills.FirstFlip.abs_tilt_le_of_link_mean_zero,
+ YangMills.FirstFlip.abs_tilt_word_le,
+ YangMills.FirstFlip.abs_tilt_word_le_words,
+ YangMills.FirstFlip.abs_weight2_word_le,
+ YangMills.FirstFlip.abs_weight2_word_le_uniform,
+ YangMills.FirstFlip.continuous_density,
+ YangMills.FirstFlip.density,
+ YangMills.FirstFlip.density_floor,
+ YangMills.FirstFlip.density_pos,
+ YangMills.FirstFlip.faces_through_card_le,
+ YangMills.FirstFlip.integral_density_pos,
+ YangMills.FirstFlip.integral_word_link,
+ YangMills.FirstFlip.potential_osc,
+ YangMills.FirstFlip.tilt_eq_density,
+ YangMills.Flip167.FlipOdd,
+ YangMills.Flip167.brandt167_flip,
+ YangMills.Flip167.brandt167_three_flip,
+ YangMills.Flip167.cross,
+ YangMills.Flip167.cross.eq_1,
+ YangMills.Flip167.cross_flip,
+ YangMills.Flip167.flip167,
+ YangMills.Flip167.flip167_fixed,
+ YangMills.Flip167.flip167_flip,
+ YangMills.Flip167.flip167_involutive,
+ YangMills.Flip167.flip167_pairs,
+ YangMills.Flip167.flipOdd_fixed,
+ YangMills.Flip167.flipOdd_step_three,
+ YangMills.Flip167.flipOdd_step_two,
+ YangMills.Flip167.flipOdd_wsum,
+ YangMills.Flip167.golden,
+ YangMills.Flip167.golden.eq_1,
+ YangMills.Flip167.golden_bound_three,
+ YangMills.Flip167.golden_sum,
+ YangMills.Flip167.golden_three,
+ YangMills.Flip167.golden_three_flip,
+ YangMills.Flip167.golden_two,
+ YangMills.Flip167.golden_two_flip,
+ YangMills.Flip167.mass167_flip,
+ YangMills.Flip167.odd_three_contracts,
+ YangMills.Flip167.odd_two_contracts,
+ YangMills.Flip167.rateThree,
+ YangMills.Flip167.rateThree.eq_1,
+ YangMills.Flip167.rate_three_eq,
+ YangMills.Flip167.step_three,
+ YangMills.Flip167.step_three_flip,
+ YangMills.Flip167.step_two,
+ YangMills.Flip167.step_two_flip,
+ YangMills.Flip167.sum_mul_odd,
+ YangMills.Flip167.sum_table_flip,
+ YangMills.Flip167.two_three_conjugate,
+ YangMills.FluxSectors.connect_sheet,
+ YangMills.FluxSectors.connect_sheet_right,
+ YangMills.FluxSectors.heat_sheet,
+ YangMills.FluxSectors.heat_sheet_right,
+ YangMills.FluxSectors.potential_sheet,
+ YangMills.FluxSectors.sheetField,
+ YangMills.FluxSectors.sheetField.eq_1,
+ YangMills.FluxSectors.sheetField_central,
+ YangMills.FluxSectors.sheetField_forward,
+ YangMills.FluxSectors.sheetField_one,
+ YangMills.FluxSectors.sheetPow,
+ YangMills.FluxSectors.sheetPow.eq_1,
+ YangMills.FluxSectors.sheetPow_add,
+ YangMills.FluxSectors.sheetPow_zero,
+ YangMills.FluxSectors.sheetTwist,
+ YangMills.FluxSectors.sheetTwist_one,
+ YangMills.FluxSectors.sheetTwist_spatial,
+ YangMills.FluxSectors.smallLoop_sheet,
+ YangMills.FluxSectors.weight_sheet,
+ YangMills.FluxSectors.weight_sheet_right,
+ YangMills.FluxSplit.excited_eq,
+ YangMills.FluxSplit.excited_wilson,
+ YangMills.FourthWard.cornersN,
+ YangMills.FourthWard.cornersN.congr_simp,
+ YangMills.FourthWard.cornersR,
+ YangMills.FourthWard.cornersR.congr_simp,
+ YangMills.GapAbove,
+ YangMills.GapCertificate.gapAbove_iff_gapForm,
+ YangMills.GoldenJacobian.cases_flip,
+ YangMills.GoldenJacobian.flipOdd_iff,
+ YangMills.HalfStepFamily.HeatPerFlip,
+ YangMills.HalfStepFamily.heat_per_flip,
+ YangMills.HorizonFlip.aSq,
+ YangMills.HorizonFlip.add_flip,
+ YangMills.HorizonFlip.after_flip_order,
+ YangMills.HorizonFlip.axisRatioSq_eq_share,
+ YangMills.HorizonFlip.axisRatioSq_rMinus,
+ YangMills.HorizonFlip.axisRatioSq_rPlus,
+ YangMills.HorizonFlip.complex_horizon,
+ YangMills.HorizonFlip.constants_two,
+ YangMills.HorizonFlip.cosh_half_log_two_sq,
+ YangMills.HorizonFlip.cubic_cancel_twentyfour,
+ YangMills.HorizonFlip.cubic_hexagonal_cancel,
+ YangMills.HorizonFlip.edge,
+ YangMills.HorizonFlip.electron_complex_horizon,
+ YangMills.HorizonFlip.electron_no_real_horizon,
+ YangMills.HorizonFlip.ergo,
+ YangMills.HorizonFlip.ergoM,
+ YangMills.HorizonFlip.ergoM_equator,
+ YangMills.HorizonFlip.ergoM_pole,
+ YangMills.HorizonFlip.ergoP,
+ YangMills.HorizonFlip.ergoP_equator,
+ YangMills.HorizonFlip.ergoP_pole,
+ YangMills.HorizonFlip.ergo_touch,
+ YangMills.HorizonFlip.flattening_values,
+ YangMills.HorizonFlip.flip,
+ YangMills.HorizonFlip.flipAt,
+ YangMills.HorizonFlip.flipAt_half,
+ YangMills.HorizonFlip.flipAt_one,
+ YangMills.HorizonFlip.flipAt_reverses,
+ YangMills.HorizonFlip.flipAt_sub_mass,
+ YangMills.HorizonFlip.flipAt_third,
+ YangMills.HorizonFlip.flipAt_third_scale,
+ YangMills.HorizonFlip.flipAt_two_thirds,
+ YangMills.HorizonFlip.flipAt_zero,
+ YangMills.HorizonFlip.flip_ergo,
+ YangMills.HorizonFlip.flip_ergoM,
+ YangMills.HorizonFlip.flip_ergoP,
+ YangMills.HorizonFlip.flip_flip,
+ YangMills.HorizonFlip.flip_four,
+ YangMills.HorizonFlip.flip_is_level,
+ YangMills.HorizonFlip.flip_mass,
+ YangMills.HorizonFlip.flip_one,
+ YangMills.HorizonFlip.flip_rMinus,
+ YangMills.HorizonFlip.flip_rPlus,
+ YangMills.HorizonFlip.flip_sqrt_three_neg,
+ YangMills.HorizonFlip.flip_sqrt_two,
+ YangMills.HorizonFlip.flip_sub_mass,
+ YangMills.HorizonFlip.flip_two,
+ YangMills.HorizonFlip.flip_zero,
+ YangMills.HorizonFlip.foldASq,
+ YangMills.HorizonFlip.foldErgoP,
+ YangMills.HorizonFlip.foldErgoP_equator,
+ YangMills.HorizonFlip.foldErgoP_pole,
+ YangMills.HorizonFlip.foldFlipAt,
+ YangMills.HorizonFlip.foldFlipAt_centre,
+ YangMills.HorizonFlip.foldFlipAt_ergo,
+ YangMills.HorizonFlip.foldFlipAt_three,
+ YangMills.HorizonFlip.foldHorizon,
+ YangMills.HorizonFlip.foldHorizon_factor,
+ YangMills.HorizonFlip.foldHorizon_scale,
+ YangMills.HorizonFlip.foldHorizon_three,
+ YangMills.HorizonFlip.foldMass,
+ YangMills.HorizonFlip.fold_axisRatioSq_inner,
+ YangMills.HorizonFlip.fold_axisRatioSq_outer,
+ YangMills.HorizonFlip.fold_flattening,
+ YangMills.HorizonFlip.fold_horizon,
+ YangMills.HorizonFlip.fold_spin_sq,
+ YangMills.HorizonFlip.four_radii,
+ YangMills.HorizonFlip.gapAbove_half_iff_horizon,
+ YangMills.HorizonFlip.gapAbove_iff_foldHorizon,
+ YangMills.HorizonFlip.gapAbove_of_heckeStep,
+ YangMills.HorizonFlip.gap_centre,
+ YangMills.HorizonFlip.gap_radius_sq,
+ YangMills.HorizonFlip.golden_rung,
+ YangMills.HorizonFlip.heckeFactor_sq,
+ YangMills.HorizonFlip.horizon,
+ YangMills.HorizonFlip.horizon_eq_gap,
+ YangMills.HorizonFlip.horizon_eq_squares,
+ YangMills.HorizonFlip.horizon_factor,
+ YangMills.HorizonFlip.horizon_flip,
+ YangMills.HorizonFlip.inv_le_spin_sq,
+ YangMills.HorizonFlip.inv_rMinus,
+ YangMills.HorizonFlip.inv_rPlus,
+ YangMills.HorizonFlip.jitterbug_quartic,
+ YangMills.HorizonFlip.lepton_masses,
+ YangMills.HorizonFlip.level_add,
+ YangMills.HorizonFlip.level_link,
+ YangMills.HorizonFlip.level_link_base_two,
+ YangMills.HorizonFlip.level_one,
+ YangMills.HorizonFlip.level_two,
+ YangMills.HorizonFlip.loopTr_rev,
+ YangMills.HorizonFlip.mass,
+ YangMills.HorizonFlip.muon_horizons,
+ YangMills.HorizonFlip.normInner,
+ YangMills.HorizonFlip.normOuter,
+ YangMills.HorizonFlip.norm_eq_fold,
+ YangMills.HorizonFlip.norm_flip,
+ YangMills.HorizonFlip.norm_midpoint,
+ YangMills.HorizonFlip.norm_sum,
+ YangMills.HorizonFlip.omegaH,
+ YangMills.HorizonFlip.omegaH_mul,
+ YangMills.HorizonFlip.omegaH_sq,
+ YangMills.HorizonFlip.pencilTwo,
+ YangMills.HorizonFlip.pencilTwo_factor,
+ YangMills.HorizonFlip.pencilTwo_three,
+ YangMills.HorizonFlip.quartic,
+ YangMills.HorizonFlip.quartic_factor,
+ YangMills.HorizonFlip.rMinus,
+ YangMills.HorizonFlip.rPlus,
+ YangMills.HorizonFlip.rPlus_add_rMinus,
+ YangMills.HorizonFlip.rPlus_mul_rMinus,
+ YangMills.HorizonFlip.range2,
+ YangMills.HorizonFlip.real_horizon_iff,
+ YangMills.HorizonFlip.root_midpoint,
+ YangMills.HorizonFlip.rung_four,
+ YangMills.HorizonFlip.rung_three,
+ YangMills.HorizonFlip.running_after,
+ YangMills.HorizonFlip.running_before,
+ YangMills.HorizonFlip.shell,
+ YangMills.HorizonFlip.shellQuartic,
+ YangMills.HorizonFlip.shell_counts,
+ YangMills.HorizonFlip.shell_eight_eq_two_mul,
+ YangMills.HorizonFlip.shell_quartic_sums,
+ YangMills.HorizonFlip.shell_two_neg,
+ YangMills.HorizonFlip.shells_swap,
+ YangMills.HorizonFlip.spin_sq,
+ YangMills.HorizonFlip.spin_values,
+ YangMills.HorizonFlip.tau_horizons,
+ YangMills.HorizonFlip.touch_lower,
+ YangMills.HorizonFlip.two_mul_horizon,
+ YangMills.HorizonFlip.two_mul_horizon_factor,
+ YangMills.HorizonFlip.two_mul_horizon_wilson,
+ YangMills.HorizonFlip.vacuum_metric_two,
+ YangMills.KanazawaEndgame.integral_deficit_poly_swap,
+ YangMills.KanazawaTheorem2.deficitObs_pull_sheet,
+ YangMills.KanazawaTheorem2.integral_electric_sheet_shift,
+ YangMills.KineticDoeblin.linkWeight_swap,
+ YangMills.LadderBridge.corner_four,
+ YangMills.LadderBridge.corner_i,
+ YangMills.LadderBridge.corner_rho,
+ YangMills.LadderBridge.corner_six,
+ YangMills.LadderBridge.rotEnergy_two_corner,
+ YangMills.LadderBridge.rotTerm_two_corner,
+ YangMills.LatticeBridge.abs_twistedPartition_sheet_le,
+ YangMills.LatticeBridge.sheetInt,
+ YangMills.LatticeBridge.twistedPartition_sheet_eq_twTrace,
+ YangMills.LatticeBridge.zpow_sheetInt,
+ YangMills.LatticeGapAbove,
+ YangMills.LetterCoupling.plaquette_decay_flip_su,
+ YangMills.LetterCoupling.plaquette_decay_flip_unitary,
+ YangMills.LetterFlip.KineticContraction,
+ YangMills.LetterFlip.abs_letter_lt_one_iff,
+ YangMills.LetterFlip.continuous_evenPart,
+ YangMills.LetterFlip.delta_ge_of_scale_invariant,
+ YangMills.LetterFlip.delta_not_small,
+ YangMills.LetterFlip.delta_scale_invariant,
+ YangMills.LetterFlip.evenPart_le_one,
+ YangMills.LetterFlip.evenPart_pos,
+ YangMills.LetterFlip.flipFraction,
+ YangMills.LetterFlip.flipFraction_anti,
+ YangMills.LetterFlip.flipFraction_mem,
+ YangMills.LetterFlip.flipFraction_zero_su,
+ YangMills.LetterFlip.flip_fraction_real_angle,
+ YangMills.LetterFlip.gap_is_extremality,
+ YangMills.LetterFlip.heat_dressed_plaquette,
+ YangMills.LetterFlip.heat_eq_evenPart_mul_kin,
+ YangMills.LetterFlip.heat_form_eq_kin_form,
+ YangMills.LetterFlip.heat_form_le_of_kineticContraction,
+ YangMills.LetterFlip.letter_eq_flip,
+ YangMills.LetterFlip.letter_eq_zero_iff_half,
+ YangMills.LetterFlip.letter_imaginary_angle,
+ YangMills.LetterFlip.letter_scales_flipAt,
+ YangMills.LetterFlip.letter_through_potential,
+ YangMills.LetterFlip.plaquette_decay_flip_fraction,
+ YangMills.LetterFlip.plaquette_weight_lt_one,
+ YangMills.LetterFlip.potential_nonneg,
+ YangMills.LetterFlip.rung_two_is_horizonFlip,
+ YangMills.Level167.flip167_fixed_iff,
+ YangMills.Level167.flip167_is_frobenius,
+ YangMills.Level167.level167_two_flipOdd_iterate,
+ YangMills.MixedWard.crossSp_swap,
+ YangMills.PlaqActivity.dw_swap,
+ YangMills.PlaquetteAngle.flipFraction_eq_sin_sq,
+ YangMills.PlaquetteAngle.ladder_of_corner,
+ YangMills.PlaquetteCell.code_mirror,
+ YangMills.PlaquetteCell.mirror,
+ YangMills.PlaquetteCell.mirror_line_through,
+ YangMills.PlaquetteCell.mirror_mirror,
+ YangMills.PlaquetteCell.mirror_not_line,
+ YangMills.PlaquetteDecay.plaquette_decay_flip,
+ YangMills.ProjectedAreas.dual,
+ YangMills.ProjectedAreas.dual.match_1,
+ YangMills.QuaternionLadder.unit_corner,
+ YangMills.ReferenceGapAbove,
+ YangMills.SheetKernel.FamilyVortexTwists,
+ YangMills.SheetKernel.blockSheet_le_of_twist,
+ YangMills.SheetKernel.familyVortexBlocks_of_twists,
+ YangMills.SheetKernel.familyWilsonArea_of_twists,
+ YangMills.SheetKernel.gsliceTwist,
+ YangMills.SheetKernel.gsliceTwist.congr_simp,
+ YangMills.SheetKernel.gtwFactor,
+ YangMills.SheetKernel.gtwFactor_cont,
+ YangMills.SheetKernel.gtwHeat,
+ YangMills.SheetKernel.gtwHeat_cont,
+ YangMills.SheetKernel.gtwHeat_eq_integral,
+ YangMills.SheetKernel.gtwHeat_positive,
+ YangMills.SheetKernel.gtwPotential,
+ YangMills.SheetKernel.gtwPotential.eq_1,
+ YangMills.SheetKernel.gtwWeight,
+ YangMills.SheetKernel.gtwWeight_cont,
+ YangMills.SheetKernel.gtwWeight_eq_exp,
+ YangMills.SheetKernel.neg_wind_le_twistDefect,
+ YangMills.SheetKernel.twistDefect_le_twistWind,
+ YangMills.SheetKernel.twistWind,
+ YangMills.SheetKernel.twistWind_nonneg,
+ YangMills.SheetKernel.vortexArea_of_twists,
+ YangMills.SheetKernel.xsheetTwist_spatialFace,
+ YangMills.SheetKernel.xsheetTwist_timely,
+ YangMills.SheetKernel.xtwBare_sheet,
+ YangMills.SheetKernel.xtwEnergy_sheet,
+ YangMills.SheetKernel.xtwistZ_eq_sheet,
+ YangMills.SheetKernel.xtwistZ_mul_le,
+ YangMills.SheetPurity.SheetWeightBelow,
+ YangMills.SheetPurity.WeightBelow,
+ YangMills.SheetPurity.gtwHeat_Zc_pos,
+ YangMills.SheetPurity.twistDefect_le_of_nonpos,
+ YangMills.SheetPurity.twistDefect_nonpos,
+ YangMills.SheetPurity.wb_eq_s,
+ YangMills.SheetPurity.wb_le_of_weight,
+ YangMills.SheetPurity.wind_le_of_weightBelow,
+ YangMills.SlabPairs.flipValue_oneSided,
+ YangMills.SlabPairs.flippedCrop_shift,
+ YangMills.SmearedGapAbove,
+ YangMills.SurfaceGravity.boost_flip,
+ YangMills.SurfaceGravity.foldFlipAt_scale,
+ YangMills.Swap,
+ YangMills.Swap.E_even,
+ YangMills.Swap.E_odd,
+ YangMills.Swap.W,
+ YangMills.Swap.W_even,
+ YangMills.Swap.W_odd,
+ YangMills.Swap.casesOn,
+ YangMills.Swap.comm,
+ YangMills.Swap.contractsAt_iff_even_odd,
+ YangMills.Swap.ctorIdx,
+ YangMills.Swap.even,
+ YangMills.Swap.inner_omega_W,
+ YangMills.Swap.inner_omega_even,
+ YangMills.Swap.inner_omega_of_odd,
+ YangMills.Swap.isometry,
+ YangMills.Swap.mk,
+ YangMills.Swap.mk.inj,
+ YangMills.Swap.mk.injEq,
+ YangMills.Swap.mk.noConfusion,
+ YangMills.Swap.mk.sizeOf_spec,
+ YangMills.Swap.noConfusion,
+ YangMills.Swap.noConfusionType,
+ YangMills.Swap.norm_W,
+ YangMills.Swap.norm_sq_even_add_odd,
+ YangMills.Swap.odd,
+ YangMills.Swap.omega,
+ YangMills.Swap.pencil_even_add_odd,
+ YangMills.Swap.pencil_odd_nonneg,
+ YangMills.Swap.rec,
+ YangMills.Swap.recOn,
+ YangMills.Swap.sq,
+ YangMills.TorusTwist.gconnect_sheet,
+ YangMills.TorusTwist.gconnect_sheet_right,
+ YangMills.TorusTwist.gheat_sheet,
+ YangMills.TorusTwist.gpotential_sheet,
+ YangMills.TorusTwist.gsheetField,
+ YangMills.TorusTwist.gsheetField.eq_1,
+ YangMills.TorusTwist.gsheetField_central,
+ YangMills.TorusTwist.gsheetField_forward,
+ YangMills.TorusTwist.gsheetField_one,
+ YangMills.TorusTwist.gsheetPow,
+ YangMills.TorusTwist.gsheetPow.eq_1,
+ YangMills.TorusTwist.gsheetPow_add,
+ YangMills.TorusTwist.gsheetPow_zero,
+ YangMills.TorusTwist.gsmallLoop_sheet,
+ YangMills.TorusTwist.gweight_sheet,
+ YangMills.TorusTwist.xsheetTwist,
+ YangMills.TorusTwist.xsheetTwist_spatial,
+ YangMills.TorusTwist.xsheetTwist_swap,
+ YangMills.TorusTwist.xvortexDeficit_swap,
+ YangMills.TraceLadder.excited_le,
+ YangMills.TwistCalculus.axisCorners,
+ YangMills.TwistCalculus.axisCorners.congr_simp,
+ YangMills.TwoAxis.twoCorners,
+ YangMills.TwoSidedWard.cornerN2,
+ YangMills.TwoSidedWard.cornerN2_val,
+ YangMills.TwoSidedWard.cornerR2,
+ YangMills.TwoSidedWard.cornerR2_val,
+ YangMills.TwoSidedWard.corner_move,
+ YangMills.TwoSidedWard.cornersN2,
+ YangMills.TwoSidedWard.cornersN2.congr_simp,
+ YangMills.TwoSidedWard.cornersR2,
+ YangMills.TwoSidedWard.cornersR2.congr_simp,
+ YangMills.VortexBlock.blockSheet,
+ YangMills.VortexBlock.excited_mul_le,
+ YangMills.VortexBlock.excited_share_mul_le,
+ YangMills.VortexBlock.sheetDefect,
+ YangMills.VortexBlock.sheetDefect_le_of_twist,
+ YangMills.VortexBlock.sheetDefect_nonneg,
+ YangMills.VortexBlock.sheet_algebra,
+ YangMills.VortexBlock.vortexDeficit_sheet_indep,
+ YangMills.VortexBlock.xvortexDeficit_sheet_le,
+ YangMills.VortexChain.electricObs_pull_sheet,
+ YangMills.VortexChain.plaquette_flip,
+ YangMills.VortexChain.shiftTwist_sheet,
+ YangMills.VortexChain.shiftTwist_sheet.match_1_1,
+ YangMills.VortexChain.twistCost_pull_sheet,
+ YangMills.VortexChain.vortexObs_pull_sheet,
+ YangMills.VortexChain.wilsonLoop_square_flip,
+ YangMills.VortexMerge.reflectTwist_sheet,
+ YangMills.VortexMerge.reflectTwist_sheet.match_1_1,
+ YangMills.VortexMerge.sheet,
+ YangMills.VortexMerge.sheet.eq_1,
+ YangMills.VortexMerge.sheet_disjoint,
+ YangMills.VortexMerge.sheet_half,
+ YangMills.VortexMerge.sheet_move,
+ YangMills.VortexMerge.sheet_succ,
+ YangMills.VortexMerge.sheet_succ.match_1_1,
+ YangMills.VortexSquare.closed_eq_excited_add,
+ YangMills.VortexSquare.excited,
+ YangMills.VortexSquare.excited.congr_simp,
+ YangMills.VortexSquare.excited.eq_1,
+ YangMills.VortexSquare.excited_double_le,
+ YangMills.VortexSquare.excited_nonneg,
+ YangMills.VortexSquare.excited_share_double_le,
+ YangMills.WilsonAreaLaw.sheetInt_eq,
+ YangMills.WilsonAreaLaw.twistedPartition_sheetInt,
+ YangMills.WilsonDoubling.act_mirror,
+ YangMills.WilsonDoubling.flipT,
+ YangMills.WilsonDoubling.flipT.eq_1,
+ YangMills.WilsonDoubling.flipT_neg,
+ YangMills.WilsonDoubling.flipT_neg_time,
+ YangMills.WilsonDoubling.flipT_pos,
+ YangMills.WilsonDoubling.flipT_pos_time,
+ YangMills.WilsonDoubling.integral_rect_corner,
+ YangMills.WilsonDoubling.rest_map_flipT,
+ YangMills.WilsonDoubling.reverse_flipped,
+ YangMills.WilsonDoubling.stop_flipped,
+ YangMills.WilsonDoubling.swap_ne_time,
+ YangMills.WindingCopies.flip_four,
+ YangMills.WindingCopies.flip_three,
+ YangMills.WindingCopies.flip_two,
+ YangMills.WordHalfStep.val_flip,
+ YangMills.ZeroPair.abs_velocity_mirror_lt_pole,
+ YangMills.ZeroPair.mirror_mul,
+ YangMills.ZeroPair.velocity_mirror,
+ YangMills.ZeroPair.velocity_mirror_eq_zero_iff,
+ YangMills.ZeroPair.velocity_mirror_pos_iff,
+ YangMills.apply_swapOn_of_dependsOn,
+ YangMills.apply_swapOn_of_disjoint,
+ YangMills.contractsAt_iff_gapAbove_and_uniqueHeat,
+ YangMills.contractsAt_of_gapAbove_of_uniqueHeat,
+ YangMills.contracts_off_ground_of_gapAbove,
+ YangMills.dw_swap,
+ YangMills.gapAbove_iff_dissipation,
+ YangMills.gapAbove_iff_squares,
+ YangMills.gapAbove_of_contractsAt,
+ YangMills.gapAbove_of_lattice,
+ YangMills.gapAbove_of_stems,
+ YangMills.hasMassGap_of_gapAbove,
+ YangMills.inner_timeFlip,
+ YangMills.latticeGapAbove_iff_gapAbove,
+ YangMills.latticeGapAbove_of_gapAbove,
+ YangMills.latticeGapAbove_of_smeared,
+ YangMills.loss_contract_of_gapAbove,
+ YangMills.measurePreserving_swapAt,
+ YangMills.measurePreserving_swapOn,
+ YangMills.norm_timeFlip,
+ YangMills.referenceGapAbove_of_classTime,
+ YangMills.referenceGapAbove_of_referenceGap,
+ YangMills.smearedGapAbove_of_gapAbove,
+ YangMills.smearedGapAbove_of_lattice,
+ YangMills.swapAt,
+ YangMills.swapOn,
+ YangMills.swapOn.eq_1,
+ YangMills.timeFlip,
+ YangMills.timeFlip.eq_1,
+ YangMills.timeFlip_apply,
+ YangMills.timeFlip_boostCS,
+ YangMills.timeFlip_comp_self,
+ YangMills.time_timeFlip]

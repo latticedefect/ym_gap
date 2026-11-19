@@ -13,3 +13,7 @@ open YangMills
 #print axioms YangMills.SevenClosedTail.coarse_loop_seven_closed_su
 #print axioms YangMills.SevenClosedTail.coarse_loop_seven_closed_su2
 #print axioms YangMills.SevenClosedTail.coarse_loop_seven_closed_u
+#print axioms YangMills.SevenClosedTail.touchLoop_le
+#print axioms YangMills.SevenClosedTail.touchRoot_le
+#print axioms YangMills.SevenClosedTail.card_touch_exact
+#print axioms YangMills.SevenClosedTail.card_touch_root_exact

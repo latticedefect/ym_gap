@@ -11,3 +11,7 @@
 'YangMills.SevenClosedTail.coarse_loop_seven_closed_su' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SevenClosedTail.coarse_loop_seven_closed_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SevenClosedTail.coarse_loop_seven_closed_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenClosedTail.touchLoop_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenClosedTail.touchRoot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenClosedTail.card_touch_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SevenClosedTail.card_touch_root_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -27,27 +27,32 @@ In `YMGap/SevenOpt.lean` the tail, the linked sets of eight plaquettes or more, 
 * `lnkS`, `lnkS_insert`, **`linkedX_sdiff`**, **`QX_sdiff`**, **`card_touch_sdiff_le`**, **`rooted_bound`**.
 * **`abs_tilt_sub_term_le_closed`**: `SevenOpt.abs_tilt_sub_term_le_opt` with a family `𝒞` of roots of `k` plaquettes
   such that every closed set of at most `n₁` plaquettes holds one: the tail is
-  `|𝒞| Mψ δ^k (δ/μ) θ^{T + kκ} + Mψ (δ/μ)^{n₁+1} θ^T`.
+  `|𝒞| Mψ δ^k (δ/μ) θ^{T_R} + Mψ (δ/μ)^{n₁+1} θ^T`, `T_R` a bound on the plaquettes outside each root touching the
+  word or the root.
 * In a finite region of `ℤ⁴`: `roots` (the Fano surfaces of the plane in the region), `roots_card`,
-  `card_roots_le` (at most five), **`roots_cert`** (from `ClosedEight.closed_holds_seven`), `K8c`, `K9c`;
+  `card_roots_le` (at most five), **`roots_cert`** (from `ClosedEight.closed_holds_seven`); the exact counts, by the
+  kernel in `ℤ⁴` and carried to the region: `touchLoopL`, **`touchLoop_le`** (at most 61 plaquettes on a coarse loop's
+  links: 61, 61, 60, 51, 61, 51), `touchRootL`, **`touchRoot_le`** (at most 80 outside a Fano surface on the links of
+  the loop or the surface: 73 to 80 over the nineteen), `card_touch_exact`, `card_touch_root_exact`; `K8c`, `K9c`;
   **`coarse_seven_term_closed`** (`|v| ≤ 1`, `|s| ≤ 1/60`); **`coarse_loop_seven_closed_of`**, `_su`, `_su2`, `_u`:
   the tilted mean of `ret` on the coarse loop is `(s/2)⁷ · #(closed sets) · c` up to `K8c 1 · |s|⁸ + K9c 1 · |s|⁹`.
 
 ## The constants
 
-For the coarse loop with the Wilson price (radius `|s| ≤ 1/60`, `θ = 29/28`, `μ = (1/28)(28/29)²⁰`):
-`K8c 1 ≈ 5.50 · 10⁵` (the closed sets of seven `≈ 420`, the sets holding a Fano surface `≈ 5.50 · 10⁵`) and
-`K9c 1 ≈ 8.52 · 10¹⁶`. In `SevenOpt` the coefficient of `|s|⁸` was `≈ 1.48 · 10¹⁵`. The order-seven term dominates the
-remainder for `|s|` below `≈ 7.7 · 10⁻¹³` (`SU(2)`), `2.3 · 10⁻¹⁷` (`SU(3)`), `2.4 · 10⁻¹¹` (`U(1)`), against
-`3.2 · 10⁻²²`, `8.6 · 10⁻²⁷`, `4.1 · 10⁻²⁰` in `SevenOpt`.
+For the coarse loop with the Wilson price (radius `|s| ≤ 1/60`, `θ = 29/28`, `μ = (1/28)(28/29)²⁰`, `T = 61`,
+`T_R = 80`): `K8c 1 ≈ 5.69 · 10³` (the closed sets of seven `≈ 341`, the sets holding a Fano surface `≈ 5.35 · 10³`)
+and `K9c 1 ≈ 5.79 · 10¹⁶`. With the per-link bounds `T = 72`, `T_R = 212` they were `≈ 5.50 · 10⁵` and `≈ 8.52 · 10¹⁶`;
+in `SevenOpt` the coefficient of `|s|⁸` was `≈ 1.48 · 10¹⁵`. The order-seven term dominates the remainder for `|s|`
+below `≈ 2.8 · 10⁻¹²` (`SU(2)`), `2.2 · 10⁻¹⁵` (`SU(3)`), `3.2 · 10⁻¹¹` (`U(1)`); for `SU(2)` and `U(1)` the `|s|⁹` part
+now sets it.
 
 ## What is not here
 
 * **Depth nine.** The search to depth nine finds closed sets of nine plaquettes that hold no Fano surface
   (`scratch_closed_tail/engine_mirror.py`: 79 in the six planes); rooting the tail at those too would move the
   generic part to `|s|¹⁰`. The certificate to depth eight already costs `≈ 16 GB` in the kernel (`ClosedEight`).
-* The rooted part counts every linked set holding a surface, with `θ^{T + 7κ} = (29/28)²¹²`, through the per-link
-  bound `T + 7κ = 212` on the plaquettes touching the loop and the surface; the exact count is smaller.
+* One `θ`, `μ` for both the rooted part and the rest; the best pair for each differs (the rooted part, with exponent
+  `80`, would take a smaller `μ` and a smaller radius).
 * The Haar kinetic law only (zero temporal coupling); one half-step; no infinite-volume limit is stated.
 * Nothing on the levels below their reference coupling, nor on `WordLossContraction`.
 -/
@@ -216,7 +221,10 @@ closed set of at most `n₁` plaquettes holds one of them. With `δ = e^{|s| M} 
 
   `|⟨φ(hol γ)⟩_s − ∫ φ − (−s/2)^k termA|`
     `≤ N Mψ (|s|^k ((M + |s| M²)^k − M^k) + (|s| M/2)^k |s| M m e^{|s| M m})`
-      `+ |𝒞| Mψ δ^k (δ/μ) θ^{T + k κ} + Mψ (δ/μ)^{n₁+1} θ^T`. -/
+      `+ |𝒞| Mψ δ^k (δ/μ) θ^{T_R} + Mψ (δ/μ)^{n₁+1} θ^T`,
+
+`T_R` a bound on the plaquettes outside each root touching the word or the root (at most `T + k κ`,
+`card_touch_sdiff_le`). -/
 theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → ℝ)
     (hv : ∀ p, Continuous (v p)) {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ p y, |v p y| ≤ M)
     (π : I → List (ι × Bool)) (hπ : ∀ p, ((π p).map Prod.fst).Nodup) {φ : G.El → ℝ} (hφ : Continuous φ)
@@ -227,13 +235,14 @@ theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → 
     (hκ : ∀ p, (Finset.univ.filter fun q => q ≠ p ∧ Adj π p q).card ≤ κ)
     {θ μ : ℝ} (hθ : 1 ≤ θ) (hμ : 0 < μ) (hstep : 1 + μ * θ ^ κ ≤ θ)
     (𝒞 : Finset (Finset I)) (hroot : ∀ R ∈ 𝒞, R.card = k) {n₁ : ℕ}
-    (hcert : ∀ C : Finset I, ClosedOn π γ C → C.card ≤ n₁ → ∃ R ∈ 𝒞, R ⊆ C)
+    (hcert : ∀ C : Finset I, ClosedOn π γ C → C.card ≤ n₁ → ∃ R ∈ 𝒞, R ⊆ C) {TR : ℕ}
+    (hTR : ∀ R ∈ 𝒞, ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card ≤ TR)
     {s : ℝ} (hsM : |s| * M ≤ 1) (hδμ : Real.exp (|s| * M) - 1 ≤ μ) (X : ι → G.El) :
     |tilt G 0 s (fun Y => ∑ p, v p (hol G (π p) Y)) (fun Y => φ (hol G γ Y)) X - ∫ y, φ y ∂G.probHaar
         - (-s / 2) ^ k * termA G v π φ γ k|
       ≤ N * Mψ * (|s| ^ k * ((M + |s| * M ^ 2) ^ k - M ^ k)
           + (|s| * M / 2) ^ k * (|s| * M * (k + T + k * (κ + 1)) * Real.exp (|s| * M * (k + T + k * (κ + 1)))))
-        + 𝒞.card * (Mψ * (Real.exp (|s| * M) - 1) ^ k * ((Real.exp (|s| * M) - 1) / μ) * θ ^ (T + k * κ))
+        + 𝒞.card * (Mψ * (Real.exp (|s| * M) - 1) ^ k * ((Real.exp (|s| * M) - 1) / μ) * θ ^ TR)
         + Mψ * ((Real.exp (|s| * M) - 1) / μ) ^ (n₁ + 1) * θ ^ T := by
   obtain ⟨c, hc⟩ : ∃ c : ℝ, c = ∫ y, φ y ∂G.probHaar := ⟨_, rfl⟩
   have hphic : ∀ Y : ι → G.El, |φ (hol G γ Y) - c| ≤ Mψ := fun Y => by rw [hc]; exact hψ _
@@ -554,17 +563,15 @@ theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → 
   -- the sets holding a root
   have hrootsum : ∀ R ∈ 𝒞, ∑ K ∈ linked (π := π) (γ := γ), (if R ⊆ K ∧ R ≠ K then
       Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) else 0)
-        ≤ Mψ * δ ^ k * (δ / μ) * θ ^ (T + k * κ) := by
+        ≤ Mψ * δ ^ k * (δ / μ) * θ ^ TR := by
     intro R hR
     rw [← Finset.sum_filter]
     have hrb := rooted_bound (π := π) (Zp G v' π s) (fun P P' h => Zp_mono G v' hv'c π s hx0 h)
       (fun P => (Zp_pos G v' hv'c hM' π s P).le) hκ hμ hθ hstep hδ0 hδμ Finset.univ (γ.map Prod.fst).toFinset R
     rw [← linked_eq π γ, hroot R hR] at hrb
     simp_rw [← Qset_eq π γ] at hrb
-    have ht := card_touch_sdiff_le hκ Finset.univ (γ.map Prod.fst).toFinset R
-    rw [← touch_eq π γ, hroot R hR] at ht
     have hθt : θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card
-        ≤ θ ^ (T + k * κ) := pow_le_pow_right₀ hθ (by omega)
+        ≤ θ ^ TR := pow_le_pow_right₀ hθ (hTR R hR)
     have hc0 : 0 ≤ Mψ * δ ^ k * (δ / μ) := mul_nonneg (mul_nonneg hMψ0 (pow_nonneg hδ0 _)) hq0
     calc ∑ K ∈ (linked (π := π) (γ := γ)).filter (fun K => R ⊆ K ∧ R ≠ K),
           Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)
@@ -581,7 +588,7 @@ theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → 
       _ = Mψ * δ ^ k * (δ / μ)
             * θ ^ ((Finset.univ \ R).filter (TouchX π ((γ.map Prod.fst).toFinset ∪ lnkS π R))).card := by
           rw [div_self hZ.ne', mul_one]
-      _ ≤ Mψ * δ ^ k * (δ / μ) * θ ^ (T + k * κ) := mul_le_mul_of_nonneg_left hθt hc0
+      _ ≤ Mψ * δ ^ k * (δ / μ) * θ ^ TR := mul_le_mul_of_nonneg_left hθt hc0
   -- the other sets of more than `n₁`
   have hgen : ∑ K ∈ linked (π := π) (γ := γ), (if n₁ < K.card then Mψ * (δ / μ) ^ (n₁ + 1)
       * (μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)) else 0)
@@ -616,7 +623,7 @@ theorem abs_tilt_sub_term_le_closed {I : Type*} [Fintype I] (v : I → G.El → 
           Mψ * δ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ) else 0)
         + ∑ K ∈ linked (π := π) (γ := γ), (if n₁ < K.card then Mψ * (δ / μ) ^ (n₁ + 1)
           * (μ ^ K.card * (Zp G v' π s (Qset π γ K) / Zp G v' π s Finset.univ)) else 0)
-      ≤ N * A + 𝒞.card * (Mψ * δ ^ k * (δ / μ) * θ ^ (T + k * κ)) + Mψ * (δ / μ) ^ (n₁ + 1) * θ ^ T :=
+      ≤ N * A + 𝒞.card * (Mψ * δ ^ k * (δ / μ) * θ ^ TR) + Mψ * (δ / μ) ^ (n₁ + 1) * θ ^ T :=
         add_le_add (add_le_add (mul_le_mul_of_nonneg_right hcount hA0) hroots) hgen
     _ = _ := by rw [hA]; ring
 
@@ -672,12 +679,102 @@ lemma roots_cert (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) :
   · rw [hmap]
     exact List.mem_map.mpr ⟨Lst, hL, rfl⟩
 
+/-- The plaquettes of `ℤ⁴` on the links of the coarse loop. -/
+def touchLoopL (k : Fin 6) : List Face := ((coarseLoop k).map Prod.fst).flatMap around
+
+/-- The plaquettes of `ℤ⁴` not in `L` on the links of the coarse loop and of `L`. -/
+def touchRootL (k : Fin 6) (L : List Face) : List Face :=
+  (((coarseLoop k).map Prod.fst ++ L.flatMap faceLinks).flatMap around).filter fun f => !inFaces f L
+
+set_option maxRecDepth 1000000 in
+/-- **At most 61 plaquettes touch a coarse loop** (61, 61, 60, 51, 61, 51 in the six planes). -/
+lemma touchLoop_le : ∀ k : Fin 6, (touchLoopL k).toFinset.card ≤ 61 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+lemma touchRoot_le_0 : ∀ L ∈ ClosedSeven.closedSeven 0, (touchRootL 0 L).toFinset.card ≤ 80 := by decide +kernel
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+lemma touchRoot_le_1 : ∀ L ∈ ClosedSeven.closedSeven 1, (touchRootL 1 L).toFinset.card ≤ 80 := by decide +kernel
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+lemma touchRoot_le_2 : ∀ L ∈ ClosedSeven.closedSeven 2, (touchRootL 2 L).toFinset.card ≤ 80 := by decide +kernel
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+lemma touchRoot_le_3 : ∀ L ∈ ClosedSeven.closedSeven 3, (touchRootL 3 L).toFinset.card ≤ 80 := by decide +kernel
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+lemma touchRoot_le_4 : ∀ L ∈ ClosedSeven.closedSeven 4, (touchRootL 4 L).toFinset.card ≤ 80 := by decide +kernel
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+lemma touchRoot_le_5 : ∀ L ∈ ClosedSeven.closedSeven 5, (touchRootL 5 L).toFinset.card ≤ 80 := by decide +kernel
+
+/-- **At most 80 plaquettes outside a Fano surface touch the loop or the surface** (73 to 80 over the nineteen). -/
+theorem touchRoot_le : ∀ k : Fin 6, ∀ L ∈ ClosedSeven.closedSeven k, (touchRootL k L).toFinset.card ≤ 80 := by
+  intro k
+  fin_cases k
+  · exact touchRoot_le_0
+  · exact touchRoot_le_1
+  · exact touchRoot_le_2
+  · exact touchRoot_le_3
+  · exact touchRoot_le_4
+  · exact touchRoot_le_5
+
+/-- In the region: at most 61 plaquettes touch the coarse loop. -/
+lemma card_touch_exact (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) :
+    (Finset.univ.filter fun q => Touch (regionWord L F hF) (restrictWord L (coarseLoop k) hk) q).card ≤ 61 := by
+  refine (Finset.card_le_card_of_injOn Subtype.val (t := (touchLoopL k).toFinset) ?_ ?_).trans (touchLoop_le k)
+  · intro q hq
+    obtain ⟨u, hu⟩ := (Finset.mem_filter.mp hq).2
+    obtain ⟨hu1, hu2⟩ := Finset.mem_inter.mp hu
+    rw [mem_lnk_region] at hu1
+    have hu2' : u.1 ∈ (coarseLoop k).map Prod.fst := (mem_restrictWord L).mp (List.mem_toFinset.mp hu2)
+    exact List.mem_toFinset.mpr (List.mem_flatMap.mpr ⟨u.1, hu2', mem_around hu1⟩)
+  · intro q _ q' _ h
+    exact Subtype.ext h
+
+/-- In the region: at most 80 plaquettes outside a root touch the coarse loop or the root. -/
+lemma card_touch_root_exact (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 ∈ L) : ∀ R ∈ roots F k,
+    ((Finset.univ \ R).filter (TouchX (regionWord L F hF)
+      (((restrictWord L (coarseLoop k) hk).map Prod.fst).toFinset ∪ lnkS (regionWord L F hF) R))).card ≤ 80 := by
+  intro R hR
+  obtain ⟨Lst, hL, hLR⟩ := List.mem_map.mp (Finset.mem_filter.mp hR).2
+  refine (Finset.card_le_card_of_injOn Subtype.val (t := (touchRootL k Lst).toFinset) ?_ ?_).trans
+    (touchRoot_le k Lst hL)
+  · intro q hq
+    obtain ⟨hqR, u, hu⟩ := Finset.mem_filter.mp hq
+    obtain ⟨hu1, hu2⟩ := Finset.mem_inter.mp hu
+    rw [mem_lnk_region] at hu1
+    have hqL : q.1 ∉ Lst := by
+      intro h
+      have h' : q.1 ∈ R.map (Function.Embedding.subtype _) := by rw [← hLR]; exact List.mem_toFinset.mpr h
+      obtain ⟨r, hr, hrq⟩ := Finset.mem_map.mp h'
+      have hrq' : r = q := Subtype.ext hrq
+      exact (Finset.mem_sdiff.mp hqR).2 (hrq' ▸ hr)
+    have hmem : u.1 ∈ (coarseLoop k).map Prod.fst ++ Lst.flatMap faceLinks := by
+      rcases Finset.mem_union.mp hu2 with h | h
+      · exact List.mem_append_left _ ((mem_restrictWord L).mp (List.mem_toFinset.mp h))
+      · obtain ⟨r, hr, hur⟩ := Finset.mem_biUnion.mp h
+        rw [mem_lnk_region] at hur
+        have hrL : r.1 ∈ Lst := by
+          have h' : r.1 ∈ R.map (Function.Embedding.subtype _) := Finset.mem_map_of_mem _ hr
+          rw [← hLR] at h'
+          exact List.mem_toFinset.mp h'
+        exact List.mem_append_right _ (List.mem_flatMap.mpr ⟨r.1, hrL, hur⟩)
+    have hnot : (!inFaces q.1 Lst) = true := by
+      cases h : inFaces q.1 Lst
+      · rfl
+      · exact absurd (inFaces_iff.mp h) hqL
+    exact List.mem_toFinset.mpr (List.mem_filter.mpr ⟨List.mem_flatMap.mpr ⟨u.1, hmem, mem_around hu1⟩, hnot⟩)
+  · intro q _ q' _ h
+    exact Subtype.ext h
+
 /-- The coefficient of `|s|⁸`: the closed sets of seven and the sets holding a Fano surface. -/
-def K8c (Mψ : ℝ) : ℝ := Mψ * (5 * (7 * (61 / 60) ^ 6 + (1 / 2) ^ 7 * 226 * Real.exp (226 / 60))
-    + 5 * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 212)
+def K8c (Mψ : ℝ) : ℝ := Mψ * (5 * (7 * (61 / 60) ^ 6 + (1 / 2) ^ 7 * 215 * Real.exp (215 / 60))
+    + 5 * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80)
 
 /-- The coefficient of `|s|⁹`: the other sets, of nine plaquettes or more. -/
-def K9c (Mψ : ℝ) : ℝ := Mψ * (((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 72)
+def K9c (Mψ : ℝ) : ℝ := Mψ * (((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61)
 
 /-- **The term of order seven of the coarse plaquette, uniformly in the volume, with the tail counted through the
 closed sets.** On any finite set `L` of links of `ℤ⁴` holding the coarse loop of `1 + i + j`, with one coupling `s` on
@@ -709,13 +806,14 @@ theorem coarse_seven_term_closed (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 �
     linarith
   have h := abs_tilt_sub_term_le_closed G v hv zero_le_one hM (regionWord L F hF) (regionWord_nodup L F hF) hφ hψ
     _ (restrictWord_nodup L hk (coarseLoop_nodup k)) 7 (seven_le_card_region L F hF k hk)
-    (card_closed_le L F hF k hk) (card_touch_le L F hF k hk) (fun p => by convert card_adj_ne_le L F hF p using 3)
+    (card_closed_le L F hF k hk) (card_touch_exact L F hF k hk) (fun p => by convert card_adj_ne_le L F hF p using 3)
     (θ := 29 / 28) (μ := (1 / 28) * (28 / 29) ^ 20) (by norm_num) hμ (by norm_num) (roots F k) (roots_card F k)
-    (n₁ := 8) (roots_cert L F hF k hk) (by linarith) hδμ X
+    (n₁ := 8) (roots_cert L F hF k hk) (fun R hR => by convert card_touch_root_exact L F hF k hk R hR)
+    (by linarith) hδμ X
   refine h.trans ?_
-  have hc : ((7 : ℕ) : ℝ) + ((72 : ℕ) : ℝ) + ((7 : ℕ) : ℝ) * (((20 : ℕ) : ℝ) + 1) = 226 := by norm_num
+  have hc : ((7 : ℕ) : ℝ) + ((61 : ℕ) : ℝ) + ((7 : ℕ) : ℝ) * (((20 : ℕ) : ℝ) + 1) = 215 := by norm_num
   have h5 : ((5 : ℕ) : ℝ) = 5 := by norm_num
-  rw [hc, h5, show (72 + 7 * 20 : ℕ) = 212 from rfl, show (8 + 1 : ℕ) = 9 from rfl]
+  rw [hc, h5, show (8 + 1 : ℕ) = 9 from rfl]
   simp only [one_pow, mul_one]
   have hcard : ((roots F k).card : ℝ) ≤ 5 := by exact_mod_cast card_roots_le F k
   -- the closed sets of seven
@@ -729,49 +827,49 @@ theorem coarse_seven_term_closed (k : Fin 6) (hk : ∀ r ∈ coarseLoop k, r.1 �
     calc |s| ^ 7 * ((1 + |s|) ^ 7 - 1) ≤ |s| ^ 7 * (7 * (61 / 60) ^ 6 * |s|) :=
           mul_le_mul_of_nonneg_left p1 (pow_nonneg hs0 7)
       _ = 7 * (61 / 60) ^ 6 * |s| ^ 8 := by ring
-  have t2 : (|s| / 2) ^ 7 * (|s| * 226 * Real.exp (|s| * 226))
-      ≤ (1 / 2) ^ 7 * 226 * Real.exp (226 / 60) * |s| ^ 8 := by
-    have hE : Real.exp (|s| * 226) ≤ Real.exp (226 / 60) := Real.exp_le_exp.mpr (by linarith)
-    calc (|s| / 2) ^ 7 * (|s| * 226 * Real.exp (|s| * 226))
-        = (1 / 2) ^ 7 * 226 * |s| ^ 8 * Real.exp (|s| * 226) := by rw [div_pow]; ring
-      _ ≤ (1 / 2) ^ 7 * 226 * |s| ^ 8 * Real.exp (226 / 60) :=
+  have t2 : (|s| / 2) ^ 7 * (|s| * 215 * Real.exp (|s| * 215))
+      ≤ (1 / 2) ^ 7 * 215 * Real.exp (215 / 60) * |s| ^ 8 := by
+    have hE : Real.exp (|s| * 215) ≤ Real.exp (215 / 60) := Real.exp_le_exp.mpr (by linarith)
+    calc (|s| / 2) ^ 7 * (|s| * 215 * Real.exp (|s| * 215))
+        = (1 / 2) ^ 7 * 215 * |s| ^ 8 * Real.exp (|s| * 215) := by rw [div_pow]; ring
+      _ ≤ (1 / 2) ^ 7 * 215 * |s| ^ 8 * Real.exp (215 / 60) :=
           mul_le_mul_of_nonneg_left hE (by positivity)
-      _ = (1 / 2) ^ 7 * 226 * Real.exp (226 / 60) * |s| ^ 8 := by ring
+      _ = (1 / 2) ^ 7 * 215 * Real.exp (215 / 60) * |s| ^ 8 := by ring
   -- the sets holding a Fano surface
   have hδ8 : (Real.exp |s| - 1) ^ 8 ≤ (60 / 59) ^ 8 * |s| ^ 8 := by
     rw [← mul_pow, mul_comm]
     exact pow_le_pow_left₀ hδ0 hδ 8
-  have t3 : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 212
-      ≤ Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 212 * |s| ^ 8 := by
-    have e : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 212
-        = Mψ * (29 / 28) ^ 212 / ((1 / 28) * (28 / 29) ^ 20) * (Real.exp |s| - 1) ^ 8 := by ring
+  have t3 : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80
+      ≤ Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8 := by
+    have e : Mψ * (Real.exp |s| - 1) ^ 7 * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80
+        = Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) * (Real.exp |s| - 1) ^ 8 := by ring
     rw [e]
-    calc Mψ * (29 / 28) ^ 212 / ((1 / 28) * (28 / 29) ^ 20) * (Real.exp |s| - 1) ^ 8
-        ≤ Mψ * (29 / 28) ^ 212 / ((1 / 28) * (28 / 29) ^ 20) * ((60 / 59) ^ 8 * |s| ^ 8) :=
+    calc Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) * (Real.exp |s| - 1) ^ 8
+        ≤ Mψ * (29 / 28) ^ 80 / ((1 / 28) * (28 / 29) ^ 20) * ((60 / 59) ^ 8 * |s| ^ 8) :=
           mul_le_mul_of_nonneg_left hδ8 (by positivity)
-      _ = Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 212 * |s| ^ 8 := by ring
+      _ = Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8 := by ring
   have t3' : ((roots F k).card : ℝ) * (Mψ * (Real.exp |s| - 1) ^ 7
-      * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 212)
-      ≤ 5 * (Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 212 * |s| ^ 8) :=
+      * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80)
+      ≤ 5 * (Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8) :=
     mul_le_mul hcard t3 (by positivity) (by norm_num)
   -- the others, of nine or more
-  have t4 : ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 72
-      ≤ ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 72 * |s| ^ 9 := by
+  have t4 : ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61
+      ≤ ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61 * |s| ^ 9 := by
     have hq0 : 0 ≤ (Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20) := div_nonneg hδ0 hμ.le
     have hq : (Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20) ≤ |s| * ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) := by
       rw [← mul_div_assoc]
       exact div_le_div_of_nonneg_right hδ hμ.le
-    calc ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 72
-        ≤ (|s| * ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20))) ^ 9 * (29 / 28) ^ 72 :=
+    calc ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61
+        ≤ (|s| * ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20))) ^ 9 * (29 / 28) ^ 61 :=
           mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hq0 hq 9) (by positivity)
-      _ = ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 72 * |s| ^ 9 := by rw [mul_pow]; ring
-  calc 5 * Mψ * (|s| ^ 7 * ((1 + |s|) ^ 7 - 1) + (|s| / 2) ^ 7 * (|s| * 226 * Real.exp (|s| * 226)))
+      _ = ((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61 * |s| ^ 9 := by rw [mul_pow]; ring
+  calc 5 * Mψ * (|s| ^ 7 * ((1 + |s|) ^ 7 - 1) + (|s| / 2) ^ 7 * (|s| * 215 * Real.exp (|s| * 215)))
         + ((roots F k).card : ℝ) * (Mψ * (Real.exp |s| - 1) ^ 7
-          * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 212)
-        + Mψ * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 72
-      ≤ 5 * Mψ * (7 * (61 / 60) ^ 6 * |s| ^ 8 + (1 / 2) ^ 7 * 226 * Real.exp (226 / 60) * |s| ^ 8)
-        + 5 * (Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 212 * |s| ^ 8)
-        + Mψ * (((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 72 * |s| ^ 9) := by
+          * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80)
+        + Mψ * ((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61
+      ≤ 5 * Mψ * (7 * (61 / 60) ^ 6 * |s| ^ 8 + (1 / 2) ^ 7 * 215 * Real.exp (215 / 60) * |s| ^ 8)
+        + 5 * (Mψ * ((60 / 59) ^ 8 / ((1 / 28) * (28 / 29) ^ 20)) * (29 / 28) ^ 80 * |s| ^ 8)
+        + Mψ * (((60 / 59) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9 * (29 / 28) ^ 61 * |s| ^ 9) := by
         rw [mul_assoc Mψ (((Real.exp |s| - 1) / ((1 / 28) * (28 / 29) ^ 20)) ^ 9)]
         exact add_le_add (add_le_add (mul_le_mul_of_nonneg_left (add_le_add t1 t2) (by positivity)) t3')
           (mul_le_mul_of_nonneg_left t4 hMψ0)

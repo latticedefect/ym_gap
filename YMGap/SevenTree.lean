@@ -59,7 +59,7 @@ seven; the constant by `(e² κ M)⁸ ≈ 5.8 · 10¹⁹`. The order-seven term 
 
 * Sharp constants. The ratio on the sets of seven is bounded through the number of plaquettes not clear of them, and
   `θ`, `μ` are not optimised; `ClusterBound` has `|β| < 3.9 · 10⁻³` for covariances, of the same order as the radius
-  here.
+  here. Optimised in `YMGap/SevenOpt.lean`: radius `1/60`, constant `≈ 1.48 · 10¹⁵`.
 * The Haar kinetic law only (zero temporal coupling); one half-step; no infinite-volume limit is stated.
 * Nothing on the levels below their reference coupling, nor on `WordLossContraction`.
 -/

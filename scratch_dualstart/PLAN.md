@@ -71,3 +71,51 @@ colour-neutral (centre-invariant) states, which is what local gauge-invariant ob
 * **Step 4 design.** "Large" cluster: union of supports with `≥ n/2` sites (with `B = 0` the cover number is at least
   the number of sites), weighted by `e^{−a·cover}` in the tail bounds; a cluster with fewer sites lies in a box of side
   `< n/2` and projects injectively under `T_{2n} → T_n`.
+
+## Steps 2–3 done (commit 1857a5f63)
+
+`ClosedGasReady`: `polySupp` (radius-one halo of base sites), `sep_adj`, `tests`, `coverNumber_le` (≤ 81|γ|), `hit`
+(≤ 972 y e^{81c} per site), `ready` (radius 0, δ = 1, `486² y e^{81(a+1)} ≤ 1/2`), **`log_closedSum`**:
+`log closedSum n y = Gas.logSum (Clash n) (wPoly n y)`.
+
+## Step 4, concretely
+
+`Gas.logSum R w = ∑' z : Clusters ι, Gas.term R w z`, `Clusters ι = Σ m, (Option (Fin m) → ι)`,
+`term z = coefficient R z.2 · ∏ w (z.2 i) / (z.1+1)!` (`FiniteLog.lean`). Tail tools (`Clusters.lean`, namespace
+`YM.Push.AbsoluteSums.Ursell`): `charge X B w a i = w i · currency B a (X i)`, `currency B a Y = e^{a·coverNumber B Y}`,
+`cluster_at`/`cluster_tail` (rooted at a marked set `Q`, length ≥ m: budget `b q^m (1−q)⁻¹`), `connected_pay`
+(nonzero coefficient ⇒ `currency (unionOf X z) ≤ ∏ currency (X (z i))`), `pay_cover`, `log_hit_tail`.
+Sub-steps:
+4a. `proj : Face (Per (2n)) → Face (Per n)` (coordinates cast `ZMod (2n) → ZMod n`, same type). On a set of faces whose
+    base sites lie within separation `< n/4` of one site, `proj` is injective and preserves `Adj` both ways and the
+    closedness of indicators (cubes near the set map bijectively).
+4b. "Small" cluster: `unionOf polySupp z` has fewer than `n/4` sites (connected union ⇒ inside such a ball). Small
+    clusters on `T_{2n}` ↦ clusters on `T_n` (`proj` on each polymer) with the same term; each small cluster on `T_n`
+    has exactly 16 lifts (the 16 preimages of a base site, then unique continuation).
+4c. Large clusters: union with `≥ n/4` sites ⇒ `coverNumber 0 (union) ≥ n/4` ⇒ by `connected_pay` and the budgets,
+    `∑_{large, rooted at a site} |term| ≤ γ e^{−a n/4} (1−q)⁻¹`; summed over the `V` sites of the torus.
+4d. `log closedSum n − log closedSum (2n)/16 = Σ_{large,n} − (1/16) Σ_{large,2n}`, so
+    `|dDual(n)| ≤ 2 n⁴ K e^{−a n/4}`. Then into `TwistKept`/`TwistProduct`.
+
+## Step 4, refined (avoid counting lifts)
+
+`Site n = Four (Per n)`, `Per n = ZMod n.val`; `π : Site (2n) → Site n` the coordinatewise `ZMod.castHom` (an additive
+group hom with `π (e i) = e i`), on faces `(x, q) ↦ (π x, q)`. Write each cluster's term as
+`term z = Σ_{x ∈ union z} term z / |union z|`, so `Σ_{small z on T_m} term z = Σ_{x ∈ Site m} R_m(x)`,
+`R_m(x) = Σ_{small z, x ∈ union z} term z / |union z|`. For `x ∈ Site (2n)`: `π` restricted to the ball of radius
+`< n/2` about `x` is a bijection onto the ball about `π x` that preserves `Adj`, `d2`-closedness, `Clash`, sizes; so
+small clusters through `x` (union of `< n/4` sites, hence inside the ball) correspond to small clusters through `π x`
+with the same term: `R_{2n}(x) = R_n(π x)`. Each fibre of `π` has 16 points, so
+`Σ_{x ∈ Site (2n)} R_{2n}(x) = 16 Σ_{y ∈ Site n} R_n(y)`. Lemmas to write: `pi_ball_inj` (separation `< n` and equal
+image ⇒ equal), `pi_ball_surj`, `pi_adj`, `pi_closed`, `pi_clash`, `card_fibre`; then the cluster bijection.
+
+## Step 4a progress (uncommitted, compiles in the LSP)
+
+`YMGap/TorusCover.lean` (namespace `YangMills.TorusCover`): `two_val`, `two_dvd`, `projC` (`ZMod.castHom`), `proj`
+(`Site (2n) →+ Site n`), `proj_apply`, `projC_intCast`, `proj_zero_of_small`, **`proj_inj`** (separation `< n`, equal
+images ⇒ equal), `proj_e`, `liftV` (centred lift `d i ↦ ((d i).valMinAbs : ZMod 2n)`), `proj_liftV`,
+`valMinAbs_liftV` (so `pdist (liftV d) = pdist d`). Next: `liftAt x̃ y = x̃ + liftV (y − π x̃)` (inverse on the ball),
+faces `(x, q) ↦ (π x, q)`, `Adj`/`d2`/closedness/`Clash` preserved inside a ball of radius `< n/8`, then the
+cluster bijection (restrict to clusters with nonzero coefficient: their union is linked, by `Tests` and the connected
+conflict graph, hence inside a ball once it has `< n/8` sites; `pot R (π ∘ z) = pot R z` ⇒ same coefficient).
+Small `n` (below a threshold `N₀`): `dDual(n) ≤ log closedSum n ≤ 6 n⁴ y` (all subsets), absorbed in the constant.

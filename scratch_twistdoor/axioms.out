@@ -46,4 +46,12 @@
  Quot.sound]
 'YangMills.SectorStart.brickSectorDefect_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SectorStart.sectorDefectGap_of_startAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorProduct.weight_Φ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorProduct.heat_Φ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorProduct.act_Φ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorProduct.closed_Φ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorProduct.brickSectorZ₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorProduct.brickSectorDefect₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorProduct.sectorDefectGap₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorProduct.jointExistenceWithGapAt₂' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

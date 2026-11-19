@@ -295,6 +295,7 @@ import YMGap.SectorRatio
 import YMGap.SectorChess
 import YMGap.QuarterTwist
 import YMGap.SectorStart
+import YMGap.SectorProduct
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

@@ -86,3 +86,14 @@ defects (time-direction covering, fibre 2; characters for `e ≠ 0`).
 * No sector box recursion: sector partition functions are not reflection positive in spatial directions; a time-only
   chain is not volume uniform. At `SO(3) × ℤ/2` use the product instead: next step there is `TwistProduct` at general
   periods (`TorusTwist.xtwistZ`) and the `ℤ/2` sectors' time defects.
+
+## The split at SO(3) × ℤ/2 done (2026-11-19, `SectorProduct`; Tom: "Yes, start it")
+
+`leafΦ`, `threadΦ`, `weight_Φ`, `mp_leaf`, `mp_thread`, `heat_Φ`, `z₂`, `act_Φ`, `sector_Φ`, `jointKernel_Φ`,
+`closed_Φ`, `closed_im`, `brickSectorZ₂`, `brickSectorDefect₂`, `sectorDefectGap₂`, `jointExistenceWithGapAt₂`.
+Lean notes: `Slice.weight` (ambiguous with `Wilson.weight`); `fun_prop` for continuity on threads (an explicit
+`Continuous.comp` timed out unifying topologies); sector-kernel continuity from `SectorBrick.triple … .cont_joint`
+with the three `letI`s; `show … from` to cross `gauge₂.core` / `G₂` in rewrites.
+
+Next on this thread: the `ℤ/2` sectors' time defects at weak coupling (dual closed-field gas, time-direction
+covering of fibre 2, characters for `e ≠ 0`).

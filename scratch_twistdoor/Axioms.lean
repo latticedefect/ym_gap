@@ -1,4 +1,4 @@
-import YMGap.SectorStart
+import YMGap.SectorProduct
 
 #print axioms YangMills.SectorBridge.gap_form_ge_sectors
 #print axioms YangMills.SectorBridge.SectorRep.gap
@@ -42,3 +42,11 @@ import YMGap.SectorStart
 #print axioms YangMills.QuarterTwist.jointExistenceWithGap_of_sectorDefect
 #print axioms YangMills.SectorStart.brickSectorDefect_one
 #print axioms YangMills.SectorStart.sectorDefectGap_of_startAt
+#print axioms YangMills.SectorProduct.weight_Φ
+#print axioms YangMills.SectorProduct.heat_Φ
+#print axioms YangMills.SectorProduct.act_Φ
+#print axioms YangMills.SectorProduct.closed_Φ
+#print axioms YangMills.SectorProduct.brickSectorZ₂
+#print axioms YangMills.SectorProduct.brickSectorDefect₂
+#print axioms YangMills.SectorProduct.sectorDefectGap₂
+#print axioms YangMills.SectorProduct.jointExistenceWithGapAt₂

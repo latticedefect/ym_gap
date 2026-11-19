@@ -280,6 +280,7 @@ import YMGap.TwistKept
 import YMGap.Z2FluxFano
 import YMGap.TwistProduct
 import YMGap.ClosedGas
+import YMGap.ClosedGasReady
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

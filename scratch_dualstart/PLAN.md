@@ -53,3 +53,21 @@ on the centre-invariant states) — read `PenaltyOne`, `BoxDoor`, `ChessBound` f
 through the time axis (`TwistKept.tsTwist`, `Z2FluxFano.timeTwists`, `TwistFano`'s colour star at `j = 0`) are the
 three-colour plane; `ZK` (zero flux through them) is the colour-neutral sector. For the door: the gap is needed only on
 colour-neutral (centre-invariant) states, which is what local gauge-invariant observables generate.
+
+## Progress and design decisions (2026-11-19)
+
+* **Step 1 done** (commit e6d66feb0): `ClosedGas.closedSum_eq_gas`, `Poly`, `Clash`, `clash_hard`, `wPoly`.
+* **Step 2 design (Ready).** Their API: `Support n = Finset (Site n)`; `coverNumber M X` = least number of `M`-balls
+  (`halo M D`) with a union connected by `separation ≤ 1` steps covering `X` (`YM/Lattice/Support.lean`);
+  `Ac.Hit X M f a γ` (`YM/Ac/Tree.lean`): per site `x`, `SumBudget (i ↦ if x ∈ X i then f i · e^{a · coverNumber M (X i)})
+  γ`; `Forest.Ready X B w a γ δ q := 0 < γ ∧ 0 < δ ∧ degreePrice B γ δ ≤ q ∧ q < 1 ∧ w ≥ 0 ∧ Ac.Hit X B w (a + δ) γ`,
+  `degreePrice B γ δ = 4 (2B+1)⁴ γ/δ` (`Weigh.lean`); `Clusters.Tests R X := R i j → Ac.meets X j (X i)` (supports meet).
+  Choose **`B = 0`**: `halo 0 X = X` (separation `0` iff equal), so `coverNumber 0 X ≤ |X|` when `X` is linked by
+  `separation ≤ 1` steps, and `coverNumber 0 X ≥ |X|` always. Supports: **`X γ = {p.1 + o : p ∈ γ, o ∈ {0,1}⁴}`** (the
+  corners of the unit hypercube at each face's base site). Adjacent faces (`Z2Peierls.adj_nb`: offsets in `{−1,0,1}⁴`)
+  have corner sets that meet; a connected polymer has a linked corner set, `|X γ| ≤ 16|γ|`. Hit: polymers with
+  `x ∈ X γ` contain a face based in `x − {0,1}⁴` (96 faces), then `Z2Animals.card_conn_le` (`486^{2(k−1)}` connected sets of
+  `k` faces through a face): the per-site sum is `≤ (96/486²) Σ_{k≥6} (486² y e^{16(a+δ)})^k`.
+* **Step 4 design.** "Large" cluster: union of supports with `≥ n/2` sites (with `B = 0` the cover number is at least
+  the number of sites), weighted by `e^{−a·cover}` in the tail bounds; a cluster with fewer sites lies in a box of side
+  `< n/2` and projects injectively under `T_{2n} → T_n`.

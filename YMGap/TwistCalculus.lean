@@ -56,7 +56,8 @@ to second order, of their `Z_gradient_line` and `fourthResponse_axisGradient`.
   `exp(s f A)·exp(t g B)` of the links; the corner twists of that family are products of two exponentials, and
   part 2 treats one exponential at each corner.
 * The inequality on commutator forms. So the gain is not derived, and `FamilyBlockStart` is not reduced. No door
-  uses this file.
+  uses this file (since: by `dag/graph.jsonl` four of its lemmas, `continuous_iter`, `norm_image`, `norm_mats_le` and
+  `real_smul_eq`, are used by the door `StiffnessIteration.jointExistenceWithGap_of_iterationByGroup`).
 -/
 
 set_option autoImplicit false

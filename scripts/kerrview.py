@@ -7,7 +7,10 @@ the photon-orbit cubic at a real angle and the tripled trace as the same cubic a
 spectrum the tripling defect against the doubling defect. `YMGap/HorizonFlip.lean`: the gap inequality of the
 transfer step as the horizon function of the fold rung, the two constants `1/q` and `4q/(q+1)²`, the flip
 `r ↦ 2M − r` with the shells of the face-centred cubic lattice, and the pencil `1 − λt + 2t²` with its real and
-complex horizons.
+complex horizons. Section 10, the Wick half turn and the Frobenius swap: `YMGap/LadderGap.lean` (the rotation energy
+and its Wick rotation), `LadderBridge.lean` (the corner `i`), `FrobeniusPoints.lean` and `SupersingularCounts.lean`
+(the curves of trace zero), `Level167Curves.lean` and `Flip167.lean` (Frobenius on the fifteen classes at 167), with
+`ssJ167`, `isoNbr167` and `flip167` read from their source when the script runs.
 
 Every picture is computed in the browser (float64) from the formula of a named Lean statement: a picture of the
 definition, not a receipt and not a status. Every status is read from Lean's output through scripts/viewlib.py. The
@@ -36,6 +39,25 @@ def row_html(head, row):
             + ''.join(f'<tr><th style="width:190px">{V.inline(h) or "&nbsp;"}</th><td>{V.inline(c)}</td></tr>'
                       for h, c in zip(head, row))
             + '</tbody></table></div>')
+
+
+def lean_src(rel):
+    with open(V.P(*rel.split('/')), encoding='utf-8') as f:
+        return f.read()
+
+
+def lean_bracket(text, name):
+    """The `![ … ]` literal of `def name … :=` in a Lean source, as written (brackets balanced)."""
+    import re
+    m = re.search(r'^def\s+' + re.escape(name) + r'\b[^\n]*?:=', text, re.M)
+    if not m:
+        raise SystemExit(f'no def {name}')
+    i, depth = text.index('![', m.end()) + 1, 0
+    for j in range(i, len(text)):
+        depth += {'[': 1, ']': -1}.get(text[j], 0)
+        if depth == 0:
+            return text[i:j + 1]
+    raise SystemExit(f'unbalanced def {name}')
 
 
 def not_here(module, starts):
@@ -77,6 +99,33 @@ def main():
                             'level167_two_ramanujan', 'level167_three_ramanujan', 'Ramanujan167.ramanujan_5_to_43',
                             'Ramanujan167.ramanujan_47_to_97'],
                            'Lean: the bound of Ramanujan on the walk of the classes, and the squared velocity')
+    # 10 · the fifteen classes at 167: their invariants, their 2-isogeny neighbours and the flip, read from the source
+    import re
+    lc_src, fl_src = lean_src('YMGap/Level167Curves.lean'), lean_src('YMGap/Flip167.lean')
+    WICK = {'j': [[int(a), int(b)] for a, b in re.findall(r'⟨(\d+),\s*(\d+)⟩', lean_bracket(lc_src, 'ssJ167'))],
+            'nbr': json.loads(lean_bracket(lc_src, 'isoNbr167').replace('![', '[')),
+            'flip': json.loads(lean_bracket(fl_src, 'flip167'))}
+    assert len(WICK['j']) == 15 and len(WICK['nbr']) == 15 and sorted(WICK['flip']) == list(range(15)), WICK
+    W_ = 'LadderGap.'
+    CARD_WICK = V.lean_card([W_ + 'rotEnergy_wick', W_ + 'wickEnergy_photon', W_ + 'gap_eq_rot_sub_wick',
+                             W_ + 'contraction_eq_sech', W_ + 'gap_le_rotEnergy', 'QuaternionLadder.rotEnergy_eq_normSq',
+                             'LadderBridge.corner_i', 'FrobeniusPoints.points_1728', 'FrobeniusPoints.points_0',
+                             'FrobeniusPoints.trace_167', 'FrobeniusPoints.j_1728', 'FrobeniusPoints.j_0',
+                             'SupersingularCounts.points_ofJ1728', 'SupersingularCounts.points_ofJ0',
+                             'SupersingularCounts.trace_zero', 'Level167.ssJ167_injective', 'Level167.ssJ167_zero',
+                             'Level167.ssJ167_eleven', 'Level167.brandt167_eq_card_isoNbr', 'Level167.flip167_is_frobenius',
+                             'Level167.flip167_fixed_iff', 'Flip167.flip167_pairs', 'Flip167.flip167_fixed',
+                             'Flip167.brandt167_flip'],
+                            'Lean: the rotation and its Wick turn (LadderGap, LadderBridge, QuaternionLadder), the curves '
+                            'of trace zero (FrobeniusPoints, SupersingularCounts), Frobenius on the fifteen classes '
+                            '(Level167Curves, Flip167)',
+                            {W_ + 'rotEnergy_wick': 'Turning the angle to `θ = iu` replaces the rotation by its Wick rotation.',
+                             W_ + 'wickEnergy_photon': '**The vacuum.** The Wick-rotated energy vanishes at `u = ½ log q`: the photon.',
+                             W_ + 'gap_eq_rot_sub_wick': 'The gap is the unrotated value minus the Wick-rotated value, both at the fold\'s fixed point.',
+                             'LadderBridge.corner_i': '**The corner `i`** (the rotation by `π/2`, the time corner): the trace vanishes.',
+                             'FrobeniusPoints.trace_167': '**The trace `q + 1 − points` is zero for both**: the ladder value of their Frobenius is `0`, the corner `i`.',
+                             'Level167.flip167_is_frobenius': "**`Flip167.lean`'s flip is Frobenius `j ↦ j^167`** on the fifteen supersingular `j`'s.",
+                             'Level167.flip167_fixed_iff': 'The flip fixes a class exactly when its curve is defined over `𝔽₁₆₇`.'})
     body = f'''
 <section id="top">
 <h2>The Kerr reading of the transfer step</h2>
@@ -349,12 +398,101 @@ factor, and the state at rest is the slowest, so the gap is read at zero momentu
 {CARD_BOOST}
 </section>
 
+<section id="wick">
+<h2>10 · The Wick half turn and the Frobenius swap</h2>
+<p class="lede">On the <span class="mono">(q + 1)</span>-regular tree a rotation by <span class="mono">θ</span> has energy
+<span class="mono">q + 1 − 2√q cos θ</span> (<code>LadderGap.rotEnergy</code>; for a half-step <span class="mono">α</span>
+of norm <span class="mono">q</span> it is <span class="mono">N(α − 1)</span>, {V.stmt('QuaternionLadder.rotEnergy_eq_normSq')}).
+Every rotation costs at least <span class="mono">(√q − 1)²</span>, the cusp <span class="mono">θ = 0</span>. Turning the
+angle to <span class="mono">θ = iu</span>, a quarter turn of the angle, replaces <span class="mono">cos</span> by
+<span class="mono">cosh</span> ({V.stmt('LadderGap.rotEnergy_wick')}); the Wick energy
+<span class="mono">q + 1 − 2√q cosh u</span> is zero at <span class="mono">u = ½ log q</span>
+({V.stmt('LadderGap.wickEnergy_photon')}): the vacuum, the photon, the one mode with a real velocity in section 8. The
+gap <span class="mono">(√q − 1)²</span> is the unrotated value minus the Wick-rotated one, and the contraction factor
+<span class="mono">2√q/(q + 1)</span> is <span class="mono">1/cosh(½ log q)</span>. Halfway between the cusp and
+<span class="mono">θ = π</span> is the corner <span class="mono">i</span> of <span class="mono">(2, 3, ∞)</span>,
+<span class="mono">θ = π/2</span>: the trace <span class="mono">2√q cos θ</span> vanishes ({V.stmt('LadderBridge.corner_i')})
+and the energy is <span class="mono">q + 1</span>.</p>
+<p class="lede">The curves at that corner. Over <span class="mono">𝔽₁₆₇</span> the curves
+<span class="mono">y² = x³ + x</span> and <span class="mono">y² + y = x³</span> have <span class="mono">168 = 167 + 1</span>
+points, counted by the kernel, so their trace <span class="mono">q + 1 − points</span> is zero
+({V.stmt('FrobeniusPoints.trace_167')}); over every field of <span class="mono">q ≡ 3 (mod 4)</span>, respectively
+<span class="mono">q ≡ 2 (mod 3)</span>, elements the same holds with a proof and no enumeration
+({V.stmt('SupersingularCounts.trace_zero')}). Their invariants <span class="mono">1728</span> and <span class="mono">0</span>
+are those of the classes 0 and 11 of the fifteen at 167. That the number of points is
+<span class="mono">N(π − 1) = q + 1 − tr π</span> for the Frobenius <span class="mono">π</span>, so that trace zero is the
+corner <span class="mono">i</span> with <span class="mono">π² = −q</span>, is classical and not proved here.</p>
+<p class="lede">Frobenius on the fifteen classes. <code>F167</code> is <span class="mono">𝔽₁₆₇[i]</span>,
+<span class="mono">i² = −1</span>, a field because <span class="mono">−1</span> is not a square mod 167. <code>ssJ167</code>,
+read from <code>Level167Curves.lean</code> when this page was written, lists the fifteen supersingular invariants mod 167
+in the order of the classes: eleven lie in <span class="mono">𝔽₁₆₇</span>, and four are the conjugate pairs
+<span class="mono">88 ± 22i</span> and <span class="mono">79 ± 27i</span>. {V.stmt('Level167.flip167_is_frobenius')}:
+<span class="mono">j_{{flip167 c}} = j_c^167</span> for all fifteen, by the kernel. In
+<span class="mono">𝔽₁₆₇[i]</span> the 167-th power is <span class="mono">a + bi ↦ a − bi</span>, because
+<span class="mono">167 ≡ 3 (mod 4)</span>: the browser computes it below; it is not a statement of this folder's Lean.
+So the Frobenius swap fixes the eleven real invariants, exchanges <span class="mono">4 ↔ 6</span> and
+<span class="mono">7 ↔ 8</span> ({V.stmt('Flip167.flip167_pairs')}), and keeps the table of the 2-isogenies
+(<code>isoNbr167</code>, whose counts are <code>brandt167</code>, {V.stmt('Flip167.brandt167_flip')}).</p>
+<div class="open-note"><b>Which parts are Lean, and which are readings.</b> Lean: the rotation and Wick energies and
+their values above (<code>LadderGap</code>, <code>LadderBridge</code>), the point counts and the traces
+(<code>FrobeniusPoints</code>, <code>SupersingularCounts</code>), and that the flip of the fifteen classes is
+<span class="mono">j ↦ j^167</span> on their invariants (<code>Level167Curves</code>). Readings, not theorems: that the
+<span class="mono">i</span> of <span class="mono">𝔽₁₆₇[i]</span> is the <span class="mono">i</span> of the Wick rotation
+<span class="mono">θ = iu</span>; that the Frobenius swap <span class="mono">i ↦ −i</span> reverses the Wick quarter turn,
+<span class="mono">iu ↦ −iu</span>, so that the two quarter turns together are the half turn
+<span class="mono">θ ↦ −θ</span>, under which both energies are unchanged (<span class="mono">cos</span> and
+<span class="mono">cosh</span> are even: arithmetic, not a statement here); that the corner <span class="mono">i</span>
+is the curve of trace zero (the classical <span class="mono">N(π − 1)</span>). <code>Flip167.lean</code>, written before
+<code>Level167Curves.lean</code>, says nothing in Lean makes the flip the Frobenius; <code>flip167_is_frobenius</code>
+now states it on the invariants, and that the flip is the Brandt operator <span class="mono">B(167)</span> is still
+Sage's. None of this bears on the gap of the Wilson theory.</div>
+<div class="controls"><div class="ctl"><label><span class="mono">q</span> = <b id="wqv"></b></label><input type="range" id="wq" min="2" max="200" step="1" value="167"></div>
+<div class="ctl"><label>an angle <span class="mono">t</span> = <b id="wtv"></b> (real: <span class="mono">θ = t</span>; Wick: <span class="mono">θ = it</span>)</label><input type="range" id="wt" min="0" max="3.14" step="0.01" value="1.2"></div>
+<button class="btn" data-wq="2">q = 2</button><button class="btn" data-wq="3">q = 3</button><button class="btn" data-wq="167">q = 167</button>
+<button class="btn" id="wfrob">apply Frobenius i ↦ −i</button></div>
+<div class="stats" id="st20"></div>
+<div class="grid2">
+<div class="chart"><h4>The rotation energy at a real angle</h4><div class="cap"><span class="mono">q + 1 − 2√q cos θ</span>
+for <span class="mono">θ</span> from <span class="mono">−π</span> to <span class="mono">π</span>, computed in the browser: a
+picture of the definition. The half turn <span class="mono">θ ↦ −θ</span> reflects the curve onto itself.</div><div id="c20"></div></div>
+<div class="chart"><h4>The Wick energy at θ = iu</h4><div class="cap"><span class="mono">q + 1 − 2√q cosh u</span>, the
+value of the same formula at the imaginary angle (<code>rotEnergy_wick</code>), computed in the browser. It is zero at
+<span class="mono">u = ±½ log q</span> (<code>wickEnergy_photon</code> at the plus sign).</div><div id="c21"></div></div>
+</div>
+<div class="grid2">
+<div class="chart"><h4>The angle plane: the quarter turn, the half turn, the swap</h4><div class="cap">The angle
+<span class="mono">t</span> on the real axis; <span class="mono">it</span>, its Wick turn; <span class="mono">−t</span>, the
+half turn; <span class="mono">−it</span>, the image of <span class="mono">it</span> under <span class="mono">i ↦ −i</span>.
+A picture of the reading, not of a Lean statement.</div><div id="c22"></div></div>
+<div class="chart"><h4>The fifteen invariants in 𝔽₁₆₇[i]</h4><div class="cap">Each <span class="mono">j = a + bi</span>
+of <code>ssJ167</code> at <span class="mono">(a, b)</span>, <span class="mono">b</span> taken in
+<span class="mono">(−84, 84)</span>; the label is the class. Frobenius is the reflection in the real axis: after the
+button each class sits at <span class="mono">j^167</span> (computed in the browser).</div><div id="c23"></div></div>
+</div>
+<div class="grid2">
+<div class="chart"><h4>The fifteen classes and their 2-isogenies</h4><div class="cap">The classes on a circle and the
+three neighbours of each (<code>isoNbr167</code>, read from the source; a thicker edge for a repeated neighbour, a ring
+for a half-step back to the same class). After the button each class is drawn where its image under the flip was: the
+moved classes are ringed, and every edge lands on an edge.</div><div id="c24"></div></div>
+<div class="chart"><h4>The invariants, their 167-th powers and the flip</h4><div class="cap"><span class="mono">j_c</span>
+and <span class="mono">j_c^167</span> computed in the browser in <span class="mono">𝔽₁₆₇[i]</span>; <code>flip167</code>
+read from <code>Flip167.lean</code>; the last column checks <span class="mono">j_{{flip c}} = j_c^167</span>, the statement of
+<code>flip167_is_frobenius</code>, again in the browser.</div><div id="t25"></div></div>
+</div>
+{CARD_WICK}
+</section>
+
 <section id="not">
 <h2>What is not here</h2>
-<p class="lede">The two modules say what they do not prove. Their words, as written.</p>
+<p class="lede">The modules say what they do not prove. Their words, as written.</p>
 {not_here('KerrOrbits', 'What this gives and what it does not')}
 {not_here('SurfaceGravity', 'What this gives and what it does not')}
 {not_here('HorizonFlip', 'What is not here')}
+{not_here('LadderGap', 'In the text, not in Lean')}
+{not_here('FrobeniusPoints', 'What is and is not established')}
+{not_here('SupersingularCounts', 'What this is and is not')}
+{not_here('Level167Curves', 'What is not here')}
+{not_here('Flip167', 'What is not here')}
 </section>
 '''
 
@@ -576,13 +714,90 @@ document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', (
 ['m', 'k', 'n'].forEach(id => $(id).addEventListener('input', drawSpectrum));
 $('lam').addEventListener('input', drawPencil);
 document.querySelectorAll('[data-lam]').forEach(b => b.addEventListener('click', () => { $('lam').value = b.dataset.lam; drawPencil(); }));
-setSpin(SP); drawRung(); drawFlip(); drawSpectrum(); drawPencil(); drawHecke();
+// ---- 10 · the Wick half turn and the Frobenius swap. The energies are LadderGap's formulas; F167 = 𝔽₁₆₇[i], i² = −1,
+// is Level167Curves' field; ssJ167, isoNbr167 and flip167 are read from the Lean source (D.wick)
+const WK = D.wick, m167 = a => ((a % 167) + 167) % 167;
+const fmul = (x, y) => [m167(x[0] * y[0] - x[1] * y[1]), m167(x[0] * y[1] + x[1] * y[0])];
+const fpow = (x, e) => { let r = [1, 0], b = x.slice(); while (e > 0){ if (e & 1) r = fmul(r, b); b = fmul(b, b); e >>= 1; } return r; };
+const jS = x => x[1] === 0 ? String(x[0]) : x[0] + ' + ' + x[1] + 'i';
+const sgn = b => b > 83 ? b - 167 : b;
+const JP = WK.j.map(x => fpow(x, 167));
+const rotE = (q, th) => q + 1 - 2 * Math.sqrt(q) * Math.cos(th), wickE = (q, u) => q + 1 - 2 * Math.sqrt(q) * Math.cosh(u);
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const countCurve = (q, f) => { let c = 1; for (let x = 0; x < q; x++) for (let y = 0; y < q; y++) if (f(x, y, q)) c++; return c; };   // affine solutions and the point at infinity
+let WQ = 167, WF = 0;
+function drawWick(){
+  const q = WQ, t = +$('wt').value, sq = Math.sqrt(q), hl = Math.log(q) / 2, sgnF = WF ? -1 : 1;
+  $('wqv').textContent = q; $('wtv').textContent = fmt(t, 3); $('wq').value = q;
+  const th = [], uu = []; for (let k = 0; k <= 400; k++){ const a = -Math.PI + 2 * Math.PI * k / 400; th.push([a, rotE(q, a)]); const u = -Math.log(q) + 2 * Math.log(q) * k / 400; uu.push([u, wickE(q, u)]); }
+  const lo = (sq - 1) ** 2, hi = (sq + 1) ** 2;
+  plot($('c20'), {w: 560, h: 290, x: {min: -Math.PI, max: Math.PI, label: 'θ (real)', ticks: [-Math.PI, -Math.PI / 2, 0, Math.PI / 2, Math.PI], fmt: v => ({[-Math.PI]: '−π', [-Math.PI / 2]: '−π/2', 0: '0', [Math.PI / 2]: 'π/2', [Math.PI]: 'π'})[v] ?? fmt(v)},
+    y: {min: lo - 0.08 * (hi - lo) - 0.3, max: hi + 0.08 * (hi - lo) + 0.3, label: 'q + 1 − 2√q cos θ'},
+    hlines: [{y: lo, label: '(√q − 1)², the cusp', color: 'var(--muted)'}, {y: q + 1, label: 'q + 1, the corner i', color: C(5)}],
+    series: [{pts: th, color: C(1), line: true, r: 0}],
+    marks: [{x: Math.PI / 2, y: q + 1, label: 'corner i: trace 0', color: C(5)}, {x: t, y: rotE(q, t), label: 'θ = t', color: C(1)}, {x: -t, y: rotE(q, -t), label: 'θ = −t (half turn)', color: C(4)}]});
+  const wmin = wickE(q, Math.log(q)), wmax = lo;
+  plot($('c21'), {w: 560, h: 290, x: {min: -Math.log(q), max: Math.log(q), label: 'u, with θ = iu'}, y: {min: wmin - 0.08 * (wmax - wmin), max: wmax + 0.08 * (wmax - wmin) + 0.3, label: 'q + 1 − 2√q cosh u'},
+    hlines: [{y: 0, label: 'zero: the photon', color: C(2)}], vlines: [{x: hl, label: '½ log q', color: C(2)}, {x: -hl, label: '−½ log q', color: 'var(--muted)'}],
+    series: [{pts: uu, color: C(3), line: true, r: 0}],
+    marks: [{x: sgnF * Math.min(t, Math.log(q)), y: wickE(q, Math.min(t, Math.log(q))), label: WF ? 'θ = −it (after the swap)' : 'θ = it', color: WF ? C(4) : C(3)}]});
+  // the angle plane
+  const F = frame(560, 300, -3.4, 3.4, -1.9, 1.9, 16); let s = '';
+  s += `<line class="axis" x1="${F.X(-3.4)}" y1="${F.Y(0)}" x2="${F.X(3.4)}" y2="${F.Y(0)}"/><line class="axis" x1="${F.X(0)}" y1="${F.Y(-1.9)}" x2="${F.X(0)}" y2="${F.Y(1.9)}"/>`;
+  s += `<text x="${F.X(3.3)}" y="${F.Y(0) - 6}" text-anchor="end">real angle</text><text x="${F.X(0) + 6}" y="${F.Y(1.8)}">imaginary angle (Wick)</text>`;
+  const r = Math.min(t, 3.1) * 0.55, pts = [[r, 0, 't', C(1)], [0, r, 'it: the quarter turn', C(3)], [-r, 0, '−t: the half turn', C(4)], [0, -r, '−it: i ↦ −i', C(2)]];
+  s += `<circle cx="${F.X(0)}" cy="${F.Y(0)}" r="${F.X(r) - F.X(0)}" fill="none" stroke="var(--grid)" stroke-dasharray="4 4"/>`;
+  s += `<path d="M${F.X(r)},${F.Y(0)} A${F.X(r) - F.X(0)},${F.X(r) - F.X(0)} 0 0 0 ${F.X(0)},${F.Y(r)}" fill="none" stroke="${C(3)}" stroke-width="2"/>`;
+  s += `<path d="M${F.X(0)},${F.Y(r)} L${F.X(0)},${F.Y(-r)}" fill="none" stroke="${C(2)}" stroke-width="${WF ? 2.4 : 1.2}" stroke-dasharray="${WF ? '' : '4 3'}"/>`;
+  pts.forEach(([x, y, lab, c]) => { s += `<circle cx="${F.X(x)}" cy="${F.Y(y)}" r="5" fill="${c}"/><text x="${F.X(x) + 8}" y="${F.Y(y) - 7}" style="fill:${c}">${esc(lab)}</text>`; });
+  $('c22').innerHTML = `<svg class="pic" viewBox="0 0 560 300">${s}</svg>`;
+  // the fifteen invariants in the plane
+  const G2 = frame(560, 300, -8, 175, -40, 40, 18); let g = '';
+  g += `<line class="axis" x1="${G2.X(-8)}" y1="${G2.Y(0)}" x2="${G2.X(175)}" y2="${G2.Y(0)}"/><text x="${G2.X(170)}" y="${G2.Y(0) + 14}" text-anchor="end">𝔽₁₆₇</text>`;
+  WK.j.forEach((x, c) => { const p = WF ? JP[c] : x, moved = WK.flip[c] !== c, X = G2.X(p[0]), Y = G2.Y(sgn(p[1]));
+    g += `<circle cx="${X}" cy="${Y}" r="${moved ? 6 : 4}" fill="${moved ? C(2) : C(1)}" data-tip="class ${c}: j = ${jS(x)}; j^167 = ${jS(JP[c])}${WF ? ' (drawn at j^167)' : ''}"/><text x="${X + 7}" y="${Y - 6}" style="fill:${moved ? 'var(--c2)' : 'var(--muted)'};font-size:10.5px">${c}</text>`; });
+  $('c23').innerHTML = `<svg class="pic" viewBox="0 0 560 300">${g}</svg>`;
+  // the class graph
+  const cnt = [...Array(15)].map(() => Array(15).fill(0)); WK.nbr.forEach((row, c) => row.forEach(d => { cnt[c][d]++; }));
+  const pos = c => { const a = -Math.PI / 2 + 2 * Math.PI * c / 15; return [280 + 118 * Math.cos(a), 150 + 118 * Math.sin(a)]; };
+  const at = c => pos(WF ? WK.flip[c] : c);
+  let h = '';
+  for (let c = 0; c < 15; c++) for (let d = c + 1; d < 15; d++) if (cnt[c][d] || cnt[d][c]){ const a = at(c), b = at(d), k = Math.max(cnt[c][d], cnt[d][c]);
+    h += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="var(--muted)" stroke-width="${1 + 1.2 * (k - 1)}" data-tip="classes ${c} and ${d}: ${cnt[c][d]} of the 3 neighbours of ${c}, ${cnt[d][c]} of those of ${d}"/>`; }
+  for (let c = 0; c < 15; c++) if (cnt[c][c]){ const a = at(c), o = [(a[0] - 280) * 0.13, (a[1] - 150) * 0.13]; h += `<circle cx="${(a[0] + o[0]).toFixed(1)}" cy="${(a[1] + o[1]).toFixed(1)}" r="${9 + 3 * (cnt[c][c] - 1)}" fill="none" stroke="var(--muted)"/>`; }
+  for (let c = 0; c < 15; c++){ const a = at(c), moved = WK.flip[c] !== c;
+    h += `<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="12" fill="${moved ? C(2) : C(1)}" stroke="${moved && WF ? 'var(--ink)' : 'var(--panel)'}" stroke-width="2" data-tip="class ${c}, j = ${jS(WK.j[c])}; neighbours ${WK.nbr[c].join(', ')}"/><text x="${a[0].toFixed(1)}" y="${(a[1] + 4).toFixed(1)}" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:11px">${c}</text>`; }
+  $('c24').innerHTML = `<svg class="pic" viewBox="0 0 560 300">${h}</svg>`;
+  // the table
+  const okF = WK.j.every((x, c) => { const y = WK.j[WK.flip[c]]; return y[0] === JP[c][0] && y[1] === JP[c][1]; });
+  const conj = WK.j.every((x, c) => JP[c][0] === x[0] && JP[c][1] === m167(-x[1]));
+  const inv = cnt.every((row, c) => row.every((v, d) => cnt[WK.flip[c]][WK.flip[d]] === v));
+  $('t25').innerHTML = '<div class="tbl"><table><thead><tr><th>class c</th><th>j_c</th><th>j_c^167 (browser)</th><th>flip167 c</th><th>j_{flip c} = j_c^167</th></tr></thead><tbody>'
+    + WK.j.map((x, c) => `<tr${WK.flip[c] !== c ? ' style="background:var(--soft)"' : ''}><td class="n">${c}</td><td class="n">${jS(x)}</td><td class="n">${jS(JP[c])}</td><td class="n">${WK.flip[c]}</td><td>${(WK.j[WK.flip[c]][0] === JP[c][0] && WK.j[WK.flip[c]][1] === JP[c][1]) ? 'yes' : 'no'}</td></tr>`).join('') + '</tbody></table></div>';
+  // the stats
+  let pts1 = '—', pts0 = '—';
+  if (isPrime(q) && q <= 200){ const n1 = countCurve(q, (x, y, p) => (y * y - x * x * x - x) % p === 0), n0 = countCurve(q, (x, y, p) => (y * y + y - x * x * x) % p === 0);
+    pts1 = n1 + (q % 4 === 3 ? ' = q + 1' : ''); pts0 = n0 + (q % 3 === 2 ? ' = q + 1' : ''); }
+  $('st20').innerHTML = stat(fmt(lo, 5), '(√q − 1)², the least energy: the gap of the tree') + stat(q + 1, 'q + 1, the energy at the corner i') + stat(fmt(hl, 5), '½ log q, where the Wick energy is zero')
+    + stat(fmt(2 * sq / (q + 1), 6) + ' = ' + fmt(1 / Math.cosh(hl), 6), '2√q/(q + 1) and 1/cosh(½ log q)')
+    + stat(fmt(rotE(q, t), 5) + ' = ' + fmt(rotE(q, -t), 5), 'energy at θ = t and at −t (the half turn)') + stat(fmt(wickE(q, t), 5) + ' = ' + fmt(wickE(q, -t), 5), 'Wick energy at θ = it and at −it (the swap)')
+    + stat(isPrime(q) ? pts1 : 'q not prime', 'points of y² = x³ + x over ℤ/q (browser count)') + stat(isPrime(q) ? pts0 : 'q not prime', 'points of y² + y = x³ over ℤ/q (browser count)')
+    + stat(okF ? 'all 15' : 'no', 'j_{flip c} = j_c^167 (browser)') + stat(conj ? 'yes' : 'no', 'the 167-th power is a + bi ↦ a − bi (browser)') + stat(inv ? 'yes' : 'no', 'the flip keeps the 2-isogeny table (browser)');
+  $('wfrob').classList.toggle('on', WF === 1);
+  document.querySelectorAll('[data-wq]').forEach(b => b.classList.toggle('on', +b.dataset.wq === q));
+}
+$('wq').addEventListener('input', () => { WQ = +$('wq').value; drawWick(); });
+$('wt').addEventListener('input', drawWick);
+$('wfrob').addEventListener('click', () => { WF = 1 - WF; drawWick(); });
+document.querySelectorAll('[data-wq]').forEach(b => b.addEventListener('click', () => { WQ = +b.dataset.wq; drawWick(); }));
+setSpin(SP); drawRung(); drawFlip(); drawSpectrum(); drawPencil(); drawHecke(); drawWick();
 '''
     anchors = [('two', '1 · Two horizons'), ('hole', '2 · The hole'), ('cubic', '3 · The cubic'), ('rung', '4 · The gap inequality'),
-               ('flip', '5 · The flip'), ('spectrum', '6 · Any spectrum'), ('pencil', '7 · The pencil'), ('dilation', '8 · The dilation'), ('theirs', '9 · Their boost'), ('not', 'What is not here')]
+               ('flip', '5 · The flip'), ('spectrum', '6 · Any spectrum'), ('pencil', '7 · The pencil'), ('dilation', '8 · The dilation'), ('theirs', '9 · Their boost'),
+               ('wick', '10 · Wick and Frobenius'), ('not', 'What is not here')]
     foot = V.footer('The pictures are computed in the browser (float64) from the formulas of the Lean statements named '
                     'beside them: pictures of the definitions, not receipts and not statuses.')
-    V.write('kerr.html', V.page('kerr.html', 'ym_gap · Kerr', anchors, body, foot, {'hecke': HECKE}, script))
+    V.write('kerr.html', V.page('kerr.html', 'ym_gap · Kerr', anchors, body, foot, {'hecke': HECKE, 'wick': WICK}, script))
 
 
 if __name__ == '__main__':

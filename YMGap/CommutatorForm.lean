@@ -52,7 +52,9 @@ So the commutator form of two functions on the links is half their wedge at the 
   proved in `FourthWard.lean`, by their route through the base corner and not from `ward_two_axis`: for a general
   twist of the links, and in the plane of two axes whose brackets close.)
 * **The inequality** on commutator forms, hence the gain; a lower bound on the stiffness; the passage from a small
-  stiffness to decorrelation and the doubling bound. `FamilyBlockStart` is not reduced. No door uses this file.
+  stiffness to decorrelation and the doubling bound. `FamilyBlockStart` is not reduced. No door uses this file
+  (since: by `dag/graph.jsonl` one of its lemmas, `Pf_real_zero`, is used by the door
+  `StiffnessIteration.jointExistenceWithGap_of_iterationByGroup`).
 -/
 
 set_option autoImplicit false

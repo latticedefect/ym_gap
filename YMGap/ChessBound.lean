@@ -5,7 +5,7 @@ import YMGap.BlockPeriod
 # The chessboard expectation is bounded along the family (2026-11-17)
 
 Tom, 2026-11-17: "boosh write it then hodge" (the expansion left open in `PointBound.lean`, so that
-`ChessRoute.FamilyChessBound` becomes a theorem).
+`FamilyChessBound` becomes a theorem).
 
 `ChessRoute.chess` is the Wilson expectation of four copies of the combination of smeared insertions: the
 combination, its reflection in the time plane, and the translates of both by half the time period. This module

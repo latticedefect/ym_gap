@@ -57,7 +57,10 @@ Not settled. The determinant `6 − n` as a statement about matrices for general
 only `n = 5` has `Matrix.det`, `E8Hodge.E₈_det`). That the code's
 168 is the group of Klein's quartic (`GL(3, 2) ≅ PSL(2, 7)` and Hurwitz's theorem are classical; only the arithmetic is
 here). The rungs `D = 4` and `D = 2` of rh-lean's D-ladder (`ℤ⁴`, `ℤ²`) are not stars of `(2, 3, D − 3)` (the star of
-`(2, 3, 1)` is `A₄`). Nothing here is about gauge fields or on a route to the terminal.
+`(2, 3, 1)` is `A₄`). Nothing here is about gauge fields or on a route to the terminal (since: five of its theorems,
+`arm_end`, `pathForm_eq`, `pathSquares_nonneg`, `starForm_eq` and `star_23n`, are on a route, used by the door
+`jointExistenceWithGap_of_starIsometry` of `TriangleHodge.lean`, from `FamilyStarIsometry` and `FamilyPeriodDefect`,
+by `dag/graph.jsonl`; still nothing here is about gauge fields).
 -/
 
 open Finset Matrix

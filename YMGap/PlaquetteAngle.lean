@@ -139,14 +139,17 @@ the area law makes the coarse loops small beyond a fixed physical area, uniforml
   stated on their lattice: no coarse law is defined (`SpatialClosedSet.lean`, "What is not here"), and an area law
   is the open item of the route of vortices (PLAN, R7). `SpatialClosedSet` has only that the first six orders of
   the coarse plaquette's mean vanish, in the Haar kinetic law at small coupling; that the seventh is not zero is not
-  proved. `areaLetter` is a number, not a Wilson loop. `FamilyWilsonArea` is about rectangles in the plane
+  proved (since: `SevenNonzero.coarse_loop_seven_su`, `SevenNonzero.coarse_loop_seven_su2`, in the Haar kinetic
+  law). `areaLetter` is a number, not a Wilson loop. `FamilyWilsonArea` is about rectangles in the plane
   (`i`, time); a coarse plaquette of a half-step is not one (lattice area seven against Euclidean area three for
   `1 + i + j`), so the area law there does not give the coarse plaquette's letter.
 * **The closed set for every half-step.** That the smallest closed set is the lattice area is proved here for
   `1 + i + j` only (from `SpatialClosedSet`), and is false for `1 + i + j + k` by `HalfStepPairs`' script.
 * **`FamilyCoarseArea` is open**, and not derived from `FamilyWilsonArea` or from `VortexArea`: those are about
   rectangles in one plane, and the coarse loop of `1 + i + j` has a projection in all six. No door takes it to the
-  terminal; on the vortex route the area law is a consequence (`WilsonAreaLaw.jointExistenceWithGap_and_wilsonArea`),
+  terminal (since: `jointExistenceWithGap_of_coarseArea`, section 6, takes `FamilyCoarseAreaAll`, every family's
+  `FamilyCoarseArea`, with `CoarseClassInput` to the terminal); on the vortex route the area law is a consequence
+  (`WilsonAreaLaw.jointExistenceWithGap_and_wilsonArea`),
   not an input. The length condition (the walk shorter than the side) is a sufficient condition for the loop not to
   wind round the torus, not a necessary one. The staircase is one choice of path for a coarse link.
 * **`CoarseClassInput` still contains the model.** What the area law supplies is the coupling at which the model is

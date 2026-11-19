@@ -24,7 +24,7 @@ outright.
    the reflected half through the last doubling in each direction (it must stay inside the rectangle in one direction
    and outside it in the other, and the last doubling in the second direction moves it out of the half). Here instead
    `V′` is placed in the other half from the loop, and one Schwarz inequality with the vortex on the reflected side
-   (**`doubling_step_sep`**, from `ReflectionSchwarz.schwarz_sum_wilsonLaw` with `B ≠ 1`) separates it:
+   (**`doubling_step_sep`**, from `schwarz_sum_wilsonLaw` with `B ≠ 1`) separates it:
    `|⟨F^{[−1]}[V′] W(R × T)⟩|² ≤ Re⟨W(R × 2T)⟩ · ⟨F^{[−1]}[V]⟩ ≤ ⟨F^{[−1]}⟩ ≤ 1 − ⟨F⁰⟩`
    (`re_electric_le_deficit`, from `sum_electricObs` and the positivity `re_integral_electric_nonneg`). Since `T ≤ L`,
    `RT/n² ≤ 1/2` and `(1 − ⟨F⁰⟩)^{1/2} ≤ (1 − ⟨F⁰⟩)^{RT/n²}`. No chain is needed for this term.

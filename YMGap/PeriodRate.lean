@@ -6,7 +6,7 @@ import YMGap.CubicRoute
 
 Tom, 2026-11-18, on the scouting run (`SCOUT_2026-11-18.md`, item S3): "Yes, write it".
 
-`BlockPeriod.periodDefect_le_exp` proves, from the block start, that the time defect `2 log Z(n) − log Z(2n)` of
+`periodDefect_le_exp` proves, from the block start, that the time defect `2 log Z(n) − log Z(2n)` of
 the Wilson partition functions at the torus's own time period decays with the physical period:
 `periodDefect ≤ e^{−Δ · period}`. This file takes that conclusion as the input and shows that it gives both inputs
 of `jointExistenceWithGap_of_sliceGap_periodDefect`. So the block start's box, its growth constants, its budget and

@@ -25,7 +25,8 @@ holonomies of words (`WordHolonomy.hol`): a link that appears exactly twice, onc
 ## What is not here
 
 * The run of these steps over all the links of a sphere, and its value `d^{V − E}`; the nineteen Fano spheres; the
-  expansion of the real parts in the action and the loop into orientations (next).
+  expansion of the real parts in the action and the loop into orientations (next) (since: `SphereRun.Chain.value`,
+  `SphereCerts.sphere_certs`, `SevenNonzero.prod_ret_eq`, `SevenNonzero.sphere_integral`).
 -/
 
 set_option autoImplicit false

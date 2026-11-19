@@ -41,10 +41,12 @@ namespace `YangMills.GolayCode` in place of `SpherePacking.Dim24.Uniqueness.BS81
 
 ## What is not here
 
-The number `759` of words of weight `8` (the octads), the Steiner system `S(5, 8, 24)`, the uniqueness of the code,
+The number `759` of words of weight `8` (the octads) (since: `weight8Words_card`, `octads_card`, in
+`GolayOctads.lean`), the Steiner system `S(5, 8, 24)`, the uniqueness of the code,
 and the Leech lattice built from it: in the same rh-lean folder (`GolayUniqueness/Weight8Count.lean`,
 `WittDesignUniqueTheory/`, `ClassicalRH/Confluence/GolayLeechChain.lean`), not ported. The classical construction
-as the extended quadratic-residue code of length `23 + 1` is not stated; the one here is by the squares mod `11`.
+as the extended quadratic-residue code of length `23 + 1` is not stated; the one here is by the squares mod `11`
+(since: `GolayQR.golay_eq_extendedQR`).
 No link to the gauge field, to the classes at `23`, or to `E8Names` is made. Not on a route.
 -/
 

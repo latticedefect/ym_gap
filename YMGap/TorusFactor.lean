@@ -33,7 +33,7 @@ four directions `432 b_{j+1}⁶ ≤ 27648^{b_j − 1}`; a constant block keeps i
 **`reserveBudget_of_log_le`**: if every block is at most a constant times the product of the earlier ones,
 `log b_{j+1} ≤ log(b₀ ⋯ b_j) + B₀`, the blocks keep the budget with the reserve
 `τ_k = (A + e (B₀ + 2 + log W_k))/W_k` (`reserve`, `reserve_step`), `A = log(16 · 3^{d−1})`, `e = 2(d − 1)`,
-whose start is `τ₀ = A + e (B₀ + 2)`. Their calendar gives that bound (`BoxDoor.log_block_le`, from
+whose start is `τ₀ = A + e (B₀ + 2)`. Their calendar gives that bound (`log_block_le`, from
 `Schedule.Gentle`).
 
 **4. On their lattice.** **`torus_block_defect`**: the same from the box defect per copy of the start cube, with

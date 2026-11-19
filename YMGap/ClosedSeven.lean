@@ -40,7 +40,9 @@ surfaces, all with the same incidence.
 
 * **The coefficient.** That the term of order seven of the coarse plaquette's mean is
   `(−1/2)⁷ Σ_C ∏_{p ∈ C} t_p ∫ (φ(hol γ) − ∫φ) ∏_{p ∈ C} v_p` over these sets, with a remainder of order eight, is
-  not proved here; nor that it is not zero (`SpatialClosedSet.lean`, "What is not here").
+  not proved here; nor that it is not zero (`SpatialClosedSet.lean`, "What is not here") (since:
+  `SevenTerm.coarse_seven_term`, `SevenTerm.coarse_term_fano`; not zero: `SevenNonzero.coefficient_ne_zero_su`,
+  `SevenNonzero.coefficient_ne_zero_su2`).
 * The Haar kinetic law (zero temporal coupling) only, as in `SpatialClosedSet`; one half-step, `1 + i + j`.
 * Nothing on `WordLossContraction`.
 -/

@@ -5,7 +5,7 @@ import YMGap.BlockRoute
 # The box recursion for a factor `b` in every direction (2026-11-18)
 
 Tom, 2026-11-18, to "Write the box recursion for an odd factor next?": "Yes, write it". Rewritten the same day
-(Tom: "Yes, rewrite it") once their blocks were read: every block of theirs exceeds 65,536 (`BoxDoor.block_gt`), and
+(Tom: "Yes, rewrite it") once their blocks were read: every block of theirs exceeds 65,536 (`block_gt`), and
 the first version had the threshold `1/(64 b^{b d})`, which at such a block is below `10^{−1,262,000}`.
 
 `TraceDoublingFour.lean` is the recursion for doubling every period. Their lattices have sides four times odd

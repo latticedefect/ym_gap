@@ -15,7 +15,7 @@ lattice the axis exchange of a cubic torus with reflection positivity is such a 
 abelian theory too: four-dimensional `U(1)` at weak coupling is reflection positive, symmetric under the axes, and
 has no mass gap (Guth 1980; Fröhlich–Spencer 1982, recalled, not looked up). Its doubling defect does not decay (the
 flux sectors and the photon leave terms of order one). So crossing and positivity alone cannot give the start
-`BoxDoor.FamilyOwnStart`; what `SU(N)` has and `U(1)` does not is the centre `ℤ_N`, and its crossing is 't Hooft's:
+`FamilyOwnStart`; what `SU(N)` has and `U(1)` does not is the centre `ℤ_N`, and its crossing is 't Hooft's:
 the electric flux sectors are the finite Fourier transform of the twisted (magnetic) partition functions, with
 nonnegative weights on both sides. `FluxSectors.lean` proves it on their transfer kernel (`flux`, `sum_flux`,
 `twTrace_eq_sum_flux`, `wilson_flux_nonneg`, `twistZ_eq_twTrace`). This file splits the start along it.

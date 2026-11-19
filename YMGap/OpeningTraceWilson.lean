@@ -44,7 +44,10 @@ No `sorry` in this file: both are hypotheses of the theorems, named here.
 
 ## What this is not
 
-Not a proof of either input, and not on a route to `JointExistenceWithGap`: from a uniform ratio of the time
+Not a proof of either input, and not on a route to `JointExistenceWithGap` (since: by `dag/graph.jsonl`
+`timeConcentrates`, `wilson_defect_iterate` and `side_pos` are used by twelve doors, among them
+`jointExistenceWithGap_of_timeDefect` of `TimeDefectRoute` and `jointExistenceWithGap_of_blockDefect` of
+`BlockRoute`): from a uniform ratio of the time
 transfer spectra at fixed `β` to `LatticeGapAbove` for their family (whose `β` runs with the cutoff) is T7 and the
 choice of a box of fixed physical size, as for T8. The ratio is that of the quadrature spectra, the form
 `SliceGap.slice_spectrum_gap` uses; that these are the eigenvalues of `heat` as an operator is not shown here.

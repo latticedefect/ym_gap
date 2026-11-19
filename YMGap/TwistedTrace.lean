@@ -23,7 +23,8 @@ functions on which the exponential-decay proof for the two-dimensional `O(n)` mo
 * `twistedEnergy ω n`: `Σ_p (1 − Re(ω^{n p} · W_p))`, with `W_p` the normalised trace of the plaquette;
   `twistedEnergy_zero`: at `n = 0` it is `wilsonEnergy`.
 * **`twistedEnergy_linkTwist`**: twisting the links by `k` adds the coboundary of `k` to the twist of the action.
-* `twistedPartition β haar ω n`, `twistedPartition_pos`.
+* `twistedPartition β haar ω n` (its positivity is not a lemma of its own; `twistedPartition_ratio_bounds` bounds it
+  against the untwisted partition function).
 * **`twistedPartition_add_coboundary`**: the twisted partition function depends on `n` only through its class
   modulo coboundaries. Moving the sheet of twisted plaquettes does not change it.
 * `twistedLoop β haar ω n γ`: the unnormalised expectation of a Wilson loop with the twisted action.

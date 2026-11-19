@@ -906,7 +906,7 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
   doubles in both directions, `Φ(x K) ≤ Φ(x 0)^{4^K} ∏ R_k^{4^{K−1−k}}`, the area letter on the twist's sheet with the
   start torus's deficit as the letter. Left for `VortexArea`: the sheet's own directions (positivity bounds them from
   below only), the defects `R_k`, and the `b`-fold squaring that would put the chain on their blocks with
-  `FluxCost.FamilyVortexStart` (from `FamilyOwnStart`) as its start.
+  `FamilyVortexStart` (from `FamilyOwnStart`) as its start.
   **The chain on their blocks, joined to `VortexArea` (same day, `VortexBlock`; Tom: "we should have this done
   already"; "try it in lean it will work"):** searched first (ym_gap, then rh-lean: no vortex result there). The
   `b`-fold law for the sectors (`closed_replicate_mul_le`, `flux_mul_le`, `excited_share_mul_le`) and on the torus in

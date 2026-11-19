@@ -25,7 +25,8 @@ given with its pieces, and the run is checked, step by step, against the system 
 
 ## What is not here
 
-* The chains for the nineteen Fano spheres, and their transfer to a finite region of links (next).
+* The chains for the nineteen Fano spheres, and their transfer to a finite region of links (next) (since:
+  `SphereCerts.sphere_certs`, `SphereValue.value_map`).
 -/
 
 set_option autoImplicit false

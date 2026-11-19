@@ -70,7 +70,10 @@ of the holonomy). They are joined to the pinned cell here, in finite form.
   element that is not central the plaquettes are multiplied by elements that depend on the configuration, so it is
   not a twist of the plaquettes by fixed elements; only its gauge part is treated above.
 * A lower bound on the stiffness, and any passage from a small stiffness to decorrelation or to the doubling
-  bound. `FamilyBlockStart` is not reduced by this file, and no door uses it.
+  bound. `FamilyBlockStart` is not reduced by this file, and no door uses it (since: by
+  `dag/graph.jsonl` eighteen of its theorems, among them `pinned_stiffness_le`, `stiffness_le` and `cellZ_pos`, are
+  used by the doors `StiffnessIteration.jointExistenceWithGap_of_iterationByGroup`,
+  `MixingExponent.jointExistenceWithGap_of_mixingByGroup` and `StiffnessDoor.jointExistenceWithGap_of_pinnedMixing`).
 -/
 
 set_option autoImplicit false

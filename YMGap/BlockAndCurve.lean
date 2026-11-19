@@ -17,7 +17,7 @@ related ot the ergosphere cusp"; "can't you see the block and the curve its the 
   quaternion it is a distance: `(q + 1) − tr α = N(α − 1)` (`QuaternionLadder.normSq_sub_one`,
   `rotEnergy_eq_normSq`, `gap_le_normSq`), and on the lattice at least one (`one_le_normSq_sub_one`: "2 against
   2√2"). In the ladder variable the block is `(q + 1)²/q`, the curve ends at `4`, and the difference is `(q − 1)²/q`
-  (`KerrOrbits.ladder_sub_four`), the photon's payment over `q` (`GapCertificate.payment_factor`).
+  (`LadderBridge.ladder_sub_four`), the photon's payment over `q` (`GapCertificate.payment_factor`).
 * The Wick rotation and the fold: `LadderGap` (`rotEnergy_wick`, `wickEnergy_photon`, `contraction_eq_sech`,
   `gap_eq_rot_sub_wick`). The triangles: `LadderGap` (the `(2,3,n)` ladder, `ladderS n = 4cos²(π/n)`, the limit
   `n → ∞` at the edge `4`), `LadderBridge` (the corners `0, 1, 4` of `(2,3,∞)`; beyond the cusp `4cosh² τ`).
@@ -69,7 +69,9 @@ past the cusp it moves away from it at least as fast as the half-step's own squa
 Not shown, and it is the open input unchanged: a box that is past the cusp far enough to start, in a space
 direction as well as in time (`HalfStepClock`, "the chain, and what it leaves", item 3; `BlockPeriod`,
 `FamilyBlockStart`). The tick is for the time period only: their kernel is the transfer step in time, and the
-partition functions on tori with unequal space periods are not built (PLAN T6). The lab's tall boxes are past the
+partition functions on tori with unequal space periods are not built (PLAN T6) (since: `TorusExtension`:
+`TorusExtension.torusL`, `TorusExtension.torus_positivity`, `TorusExtension.torus_cubicExtension`). The lab's tall
+boxes are past the
 cusp in time and fall back to `s = 2` in space (`HalfStepClock` header). The half-step itself is not a step of
 their theory: part 1 is about quaternions and part 2 about their traces, and what joins them is the ladder value,
 not a map of gauge fields. `5` and `23` (the golden pair at the level 23 is `2cos(2π/5)`, `2cos(4π/5)`) are not

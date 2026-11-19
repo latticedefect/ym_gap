@@ -43,7 +43,7 @@ in every volume `2ᵏ n₀`, of size `log 16 / n₀` per lattice step.
 The inequality itself: `WilsonCubicStart` is not proved at any coupling of their family, and on the exact `ℤ₂`
 tori the cube of side two is above the threshold at every coupling tried (`scratch_small_torus/RESULTS.md`). The
 door along the family: their schedule's sides are four times odd numbers, so a start cube of bounded physical size
-reached by doublings does not exist along it (`CubicChess.quarter_le_of_dyadic`); the route along their own blocks
+reached by doublings does not exist along it (`quarter_le_of_dyadic`); the route along their own blocks
 (`BlockRoute`, `BlockPeriod`) needs the box recursion for an odd factor in every direction, which
 `TraceDoublingFour` does not have (doubling only). With this extension that recursion has its lattice: the tori
 with periods `x` and `b · x` in any set of directions exist, and each direction has its kernel.

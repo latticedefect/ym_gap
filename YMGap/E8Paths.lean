@@ -41,7 +41,7 @@ the diagram by the same script.
   lattice `U ⊕ E₈(−1)` of a rational elliptic surface, the solved model of the Hodge index (signature `(1, 9)`,
   ample-type class `H = e + f`, `E₈` positive on the complement of `U`). The model's own audit: its Hodge hypothesis
   is checked from the definiteness of `E₈`, not derived from geometry; nothing in it is about the transfer form of
-  the Wilson theory (`HodgeIndex.FamilyHodge` is open).
+  the Wilson theory (`FamilyHodge` is open).
 
 ## What it means here, and what it does not
 

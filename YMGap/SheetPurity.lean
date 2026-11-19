@@ -33,10 +33,10 @@ sum is the smaller.
 * **`wb_le_of_weight`**: if `s′(L) ≤ s(L) − s(L)^b (1 + s(L))/b`, the winding defect of `S′` is at most that of `S`.
 * `WeightBelow`: the same, eventually for the quadrature spectra of two positive kernels;
   **`wind_le_of_weightBelow`**: then `wind T′ ≤ wind T` (`BoxWinding.wind`, the limit of the quadrature defects).
-* **`twistDefect_eq_wind`**: `ω_k` is `wind(T_k) − wind(T)` for the kernels along the sheet's direction `j` at the
-  period `x_j`; **`twistDefect_nonpos`**: `WeightBelow` for the twisted kernel against the untwisted one gives
-  `ω_k ≤ 0`, and then the sheet's input of `SheetKernel.FamilyVortexTwists` holds with room
-  (`twistDefect_le_of_nonpos`).
+* **`twistDefect_nonpos`**: on the way (a step inside its proof, not a declaration of its own), `ω_k` is
+  `wind(T_k) − wind(T)` for the kernels along the sheet's direction `j` at the period `x_j`; then `WeightBelow` for
+  the twisted kernel against the untwisted one gives `ω_k ≤ 0`, and then the sheet's input of
+  `SheetKernel.FamilyVortexTwists` holds with room (`twistDefect_le_of_nonpos`).
 
 ## What it does not do
 

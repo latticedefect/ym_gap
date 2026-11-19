@@ -49,7 +49,7 @@ twisted partition functions of the whole torus (`twistZ_eq_twTrace`), which are 
 
 ## Along the family
 
-* `FamilyVortexStart`: at the start cubes of `BoxDoor.FamilyOwnStart`, for every central element of finite order
+* `FamilyVortexStart`: at the start cubes of `FamilyOwnStart`, for every central element of finite order
   and every sheet, the vortex deficit is at most `c e^{−Δ n₀ a}`.
 * **`familyVortexStart_of_ownStart : FamilyOwnStart → FamilyVortexStart`**.
 

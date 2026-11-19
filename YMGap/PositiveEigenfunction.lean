@@ -17,7 +17,7 @@ Let `w₀ = d`, `w_{j+1} = T w_j`, and `s_j = ∫ d w_j`. Suppose `m w_j ≤ w_{
 `w_{j+2} ≥ ((1 − c) m + c L) w_{j+1}`, and in the same way `w_{j+2} ≤ ((1 − c) M + c L) w_{j+1}`. So the bounds on
 the ratio of successive iterates can be updated with their difference multiplied by `1 − c`
 (`invariant`, `hi_sub_lo`). The normalised iterates `w_j / s_j` are then a Cauchy sequence in the supremum norm,
-with a geometric rate (`dist_normalised_le`), and their limit is the eigenfunction.
+with a geometric rate (`abs_nw_sub_le`, `dist_nw_le`), and their limit is the eigenfunction.
 
 ## What is here
 

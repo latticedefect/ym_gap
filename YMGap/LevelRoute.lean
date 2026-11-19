@@ -9,13 +9,13 @@ Tom: "go back to your list and get everything sorted".
 
 ## Where this comes from
 
-`ReferenceLevel.ClustersOnLevels` is uniform clustering with the insertion sites restricted to the lattice of a level
+`ClustersOnLevels` is uniform clustering with the insertion sites restricted to the lattice of a level
 `j` (every level from some `j₀` on, one constant), and `clustersOnLevels_of_descent` proves it from the two decay
 statements restricted the same way (`ProjectedDecayOn`, `ConditionalDecayOn`), which are the points their descent
 `YM.Multi.rolling` covers. Its docstring records what was missing: "the passage from `ClustersOnLevels` to the
 terminal", a rerun of the continuum transfer (`ConstructedTransfer`: `mesh_step`, `read_clusters_generic`,
 `read_clusters`, `hierarchy_timeClusters`) with exact on-level points in place of the floor points, and a density
-step. `LevelLatticeTransfer.mesh_step_of_approximants` was the first piece. This file is the rest.
+step. `mesh_step_of_approximants` was the first piece. This file is the rest.
 
 ## What is here
 

@@ -51,7 +51,9 @@ The estimate itself is not written. What it needs on the lattice, in the order o
 * **The eleven bounds** (their `norm_familyRemainder_le`), with `current_moment` for the rows of the kernel and
   the Cauchy–Schwarz inequality for the mean.
 
-`FamilyBlockStart` is not reduced. No door uses this file.
+`FamilyBlockStart` is not reduced. No door uses this file (since: by `dag/graph.jsonl` five of its lemmas,
+`abs_Bg_diag_le`, `abs_Lg_le`, `continuous_Bg_diag`, `continuous_Lg` and `integrable_cont_bdd`, are used by the door
+`StiffnessIteration.jointExistenceWithGap_of_iterationByGroup`).
 -/
 
 namespace YangMills

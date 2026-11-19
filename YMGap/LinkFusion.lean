@@ -28,8 +28,10 @@ Schur's lemma), in the manner of `linkMatrix_eq`.
 ## What is not here
 
 * The integral of a link appearing twice with the same orientation (`∫ ρ(g) ⊗ ρ(g)`), which is not fixed by the
-  hypothesis; for `SU(N)`, `N ≥ 3`, the centre makes it zero.
-* The product law over many links, and the reduction of a sphere: the next step.
+  hypothesis; for `SU(N)`, `N ≥ 3`, the centre makes it zero (since, for products of traces:
+  `SphereValue.integral_prodTr_eq_zero`).
+* The product law over many links, and the reduction of a sphere: the next step (since: `SphereFusion.integral_fuse`,
+  `SphereFusion.integral_split`, `SphereRun.Chain.value`, `SphereCerts.sphere_certs`).
 -/
 
 set_option autoImplicit false

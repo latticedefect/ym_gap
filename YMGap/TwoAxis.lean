@@ -51,7 +51,8 @@ derivative of the weight vanishes.
   factors at the corners) from the responses to `A` and `B` alone is not done.
 * **The inequality** on commutator forms (`commutatorForm_bound`, `rotation_family_bound`), hence the gain.
 * A lower bound on the stiffness, and the passage from a small stiffness to decorrelation and the doubling bound.
-  `FamilyBlockStart` is not reduced. No door uses this file.
+  `FamilyBlockStart` is not reduced. No door uses this file (since: by `dag/graph.jsonl` one of its lemmas,
+  `continuous_mats`, is used by the door `StiffnessIteration.jointExistenceWithGap_of_iterationByGroup`).
 -/
 
 set_option autoImplicit false

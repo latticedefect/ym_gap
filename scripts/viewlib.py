@@ -10,7 +10,8 @@ Rules every page keeps (they are the rules of dag/README.md):
 
 - **No status is typed in.** A Lean name on a page is shown through `stmt` or `lean_card`, which read
   `dag/graph.jsonl` and `dag/statements.jsonl` (written by `scripts/graph.py` from the compiled project). A name that
-  is not in that reading is shown as "not in the Lean reading", never as proved.
+  is not in that reading is shown as "not in the Lean reading", never as proved. A short name that is the suffix of
+  several declarations of the reading is shown as "ambiguous: n names", the candidates in its tip.
 - **A picture is a picture.** What a page computes in the browser (float64) is a drawing of the formula of a named
   Lean statement. It is not a receipt and not a status, and the page says so.
 - **Numbers of a run are read from its files** (`scratch_<name>/`) when the script runs. None is typed in.
@@ -128,6 +129,13 @@ def stmt(name, label=None):
     L = lean()
     full = resolve(name)
     if full is None:
+        cand = [] if name in L['T'] or name in L['S'] else L['suffix'].get(name, [])
+        if len(cand) > 1:
+            tipx = ('<b>' + html.escape(name) + '</b> names ' + str(len(cand)) + ' declarations of the Lean reading; '
+                    'give more of the name:<br>' + '<br>'.join(html.escape(c) for c in cand))
+            return (f'<span class="mono">{html.escape(name)}</span> '
+                    f'<span class="badge v-inc b-amb" data-tip="{html.escape(tipx, quote=True)}">'
+                    f'ambiguous: {len(cand)} names</span>')
         return (f'<span class="mono">{html.escape(name)}</span> '
                 f'<span class="badge v-inc">not in the Lean reading of {L["read_on"]}</span>')
     kind, lab, cls = status_of(full)
@@ -435,6 +443,7 @@ code{overflow-wrap:anywhere}
 .b-hyp{color:var(--equiv);background:var(--equiv-bg)} .b-stmt{color:var(--muted);border-color:var(--line)}
 .v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
 .v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.b-amb{border-style:dashed;cursor:help}
 .chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0;margin:0 0 14px}
 .chart h4{margin:0;font-size:14px;font-weight:650}
 .chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}

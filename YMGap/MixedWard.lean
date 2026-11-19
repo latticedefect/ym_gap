@@ -26,7 +26,7 @@ together from three statements:
 * Section 2: the first and second derivatives of the energy of a corner twist along one axis are a linear and
   a symmetric bilinear form of the speeds (`Lg`, `Bg`, `axE_one_Lg`, `axE_two_Bg`); `secondBil`, the second
   response as a symmetric bilinear form (`secondResp_eq_bil`, `secondBil_add_left`, `secondBil_smul_left`,
-  `secondBil_symm`, `secondBil_sum`).
+  `secondBil_symm`, `secondBil_sum_left`, `secondBil_sum_right`).
 * Section 3: `FR2`, the fourth response to the naive two-sided twist of `f A + h B`; **`mixedR`**, the mixed
   fourth response in four functions: the coefficient of `s₁ t₁ s₂ t₂` in the fourth response of
   `(s₁ f + s₂ h) A + (t₁ g + t₂ k) B`, written as the alternating sum over the signs divided by `4! · 2⁴`.

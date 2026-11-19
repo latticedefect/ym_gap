@@ -7,7 +7,7 @@ Tom, 2026-11-18: "try it and attack family start"; "are you … reading the … 
 
 ## Where it stands
 
-`StiffnessDoor.lean` factors `BoxDoor.FamilyOwnStart` into two open statements with one mixing length `X(b)`:
+`StiffnessDoor.lean` factors `FamilyOwnStart` into two open statements with one mixing length `X(b)`:
 `PinnedMixing X K` (at every coupling, the doubling defect of every cubic torus of side `n ≥ X(b)` is at most
 `K e^{−n/X(b)}`, `b` the stiffness bound) and `MixingLength X` (along every family, `a · X(2β)` stays bounded). The
 second is a statement about the family's couplings and spacings only, and their library pins those:

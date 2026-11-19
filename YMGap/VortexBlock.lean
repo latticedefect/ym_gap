@@ -7,7 +7,7 @@ import YMGap.WilsonAreaLaw
 Tom, 2026-11-18: "we should have this done already search for it again please"; "it should be but try it in lean it
 will work or read rhlean I don't think you're looking".
 
-The search (ym_gap first, then rh-lean): `TorusTwist` doubles the twist's cross-section; `FluxCost.FamilyVortexStart`
+The search (ym_gap first, then rh-lean): `TorusTwist` doubles the twist's cross-section; `FamilyVortexStart`
 is the start at a cube of their blocks; `BoxWinding` has the `b`-fold law `Z(bN) ≤ Z(N)^b` for a whole positive
 kernel (`wind_nonneg`) and the one-direction defects `W b L i x`; `TorusFactor.block_chain` bounds the box defect along
 their blocks. No module applied the `b`-fold law to the flux sectors, and none grew the twist along its sheet. rh-lean
@@ -68,9 +68,9 @@ of every Wilson rectangle (`WilsonAreaLaw.familyWilsonArea_of_vortexArea`).
   exact `ℤ₂` tori `ω_k < 0` in the confined phase (`scratch_vortex_letter/analyse_sheet.out`).
   `BoxFromDirections.NoFluxDirections` asks `W₀` small at the linear rate, which is not enough here: the linear part
   of `W₀` must cancel against `W`.
-* **The start and the loss from `FamilyOwnStart`.** `FluxCost.FamilyVortexStart` gives `Φ(c₀) ≤ c e^{−Δ a c₀}` for
+* **The start and the loss from `FamilyOwnStart`.** `FamilyVortexStart` gives `Φ(c₀) ≤ c e^{−Δ a c₀}` for
   every `c > 0`, so `λ₀ = log(1/c) + Δ a c₀`; the loss is `log(b₀² + 1)` plus terms bounded by the calendar
-  (`BoxDoor.log_block_le`) and by the box defects (`crossDefect_le_box`, `TorusFactor.block_chain`). Written out, this
+  (`log_block_le`) and by the box defects (`crossDefect_le_box`, `TorusFactor.block_chain`). Written out, this
   is bookkeeping; it is not written here. It leaves `ρ (a c₀)² ≤ 1 + Δ a c₀`, which holds with `ρ = Δ / L₀` when the
   start cube's physical size `a c₀` stays below `L₀`; `FamilyOwnStart` puts the start cube on a ladder of sizes
   (`BoxDoor`, note 3) and does not bound it.

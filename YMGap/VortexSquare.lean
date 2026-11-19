@@ -37,7 +37,7 @@ deficit, at the price of the time defect, which the start of line A makes small.
 A first version of this paragraph took Lee–Yang in the fugacity of the flux polynomial `Σ_e Z_e λ^e` and concluded
 that it points away from confinement. Tom: that is the wrong statement. In this folder Lee–Yang is in Ruelle time
 (`ZeroPair`: time `t = log x`, a pair `x^β`, `x^{1−β}`): the vacuum is the pole pair `β = 1`, and every other pair is
-on the line `β = ½` exactly when the bound of Ramanujan holds (`ZeroPair.ramanujan_iff_onLine`, a theorem at level
+on the line `β = ½` exactly when the bound of Ramanujan holds (`HalfStepFamily.ramanujan_iff_onLine`, a theorem at level
 167 for the primes below 100). The pair is the two horizons of the hole (`KerrOrbits`, `SurfaceGravity`), the
 ergosurfaces touch at the imaginary angle `½ log q` (`HorizonFlip.ergo_touch`), and that angle is the gap between the
 block `q, 1` and the curve `2√q` (`BlockAndCurve`). On the torus a flux is a word of links: the Polyakov loop of a

@@ -22,8 +22,9 @@ the clock the real part is measured on: Euclidean time `t`, or the logarithm of 
 ## What is here
 
 * **The core (proved).** `rate`, `continuous_iterate`, `wmean_iterate`, **`sqNorm_iterate_le`** (`t` half-steps
-  contract a mean-zero observable by `ρᵗ`), **`pair_iterate_le`** (`|⟨f, Sᵗ h⟩| ≤ √(‖f‖² ‖h‖²) · √ρᵗ` for `h` of
-  mean zero), `decay_of_clock` (the same with a clock `J` that grows linearly in the distance), and
+  contract a mean-zero observable by `ρᵗ`), **`pair_iterate_sq_le`** (`⟨f, Sᵗ h⟩² ≤ ‖f‖² · ρᵗ ‖h‖²` for `h` of
+  mean zero; `abs_pair_iterate_le` is its form as a decay), `decay_of_clock` (the same with a clock `J` that grows
+  linearly in the distance), and
   **`power_of_log_clock`**: on a logarithmic clock, `J(r) ≥ log r / log b − 1`, the contraction is only a power
   of the distance, `exp(−Δ J) ≤ e^{Δ} r^{−Δ/log b}`: a scaling dimension, not a mass gap.
 * **Reading A, the half-step is the time step.** `ClassTimeModel A F`, for a half-step family `F`: a coupling `β`
@@ -54,7 +55,7 @@ complex time asked about.
 ## What is open, and why each model may be empty
 
 * **One class.** Their level-`0` lattice is a `ℤ⁴` torus, which has one class, and on one class the bound is empty
-  (`LatticeClasses.oneClass_ramanujan`). On their construction a model of either reading needs a map of their theory
+  (`oneClass_ramanujan`). On their construction a model of either reading needs a map of their theory
   onto a family of several classes (the three at level 23, `Level23.lean`, or the fifteen at level 167); nothing in
   the construction gives one.
 * **No spatial coupling.** The proved contraction is for the kinetic step alone (`ClassHolonomy`: "There is no

@@ -52,7 +52,7 @@ they dominate, and `own S` uses that: it takes every excited state as a letter. 
 fixed in advance (the modes of the theory, with their count), which is `Dominated` as PLAN I1 means it and is not
 proved for any transfer operator of the Wilson theory.
 
-Not here: their renormalisation group. `BlockPeriod.periodZ_own_eq_level` carries the first term of the defect, the
+Not here: their renormalisation group. `periodZ_own_eq_level` carries the first term of the defect, the
 partition function of the family's own torus, to every level by their `History.partition_eq`. The second term is
 the torus of twice the time period at the same coupling, which is not a lattice of their family: their tori are
 cubic, and their bare coupling `C.beta N p` is that of the pair `(N, p)` (only the reference coupling is shared,

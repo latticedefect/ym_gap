@@ -34,7 +34,7 @@ Tom: "why dont you look more around you're being too quick"):
   `SurfaceGravity.fold_velocity_q`; a bound on every pair (vacuum, other eigenvalue) by the pole's is the velocity
   floor of `SurfaceGravity.sliceRatio_iff_sliceVelocity`, which has its own door.
 * The odd trace `O(n)` is the trace on the antisymmetric part of two copies (`EvenOddTrace`,
-  `KreinPencil.contractsAt_iff_area`: the one-scale inequality is the contraction of areas). So `oddTr_double_le`
+  `contractsAt_iff_area`: the one-scale inequality is the contraction of areas). So `oddTr_double_le`
   is the doubling inequality of a trace on areas, and `ladderOfDefect p = 1 + coth(p/2)`
   (`EvenOddTrace.odd_div_even`).
 
@@ -133,7 +133,10 @@ any cube where it could hold.
 `L` is a hypothesis. On the submission's kernel the time direction over a cubic spatial torus is proved
 (`OpeningTraceWilson.timeConcentrates`); tori with unequal spatial periods are not in their library, so
 `PeriodSymmetric` and the positivity at the boxes between two cubes are not proved for the Wilson theory
-(`CubicRoute.CubicExtension`). `HasTransfer` is stated for a finite spectrum. `CubicStart` is not proved at any box
+(`CubicRoute.CubicExtension`) (since: `TorusExtension`: the tori are built, `TorusExtension.torusL`, with the
+positivity at every box, `TorusExtension.torus_positivity`, and `TorusExtension.torus_cubicExtension`;
+`PeriodSymmetric` is not used there and is still not proved). `HasTransfer` is stated for a finite spectrum.
+`CubicStart` is not proved at any box
 of the Wilson family. Its threshold `4^{−(d+3)}` is sufficient and not sharp. The statements on the pole are
 identities for one eigenvalue: they place the threshold and do not show that a box is past it. Part 1 is at fixed
 transverse periods: it bounds the gap of one transfer operator and is not uniform in the volume. The route's other

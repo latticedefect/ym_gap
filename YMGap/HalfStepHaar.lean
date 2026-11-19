@@ -16,8 +16,8 @@ product over all the links of `ℤ⁴` to the Haar product over all the coarse l
 
 ## The criterion
 
-* `split_of_count_eq_one`, `transport_split`: a path that reads a link exactly once splits there, and its transport is
-  (before) · (that link or its inverse) · (after).
+* `split_of_count_eq_one`, `transport_append`: a path that reads a link exactly once splits there, and its transport is
+  (before) · (that link or its inverse) · (after): the transport of a joined path is the product of the two.
 * **`map_eq_pi_of_private`** (finite, any group with a two-sided and inversion invariant probability measure `μ`): if
   each coarse link `c` is `A_c · (W_{p c})^{±1} · B_c`, with the fine links `p c` distinct and `A_c`, `B_c` not
   reading any of them, then the coarse links are independent and `μ`-distributed: the image of the product of `μ`

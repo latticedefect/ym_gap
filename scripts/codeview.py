@@ -7,7 +7,10 @@ words of eight digits with their vectors, roots, heights, the 41 named structure
 Hamming code and the thesis's `[7, 4, 3]` (Ch 8 §8.5.3b); the thirty Fano planes and the 480 octonions.
 `YMGap/E8Paths.lean`: appendix A, every positive root a word in the eight simple roots, the heights and the exponents.
 `YMGap/H4Fold.lean`: the fold of eq. (1), eight integer letters into four golden ones and the decoder that reads them
-back, the two shells one icosian step apart, the quarter turn, the letters of the 600-cell.
+back, the two shells one icosian step apart, the quarter turn, the letters of the 600-cell. Section 10, the next rung
+(Tom, 2026-11-18, on the Golay code "at higher compression or lower"): `YMGap/GolayCode.lean`, `GolayQR.lean`,
+`GolayOctads.lean`, with `squareSet`, `qrSet`, `sigma` and `basisK` read from their source, the weight distribution
+read from `scratch_golay/weights.out`, and the sixteen chunk counts read from the conclusions of `chunk0` … `chunk15`.
 
 The data of the page is read, when the script runs, from the generated tables of the Lean source (`E8Names.rows`,
 `allNames`, `appendixCounts`, `fanoTable`, `thesisFano`, `paperFano`, `srm`; `E8Paths.cartan`, `posRoots`, `paths`;
@@ -21,7 +24,8 @@ through scripts/viewlib.py. The row of PLAN.md and the passages of the three mod
 Helpers this script has that viewlib does not: `lean_list` (a list literal of a `def`, read from a Lean source),
 `lean_rows` (the generated `rows` of E8Names), `src_def` and `defbox` (a definition as written; as in plaquetteview),
 `plan_row` (a row of a table of PLAN.md), `doc_part` (one `##` part of a module docstring, as written), `concl_ints`
-(the integers in the conclusion of a theorem of the reading).
+(the integers in the conclusion of a theorem of the reading), `lean_set` and `lean_sets` (the integers of a finset
+literal, or of a list of them, in a `def` of a Lean source).
 Run from the ym_gap folder with /usr/bin/python3 (standard library only)."""
 import html
 import json
@@ -149,6 +153,22 @@ EQ3_PRINTED = [[0.0522642, 0.25, 0, -0.404508, -0.221395, 0.25, 0, 0.404508],
                [-0.154508, 0.0845653, 0, -0.13683, 0.654508, 0.0845653, 0, 0.13683]]
 
 
+def lean_set(text, name):
+    """The integers of the finset literal of `def name … := { … }` in a Lean source (`(1 : ZMod 11)` read as 1)."""
+    m = re.search(r'^def\s+' + re.escape(name) + r'\b[^\n]*?:=\s*\{([^}]*)\}', text, re.M | re.S)
+    if not m:
+        raise SystemExit(f'no finset {name}')
+    return [int(x) for x in re.findall(r'\d+', re.sub(r'\((\d+)\s*:\s*ZMod\s+\d+\)', r'\1', m.group(1)))]
+
+
+def lean_sets(text, name):
+    """The finset literals of `def name … := ![{ … }, { … }, …]` in a Lean source, as lists of integers."""
+    m = re.search(r'^def\s+' + re.escape(name) + r'\b[^\n]*?:=\s*!\[(.*?)\]\s*$', text, re.M | re.S)
+    if not m:
+        raise SystemExit(f'no list of finsets {name}')
+    return [[int(x) for x in re.findall(r'\d+', b)] for b in re.findall(r'\{([^}]*)\}', m.group(1))]
+
+
 def concl_ints(name):
     """The integers written in the conclusion of a theorem of the reading (for numbers a statement states)."""
     full = V.resolve(name)
@@ -186,6 +206,33 @@ def main():
         'heckeSix': (concl_ints(F + 'tetra_vs_ico') or [0, 0, 0])[2] if len(concl_ints(F + 'tetra_vs_ico')) > 2 else 0,
     }
     assert len(rows) == 256 and len(blob['fano']) == 30 and len(blob['pos']) == 120 and len(blob['paths']) == 120
+
+    # the Golay code: the definitions of GolayCode.lean and GolayQR.lean, the receipt of scratch_golay/, and the
+    # numbers the theorems of GolayOctads.lean state (read from their conclusions in the Lean reading)
+    golay_src, qr_src = src('YMGap/GolayCode.lean'), src('YMGap/GolayQR.lean')
+    wtxt = src('scratch_golay/weights.out')
+    wdist = re.search(r'weight distribution \{([^}]*)\}', wtxt)
+    rweights = re.search(r'row weights \[([^\]]*)\]', wtxt)
+    minw = re.search(r'minimum nonzero weight (\d+)', wtxt)
+    ncw = re.search(r'codewords (\d+)', wtxt)
+    blob['golay'] = {
+        'squares': lean_set(golay_src, 'squareSet'),
+        'qr': lean_set(qr_src, 'qrSet'),
+        'sigma': lean_list(qr_src, 'sigma'),
+        'basisK': lean_sets(qr_src, 'basisK'),
+        'receipt': {'dist': {a: int(b) for a, b in re.findall(r'(\d+):\s*(\d+)', wdist.group(1))} if wdist else {},
+                    'rowWeights': [int(x) for x in rweights.group(1).split(',')] if rweights else [],
+                    'minWeight': int(minw.group(1)) if minw else None, 'words': int(ncw.group(1)) if ncw else None},
+        'chunks': [(concl_ints(f'GolayCode.chunk{k}') or [None])[-1] for k in range(16)],
+        'total': (concl_ints('GolayCode.count_total') or [None])[-1],
+        'w8': (concl_ints('GolayCode.weight8Words_card') or [None])[-1],
+        'octads': (concl_ints('GolayCode.octads_card') or [None])[-1],
+        'minWeight': (concl_ints('GolayCode.minWeight_eq_eight') or [None])[-1],
+    }
+    G = blob['golay']
+    assert sorted(G['sigma']) == list(range(24)) and len(G['basisK']) == 12 and len(G['squares']) == 5, G
+    assert len(G['qr']) == 11 and None not in G['chunks'], G
+    golay_readme = V.section_of(('README.md',), 'The Golay code')
 
     plan_head, plan_r = plan_row('the names and paths of `E₈`')
 
@@ -674,13 +721,118 @@ each vertex carries its mark <span class="mono">(k + 1)/(m + 1)</span> on an arm
        T + 'code_klein': "The code's 168 is `2(g − 1)/|excess(7)/π|` at genus 3."})}
 {doc_part('TriangleLattice', 'What this settles')}
 </section>
+
+<section id="golay">
+<h2>10 · The next rung: the Golay code</h2>
+<p class="lede">The extended binary Golay code <span class="mono">[24, 12, 8]</span> keeps the rate of the code of
+<span class="mono">E₈</span> (half the letters carry the message) at three times the length, and has minimum distance
+<span class="mono">8</span> against <span class="mono">4</span>: it corrects three errors where the code of
+<span class="mono">E₈</span> corrects one. It is the next rung of the ladder <span class="mono">[7, 4, 3]</span>,
+<span class="mono">[8, 4, 4]</span> (<span class="mono">E₈</span>), <span class="mono">[24, 12, 8]</span> (Leech), not a
+different compression (README, "The Golay code: the rung after E₈"). Three modules carry it.
+<code>GolayCode.lean</code> is the sphere-packing project's construction, ported from rh-lean: the systematic encoder
+<span class="mono">m ↦ (m | m X)</span>, with <span class="mono">X</span> the <span class="mono">12 × 12</span> matrix of the
+Paley biplane <span class="mono">2-(11, 5, 2)</span> on <span class="mono">ℤ/11</span>, whose blocks are the translates
+of the nonzero squares mod 11; the minimum distance <span class="mono">8</span> is a kernel check over the 4095 nonzero
+messages in sixteen chunks. <code>GolayQR.lean</code> proves that the code built from the squares mod 23, extended by a
+parity digit and relabelled by <code>sigma</code>, is the same code. <code>GolayOctads.lean</code> counts its 759 words of
+weight 8 with the kernel, chunk by chunk. Nothing in the three joins the code to the gauge field or to the classes at 23
+of <code>Level23</code>; the section is not on a route.</p>
+<h3>The ladder</h3>
+<p class="lede">Each rung's length, number of words, minimum distance and weights are counted here in the browser from
+the words: the <span class="mono">[7, 4, 3]</span> from the row span of <code>thesisFano</code> (section 3), the
+<span class="mono">[8, 4, 4]</span> from the rows named <code>Hamming</code>, the <span class="mono">[24, 12, 8]</span>
+from the matrix <span class="mono">X</span> below. The Lean states each code (right). The rate
+<span class="mono">k/n</span> and the number of errors corrected, <span class="mono">⌊(d − 1)/2⌋</span>, are arithmetic
+on those numbers.</p>
+<div class="tbl"><table><thead><tr><th>rung</th><th>length n</th><th>words 2^k</th><th>minimum distance d</th><th>rate k/n</th>
+<th>errors corrected</th><th>weights (browser)</th><th>Lean</th></tr></thead><tbody>
+<tr><td>the thesis's Hamming code (Ch 8 §8.5.3b)</td><td class="n" id="gl0n"></td><td class="n" id="gl0k"></td><td class="n" id="gl0d"></td><td class="n" id="gl0r"></td><td class="n" id="gl0e"></td><td class="n" id="gl0w"></td><td>{S(N + 'thesisCode_weights')}</td></tr>
+<tr><td>the code of <span class="mono">E₈</span> (the rows named Hamming)</td><td class="n" id="gl1n"></td><td class="n" id="gl1k"></td><td class="n" id="gl1d"></td><td class="n" id="gl1r"></td><td class="n" id="gl1e"></td><td class="n" id="gl1w"></td><td>{S(N + 'hamming_code')}<br>{S(N + 'hamming_extend')}</td></tr>
+<tr><td>the extended binary Golay code (Leech)</td><td class="n" id="gl2n"></td><td class="n" id="gl2k"></td><td class="n" id="gl2d"></td><td class="n" id="gl2r"></td><td class="n" id="gl2e"></td><td class="n" id="gl2w"></td><td>{S('GolayCode.isExtendedBinaryGolayCode_extendedBinaryGolayConcrete')}</td></tr>
+</tbody></table></div>
+<div class="chart"><h4>The weight enumerators of the three rungs</h4><div class="cap">The number of words of each
+weight, against the weight as a share of the length. Counted in the browser from the words; a picture, not a
+statement. Each enumerator is symmetric: the all-ones word is in each code.</div><div id="c10a"></div>
+<div class="legend"><span style="color:var(--c4)"><i></i>[7, 4, 3]</span><span style="color:var(--c1)"><i></i>[8, 4, 4]</span><span style="color:var(--c2)"><i></i>[24, 12, 8]</span></div></div>
+<h3>The matrix X, from the squares mod 11</h3>
+<p class="lede"><code>squareSet</code> is <span class="mono">{{{', '.join(str(x) for x in G['squares'])}}}</span> in
+<code>ZMod 11</code>, read from <code>GolayCode.lean</code>; <code>squareSet_eq_squares</code> proves it is the set of
+nonzero squares mod 11. The block <span class="mono">i</span> of the biplane is <span class="mono">squareSet + i</span>
+(<code>biplaneIncidence</code>), and <span class="mono">X = (0 1ᵀ ; 1 (J − B))</span>: a zero and eleven ones on top,
+and below a leading one and the complement of the block. The browser computes <span class="mono">X</span> from those
+definitions; select a row to see its block.</p>
+<div class="controls"><div class="ctl"><label>row of <span class="mono">X</span>: <b id="gxv"></b></label><input type="range" id="gx" min="0" max="11" step="1" value="1"></div></div>
+<div class="grid2">
+<div class="chart"><h4>X (12 × 12, over 𝔽₂)</h4><div class="cap">Filled: 1. The first row and column are the
+border <span class="mono">(0 1ᵀ ; 1 ·)</span>; the selected row is ringed and its block of the biplane (the zeros of
+its last eleven letters) marked below it.</div><div id="c10b"></div></div>
+<div><div class="stats" id="st10b"></div>
+{defbox('YMGap/GolayCode.lean', ['squareSet', 'biplaneIncidence', 'X', 'parity', 'encode'], 'The biplane, X and the encoder')}</div>
+</div>
+<h3>The encoder</h3>
+<p class="lede">Set the twelve letters of a message; the browser applies <code>encode</code>: the message, then its twelve
+parities <span class="mono">Σᵢ mᵢ X i j</span>. That every nonzero message gives a word of weight at least 8 is
+<code>minWeight_eq_eight</code>, checked by the kernel; here it is only recounted.</p>
+<div class="controls" id="gm"></div>
+<div class="controls"><button class="btn" id="gmr">a random message</button><button class="btn" id="gm0">the unit message e₀</button><button class="btn" id="gmz">clear</button></div>
+<div class="card" id="gmo"></div>
+<h3>The weights and the 759 octads</h3>
+<div class="grid2">
+<div class="chart"><h4>The weight distribution</h4><div class="cap">The script's count in
+<code>scratch_golay/weights.out</code> (read when this page was written) and the browser's count of the 4096 encoded
+messages. The Lean states the 759 of weight 8 (<code>weight8Words_card</code>, <code>octads_card</code>) and the minimum
+8; the weights 12, 16 and 24 are the script's and the browser's only.</div><div id="c10c"></div>
+<div class="legend"><span style="color:var(--c1)"><i></i>scratch_golay/weights.out</span><span style="color:var(--c3)"><i></i>the browser</span></div></div>
+<div class="chart"><h4>The sixteen chunks of the 759</h4><div class="cap">The messages numbered by <span class="mono">ℕ</span>
+(bit <span class="mono">i</span> of <span class="mono">n</span> is letter <span class="mono">i</span>, <code>msgOfNat</code>),
+in chunks of 256: the counts the theorems <code>chunk0</code> … <code>chunk15</code> state, read from their conclusions,
+and the browser's recount.</div><div id="c10d"></div>
+<div class="legend"><span style="color:var(--c2)"><i></i>Lean (chunk0 … chunk15)</span><span style="color:var(--c3)"><i></i>the browser</span></div></div>
+</div>
+<div class="stats" id="st10c"></div>
+<h3>From the prime 23: the quadratic-residue code and the relabelling</h3>
+<p class="lede"><code>qrSet</code>, read from <code>GolayQR.lean</code>, is the set of nonzero squares mod 23
+(<code>qrSet_eq_squares</code>). <code>qrShift k</code> is the indicator of <span class="mono">qrSet + k</span>; the
+twenty-three shifts span the quadratic-residue code of length 23. <code>extendL</code> adds the parity digit at index 23,
+and <code>sigma</code>, a bijection of the 24 coordinates found by Sage (<code>scratch_golay/qr23.sage</code>), relabels
+them: <code>phiFun w k = extendFun w (sigma k)</code>. <code>shift_mem</code>: each relabelled shift is
+<code>encode</code> of its own first twelve letters, so it is a Golay word; <code>basis_eq</code>: each Golay generator is
+the relabelled sum of the shifts in <code>basisK i</code>. The kernel checked both (23 and 12 cases); the browser repeats
+them on the definitions read from the source. So the prime 23 gives the code of length <span class="mono">23 + 1</span>
+directly.</p>
+<div class="controls"><div class="ctl"><label>the shift <span class="mono">k</span> = <b id="gqv"></b></label><input type="range" id="gq" min="0" max="22" step="1" value="0"></div></div>
+<div class="chart"><h4>sigma, read from the Lean source</h4><div class="cap">Top: the 24 letters of the extended shift
+(index 23 the parity digit). Bottom: the 24 coordinates of the Golay code. A line joins the letter
+<span class="mono">sigma k</span> above to the coordinate <span class="mono">k</span> below. Filled: the letters equal to
+1 of the selected shift, before and after the relabelling; the bottom twelve on the left are the message.</div><div id="c10e"></div></div>
+<div class="stats" id="st10e"></div>
+{CARD(['GolayCode.squareSet_eq_squares', 'GolayCode.extendedBinaryGolayConcrete_linear',
+       'GolayCode.extendedBinaryGolayConcrete_card', 'GolayCode.minWeight_eq_eight', 'GolayCode.minDist_eq_minWeight',
+       'GolayCode.isExtendedBinaryGolayCode_extendedBinaryGolayConcrete', 'GolayQR.qrSet_eq_squares',
+       'GolayQR.sigma_bijective', 'GolayQR.shift_mem', 'GolayQR.basis_eq', 'GolayQR.extQRCode_eq_golay',
+       'GolayQR.golay_eq_extendedQR', 'GolayQR.isExtendedBinaryGolayCode_extQR', 'GolayCode.chunk0',
+       'GolayCode.chunk15', 'GolayCode.count_total', 'GolayCode.weight8Words_card', 'GolayCode.support_injective',
+       'GolayCode.octads_card', 'GolayCode.IsExtendedBinaryGolayCode'],
+      'Lean: the Golay code (GolayCode, GolayQR, GolayOctads)',
+      {'GolayCode.isExtendedBinaryGolayCode_extendedBinaryGolayConcrete':
+           'The concrete code is linear, has `2¹²` words and minimum distance `8`.',
+       'GolayQR.golay_eq_extendedQR': 'The Golay code of `GolayCode` is the extended quadratic-residue code mod `23`, '
+                                      'with the coordinates relabelled by `sigma`.',
+       'GolayCode.weight8Words_card': 'The concrete Golay code has exactly `759` words of weight `8`.',
+       'GolayCode.octads_card': 'They have `759` different supports, the octads.'})}
+{V.written([golay_readme]) if golay_readme else '<p class="note">No README section "The Golay code".</p>'}
+</section>
 <section id="not">
 <h2>What is not here</h2>
-<p class="lede">The three modules' own words on what they settle and what they do not, and the row of the plan, as
+<p class="lede">The modules' own words on what they settle and what they do not, and the row of the plan, as
 written.</p>
 {doc_part('E8Names', 'What this settles', True)}
 {doc_part('E8Paths', 'What it means here', True)}
 {doc_part('H4Fold', 'What this settles', True)}
+{doc_part('GolayCode', 'What is not here', True)}
+{doc_part('GolayQR', 'What is not here', True)}
+{doc_part('GolayOctads', 'What is not here', True)}
 <h3>The row of the plan (PLAN.md, "The connections that are theorems", as written)</h3>
 {row_html(plan_head, plan_r)}
 </section>
@@ -1113,14 +1265,103 @@ function drawTriangle(){ const n = TRI, arms = [1, 2, n - 1], L = arms.reduce((x
 }
 $('tn3').addEventListener('input', () => { TRI = +$('tn3').value; drawTriangle(); });
 document.querySelectorAll('[data-tn]').forEach(b => b.addEventListener('click', () => { TRI = +b.dataset.tn; drawTriangle(); }));
+// ---- 10 · the Golay code: GolayCode's definitions (squareSet, biplaneIncidence, X, parity, encode), GolayQR's
+// (qrSet, qrShift, extendFun, sigma, phiFun, basisK) and GolayOctads' msgOfNat, applied in the browser
+const GD = D.golay, SQ11 = new Set(GD.squares), QR23 = new Set(GD.qr);
+const gmod = (a, n) => ((a % n) + n) % n;
+const bip = (i, j) => SQ11.has(gmod(j - i, 11)) ? 1 : 0;
+const GX = [...Array(12).keys()].map(i => [...Array(12).keys()].map(j => i === 0 ? (j === 0 ? 0 : 1) : (j === 0 ? 1 : (1 + bip(i - 1, j - 1)) % 2)));
+const gEncode = m => { const w = m.slice(0, 12); for (let j = 0; j < 12; j++){ let s = 0; for (let i = 0; i < 12; i++) s += m[i] * GX[i][j]; w.push(s % 2); } return w; };
+const msgOfNat = n => [...Array(12).keys()].map(i => Math.floor(n / Math.pow(2, i)) % 2);
+const wsum = w => w.reduce((s, x) => s + x, 0);
+const GWT = [...Array(4096).keys()].map(n => wsum(gEncode(msgOfNat(n))));
+const qrShift = k => [...Array(23).keys()].map(j => QR23.has(gmod(j - k, 23)) ? 1 : 0);
+const extendFun = w => [...w, wsum(w) % 2];
+const phiFun = w => { const e = extendFun(w); return GD.sigma.map(s => e[s]); };
+const sameW = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const enumOf = ws => { const c = {}; ws.forEach(w => { c[w] = (c[w] || 0) + 1; }); return c; };
+const ratS = (k, n) => { const g = gcd(k, n); return (k / g) + '/' + (n / g) + ' = ' + fmt(k / n, 3); };
+let GROW = 1, GMSG = msgOfNat(1), GK = 0;
+function drawGolayStatic(){
+  const rungs = [{n: 7, ws: TCODE.map(pop), col: C(4)}, {n: 8, ws: HW.map(pop), col: C(1)}, {n: 24, ws: GWT, col: C(2)}];
+  rungs.forEach((r, j) => { const N = r.ws.length, k = Math.round(Math.log2(N)), d = Math.min(...r.ws.filter(w => w > 0)), en = enumOf(r.ws);
+    $('gl' + j + 'n').textContent = r.n; $('gl' + j + 'k').textContent = N + ' = 2^' + k; $('gl' + j + 'd').textContent = d;
+    $('gl' + j + 'r').textContent = ratS(k, r.n); $('gl' + j + 'e').textContent = Math.floor((d - 1) / 2);
+    $('gl' + j + 'w').textContent = Object.keys(en).map(Number).sort((a, b) => a - b).map(w => w + ': ' + en[w]).join(', '); r.en = en; });
+  plot($('c10a'), {w: 1100, h: 300, x: {min: -0.02, max: 1.02, label: 'weight / length'}, y: {min: 0.7, max: 5000, log: true, label: 'words of that weight'},
+    series: rungs.map(r => ({pts: Object.keys(r.en).map(Number).map(w => [w / r.n, r.en[w], 'length ' + r.n + ', weight ' + w + ': ' + r.en[w] + ' words']), color: r.col, line: true, r: 4}))});
+  // the weights against the receipt, and the chunks against the Lean
+  const en = rungs[2].en, ks = [...new Set([...Object.keys(en), ...Object.keys(GD.receipt.dist)].map(Number))].sort((a, b) => a - b);
+  bars($('c10c'), {w: 560, h: 270, y: {log: true, min: 0.7, max: 5000, label: 'words'}, cats: ks.map(w => ({label: 'weight ' + w, bars: [
+    {v: GD.receipt.dist[w] ?? null, color: C(1), tip: 'weights.out: ' + (GD.receipt.dist[w] ?? 'none')}, {v: en[w] ?? null, color: C(3), tip: 'browser: ' + (en[w] ?? 'none')}]}))});
+  const chunkB = [...Array(16).keys()].map(c => { let s = 0; for (let n = 256 * c; n < 256 * c + 256; n++) if (GWT[n] === 8) s++; return s; });
+  bars($('c10d'), {w: 560, h: 270, b: 40, y: {max: 140, label: 'words of weight 8', ticks: [0, 40, 80, 120]}, cats: chunkB.map((v, c) => ({label: String(c), bars: [
+    {v: GD.chunks[c], color: C(2), text: '', tip: 'chunk' + c + ' (Lean): ' + GD.chunks[c]}, {v, color: C(3), text: '', tip: 'browser: ' + v}]}))});
+  const agree = chunkB.every((v, c) => v === GD.chunks[c]), sumL = GD.chunks.reduce((a, b) => a + b, 0);
+  $('st10c').innerHTML = stat(GD.w8, 'words of weight 8 (weight8Words_card)') + stat(GD.octads, 'octads (octads_card)') + stat(GD.total + ' = ' + sumL, 'count_total, and the sum of the sixteen chunks')
+    + stat(agree ? 'all 16 agree' : 'they differ', 'chunks: the Lean and the browser') + stat(GD.minWeight, 'minimum nonzero weight (minWeight_eq_eight)')
+    + stat(Math.min(...GWT.filter((w, n) => n > 0)) + ' and ' + GD.receipt.minWeight, 'the same, the browser and weights.out') + stat('759 = 3·11·23', 'arithmetic (the README)');
+  // the relabelling: every shift systematic, every generator a sum of shifts
+  const sys = [...Array(23).keys()].filter(k => { const w = phiFun(qrShift(k)); return sameW(gEncode(w.slice(0, 12)), w); }).length;
+  const bas = GD.basisK.filter((K, i) => { const s = [...Array(23)].map(() => 0); K.forEach(k => qrShift(k).forEach((x, j) => { s[j] = (s[j] + x) % 2; }));
+    const e = [...Array(12)].map((_, j) => j === i ? 1 : 0); return sameW(phiFun(s), gEncode(e)); }).length;
+  const sq23 = new Set([...Array(22).keys()].map(x => (x + 1) * (x + 1) % 23)), sqOk = sq23.size === QR23.size && [...sq23].every(x => QR23.has(x));
+  GD.checks = {sys, bas, sqOk};
+}
+function drawGolayX(){ const r0 = GROW, cs = 26, ox = 30, oy = 22, W = ox + 12 * cs + 10, H = oy + 12 * cs + 44; let s = '';
+  for (let j = 0; j < 12; j++) s += `<text x="${ox + j * cs + cs / 2}" y="${oy - 7}" text-anchor="middle">${j}</text>`;
+  GX.forEach((row, i) => { s += `<text x="${ox - 8}" y="${oy + i * cs + cs / 2 + 4}" text-anchor="end">${i}</text>`;
+    row.forEach((v, j) => { const edge = i === 0 || j === 0;
+      s += `<rect x="${ox + j * cs + 1}" y="${oy + i * cs + 1}" width="${cs - 2}" height="${cs - 2}" rx="3" fill="${v ? (edge ? C(5) : C(1)) : 'var(--soft)'}" stroke="${i === r0 ? 'var(--ink)' : 'none'}" stroke-width="1.6" data-tip="X ${i} ${j} = ${v}${i && j ? '; biplaneIncidence ' + (i - 1) + ' ' + (j - 1) + ' = ' + bip(i - 1, j - 1) : ''}"/>`; }); });
+  if (r0 > 0) { const blk = [...Array(11).keys()].filter(j => bip(r0 - 1, j)); blk.forEach(j => { s += `<circle cx="${ox + (j + 1) * cs + cs / 2}" cy="${oy + 12 * cs + 12}" r="5" fill="${C(2)}"/>`; });
+    s += `<text x="${ox}" y="${oy + 12 * cs + 34}">block ${r0 - 1} of the biplane: {${blk.map(j => j).join(', ')}} = squareSet + ${r0 - 1} (mod 11); in row ${r0} these are the zeros after the leading 1</text>`; }
+  else s += `<text x="${ox}" y="${oy + 12 * cs + 34}">row 0: a zero and eleven ones</text>`;
+  $('c10b').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  $('gxv').textContent = r0;
+  const rw = GX.map(wsum), blocks = [...Array(11).keys()].map(i => new Set([...Array(11).keys()].filter(j => bip(i, j))));
+  let meet = new Set(); for (let a = 0; a < 11; a++) for (let b = a + 1; b < 11; b++) meet.add([...blocks[a]].filter(x => blocks[b].has(x)).length);
+  const per = [...Array(11).keys()].map(p => blocks.filter(B => B.has(p)).length), sq11 = new Set([...Array(10).keys()].map(x => (x + 1) * (x + 1) % 11));
+  $('st10b').innerHTML = stat('{' + GD.squares.join(', ') + '}', 'squareSet, read from the Lean') + stat(sq11.size === SQ11.size && [...sq11].every(x => SQ11.has(x)) ? 'yes' : 'no', 'the nonzero squares mod 11 (browser)')
+    + stat([...meet].join(', '), 'points shared by two blocks (browser): a biplane') + stat([...new Set(per)].join(', '), 'blocks through each point')
+    + stat(rw.join(' '), 'row weights of X (browser)') + stat(GD.receipt.rowWeights.join(' ') || '—', 'row weights in weights.out');
+}
+function drawGolayMsg(){ const w = gEncode(GMSG), wt = wsum(w);
+  $('gm').innerHTML = GMSG.map((b, i) => `<button class="btn${b ? ' on' : ''}" data-gm="${i}">m${i}: ${b}</button>`).join('');
+  const n = GMSG.reduce((s, b, i) => s + b * Math.pow(2, i), 0);
+  $('gmo').innerHTML = `<p class="mono" style="font-size:15px;margin:0 0 6px">${w.slice(0, 12).join('')} <span style="color:var(--muted)">|</span> ${w.slice(12).join('')}</p>
+<p style="margin:0">The message (left) and its parities (right): a word of weight <b>${wt}</b>. It is message number ${n} of <code>msgOfNat</code>, in chunk ${Math.floor(n / 256)}.
+${wt === 8 ? 'Its support is an octad.' : wt === 0 ? 'The zero word.' : ''} Over all 4095 nonzero messages the browser finds the least weight ${Math.min(...GWT.filter((x, k) => k > 0))}.</p>`;
+}
+function drawGolayQR(){ const k = GK, e = extendFun(qrShift(k)), w = phiFun(qrShift(k)), W = 1100, H = 190, x0 = 26, dx = (W - 52) / 23, yt = 42, yb = 150; let s = '';
+  GD.sigma.forEach((src, kk) => { s += `<line x1="${x0 + src * dx}" y1="${yt}" x2="${x0 + kk * dx}" y2="${yb}" stroke="${e[src] ? C(2) : 'var(--line)'}" stroke-width="${e[src] ? 1.8 : 1}"/>`; });
+  for (let j = 0; j < 24; j++){ s += `<circle cx="${x0 + j * dx}" cy="${yt}" r="7" fill="${e[j] ? C(2) : 'var(--panel)'}" stroke="${j === 23 ? C(5) : C(2)}" stroke-width="1.4" data-tip="letter ${j}${j === 23 ? ' (the parity digit)' : ''} of the extended shift ${k}: ${e[j]}"/><text x="${x0 + j * dx}" y="${yt - 12}" text-anchor="middle">${j}</text>`;
+    s += `<circle cx="${x0 + j * dx}" cy="${yb}" r="7" fill="${w[j] ? C(1) : 'var(--panel)'}" stroke="${C(1)}" stroke-width="1.4" data-tip="coordinate ${j} = letter sigma ${j} = ${GD.sigma[j]}: ${w[j]}${j < 12 ? ' (message)' : ' (parity)'}"/><text x="${x0 + j * dx}" y="${yb + 22}" text-anchor="middle">${j}</text>`; }
+  s += `<text x="${x0 + 11.5 * dx}" y="${H - 2}" text-anchor="middle">← message | parity →</text><line x1="${x0 + 11.5 * dx}" y1="${yb - 12}" x2="${x0 + 11.5 * dx}" y2="${yb + 12}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
+  $('c10e').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  $('gqv').textContent = k;
+  const ok = sameW(gEncode(w.slice(0, 12)), w), c = GD.checks;
+  $('st10e').innerHTML = stat('{' + GD.qr.join(', ') + '}', 'qrSet, read from the Lean') + stat(c.sqOk ? 'yes' : 'no', 'the nonzero squares mod 23 (browser)')
+    + stat(wsum(w), 'weight of the relabelled shift ' + k) + stat(ok ? 'yes' : 'no', 'it is encode of its first twelve letters (browser)')
+    + stat(c.sys + ' of 23', 'shifts that are Golay words (shift_mem; browser)') + stat(c.bas + ' of 12', 'generators that are sums of shifts (basis_eq; browser)');
+}
+$('gx').addEventListener('input', () => { GROW = +$('gx').value; drawGolayX(); });
+$('gq').addEventListener('input', () => { GK = +$('gq').value; drawGolayQR(); });
+$('gm').addEventListener('click', ev => { const b = ev.target.closest('[data-gm]'); if (!b) return; GMSG[+b.dataset.gm] ^= 1; drawGolayMsg(); });
+$('gmr').addEventListener('click', () => { GMSG = msgOfNat(1 + Math.floor(Math.random() * 4095)); drawGolayMsg(); });
+$('gm0').addEventListener('click', () => { GMSG = msgOfNat(1); drawGolayMsg(); });
+$('gmz').addEventListener('click', () => { GMSG = msgOfNat(0); drawGolayMsg(); });
+function drawGolay(){ drawGolayStatic(); drawGolayX(); drawGolayMsg(); drawGolayQR(); }
 function drawAll(){ drawSel(); drawWords(); drawPascal(); drawCode(); drawDecoder(); drawFanoPlanes(); drawPaths(); drawFold(); }
-DEC = R[SEL][1] ^ 4; drawStatic(); drawDynkin(); drawLetters(); drawTriangle(); drawAll();
+DEC = R[SEL][1] ^ 4; drawStatic(); drawDynkin(); drawLetters(); drawTriangle(); drawAll(); drawGolay();
 '''
     anchors = [('top', 'The selection'), ('words', '1 · 256 words'), ('pascal', '2 · Pascal'), ('code', '3 · The code'),
                ('fano', '4 · Fano planes'), ('paths', '5 · Paths'), ('fold', '6 · The fold'), ('e8', '7 · E₈'),
-               ('paper', '8 · The paper'), ('triangle', '9 · The triangle'), ('not', 'What is not here')]
+               ('paper', '8 · The paper'), ('triangle', '9 · The triangle'), ('golay', '10 · Golay'),
+               ('not', 'What is not here')]
     foot = V.footer('The data is the generated tables of <code>E8Names.lean</code>, <code>E8Paths.lean</code> and '
-                    '<code>ProjectedAreas.lean</code>, read when the page was written. The pictures are computed in the '
+                    '<code>ProjectedAreas.lean</code>, the definitions <code>squareSet</code> of <code>GolayCode.lean</code> '
+                    'and <code>qrSet</code>, <code>sigma</code>, <code>basisK</code> of <code>GolayQR.lean</code>, and the '
+                    'receipt <code>scratch_golay/weights.out</code>, read when the page was written. The pictures are computed in the '
                     'browser from the definitions named beside them: pictures, not receipts and not statuses. Where the '
                     'browser computes what this folder\'s Lean does not state (nearest-word decoding, cosets, the two '
                     'projection planes, the average characters), the page says so beside it.')

@@ -47,7 +47,7 @@ cross-section of `x K` has `4^K` times the plaquettes of that of `x 0`, so this 
 * The sheet's own directions `(j, k)`: there positivity bounds the deficit from below only, so the chain holds them
   fixed; a bound on the growth of the deficit along the sheet is not here.
 * The defects `R_k` of the steps are not bounded here.
-* The family's sides are their blocks times the start cube (`FluxCost.FamilyVortexStart`: `side = W_k · n₀`, the blocks
+* The family's sides are their blocks times the start cube (`FamilyVortexStart`: `side = W_k · n₀`, the blocks
   odd), not doublings; the `b`-fold form of the squaring (each sector's `Z_e(bN) ≤ Z_e(N)^b`, as `BoxWinding.wind_nonneg`
   has it for any positive kernel) would put the chain on their blocks, with `FamilyVortexStart` (from `FamilyOwnStart`)
   as its start. Not done here.

@@ -24,7 +24,8 @@ twice the same way integrates to zero when the image of the gauge group contains
 
 ## What is not here
 
-* The real parts of the action and the loop expanded over the `2⁸` orientations, and the sum (next).
+* The real parts of the action and the loop expanded over the `2⁸` orientations, and the sum (next) (since:
+  `SevenNonzero.prod_ret_eq`, `SevenNonzero.sphere_integral`, `SevenNonzero.coefficient_eq`).
 -/
 
 set_option autoImplicit false

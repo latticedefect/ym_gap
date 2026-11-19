@@ -16,8 +16,8 @@ are the same type, and proves `energy_eq : wilsonEnergy U = YM.Wilson.energy U` 
 
 * `faceValue_eq`: their face value is the public plaquette.
 * **`twistedEnergy_eq`**: for a scalar `z = ω · 1`, the public twisted energy with the integer twist `n`
-  (`TwistedTrace.twistedEnergy`) is `FluxSectors.twEnergy` with the twist `z^{n f}` on every face.
-* **`twistedPartition_eq_twistZ`**: so the public twisted partition function (`TwistedTrace.twistedPartition`, with
+  (`twistedEnergy`) is `FluxSectors.twEnergy` with the twist `z^{n f}` on every face.
+* **`twistedPartition_eq_twistZ`**: so the public twisted partition function (`twistedPartition`, with
   their Haar measure) is `FluxSectors.twistZ`.
 * `sheetInt`: the sheet of `FluxSectors.sheetTwist` as an integer twist (`k` on the plaquettes of the sheet oriented
   (`a`, `i`), `−k` oriented (`i`, `a`)); `zpow_sheetInt`.

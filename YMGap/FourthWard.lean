@@ -87,7 +87,9 @@ the same word as theirs with `F₄` for the left site and `F₁` for the right. 
   left twist of this file.)
 * **A triple in a given gauge group.** `Triple A B κ₁ κ₂` is a hypothesis on two elements of the Lie algebra.
   That a non-abelian gauge group of the public specification has one is not proved.
-* No door uses this file. The block start (`FamilyBlockStart`) is open.
+* No door uses this file (since: by `dag/graph.jsonl` four of its lemmas, `continuous_genE`, `continuous_wordm`,
+  `tr6_smul` and `wordm_zero`, are used by the door `StiffnessIteration.jointExistenceWithGap_of_iterationByGroup`).
+  The block start (`FamilyBlockStart`) is open.
 -/
 
 namespace YangMills

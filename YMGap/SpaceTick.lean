@@ -52,7 +52,9 @@ transfer step on a cross-section that is not cubic. Building them is lattice cod
 links, the Haar product, the Wilson energy, the layering along an axis with its kernel (their `YM/Slice`, 1,946
 lines, and `YM/Cells`), the identity between the cyclic integral and the lattice partition function, and the
 symmetry under permutations of the periods. With that and part 1, `CubicRoute.CubicExtension` follows by
-`cubicExtension_of_time`. Not started here.
+`cubicExtension_of_time`. Not started here (since: `TorusExtension`: the tori with four periods
+(`TorusLattice`, `TorusExtension.torusL`), and `CubicRoute.CubicExtension` for them,
+`TorusExtension.torus_cubicExtension`, with no symmetry under permutations of the periods used).
 -/
 
 set_option autoImplicit false

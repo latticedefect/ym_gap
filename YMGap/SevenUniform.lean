@@ -57,12 +57,12 @@ plaquettes. This file removes the growth.
   is `|s| ≤ 1/(2λ)` with `λ = lam 2 72 24 = 72² e · e^{25} ≈ 1.0 · 10¹⁵`, and `Kunif 2 1 7 72 24 ≈ 4.3 · 10¹⁵⁵`: the
   animal count with the word as a vertex of degree 72, and the exponents bounded with `|s| ≤ 1`. The order-seven
   term dominates the remainder only for `|s|` below about `10⁻¹⁶⁰`. Uniform, not sharp.
-* **Not built on the cluster bound of this folder.** `ClusterBound.cluster_bound` and `Clustering.covariance_bound`
-  (2026-11-15) bound covariances of `wilsonLaw` on their torus uniformly in the volume, one plaquette at a time,
-  with `κ ≤ 21` (`PlaquetteCount`), for `|β| < 3.9 · 10⁻³`, with no counting of connected sets. They bound a
-  covariance; they do not give a mean to a fixed order with its coefficient, and they are on their torus, not on a
-  region of `ℤ⁴`. Their recursion, carried to this expansion, is `YMGap/SevenTree.lean`: radius `1/452`, constant
-  `≈ 4.3 · 10²¹`.
+* **Not built on the cluster bound of this folder.** `cluster_bound` (`ClusterBound.lean`) and `covariance_bound`
+  (`Clustering.lean`) (2026-11-15) bound covariances of `wilsonLaw` on their torus uniformly in the volume, one
+  plaquette at a time, with `κ ≤ 21` (`PlaquetteCount`), for `|β| < 3.9 · 10⁻³`, with no counting of connected sets.
+  They bound a covariance; they do not give a mean to a fixed order with its coefficient, and they are on their torus,
+  not on a region of `ℤ⁴`. Their recursion, carried to this expansion, is `YMGap/SevenTree.lean`: radius `1/452`,
+  constant `≈ 4.3 · 10²¹`.
 * The Haar kinetic law only (zero temporal coupling); one half-step; no infinite-volume limit is stated (the
   uniformity is what one would need for it).
 * Nothing on the levels below their reference coupling, nor on `WordLossContraction`.

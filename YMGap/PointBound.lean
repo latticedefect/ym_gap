@@ -6,7 +6,7 @@ import YM.Extraction.Held
 
 Tom, 2026-11-17: "Yes, check it" (`FamilyChessBound` against their chessboard theorems).
 
-`ChessRoute.FamilyChessBound` asks that the four-fold correlation `chess` of the smeared insertions stay bounded
+`FamilyChessBound` asks that the four-fold correlation `chess` of the smeared insertions stay bounded
 along the family. `chess` is a sum, over the lattice positions of four copies of the smeared insertion, of lattice
 point functions of the insertions. Two of the four copies sit half a period away from the other two, so the points
 do not stay in a compact set as the volume grows, and their compact-set statement (`Extraction.Bound`, proved in

@@ -9,11 +9,11 @@ what to do".
 
 Four open statements of line A were written today in different sessions:
 
-* `BoxDoor.FamilyOwnStart`: at all large lattices, a start cube `n₀` that reaches the family's side through their
+* `FamilyOwnStart`: at all large lattices, a start cube `n₀` that reaches the family's side through their
   first `k` blocks, with `log Z(n₀) − log Z(2n₀)/16 ≤ c e^{−Δ a n₀}`; the door `jointExistenceWithGap_of_ownStart`;
 * `SplitDoor.FamilySplitStart`: on the family's own torus, for some centre datum, the vortex deficit `Φ` and the
   no-flux defect `D₀` both small; the door `ownStart_of_split`;
-* `FluxCost.familyVortexStart_of_ownStart`: the start forces `Φ` small at the start cubes;
+* `familyVortexStart_of_ownStart`: the start forces `Φ` small at the start cubes;
 * `VortexDecay`, `WilsonAreaLaw`: the halves from the area law.
 
 They are the same statement. This file stitches them.

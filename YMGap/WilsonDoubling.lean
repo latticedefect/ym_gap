@@ -32,7 +32,7 @@ holonomy of the doubled rectangle `R × 2T` (the reflection of a walk is the wal
 * **`doubling_step`**: `|E[O · W(R × T)]|² ≤ Re E[O · conj (O ∘ θ) · W(R × 2T)]`, with an insertion `O` of the shared and
   positive links, for any Haar probability invariant under inversion.
 * `coreHaar` (their Haar measure at the public type), `law_coreHaar`, `moment_rect`; `integral_rect_corner` (the corner
-  does not matter, by `Translation.integral_wilsonLaw_shiftConfig`); `integral_rect_perm` (axis permutations, by their
+  does not matter, by `integral_wilsonLaw_shiftConfig`); `integral_rect_perm` (axis permutations, by their
   `moment_pull`); `rect_reverse` (the rectangle walked backwards is the conjugate); `loopValue_symm` (the two legs
   are interchangeable).
 * **`time_doubling`**, **`space_doubling`** (the space direction through the axis symmetry):
@@ -51,7 +51,7 @@ ways, so nothing is lost and nothing is gained about the closing: it is the stat
 winding loops through one point has expectation at most `2 (1 − ⟨F^{[0]}⟩)`. Kanazawa's proof carries the vortex
 projection `F^{[m]}[V]` through the doubling (`doubling_step` takes the insertion), and merges the vortex with its
 reflection by Lemma 1 at each step; that merging, with a Wilson loop present, is not written here (on the public
-lattice `TwistedTrace.twistedLoop_add_coboundary` is the change of variables it needs). At the end of that chain the
+lattice `twistedLoop_add_coboundary` is the change of variables it needs). At the end of that chain the
 loop is again `(1/d) tr (Q P Q⁻¹ P⁻¹)`, now with the projection inserted (`TomboulisYaffe.lean`, "The closing").
 
 `WordLossContraction` is not reduced by this file. The chessboard bounds Wilson loops (confinement), not the gap.

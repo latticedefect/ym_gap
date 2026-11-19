@@ -12,14 +12,14 @@ Tom, 2026-11-18: "look at what it connects to in the ymgap lean please"; "Yes, w
 `TorusExtension.torusL G β` is the logarithm of the Wilson partition function of the torus with four periods, and
 `torus_positivity` proves `TraceDoublingFour.Positivity` for it (another session's, committed with `FluxCost`).
 `BoxFromDirections.delta_four_le` bounds a box defect by the largest one-direction defect. Applied to `torusL` at the
-family's cube, the start (`BoxDoor.FamilyOwnStart` at `k = 0`) is bounded by four one-direction defects of their own
+family's cube, the start (`FamilyOwnStart` at `k = 0`) is bounded by four one-direction defects of their own
 tori. `FluxCost.doublingDefect_ge_time` bounds it from below by half the time defect on the cube; so the start is
 pinched between one-direction defects.
 
 Each one-direction defect is a time defect: along any direction `torusL` is the line of a cross-section
 (`torusL_line`), so `D_j` is `2 log Z(M) − log Z(2M)` for the torus with period `M` in the direction `j` and the
 other periods fixed. At the cube the first is the family's own time defect (`SliceDoubling.defect`,
-`ChessRoute.periodDefect`); the other three are time defects of tori with some periods doubled. Today
+`periodDefect`); the other three are time defects of tori with some periods doubled. Today
 `TimeDefectRoute.FamilyDominated` (the letters line) reaches the terminal only through `SliceTransferBridge`, the
 open T7; through this door, domination in all four directions would give the start, and `BoxDoor` takes the start
 to the terminal, with no T7.
@@ -44,7 +44,7 @@ to the terminal, with no T7.
 
 ## What it does not do
 
-The four defects are not bounded. The first is the family's own time defect (`PeriodRate.FamilyPeriodRate` asks it);
+The four defects are not bounded. The first is the family's own time defect (`FamilyPeriodRate` asks it);
 the other three are time defects on tori with periods `(2n, n, n, n)`, `(2n, 2n, n, n)`, `(2n, 2n, 2n, n)` in the
 direction not yet doubled, which `SliceDominated` (stated for the family's cubic slice) does not cover. Not a step on
 `WordLossContraction`.

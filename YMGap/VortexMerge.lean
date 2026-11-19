@@ -15,7 +15,7 @@ variables leaves alone) inserted, and the doubling step with the vortex carried 
 * `twistCost`, **`vortexObs`** (`O[n] = exp(−β (E_n − E))`, Kanazawa's `O^{[k]}[V]` for `n = k · V`),
   `integral_vortexObs_mul` (`E[O[n] X] = Z⁻¹ ∫ e^{−β E_n} X`), `norm_vortexObs_le`.
 * **`integral_vortexObs_coboundary`**: twisting the links by `z^k` adds `δk` to the vortex,
-  `E[O[n + δk] · (X ∘ twist)] = E[O[n] · X]` (from `TwistedTrace.twistedEnergy_linkTwist` and the invariance of Haar).
+  `E[O[n + δk] · (X ∘ twist)] = E[O[n] · X]` (from `twistedEnergy_linkTwist` and the invariance of Haar).
 * `vortexObs_add` (disjoint vortices multiply), `vortexObs_smul_congr` (the multiplicity counts modulo `q` when
   `ω^q = 1`), `plaqCoboundary_add`, `plaqCoboundary_smul`.
 * **`electricObs`** (`F^{[m]}[n] = (1/q) Σ_k χ(m k) O[k n]`), `integral_electric_mul`,
@@ -47,7 +47,7 @@ variables leaves alone) inserted, and the doubling step with the vortex carried 
 * The closing (`WilsonDoubling.TYFilled`): at the end of the chain the loop is the filled-plane commutator
   `(1/d) tr(Q P Q⁻¹ P⁻¹)` with `F^{[m]}[V]` inserted, against `⟨F^{[m]}[V]⟩`.
 * Moving the vortex across the loop, which Kanazawa uses to pass from `⟨F^{[0]} W⟩` to `⟨F^{[±N(R)]} W⟩`: that is
-  `integral_vortexObs_coboundary` with `X = W` and the phase of `TwistedTrace.wilsonLoop_linkTwist`, not stated here.
+  `integral_vortexObs_coboundary` with `X = W` and the phase of `wilsonLoop_linkTwist`, not stated here.
 -/
 
 set_option autoImplicit false

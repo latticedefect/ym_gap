@@ -74,7 +74,7 @@ sectors apply.
 
 ## What is not here
 
-* **The other lattice.** `TwistedTrace.twistedPartition` is on the lattice of the public specification
+* **The other lattice.** `twistedPartition` is on the lattice of the public specification
   (`YangMills.Configuration`), with the twist given by an integer function; the bridge between that lattice and
   theirs (`YM.Wilson.Config`) is not written. The statements here are on their lattice.
 * **Odd periods.** The positivity is proved at an even number of kernels; at odd periods it would need the positivity

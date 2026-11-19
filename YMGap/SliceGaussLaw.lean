@@ -48,7 +48,8 @@ This file states what that code implies for the holonomy mechanism.
   (`YMGap/TraceConcentration.lean`) with `Z N = Tr Aᴺ` for every `N`.
 * `periodZ a β N`: the cyclic integral of `N` transfer kernels, the partition function of the torus with spatial
   side `n` and time period `N`. `periodZ_side`: at `N = n` it is the Wilson partition function.
-* `slice_trace_tendsto`: the traces of the powers of the quadrature matrices of `heat` converge to `periodZ`.
+* `quad_trace_tendsto`: for any continuous kernel, so for `heat`, the traces of the powers of the quadrature
+  matrices converge to the cyclic integral, `periodZ`.
 * **`slice_spectrum`**: for `β ≥ 0`, all fine enough quadrature matrices of `heat` are spectra with
   `Z N = Tr Aᴺ`. These are the spectra to which `TraceConcentration` and `HolonomyTrace` apply.
 * **`periodZ_im`**, **`periodZ_nonneg`**, **`periodZ_double_le`**: for `β ≥ 0` and `N > 0` the partition function

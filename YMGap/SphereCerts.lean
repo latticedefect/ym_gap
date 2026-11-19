@@ -31,7 +31,8 @@ kernel check it.
 
 * The carrying of the runs to a finite region of links (an injective map of the links), the real parts of the
   action and the loop (`2⁸` orientations, the inconsistent ones zero for `SU(N)`, `N ≥ 3`), and the sum over the
-  nineteen (next).
+  nineteen (next) (since: `SphereValue.value_map`, `SphereValue.integral_prodTr_eq_zero`, `SphereOrient.sphere_orients`,
+  `SevenNonzero.sphere_integral`, `SevenNonzero.coefficient_eq`).
 -/
 
 set_option autoImplicit false

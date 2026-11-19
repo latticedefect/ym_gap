@@ -37,7 +37,7 @@ the kinetic step alone. This file is the floor with the plaquettes on.
 ## What is not here
 
 * **Nothing on `WordLossContraction`.** This is a bound on the first step. The loss ratio `D_{k+1}/D_k` never
-  decreases (`LossContraction.loss_sq_le`), so no bound at the first step reaches the late ones. For the late steps
+  decreases (`loss_sq_le`), so no bound at the first step reaches the late ones. For the late steps
   the refreshed links have to cut the dependence between two copies of the chain, and the links that are not
   refreshed fail to percolate only when `c′` is near one. No door to `JointExistenceWithGap` is opened here.
 * **The size of the constant.** `c′ = e^{−2β − 3·(pairs)·s}`: at the reference coupling (`β` above `6.5·10⁵`,

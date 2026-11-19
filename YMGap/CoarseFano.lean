@@ -90,8 +90,10 @@ of unit quaternions with the uniform weight is such a step; `HalfStepOperators` 
   weight is not the Wilson weight, and `Q₈` is not central, so the step acts by projections and not by one letter
   per spin. Two further joins are not done: that through `D` the coarse plaquette first moves at order seven with
   its coefficient carried by the Fano surfaces (a disc of seven plaquettes has seven independent plaquette
-  holonomies, `E − V + 1 = 7`; every closed set of seven would have to be enumerated in Lean), and the doubling unit
-  `ℓ` as the kernel's step from one leaf to the next.
+  holonomies, `E − V + 1 = 7`; every closed set of seven would have to be enumerated in Lean) (since:
+  `ClosedSeven.closed_seven_eq`, `ClosedSeven.closedSeven_fano`, `SevenTerm.coarse_seven_term`,
+  `SevenNonzero.coefficient_eq`, in the Haar kinetic law), and the doubling unit `ℓ` as the kernel's step from one
+  leaf to the next.
 * **Golay and Leech.** The `[24, 12, 8]` code and the Leech lattice are in the thesis's Lean
   (`thesis_final/16_riemann_hypothesis/lean_rh_final/SpherePacking/Dim24/Uniqueness/BS81/CodingTheory/`,
   `ClassicalRH/Confluence/GolayLeechChain.lean`); nothing here joins them.

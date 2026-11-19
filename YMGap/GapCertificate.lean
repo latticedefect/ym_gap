@@ -59,7 +59,7 @@ gap of the plane, `(√(e^h) − 1)²/h² → ¼` (`LadderGap.tree_gap_scaling`)
 of anything. It has that role in two places.
 
 **On their chamber.** `PaidAt V ℓ w`: `pencil V ℓ w u + (1 − w²)|⟪Ω, u⟫|² ≥ 0` for every vector
-(`KreinPencil.contractsAt_iff_pencil_paid`). `vacuum_pays_exactly`: on the vacuum the payment cancels the pencil.
+(`contractsAt_iff_pencil_paid`). `vacuum_pays_exactly`: on the vacuum the payment cancels the pencil.
 `ConstructedPolePaid`, **`constructedBlockContraction_iff_polePaid`**, **`jointExistenceWithGap_of_polePaid`**. For
 the Wilson theory it is the one-scale inequality, open: no sum of squares is exhibited there.
 
@@ -85,7 +85,7 @@ pieces this file joins.
   certificate, `HalfStepFamily.ramanujan_of_certificate` (`LatticeClasses.lean`): the pencil form plus the pole
   term, `N(T(4qM − BᵀMB) + (q − 1)² m mᵀ)`, is a sum of squares `Σ a_k v_k v_kᵀ`, entry by entry; `(q − 1)²` is
   minus four times the determinant of the pencil's metric at the pole (`WilsonPencil.vacuum_metric`). Its chamber
-  form is `KreinPencil.contractsAt_iff_pencil_paid` ("pole-paid positivity"). rh-lean has the same certificate as an
+  form is `contractsAt_iff_pencil_paid` ("pole-paid positivity"). rh-lean has the same certificate as an
   exact `LDLᵀ` (`intake/raw/plans_2026-11-01/ricci_brandt/DelignePSD167Kernel.lean`).
 * **Riemannian geometry.** It is there, in three places; `RicciFlow.lean`'s remark "no Riemannian geometry of the
   group at the pin", which I repeated to Tom, is too strong.
@@ -124,7 +124,7 @@ pieces this file joins.
 * `GapForm 𝕜 A ρ`: `ρ ⟪u, A u⟫ ≤ ‖A u‖²` for every `u`.
 * `Certified 𝕜 A ρ`: a sum rule and two signs. Functions `S`, `R` of the vector with `‖A u‖² = S u + R u`, `S ≥ 0`
   and `R u ≥ ρ ⟪u, A u⟫`. `gapForm_of_certified`. **`certified_iff`**: as an existence statement it is the gap form
-  and no more. Content comes from a particular `S`, `R`, as with `HeckeStep.contractsAt_of_intertwiner`.
+  and no more. Content comes from a particular `S`, `R`, as with `contractsAt_of_intertwiner`.
 * **`Bochner 𝕜 A d hess curv ρ`**: the particular form. A differential `d` into a second space with
   `⟪u, A u⟫ = ‖d u‖²` (`A = d*d`: the spectral triple's `energy_eq`), a sum rule
   `‖A u‖² = ‖hess u‖² + ⟪d u, curv (d u)⟫` (Bochner's identity: the square of the Laplacian is the square of the

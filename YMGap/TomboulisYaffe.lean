@@ -59,7 +59,7 @@ Theorem 2 itself. What it needs on their lattice, and what exists:
   observables of a closed half-space: their `YM.Slice.reflected_positive` gives the positivity for any `Cut`; the
   Schwarz form, and the reflection of the vortex operators and of a Wilson line through the plane, are not written;
 * the projection identities of Lemma 1 with a Wilson loop inserted, when the change of variables does not touch the
-  loop (on the public specification's lattice `TwistedTrace.twistedPartition_add_coboundary` and
+  loop (on the public specification's lattice `twistedPartition_add_coboundary` and
   `twistedLoop_add_coboundary` are the two identities without and with a loop);
 * the doubling of the rectangle and its closing when it fills the plane.
 

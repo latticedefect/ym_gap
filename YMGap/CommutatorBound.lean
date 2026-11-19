@@ -70,7 +70,9 @@ the wedge `f ∧ h` at the base corner of each plaquette and nothing at the othe
   twist in the plane of a triple is `24 · secondResp` of `commSp`, and `comm_bound` bounds it below.)
 * Complex profiles (theirs are complex, for the modes of `rotation_family_bound`) and the bound for a family.
 * The gain; a lower bound on the stiffness; decorrelation and the doubling bound. `FamilyBlockStart` is not
-  reduced. No door uses this file.
+  reduced. No door uses this file (since: by `dag/graph.jsonl` twelve of its lemmas, among them `abs_tr6_le`,
+  `continuous_axE`, `integrable_wilson` and `norm_trace_le_opNorm`, are used by the door
+  `StiffnessIteration.jointExistenceWithGap_of_iterationByGroup`).
 -/
 
 namespace YangMills

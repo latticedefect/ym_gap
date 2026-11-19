@@ -63,7 +63,8 @@ word, a corner sits between two consecutive links (`prevL`, `nextL`: `4, 1`; `1,
 * That a gauge group of the public specification has a triple, and that `[A, B]` of a triple is in the Lie
   algebra (a hypothesis of the bound).
 * The gain; a lower bound on the stiffness; decorrelation and the doubling bound. `FamilyBlockStart` is not
-  reduced. No door uses this file.
+  reduced. No door uses this file (since: by `dag/graph.jsonl` eleven of its lemmas, among them `axE_one_eq`,
+  `iter_word_one` and `q4_smul0`, are used by the door `StiffnessIteration.jointExistenceWithGap_of_iterationByGroup`).
 -/
 
 namespace YangMills

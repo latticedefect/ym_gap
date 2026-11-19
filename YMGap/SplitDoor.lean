@@ -28,7 +28,7 @@ the lowest letter energy. On their torus the two halves of `FluxSplit.doublingDe
   element of order `q + 1` and sheets: the vortex deficit `Φ(n) ≤ min(½, (c/4) e^{−ΔL})`, `Φ(2n) < 1`, and the no-flux
   defect `D₀(n) ≤ (c/2) e^{−ΔL}`, `L = a · n` the physical side.
 * `ratio_le` (`Φ/(1 − Φ) ≤ 2t` when `Φ ≤ min(½, t)`, `t ≥ 0`); **`ownStart_of_split`**: `FamilySplitStart` gives
-  `BoxDoor.FamilyOwnStart` (the start cube the whole torus, `k = 0`); **`jointExistenceWithGap_of_split`**: the
+  `FamilyOwnStart` (the start cube the whole torus, `k = 0`); **`jointExistenceWithGap_of_split`**: the
   terminal.
 
 ## What it does not do

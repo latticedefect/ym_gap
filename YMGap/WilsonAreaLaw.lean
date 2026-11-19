@@ -45,7 +45,8 @@ Tom, 2026-11-18: "we have the area law join it".
 * **`wilson_le_doublingDefect`** (Tom, the same day: "this where we stitch it all together", found by a type search
   of the compiled environment for statements about `vortexDeficit`): with `FluxCost.vortexDeficit_le`, the doubling
   defect of line A bounds every Wilson loop, `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (2 D(n))^{RT/n²}`, `β ≥ 0`.
-  `FamilyStartWilson`, **`wilson_at_start_of_ownStart`**: `FamilyOwnStart` (through `FluxCost.familyVortexStart_of_ownStart`) gives the
+  `FamilyStartWilson`, **`wilson_at_start_of_ownStart`**: `FamilyOwnStart` (through `familyVortexStart_of_ownStart`)
+  gives the
   decay of the Wilson loops at the start cubes, `≤ ((d²)^{RT/n₀²} + 1)(c e^{−Δ a n₀})^{RT/n₀²}`.
   Already there, so not written again: the weak, linear-rate form of the two halves is `SplitDoor.FamilySplitStart`
   itself (`VortexDecay.splitStart_of_halves` reaches it from the area rate).
@@ -55,7 +56,7 @@ Tom, 2026-11-18: "we have the area law join it".
 * ym_gap: `FluxCost` (`vortexDeficit_le`: `Φ ≤ 2 ·` the doubling defect; `FamilyOwnStart → FamilyVortexStart`, a
   linear rate) makes the vortex deficit necessary for the start, not proved; `OpeningSize.defect_le_ratio_pow` bounds
   the time defect at every coupling, so with `FluxCost.timeDefect_ge` it bounds `Φ` at every coupling, but by
-  `(1 − e^{−2β·#links})^{N−1}`, which tends to `1` with the volume; `TwistedTrace.twistedPartition_ratio_bounds` is the
+  `(1 − e^{−2β·#links})^{N−1}`, which tends to `1` with the volume; `twistedPartition_ratio_bounds` is the
   other direction (the twist costs at most the area of its sheet); `scratch_own_start/RESULTS.md` (two dimensions,
   exact: `e^{−(3/8)L²}`) and `scratch_small_torus/RESULTS.md` (`ℤ₂` tori: the flux ratio falls with the period on the
   confined side) are numbers. `PlaquetteAngle.areaLetter` is a number on the class model.

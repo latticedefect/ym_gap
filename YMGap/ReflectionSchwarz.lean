@@ -18,7 +18,7 @@ the entries of the rest (positive links). This file proves that inequality.
   `E[f(pos) · conj h(neg)] = Z⁻¹ ∫ Φ_f · conj Φ_h`, with `Φ_f(x₀)` the half integral over the fibre.
 * **`WilsonReflection.schwarz_sum`**: for coefficients `c_j` of the shared part with `Σ_j |c_j|² ≤ K`,
   `|E[(Σ_j c_j A_j)(pos) · conj B(neg)]|² ≤ K · Σ_j Re E[A_j(pos) conj A_j(neg)] · Re E[B(pos) conj B(neg)]`.
-* On the public lattice of side `2 L` (time reflection, `HalfEnergy.wilsonReflection`): `HalfLocal`, `SharedLocal`
+* On the public lattice of side `2 L` (time reflection, `wilsonReflection`): `HalfLocal`, `SharedLocal`
   (an observable reads only the shared and positive links, or only the shared ones), `abs_halfEnergy_le`,
   **`schwarz_sum_wilsonLaw`**, and **`schwarz_sum_one`** (the case `B = 1`, the form the doubling uses).
 -/

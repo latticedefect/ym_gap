@@ -23,7 +23,8 @@ other orientation uses some link twice the same way, and that the complement has
 
 ## What is not here
 
-* The expansion of the real parts and the sum (next).
+* The expansion of the real parts and the sum (next) (since: `SevenNonzero.prod_ret_eq`,
+  `SevenNonzero.sphere_integral`, `SevenNonzero.coefficient_eq`).
 -/
 
 set_option autoImplicit false

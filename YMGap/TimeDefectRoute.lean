@@ -67,7 +67,7 @@ that join `wilson_gap` to the terminal through them. With it the chain under `wi
 * **Doors:** `jointExistenceWithGap_of_sliceGap` (from `FamilySliceGapInput` and `SliceTransferBridge`),
   **`jointExistenceWithGap_of_timeDefect`** (from `FamilyTimeDefect` and `SliceTransferBridge`),
   **`jointExistenceWithGap_of_dominated`** (from `FamilyDominated` and `SliceTransferBridge`). Their proofs are
-  those of `PhaseGap.jointExistenceWithGap_of_gap` with `OneScaleGap` replaced by the bridge, which is asked only
+  those of `jointExistenceWithGap_of_gap` with `OneScaleGap` replaced by the bridge, which is asked only
   for families with `Makes` (the family `YangMills.constructed` returns has it).
   `oneScaleGap_of_sliceGap_makes`: the same, as `OneScaleGap` restricted to such families. With T7 replaced by
   T7c: `jointExistenceWithGap_of_sliceGap_thermal`, **`jointExistenceWithGap_of_timeDefect_thermal`**,

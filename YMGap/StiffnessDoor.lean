@@ -24,7 +24,7 @@ the cubic tori of their submission:
   on every torus with one `K` would be false.
 * **`MixingLength X`** (open): along every family with their history and every `Final` on it, the lattice spacing
   times the mixing length at `b = 2β` stays bounded, `a · X(2β) ≤ L`.
-* **`ownStart_of_mixing`**: the two give `BoxDoor.FamilyOwnStart`, with the start cube the whole torus (`k = 0`) and
+* **`ownStart_of_mixing`**: the two give `FamilyOwnStart`, with the start cube the whole torus (`k = 0`) and
   the rate `Δ = 1/(2L)`; **`jointExistenceWithGap_of_pinnedMixing`**: the terminal.
 
 ## What it joins, and what it does not

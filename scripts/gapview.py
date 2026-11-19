@@ -414,7 +414,7 @@ step with ratio <span class="mono">κ</span> off Ω is then exactly the Poincar�
               'SpectralTriple.sliceEnergy_eq', 'SpectralTriple.slice_gap_iff_poincare'], 'Lean: YMGap/SpectralTriple.lean')}
 {V.lean_card(['TripleRatio.slice_poincare', 'TripleRatio.eigenvalue_le_of_poincare', 'TripleRatio.sliceRatio_of_defect_decay',
               'TripleRatio.sliceRatio_finite_volume', 'TripleRatio.sliceRatio_of_quadPoincare', 'TripleRatio.FamilyQuadPoincare',
-              'TripleRatio.jointExistenceWithGap_of_quadPoincare', 'FiniteVolumeGap.exists_positive_eigenfunction'],
+              'jointExistenceWithGap_of_quadPoincare', 'FiniteVolumeGap.exists_positive_eigenfunction'],
              'Lean: YMGap/TripleRatio.lean, FiniteVolumeGap')}
 <p class="pic-note">SpectralTriple and TripleRatio are on disk and were not compiled when the Lean reading was made;
 their names show "not in the Lean reading", which is the state of the reading, not a verdict on the files.</p>

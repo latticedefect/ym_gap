@@ -56,4 +56,73 @@ theorem term_projClu (y : ℝ) {x : Site (2 * n)} {r : ℕ} (h2r : 2 * r + 4 < n
   refine Finset.prod_congr rfl fun i _ => ?_
   simp only [wPoly, projClu, card_projPoly]
 
+/-- **A cluster near the image of a site, up the covering.** -/
+def liftClu {x : Site (2 * n)} {r : ℕ} (h2r : 2 * r + 4 < n.val) (w : Ursell.Clusters (ClosedGas.Poly n))
+    (hw : NearC (proj n x) r w) : Ursell.Clusters (ClosedGas.Poly (2 * n)) :=
+  ⟨w.1, fun i => liftPoly n h2r (w.2 i) (hw i)⟩
+
+lemma nearC_lift {x : Site (2 * n)} {r : ℕ} (h2r : 2 * r + 4 < n.val) (w : Ursell.Clusters (ClosedGas.Poly n))
+    (hw : NearC (proj n x) r w) : NearC x r (liftClu n h2r w hw) := fun i => near_lift n h2r (w.2 i) (hw i)
+
+lemma nearC_proj {x : Site (2 * n)} {r : ℕ} (h2r : 2 * r + 4 < n.val) (z : Ursell.Clusters (ClosedGas.Poly (2 * n)))
+    (hz : NearC x r z) : NearC (proj n x) r (projClu n h2r z hz) := fun i => near_proj n (hz i)
+
+theorem projClu_liftClu {x : Site (2 * n)} {r : ℕ} (h2r : 2 * r + 4 < n.val) (w : Ursell.Clusters (ClosedGas.Poly n))
+    (hw : NearC (proj n x) r w) : projClu n h2r (liftClu n h2r w hw) (nearC_lift n h2r w hw) = w := by
+  obtain ⟨m, w⟩ := w
+  simp only [projClu, liftClu]
+  congr 1
+  funext i
+  exact projPoly_liftPoly n h2r (w i) (hw i)
+
+theorem liftClu_projClu {x : Site (2 * n)} {r : ℕ} (h2r : 2 * r + 4 < n.val)
+    (z : Ursell.Clusters (ClosedGas.Poly (2 * n))) (hz : NearC x r z) :
+    liftClu n h2r (projClu n h2r z hz) (nearC_proj n h2r z hz) = z := by
+  obtain ⟨m, z⟩ := z
+  simp only [projClu, liftClu]
+  congr 1
+  funext i
+  exact liftPoly_projPoly n h2r (z i) (hz i)
+
+/-- The faces of a cluster. -/
+def facesC {m : Side} (z : Ursell.Clusters (ClosedGas.Poly m)) : Finset (Face (Per m)) :=
+  univ.biUnion fun i => (z.2 i).1
+
+lemma facesC_proj {x : Site (2 * n)} {r : ℕ} (h2r : 2 * r + 4 < n.val) (z : Ursell.Clusters (ClosedGas.Poly (2 * n)))
+    (hz : NearC x r z) : facesC (projClu n h2r z hz) = (facesC z).image (projF n) := by
+  ext q
+  simp only [facesC, projClu, projPoly, mem_biUnion, mem_image, mem_univ, true_and]
+  constructor
+  · rintro ⟨i, p, hp, rfl⟩; exact ⟨p, ⟨i, hp⟩, rfl⟩
+  · rintro ⟨p, ⟨i, hp⟩, rfl⟩; exact ⟨i, p, hp, rfl⟩
+
+lemma facesC_near {x : Site (2 * n)} {r : ℕ} {z : Ursell.Clusters (ClosedGas.Poly (2 * n))} (hz : NearC x r z) :
+    ∀ p ∈ facesC z, separation x p.1 ≤ r := by
+  intro p hp
+  obtain ⟨i, -, hi⟩ := mem_biUnion.mp hp
+  exact hz i p hi
+
+lemma card_facesC_proj {x : Site (2 * n)} {r : ℕ} (h2r : 2 * r + 4 < n.val)
+    (z : Ursell.Clusters (ClosedGas.Poly (2 * n))) (hz : NearC x r z) :
+    (facesC (projClu n h2r z hz)).card = (facesC z).card := by
+  rw [facesC_proj]
+  refine card_image_of_injOn fun p hp p' hp' he => projF_inj n ?_ he
+  have := facesC_near n hz p hp; have := facesC_near n hz p' hp'
+  have := separation_triangle p.1 x p'.1
+  rw [separation_comm p.1 x] at this
+  omega
+
+lemma mem_facesC_proj {x : Site (2 * n)} {r : ℕ} (h2r : 2 * r + 4 < n.val)
+    (z : Ursell.Clusters (ClosedGas.Poly (2 * n))) (hz : NearC x r z) {f : Face (Per (2 * n))}
+    (hf : separation x f.1 ≤ r) : projF n f ∈ facesC (projClu n h2r z hz) ↔ f ∈ facesC z := by
+  rw [facesC_proj]
+  constructor
+  · intro h
+    obtain ⟨p, hp, he⟩ := mem_image.mp h
+    have := facesC_near n hz p hp
+    have := separation_triangle p.1 x f.1
+    rw [separation_comm p.1 x] at this
+    rwa [projF_inj n (by omega) he] at hp
+  · intro h; exact mem_image_of_mem _ h
+
 end YangMills.TorusCover

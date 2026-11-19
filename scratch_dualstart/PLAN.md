@@ -160,3 +160,11 @@ dual start: (i) `liftClu` and the equivalence of near clusters (with the faces `
 (ii) the face-rooted decomposition of `Gas.logSum` (tsums; summability from `Gas.absolute` / `price_log`);
 (iii) fibres of `projF` have 16 faces; (iv) the remainder via `Ursell.log_hit_tail` and linkedness; (v) the bound on
 `dDual(n)`; (vi) the join into `TwistKept` / `TwistProduct`.
+* `TorusClusters` (cont.): `liftClu`, `nearC_lift`, `nearC_proj`, `projClu_liftClu`, `liftClu_projClu`, `facesC`,
+  `facesC_proj`, `facesC_near`, `card_facesC_proj`, `mem_facesC_proj`. Next module `ClusterReach`: union of supports
+  linked for a nonzero coefficient (copy the spanning-tree lines of `Ursell.connected_pay`: `connectedGroups`,
+  `belongs`, `Breadth.build`, `Graph.sprouts`, `spanned`, then `Trees.rooted_paths` gives `Ac.chain (installed ..)`;
+  `unionOf X z = overall X (X (z none)) (z ∘ some)`), `card_ge_sep` (a linked set holding `a, b` has
+  `≥ separation a b + 1` sites), `coverNumber 0 X ≥ |X|` (`coverNumber_realized`, `halo_zero`).
+* Note: `graph.py` stops while another session's uncommitted `YMGap/OddFromEven.lean` has no compiled output; the
+  TorusClusters commits did not regenerate the dag graph (regenerate once that module is compiled or committed).

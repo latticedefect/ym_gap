@@ -1,0 +1,1 @@
+scripts/lean_check.sh -o YMGap/SignedGas.lean  3.87s user 2.99s system 122% cpu 5.612 total

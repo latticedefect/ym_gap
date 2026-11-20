@@ -299,6 +299,7 @@ import YMGap.SectorProduct
 import YMGap.SectorFourier
 import YMGap.SectorTorus
 import YMGap.SectorCycles
+import YMGap.SignedGas
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

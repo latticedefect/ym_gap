@@ -61,7 +61,14 @@ bulk; (E) ~ 150. Several sessions.
 `δ_e(n) = 2 log S_e(n) − log S_e(2n)`, `S_e(M) = Σ_{τ ∈ cyc, ι(τ) = e} G(τ)`, `ι_k(τ) = τ·sheet_k`.
 
 * (C) `G(τ)` is a hard-core gas of connected closed polymers `γ` with activities `y^{|γ|} (−1)^{τ·γ}` (closedness is
-  local; `τ·ω` is additive over components). `ClosedGas`/`ClosedGasReady` on `XSite` with signed weights.
+  local; `τ·ω` is additive over components). **The identity is done**, `SignedGas` (2026-11-19): `ClosedGas`'s
+  argument written once for any cube coboundary `D` (`closed_eq_gas`), on the torus with four periods `xG_eq_gas`;
+  a polymer that is a coboundary has the unsigned activity for every cycle (`activity_eq_of_exact`). **Left of
+  (C): the readiness** for their expansion (`ClosedGasReady` on `XSite`). Their supports are `Support n`, sets of sites
+  of the cubic torus, and `coverNumber 0` is the size of a connected cover, so the supports must be pushed to a cubic
+  torus without breaking connectedness: reduction mod `n` maps `(M; n, n, n)` onto `Site n` for `n | M`, `M/n` to one
+  (two to one at `M = 2n`), and is 1-Lipschitz; the hit condition then costs the factor `M/n`. Needs the candidate
+  neighbours of `Adj (xd2 x)` (offsets in `{−1, 0, 1}⁴`) for `Animals.card_conn_le`.
 * (D) A polymer that does not wrap is a coboundary on a box, so `τ·γ = 0` for every cycle `τ`: `log G(τ) − log G(0)`
   is a sum over wrapping clusters only, `|·| ≤ ε(M) ~ C n³ M e^{−a min(n, M)}`, uniformly in `τ`. The time covering
   of fibre two for `G(0)`: `2 log G_M(0) − log G_{2M}(0)` is the time-wrapping clusters, `≤ C n³ M e^{−aM}`.

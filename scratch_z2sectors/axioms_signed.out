@@ -1,0 +1,7 @@
+'YangMills.SignedGas.comp_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SignedGas.glue_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SignedGas.decomp_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SignedGas.closed_eq_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SignedGas.xG_eq_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SignedGas.xG_zero_eq_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SignedGas.activity_eq_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

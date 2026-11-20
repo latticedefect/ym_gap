@@ -54,7 +54,7 @@ bulk; (E) ~ 150. Several sessions.
 
 ## Order
 
-(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) → (D) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
+(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) (done, `SignedGas`, `SignedGasReady`) → (D) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
 
 ## After (B): what (C)–(E) ask in the cycle form
 
@@ -63,12 +63,12 @@ bulk; (E) ~ 150. Several sessions.
 * (C) `G(τ)` is a hard-core gas of connected closed polymers `γ` with activities `y^{|γ|} (−1)^{τ·γ}` (closedness is
   local; `τ·ω` is additive over components). **The identity is done**, `SignedGas` (2026-11-19): `ClosedGas`'s
   argument written once for any cube coboundary `D` (`closed_eq_gas`), on the torus with four periods `xG_eq_gas`;
-  a polymer that is a coboundary has the unsigned activity for every cycle (`activity_eq_of_exact`). **Left of
-  (C): the readiness** for their expansion (`ClosedGasReady` on `XSite`). Their supports are `Support n`, sets of sites
-  of the cubic torus, and `coverNumber 0` is the size of a connected cover, so the supports must be pushed to a cubic
-  torus without breaking connectedness: reduction mod `n` maps `(M; n, n, n)` onto `Site n` for `n | M`, `M/n` to one
-  (two to one at `M = 2n`), and is 1-Lipschitz; the hit condition then costs the factor `M/n`. Needs the candidate
-  neighbours of `Adj (xd2 x)` (offsets in `{−1, 0, 1}⁴`) for `Animals.card_conn_le`.
+  a polymer that is a coboundary has the unsigned activity for every cycle (`activity_eq_of_exact`). **The readiness is
+  done**, `SignedGasReady` (same day): supports pushed to `Site n` by reduction mod `n` (1-Lipschitz on steps,
+  `sep_adj`; at most `fib`-to-one, `fib` the size of its kernel), `tests`, `coverNumber_le` (`81 |γ|`), the candidate
+  neighbours (`adj_nb`), `hit` (`972 · fib · t`), `ready`; **`log_xG`**: `log G(τ) = Gas.logSum (Clash) (activity τ)`
+  and **`xG_pos`**: `G(τ) > 0`, for every field `τ`, under `486² · fib · y e^{81(a+1)} ≤ 1/2`, on every torus whose
+  periods are multiples of `n` (`dvd_slabX`: `(M; n, n, n)` with `n ∣ M`). (C) is done.
 * (D) A polymer that does not wrap is a coboundary on a box, so `τ·γ = 0` for every cycle `τ`: `log G(τ) − log G(0)`
   is a sum over wrapping clusters only, `|·| ≤ ε(M) ~ C n³ M e^{−a min(n, M)}`, uniformly in `τ`. The time covering
   of fibre two for `G(0)`: `2 log G_M(0) − log G_{2M}(0)` is the time-wrapping clusters, `≤ C n³ M e^{−aM}`.

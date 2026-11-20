@@ -1,0 +1,7 @@
+import YMGap.CubeBridge
+
+#print axioms YangMills.CubeBridge.gap_form_ge_reach
+#print axioms YangMills.CubeBridge.latticeCubeGapAbove_of_cubeSliceGap
+#print axioms YangMills.CubeBridge.jointExistenceWithGapAt_of_cubeSliceGapAt
+#print axioms YangMills.CubeBridge.cubeSliceGapAt_of_startAt
+#print axioms YangMills.CubeBridge.jointExistenceWithGap_of_cubeSliceGap

@@ -1,0 +1,4 @@
+'YangMills.SignedTail.abs_term_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SignedTail.abs_logSum_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SignedTail.log_xG_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SignedTail.log_xG_sub_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]

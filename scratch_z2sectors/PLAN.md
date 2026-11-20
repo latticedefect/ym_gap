@@ -54,7 +54,7 @@ bulk; (E) ~ 150. Several sessions.
 
 ## Order
 
-(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) (done, `SignedGas`, `SignedGasReady`) → (D) ((D1) done, `SmallExact`; (D2), (D3) open) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
+(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) (done, `SignedGas`, `SignedGasReady`) → (D) ((D1) done, `SmallExact`; (D2) done, `SignedTail`; (D3) open) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
 
 ## After (B): what (C)–(E) ask in the cycle form
 
@@ -81,8 +81,16 @@ bulk; (E) ~ 150. Several sessions.
   and zero at its empty level (`planeS_zero`). **`activity_eq_of_small_slab`**: on `(M; n, n, n)` a polymer with fewer
   than `n` faces has the activity `y^{|γ|}` for every 2-cycle, whatever `M`. Receipt `scratch_smallexact/axioms.out`
   (standard axioms). So `log G(τ) − log G(0)` is a sum over the clusters holding a polymer with at least `n` faces.
-  **Open in (D):** (D2) the bound on those clusters from `SignedGasReady.ready` (their weighted cluster sum with the
-  factor `e^{a·cover}`), uniform in `τ`; (D3) the time covering of fibre two for `G(0)`.
+  **(D2) done**, `SignedTail` (2026-11-20; an Opus agent's module, checked here: single-file check clean, axioms
+  standard, `scratch_signedtail/verify_main.out`, `verify_axioms.out`). **`log_xG_sub_le`**: on `(M; n, n, n)` with
+  `n ∣ M`, for every 2-cycle `τ` and every `t ≥ y` at which `log_xG`'s readiness holds,
+  `|log G(τ) − log G(0)| ≤ 2 (y/t)^n · n⁴ γ_t (1 − 4γ_t)⁻¹`, `γ_t = 972 · fib · t · e^{81(a+1)}` (`epsTail`); at
+  `t = √y`, `2 (√y)^n · …` (`log_xG_sub_le_sqrt`). No cover-number lower bound is needed: a polymer with at least `n`
+  faces pays `y^{|γ|} ≤ (y/t)^n t^{|γ|}` from its own activity, every other entry of the cluster is bounded by
+  `t^{|γ|}`, and the cluster sum at `t` is their `Gas.absolute`. Written for any gas: `abs_term_sub_le`,
+  `abs_logSum_sub_le` (two weights that agree off a set `P` of labels). `fib` stays an abstract number (`fib = M/n`
+  is not proved).
+  **Open in (D):** (D3) the time covering of fibre two for `G(0)`.
 * (E) The count: `|{τ ∈ cyc : ι(τ) = e}| = |cyc|/8` (`ι` is onto: the coordinate torus of type `(i, t)` meets
   `sheet_i` once and the other sheets not at all); `|cyc| = 2^{|F| − |E|} |ker d1|` (`Z2Poisson.card_ker_mul`), and
   with `|ker d1| = 2^{V+3}` on general periods `2 log(|cyc(M)|/8) − log(|cyc(2M)|/8) = 0`. So

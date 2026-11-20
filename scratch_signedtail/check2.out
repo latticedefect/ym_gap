@@ -1,0 +1,17 @@
+YMGap/SignedTail.lean:144:2: error: Type mismatch
+  abs_logSum_sub_le (Clash (xd2 (slabX n M))) (activity (xd2 (slabX n M)) y τ) (activity (xd2 (slabX n M)) y 0)
+    (fun γ => y ^ #↑γ) (activity (xd2 (slabX n M)) t 0) (fun γ => ↑n ≤ #↑γ) (le_of_lt hy) ?m.326 ?m.327 ?m.328 ?m.329
+    ?m.330 (hs τ) (hs 0) hB
+has type
+  |Gas.logSum (Clash (xd2 (slabX n M))) (activity (xd2 (slabX n M)) y τ) -
+        Gas.logSum (Clash (xd2 (slabX n M))) (activity (xd2 (slabX n M)) y 0)| ≤
+    2 * y *
+      (↑(↑n ^ 4) * (972 * ↑(fib hN) * (t * Real.exp (81 * (a + 1)))) *
+        (1 - 4 * (972 * ↑(fib hN) * (t * Real.exp (81 * (a + 1)))))⁻¹)
+but is expected to have type
+  |Gas.logSum (Clash (xd2 (slabX n M))) (activity (xd2 (slabX n M)) y τ) -
+        Gas.logSum (Clash (xd2 (slabX n M))) (activity (xd2 (slabX n M)) y 0)| ≤
+    2 *
+      ((y / t) ^ ↑n *
+        (↑(↑n ^ 4) * (972 * ↑(fib ⋯) * (t * Real.exp (81 * (a + 1)))) *
+          (1 - 4 * (972 * ↑(fib ⋯) * (t * Real.exp (81 * (a + 1)))))⁻¹))

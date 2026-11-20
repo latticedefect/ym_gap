@@ -1,0 +1,82 @@
+YMGap/SignedTail.lean:103:10: error(lean.unknownIdentifier): Unknown identifier `SumBudget`
+
+Note: It is not possible to treat `SumBudget` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/SignedTail.lean:104:55: error: unsolved goals
+ι : Type u_1
+R : ι → ι → Prop
+w₁ w₂ g w' : ι → ℝ
+P : ι → Prop
+c C : ℝ
+hc : 0 ≤ c
+hagree : ∀ (i : ι), ¬P i → w₁ i = w₂ i
+h₁ : ∀ (i : ι), ‖w₁ i‖ ≤ g i
+h₂ : ∀ (i : ι), ‖w₂ i‖ ≤ g i
+hle : ∀ (i : ι), g i ≤ ‖w' i‖
+hP : ∀ (i : ι), P i → g i ≤ c * ‖w' i‖
+hs₁ : Summable (Gas.term R w₁)
+hs₂ : Summable (Gas.term R w₂)
+hB : sorry
+⊢ ‖∑' (b : Ursell.Clusters ι), (Gas.term R w₁ b - Gas.term R w₂ b)‖ ≤ 2 * c * C
+YMGap/SignedTail.lean:129:8: warning: declaration uses `sorry`
+YMGap/SignedTail.lean:129:72: warning: Variable name `hy` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/SignedTail.lean:129:85: warning: Variable name `hyt` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/SignedTail.lean:129:99: warning: Variable name `ha` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/SignedTail.lean:130:5: warning: Variable name `hsmall` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/SignedTail.lean:131:38: warning: Variable name `hτ` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/SignedTail.lean:146:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/SignedTail.lean:148:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/SignedTail.lean:149:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/SignedTail.lean:150:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/SignedTail.lean:151:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/SignedTail.lean:144:2: warning: 'refine
+  abs_logSum_sub_le (Clash (xd2 (slabX n M))) (activity _ y τ) (activity _ y 0) (fun γ => y ^ γ.1.card) (activity _ t 0)
+    (fun γ => (n : ℕ) ≤ γ.1.card) (by positivity) ?_ ?_ ?_ ?_ ?_ (hs τ) (hs 0) hB' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/SignedTail.lean:146:2: warning: '·
+  intro γ hγ
+  rw [activity_eq_of_small_slab y hτ γ (not_le.mp hγ), activity_zero]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/SignedTail.lean:148:2: warning: '· intro γ; rw [norm_activity hy.le]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/SignedTail.lean:149:2: warning: '· intro γ; rw [norm_activity hy.le]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/SignedTail.lean:150:2: warning: '· intro γ; rw [norm_activity ht.le]; exact pow_le_pow_left₀ hy.le hyt _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/SignedTail.lean:151:2: warning: '· intro γ hγ; rw [norm_activity ht.le]; exact pow_le_ratio hy hyt hγ' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

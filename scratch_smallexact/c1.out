@@ -1,0 +1,88 @@
+YMGap/SmallExact.lean:195:2: error: unsolved goals
+case neg
+x : Axis → Side
+p : XSite x
+i : Axis
+z : Per (x i)
+j : Axis
+h : ¬j = i
+⊢ xstep x i j = 0
+YMGap/SmallExact.lean:237:23: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [add_zero,̵ ̵z̵e̵r̵o̵_̵a̵d̵d̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/SmallExact.lean:256:23: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [add_zero,̵ ̵z̵e̵r̵o̵_̵a̵d̵d̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/SmallExact.lean:519:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+YMGap/SmallExact.lean:548:67: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  wt (Z2Torus.ind ?n ?γ)
+in the target expression
+  wt (SignedGas.ind ↑γ) < ↑(x 0)
+
+x : Axis → Side
+y : ℝ
+τ : XFace x → ZMod 2
+hτ : τ ∈ kerT (xd1 x)
+γ : SignedGas.Poly (xd2 x)
+h0 : #↑γ < ↑(x 0)
+h1 : #↑γ < ↑(x 1)
+h2 : #↑γ < ↑(x 2)
+⊢ wt (SignedGas.ind ↑γ) < ↑(x 0)
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    γ
+  has type
+    SignedGas.Poly (xd2 x)
+  but is expected to have type
+    { γ // γ.Nonempty ∧ Animals.Conn (SignedGas.Adj (xd2 x)) γ ∧ xd2 x *ᵥ SignedGas.ind γ = 0 }
+  in the application
+    ↑γ
+YMGap/SmallExact.lean:548:85: error: Ambiguous term
+  wt_ind
+Possible interpretations:
+  SignedGas.wt_ind : ∀ (γ : Finset ?m.74), wt (SignedGas.ind γ) = #γ
+  
+  Z2Torus.wt_ind : ∀ (n : Side) (γ : Finset (Face (Per n))), wt (Z2Torus.ind n γ) = #γ
+YMGap/SmallExact.lean:548:77: error: unsolved goals
+x : Axis → Side
+y : ℝ
+τ : XFace x → ZMod 2
+hτ : τ ∈ kerT (xd1 x)
+γ : SignedGas.Poly (xd2 x)
+h0 : #↑γ < ↑(x 0)
+h1 : #↑γ < ↑(x 1)
+h2 : #↑γ < ↑(x 2)
+⊢ wt (SignedGas.ind ↑γ) < ↑(x 1)
+YMGap/SmallExact.lean:549:13: error: Ambiguous term
+  wt_ind
+Possible interpretations:
+  SignedGas.wt_ind : ∀ (γ : Finset ?m.75), wt (SignedGas.ind γ) = #γ
+  
+  Z2Torus.wt_ind : ∀ (n : Side) (γ : Finset (Face (Per n))), wt (Z2Torus.ind n γ) = #γ
+YMGap/SmallExact.lean:549:5: error: unsolved goals
+x : Axis → Side
+y : ℝ
+τ : XFace x → ZMod 2
+hτ : τ ∈ kerT (xd1 x)
+γ : SignedGas.Poly (xd2 x)
+h0 : #↑γ < ↑(x 0)
+h1 : #↑γ < ↑(x 1)
+h2 : #↑γ < ↑(x 2)
+⊢ wt (SignedGas.ind ↑γ) < ↑(x 2)
+scripts/lean_check.sh YMGap/SmallExact.lean  5.83s user 8.25s system 37% cpu 37.447 total

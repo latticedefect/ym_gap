@@ -54,7 +54,7 @@ bulk; (E) ~ 150. Several sessions.
 
 ## Order
 
-(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) (done, `SignedGas`, `SignedGasReady`) → (D) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
+(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) (done, `SignedGas`, `SignedGasReady`) → (D) ((D1) done, `SmallExact`; (D2), (D3) open) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
 
 ## After (B): what (C)–(E) ask in the cycle form
 
@@ -72,6 +72,17 @@ bulk; (E) ~ 150. Several sessions.
 * (D) A polymer that does not wrap is a coboundary on a box, so `τ·γ = 0` for every cycle `τ`: `log G(τ) − log G(0)`
   is a sum over wrapping clusters only, `|·| ≤ ε(M) ~ C n³ M e^{−a min(n, M)}`, uniformly in `τ`. The time covering
   of fibre two for `G(0)`: `2 log G_M(0) − log G_{2M}(0)` is the time-wrapping clusters, `≤ C n³ M e^{−aM}`.
+  **(D1) done**, `SmallExact` (2026-11-20; Tom: "let attack ym"), in a stronger form than "does not wrap": a closed
+  field with fewer nonzero faces than each of the periods `x 0`, `x 1`, `x 2` is `d1 s` (`exact_of_wt_lt`; no
+  connectedness, nothing asked of the time period). A level with no face exists on each of the three axes
+  (`exists_level`); `s` is the primitive of the faces `(0, b)` along the axis `0` from that level (`lineP`), and on the
+  links along `0` across the level the primitive along the axis `1` of the whole-line sums (`hP`), which are a closed
+  field of the transverse axes (`lineS_closed`); the sum over the whole plane `(0, 1)` is constant along the axis `2`
+  and zero at its empty level (`planeS_zero`). **`activity_eq_of_small_slab`**: on `(M; n, n, n)` a polymer with fewer
+  than `n` faces has the activity `y^{|γ|}` for every 2-cycle, whatever `M`. Receipt `scratch_smallexact/axioms.out`
+  (standard axioms). So `log G(τ) − log G(0)` is a sum over the clusters holding a polymer with at least `n` faces.
+  **Open in (D):** (D2) the bound on those clusters from `SignedGasReady.ready` (their weighted cluster sum with the
+  factor `e^{a·cover}`), uniform in `τ`; (D3) the time covering of fibre two for `G(0)`.
 * (E) The count: `|{τ ∈ cyc : ι(τ) = e}| = |cyc|/8` (`ι` is onto: the coordinate torus of type `(i, t)` meets
   `sheet_i` once and the other sheets not at all); `|cyc| = 2^{|F| − |E|} |ker d1|` (`Z2Poisson.card_ker_mul`), and
   with `|ker d1| = 2^{V+3}` on general periods `2 log(|cyc(M)|/8) − log(|cyc(2M)|/8) = 0`. So

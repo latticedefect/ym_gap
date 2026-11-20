@@ -1,0 +1,1 @@
+scripts/lean_check.sh YMGap/SmallExact.lean  5.30s user 3.18s system 127% cpu 6.643 total

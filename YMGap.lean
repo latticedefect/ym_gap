@@ -301,6 +301,7 @@ import YMGap.SectorTorus
 import YMGap.SectorCycles
 import YMGap.SignedGas
 import YMGap.SignedGasReady
+import YMGap.SmallExact
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

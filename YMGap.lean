@@ -304,6 +304,9 @@ import YMGap.SignedGas
 import YMGap.SignedGasReady
 import YMGap.SmallExact
 import YMGap.SignedTail
+import YMGap.TimeCoverPoly
+import YMGap.TimeCoverClusters
+import YMGap.TimeCover
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

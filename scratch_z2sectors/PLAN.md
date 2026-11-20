@@ -54,7 +54,7 @@ bulk; (E) ~ 150. Several sessions.
 
 ## Order
 
-(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) (done, `SignedGas`, `SignedGasReady`) → (D) ((D1) done, `SmallExact`; (D2) done, `SignedTail`; (D3) open) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
+(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) (done, `SignedGas`, `SignedGasReady`) → (D) (done: (D1) `SmallExact`, (D2) `SignedTail`, (D3) `TimeCover`) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
 
 ## After (B): what (C)–(E) ask in the cycle form
 
@@ -90,7 +90,19 @@ bulk; (E) ~ 150. Several sessions.
   `t^{|γ|}`, and the cluster sum at `t` is their `Gas.absolute`. Written for any gas: `abs_term_sub_le`,
   `abs_logSum_sub_le` (two weights that agree off a set `P` of labels). `fib` stays an abstract number (`fib = M/n`
   is not proved).
-  **Open in (D):** (D3) the time covering of fibre two for `G(0)`.
+  **(D3) done**, `TimeCoverPoly`, `TimeCoverClusters`, `TimeCover` (2026-11-20; Tom: "deploy an opus on d3"; an Opus
+  agent's modules, recompiled here in order from their source, all clean, axioms standard:
+  `scratch_timecover/verify_status.out`, `verify_axioms.out`). **`time_defect_le`**: on `(M; n, n, n)` and
+  `(2M; n, n, n)` with `n ∣ M`, for every `t ≥ y` at which `log_xG`'s readiness holds on both tori and every `r` with
+  `2r + 4 < M`, `|2 log G_M(0) − log G_{2M}(0)| ≤ (y/t)^{r+2} (2 budget(K_M) + budget(K_{2M}))`,
+  `budget K = n⁴ γ (1 − 4γ)⁻¹`, `γ = 972 K t e^{81(a+1)}`, `K` the `fib` of each torus;
+  **`time_defect_le_self`**: at `M = n ≥ 5`, with `r = (n − 5)/2`. The cubic doubling (`TorusCover`, `TorusPoly`,
+  `TorusClusters`, `DualStart`) ported with the separation replaced by the time distance `td`: the covering
+  `proj` by `ZMod.castHom` (`TimeCov`), polymers and clusters within the radius project and lift (`term_projClu`,
+  `nearEquiv`, `anear_proj`), the fibre is two (`fibK_slab`), `sum_anear_eq`; a cluster reaching time distance `d`
+  holds at least `d + 1` faces (`reach_faces`, from the connected conflict graph, no cover number), and pays
+  `(y/t)^{r+2}` from its own activity (`term_le_ratio`, `abs_sum_bfar_le`, the device of `SignedTail`).
+  **(D) is done.** Open: (E).
 * (E) The count: `|{τ ∈ cyc : ι(τ) = e}| = |cyc|/8` (`ι` is onto: the coordinate torus of type `(i, t)` meets
   `sheet_i` once and the other sheets not at all); `|cyc| = 2^{|F| − |E|} |ker d1|` (`Z2Poisson.card_ker_mul`), and
   with `|ker d1| = 2^{V+3}` on general periods `2 log(|cyc(M)|/8) − log(|cyc(2M)|/8) = 0`. So

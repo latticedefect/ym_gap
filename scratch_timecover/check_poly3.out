@@ -1,0 +1,6 @@
+YMGap/TimeCoverPoly.lean:172:24: error: Type mismatch
+  ZMod.valMinAbs (d c)
+has type
+  ℤ
+but is expected to have type
+  ZMod ?m.13

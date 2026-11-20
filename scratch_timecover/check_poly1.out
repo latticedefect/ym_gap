@@ -1,0 +1,38 @@
+YMGap/TimeCoverPoly.lean:140:2: error: unsolved goals
+case pos
+x x' : Axis → Side
+H : TimeCov x x'
+c : Axis
+⊢ ZMod.cast 1 = 1
+YMGap/TimeCoverPoly.lean:172:24: error: Type mismatch
+  ZMod.valMinAbs (d c)
+has type
+  ℤ
+but is expected to have type
+  ZMod ?m.13
+YMGap/TimeCoverPoly.lean:179:65: error(lean.unknownIdentifier): Unknown identifier `H.dvd`
+YMGap/TimeCoverPoly.lean:192:68: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ZMod.valMinAbs (liftV ?m.29 ?c)
+in the target expression
+  (ZMod.valMinAbs (liftV (y - proj H s) timeAxis)).natAbs = (ZMod.valMinAbs (proj H s timeAxis - y timeAxis)).natAbs
+
+x x' : Axis → Side
+H : TimeCov x x'
+s : XSite x'
+y : XSite x
+⊢ (ZMod.valMinAbs (liftV (y - proj H s) timeAxis)).natAbs = (ZMod.valMinAbs (proj H s timeAxis - y timeAxis)).natAbs
+YMGap/TimeCoverPoly.lean:376:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  td ?s (liftAt ?H ?s ?y)
+in the target expression
+  td (liftAt H s a.1, a.2).1 (liftS H (liftAt H s a.1, a.2).1 b).1 = td a.1 b.1
+
+x x' : Axis → Side
+H : TimeCov x x'
+s : XSite x'
+r : ℕ
+h2r : 2 * r + 4 < ↑(x timeAxis)
+a b : XFace x
+ha : td (proj H s) a.1 ≤ r
+hb : td (proj H s) b.1 ≤ r
+hab : td a.1 b.1 ≤ 1
+⊢ td (liftAt H s a.1, a.2).1 (liftS H (liftAt H s a.1, a.2).1 b).1 = td a.1 b.1

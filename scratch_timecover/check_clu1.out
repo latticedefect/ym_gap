@@ -1,0 +1,4 @@
+YMGap/TimeCoverClusters.lean:372:37: error(lean.invalidField): Invalid field `tail`: The environment does not contain `Function.tail`, so it is not possible to project the field `tail` from an expression
+  ih
+of type
+  c ∈ ↑(z.snd k) → ReflTransGen L a c

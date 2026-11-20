@@ -1,0 +1,17 @@
+lean_check: waiting for YMGap/PetrieRings.lean (pid 53329)
+YMGap/TimeCoverPoly.lean:172:24: error: Type mismatch
+  ZMod.valMinAbs (d c)
+has type
+  ℤ
+but is expected to have type
+  ZMod ?m.13
+YMGap/TimeCoverPoly.lean:194:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -(?a - ?b)
+in the target expression
+  (-(y - proj H s) timeAxis).valMinAbs.natAbs = (ZMod.valMinAbs (proj H s timeAxis - y timeAxis)).natAbs
+
+x x' : Axis → Side
+H : TimeCov x x'
+s : XSite x'
+y : XSite x
+⊢ (-(y - proj H s) timeAxis).valMinAbs.natAbs = (ZMod.valMinAbs (proj H s timeAxis - y timeAxis)).natAbs

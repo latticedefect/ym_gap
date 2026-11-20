@@ -22,9 +22,16 @@ spatial sheets with the twist by `negEl`: for every joint sector `e ∈ (ZMod 2)
    `xtripleZ_eq_twTrace`); carried to the cube by a cast (`twTrace_eq_xleafZ_of_rest`); and
    **`brickSectorZ_xtwist`**: `brickSectorZ … e M = Re[(1/q³) Σ_r χ(−r·e) xtwistZ (slabX n M) (xtripleTwist …)]`, the
    torus with periods `(M; n, n, n)` (`slabX`). Receipt `axioms_torus.out`.
-2. **(B) low temperature, general periods.** `Z_k = 2^{−4V} Σ_s y^{|c_k + d1 s|} = 2^{−4V} |ker d1| Σ_{ω closed,
-   flux(ω) = (k in time planes, 0 in spatial planes)} y^{|ω|}`. Needs `d1`, `d2`, closedness, the 6 coordinate fluxes
-   on `XSite` (today `Z2Torus` is cubic only). Cubic analogue: `TwistProduct.twistZ_eq`, `TwistKept`.
+2. **(B) low temperature, general periods.** **Done, in another form**, `SectorCycles` (2026-11-19). The form above
+   needs `H²` of the four-torus (a closed field with no flux is a coboundary). Poisson over the 2-cycles avoids it:
+   `Σ_s y^{|c + d1 s|} = 2^{|E| − |F|} Σ_{τ : d1ᵀτ = 0} (−1)^{τ·c} G(τ)`, `G(τ) = Σ_{ω closed} y^{|ω|} (−1)^{τ·ω}`
+   (`sum_twisted`, `Z2Poisson.poisson` with the weight on closed fields), the same low-temperature weight. With
+   `d1`, `d2`, `d2 d1 = 0`, the `ℤ/2` sheets (closed) and the twisted torus as an explicit sum on `XSite`
+   (`xd2_xd1`, `xsheetZ_closed`, `xtwistZ_sig`, `xtripleTwist_sig`), the sector average selects the cycles by their
+   intersection numbers with the three sheets: **`brickSectorZ_cycles`**, `Z_e(M) = 2^{−|F|} S_e(M)`,
+   `S_e(M) = Σ_{τ cycle, τ·sheet_k = e_k} G(τ)`; the `2^{−|F|}` cancels exactly in the time defect
+   (`brickSectorDefect_cycles`), and the door **`jointExistenceWithGapAt₂_cycles`** takes the cycle sums as the
+   `ℤ/2` input. Receipt `axioms_cycles.out`.
 3. **(C) a gas with characters.** Fourier over the spatial-plane constraint: `Z_e = c · Σ_m Σ_{ω closed}
    y^{|ω|} χ((e, m)·flux(ω))`; each term is a hard-core gas of connected closed polymers with activities
    `y^{|γ|} χ(·flux(γ))` (`|·| = y^{|γ|}`; flux is additive over the polymers; non-wrapping polymers have flux 0).
@@ -47,4 +54,18 @@ bulk; (E) ~ 150. Several sessions.
 
 ## Order
 
-(A) 4D half (done, `SectorTorus`) → (B) → (C) → (D) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
+(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) → (D) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
+
+## After (B): what (C)–(E) ask in the cycle form
+
+`δ_e(n) = 2 log S_e(n) − log S_e(2n)`, `S_e(M) = Σ_{τ ∈ cyc, ι(τ) = e} G(τ)`, `ι_k(τ) = τ·sheet_k`.
+
+* (C) `G(τ)` is a hard-core gas of connected closed polymers `γ` with activities `y^{|γ|} (−1)^{τ·γ}` (closedness is
+  local; `τ·ω` is additive over components). `ClosedGas`/`ClosedGasReady` on `XSite` with signed weights.
+* (D) A polymer that does not wrap is a coboundary on a box, so `τ·γ = 0` for every cycle `τ`: `log G(τ) − log G(0)`
+  is a sum over wrapping clusters only, `|·| ≤ ε(M) ~ C n³ M e^{−a min(n, M)}`, uniformly in `τ`. The time covering
+  of fibre two for `G(0)`: `2 log G_M(0) − log G_{2M}(0)` is the time-wrapping clusters, `≤ C n³ M e^{−aM}`.
+* (E) The count: `|{τ ∈ cyc : ι(τ) = e}| = |cyc|/8` (`ι` is onto: the coordinate torus of type `(i, t)` meets
+  `sheet_i` once and the other sheets not at all); `|cyc| = 2^{|F| − |E|} |ker d1|` (`Z2Poisson.card_ker_mul`), and
+  with `|ker d1| = 2^{V+3}` on general periods `2 log(|cyc(M)|/8) − log(|cyc(2M)|/8) = 0`. So
+  `δ_e(n) = [2 log G_n(0) − log G_{2n}(0)] + O(ε)`.

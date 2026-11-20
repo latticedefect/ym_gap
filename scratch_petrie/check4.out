@@ -1,0 +1,19 @@
+YMGap/PetrieRings.lean:625:4: error: ring failed, ring expressions not equal
+m : ℕ
+v : Fin 8 → ℂ
+hv : coxC *ᵥ v = ζ ^ m • v
+hB : ↑(2 * Real.cos (2 * Real.pi * ↑m / 5)) • foldB.map ⇑(Int.castRingHom ℂ) *ᵥ v = foldA.map ⇑(Int.castRingHom ℂ) *ᵥ v
+hc1 : m % 5 = 1 ∨ m % 5 = 4 → 2 * Real.cos (2 * Real.pi * ↑m / 5) = ϕ
+hc2 : m % 5 = 2 ∨ m % 5 = 3 → 2 * Real.cos (2 * Real.pi * ↑m / 5) = -φ
+h : m % 5 = 1 ∨ m % 5 = 4
+i : Fin 4
+hi :
+  ↑(2 * Real.cos (2 * Real.pi * ↑m / 5)) * (foldB.map ⇑(Int.castRingHom ℂ) *ᵥ v) i =
+    (foldA.map ⇑(Int.castRingHom ℂ) *ᵥ v) i
+hs : ↑φ + ↑ψ = 1
+⊢ (foldB.map ⇑(Int.castRingHom ℂ) *ᵥ v) i - (foldB.map ⇑(Int.castRingHom ℂ) *ᵥ v) i * ↑φ -
+      (foldB.map ⇑(Int.castRingHom ℂ) *ᵥ v) i * ↑ψ =
+    0
+       30.82 real        73.75 user         4.51 sys
+         11157389312  maximum resident set size
+           133060120  peak memory footprint

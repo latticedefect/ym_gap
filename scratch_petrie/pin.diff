@@ -1,0 +1,66 @@
+# Text adapted from rh-lean Vendor/Nov01/E8Arithmetic.lean (Lean 4.33.1) into YMGap/PetrieRings.lean (Lean 4.32.0, Mathlib 81a5d25).
+# Changes: names (coxE8 -> cox, _vendored dropped), the pow_thirty/phi30 proofs split into small products; docstrings.
+# No change was needed for the pin: the same Mathlib lemmas exist at 81a5d25.
+--- rh-lean/Vendor/Nov01/E8Arithmetic.lean
++++ ym_gap/YMGap/PetrieRings.lean
+@@ -1,8 +1,5 @@
+-theorem coxE8_pow_thirty_vendored : coxE8 ^ 30 = 1 := by decide +kernel
+-
+-/-- **The Coxeter number**: `C` has order exactly `30`. -/
+-theorem coxE8_orderOf_vendored : orderOf coxE8 = 30 := by
+-  refine orderOf_eq_of_pow_and_pow_div_prime (by norm_num) coxE8_pow_thirty_vendored ?_
++theorem orderOf_cox : orderOf cox = 30 := by
++  refine orderOf_eq_of_pow_and_pow_div_prime (by norm_num) cox_pow_thirty ?_
+   intro p hp hdvd
+   have h30 : (30 : ℕ) = 2 * 3 * 5 := by norm_num
+   have : p = 2 ∨ p = 3 ∨ p = 5 := by
+@@ -13,12 +10,12 @@
+       · right; left; exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).1 h
+     · right; right; exact (Nat.prime_dvd_prime_iff_eq hp (by norm_num)).1 h
+   rcases this with rfl | rfl | rfl
+-  · show coxE8 ^ 15 ≠ 1; decide +kernel
+-  · show coxE8 ^ 10 ≠ 1; decide +kernel
+-  · show coxE8 ^ 6 ≠ 1; decide +kernel
+-
+-theorem cyclotomic_thirty_vendored :
+-    cyclotomic 30 ℤ = X ^ 8 + X ^ 7 - X ^ 5 - X ^ 4 - X ^ 3 + X + 1 := by
++  · show cox ^ 15 ≠ 1; rw [cox_pow_fifteen]; decide +kernel
++  · show cox ^ 10 ≠ 1; rw [cox_pow_ten]; decide +kernel
++  · show cox ^ 6 ≠ 1; rw [cox_pow_six]; decide +kernel
++theorem cox_cyclotomic : cox ^ 8 + cox ^ 7 - cox ^ 5 - cox ^ 4 - cox ^ 3 + cox + 1 = 0 := by
++  rw [cox_pow_eight, cox_pow_seven, cox_pow_five, cox_pow_four, cox_pow_three]; decide +kernel
++theorem cyclotomic_thirty : cyclotomic 30 ℤ = X ^ 8 + X ^ 7 - X ^ 5 - X ^ 4 - X ^ 3 + X + 1 := by
+   have h := Polynomial.cyclotomic_expand_eq_cyclotomic_mul (p := 5) (n := 6) (by norm_num) (by norm_num) ℤ
+   rw [Polynomial.cyclotomic_six] at h
+   have h30 : cyclotomic (6 * 5) ℤ = cyclotomic 30 ℤ := rfl
+@@ -29,23 +26,22 @@
+   rw [← h]
+   simp only [map_add, map_sub, map_pow, expand_X, map_one]
+   ring
+-
+-theorem coxE8_charpoly_vendored : coxE8.charpoly = cyclotomic 30 ℤ := by
+-  have hΦ : aeval (coxE8.map (Int.castRingHom ℚ)) (cyclotomic 30 ℚ) = 0 := by
++theorem cox_charpoly : cox.charpoly = cyclotomic 30 ℤ := by
++  have hΦ : aeval (cox.map (Int.castRingHom ℚ)) (cyclotomic 30 ℚ) = 0 := by
+     have h : cyclotomic 30 ℚ = (X ^ 8 + X ^ 7 - X ^ 5 - X ^ 4 - X ^ 3 + X + 1 : ℚ[X]) := by
+-      have := congrArg (Polynomial.map (Int.castRingHom ℚ)) cyclotomic_thirty_vendored
++      have := congrArg (Polynomial.map (Int.castRingHom ℚ)) cyclotomic_thirty
+       simpa [Polynomial.map_cyclotomic] using this
+     rw [h]
+-    have hm := congrArg (Int.castRingHom ℚ).mapMatrix coxE8_phi30_vendored
++    have hm := congrArg (Int.castRingHom ℚ).mapMatrix cox_cyclotomic
+     simp only [map_add, map_sub, map_pow, map_one, map_zero, RingHom.mapMatrix_apply] at hm
+     simp only [map_add, map_sub, map_pow, aeval_X, map_one]
+     exact hm
+   have hirr := cyclotomic.irreducible_rat (n := 30) (by norm_num)
+-  have hmin : cyclotomic 30 ℚ = minpoly ℚ (coxE8.map (Int.castRingHom ℚ)) :=
++  have hmin : cyclotomic 30 ℚ = minpoly ℚ (cox.map (Int.castRingHom ℚ)) :=
+     minpoly.eq_of_irreducible_of_monic hirr hΦ (cyclotomic.monic 30 ℚ)
+-  have hdvd : cyclotomic 30 ℚ ∣ (coxE8.map (Int.castRingHom ℚ)).charpoly := by
++  have hdvd : cyclotomic 30 ℚ ∣ (cox.map (Int.castRingHom ℚ)).charpoly := by
+     rw [hmin]; exact Matrix.minpoly_dvd_charpoly _
+-  have hdeg : (coxE8.map (Int.castRingHom ℚ)).charpoly.natDegree ≤ (cyclotomic 30 ℚ).natDegree := by
++  have hdeg : (cox.map (Int.castRingHom ℚ)).charpoly.natDegree ≤ (cyclotomic 30 ℚ).natDegree := by
+     rw [Matrix.charpoly_natDegree_eq_dim, Polynomial.natDegree_cyclotomic, Fintype.card_fin]
+     have : Nat.totient 30 = 8 := by decide +kernel
+     omega

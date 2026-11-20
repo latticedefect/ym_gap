@@ -1,0 +1,11 @@
+YMGap/PetrieRings.lean:613:92: error: Application type mismatch: The argument
+  foldB
+has type
+  Matrix (Fin 4) (Fin 8) ℤ
+but is expected to have type
+  Matrix (Fin 8) (Fin 8) ℤ
+in the application
+  (Int.castRingHom ℂ).mapMatrix foldB
+       48.27 real        82.65 user         8.96 sys
+         11207458816  maximum resident set size
+           132978176  peak memory footprint

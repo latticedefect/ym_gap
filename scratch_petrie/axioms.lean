@@ -1,0 +1,30 @@
+import YMGap.PetrieRings
+open YangMills.PetrieRings
+#print axioms cox_pow_thirty
+#print axioms cox_pow_fifteen
+#print axioms orderOf_cox
+#print axioms cox_cyclotomic
+#print axioms cox_charpoly
+#print axioms cox_isometry
+#print axioms act_roots
+#print axioms ring_step
+#print axioms eight_rings
+#print axioms ring_orbit
+#print axioms ring_period
+#print axioms root_orbit
+#print axioms units_ab
+#print axioms aU_order
+#print axioms bU_order
+#print axioms fold_cox
+#print axioms fold_cox_six
+#print axioms fold_cox_ten
+#print axioms fold_gold
+#print axioms gold_golden
+#print axioms gold_fold_coord
+#print axioms gold_twin_coord
+#print axioms foldAB_gold
+#print axioms two_cos_fifth
+#print axioms exponent_split
+#print axioms exponent_classes
+#print axioms gold_eigen
+#print axioms eigen_split

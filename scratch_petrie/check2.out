@@ -1,0 +1,61 @@
+YMGap/PetrieRings.lean:320:61: error: unsolved goals
+v : List ℤ
+i : Fin 8
+⊢ [(cox *ᵥ toV v) 0, (cox *ᵥ toV v) 1, (cox *ᵥ toV v) 2, (cox *ᵥ toV v) 3, (cox *ᵥ toV v) 4, (cox *ᵥ toV v) 5,
+        (cox *ᵥ toV v) 6, (cox *ᵥ toV v) 7][↑i] =
+    (cox *ᵥ toV v) i
+YMGap/PetrieRings.lean:322:46: warning: This simp argument is unused:
+  List.getElem?_ofFn
+
+Hint: Omit it from the simp argument list.
+  simp [toV, act, List.getD_eq_getElem?_getD,̵ ̵L̵i̵s̵t̵.̵g̵e̵t̵E̵l̵e̵m̵?̵_̵o̵f̵F̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/PetrieRings.lean:406:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  1 ≤ b ≤ 29
+where
+ a := ↑k
+ b := ↑(Function.minimalPeriod act (R.getD k []))
+ c := ↑(k + Function.minimalPeriod act R[k]) / 30
+YMGap/PetrieRings.lean:416:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.filter (fun i => (rings.getD ↑i []).contains r.rt) (List.finRange 8)
+in the target expression
+  (List.filter (fun i => (rings.getD i []).contains r.rt) do
+        let a ← List.finRange 8
+        pure ↑a).length =
+    1
+
+case nil
+r : Row
+hr : r ∈ rootRows
+h1 :
+  (List.filter (fun i => (rings.getD i []).contains r.rt) do
+        let a ← List.finRange 8
+        pure ↑a).length =
+    1
+hc : List.filter (fun i => (rings.getD ↑i []).contains r.rt) (List.finRange 8) = []
+⊢ ∃ i,
+    i ∈
+      List.filter (fun i => (rings.getD i []).contains r.rt) do
+        let a ← List.finRange 8
+        pure ↑a
+YMGap/PetrieRings.lean:417:16: error: unsolved goals
+r : Row
+hr : r ∈ rootRows
+h1 :
+  (List.filter (fun i => (rings.getD i []).contains r.rt) do
+        let a ← List.finRange 8
+        pure ↑a).length =
+    1
+i : Fin 8
+tail✝ : List (Fin 8)
+hc : List.filter (fun i => (rings.getD ↑i []).contains r.rt) (List.finRange 8) = i :: tail✝
+⊢ r.rt ∈ rings[↑i]?.getD []
+YMGap/PetrieRings.lean:420:61: error(lean.invalidField): Invalid field `isLt`: The environment does not contain `Nat.isLt`, so it is not possible to project the field `isLt` from an expression
+  i
+of type `ℕ`
+       29.75 real        67.13 user         4.36 sys
+         11118346240  maximum resident set size
+           132502944  peak memory footprint

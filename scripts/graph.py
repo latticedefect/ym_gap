@@ -69,7 +69,7 @@ AREAS = [
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy WordHalfStep "
      "Flip167 Level167Curves Ramanujan167a Ramanujan167b QuaternionLadder BlockAndCurve "
      "HurwitzOrder FrobeniusPoints GoldenCurve HalfStepLetters HalfStepOperators "
-     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair E8Names E8Paths H4Fold TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23 CMReduction23 CellCode LetterBits"),
+     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair E8Names E8Paths H4Fold PetrieRings TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23 CMReduction23 CellCode LetterBits"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
      "HagedornGibbsBias LadderBridge"),

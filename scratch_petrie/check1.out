@@ -1,0 +1,6 @@
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+YMGap/PetrieRings.lean:195:46: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `E8Names.sq ?v` is a value of type
+  ℤ
+       15.37 real         3.82 user         4.13 sys
+          8390230016  maximum resident set size
+           133420592  peak memory footprint

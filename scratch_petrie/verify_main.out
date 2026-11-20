@@ -1,0 +1,19 @@
+lean_check: waiting for YMGap/TimeCoverPoly.lean (pid 44362)
+       68.19 real       104.40 user         7.72 sys
+         11008163840  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              849956  page reclaims
+                1590  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   4  signals received
+                1530  voluntary context switches
+              328164  involuntary context switches
+            43770687  instructions retired
+            41859095  cycles elapsed
+             1196344  peak memory footprint

@@ -80,6 +80,15 @@ cusp by a fixed margin. In a large box at a fixed physical period the many excit
 and a start that waits for the volume (`N₀ ≈ log(volume)/m`) gives a rate that falls like `1/log(volume)`. The
 start in a box of bounded size is the space half, P1–P3.
 
+**The start at `d = 1`, and the hole compressed to a dot** (Tom: "its 1 the kerr hole", "its a dot", "dot and line it
+has nothing to compare to itself the singularity"). Proved: **`kerr_hole_start`** (a Kerr hole, two distinct
+horizons `y < x`, is past the cusp, `4 < ladder x y`, and the stiffness of its ladder value is its pair stiffness:
+the start is automatic at the bottom rung; the over-spun side needs many levels, and a hole has two);
+**`dot_stiff`** (a dot, one level with the inner horizon gone, has stiffness zero: nothing to compare itself to);
+**`kerr_hole_to_dot`** (under doublings of the period the hole's stiffness tends to zero: the inner level vanishes
+against the outer and the hole compresses to the dot). What the drop to `d = 1` needs is that the cell be its core
+pair: `StiffCorePairAt` below.
+
 **P2 joined to the Ricci flow's step** (Tom: "Yes, join them"). Proved: **`flow_doubling_step`** (wherever on the
 flow, one doubling of the scale lowers their running coupling by exactly `slope · log 2`, from
 `RicciFlow.flow_flowTime`); `flowStep_pos` (positive at a simple group, through their `GaugeGroup.coreSimple` and
@@ -478,6 +487,65 @@ theorem wilson_stiff_collapse {G : YM.Gauge} {n : YM.Lattice.Side} {β : ℝ} (h
   have hc := pair_collapse (h := fun i => ladderStiff (wilsonLadder G n β (2 ^ i * N₀)))
     (fun i => ladderStiff_nonneg (hpast i)) hstep j
   simpa only [pow_zero, one_mul] using hc
+
+/-! ## Proved: the start at `d = 1`, and the hole compressed to a dot (Tom: "its 1 the kerr hole", "its a dot",
+"dot and line it has nothing to compare to itself the singularity") -/
+
+/-- **The start at `d = 1` is automatic**: a Kerr hole, two distinct horizons `y < x`, is past the cusp, and the
+stiffness of its ladder value is its pair stiffness. The over-spun side of the cusp needs many levels; a hole has
+two. -/
+theorem kerr_hole_start {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : y < x) :
+    4 < KerrOrbits.ladder x y ∧ ladderStiff (KerrOrbits.ladder x y) = doorStiff x y := by
+  refine ⟨LadderBridge.four_lt_ladder hx hy hxy.ne', ?_⟩
+  have h4 := LadderBridge.ladder_sub_four hx hy
+  have hs' : KerrOrbits.ladder x y = 4 + (x - y) ^ 2 / (x * y) := by linarith
+  have hd : x - y ≠ 0 := by linarith
+  have hs : KerrOrbits.ladder x y / (KerrOrbits.ladder x y - 4) = (((x - y) / (x + y)) ^ 2)⁻¹ := by
+    rw [hs']
+    have hxy0 : x * y ≠ 0 := (mul_pos hx hy).ne'
+    have hp : x + y ≠ 0 := by linarith
+    field_simp
+    ring
+  unfold ladderStiff doorStiff SurfaceGravity.velocity
+  rw [hs, Real.log_inv, Real.log_pow]
+  push_cast
+  ring
+
+/-- **A dot has nothing to compare itself to**: one level, the inner horizon gone, and its stiffness is zero. -/
+theorem dot_stiff {x : ℝ} (hx : 0 < x) : doorStiff x 0 = 0 := by
+  unfold doorStiff SurfaceGravity.velocity
+  simp [hx.ne']
+
+/-- **The hole compresses to a dot**: under doublings of the period the stiffness of a Kerr hole tends to zero, the
+dot's: the inner level vanishes against the outer one. -/
+theorem kerr_hole_to_dot {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : y < x) :
+    Filter.Tendsto (fun j : ℕ => doorStiff (x ^ (2 ^ j)) (y ^ (2 ^ j))) Filter.atTop (nhds 0) := by
+  have hr0 : 0 < y / x := div_pos hy hx
+  have hr1 : y / x < 1 := (div_lt_one hx).mpr hxy
+  have hpow : Filter.Tendsto (fun j : ℕ => (y / x) ^ (2 ^ j)) Filter.atTop (nhds 0) :=
+    (tendsto_pow_atTop_nhds_zero_of_lt_one hr0.le hr1).comp
+      (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℕ) < 2))
+  have hv : ∀ j : ℕ, SurfaceGravity.velocity (x ^ (2 ^ j)) (y ^ (2 ^ j))
+      = (1 - (y / x) ^ (2 ^ j)) / (1 + (y / x) ^ (2 ^ j)) := by
+    intro j
+    unfold SurfaceGravity.velocity
+    rw [div_pow]
+    have hxn : x ^ (2 ^ j) ≠ 0 := pow_ne_zero _ hx.ne'
+    have hpos : 0 < x ^ (2 ^ j) + y ^ (2 ^ j) := by positivity
+    field_simp
+  have hlim : Filter.Tendsto (fun j : ℕ => (1 - (y / x) ^ (2 ^ j)) / (1 + (y / x) ^ (2 ^ j)))
+      Filter.atTop (nhds 1) := by
+    have h := (tendsto_const_nhds (x := (1 : ℝ)).sub hpow).div (tendsto_const_nhds (x := (1 : ℝ)).add hpow)
+      (by norm_num)
+    rw [show ((1 : ℝ) - 0) / (1 + 0) = 1 by norm_num] at h
+    exact h
+  have hlog := ((Real.continuousAt_log (by norm_num : (1 : ℝ) ≠ 0)).tendsto.comp hlim).const_mul (-2)
+  rw [Real.log_one, mul_zero] at hlog
+  refine hlog.congr (fun j => ?_)
+  unfold doorStiff
+  rw [hv j]
+  simp only [Function.comp]
+  ring
 
 /-! ## Proved: one doubling, repeated, is the iteration -/
 

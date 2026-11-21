@@ -83,3 +83,7 @@ open YangMills.ProofPath
 #print axioms wilson_stiff_collapse
 -- keep applying the flow, then the core
 #print axioms flow_then_core
+-- the start at d = 1 and the dot
+#print axioms kerr_hole_start
+#print axioms dot_stiff
+#print axioms kerr_hole_to_dot

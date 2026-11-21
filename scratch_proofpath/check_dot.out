@@ -1,0 +1,29 @@
+YMGap/ProofPath.lean:489:8: error(lean.unknownIdentifier): Unknown identifier `LadderBridge.ladder`
+YMGap/ProofPath.lean:489:47: error(lean.unknownIdentifier): Unknown identifier `LadderBridge.ladder`
+YMGap/ProofPath.lean:492:13: error(lean.unknownIdentifier): Unknown identifier `LadderBridge.ladder`
+YMGap/ProofPath.lean:492:71: error: linarith failed to find a contradiction
+case h1
+x y : ℝ
+hx : 0 < x
+hy : 0 < y
+hxy : y < x
+h4 : KerrOrbits.ladder x y - 4 = (x - y) ^ 2 / (x * y)
+a✝ : sorry < 4 + (x - y) ^ 2 / (x * y)
+⊢ False
+failed
+YMGap/ProofPath.lean:494:12: error(lean.unknownIdentifier): Unknown identifier `LadderBridge.ladder`
+YMGap/ProofPath.lean:494:39: error(lean.unknownIdentifier): Unknown identifier `LadderBridge.ladder`
+YMGap/ProofPath.lean:518:7: error(lean.unknownIdentifier): Unknown constant `Nat.tendsto_pow_atTop_atTop_of_one_lt`
+YMGap/ProofPath.lean:531:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Tendsto ℕ ℝ ((fun x_1 => 1 - (y / x) ^ 2 ^ x_1) / fun x_1 => 1 + (y / x) ^ 2 ^ x_1) atTop (nhds 1)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun j => (1 - (y / x) ^ 2 ^ j) / (1 + (y / x) ^ 2 ^ j)) atTop (nhds 1)
+YMGap/ProofPath.lean:587:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:594:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:601:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:629:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:831:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1167:8: warning: declaration uses `sorry`
+scripts/lean_check.sh YMGap/ProofPath.lean  11.21s user 4.83s system 246% cpu 6.496 total

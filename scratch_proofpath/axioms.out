@@ -91,3 +91,6 @@
 'YangMills.ProofPath.wilson_stiff_double' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ProofPath.wilson_stiff_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ProofPath.flow_then_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.kerr_hole_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.dot_stiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.kerr_hole_to_dot' depends on axioms: [propext, Classical.choice, Quot.sound]

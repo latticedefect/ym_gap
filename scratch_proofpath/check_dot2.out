@@ -1,0 +1,13 @@
+YMGap/ProofPath.lean:531:4: error: Type mismatch
+  h
+has type
+  Tendsto ((fun x_1 => 1 - (y / x) ^ 2 ^ x_1) / fun x_1 => 1 + (y / x) ^ 2 ^ x_1) atTop (nhds ((1 - 0) / (1 + 0)))
+but is expected to have type
+  Tendsto (fun j => (1 - (y / x) ^ 2 ^ j) / (1 + (y / x) ^ 2 ^ j)) atTop (nhds 1)
+YMGap/ProofPath.lean:587:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:594:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:601:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:629:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:831:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1167:8: warning: declaration uses `sorry`
+scripts/lean_check.sh YMGap/ProofPath.lean  11.56s user 4.66s system 248% cpu 6.515 total

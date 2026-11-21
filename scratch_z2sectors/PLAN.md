@@ -54,7 +54,7 @@ bulk; (E) ~ 150. Several sessions.
 
 ## Order
 
-(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) (done, `SignedGas`, `SignedGasReady`) → (D) (done: (D1) `SmallExact`, (D2) `SignedTail`, (D3) `TimeCover`) → (E) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
+(A) 4D half (done, `SectorTorus`) → (B) (done, `SectorCycles`, cycle form) → (C) (done, `SignedGas`, `SignedGasReady`) → (D) (done: (D1) `SmallExact`, (D2) `SignedTail`, (D3) `TimeCover`) → (E) (done: `CycleCount`, `CycleDefect`, `CycleDoor`) → into `SectorProduct.jointExistenceWithGapAt₂`'s second input.
 
 ## After (B): what (C)–(E) ask in the cycle form
 
@@ -102,7 +102,22 @@ bulk; (E) ~ 150. Several sessions.
   `nearEquiv`, `anear_proj`), the fibre is two (`fibK_slab`), `sum_anear_eq`; a cluster reaching time distance `d`
   holds at least `d + 1` faces (`reach_faces`, from the connected conflict graph, no cover number), and pays
   `(y/t)^{r+2}` from its own activity (`term_le_ratio`, `abs_sum_bfar_le`, the device of `SignedTail`).
-  **(D) is done.** Open: (E).
+  **(D) is done.**
+* **(E) done**, `CycleCount`, `CycleDefect`, `CycleDoor` (2026-11-20; Tom: "Yes, Opus on (E)"; an Opus agent's modules,
+  recompiled here in order from their source: exit 0, no error, `CycleCount` with unused-simp-argument warnings only;
+  axioms standard on the 15 main theorems: `scratch_cycle_e/verify_status.out`, `verify_axioms.out`).
+  **The count** (`CycleCount`): `card_kerM`: `|ker d1| = 2^{V+3}` on every torus with four periods (upper bound by the
+  tree-gauge argument of `Z2Count` ported, lower bound by gradients plus windings); `card_kerT`: `2^{3V+3}` 2-cycles;
+  `xtorus_dot_sheet`: the coordinate torus of the plane `(i, t)` meets the sheet of `j` once if `i = j` and not
+  otherwise, so `card_sectorCycles`: every sector has `2^{3V}` cycles, `card_sector_double`: the count at `2M` is the
+  square of the count at `M`. **`fib`**: `fib_slab`: `fib = M/n` (`fib_self` = 1, `fib_double` = 2).
+  **The defect** (`CycleDefect`): `log_sum_defect_le` (abstract), `cycleSum_defect_le`: both cycle sums positive and
+  `2 log S_e(n) − log S_e(2n) ≤ (y/t)^{(n−5)/2+2}(2 budget(K_n) + budget(K_{2n})) + 2 epsTail(K_n) + epsTail(K_{2n})`.
+  **The door** (`CycleDoor`): `cycle_input_at` (for `n ≥ 5`, `β ≥ 875`, `P ≤ n`: the defect at `4β/7` is `≤ e^{−P}`,
+  with `t = e^{−4β/7}`), `beta_ge` (`875 ≤ C.beta` on every lattice, from their band and `final_bar_gt`),
+  `period_le_side`, **`cycleInput₂`** (the second input of `jointExistenceWithGapAt₂_cycles`, with `Δ = 1`), and
+  **`jointExistenceWithGapAt₂_of_SO`**: the terminal at `SO(3) × ℤ/2` from the time defect of `SO(3) ⊕ 1₄` alone.
+  **This plan is complete.** What remains for the terminal at `SO(3) × ℤ/2` is the first input only.
 * (E) The count: `|{τ ∈ cyc : ι(τ) = e}| = |cyc|/8` (`ι` is onto: the coordinate torus of type `(i, t)` meets
   `sheet_i` once and the other sheets not at all); `|cyc| = 2^{|F| − |E|} |ker d1|` (`Z2Poisson.card_ker_mul`), and
   with `|ker d1| = 2^{V+3}` on general periods `2 log(|cyc(M)|/8) − log(|cyc(2M)|/8) = 0`. So

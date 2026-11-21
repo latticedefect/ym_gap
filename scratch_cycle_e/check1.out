@@ -1,0 +1,35 @@
+YMGap/CycleCount.lean:71:17: warning: This simp argument is unused:
+  Pi.single_eq_of_ne h
+
+Hint: Omit it from the simp argument list.
+  simp [xstep, P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵e̵q̵_̵o̵f̵_̵n̵e̵ ̵h̵,̵ ̵h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CycleCount.lean:78:19: warning: This simp argument is unused:
+  ZMod.natCast_zmod_val
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵Z̵M̵o̵d̵.̵n̵a̵t̵C̵a̵s̵t̵_̵z̵m̵o̵d̵_̵v̵a̵l̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CycleCount.lean:79:13: warning: This simp argument is unused:
+  update_of_ne h
+
+Hint: Omit it from the simp argument list.
+  simp [h,̵ ̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CycleCount.lean:169:58: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [hz, Pi.add_apply, nsmul_xstep_apply, i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵,̵ ̵hz0, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CycleCount.lean:224:26: warning: This simp argument is unused:
+  update_of_ne h
+
+Hint: Omit it from the simp argument list.
+  simp [hzJ, h,̵ ̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

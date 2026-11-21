@@ -307,6 +307,9 @@ import YMGap.SignedTail
 import YMGap.TimeCoverPoly
 import YMGap.TimeCoverClusters
 import YMGap.TimeCover
+import YMGap.CycleCount
+import YMGap.CycleDefect
+import YMGap.CycleDoor
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

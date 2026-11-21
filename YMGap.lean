@@ -226,6 +226,7 @@ import YMGap.H4Fold
 import YMGap.PetrieRings
 import YMGap.SheetBit
 import YMGap.BraidLadder
+import YMGap.BraidTime
 import YMGap.GolayCode
 import YMGap.GolayQR
 import YMGap.GolayOctads

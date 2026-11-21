@@ -1,0 +1,28 @@
+YMGap/BraidTime.lean:150:4: error: ring failed, ring expressions not equal
+n : ℕ
+h1 : ϕ ^ (2 * (3 * n)) + φ ^ (2 * (3 * n)) = ↑(braid (3 * n))
+h2 : ϕ ^ (2 * n) + φ ^ (2 * n) = ↑(braid n)
+hp : ϕ ^ (2 * n) * φ ^ (2 * n) = 1
+⊢ ϕ ^ (n * 2) * 6 - ϕ ^ (n * 2) * (1 / 2 + √5 * (1 / 2)) ^ (n * 4) * 6 -
+        ϕ ^ (n * 4) * (1 / 2 + √5 * (1 / 2)) ^ (n * 2) * 6 +
+      (1 / 2 + √5 * (1 / 2)) ^ (n * 2) * 6 =
+    0
+YMGap/BraidTime.lean:185:6: error: `simp` made no progress
+YMGap/BraidTime.lean:512:2: error(lean.unknownIdentifier): Unknown identifier `CycleDoor.jointExistenceWithGapAt₂_of_SO`
+YMGap/BraidTime.lean:546:2: error: No goals to be solved
+YMGap/BraidTime.lean:656:75: error: No goals to be solved
+YMGap/BraidTime.lean:656:28: error: unsolved goals
+j : ℤ
+N : ℕ
+hN : 2 ≤ N
+h : Real.log ↑N = ↑j * Real.log φ
+this : 2 ≤ ↑N
+⊢ 0 < ↑N
+YMGap/BraidTime.lean:699:4: error: No goals to be solved
+YMGap/BraidTime.lean:769:11: error(lean.unknownIdentifier): Unknown identifier `YM.Spec.Reader`
+YMGap/BraidTime.lean:764:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+scripts/lean_check.sh YMGap/BraidTime.lean  16.31s user 5.95s system 77% cpu 28.599 total

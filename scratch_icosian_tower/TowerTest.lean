@@ -167,4 +167,134 @@ theorem dk_comp (lam q : ℝ) (m k : ℕ) : dk (dk lam q m) (q ^ m) k = dk lam q
     ← pw_eq_dk]
   simp only [pw, ← pow_mul]
 
+/-! ## Every prime: the Frobenius class and the residue degree -/
+
+/-- `±1` in the units mod `5^{n+1}`. -/
+abbrev pmOne (n : ℕ) : Subgroup (ZMod (5 ^ (n + 1)))ˣ := Subgroup.zpowers (-1)
+
+/-- **The Galois group of `layer n`**, `(ℤ/5^{n+1})ˣ/{±1}`. -/
+abbrev galLayer (n : ℕ) := (ZMod (5 ^ (n + 1)))ˣ ⧸ pmOne n
+
+theorem coprime_pow {ℓ : ℕ} (hℓ : ℓ.Coprime 5) (n : ℕ) : ℓ.Coprime (5 ^ (n + 1)) := hℓ.pow_right _
+
+/-- **The Frobenius class of `ℓ` in the layer** (cyclotomic reciprocity: `σ_ℓ(ζ) = ζ^ℓ`, classical). -/
+noncomputable def frob (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (n : ℕ) : galLayer n :=
+  QuotientGroup.mk (ZMod.unitOfCoprime ℓ (coprime_pow hℓ n))
+
+/-- **The residue degree of `ℓ` in `layer n`**: the order of its Frobenius class. -/
+noncomputable def resDeg (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (n : ℕ) : ℕ := orderOf (frob ℓ hℓ n)
+
+theorem neg_one_unit_ne_one (n : ℕ) : (-1 : (ZMod (5 ^ (n + 1)))ˣ) ≠ 1 := by
+  intro h
+  exact neg_one_ne_one_layer n (by simpa using congrArg Units.val h)
+
+theorem card_pmOne (n : ℕ) : Nat.card (pmOne n) = 2 := by
+  rw [Nat.card_zpowers]
+  exact orderOf_eq_prime (by simp) (neg_one_unit_ne_one n)
+
+theorem card_units_layer (n : ℕ) : Nat.card (ZMod (5 ^ (n + 1)))ˣ = 4 * 5 ^ n := by
+  rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient, Nat.totient_prime_pow (by norm_num) (by omega)]
+  simp [pow_succ]; ring
+
+/-- **The Galois group of the layer has order `2·5ⁿ`**, the degree of the layer. -/
+theorem card_galLayer (n : ℕ) : Nat.card (galLayer n) = 2 * 5 ^ n := by
+  have h := Subgroup.card_eq_card_quotient_mul_card_subgroup (pmOne n)
+  rw [card_units_layer, card_pmOne] at h
+  unfold galLayer
+  omega
+
+/-- **The residue degree divides the degree of the layer.** -/
+theorem resDeg_dvd (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (n : ℕ) : resDeg ℓ hℓ n ∣ 2 * 5 ^ n := by
+  rw [← card_galLayer]; exact orderOf_dvd_natCard _
+
+theorem resDeg_pos (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (n : ℕ) : 0 < resDeg ℓ hℓ n :=
+  Nat.pos_of_dvd_of_pos (resDeg_dvd ℓ hℓ n) (by positivity)
+
+/-- **The number of primes of `layer n` above `ℓ`**: `2·5ⁿ / f`. -/
+noncomputable def numPrimes (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (n : ℕ) : ℕ := 2 * 5 ^ n / resDeg ℓ hℓ n
+
+theorem resDeg_mul_numPrimes (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (n : ℕ) :
+    resDeg ℓ hℓ n * numPrimes ℓ hℓ n = 2 * 5 ^ n := Nat.mul_div_cancel' (resDeg_dvd ℓ hℓ n)
+
+theorem mem_pmOne {n : ℕ} (u : (ZMod (5 ^ (n + 1)))ˣ) : u ∈ pmOne n ↔ u = 1 ∨ u = -1 := by
+  constructor
+  · rintro ⟨k, rfl⟩
+    rcases Int.even_or_odd k with ⟨m, rfl⟩ | ⟨m, rfl⟩
+    · left; exact Even.neg_one_zpow ⟨m, rfl⟩
+    · right; exact Odd.neg_one_zpow ⟨m, rfl⟩
+  · rintro (rfl | rfl)
+    · exact Subgroup.one_mem _
+    · exact Subgroup.mem_zpowers _
+
+/-- **At `ℓ = 2` the residue degree is the whole degree** (`two_inert`): 2 is inert in every layer. -/
+theorem resDeg_two (n : ℕ) : resDeg 2 (by norm_num) n = 2 * 5 ^ n := by
+  unfold resDeg frob
+  rw [orderOf_eq_iff (by positivity)]
+  constructor
+  · rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff, mem_pmOne]
+    right; ext; simp [two_pow_half]
+  · intro k hk hk0 h
+    rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff, mem_pmOne] at h
+    have hi := two_inert n k hk0 hk
+    rcases h with h | h
+    · exact hi.1 (by simpa using congrArg Units.val h)
+    · exact hi.2 (by simpa using congrArg Units.val h)
+
+/-- Reduction from layer `n + 1` to layer `n` on the units. -/
+noncomputable def red (n : ℕ) : (ZMod (5 ^ (n + 1 + 1)))ˣ →* (ZMod (5 ^ (n + 1)))ˣ :=
+  Units.map (ZMod.castHom (pow_dvd_pow 5 (Nat.le_succ (n + 1))) (ZMod (5 ^ (n + 1)))).toMonoidHom
+
+theorem red_neg_one (n : ℕ) : red n (-1) = -1 := by
+  ext; simp [red]
+
+theorem pmOne_le_comap (n : ℕ) : pmOne (n + 1) ≤ (pmOne n).comap (red n) := by
+  rw [Subgroup.zpowers_le, Subgroup.mem_comap, red_neg_one]
+  exact Subgroup.mem_zpowers _
+
+/-- **The restriction from layer `n + 1` to layer `n`** on the Galois groups. -/
+noncomputable def restrict (n : ℕ) : galLayer (n + 1) →* galLayer n :=
+  QuotientGroup.map (pmOne (n + 1)) (pmOne n) (red n) (pmOne_le_comap n)
+
+theorem restrict_frob (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (n : ℕ) : restrict n (frob ℓ hℓ (n + 1)) = frob ℓ hℓ n := by
+  unfold restrict frob
+  rw [QuotientGroup.map_mk]
+  congr 1
+  ext
+  simp [red, ZMod.coe_unitOfCoprime, ZMod.cast_natCast (pow_dvd_pow 5 (Nat.le_succ (n + 1)))]
+
+/-- **Up the tower the residue degree grows by a divisor**: `f(n) ∣ f(n + 1)`. -/
+theorem resDeg_dvd_succ (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (n : ℕ) : resDeg ℓ hℓ n ∣ resDeg ℓ hℓ (n + 1) := by
+  unfold resDeg
+  rw [← restrict_frob ℓ hℓ n]
+  exact orderOf_map_dvd _ _
+
+/-! ## The eigenvalue at every prime of every layer -/
+
+/-- **The base change to `layer n` of a Hecke eigenvalue `λ` at `ℓ`**: its eigenvalue at each prime above `ℓ`, of norm
+`ℓ^f`, `f` the residue degree. -/
+noncomputable def towerRungAt (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (lam : ℝ) (n : ℕ) : ℝ := dk lam ℓ (resDeg ℓ hℓ n)
+
+/-- **One layer up, at every prime**: `towerRungAt ℓ λ (n + 1) = dk (towerRungAt ℓ λ n) (ℓ^{f(n)}) (f(n+1)/f(n))`. -/
+theorem towerRungAt_succ (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (lam : ℝ) (n : ℕ) :
+    towerRungAt ℓ hℓ lam (n + 1) =
+      dk (towerRungAt ℓ hℓ lam n) ((ℓ : ℝ) ^ resDeg ℓ hℓ n) (resDeg ℓ hℓ (n + 1) / resDeg ℓ hℓ n) := by
+  unfold towerRungAt
+  rw [dk_comp, Nat.mul_div_cancel' (resDeg_dvd_succ ℓ hℓ n)]
+
+/-- **Ramanujan at every prime of every layer**: if `λ² ≤ 4ℓ` then `(towerRungAt ℓ λ n)² ≤ 4·ℓ^f = 4 N(𝔭)`. -/
+theorem towerRungAt_sq_le (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (hℓ0 : 0 < ℓ) (lam : ℝ) (h : lam ^ 2 ≤ 4 * ℓ) (n : ℕ) :
+    towerRungAt ℓ hℓ lam n ^ 2 ≤ 4 * (ℓ : ℝ) ^ resDeg ℓ hℓ n :=
+  dk_sq_le lam ℓ (by exact_mod_cast hℓ0) h _
+
+/-- At `ℓ = 2` it is `towerRung`. -/
+theorem towerRungAt_two (lam : ℝ) (n : ℕ) :
+    towerRungAt 2 (by norm_num) lam n = dk lam 2 (2 * 5 ^ n) := by
+  unfold towerRungAt; rw [resDeg_two]; norm_num
+
+/-- **A prime that splits completely keeps its eigenvalue**: if `ℓ ≡ ±1 (mod 5^{n+1})` then `f = 1` and the
+eigenvalue above it is `λ`. -/
+theorem towerRungAt_split (ℓ : ℕ) (hℓ : ℓ.Coprime 5) (lam : ℝ) (n : ℕ) (h : frob ℓ hℓ n = 1) :
+    towerRungAt ℓ hℓ lam n = lam := by
+  unfold towerRungAt resDeg; rw [h, orderOf_one]; rfl
+
 end TowerTest

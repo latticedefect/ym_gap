@@ -14,4 +14,14 @@
  sorryAx,
  Classical.choice,
  Quot.sound]
+'YangMills.IcosianTower.card_galLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.resDeg_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.resDeg_mul_numPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.resDeg_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.restrict_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.resDeg_dvd_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.towerRungAt_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.towerRungAt_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.towerRungAt_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.tower_of_family_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

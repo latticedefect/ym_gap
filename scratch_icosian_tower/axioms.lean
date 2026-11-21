@@ -18,3 +18,13 @@ open YangMills.IcosianTower YangMills.IcosianEveryLevel
 #print axioms iwasawa_invariants_zero
 #print axioms tower_every_level
 #print axioms iwasawa_invariants_every_layer
+#print axioms card_galLayer
+#print axioms resDeg_dvd
+#print axioms resDeg_mul_numPrimes
+#print axioms resDeg_two
+#print axioms restrict_frob
+#print axioms resDeg_dvd_succ
+#print axioms towerRungAt_succ
+#print axioms towerRungAt_sq_le
+#print axioms towerRungAt_split
+#print axioms tower_of_family_at

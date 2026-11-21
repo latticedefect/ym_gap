@@ -1,0 +1,17 @@
+YMGap/IcosianTower.lean:355:8: warning: This simp argument is unused:
+  pow_succ
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵p̵o̵w̵_̵s̵u̵c̵c̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/IcosianTower.lean:421:37: warning: This simp argument is unused:
+  ZMod.cast_natCast (pow_dvd_pow 5 (Nat.le_succ (n + 1)))
+
+Hint: Omit it from the simp argument list.
+  simp [red, ZMod.coe_unitOfCoprime,̵ ̵Z̵M̵o̵d̵.̵c̵a̵s̵t̵_̵n̵a̵t̵C̵a̵s̵t̵ ̵(̵p̵o̵w̵_̵d̵v̵d̵_̵p̵o̵w̵ ̵5̵ ̵(̵N̵a̵t̵.̵l̵e̵_̵s̵u̵c̵c̵ ̵(̵n̵ ̵+̵ ̵1̵)̵)̵)̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+       18.65 real         6.82 user         4.60 sys
+          8333393920  maximum resident set size
+           132437408  peak memory footprint

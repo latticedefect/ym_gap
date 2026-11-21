@@ -1,0 +1,20 @@
+YMGap/ProofPath.lean:305:9: error: unsolved goals
+case zero
+h : ℕ → ℝ
+h0 : ∀ (j : ℕ), 0 ≤ h j
+hstep : ∀ (j : ℕ), h (j + 1) ≤ h j ^ 2 / 4
+⊢ h 0 ≤ 4 * (h 0 / 4)
+YMGap/ProofPath.lean:319:2: error: Type mismatch
+  pair_collapse (fun j => LT.lt.le (doorStiff_pos (hpos j).left (hpos j).right.left (hpos j).right.right))
+    (fun j => ?m.300) j
+has type
+  doorStiff (x ^ 2 ^ j) (y ^ 2 ^ j) ≤ 4 * (doorStiff (x ^ 2 ^ 0) (y ^ 2 ^ 0) / 4) ^ 2 ^ j
+but is expected to have type
+  doorStiff (x ^ 2 ^ j) (y ^ 2 ^ j) ≤ 4 * (doorStiff x y / 4) ^ 2 ^ j
+YMGap/ProofPath.lean:374:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:381:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:388:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:416:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:516:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:852:8: warning: declaration uses `sorry`
+scripts/lean_check.sh YMGap/ProofPath.lean  6.46s user 5.16s system 62% cpu 18.593 total

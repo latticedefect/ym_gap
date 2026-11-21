@@ -1,0 +1,87 @@
+'YangMills.ProofPath.pair_one_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.iteratesFrom_of_oneDoubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.referenceIterationAt_connected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGapConnected_of_path' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGap_of_path' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.ProofPath.gravity_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.perfect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.weak_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cusp_add_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cusp_add_weak_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.weakAboveCusp_iff_readsE8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.a1gRung_of_squeeze' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cubeTransferGapAt_of_squeeze' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGapConnected_of_squeeze' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGap_of_squeeze' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.rootRate_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.gravityRoots_of_allRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.weakAboveCusp_of_rootRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cubeTransferGapAt_of_weak' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGapConnected_of_allRoots' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGapConnected_of_gravityRoots' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.log_phi_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.depth_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.flow_planckTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.planck_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.planckTime_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.planck_gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.linkTerm_of_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cos_sq_corner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cos_sq_hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.three_quarters_lt_cos_sq_heptagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.kappa_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.areaClassInput_of_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGap_of_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGap_of_cornerPath' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.cornerPasses_iff_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cornerPasses_iff_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.linkAngle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.corner_cells' depends on axioms: [propext, Quot.sound]
+'YangMills.ProofPath.odd_vanishes_at_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.colourSwap_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.colourSwap_sq' depends on axioms: [propext, Quot.sound]
+'YangMills.ProofPath.colourSwap_comm' depends on axioms: [Quot.sound]
+'YangMills.ProofPath.colourCycle_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.colourCycle_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.colourCycle_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.quarterTurn_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.quarterTurn_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.quarterTurn_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cube_eq_perm_mul_swaps' depends on axioms: [propext, Quot.sound]
+'YangMills.ProofPath.cube_factors_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.pair_drop_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.pair_double_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.pair_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.pair_iterate_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jitterA_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.face_equilateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cycle_jitterA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.flip_jitterA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.quarter_jitterA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jitter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.flow_doubling_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.oneDoubling_of_followsFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.flowStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.oneDoubling_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGapConnected_of_flow' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

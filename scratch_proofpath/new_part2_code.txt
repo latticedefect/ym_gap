@@ -1,0 +1,131 @@
+/-! ## Part II. The code compression as gravity's squeeze -/
+
+section squeeze
+
+open scoped goldenRatio
+open E8Block CubeSkeleton
+
+/-! ### Proved: the squeeze, the perfect lattice, the weak term -/
+
+/-- **Gravity's squeeze, one level**: the parallel norm is stretched by `φ²`, the perpendicular compressed by
+`ψ² = φ⁻²`, and the norm `N = par · perp`, the lattice, is kept. -/
+theorem gravity_squeeze (x : Ico) :
+    Ico.par (Ico.up x) = φ ^ 2 * Ico.par x ∧ Ico.perp (Ico.up x) = ψ ^ 2 * Ico.perp x ∧
+      Ico.N (Ico.up x) = Ico.N x :=
+  ⟨Ico.par_up x, Ico.perp_up x, Ico.N_up x⟩
+
+lemma norm_up_iterate (x : Ico) (k : ℕ) : Ico.N (Ico.up^[k] x) = Ico.N x := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [Function.iterate_succ_apply', Ico.N_up, ih]
+
+lemma up_iterate_ne_zero (x : Ico) (hx : x ≠ icoZero) (k : ℕ) : Ico.up^[k] x ≠ icoZero := by
+  intro h
+  have h1 := norm_up_iterate x k
+  rw [h] at h1
+  have h0 : Ico.N icoZero = 0 := by decide
+  exact N_ne_zero x hx (h1.symm.trans h0)
+
+/-- **The perfect lattice**: `B = 0` exactly when the two norms are equal, touch zero. -/
+theorem perfect_iff (x : Ico) : Ico.B x = 0 ↔ Ico.par x = Ico.perp x := by
+  have h := par_sub_perp_sq x
+  constructor
+  · intro hB
+    have h0 : (Ico.par x - Ico.perp x) ^ 2 = 0 := by rw [h, hB]; simp
+    have h1 := (pow_eq_zero_iff (two_ne_zero)).mp h0
+    linarith
+  · intro he
+    have h0 : (Ico.B x : ℝ) ^ 2 = 0 := by
+      have h2 : (5 : ℝ) * (Ico.B x : ℝ) ^ 2 = 0 := by rw [← h, he, sub_self]; ring
+      linarith
+    have h1 : (Ico.B x : ℝ) = 0 := (pow_eq_zero_iff (two_ne_zero)).mp h0
+    exact_mod_cast h1
+
+/-- **The weak floor at a defect** (`E8Touch.touch_gap`): off the perfect lattice the touch is at least the weak
+`5/N`. -/
+theorem weak_floor (x : Ico) (hx : x ≠ icoZero) (hB : Ico.B x ≠ 0) :
+    5 / (Ico.N x : ℝ) ≤ 4 * Real.sinh (touchE x) ^ 2 :=
+  touch_gap x hx hB
+
+/-- **The weak term above the cusp**: `4 cosh²(touch) = 4 + 5 B²/N`. -/
+theorem cusp_add_weak (x : Ico) (hx : x ≠ icoZero) :
+    4 * Real.cosh (touchE x) ^ 2 = 4 + 5 * (Ico.B x : ℝ) ^ 2 / (Ico.N x : ℝ) := by
+  rw [Real.cosh_sq, ← four_sinh_sq_touchE x (par_pos x hx) (perp_pos x hx)]
+  ring
+
+/-- The weak term of a point raised `k` levels, over the norm of the point. -/
+lemma cusp_add_weak_iterate (x : Ico) (hx : x ≠ icoZero) (k : ℕ) :
+    4 * Real.cosh (touchE (Ico.up^[k] x)) ^ 2
+      = 4 + 5 * (Ico.B (Ico.up^[k] x) : ℝ) ^ 2 / (Ico.N x : ℝ) := by
+  rw [cusp_add_weak _ (up_iterate_ne_zero x hx k), norm_up_iterate]
+
+/-! ### G: their kernel above the cusp by the weak term of the squeeze (open) -/
+
+/-- **G in its weak form.** A point `x₀ ≠ 0` of the icosians (with `perp ≤ par`) and a rate `c > 0` such that at all
+large lattices some period `N > 0` has the cube-fixed ratio `sA(N)` of their kernel at least `4 + 5 B_k²/N(x₀)`, the
+cusp plus the weak term of `x₀` raised `k` levels by the squeeze, with `2k ≥ c · a N + 2`. -/
+def WeakAboveCuspAt {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) : Prop :=
+  ∃ (c : ℝ) (x₀ : Ico), 0 < c ∧ x₀ ≠ icoZero ∧ Ico.perp x₀ ≤ Ico.par x₀ ∧
+    ∀ᶠ x in o.fuse, ∃ N : ℕ, 0 < N ∧ ∃ k : ℕ, c * C.S.a x.1 * N + 2 ≤ 2 * (k : ℝ) ∧
+      4 + 5 * (Ico.B (Ico.up^[k] x₀) : ℝ) ^ 2 / (Ico.N x₀ : ℝ)
+        ≤ sA (G := g.core) (n := C.side x.1 x.2) (C.beta x.1 x.2) N
+
+/-- **The weak form is the `E₈` reading** (`E8Touch.A1gReadsE8At`), word for word through `cusp_add_weak`. -/
+theorem weakAboveCusp_iff_readsE8 {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) :
+    WeakAboveCuspAt C o ↔ A1gReadsE8At C o := by
+  constructor
+  · rintro ⟨c, x₀, hc, hx₀, hle, hev⟩
+    refine ⟨c, x₀, hc, hx₀, hle, ?_⟩
+    filter_upwards [hev] with x hx
+    obtain ⟨N, hN, k, hk, hs⟩ := hx
+    exact ⟨N, hN, k, hk, by rw [cusp_add_weak_iterate x₀ hx₀ k]; exact hs⟩
+  · rintro ⟨c, x₀, hc, hx₀, hle, hev⟩
+    refine ⟨c, x₀, hc, hx₀, hle, ?_⟩
+    filter_upwards [hev] with x hx
+    obtain ⟨N, hN, k, hk, hs⟩ := hx
+    exact ⟨N, hN, k, hk, by rw [← cusp_add_weak_iterate x₀ hx₀ k]; exact hs⟩
+
+/-- **G (open): their kernel stands above the cusp by the weak term of gravity's squeeze**, at every simple connected
+group and every family their construction returns (penalty one), with the levels linear in the physical period. -/
+theorem weakAboveCusp_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g)
+    (C : YM.Family g.core) (hm : C.Makes) (hpen : C.path.levels.clock.kernel.penalty = 1)
+    (o : YM.Extraction.Order) (S : YM.Table C.book) (F : YM.Spec.Final C o S) : WeakAboveCuspAt C o := by
+  sorry
+
+/-- G gives the cube route's open step S6 (`E8Touch.a1gRungAt_of_readsE8`). -/
+theorem a1gRung_of_squeeze (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g)
+    (C : YM.Family g.core) (hm : C.Makes) (hpen : C.path.levels.clock.kernel.penalty = 1)
+    (o : YM.Extraction.Order) (S : YM.Table C.book) (F : YM.Spec.Final C o S) : A1gRungAt C o :=
+  a1gRungAt_of_readsE8 C hm o ((weakAboveCusp_iff_readsE8 C o).mp (weakAboveCusp_connected g hg hc C hm hpen o S F))
+
+/-! ### The assembly (no further `sorry` here; S5 is the cube route's) -/
+
+/-- **The cube route's assembly with G in the place of S6**: S3 and S4 (proved), S5 (`periodDefect_connected`,
+open in `CubeSkeleton`), G. -/
+theorem cubeTransferGapAt_of_squeeze (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g) :
+    CubeTransfer.CubeTransferGapAt g := by
+  intro C hm hpen o S F
+  obtain ⟨n, hn, h6⟩ := a1gRatio_of_rung C o (a1gRung_of_squeeze g hg hc C hm hpen o S F)
+  refine ⟨periodDefect_connected g hg hc C hm o S F, n * Real.log φ,
+    mul_pos hn (Real.log_pos Real.one_lt_goldenRatio), fun m W c => ?_⟩
+  filter_upwards [cubeChess_exists g C hm o W c, h6 m W c] with x hx h6x
+  obtain ⟨Q, hQ⟩ := hx
+  refine ⟨Q, ?_⟩
+  filter_upwards [h6x Q hQ] with j hj
+  rw [exp_eq_rung]
+  exact labelRatio_of_fixedRatio Q hQ j hj
+
+/-- **The terminal at every simple connected group**, from G and S5. -/
+theorem jointExistenceWithGapConnected_of_squeeze : JointExistenceWithGapConnected :=
+  fun g hg hc =>
+    CubeTransfer.jointExistenceWithGapAt_of_cubeTransferAt g hg (cubeTransferGapAt_of_squeeze g hg hc)
+
+/-- **The terminal**, from G, S5 and P4. -/
+theorem jointExistenceWithGap_of_squeeze : JointExistenceWithGap :=
+  jointExistenceWithGap_iff.mpr fun g hg => by
+    by_cases hc : ConnectedGroup g
+    · exact jointExistenceWithGapConnected_of_squeeze g hg hc
+    · exact components g hg hc
+
+end squeeze
+

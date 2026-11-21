@@ -1,0 +1,7 @@
+YMGap/ProofPath.lean:378:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:385:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:392:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:420:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:520:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:856:8: warning: declaration uses `sorry`
+scripts/lean_check.sh YMGap/ProofPath.lean  5.97s user 3.75s system 152% cpu 6.360 total

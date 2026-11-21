@@ -1,0 +1,84 @@
+YMGap/ProofPath.lean:296:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:303:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:310:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:338:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:438:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:774:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:825:78: error: Tactic `rfl` failed: The left-hand side
+  decide (i = k.castSucc) ^^ false
+is not definitionally equal to the right-hand side
+  decide (i = l.castSucc) ^^ false
+
+case false.false
+k l : Fin 3
+i : YM.Axis
+⊢ (decide (i = k.castSucc) ^^ false) = (decide (i = l.castSucc) ^^ false)
+YMGap/ProofPath.lean:825:78: error: Tactic `rfl` failed: The left-hand side
+  decide (i = k.castSucc) ^^ true
+is not definitionally equal to the right-hand side
+  decide (i = l.castSucc) ^^ false
+
+case false.true
+k l : Fin 3
+i : YM.Axis
+⊢ (decide (i = k.castSucc) ^^ true) = (decide (i = l.castSucc) ^^ false)
+YMGap/ProofPath.lean:825:78: error: Tactic `rfl` failed: The left-hand side
+  decide (i = k.castSucc) ^^ false
+is not definitionally equal to the right-hand side
+  decide (i = l.castSucc) ^^ true
+
+case true.false
+k l : Fin 3
+i : YM.Axis
+⊢ (decide (i = k.castSucc) ^^ false) = (decide (i = l.castSucc) ^^ true)
+YMGap/ProofPath.lean:825:78: error: Tactic `rfl` failed: The left-hand side
+  decide (i = k.castSucc) ^^ true
+is not definitionally equal to the right-hand side
+  decide (i = l.castSucc) ^^ true
+
+case true.true
+k l : Fin 3
+i : YM.Axis
+⊢ (decide (i = k.castSucc) ^^ true) = (decide (i = l.castSucc) ^^ true)
+YMGap/ProofPath.lean:837:2: error: Tactic `decide` failed for proposition
+  colourCycle ^ 3 = 1 ∧ colourCycle ≠ 1
+because its `Decidable` instance
+  instDecidableAnd
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  ⋯ ▸
+    if h : (fun i => (npowRec 2 colourCycle).flip (colourCycle.perm i) ^^ colourCycle.flip i) = fun x => false then
+      h ▸ isTrue ⋯
+    else isFalse ⋯
+
+Hint: Reduction got stuck on `▸` (Eq.rec), which suggests that one of the `Decidable` instances is defined using tactics such as `rw` or `simp`. To avoid tactics, make use of functions such as `«inferInstanceAs»` or `decidable_of_decidable_of_iff` to alter a proposition.
+YMGap/ProofPath.lean:844:2: error: Tactic `decide` failed for proposition
+  quarterTurn * quarterTurn = colourSwap 0 * colourSwap 1
+because its `Decidable` instance
+  instDecidableEqSigned (quarterTurn * quarterTurn) (colourSwap 0 * colourSwap 1)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  ⋯ ▸
+    if h :
+        (fun i => quarterTurn.flip (quarterTurn.perm i) ^^ quarterTurn.flip i) = fun i =>
+          (colourSwap 0).flip ((colourSwap 1).perm i) ^^ (colourSwap 1).flip i then
+      h ▸ isTrue ⋯
+    else isFalse ⋯
+
+Hint: Reduction got stuck on `▸` (Eq.rec), which suggests that one of the `Decidable` instances is defined using tactics such as `rw` or `simp`. To avoid tactics, make use of functions such as `«inferInstanceAs»` or `decidable_of_decidable_of_iff` to alter a proposition.
+YMGap/ProofPath.lean:848:2: error: Tactic `decide` failed for proposition
+  quarterTurn ^ 4 = 1 ∧ quarterTurn ^ 2 ≠ 1
+because its `Decidable` instance
+  instDecidableAnd
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `instDecidableEqFin`, `instDecidableEqNat`, and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+  ⋯ ▸
+    if h : (fun i => (npowRec 3 quarterTurn).flip (quarterTurn.perm i) ^^ quarterTurn.flip i) = fun x => false then
+      h ▸ isTrue ⋯
+    else isFalse ⋯
+
+Hint: Reduction got stuck on `▸` (Eq.rec), which suggests that one of the `Decidable` instances is defined using tactics such as `rw` or `simp`. To avoid tactics, make use of functions such as `«inferInstanceAs»` or `decidable_of_decidable_of_iff` to alter a proposition.
+scripts/lean_check.sh YMGap/ProofPath.lean  5.68s user 4.94s system 57% cpu 18.601 total

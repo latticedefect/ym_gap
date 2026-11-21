@@ -1,0 +1,13 @@
+YMGap/ProofPath.lean:211:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:218:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:225:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:253:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:311:8: error: (kernel) deterministic timeout
+YMGap/ProofPath.lean:393:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?a * ?b) ^ ?n
+in the target expression
+  2 ^ 2 / 3 ^ 2 + (2 * √5 / (5 + 1)) ^ 2 = 1
+
+⊢ 2 ^ 2 / 3 ^ 2 + (2 * √5 / (5 + 1)) ^ 2 = 1
+YMGap/ProofPath.lean:449:8: warning: declaration uses `sorry`
+scripts/lean_check.sh YMGap/ProofPath.lean  118.90s user 9.20s system 93% cpu 2:17.35 total

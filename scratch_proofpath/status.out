@@ -1,0 +1,10 @@
+ProofPath.lean: scripts/lean_check.sh -o YMGap/ProofPath.lean (check1.out): exit 0, errors 0, warnings 4 (the four named sorries: referenceCells_connected, oneDoubling_connected, decorrelation_connected, components)
+axioms (scratch_proofpath/Axioms.lean):
+'YangMills.ProofPath.pair_one_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.iteratesFrom_of_oneDoubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.referenceIterationAt_connected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGapConnected_of_path' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGap_of_path' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

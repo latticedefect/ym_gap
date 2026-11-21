@@ -1,0 +1,77 @@
+import YMGap.ProofPath
+open YangMills.ProofPath
+#print axioms pair_one_doubling
+#print axioms iteratesFrom_of_oneDoubling
+#print axioms referenceIterationAt_connected
+#print axioms jointExistenceWithGapConnected_of_path
+#print axioms jointExistenceWithGap_of_path
+-- Part II: the squeeze
+#print axioms gravity_squeeze
+#print axioms perfect_iff
+#print axioms weak_floor
+#print axioms cusp_add_weak
+#print axioms cusp_add_weak_iterate
+#print axioms weakAboveCusp_iff_readsE8
+#print axioms a1gRung_of_squeeze
+#print axioms cubeTransferGapAt_of_squeeze
+#print axioms jointExistenceWithGapConnected_of_squeeze
+#print axioms jointExistenceWithGap_of_squeeze
+-- the two depth readings
+#print axioms rootRate_mono
+#print axioms gravityRoots_of_allRoots
+#print axioms weakAboveCusp_of_rootRate
+#print axioms cubeTransferGapAt_of_weak
+#print axioms jointExistenceWithGapConnected_of_allRoots
+#print axioms jointExistenceWithGapConnected_of_gravityRoots
+#print axioms log_phi_lt_half
+#print axioms depth_gt
+-- the Planck cell
+#print axioms flow_planckTime
+#print axioms planck_depth
+#print axioms planckTime_gt
+#print axioms planck_gap_eq
+-- Part III: the mapped corners
+#print axioms linkTerm_of_corner
+#print axioms cos_sq_corner_le
+#print axioms cos_sq_hexagon
+#print axioms three_quarters_lt_cos_sq_heptagon
+#print axioms kappa_of_three
+#print axioms areaClassInput_of_corner
+#print axioms jointExistenceWithGap_of_corner
+#print axioms jointExistenceWithGap_of_cornerPath
+-- the corners and the sheet swap
+#print axioms cornerPasses_iff_le_six
+#print axioms cornerPasses_iff_closes
+#print axioms linkAngle_zero
+#print axioms corner_cells
+#print axioms odd_vanishes_at_corners
+-- the Miller planes in their cube group
+#print axioms colourSwap_mem
+#print axioms colourSwap_sq
+#print axioms colourSwap_comm
+#print axioms colourCycle_mem
+#print axioms colourCycle_apply
+#print axioms colourCycle_order
+#print axioms quarterTurn_mem
+#print axioms quarterTurn_sq
+#print axioms quarterTurn_order
+#print axioms cube_eq_perm_mul_swaps
+#print axioms cube_factors_mem
+-- the pair outpacing a linear flow
+#print axioms pair_drop_le
+#print axioms pair_double_le_sq
+#print axioms pair_collapse
+#print axioms pair_iterate_collapse
+-- the jitterbugging cell
+#print axioms jitterA_sheet
+#print axioms face_equilateral
+#print axioms cycle_jitterA
+#print axioms flip_jitterA
+#print axioms quarter_jitterA
+#print axioms jitter_one
+-- P2 as the Ricci flow's step
+#print axioms flow_doubling_step
+#print axioms oneDoubling_of_followsFlow
+#print axioms flowStep_pos
+#print axioms oneDoubling_of_flow
+#print axioms jointExistenceWithGapConnected_of_flow

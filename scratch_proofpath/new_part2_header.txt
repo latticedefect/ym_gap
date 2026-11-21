@@ -1,0 +1,46 @@
+
+## Part II: the code compression as gravity's squeeze
+
+Tom, later the same day: "3 strong 5 weak.. in the heck trace and should be in the code compression", "can you
+write the skelton with sorries please"; then, to the reading that the code compression is gravity's perpendicular
+squeeze with the weak `√5` between the shells: "Yes, that reading"; and "phi 214 releates to the roots".
+
+**What the thesis says** (read 2026-11-21). The fold `E₈ → H₄ ⊕ φH₄` carries electromagnetism on the parallel `H₄`,
+the transverse shear, and gravity on the perpendicular `φH₄`, the compression mode: each cascade step compresses the
+perpendicular directions, and `φ` is the scale between the two spaces (Ch 13 §13.1.11 and §13.7.3, Ch 4 §4.5,
+§4.5.2c). The weak force is the ramification of the golden field itself, `5 = disc ℚ(√5)`, where the golden pair
+collapses (Ch 9 §9.1.2c); gravity at `7`, inert in `ℚ(√5)`, shifts the pair without breaking it (§9.1.2d). The depth
+of gravity's compression is `φ^{−214}`, `214 = 2·107 = 240 − 26`: every root of `E₈` but the 26 of the `F₄` matter
+core (Ch 12, `insight:gravity-depth-is-all-roots-minus-f4-matter`; the integers are a theorem, the selection an
+identification: a 26-dimensional representation is not 26 chosen roots). The force assignments are identifications
+throughout.
+
+**In the Lean** (`E8Block`, `E8Touch`; an icosian `x` with parallel norm `par`, perpendicular norm `perp`,
+`N = par · perp`, and `(par − perp)² = 5 B²`):
+
+* **Gravity's squeeze, one level** (`gravity_squeeze`): `par ↦ φ² par`, `perp ↦ φ⁻² perp`, `N` kept. The propagator
+  `perp/par` falls by `φ⁻⁴` per level (`E8Touch.propagator_up`), the touch rises by `2 log φ` (`touchE_up`).
+* **The perfect lattice** (`perfect_iff`): `B = 0` exactly when `par = perp`, touch zero. **The weak floor at a
+  defect** (`weak_floor`, `E8Touch.touch_gap`): if `B ≠ 0`, `4 sinh²(touch) ≥ 5/N`.
+* **The weak term above the cusp** (`cusp_add_weak`): `4 cosh²(touch) = 4 + 5 B²/N`. For their cube-fixed pair
+  `sA = 4 cosh²(touch)` (`CubeA1gTouch`), and `sA = 4` is touch zero: two equal levels, no gap. An `E₈` level stands
+  above that cusp by the weak `5` times `B²/N`, and the squeeze raises it by `φ⁴` per level.
+
+**Open in Part II:**
+
+* **G `weakAboveCusp_connected`.** Along every family of a simple connected group, at all large lattices, some period
+  `N` has the cube-fixed ratio of their kernel at least `4 + 5 B_k²/N`, the weak term of an `E₈` point raised `k`
+  levels, with `k` linear in the physical period (`2k ≥ c · a N + 2`): their kernel stands above the cusp by at least
+  the weak term of `k` levels of gravity's squeeze. It is `E8Touch.A1gReadsE8At` in other words
+  (`weakAboveCusp_iff_readsE8`), and it gives the cube route's open step S6 (`a1gRung_of_squeeze`).
+* **S5**, the cube route's thermal input, is used as it stands (`CubeSkeleton.periodDefect_connected`).
+
+Proved: `cubeTransferGapAt_of_squeeze` (the cube route's assembly with G in the place of S6),
+**`jointExistenceWithGapConnected_of_squeeze`**, and with P4 **`jointExistenceWithGap_of_squeeze`**.
+
+**The depth.** The levels `k` are the depth of the squeeze and `c` its levels per unit of physical period; one level
+is the factor `φ⁴` between the two norms. Which roots a level compresses, and so whether the depth counts all 240
+roots or the 214 the thesis gives gravity, is not in the Lean.
+
+Set aside, not used: the first Part II of that day, on the Brandt tables of level 167 (Tom: "you're … doing finit
+again"); its text is kept in `scratch_proofpath/PartII_level167_set_aside.lean.txt`.

@@ -1,0 +1,11 @@
+YMGap/ProofPath.lean:214:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:221:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:228:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:256:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:356:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:427:34: warning: Variable name `hc'` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+scripts/lean_check.sh YMGap/ProofPath.lean  3.43s user 3.83s system 62% cpu 11.521 total

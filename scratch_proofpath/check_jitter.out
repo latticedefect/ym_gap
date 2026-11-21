@@ -1,0 +1,109 @@
+YMGap/ProofPath.lean:378:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:385:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:392:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:420:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:520:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:856:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1001:61: error: Expected type must not contain free variables
+  -1 = 1 → sgn a = sgn b * t
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+YMGap/ProofPath.lean:1001:61: error: Expected type must not contain free variables
+  (if -1 = 1 then 0 else if -1 = 2 then sgn a else sgn b * t) = sgn a
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+YMGap/ProofPath.lean:1001:61: error: Expected type must not contain free variables
+  ¬-1 = 2 → sgn b = 0 ∨ t = 0
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+YMGap/ProofPath.lean:1008:18: error: unsolved goals
+case «1».false
+t : ℝ
+b : Bool
+⊢ -1 = 1
+
+case «1».true
+t : ℝ
+b : Bool
+⊢ 1 = -1
+YMGap/ProofPath.lean:1008:18: error: unsolved goals
+case «0».false
+t : ℝ
+b : Bool
+⊢ (-if b = true then t else -t) = if b = true then t else -t
+
+case «0».true
+t : ℝ
+b : Bool
+⊢ (-if b = true then t else -t) = if b = true then t else -t
+
+case «2».false
+t : ℝ
+b : Bool
+⊢ -1 = 1
+
+case «2».true
+t : ℝ
+b : Bool
+⊢ 1 = -1
+YMGap/ProofPath.lean:1008:18: error: unsolved goals
+case «2».false
+t : ℝ
+b : Bool
+⊢ -1 = 1
+
+case «2».true
+t : ℝ
+b : Bool
+⊢ 1 = -1
+YMGap/ProofPath.lean:1008:18: error: unsolved goals
+case «0».false
+t : ℝ
+b : Bool
+⊢ -1 = 1
+
+case «0».true
+t : ℝ
+b : Bool
+⊢ 1 = -1
+
+case «1».false
+t : ℝ
+b : Bool
+⊢ (-if b = true then t else -t) = if b = true then t else -t
+
+case «1».true
+t : ℝ
+b : Bool
+⊢ (-if b = true then t else -t) = if b = true then t else -t
+YMGap/ProofPath.lean:1008:18: error: unsolved goals
+case «1».false
+t : ℝ
+b : Bool
+⊢ -1 = 1
+
+case «1».true
+t : ℝ
+b : Bool
+⊢ 1 = -1
+
+case «2».false
+t : ℝ
+b : Bool
+⊢ (-if b = true then t else -t) = if b = true then t else -t
+
+case «2».true
+t : ℝ
+b : Bool
+⊢ (-if b = true then t else -t) = if b = true then t else -t
+YMGap/ProofPath.lean:1008:18: error: unsolved goals
+case «0».false
+t : ℝ
+b : Bool
+⊢ -1 = 1
+
+case «0».true
+t : ℝ
+b : Bool
+⊢ 1 = -1
+scripts/lean_check.sh YMGap/ProofPath.lean  8.64s user 5.33s system 76% cpu 18.201 total

@@ -1,0 +1,6 @@
+SU(2) slope 0.3715 depth> 3.636e+06 bar(214) 38.26 bar(240) 42.91
+SU(3) slope 0.8359 depth> 1.616e+06 bar(214) 86.08 bar(240) 96.54
+SU(2) 214 beta_P 38.26 planckTime > 1.7495e+06
+SU(2) 240 beta_P 42.91 planckTime > 1.7495e+06
+SU(3) 214 beta_P 86.08 planckTime > 7.7750e+05
+SU(3) 240 beta_P 96.54 planckTime > 7.7749e+05

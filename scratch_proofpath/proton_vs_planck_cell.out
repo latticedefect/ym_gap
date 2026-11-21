@@ -1,0 +1,6 @@
+a = hbar c pi/m : proton 0.6607 fm ; Planck 5.078e-20 fm = 5.078e-35 m (pi * l_P, l_P=1.616e-35 m)
+m/pi: proton 298.66 MeV ; Planck 3.8862e+18 GeV
+Lambda_spec = (729/1024) m/pi: proton 212.62 MeV ; Planck 2.767e+18 GeV
+proton depth below Planck: log_phi(m_Pl/m_p) = 91.46 rungs
+u_Lambda with proton 5.2283e-10 J/m^3 (Planck 2018: 5.251e-10); with Planck mass 1.499e+67 J/m^3
+factor (m_Pl/m_p)^4 = 2.867e+76

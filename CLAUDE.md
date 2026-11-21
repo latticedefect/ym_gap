@@ -8,7 +8,14 @@ Facts only, in the manner of the repository's own `CLAUDE.md`. Written 2026-11-1
   `YMGap/Challenge.lean`, and since 2026-11-20 the two open steps of the cube route in `YMGap/CubeSkeleton.lean`
   (`periodDefect_connected`, line A's thermal input, and `a1gRung_connected`, the gap as one inequality on the
   cube-twisted partition functions `ZA` of `YMGap/CubeTwistTrace.lean`; every construction step of that route is
-  proved, and the ratio on the cube-fixed block is a theorem from the second, `YMGap/CubeA1g.lean`),
+  proved, and the ratio on the cube-fixed block is a theorem from the second, `YMGap/CubeA1g.lean`), and since
+  2026-11-21 the four named steps of the path through the stiffness door in `YMGap/ProofPath.lean`
+  (`referenceCells_connected`, `oneDoubling_connected`, `decorrelation_connected`, `components`; the assembly to the
+  terminal is proved) and, in its Part II, `weakAboveCusp_connected` (the code compression as gravity's squeeze:
+  their cube-fixed ratio above the cusp 4 by the weak term `5B²/N` of an `E₈` level raised `k` levels, `k` linear in
+  the physical period; it gives the cube route's S6, and ProofPath imports `CubeSkeleton` for its S5) and, in its
+  Part III, `cornerClassInput` (a class model of their descent on a norm-3 half-step family whose step's link angle
+  is a corner `π/n`, `2 ≤ n ≤ 6`; door `jointExistenceWithGap_of_corner` proved),
   and since 2026-11-21 the open inputs of the icosian base change at every prime level in
   `YMGap/IcosianEveryLevel.lean` (`weil_every_level`, `mass_every_level`, `trace_two_every_level`,
   `ico_trace_every_level`, `shadow_every_level`, and for the icosian Iwasawa tower `iwasawa_zero`).

@@ -1,0 +1,242 @@
+-- Set aside 2026-11-21 (Tom: "you're ... doing finit again"); not used. Imports it needed:
+-- import YMGap.Ramanujan167a, import YMGap.ClassClock, import YMGap.HeckeStep
+
+/-! (module-docstring section)
+
+## Part II: the strong and the weak frequency in the code compression
+
+Tom, later the same day: "3 strong 5 weak.. in the heck trace and should be in the code compression", "can you
+write the skelton with sorries please".
+
+My reading, not confirmed by Tom. 3 and 5 are the Hecke frequencies the thesis reads as the strong and the weak
+force (`q = 2, 3, 5, 7` for electromagnetism, strong, weak, gravity: rh-lean
+`intake/raw/thesis_rh/lean_rh_final/ClassicalRH/CascadeHecke.lean`, the Turok letter l. 645 and l. 2891, where the
+assignment is marked as an interpretation). The thesis takes its traces on the fifteen classes of level 167, so the
+tables here are those (the frequencies are the primes; the level only carries them). On one level of `E₈` the same
+two integers are the trace and the discriminant of the golden step `φ²` (`x² − 3x + 1`).
+
+Proved in Part II:
+
+* **The Hecke traces, on ym_gap's own tables** (`hecke_cross_traces`): `Tr B₃B₅ = Tr B₂B₇ = 22` (strong with weak as
+  electromagnetism with gravity), `Tr B₂B₅ = Tr B₃B₇ = 16`. In rh-lean these are axioms (`cascade_pairing_22`,
+  `cascade_pairing_16`); here the kernel checks them. `hecke_square_traces`: `Tr B₃² = 72`, `Tr B₅² = 136`.
+  `strong_weak_commute`: `B₃ B₅ = B₅ B₃`.
+* **The two compressions of a class profile.** `strong_kappa`: the strong half-step contracts by `3/4`;
+  `weak_kappa`: the weak by `5/9` (both with the Ramanujan bound already proved, `level167_three_ramanujan`,
+  `Ramanujan167.level167q5_ramanujan`). `strong_weak_contracts`: the weak step, then the strong one, contracts every
+  profile off the constants by `5/12`.
+* **One level of `E₈`, and the weak factor in it.** `level_trace` (`φ² + ψ² = 3`), `level_disc`
+  (`(φ² − ψ²)² = 5`), `level_trace_double` (`φ⁴ + ψ⁴ = 7`: the next rung of the braid ladder). **`velocity_level`**:
+  the velocity of the pair of one level, `(φ⁴ − 1)/(φ⁴ + 1)`, is the Hecke factor at the weak prime, `2√5/6 = √5/3`.
+  `heckeFactor_level`: the level's own Hecke factor (its spin) is `2/3`, two over the strong trace; `level_split`:
+  the two squares add to one. **`weak_kappa_eq_level`**: the weak half-step's contraction is the square of that
+  velocity. **`doorStiff_level`**: the stiffness of one level (the quantity of the stiffness door) is
+  `−log κ₅ = log (9/5)`: one weak half-step compresses a class profile by exactly the stiffness of one `E₈` level, in
+  nats. `drop_level`, `level_first_doubling`: in its first doubling the level loses `2 log (9/7)`, and its trace goes
+  from 3 to 7.
+
+Open in Part II:
+
+* **H `strongClassModel`**: their descent compresses words on the strong half-step, as a class model
+  (`ClassClock.ClassBlockModel`, a linear clock) whose blocking step is the half-step of norm 3. It is
+  `Level167.ClassBlockInput167` with the strong half-step in place of the photon's, and it is at least as strong as
+  `ClassBlockInput`. With it, **`jointExistenceWithGap_of_heckePath`** (assembly proved:
+  `classBlockInput_of_strong`, `jointExistenceWithGap_of_classBlock`).
+
+Not in Part II: a step for the weak half-step on their kernel. The weak frequency enters only through the proved
+identities above (its factor is the velocity of one `E₈` level and its compression the stiffness of one level).
+-/
+
+/-! ## Part II. The strong and the weak frequency in the code compression -/
+
+section hecke
+
+open scoped goldenRatio
+open Ramanujan167
+
+/-! ### The Hecke traces on the fifteen classes -/
+
+/-- The trace of the product of two class tables on the fifteen classes. -/
+def crossTr (A B : Fin 15 → Fin 15 → ℕ) : ℕ := ∑ i, ∑ k, A i k * B k i
+
+/-- **The cross traces of the thesis, checked by the kernel on ym_gap's tables**: strong with weak as
+electromagnetism with gravity (22), electromagnetism with weak as strong with gravity (16). rh-lean has them as the
+axioms `CascadeHecke.cascade_pairing_22` and `cascade_pairing_16`. -/
+theorem hecke_cross_traces :
+    crossTr brandt167_three brandt167q5 = 22 ∧ crossTr brandt167 brandt167q7 = 22 ∧
+      crossTr brandt167 brandt167q5 = 16 ∧ crossTr brandt167_three brandt167q7 = 16 := by
+  decide +kernel
+
+/-- **The squares of the strong and the weak half-step**: `Tr B₃² = 72`, `Tr B₅² = 136`. -/
+theorem hecke_square_traces :
+    crossTr brandt167_three brandt167_three = 72 ∧ crossTr brandt167q5 brandt167q5 = 136 := by
+  decide +kernel
+
+/-- **The strong and the weak half-step commute** on the fifteen classes. -/
+theorem strong_weak_commute :
+    ∀ i j, ∑ k, brandt167_three i k * brandt167q5 k j = ∑ k, brandt167q5 i k * brandt167_three k j := by
+  decide +kernel
+
+/-! ### The two compressions of a class profile -/
+
+/-- The strong half-step contracts a class profile by `4·3/4² = 3/4`. -/
+theorem strong_kappa : level167_three.kappa = 3 / 4 := by
+  unfold HalfStepFamily.kappa
+  simp [level167_three]
+  norm_num
+
+/-- The weak half-step contracts a class profile by `4·5/6² = 5/9`. -/
+theorem weak_kappa : level167q5.kappa = 5 / 9 := by
+  unfold HalfStepFamily.kappa
+  simp [level167q5]
+  norm_num
+
+/-- **The weak half-step, then the strong one, compress every class profile by `5/12`**, off the constants. Both walks
+carry the masses of the fifteen classes, so the weak step keeps the profile off the constants and the two
+contractions multiply. -/
+lemma pi_three : level167_three.walk.π = fun i => (mass167 i : ℝ) := rfl
+
+lemma pi_five : level167q5.walk.π = fun i => (mass167 i : ℝ) := rfl
+
+theorem strong_weak_contracts (u : Fin 15 → ℝ) (hu : level167q5.walk.wsum u = 0) :
+    level167q5.walk.ip (level167_three.walk.step (level167q5.walk.step u))
+        (level167_three.walk.step (level167q5.walk.step u))
+      ≤ 5 / 12 * level167q5.walk.ip u u := by
+  have h5 := level167q5.contracts level167q5_ramanujan u hu
+  have hw : level167_three.walk.wsum (level167q5.walk.step u) = 0 := by
+    have h := level167q5.walk.wsum_step u
+    rw [hu] at h
+    simpa only [Walk.wsum, pi_three, pi_five] using h
+  have h3 := level167_three.contracts level167_three_ramanujan _ hw
+  rw [strong_kappa] at h3
+  rw [weak_kappa] at h5
+  simp only [Walk.ip, pi_three, pi_five] at h3 h5 ⊢
+  linarith
+
+/-! ### One level of `E₈`: the strong trace and the weak factor -/
+
+lemma gold_conj_sq_mul : φ ^ 2 * ψ ^ 2 = 1 := by
+  rw [← mul_pow, Real.goldenRatio_mul_goldenConj]
+  norm_num
+
+/-- **The trace of one level is 3**: `φ² + ψ² = 3`, the golden step `φ²` and its conjugate. -/
+theorem level_trace : φ ^ 2 + ψ ^ 2 = 3 := by
+  have ha := Real.goldenRatio_add_goldenConj
+  have hm := Real.goldenRatio_mul_goldenConj
+  linear_combination (φ + ψ + 1) * ha - 2 * hm
+
+theorem level_sub : φ ^ 2 - ψ ^ 2 = Real.sqrt 5 := by
+  have ha := Real.goldenRatio_add_goldenConj
+  have hs := Real.goldenRatio_sub_goldenConj
+  linear_combination (φ + ψ) * hs + Real.sqrt 5 * ha
+
+/-- **Its discriminant is 5**: `(φ² − ψ²)² = 5`. -/
+theorem level_disc : (φ ^ 2 - ψ ^ 2) ^ 2 = 5 := by
+  rw [level_sub]
+  exact Real.sq_sqrt (by norm_num)
+
+/-- **The next rung**: `φ⁴ + ψ⁴ = 7`. -/
+theorem level_trace_double : φ ^ 4 + ψ ^ 4 = 7 := by
+  linear_combination (φ ^ 2 + ψ ^ 2 + 3) * level_trace - 2 * gold_conj_sq_mul
+
+lemma level_four_sub : φ ^ 4 - 1 = φ ^ 2 * Real.sqrt 5 := by
+  rw [← level_sub]
+  linear_combination gold_conj_sq_mul
+
+lemma level_four_add : φ ^ 4 + 1 = 3 * φ ^ 2 := by
+  linear_combination φ ^ 2 * level_trace - gold_conj_sq_mul
+
+lemma one_lt_level : 1 < φ ^ 4 := by
+  have h : 0 < φ ^ 2 * Real.sqrt 5 :=
+    mul_pos (pow_pos Real.goldenRatio_pos 2) (Real.sqrt_pos.mpr (by norm_num))
+  linarith [level_four_sub]
+
+/-- **The weak factor is the velocity of one `E₈` level**: `(φ⁴ − 1)/(φ⁴ + 1) = 2√5/(5 + 1)`. -/
+theorem velocity_level : SurfaceGravity.velocity (φ ^ 4) 1 = heckeFactor 5 := by
+  unfold SurfaceGravity.velocity heckeFactor
+  rw [level_four_sub, level_four_add]
+  have h : φ ^ 2 ≠ 0 := pow_ne_zero 2 Real.goldenRatio_ne_zero
+  field_simp
+  ring
+
+/-- **The level's own Hecke factor is `2/3`**, two over the strong trace: `2√(φ⁴)/(φ⁴ + 1)`. -/
+theorem heckeFactor_level : heckeFactor (φ ^ 4) = 2 / 3 := by
+  unfold heckeFactor
+  have hs : Real.sqrt (φ ^ 4) = φ ^ 2 := by
+    rw [show φ ^ 4 = (φ ^ 2) ^ 2 by ring]
+    exact Real.sqrt_sq (by positivity)
+  rw [hs, level_four_add]
+  have h : φ ^ 2 ≠ 0 := pow_ne_zero 2 Real.goldenRatio_ne_zero
+  field_simp
+
+lemma heckeFactor_five_sq : heckeFactor 5 ^ 2 = 5 / 9 := by
+  unfold heckeFactor
+  rw [div_pow, mul_pow, Real.sq_sqrt (by norm_num)]
+  norm_num
+
+/-- **The level splits into the strong and the weak part**: `(2/3)² + (√5/3)² = 1`. -/
+theorem level_split : heckeFactor (φ ^ 4) ^ 2 + heckeFactor 5 ^ 2 = 1 := by
+  rw [heckeFactor_level, heckeFactor_five_sq]
+  norm_num
+
+/-- **The weak half-step contracts a class profile by the square of the velocity of one `E₈` level.** -/
+theorem weak_kappa_eq_level : level167q5.kappa = SurfaceGravity.velocity (φ ^ 4) 1 ^ 2 := by
+  rw [velocity_level, weak_kappa, heckeFactor_five_sq]
+
+/-- **The stiffness of one `E₈` level is the weak half-step's compression, in nats**: `doorStiff (φ⁴, 1) = −log κ₅`. -/
+theorem doorStiff_level : doorStiff (φ ^ 4) 1 = -Real.log level167q5.kappa := by
+  unfold doorStiff
+  rw [weak_kappa_eq_level, Real.log_pow]
+  push_cast
+  ring
+
+theorem doorStiff_level_eq : doorStiff (φ ^ 4) 1 = Real.log (9 / 5) := by
+  rw [doorStiff_level, weak_kappa, ← Real.log_inv]
+  norm_num
+
+/-- **The first doubling of one level drops it by `2 log (9/7)`**: the drop of `pair_one_doubling` at the level's
+stiffness `log (9/5)`. -/
+theorem drop_level : drop (Real.log (9 / 5)) = 2 * Real.log (9 / 7) := by
+  unfold drop
+  rw [Real.exp_neg, Real.exp_log (by norm_num)]
+  norm_num
+
+/-- **One level under one doubling**: the pair `(φ⁸, 1)` (trace 7) has stiffness at most `log (9/5) − 2 log (9/7)`. -/
+theorem level_first_doubling :
+    doorStiff ((φ ^ 4) ^ 2) (1 ^ 2) ≤ Real.log (9 / 5) - 2 * Real.log (9 / 7) := by
+  have h := pair_one_doubling (pow_pos Real.goldenRatio_pos 4) one_pos one_lt_level
+    (le_of_eq (doorStiff_level_eq).symm)
+  rw [doorStiff_level_eq, drop_level] at h
+  exact h
+
+/-! ### H: the code compression on the strong half-step (open) -/
+
+/-- **The class model on the strong half-step.** Every family with their history has a class model of its descent
+(`ClassClock.ClassBlockModel`: the projected and the conditional terms at distance `r` bounded through the class
+walk iterated `J(r)` times, with a linear clock `J`) whose blocking step is the half-step of norm 3 on the fifteen
+classes. `Level167.ClassBlockInput167` asks the same with the photon's half-step of norm 2. -/
+def StrongClassModel : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    Nonempty (ClassClock.ClassBlockModel C level167_three)
+
+theorem strong_kappa_lt : level167_three.kappa < 1 := by
+  rw [strong_kappa]
+  norm_num
+
+/-- On the strong half-step the bound and `κ < 1` are proved, so the model there is reading B. -/
+theorem classBlockInput_of_strong (h : StrongClassModel) : ClassBlockInput :=
+  fun g hg C hm =>
+    ⟨Fin 15, inferInstance, level167_three, level167_three_ramanujan, strong_kappa_lt, h g hg C hm⟩
+
+/-- **H (open): their descent compresses words on the strong half-step.** At least as strong as `ClassBlockInput`. -/
+theorem strongClassModel : StrongClassModel := by
+  sorry
+
+theorem jointExistenceWithGap_of_strong (h : StrongClassModel) : JointExistenceWithGap :=
+  jointExistenceWithGap_of_classBlock (classBlockInput_of_strong h)
+
+/-- **The terminal through the strong half-step**, from H. -/
+theorem jointExistenceWithGap_of_heckePath : JointExistenceWithGap :=
+  jointExistenceWithGap_of_strong strongClassModel
+
+end hecke

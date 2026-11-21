@@ -1,0 +1,1122 @@
+import YMGap.StiffnessConnected
+import YMGap.CubeSkeleton
+import YMGap.E8Touch
+import YMGap.RicciFlow
+import YMGap.PlaquetteAngle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+
+/-!
+# The proof path as a skeleton: five named open steps, the rest proved (2026-11-21)
+
+**This file is imported by nothing** (as `YMGap/Challenge.lean` and `YMGap/CubeSkeleton.lean`): the default target has
+no `sorry`. Each `sorry` below is a named step; `#print axioms` of the final theorems shows `sorryAx` entering only
+through them.
+
+## Where this comes from
+
+Tom, 2026-11-21, on the routes page listing as live some inputs the tree has refuted: "the vacous statement might not
+be vacous if we get more infromation on it... can you think about what we have what has changed and talk to me and
+build a proof path skeleton even if it has sorries that can be filled".
+
+## What we have, and what changed
+
+* **The doors.** `ConnectedStart`: line A's start at one group gives the terminal at that group, with no other open
+  input (`jointExistenceWithGapAt_of_startAt`). `StiffnessConnected` (today): the stiffness line's three inputs, asked
+  of connected groups, give that start. Of the three, the one that asks no rate against the running is the iteration
+  started at the reference scale (`ReferenceStiffness`): reference cells of bounded stiffness, the iteration from them
+  down to a threshold, and the decorrelation at the threshold.
+* **What changed today.** The stiffness the door bounds is a pair stiffness, the ergoregion of the cell's pair
+  (`StiffnessPair.stiffness_eq_pairStiff`, `ErgoStiffness.pairStiff_eq_ergo`). For a pair, one doubling of the period
+  is the exact map `h ↦ 2 log cosh (h/2)` (`StiffnessPair.doorStiff_double`): a drop of `2 log (2/(1 + e^{−h}))`,
+  close to `2 log 2` while the pair is stiff, and a squaring once it is small. On `E₈` the stiffness sits on rungs
+  (`ErgoStiffness.stiffE_iterate`). And the one-link number for the directions that do not commute, the adjoint
+  letter, is exact (`LinkAdjoint`, `PlaquetteNeighbour`).
+* **The statements the tree refuted.** The all-group starts are false at `SO(3) × ℤ/2` (`TwoComponent`), a group with
+  two components whose degenerate vacua keep the defect above a constant. They are false as stated, not in what they
+  mean: with the number of vacua known the constant can be taken out (`TwistKept`), and for that group the terminal
+  is reached from its identity component and its proved `ℤ/2` sectors (`CycleDoor.jointExistenceWithGapAt₂_of_SO`).
+  The general form of that step is P4 below.
+
+## The path
+
+For a simple connected group:
+
+* **P1 `referenceCells_connected`** (open: a reading of their library). Along every family, cells of bounded physical
+  size have stiffness at most a number of the family: their running, read on our cells.
+* **P2 `oneDoubling_connected`** (open: the core). `OneDoublingAt g θ δ`: one doubling of the side of a cell lowers
+  its stiffness by `δ` while it is above `θ`. For a pair in the period this is a theorem with
+  `δ = 2 log (2/(1 + e^{−θ}))` (`pair_one_doubling`, proved here).
+* **P3 `decorrelation_connected`** (open: the O(3) paper's second half, for the Wilson law). Cells of stiffness `θ`
+  give a doubling defect that decays on their scale.
+
+Proved here: **`iteratesFrom_of_oneDoubling`** (one doubling, repeated, is `ReferenceStiffness.IteratesFrom` with the
+factor `2^⌈(h₀ − θ)/δ⌉`: no rate is asked of `δ`), `referenceIterationAt_connected`, `startAt_connected`,
+**`jointExistenceWithGapConnected_of_path`**.
+
+**The Ricci flow and how the pair's law outpaces it** (Tom, later: "do we use ricci flow here on the gap and how it
+outpaces it as well"). Their renormalisation group runs the coupling down to their reference level at the one-loop
+rate, which is the Ricci flow of the group's metric (`RicciFlow.hatBeta_coarse`, `transfer_ricci`), and P1 is that
+running read on our cells. Below the reference level, in P2, the flow is not used: `ReferenceStiffness` records
+that the quadratic count gives no gain in four dimensions and that the drop has to come from the fluctuations
+transverse to the commuting directions, which neither Lean has; those directions are what make the group Einstein,
+`Ric = casimir/4` (`RicciFlow`), the curvature that drives the flow. My reading, not proved: at weak coupling P2's
+drop per doubling is the flow's step. For a pair the law is exact, and it shows the two regimes:
+**`pair_drop_le`** (while stiff a doubling drops the stiffness by at most `2 log 2`: a bounded drop per doubling, a
+linear flow in the logarithm of the scale) and **`pair_double_le_sq`**, **`pair_collapse`**,
+**`pair_iterate_collapse`** (near disorder a doubling squares it, `h ↦ ≤ h²/4`, so after `j` doublings
+`h ≤ 4(h₀/4)^{2^j}`: doubly exponential, faster than any linear flow).
+
+**P2 joined to the Ricci flow's step** (Tom: "Yes, join them"). Proved: **`flow_doubling_step`** (wherever on the
+flow, one doubling of the scale lowers their running coupling by exactly `slope · log 2`, from
+`RicciFlow.flow_flowTime`); `flowStep_pos` (positive at a simple group, through their `GaugeGroup.coreSimple` and
+`RicciFlow.slope_pos`); **`oneDoubling_of_followsFlow`**, **`oneDoubling_of_flow`**, `referenceIterationAt_of_flow`,
+door **`jointExistenceWithGapConnected_of_flow`**. Open in that form: **`FollowsFlowConnected`**
+(`StiffFollowsFlowAt g c θ`: one doubling of a cell lowers its stiffness by `c` times the flow's step while it is
+above `θ`; at the classical level the stiffness is the coupling, `stiffAt_initial`, which is `c = 1`). It is P2 with
+the drop named, so at least as strong as P2; what it adds is that the drop is the step of their own running,
+continued below their reference level.
+
+For a simple group with several components:
+
+* **P4 `components`** (open). The terminal at that group.
+
+Then **`jointExistenceWithGap_of_path`**: the terminal.
+
+## What each step would take
+
+* P1: their library carries the running as bounds on effective densities (`History.Selected.represents`); the bound
+  on `cellStiff` has to be read off them. A construction on their Lean, no new mathematics expected.
+* P3: the argument exists for O(3) (`preliminary.tex`, "From small stiffness to local decorrelation"); for a gauge
+  field the twists are of links, and it has to be redone.
+* P2: the passage from weak to strong coupling, one doubling at a time. `ReferenceStiffness` records that in four
+  dimensions the quadratic count gives no gain (`ModeGain`) and that the gain has to come from the fluctuations
+  transverse to the commuting directions. Today's exact handle on those is the adjoint letter. Not derived.
+* P4: the count of vacua and the sectors, for a general group with finitely many components.
+
+## What is not here
+
+* Any of P1 to P4.
+* The cube route (`CubeSkeleton`) and the word (`Challenge`) are other paths to the same terminal; this file does
+  not use them.
+* `OneDoublingAt` is asked at every coupling and every side, for the worst pin. That it holds in that form, rather
+  than only from the reference cells on, is part of P2.
+
+## Part II: the code compression as gravity's squeeze
+
+Tom, later the same day: "3 strong 5 weak.. in the heck trace and should be in the code compression", "can you
+write the skelton with sorries please"; then, to the reading that the code compression is gravity's perpendicular
+squeeze with the weak `√5` between the shells: "Yes, that reading"; and "phi 214 releates to the roots".
+
+**What the thesis says** (read 2026-11-21). The fold `E₈ → H₄ ⊕ φH₄` carries electromagnetism on the parallel `H₄`,
+the transverse shear, and gravity on the perpendicular `φH₄`, the compression mode: each cascade step compresses the
+perpendicular directions, and `φ` is the scale between the two spaces (Ch 13 §13.1.11 and §13.7.3, Ch 4 §4.5,
+§4.5.2c). The weak force is the ramification of the golden field itself, `5 = disc ℚ(√5)`, where the golden pair
+collapses (Ch 9 §9.1.2c); gravity at `7`, inert in `ℚ(√5)`, shifts the pair without breaking it (§9.1.2d). The depth
+of gravity's compression is `φ^{−214}`, `214 = 2·107 = 240 − 26`: every root of `E₈` but the 26 of the `F₄` matter
+core (Ch 12, `insight:gravity-depth-is-all-roots-minus-f4-matter`; the integers are a theorem, the selection an
+identification: a 26-dimensional representation is not 26 chosen roots). The force assignments are identifications
+throughout.
+
+**In the Lean** (`E8Block`, `E8Touch`; an icosian `x` with parallel norm `par`, perpendicular norm `perp`,
+`N = par · perp`, and `(par − perp)² = 5 B²`):
+
+* **Gravity's squeeze, one level** (`gravity_squeeze`): `par ↦ φ² par`, `perp ↦ φ⁻² perp`, `N` kept. The propagator
+  `perp/par` falls by `φ⁻⁴` per level (`E8Touch.propagator_up`), the touch rises by `2 log φ` (`touchE_up`).
+* **The perfect lattice** (`perfect_iff`): `B = 0` exactly when `par = perp`, touch zero. **The weak floor at a
+  defect** (`weak_floor`, `E8Touch.touch_gap`): if `B ≠ 0`, `4 sinh²(touch) ≥ 5/N`.
+* **The weak term above the cusp** (`cusp_add_weak`): `4 cosh²(touch) = 4 + 5 B²/N`. For their cube-fixed pair
+  `sA = 4 cosh²(touch)` (`CubeA1gTouch`), and `sA = 4` is touch zero: two equal levels, no gap. An `E₈` level stands
+  above that cusp by the weak `5` times `B²/N`, and the squeeze raises it by `φ⁴` per level.
+
+**Open in Part II:**
+
+* **G `weakAboveCusp_connected`.** Along every family of a simple connected group, at all large lattices, some period
+  `N` has the cube-fixed ratio of their kernel at least `4 + 5 B_k²/N`, the weak term of an `E₈` point raised `k`
+  levels, with `k` linear in the physical period (`2k ≥ c · a N + 2`): their kernel stands above the cusp by at least
+  the weak term of `k` levels of gravity's squeeze. It is `E8Touch.A1gReadsE8At` in other words
+  (`weakAboveCusp_iff_readsE8`), and it gives the cube route's open step S6 (`a1gRung_of_squeeze`).
+* **S5**, the cube route's thermal input, is used as it stands (`CubeSkeleton.periodDefect_connected`).
+
+Proved: `cubeTransferGapAt_of_squeeze` (the cube route's assembly with G in the place of S6),
+**`jointExistenceWithGapConnected_of_squeeze`**, and with P4 **`jointExistenceWithGap_of_squeeze`**.
+
+**The depth: both counts tried** (Tom: "I'm not sure. try both"). The levels `k` are the depth of the squeeze and
+`c` its levels per unit of physical period; one level is the factor `φ⁴` between the two norms, so the cube route's
+rate is `n = 2c` rungs per unit of physical time and a word falls by `φ^{−n/48}` per half unit. `RootRate c` is G
+with `c` fixed. **Reading 1** `AllRootsRate` (`n = 240`, `c = 120`: `φ^{−5}` per half unit) and **reading 2**
+`GravityRootsRate` (`n = 214`, `c = 107`: `φ^{−107/24}` per half unit). Proved: the first implies the second
+(`gravityRoots_of_allRoots`), each gives G and the terminal at connected groups with S5
+(`jointExistenceWithGapConnected_of_allRoots`, `_of_gravityRoots`). Neither is a new `sorry`.
+
+What their running says about both. **As a depth**, the count of golden rungs from their reference level (spacing
+one, coupling `bar`) to the end of the flow: `depth_gt`, from `RicciFlow.extinction_gt` (`bar > 6.5·10⁵` for every
+`Final`), puts it above `650000/(slope · log φ)` rungs, above 240 at every group with `slope ≤ 5000`; for `SU(3)`,
+with their normalisation `casimir = 2N² = 18` (README; not in Lean), `slope ≈ 0.836` and it is above `1.6·10⁶`. So
+neither count is the depth of their families. **As a
+rate**, `n` rungs per unit of their physical time, the A₁g ratio falls by `e^{−m a}` per step for a gap `m` in
+their units, so `n log φ ≤ m` (up to the factor 2 of `A1gRungAt`). Their family keeps physical lengths fixed with the
+coupling `bar` at spacing one, so a gap at the scale where the coupling becomes strong is near `e^{−bar/slope}` in
+those units (asymptotic freedom; physics, not Lean), and `n = 240` or `214` asks a gap of order `10²` there. So
+both readings, as rates in their units, are expected false by that margin. What would carry a count of roots is a
+second scale: in pure Yang–Mills there is one, and the thesis's `214` compares two (the Planck cell and the
+electron). With the reference cell as that cell, the depth reading asks `bar ≈ n · slope · log φ`: for `SU(3)`
+about 86 at `n = 214` and 97 at `n = 240`. The inequality `reference_weak` proves holds on `1.8 ≤ bar ≤ 84` and on
+`bar ≥ 8.9·10⁵`; their delivered families take the upper branch (`final_bar_gt`), so both values lie outside them.
+
+**The Planck cell as the second scale** (Tom: "The Planck cell"). `planckCoupling G n = n · slope · log φ` is the
+coupling at the Planck cell if the gap lies `n` golden rungs below it, and `planckTime` places that cell on their
+flow (`flow_planckTime`). Proved: **`planck_depth`**, from the Planck cell to the end of the flow is exactly
+`n log φ` of log-dilation; **`planckTime_gt`**, for every family their theorem delivers the Planck cell is coarser
+than their reference level by more than `(6.5·10⁵ − β_P)/slope`, so all of their controlled renormalisation group
+lies below the Planck length and the flow from their reference level to the Planck cell lies beyond it;
+**`planck_gap_eq`**, a gap of `φ^{−n}` per Planck length is `e^{−bar/slope}` per unit of their length, whatever `n`.
+So in their units both counts give one gap scale: the count places the Planck cell (`β_P ≈ 86` for SU(3) at
+`n = 214`, 97 at 240; 38 and 43 for SU(2)) and leaves G as it is, with its rate per family. The `RootRate` readings
+above ask one rate for all families, which this reading does not. Between their reference level and the Planck cell
+the flow crosses `84 < β < 8.9·10⁵`, where the inequality of `reference_weak` fails.
+
+## Part III: the steps at the mapped corners
+
+Tom, the same day, after the reading "the contraction, and at a defect the angular gap between `[111]` and the Wick
+closure is the mass gap; energy that cannot pass the photon channel disperses as heat or, if sufficient, reforms
+as a particle going back and forth": "so only certain anngles are particles which are mapped", "and they should be
+the steps e.g. lette to words", and to stating it: "Yes, state it".
+
+The record: an angle closes only at a rational part of a turn (README, "The walk and phase closure": 32 of 38,437
+computed pairs); the letter is an angle at every coupling (`PlaquetteAngle.letterAngle`), and at the triangle's
+corner `π/n` its square is the ladder value `ladderS n` (`ladder_of_corner`); the class door at the area coupling
+asks only the model's link term no slower than the classes (`PlaquetteAngle.AreaClassInput`, through
+`rate_eq_kappa_iff`).
+
+Proved here: `linkAngle` (`arccos` of the link term of a step); `linkTerm_of_corner` (at a corner `π/n`, `n ≥ 2`,
+the link term is `cos(π/n)`); **`cos_sq_corner_le`** (`cos²(π/n) ≤ 3/4` for `2 ≤ n ≤ 6`); **`cos_sq_hexagon`**
+(`cos²(π/6) = 3/4`: the hexagonal corner is exactly the contraction `κ = 4·3/4² = 3/4` of a half-step family of
+norm 3, `kappa_of_three`); **`three_quarters_lt_cos_sq_heptagon`** (the corner `π/7` does not pass). So for the
+strong half-step the corners that pass are the two-, three-, four-, five- and six-fold ones, and the hexagon is the
+edge. **`areaClassInput_of_corner`**, door **`jointExistenceWithGap_of_corner`**.
+
+**The corners and the sheet swap** (Tom: "no on the corner and sheet swaps", "turok and harntold and homolomony";
+the thesis's record: Ch 4 seam items (ii), (x), (xi), with Hartnoll–Yang's billiard, the `(2,3,∞)` triangle, and
+Turok's CPT-symmetric cosmologies). Proved:
+
+* **`cornerPasses_iff_le_six`**, **`cornerPasses_iff_closes`**: for `n ≥ 2` a corner passes the strong classes
+  exactly when `n ≤ 6`, exactly when the `(2,3,n)` triangle closes, spherical or flat (`LadderGap.excess n ≥ 0`).
+  The hexagon is the flat triangle; the Hurwitz triangle `(2,3,7)`, the frustration's `7`, is the first
+  hyperbolic one.
+* **`linkAngle_zero`**: at zero coupling the step's link angle is `π/2`: the corner `i` of the modular triangle, the
+  quarter turn. At their reference coupling the link term is near `1`, the cusp. The ladder values of the three
+  corners `i, ρ, ∞` are `0, 1, 4` (`LadderBridge.ladderS_two`, `ladderS_three`, `ladderS_tendsto`).
+* **`corner_cells`**: on the fifteen classes the corner `i` is the class `0` (one `T₂` loop, mass 3: weight 2,
+  `|Aut| = 4`, `j = 1728`, the time modulus of the flat universe), the corner `ρ` the class `11` (no loop, mass 2:
+  weight 3, `|Aut| = 6`, `j = 0`, its space modulus), and the class `12` the `D = −7` cell on the wall; the sheet
+  swap (`Flip167.flip167`, the Fricke involution at 167, Turok's CPT sign and Hartnoll's parity by item (ii)) fixes
+  all three.
+* **`odd_vanishes_at_corners`**: an observable odd under the sheet swap vanishes on those three classes, item (xi):
+  the root-number-odd sector, the golden pair (`Flip167.golden_two`), is zero at the orbifold points, as Hartnoll's
+  odd Maass forms are on the walls.
+
+Not done here: the holonomy model of Ch 5 §5.5.5 (letters on the isogenies, `I − zT_q`, the critical hopping
+`1/(q + 1)`) is in ym_gap's `LinkHolonomy` and `ClassHolonomy` and is not joined to the corners.
+
+**The Miller planes in their cube group** (Tom: "the miller planes 111 a the 3 colours of the trainages face and the
+miller plans 100 are the colour by colours frieke involution frobieus swaps", "on the vertexs"). The three colours
+are the three space axes, the vertices of the `(111)` triangle; their cube group (`CubeSkeleton.cubeGroup`, the 48
+signed permutations of their `YM.Signed` fixing time, under which their kernel is invariant,
+`CubeInvariance.heat_cubeAct`) splits along the two families of planes. Proved:
+
+* **`colourSwap`** `k`: the reflection in the `(100)` plane of the axis `k`, a cube move (`colourSwap_mem`) that
+  keeps every colour (`colourSwap_perm`), is an involution (`colourSwap_sq`), and commutes with the other two
+  (`colourSwap_comm`): the colour-by-colour swaps.
+* **`colourCycle`**: a third of a turn about `[111]`, a cube move (`colourCycle_mem`) moving the triangle's vertices
+  `0 ↦ 1 ↦ 2 ↦ 0` with time fixed (`colourCycle_apply`), of order three (`colourCycle_order`): the `ℤ/3` of the
+  corner `ρ`, whose stabiliser `S₃` permutes the three scale factors (thesis Ch 4 item (x)).
+* **`quarterTurn`**: the quarter turn in the `(100)`-type plane of the axes `0, 1`, a cube move
+  (`quarterTurn_mem`) of order four (`quarterTurn_order`), whose square is the swap of both of its colours
+  (`quarterTurn_sq`): the `ℤ/4` of the corner `i`, the Wick rotation `η ↦ iη` of item (x).
+* **`cube_eq_perm_mul_swaps`**, `cube_factors_mem`: every cube move is a permutation of the three colours times
+  colour swaps, both cube moves.
+
+**The sheet swap is the same involution** (Tom: "its not.. its the cell jitterbugging and the same colour verters
+create the sheets.. they swap by friend involution as it transforms", "its ricci flow compressing it"). The sheets
+are made by the same-colour vertices of the cell as it jitterbugs under the compression of the Ricci flow, and the
+Fricke involution exchanges them as the cell transforms. At 167 it is `W = (4 6)(7 8)` (thesis Ch 4 §4.5.7: its
+odd sector `e₄ − e₆`, `e₇ − e₈` is the golden pair; the full exchange `U₈` is three reflections, `det U₈ = −1`, and
+its spinor lift exchanges `S⁺ ↔ S⁻` with `Û² = −I`), and the edge `(7, 8)` is the one the Ricci flow collapses
+(§4.6.6). The representative Miller colouring of the twelve-vertex core (§4.6.8) is not the sheets: my earlier
+note that the flip "crosses red and blue" compared against it and is withdrawn.
+
+**The jitterbugging cell** (Tom: "yes"). `jitterA t k a b`: the vertex of colour `k` at twist `t`, its `k`-th
+coordinate zero, then `±1`, then `±t` (the cuboctahedron at `t = 1`, the icosahedron's three golden rectangles at
+`t = 1/φ`, the octahedron at `t = 0`); `jitterB`, the other twist (`±t`, then `±1`). Proved: **`jitterA_sheet`**
+(the four vertices of a colour make its sheet, in the `(100)` plane of its axis); **`face_equilateral`** (the `(111)`
+face `(0, 1, t)`, `(t, 0, 1)`, `(1, t, 0)`, one vertex of each colour, is equilateral at every twist);
+**`cycle_jitterA`** (the colour cycle takes colour `k` to colour `k + 1` in the same twist); **`flip_jitterA`** (a
+colour swap keeps the twist); **`quarter_jitterA`** (the quarter turn takes every vertex of one twist to a vertex of
+the other: the swap of the sheets); **`jitter_one`** (at the cuboctahedron the two twists are one cell). Not here:
+the twist as a function of the flow's time (the Ricci flow compressing the cell is Tom's reading, and the thesis's
+flow is the Ollivier–Ricci flow on `B₂(167)`, §4.6.6, a different object from the coupling's flow of `RicciFlow`).
+
+Open: **H′ `cornerClassInput`**: every family has, on a half-step family of norm 3 with the Ramanujan bound, a class
+model of its descent whose step's link angle is a corner `π/n`, `2 ≤ n ≤ 6`. It is at least as strong as
+`AreaClassInput` and so as `ClassClock.ClassBlockInput`: it fixes the model's coupling at a corner (the couplings
+where the link term is `cos(π/n)`), and the model itself (the bounds `proj`, `cond` of the descent) is as open as
+there. The angle is that of the model's link term, not the plaquette letter of their kernel (`letterAngle`), which
+tends to the cusp at their reference coupling.
+
+Set aside, not used: the first Part II of that day, on the Brandt tables of level 167 (Tom: "you're … doing finit
+again"); its text is kept in `scratch_proofpath/PartII_level167_set_aside.lean.txt`.
+-/
+
+set_option autoImplicit false
+
+namespace YangMills
+
+namespace ProofPath
+
+open Filter StiffnessDoor StiffnessIteration ReferenceStiffness ConnectedStart StiffnessConnected StiffnessPair
+
+noncomputable section
+
+/-! ## Proved: the pair as the model of one doubling -/
+
+/-- The drop of the stiffness of a pair in one doubling of the period, at the threshold `θ`. -/
+def drop (θ : ℝ) : ℝ := 2 * Real.log (2 / (1 + Real.exp (-θ)))
+
+lemma drop_pos {θ : ℝ} (hθ : 0 < θ) : 0 < drop θ := by
+  unfold drop
+  have hE : Real.exp (-θ) < 1 := by
+    rw [← Real.exp_zero]
+    exact Real.exp_lt_exp.mpr (by linarith)
+  have hE0 := Real.exp_pos (-θ)
+  have h1 : 1 < 2 / (1 + Real.exp (-θ)) := by
+    rw [lt_div_iff₀ (by linarith)]
+    linarith
+  have h2 := Real.log_pos h1
+  linarith
+
+/-- **A pair obeys the one-doubling law, exactly**: while its stiffness is at least `θ`, one doubling of the period
+lowers it by at least `drop θ`. -/
+theorem pair_one_doubling {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : y < x) {θ : ℝ}
+    (hθ : θ ≤ doorStiff x y) : doorStiff (x ^ 2) (y ^ 2) ≤ doorStiff x y - drop θ := by
+  rw [doorStiff_double hx hy hxy, two_log_cosh_eq]
+  unfold drop
+  have hmono : Real.log (2 / (1 + Real.exp (-θ)))
+      ≤ Real.log (2 / (1 + Real.exp (-(doorStiff x y)))) := by
+    apply Real.log_le_log (by positivity)
+    apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+    have h := Real.exp_le_exp.mpr (neg_le_neg hθ)
+    linarith
+  linarith
+
+/-! ## Proved: how the pair's law outpaces a linear flow (Tom: "do we use ricci flow here on the gap and how it
+outpaces it as well") -/
+
+/-- **While stiff, one doubling of a pair drops it by at most `2 log 2`**: `h − 2 log cosh(h/2) ≤ 2 log 2`. A drop of
+bounded size per doubling, the shape of a linear flow in the logarithm of the scale. -/
+theorem pair_drop_le (h : ℝ) : h - 2 * Real.log (Real.cosh (h / 2)) ≤ 2 * Real.log 2 := by
+  have hc : Real.exp (h / 2) / 2 ≤ Real.cosh (h / 2) := by
+    rw [Real.cosh_eq]
+    have := Real.exp_pos (-(h / 2))
+    linarith
+  have hpos : 0 < Real.exp (h / 2) / 2 := by positivity
+  have hl := Real.log_le_log hpos hc
+  rw [Real.log_div (Real.exp_pos _).ne' two_ne_zero, Real.log_exp] at hl
+  linarith
+
+/-- **Near disorder one doubling of a pair squares it**: `2 log cosh(h/2) ≤ h²/4`. -/
+theorem pair_double_le_sq (h : ℝ) : 2 * Real.log (Real.cosh (h / 2)) ≤ h ^ 2 / 4 := by
+  have hc := Real.cosh_le_exp_half_sq (h / 2)
+  have hl := Real.log_le_log (Real.cosh_pos _) hc
+  rw [Real.log_exp] at hl
+  nlinarith
+
+/-- **The collapse is doubly exponential**: a nonnegative sequence with `h (j+1) ≤ h j ²/4` has
+`h j ≤ 4 (h 0/4)^(2^j)`, so once below `4` it falls faster than any linear drop. -/
+theorem pair_collapse {h : ℕ → ℝ} (h0 : ∀ j, 0 ≤ h j) (hstep : ∀ j, h (j + 1) ≤ h j ^ 2 / 4) (j : ℕ) :
+    h j ≤ 4 * (h 0 / 4) ^ (2 ^ j) := by
+  induction j with
+  | zero =>
+    simp only [pow_zero, pow_one]
+    linarith
+  | succ j ih =>
+    have hb : 0 ≤ 4 * (h 0 / 4) ^ (2 ^ j) := le_trans (h0 j) ih
+    have hsq : h j ^ 2 ≤ (4 * (h 0 / 4) ^ (2 ^ j)) ^ 2 := pow_le_pow_left₀ (h0 j) ih 2
+    calc h (j + 1) ≤ h j ^ 2 / 4 := hstep j
+      _ ≤ (4 * (h 0 / 4) ^ (2 ^ j)) ^ 2 / 4 := by linarith
+      _ = 4 * (h 0 / 4) ^ (2 ^ (j + 1)) := by rw [pow_succ 2 j, pow_mul]; ring
+
+/-- **For a pair under doublings of the period**: from stiffness `h₀ = doorStiff x y`, after `j` doublings the stiffness
+is at most `4 (h₀/4)^(2^j)`. -/
+theorem pair_iterate_collapse {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : y < x) (j : ℕ) :
+    doorStiff (x ^ (2 ^ j)) (y ^ (2 ^ j)) ≤ 4 * (doorStiff x y / 4) ^ (2 ^ j) := by
+  have hpos : ∀ j : ℕ, 0 < x ^ (2 ^ j) ∧ 0 < y ^ (2 ^ j) ∧ y ^ (2 ^ j) < x ^ (2 ^ j) := fun j =>
+    ⟨pow_pos hx _, pow_pos hy _, pow_lt_pow_left₀ hxy hy.le (by positivity)⟩
+  have hstep : ∀ i : ℕ, doorStiff (x ^ (2 ^ (i + 1))) (y ^ (2 ^ (i + 1)))
+      ≤ doorStiff (x ^ (2 ^ i)) (y ^ (2 ^ i)) ^ 2 / 4 := fun i => by
+    obtain ⟨h1, h2, h3⟩ := hpos i
+    have e : ∀ z : ℝ, z ^ (2 ^ (i + 1)) = (z ^ (2 ^ i)) ^ 2 := fun z => by rw [pow_succ, pow_mul]
+    rw [e x, e y, doorStiff_double h1 h2 h3]
+    exact pair_double_le_sq _
+  have hc := pair_collapse (h := fun i => doorStiff (x ^ (2 ^ i)) (y ^ (2 ^ i)))
+    (fun i => (doorStiff_pos (hpos i).1 (hpos i).2.1 (hpos i).2.2).le) hstep j
+  simpa only [pow_zero, pow_one] using hc
+
+/-! ## Proved: one doubling, repeated, is the iteration -/
+
+/-- **The one-doubling law for the cells of a gauge group**: at every coupling and every side `R ≥ 2`, cells of
+stiffness `h ≥ θ` have, at twice the side, stiffness at most `max θ (h − δ)`. -/
+def OneDoublingAt (g : GaugeGroup) (θ δ : ℝ) : Prop :=
+  ∀ β : ℝ, 0 ≤ β → ∀ R : ℕ, 2 ≤ R → ∀ h : ℝ, θ ≤ h → StiffAt g β R h → StiffAt g β (2 * R) (max θ (h - δ))
+
+lemma stiffAt_mono {g : GaugeGroup} {β : ℝ} {m : ℕ} {h h' : ℝ} (hs : StiffAt g β m h) (hle : h ≤ h') :
+    StiffAt g β m h' :=
+  fun l x₀ V C hC hC1 A hA => (hs l x₀ V C hC hC1 A hA).trans hle
+
+/-- **One doubling, repeated, gives the iteration from any `h₀`**, within the factor `2^⌈(h₀ − θ)/δ⌉` of the side.
+No rate is asked of `δ`. -/
+theorem iteratesFrom_of_oneDoubling {g : GaugeGroup} {θ δ : ℝ} (hδ : 0 < δ) (hone : OneDoublingAt g θ δ)
+    (h₀ : ℝ) : ∃ M : ℝ, 0 < M ∧ IteratesFrom g h₀ θ M := by
+  refine ⟨(2 : ℝ) ^ ⌈(h₀ - θ) / δ⌉₊, by positivity, ?_⟩
+  intro β hβ R hR hst
+  have key : ∀ j : ℕ, StiffAt g β (2 ^ j * R) (max θ (h₀ - j * δ)) := by
+    intro j
+    induction j with
+    | zero =>
+      simp only [pow_zero, one_mul, Nat.cast_zero, zero_mul, sub_zero]
+      exact stiffAt_mono hst (le_max_right _ _)
+    | succ j ih =>
+      have h2 : 2 ≤ 2 ^ j * R := le_trans hR (Nat.le_mul_of_pos_left R (pow_pos (by norm_num) j))
+      have hstep := hone β hβ (2 ^ j * R) h2 (max θ (h₀ - j * δ)) (le_max_left _ _) ih
+      have e : 2 ^ (j + 1) * R = 2 * (2 ^ j * R) := by ring
+      rw [e]
+      refine stiffAt_mono hstep (max_le (le_max_left _ _) ?_)
+      push_cast
+      rcases le_total θ (h₀ - j * δ) with hc | hc
+      · rw [max_eq_right hc]
+        exact le_trans (by linarith) (le_max_right _ _)
+      · rw [max_eq_left hc]
+        exact le_trans (by linarith) (le_max_left _ _)
+  refine ⟨2 ^ ⌈(h₀ - θ) / δ⌉₊ * R, Nat.le_mul_of_pos_left R (pow_pos (by norm_num) _), le_of_eq (by simp), ?_⟩
+  refine stiffAt_mono (key _) (max_le le_rfl ?_)
+  have hceil := Nat.le_ceil ((h₀ - θ) / δ)
+  have h1 : (h₀ - θ) / δ * δ ≤ (⌈(h₀ - θ) / δ⌉₊ : ℝ) * δ := mul_le_mul_of_nonneg_right hceil hδ.le
+  rw [div_mul_cancel₀ _ hδ.ne'] at h1
+  linarith
+
+/-! ## P1, P2, P3: the open steps at a simple connected group -/
+
+/-- **P1 (open: a reading of their library).** Along every family of a simple connected group, eventually, cells of
+some side `R₀ ≥ 2` and physical size `a · R₀ ≤ L₀` have stiffness at most `h₀`, with `h₀`, `L₀` fixed for the family:
+their running, read on our cells (`ReferenceStiffness.ReferenceCellStiffnessAt`). -/
+theorem referenceCells_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g) :
+    ReferenceCellStiffnessAt g := by
+  sorry
+
+/-- **P2 (open: the core).** For every threshold `θ > 0` there is a drop `δ > 0` with the one-doubling law: at every
+coupling, one doubling of the side of a cell lowers its stiffness by `δ` while it is above `θ`. The passage from weak
+to strong coupling, one doubling at a time. For a pair in the period it is `pair_one_doubling`. -/
+theorem oneDoubling_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g) (θ : ℝ) (hθ : 0 < θ) :
+    ∃ δ : ℝ, 0 < δ ∧ OneDoublingAt g θ δ := by
+  sorry
+
+/-- **P3 (open: from small stiffness to the doubling defect).** There are a threshold `θ > 0`, a factor `Y > 0` and
+a constant `K` such that at every coupling, cells of side `m` with stiffness `θ` give, on every torus of side
+`n ≥ Y m`, a doubling defect at most `K e^{−n/(Y m)}` (`StiffnessIteration.StiffDecorrelationAt`). -/
+theorem decorrelation_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g) :
+    ∃ θ Y K : ℝ, 0 < θ ∧ 0 < Y ∧ StiffDecorrelationAt g (fun _ => θ) (fun _ => Y) K := by
+  sorry
+
+/-! ## The assembly at connected groups (no further `sorry`) -/
+
+/-- The iteration started at the reference scale, at a simple connected group, from P1, P2, P3. -/
+theorem referenceIterationAt_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g) :
+    ReferenceIterationAt g := by
+  obtain ⟨θ, Y, K, hθ, hY, hD⟩ := decorrelation_connected g hg hc
+  obtain ⟨δ, hδ, hone⟩ := oneDoubling_connected g hg hc θ hθ
+  exact ⟨θ, Y, K, hY, hD, fun h₀ => iteratesFrom_of_oneDoubling hδ hone h₀, referenceCells_connected g hg hc⟩
+
+/-- Line A's start at a simple connected group. -/
+theorem startAt_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g) : StartAt g :=
+  startAt_of_familyScaleAt g (familyScaleAt_of_reference (referenceIterationAt_connected g hg hc))
+
+/-- **The terminal at every simple connected group**, from P1, P2, P3. -/
+theorem jointExistenceWithGapConnected_of_path : JointExistenceWithGapConnected :=
+  fun g hg hc => jointExistenceWithGapAt_of_startAt g hg (startAt_connected g hg hc)
+
+/-! ## P4: the groups with several components, and the terminal -/
+
+/-- **P4 (open: the components).** The terminal at a simple group whose image is not connected. Its start is false
+as stated (`TwoComponent.not_ownStart`): the degenerate vacua keep the defect above a constant. With the number of
+vacua known the constant comes out (`TwistKept`), and for `SO(3) × ℤ/2` the terminal is reached from the identity
+component and the proved `ℤ/2` sectors (`CycleDoor.jointExistenceWithGapAt₂_of_SO`). The general statement is not
+written. -/
+theorem components (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g) :
+    JointExistenceWithGapAt g := by
+  sorry
+
+/-- **The terminal**, from P1, P2, P3, P4. -/
+theorem jointExistenceWithGap_of_path : JointExistenceWithGap :=
+  jointExistenceWithGap_iff.mpr fun g hg => by
+    by_cases hc : ConnectedGroup g
+    · exact jointExistenceWithGapConnected_of_path g hg hc
+    · exact components g hg hc
+
+/-! ## P2 as the Ricci flow's step (Tom: "Yes, join them") -/
+
+section flowstep
+
+open RicciFlow
+
+/-- **The Ricci flow's step for one doubling of the scale**: wherever on the flow, one doubling lowers their
+running coupling by `slope · log 2`. -/
+theorem flow_doubling_step {G : YM.Gauge} (S : YM.RG.Calendar G) (σ : ℝ) :
+    flow S.bar (ricci G) (flowTime σ) - flow S.bar (ricci G) (flowTime (σ + Real.log 2))
+      = G.slopeConstant * Real.log 2 := by
+  rw [flow_flowTime, flow_flowTime]
+  ring
+
+/-- **The cells follow the flow (an open form of P2)**: at every coupling and every side `R ≥ 2`, cells of stiffness
+`h ≥ θ` have, at twice the side, stiffness at most `h − c · slope · log 2`: one doubling of a cell lowers its
+stiffness by `c` times the Ricci flow's step of their own running. At the classical level the stiffness is the
+coupling (`StiffnessIteration.stiffAt_initial`: `StiffAt g β m β`), which is `c = 1`. -/
+def StiffFollowsFlowAt (g : GaugeGroup) (c θ : ℝ) : Prop :=
+  ∀ β : ℝ, 0 ≤ β → ∀ R : ℕ, 2 ≤ R → ∀ h : ℝ, θ ≤ h → StiffAt g β R h →
+    StiffAt g β (2 * R) (h - c * (g.core.slopeConstant * Real.log 2))
+
+/-- Following the flow is the one-doubling law with the flow's step as the drop. -/
+theorem oneDoubling_of_followsFlow {g : GaugeGroup} {c θ : ℝ} (h : StiffFollowsFlowAt g c θ) :
+    OneDoublingAt g θ (c * (g.core.slopeConstant * Real.log 2)) :=
+  fun β hβ R hR k hk hs => stiffAt_mono (h β hβ R hR k hk hs) (le_max_right _ _)
+
+/-- The flow's step is positive at a simple group. -/
+theorem flowStep_pos {g : GaugeGroup} (hg : g.IsSimple) {c : ℝ} (hc : 0 < c) :
+    0 < c * (g.core.slopeConstant * Real.log 2) :=
+  mul_pos hc (mul_pos (slope_pos (GaugeGroup.coreSimple hg)) (Real.log_pos one_lt_two))
+
+/-- **P2 from the flow (open)**: at every simple connected group and every threshold `θ > 0`, the cells follow the
+flow at some rate `c > 0` while their stiffness is above `θ`. -/
+def FollowsFlowConnected : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ConnectedGroup g → ∀ θ : ℝ, 0 < θ →
+    ∃ c : ℝ, 0 < c ∧ StiffFollowsFlowAt g c θ
+
+/-- **The flow gives P2.** -/
+theorem oneDoubling_of_flow (hF : FollowsFlowConnected) (g : GaugeGroup) (hg : g.IsSimple)
+    (hc : ConnectedGroup g) (θ : ℝ) (hθ : 0 < θ) : ∃ δ : ℝ, 0 < δ ∧ OneDoublingAt g θ δ := by
+  obtain ⟨c, hc0, hf⟩ := hF g hg hc θ hθ
+  exact ⟨_, flowStep_pos hg hc0, oneDoubling_of_followsFlow hf⟩
+
+/-- The iteration from the reference scale with P2 taken from the flow (P1 and P3 as in Part I). -/
+theorem referenceIterationAt_of_flow (hF : FollowsFlowConnected) (g : GaugeGroup) (hg : g.IsSimple)
+    (hc : ConnectedGroup g) : ReferenceIterationAt g := by
+  obtain ⟨θ, Y, K, hθ, hY, hD⟩ := decorrelation_connected g hg hc
+  obtain ⟨δ, hδ, hone⟩ := oneDoubling_of_flow hF g hg hc θ hθ
+  exact ⟨θ, Y, K, hY, hD, fun h₀ => iteratesFrom_of_oneDoubling hδ hone h₀, referenceCells_connected g hg hc⟩
+
+/-- **The terminal at every simple connected group with P2 from the flow**: P1, the cells following the flow, P3. -/
+theorem jointExistenceWithGapConnected_of_flow (hF : FollowsFlowConnected) : JointExistenceWithGapConnected :=
+  fun g hg hc => jointExistenceWithGapAt_of_startAt g hg
+    (startAt_of_familyScaleAt g (familyScaleAt_of_reference (referenceIterationAt_of_flow hF g hg hc)))
+
+end flowstep
+
+/-! ## Part II. The code compression as gravity's squeeze -/
+
+section squeeze
+
+open scoped goldenRatio
+open E8Block CubeSkeleton
+
+/-! ### Proved: the squeeze, the perfect lattice, the weak term -/
+
+/-- **Gravity's squeeze, one level**: the parallel norm is stretched by `φ²`, the perpendicular compressed by
+`ψ² = φ⁻²`, and the norm `N = par · perp`, the lattice, is kept. -/
+theorem gravity_squeeze (x : Ico) :
+    Ico.par (Ico.up x) = φ ^ 2 * Ico.par x ∧ Ico.perp (Ico.up x) = ψ ^ 2 * Ico.perp x ∧
+      Ico.N (Ico.up x) = Ico.N x :=
+  ⟨Ico.par_up x, Ico.perp_up x, Ico.N_up x⟩
+
+lemma norm_up_iterate (x : Ico) (k : ℕ) : Ico.N (Ico.up^[k] x) = Ico.N x := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [Function.iterate_succ_apply', Ico.N_up, ih]
+
+lemma up_iterate_ne_zero (x : Ico) (hx : x ≠ icoZero) (k : ℕ) : Ico.up^[k] x ≠ icoZero := by
+  intro h
+  have h1 := norm_up_iterate x k
+  rw [h] at h1
+  have h0 : Ico.N icoZero = 0 := by decide
+  exact N_ne_zero x hx (h1.symm.trans h0)
+
+/-- **The perfect lattice**: `B = 0` exactly when the two norms are equal, touch zero. -/
+theorem perfect_iff (x : Ico) : Ico.B x = 0 ↔ Ico.par x = Ico.perp x := by
+  have h := par_sub_perp_sq x
+  constructor
+  · intro hB
+    have h0 : (Ico.par x - Ico.perp x) ^ 2 = 0 := by rw [h, hB]; simp
+    have h1 := (pow_eq_zero_iff (two_ne_zero)).mp h0
+    linarith
+  · intro he
+    have h0 : (Ico.B x : ℝ) ^ 2 = 0 := by
+      have h2 : (5 : ℝ) * (Ico.B x : ℝ) ^ 2 = 0 := by rw [← h, he, sub_self]; ring
+      linarith
+    have h1 : (Ico.B x : ℝ) = 0 := (pow_eq_zero_iff (two_ne_zero)).mp h0
+    exact_mod_cast h1
+
+/-- **The weak floor at a defect** (`E8Touch.touch_gap`): off the perfect lattice the touch is at least the weak
+`5/N`. -/
+theorem weak_floor (x : Ico) (hx : x ≠ icoZero) (hB : Ico.B x ≠ 0) :
+    5 / (Ico.N x : ℝ) ≤ 4 * Real.sinh (touchE x) ^ 2 :=
+  touch_gap x hx hB
+
+/-- **The weak term above the cusp**: `4 cosh²(touch) = 4 + 5 B²/N`. -/
+theorem cusp_add_weak (x : Ico) (hx : x ≠ icoZero) :
+    4 * Real.cosh (touchE x) ^ 2 = 4 + 5 * (Ico.B x : ℝ) ^ 2 / (Ico.N x : ℝ) := by
+  rw [Real.cosh_sq, ← four_sinh_sq_touchE x (par_pos x hx) (perp_pos x hx)]
+  ring
+
+/-- The weak term of a point raised `k` levels, over the norm of the point. -/
+lemma cusp_add_weak_iterate (x : Ico) (hx : x ≠ icoZero) (k : ℕ) :
+    4 * Real.cosh (touchE (Ico.up^[k] x)) ^ 2
+      = 4 + 5 * (Ico.B (Ico.up^[k] x) : ℝ) ^ 2 / (Ico.N x : ℝ) := by
+  rw [cusp_add_weak _ (up_iterate_ne_zero x hx k), norm_up_iterate]
+
+/-! ### G: their kernel above the cusp by the weak term of the squeeze (open) -/
+
+/-- **G in its weak form.** A point `x₀ ≠ 0` of the icosians (with `perp ≤ par`) and a rate `c > 0` such that at all
+large lattices some period `N > 0` has the cube-fixed ratio `sA(N)` of their kernel at least `4 + 5 B_k²/N(x₀)`, the
+cusp plus the weak term of `x₀` raised `k` levels by the squeeze, with `2k ≥ c · a N + 2`. -/
+def WeakAboveCuspAt {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) : Prop :=
+  ∃ (c : ℝ) (x₀ : Ico), 0 < c ∧ x₀ ≠ icoZero ∧ Ico.perp x₀ ≤ Ico.par x₀ ∧
+    ∀ᶠ x in o.fuse, ∃ N : ℕ, 0 < N ∧ ∃ k : ℕ, c * C.S.a x.1 * N + 2 ≤ 2 * (k : ℝ) ∧
+      4 + 5 * (Ico.B (Ico.up^[k] x₀) : ℝ) ^ 2 / (Ico.N x₀ : ℝ)
+        ≤ sA (G := g.core) (n := C.side x.1 x.2) (C.beta x.1 x.2) N
+
+/-- **The weak form is the `E₈` reading** (`E8Touch.A1gReadsE8At`), word for word through `cusp_add_weak`. -/
+theorem weakAboveCusp_iff_readsE8 {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) :
+    WeakAboveCuspAt C o ↔ A1gReadsE8At C o := by
+  constructor
+  · rintro ⟨c, x₀, hc, hx₀, hle, hev⟩
+    refine ⟨c, x₀, hc, hx₀, hle, ?_⟩
+    filter_upwards [hev] with x hx
+    obtain ⟨N, hN, k, hk, hs⟩ := hx
+    exact ⟨N, hN, k, hk, by rw [cusp_add_weak_iterate x₀ hx₀ k]; exact hs⟩
+  · rintro ⟨c, x₀, hc, hx₀, hle, hev⟩
+    refine ⟨c, x₀, hc, hx₀, hle, ?_⟩
+    filter_upwards [hev] with x hx
+    obtain ⟨N, hN, k, hk, hs⟩ := hx
+    exact ⟨N, hN, k, hk, by rw [← cusp_add_weak_iterate x₀ hx₀ k]; exact hs⟩
+
+/-- **G (open): their kernel stands above the cusp by the weak term of gravity's squeeze**, at every simple connected
+group and every family their construction returns (penalty one), with the levels linear in the physical period. -/
+theorem weakAboveCusp_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g)
+    (C : YM.Family g.core) (hm : C.Makes) (hpen : C.path.levels.clock.kernel.penalty = 1)
+    (o : YM.Extraction.Order) (S : YM.Table C.book) (F : YM.Spec.Final C o S) : WeakAboveCuspAt C o := by
+  sorry
+
+/-- G gives the cube route's open step S6 (`E8Touch.a1gRungAt_of_readsE8`). -/
+theorem a1gRung_of_squeeze (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g)
+    (C : YM.Family g.core) (hm : C.Makes) (hpen : C.path.levels.clock.kernel.penalty = 1)
+    (o : YM.Extraction.Order) (S : YM.Table C.book) (F : YM.Spec.Final C o S) : A1gRungAt C o :=
+  a1gRungAt_of_readsE8 C hm o ((weakAboveCusp_iff_readsE8 C o).mp (weakAboveCusp_connected g hg hc C hm hpen o S F))
+
+/-! ### The assembly (no further `sorry` here; S5 is the cube route's) -/
+
+/-- **The cube route's assembly with the weak form in the place of S6**, at one group: S3 and S4 (proved), S5
+(`periodDefect_connected`, open in `CubeSkeleton`), and the weak form along every family. -/
+theorem cubeTransferGapAt_of_weak (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g)
+    (hG : ∀ (C : YM.Family g.core), C.Makes → C.path.levels.clock.kernel.penalty = 1 →
+      ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S → WeakAboveCuspAt C o) :
+    CubeTransfer.CubeTransferGapAt g := by
+  intro C hm hpen o S F
+  have h6 : A1gRungAt C o := a1gRungAt_of_readsE8 C hm o ((weakAboveCusp_iff_readsE8 C o).mp (hG C hm hpen o S F))
+  obtain ⟨n, hn, h6⟩ := a1gRatio_of_rung C o h6
+  refine ⟨periodDefect_connected g hg hc C hm o S F, n * Real.log φ,
+    mul_pos hn (Real.log_pos Real.one_lt_goldenRatio), fun m W c => ?_⟩
+  filter_upwards [cubeChess_exists g C hm o W c, h6 m W c] with x hx h6x
+  obtain ⟨Q, hQ⟩ := hx
+  refine ⟨Q, ?_⟩
+  filter_upwards [h6x Q hQ] with j hj
+  rw [exp_eq_rung]
+  exact labelRatio_of_fixedRatio Q hQ j hj
+
+/-- **The cube route's assembly with G in the place of S6.** -/
+theorem cubeTransferGapAt_of_squeeze (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g) :
+    CubeTransfer.CubeTransferGapAt g :=
+  cubeTransferGapAt_of_weak g hg hc fun C hm hpen o S F => weakAboveCusp_connected g hg hc C hm hpen o S F
+
+/-- **The terminal at every simple connected group**, from G and S5. -/
+theorem jointExistenceWithGapConnected_of_squeeze : JointExistenceWithGapConnected :=
+  fun g hg hc =>
+    CubeTransfer.jointExistenceWithGapAt_of_cubeTransferAt g hg (cubeTransferGapAt_of_squeeze g hg hc)
+
+/-- **The terminal**, from G, S5 and P4. -/
+theorem jointExistenceWithGap_of_squeeze : JointExistenceWithGap :=
+  jointExistenceWithGap_iff.mpr fun g hg => by
+    by_cases hc : ConnectedGroup g
+    · exact jointExistenceWithGapConnected_of_squeeze g hg hc
+    · exact components g hg hc
+
+/-! ### The depth: all 240 roots, or the 214 of gravity (Tom: "try both") -/
+
+/-- **G at a given rate `c`**, along every family of every simple connected group: the weak form with `c` fixed. The
+cube route's rate is then `n = 2c` rungs per unit of physical time (`CubeA1gBraid.a1gRungAt_of_ladder`, through
+`E8Touch.a1gRungAt_of_readsE8`), and a word falls by `φ^{−n/48}` per half unit (`CubeSkeleton.word_bound_half`). -/
+def RootRate (c : ℝ) : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ConnectedGroup g → ∀ C : YM.Family g.core, C.Makes →
+    C.path.levels.clock.kernel.penalty = 1 → ∀ (o : YM.Extraction.Order) (S : YM.Table C.book),
+      YM.Spec.Final C o S →
+        ∃ x₀ : Ico, x₀ ≠ icoZero ∧ Ico.perp x₀ ≤ Ico.par x₀ ∧
+          ∀ᶠ x in o.fuse, ∃ N : ℕ, 0 < N ∧ ∃ k : ℕ, c * C.S.a x.1 * N + 2 ≤ 2 * (k : ℝ) ∧
+            4 + 5 * (Ico.B (Ico.up^[k] x₀) : ℝ) ^ 2 / (Ico.N x₀ : ℝ)
+              ≤ sA (G := g.core) (n := C.side x.1 x.2) (C.beta x.1 x.2) N
+
+/-- **Reading 1, all 240 roots**: `n = 240` rungs per unit of physical time, `c = 120`; a word falls by
+`φ^{−240/48} = φ^{−5}` per half unit. -/
+def AllRootsRate : Prop := RootRate 120
+
+/-- **Reading 2, the 214 of gravity** (`214 = 240 − 26`, the `F₄` matter core kept): `n = 214`, `c = 107`; a word
+falls by `φ^{−214/48} = φ^{−107/24}` per half unit. -/
+def GravityRootsRate : Prop := RootRate 107
+
+/-- A rate holds at every smaller rate. -/
+theorem rootRate_mono {c c' : ℝ} (hcc : c' ≤ c) (h : RootRate c) : RootRate c' := by
+  intro g hg hcon C hm hpen o S F
+  obtain ⟨x₀, hx₀, hle, hev⟩ := h g hg hcon C hm hpen o S F
+  refine ⟨x₀, hx₀, hle, ?_⟩
+  filter_upwards [hev] with x hx
+  obtain ⟨N, hN, k, hk, hs⟩ := hx
+  refine ⟨N, hN, k, ?_, hs⟩
+  have ha := (C.S.a_pos x.1).le
+  have h1 : c' * C.S.a x.1 * N ≤ c * C.S.a x.1 * N :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcc ha) (Nat.cast_nonneg N)
+  linarith
+
+/-- **The first reading implies the second.** -/
+theorem gravityRoots_of_allRoots (h : AllRootsRate) : GravityRootsRate :=
+  rootRate_mono (by norm_num) h
+
+/-- A rate gives the weak form G. -/
+theorem weakAboveCusp_of_rootRate {c : ℝ} (hc : 0 < c) (h : RootRate c) (g : GaugeGroup) (hg : g.IsSimple)
+    (hcon : ConnectedGroup g) (C : YM.Family g.core) (hm : C.Makes)
+    (hpen : C.path.levels.clock.kernel.penalty = 1) (o : YM.Extraction.Order) (S : YM.Table C.book)
+    (F : YM.Spec.Final C o S) : WeakAboveCuspAt C o := by
+  obtain ⟨x₀, hx₀, hle, hev⟩ := h g hg hcon C hm hpen o S F
+  exact ⟨c, x₀, hc, hx₀, hle, hev⟩
+
+/-- **The terminal at every simple connected group from a rate**, with S5. -/
+theorem jointExistenceWithGapConnected_of_rootRate {c : ℝ} (hc : 0 < c) (h : RootRate c) :
+    JointExistenceWithGapConnected :=
+  fun g hg hcon => CubeTransfer.jointExistenceWithGapAt_of_cubeTransferAt g hg
+    (cubeTransferGapAt_of_weak g hg hcon (weakAboveCusp_of_rootRate hc h g hg hcon))
+
+theorem jointExistenceWithGapConnected_of_allRoots (h : AllRootsRate) : JointExistenceWithGapConnected :=
+  jointExistenceWithGapConnected_of_rootRate (by norm_num) h
+
+theorem jointExistenceWithGapConnected_of_gravityRoots (h : GravityRootsRate) : JointExistenceWithGapConnected :=
+  jointExistenceWithGapConnected_of_rootRate (by norm_num) h
+
+lemma log_phi_lt_half : Real.log φ < 1 / 2 := by
+  rw [Real.log_lt_iff_lt_exp Real.goldenRatio_pos]
+  have h1 := Real.quadratic_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)
+  have hφ : φ = (1 + Real.sqrt 5) / 2 := rfl
+  have h5 : Real.sqrt 5 < 9 / 4 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  rw [hφ]
+  linarith
+
+/-- **The depth of their families, against both counts.** From their reference level (spacing one) to the end of
+the flow there is more than `650000/slope` of log-dilation (`RicciFlow.extinction_gt`, from `final_bar_gt`), so more
+than `650000/(slope · log φ)` golden rungs; at every simple group with `slope ≤ 5000`, more than 240. Neither count
+is the depth of the families their theorem delivers. -/
+theorem depth_gt {G : YM.Gauge} (h : G.Simple) {C : YM.Family G} {f : YM.Extraction.Order} {T : YM.Table C.book}
+    (F : YM.Spec.Final C f T) (hs : G.slopeConstant ≤ 5000) :
+    240 < RicciFlow.extinction C.path.levels.clock / Real.log φ := by
+  have he := RicciFlow.extinction_gt h F
+  have hsp := RicciFlow.slope_pos h
+  have hl := log_phi_lt_half
+  have hl0 : 0 < Real.log φ := Real.log_pos Real.one_lt_goldenRatio
+  have h130 : 130 ≤ 650000 / G.slopeConstant := by
+    rw [le_div_iff₀ hsp]
+    linarith
+  rw [lt_div_iff₀ hl0]
+  linarith
+
+end squeeze
+
+/-! ## The Planck cell as the second scale (Tom: "The Planck cell") -/
+
+section planck
+
+open scoped goldenRatio
+open RicciFlow
+
+variable {G : YM.Gauge}
+
+/-- **The coupling at the Planck cell, if the gap lies `n` golden rungs below it**: `n · slope · log φ`. -/
+def planckCoupling (G : YM.Gauge) (n : ℝ) : ℝ := n * G.slopeConstant * Real.log φ
+
+/-- **The Planck cell on their flow**: the log-dilation, toward coarser lattices from their reference level, at
+which the linear flow reaches the Planck coupling. -/
+def planckTime (S : YM.RG.Calendar G) (n : ℝ) : ℝ := (S.bar - planckCoupling G n) / G.slopeConstant
+
+/-- The flow from their reference level reaches the Planck coupling at `planckTime`. -/
+theorem flow_planckTime (h : G.Simple) (S : YM.RG.Calendar G) (n : ℝ) :
+    flow S.bar (ricci G) (flowTime (planckTime S n)) = planckCoupling G n := by
+  rw [flow_flowTime]
+  unfold planckTime
+  have hs := (slope_pos h).ne'
+  field_simp
+  ring
+
+/-- **From the Planck cell to the end of the flow: `n` golden rungs** of log-dilation. -/
+theorem planck_depth (h : G.Simple) (S : YM.RG.Calendar G) (n : ℝ) :
+    extinction S - planckTime S n = n * Real.log φ := by
+  unfold extinction planckTime planckCoupling
+  have hs := (slope_pos h).ne'
+  field_simp
+  ring
+
+/-- **Their reference level is finer than the Planck cell** by more than `(650000 − β_P)/slope` of log-dilation, for
+every family their theorem delivers (`ReferenceCoupling.final_bar_gt`): their controlled renormalisation group lies
+below the Planck length, and the flow from their reference level to the Planck cell is outside it. -/
+theorem planckTime_gt (h : G.Simple) {C : YM.Family G} {f : YM.Extraction.Order} {T : YM.Table C.book}
+    (F : YM.Spec.Final C f T) (n : ℝ) :
+    (650000 - planckCoupling G n) / G.slopeConstant < planckTime C.path.levels.clock n := by
+  unfold planckTime
+  exact div_lt_div_of_pos_right (sub_lt_sub_right (ReferenceCoupling.final_bar_gt F) _) (slope_pos h)
+
+/-- **In their units the gap of the Planck reading does not depend on `n`**: a gap `φ^{−n}` per Planck length,
+the Planck length being `e^{planckTime}` of their units, is `e^{−bar/slope}` per unit of their length, the end of the
+flow. -/
+theorem planck_gap_eq (h : G.Simple) (S : YM.RG.Calendar G) (n : ℝ) :
+    Real.exp (-(n * Real.log φ)) * Real.exp (-(planckTime S n)) = Real.exp (-(extinction S)) := by
+  rw [← Real.exp_add]
+  congr 1
+  have := planck_depth h S n
+  linarith
+
+end planck
+
+/-! ## Part III. The steps at the mapped corners (Tom: "only certain anngles are particles which are mapped",
+"they should be the steps e.g. lette to words", "Yes, state it") -/
+
+section corners
+
+open PlaquetteAngle ClassClock
+
+/-- **The link angle of a step**: `arccos` of its link term, the per-step link contraction that sets the class rate
+(`PlaquetteAngle.rate_eq_kappa_iff`). -/
+def linkAngle (G : YM.Gauge) (β : ℝ) : ℝ := Real.arccos (linkTerm G β)
+
+/-- **At a corner the link term is the corner's cosine.** If the link angle is `π/n` with `n ≥ 2`, the link term lies
+in `[−1, 1]` and equals `cos(π/n)`. -/
+theorem linkTerm_of_corner {G : YM.Gauge} {β : ℝ} {n : ℕ} (h2 : 2 ≤ n) (h : linkAngle G β = Real.pi / n) :
+    linkTerm G β = Real.cos (Real.pi / n) := by
+  unfold linkAngle at h
+  have hn : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have h2' : (2 : ℝ) ≤ n := by exact_mod_cast h2
+  have hpos : 0 < Real.pi / n := div_pos Real.pi_pos hn
+  have hlt : Real.pi / n < Real.pi := by
+    rw [div_lt_iff₀ hn]
+    nlinarith [Real.pi_pos]
+  by_cases hone : 1 ≤ linkTerm G β
+  · rw [Real.arccos_of_one_le hone] at h
+    linarith
+  by_cases hneg : linkTerm G β ≤ -1
+  · rw [Real.arccos_of_le_neg_one hneg] at h
+    linarith
+  rw [← h, Real.cos_arccos (not_le.mp hneg).le (not_le.mp hone).le]
+
+/-- **Every corner up to the hexagon passes the strong classes**: `cos²(π/n) ≤ 3/4` for `2 ≤ n ≤ 6`. -/
+theorem cos_sq_corner_le {n : ℕ} (h2 : 2 ≤ n) (h6 : n ≤ 6) : Real.cos (Real.pi / n) ^ 2 ≤ 3 / 4 := by
+  have hn : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have h1 : Real.pi / 6 ≤ Real.pi / n :=
+    div_le_div_of_nonneg_left Real.pi_pos.le hn (by exact_mod_cast h6)
+  have h2' : Real.pi / n ≤ Real.pi / 2 :=
+    div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num) (by exact_mod_cast h2)
+  have hc : Real.cos (Real.pi / n) ≤ Real.cos (Real.pi / 6) :=
+    Real.cos_le_cos_of_nonneg_of_le_pi (by positivity) (by linarith [Real.pi_pos]) h1
+  have hc0 : 0 ≤ Real.cos (Real.pi / n) :=
+    Real.cos_nonneg_of_mem_Icc ⟨by linarith [Real.pi_pos, hn.le, div_pos Real.pi_pos hn], h2'⟩
+  rw [Real.cos_pi_div_six] at hc
+  nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+
+/-- **The hexagon is exactly the strong contraction**: `cos²(π/6) = 3/4`. -/
+theorem cos_sq_hexagon : Real.cos (Real.pi / 6) ^ 2 = 3 / 4 := by
+  rw [Real.cos_pi_div_six, div_pow, Real.sq_sqrt (by norm_num)]
+  norm_num
+
+/-- **The heptagon does not pass**: `3/4 < cos²(π/7)`. -/
+theorem three_quarters_lt_cos_sq_heptagon : 3 / 4 < Real.cos (Real.pi / 7) ^ 2 := by
+  have h1 : Real.pi / 7 < Real.pi / 6 := by
+    have := Real.pi_pos
+    rw [div_lt_div_iff₀ (by norm_num) (by norm_num)]
+    linarith
+  have hc : Real.cos (Real.pi / 6) < Real.cos (Real.pi / 7) :=
+    Real.cos_lt_cos_of_nonneg_of_le_pi (by positivity) (by linarith [Real.pi_pos]) h1
+  rw [Real.cos_pi_div_six] at hc
+  have h0 : 0 < Real.sqrt 3 / 2 := by positivity
+  nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]
+
+/-- **A corner passes the strong classes exactly up to the hexagon**: for `n ≥ 2`, `cos²(π/n) ≤ 3/4 ↔ n ≤ 6`. -/
+theorem cornerPasses_iff_le_six {n : ℕ} (h2 : 2 ≤ n) : Real.cos (Real.pi / n) ^ 2 ≤ 3 / 4 ↔ n ≤ 6 := by
+  refine ⟨fun h => ?_, cos_sq_corner_le h2⟩
+  by_contra hn
+  have h7 : 7 ≤ n := by omega
+  have hnpos : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have h1 : Real.pi / n ≤ Real.pi / 7 :=
+    div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num) (by exact_mod_cast h7)
+  have hc : Real.cos (Real.pi / 7) ≤ Real.cos (Real.pi / n) :=
+    Real.cos_le_cos_of_nonneg_of_le_pi (div_pos Real.pi_pos hnpos).le
+      (by linarith [Real.pi_pos, div_pos Real.pi_pos (by norm_num : (0 : ℝ) < 7)]) h1
+  have hc7 : 0 ≤ Real.cos (Real.pi / 7) :=
+    Real.cos_nonneg_of_mem_Icc ⟨by linarith [Real.pi_pos, div_pos Real.pi_pos (by norm_num : (0 : ℝ) < 7)],
+      by linarith [Real.pi_pos]⟩
+  have hsq := mul_le_mul hc hc hc7 (hc7.trans hc)
+  have h7lt := three_quarters_lt_cos_sq_heptagon
+  nlinarith
+
+/-- **A corner passes the strong classes exactly when its triangle closes**: for `n ≥ 2`, `cos²(π/n) ≤ 3/4` iff the
+`(2,3,n)` triangle is spherical or flat, `LadderGap.excess n ≥ 0`. The hexagon is the flat one; the Hurwitz
+triangle `(2,3,7)` is the first hyperbolic one. -/
+theorem cornerPasses_iff_closes {n : ℕ} (h2 : 2 ≤ n) :
+    Real.cos (Real.pi / n) ^ 2 ≤ 3 / 4 ↔ 0 ≤ LadderGap.excess n := by
+  have hn : 0 < n := by omega
+  rw [cornerPasses_iff_le_six h2]
+  constructor
+  · intro h
+    rcases lt_or_eq_of_le h with h' | h'
+    · exact ((LadderGap.excess_pos_iff hn).mpr h').le
+    · exact ((LadderGap.excess_eq_zero_iff hn).mpr h').ge
+  · intro h
+    by_contra hc
+    have hneg : LadderGap.excess n < 0 := (LadderGap.excess_neg_iff hn).mpr (by omega)
+    linarith
+
+/-- **At zero coupling the step sits at the corner `i`**: the link term vanishes and the link angle is `π/2`, the
+quarter turn of the time corner. -/
+theorem linkAngle_zero (G : YM.Gauge) : linkAngle G 0 = Real.pi / 2 := by
+  unfold linkAngle
+  rw [linkTerm_zero, Real.arccos_zero]
+
+/-- **The two corners on the fifteen classes** (thesis Ch 4 seam item (x), receipt 86): the class `0` has one
+`T₂` self-loop and mass `3` (Eichler weight 2: `j = 1728`, `|Aut| = 4`, the corner `i`, the time modulus of the
+flat universe), the class `11` none and mass `2` (weight 3: `j = 0`, `|Aut| = 6`, the corner `ρ`, its space
+modulus), the class `12` two (the `D = −7` cell on the wall); and the sheet swap of `Flip167` fixes all three. -/
+theorem corner_cells : brandt167 0 0 = 1 ∧ brandt167 11 11 = 0 ∧ brandt167 12 12 = 2 ∧ mass167 0 = 3 ∧
+    mass167 11 = 2 ∧ Flip167.flip167 0 = 0 ∧ Flip167.flip167 11 = 11 ∧ Flip167.flip167 12 = 12 := by
+  decide +kernel
+
+/-- **The sheet-swap-odd sector vanishes at the corners** (thesis Ch 4 seam item (xi); on Hartnoll's side the
+Dirichlet condition of the odd Maass forms at the elliptic points): an observable odd under the flip is zero on the
+classes of `i` and `ρ` and on the `D = −7` cell. -/
+theorem odd_vanishes_at_corners {u : Fin 15 → ℝ} (hu : Flip167.FlipOdd u) : u 0 = 0 ∧ u 11 = 0 ∧ u 12 = 0 :=
+  ⟨Flip167.flipOdd_fixed hu (by decide), Flip167.flipOdd_fixed hu (by decide),
+    Flip167.flipOdd_fixed hu (by decide)⟩
+
+/-- A half-step family of norm 3 contracts by `3/4`. -/
+theorem kappa_of_three {ι : Type*} [Fintype ι] (F : HalfStepFamily ι) (h : F.q = 3) : F.kappa = 3 / 4 := by
+  unfold HalfStepFamily.kappa
+  rw [h]
+  norm_num
+
+/-- **H′: the steps at the mapped corners (open).** Every family with their history has, on some half-step family of
+norm 3 with the bound of Ramanujan, a class model of its descent (`ClassClock.ClassBlockModel`, a linear clock) whose
+step's link angle is a corner `π/n` with `2 ≤ n ≤ 6`. -/
+def CornerClassInput : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    ∃ (ι : Type) (_ : Fintype ι) (F : HalfStepFamily ι), F.q = 3 ∧ F.Ramanujan ∧
+      ∃ (M : ClassBlockModel C F) (n : ℕ), 2 ≤ n ∧ n ≤ 6 ∧ linkAngle g.core M.β = Real.pi / n
+
+/-- **A step at a mapped corner is no slower than the strong classes**, so the corner reading gives the class model
+at the area coupling. -/
+theorem areaClassInput_of_corner (h : CornerClassInput) : AreaClassInput := by
+  intro g hg C hm
+  obtain ⟨ι, hι, F, hq, hR, M, n, h2, h6, hang⟩ := h g hg C hm
+  have hk : F.kappa = 3 / 4 := kappa_of_three F hq
+  refine ⟨ι, hι, F, hR, by rw [hk]; norm_num, M, ?_⟩
+  rw [linkTerm_of_corner h2 hang, hk]
+  exact cos_sq_corner_le h2 h6
+
+/-- **The terminal from the steps at the mapped corners.** -/
+theorem jointExistenceWithGap_of_corner (h : CornerClassInput) : JointExistenceWithGap :=
+  jointExistenceWithGap_of_area (areaClassInput_of_corner h)
+
+/-- **H′ (open).** -/
+theorem cornerClassInput : CornerClassInput := by
+  sorry
+
+theorem jointExistenceWithGap_of_cornerPath : JointExistenceWithGap :=
+  jointExistenceWithGap_of_corner cornerClassInput
+
+end corners
+
+/-! ### The Miller planes in their cube group (Tom: "the miller planes 111 a the 3 colours of the trainages face
+and the miller plans 100 are the colour by colours frieke involution frobieus swaps", "on the vertexs") -/
+
+section miller
+
+open YM CubeSkeleton
+
+/-- **The swap of one colour**: the reflection in the `(100)` plane perpendicular to the space axis `k`, one sign
+flipped and every axis kept. -/
+def colourSwap (k : Fin 3) : Signed := ⟨Equiv.refl _, fun i => decide (i = Fin.castSucc k)⟩
+
+/-- The three colours cycled: `e₀ → e₁ → e₂ → e₀`, time kept. -/
+def cyclePerm : Equiv.Perm (Fin 4) where
+  toFun := ![1, 2, 0, 3]
+  invFun := ![2, 0, 1, 3]
+  left_inv := by decide
+  right_inv := by decide
+
+/-- **The colour cycle**: a third of a turn about `[111]`, cycling the vertices of the `(111)` triangle. -/
+def colourCycle : Signed := ⟨cyclePerm, fun _ => false⟩
+
+/-- The quarter turn in the `(100)`-type plane of the axes `0, 1`. -/
+def quarterTurn : Signed := ⟨Equiv.swap 0 1, fun i => decide (i = 0)⟩
+
+/-- A colour swap is a cube move. -/
+theorem colourSwap_mem (k : Fin 3) : colourSwap k ∈ cubeGroup := by
+  refine ⟨rfl, ?_⟩
+  fin_cases k <;> decide
+
+/-- **A colour swap keeps every colour**: it permutes no axis. -/
+theorem colourSwap_perm (k : Fin 3) : (colourSwap k).perm = Equiv.refl _ := rfl
+
+/-- **A colour swap is an involution.** -/
+theorem colourSwap_sq (k : Fin 3) : colourSwap k * colourSwap k = 1 := by
+  refine Signed.ext (by ext i; rfl) ?_
+  funext i
+  simp [colourSwap]
+
+/-- **The colour swaps commute.** -/
+theorem colourSwap_comm (k l : Fin 3) : colourSwap k * colourSwap l = colourSwap l * colourSwap k := by
+  refine Signed.ext (by ext i; rfl) ?_
+  funext i
+  simp only [Signed.mul_flip, colourSwap, Equiv.refl_apply]
+  exact Bool.xor_comm _ _
+
+/-- The colour cycle is a cube move. -/
+theorem colourCycle_mem : colourCycle ∈ cubeGroup := ⟨by decide, rfl⟩
+
+/-- **The colour cycle moves the vertices of the `(111)` triangle round**: `0 ↦ 1 ↦ 2 ↦ 0`, time fixed. -/
+theorem colourCycle_apply :
+    colourCycle.perm 0 = 1 ∧ colourCycle.perm 1 = 2 ∧ colourCycle.perm 2 = 0 ∧ colourCycle.perm 3 = 3 := by
+  decide
+
+/-- **The colour cycle has order three**: the `ℤ/3` of the corner `ρ`. -/
+theorem colourCycle_order : colourCycle ^ 3 = 1 ∧ colourCycle ≠ 1 := by
+  refine ⟨?_, fun h => ?_⟩
+  · rw [pow_three]
+    exact Signed.ext (Equiv.ext fun i => by fin_cases i <;> decide) (funext fun i => by fin_cases i <;> decide)
+  · have h0 := congrArg (fun s : Signed => s.perm 0) h
+    exact absurd h0 (by decide)
+
+/-- The quarter turn is a cube move. -/
+theorem quarterTurn_mem : quarterTurn ∈ cubeGroup := ⟨by decide, by decide⟩
+
+/-- **The quarter turn squares to two colour swaps**: the half turn in the plane is the swap of both of its colours. -/
+theorem quarterTurn_sq : quarterTurn * quarterTurn = colourSwap 0 * colourSwap 1 :=
+  Signed.ext (Equiv.ext fun i => by fin_cases i <;> decide) (funext fun i => by fin_cases i <;> decide)
+
+/-- **The quarter turn has order four**: the `ℤ/4` of the corner `i`. -/
+theorem quarterTurn_order : quarterTurn ^ 4 = 1 ∧ quarterTurn ^ 2 ≠ 1 := by
+  refine ⟨?_, fun h => ?_⟩
+  · rw [show (4 : ℕ) = 2 + 2 from rfl, pow_add, sq, quarterTurn_sq]
+    exact Signed.ext (Equiv.ext fun i => by fin_cases i <;> decide) (funext fun i => by fin_cases i <;> decide)
+  · rw [sq, quarterTurn_sq] at h
+    have h0 := congrArg (fun s : Signed => s.flip 0) h
+    exact absurd h0 (by decide)
+
+/-- **Every cube move is a permutation of the three colours followed by colour swaps**: `g = p · s` with `p`
+permuting the axes and flipping none, and `s` flipping signs and permuting none. -/
+theorem cube_eq_perm_mul_swaps (g : Signed) :
+    g = (⟨g.perm, fun _ => false⟩ : Signed) * ⟨Equiv.refl _, g.flip⟩ := by
+  refine Signed.ext (by ext i; rfl) ?_
+  funext i
+  simp
+
+/-- Both factors of a cube move are cube moves. -/
+theorem cube_factors_mem {g : Signed} (hg : g ∈ cubeGroup) :
+    (⟨g.perm, fun _ => false⟩ : Signed) ∈ cubeGroup ∧ (⟨Equiv.refl _, g.flip⟩ : Signed) ∈ cubeGroup :=
+  ⟨⟨hg.1, rfl⟩, ⟨rfl, hg.2⟩⟩
+
+end miller
+
+/-! ### The jitterbugging cell: the colour sheets and the Fricke swap of the two twists (Tom: "its the cell
+jitterbugging and the same colour verters create the sheets.. they swap by friend involution as it transforms",
+"its ricci flow compressing it", "yes") -/
+
+section jitterbug
+
+/-- The sign of a bit. -/
+def sgn (a : Bool) : ℝ := if a then 1 else -1
+
+/-- **A vertex of the cell at twist `t`, one twist**: colour `k` (its `k`-th coordinate zero), then `±1`, then `±t`.
+At `t = 1` the twelve vertices are the cuboctahedron's, at `t = 1/φ` the icosahedron's (three golden rectangles),
+at `t = 0` they meet in pairs at the octahedron's. -/
+def jitterA (t : ℝ) (k : Fin 3) (a b : Bool) : Fin 3 → ℝ := fun i =>
+  if i = k then 0 else if i = k + 1 then sgn a else sgn b * t
+
+/-- **The same vertex in the other twist**: colour `k`, then `±t`, then `±1`. -/
+def jitterB (t : ℝ) (k : Fin 3) (a b : Bool) : Fin 3 → ℝ := fun i =>
+  if i = k then 0 else if i = k + 1 then sgn a * t else sgn b
+
+/-- The colour cycle on a point: the coordinate `j` moved to `j + 1`. -/
+def cycleV (v : Fin 3 → ℝ) : Fin 3 → ℝ := ![v 2, v 0, v 1]
+
+/-- The colour swap of the axis `j` on a point: the reflection in its `(100)` plane. -/
+def flipV (j : Fin 3) (v : Fin 3 → ℝ) : Fin 3 → ℝ := fun i => if i = j then -v i else v i
+
+/-- The quarter turn in the plane of the axes `0, 1`: `(x, y, z) ↦ (−y, x, z)`. -/
+def quarterV (v : Fin 3 → ℝ) : Fin 3 → ℝ := ![-v 1, v 0, v 2]
+
+/-- **The colour sheet**: every vertex of colour `k` lies in the `(100)` plane of the axis `k`. -/
+theorem jitterA_sheet (t : ℝ) (k : Fin 3) (a b : Bool) : jitterA t k a b k = 0 := by
+  simp [jitterA]
+
+/-- **The `(111)` face**: the three vertices `(0, 1, t)`, `(t, 0, 1)`, `(1, t, 0)`, one of each colour, are at equal
+distances at every twist. -/
+theorem face_equilateral (t : ℝ) :
+    (∑ i, (jitterA t 0 true true i - jitterA t 1 true true i) ^ 2
+      = ∑ i, (jitterA t 1 true true i - jitterA t 2 true true i) ^ 2) ∧
+    (∑ i, (jitterA t 1 true true i - jitterA t 2 true true i) ^ 2
+      = ∑ i, (jitterA t 2 true true i - jitterA t 0 true true i) ^ 2) := by
+  simp [jitterA, sgn, Fin.sum_univ_three]
+  constructor <;> ring
+
+/-- **The colour cycle keeps the twist**: it takes the vertex of colour `k` to the vertex of colour `k + 1`. -/
+theorem cycle_jitterA (t : ℝ) (k : Fin 3) (a b : Bool) : cycleV (jitterA t k a b) = jitterA t (k + 1) a b := by
+  funext i
+  fin_cases k <;> fin_cases i <;> simp [cycleV, jitterA]
+
+/-- **A colour swap keeps the twist**: it changes signs and colours nothing. -/
+theorem flip_jitterA (t : ℝ) (j k : Fin 3) (a b : Bool) :
+    ∃ a' b' : Bool, flipV j (jitterA t k a b) = jitterA t k a' b' := by
+  refine ⟨if j = k + 1 then !a else a, if j = k + 2 then !b else b, ?_⟩
+  funext i
+  fin_cases j <;> fin_cases k <;> fin_cases i <;> cases a <;> cases b <;> simp [flipV, jitterA, sgn]
+
+/-- **The quarter turn exchanges the two twists**: it takes every vertex of the one twist to a vertex of the other,
+rotating each colour sheet a quarter turn in its plane. This is the swap of the sheets. -/
+theorem quarter_jitterA (t : ℝ) (k : Fin 3) (a b : Bool) :
+    ∃ (k' : Fin 3) (a' b' : Bool), quarterV (jitterA t k a b) = jitterB t k' a' b' := by
+  fin_cases k
+  · exact ⟨1, b, !a, by funext i; fin_cases i <;> cases a <;> cases b <;> simp [quarterV, jitterA, jitterB, sgn]⟩
+  · exact ⟨0, b, a, by funext i; fin_cases i <;> cases a <;> cases b <;> simp [quarterV, jitterA, jitterB, sgn]⟩
+  · exact ⟨2, !b, a, by funext i; fin_cases i <;> cases a <;> cases b <;> simp [quarterV, jitterA, jitterB, sgn]⟩
+
+/-- **At the cuboctahedron the two twists are one cell**: at `t = 1` the vertices coincide, label by label. -/
+theorem jitter_one (k : Fin 3) (a b : Bool) : jitterA 1 k a b = jitterB 1 k a b := by
+  funext i
+  simp [jitterA, jitterB]
+
+end jitterbug
+
+
+end
+
+end ProofPath
+
+end YangMills

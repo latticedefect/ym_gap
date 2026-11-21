@@ -1,0 +1,13 @@
+YMGap/ProofPath.lean:679:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:686:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:693:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:742:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:949:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1315:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1797:39: error(lean.unknownIdentifier): Unknown constant `Real.exp_lt_one.mpr`
+YMGap/ProofPath.lean:1807:34: error(lean.unknownIdentifier): Unknown constant `Real.exp_lt_one.mpr`
+YMGap/ProofPath.lean:1876:96: warning: Variable name `hρ` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

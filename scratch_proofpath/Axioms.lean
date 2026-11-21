@@ -113,3 +113,17 @@ open YangMills.ProofPath
 #print axioms familySliceVelocity_of_readsBoost
 #print axioms sliceVelocityInput_of_readsBoost
 #print axioms jointExistenceWithGap_of_readsBoost
+-- Part VI: the thermal side
+#print axioms velocity_gibbs
+#print axioms pair_defect_lorentz
+#print axioms tanh_pos'
+#print axioms hagedorn_tanh
+#print axioms below_hagedorn_iff
+#print axioms hagedorn_at_magic_angle
+#print axioms unit_defect_beats_hagedorn
+#print axioms spectrum_p_le_thermal
+#print axioms defect_le_thermal
+#print axioms familyPeriodDefect_of_thermo
+#print axioms sliceTransferBridge_of_thermo
+#print axioms jointExistenceWithGap_of_lightThermo
+#print axioms jointExistenceWithGap_of_boostThermo

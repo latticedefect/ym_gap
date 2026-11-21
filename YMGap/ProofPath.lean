@@ -9,6 +9,7 @@ import YMGap.QuarterTwist
 import YMGap.VortexDecay
 import YMGap.FluxCost
 import YMGap.SectorCycles
+import YMGap.HagedornGibbsBias
 
 /-!
 # The proof path as a skeleton: six named open steps, the rest proved (2026-11-21)
@@ -382,6 +383,44 @@ reading as Part II's G, on the slice spectra instead of the cube-fixed ratio. Th
 (it follows from a block start with the proved chess bound, `BlockPeriod.sliceTransferBridge_of_blockStart_chessBound`).
 In the lattice the gap is the mass shell `N ≥ 1`, kept by the boost; in the door it is a floor on the rapidity per
 unit time. The step between them, that their spectrum is a lattice of this kind, is the open reading.
+
+## Part VI: the thermal side
+
+Tom, the same day: "yeah but combine it with the thermo", "and the geometry that we ahve developed"; to building the
+thermal side in the light-cone variable: "Yes, build it".
+
+The light-cone door has two inputs: the velocity floor, and the thermal one, `TimeDefectRoute.SliceTransferBridge`
+(the excited states' part of the pairs at the torus's own period). With the proved chessboard bound
+(`familyChessBound`) the bridge follows from `FamilyPeriodDefect`, the time defect at the own period vanishing
+(`familyChessDefect_of_bound`, `sliceTransferBridge_of_chessDefect`). One variable carries all three sides:
+`t = tanh(β/2)`, `β` the gap times the period.
+
+* **Thermo.** **`velocity_gibbs`**: a pair's velocity is its Gibbs polarisation, the difference of the two
+  populations; for `(1, e^{−β})` it is `tanh(β/2)`. **`pair_defect_lorentz`**: a pair's time defect is
+  `log(2/(1 + v²))`, zero on the light cone and `log 2` at rest. **`spectrum_p_le_thermal`**: on any spectrum whose
+  excited levels are at most `ρ` times the vacuum, the time defect at `N ≥ N₀` is at most `2ρ^{N − N₀}` times the
+  excited weight at `N₀`: energy against the count of states.
+* **Hagedorn and the geometry.** `zV`, the single-letter function of the free gauge field on `S³`
+  (`HagedornGibbsBias`). **`hagedorn_tanh`**: `1 − z_V = (3t² − 1)/(2t³)`; **`below_hagedorn_iff`**: the count of
+  states converges (`z_V < 1`) exactly when `t² > 1/3`; **`hagedorn_at_magic_angle`**: the Hagedorn point is
+  `t² = cos²θ` for the turn `θ` of the norm-two half-step `1 + i + j` along `[111]`, whose double is the tetrahedral
+  angle (`BlockAndCurve.diagThree_magic`), the step that does not close in three dimensions. **`unit_defect_beats_hagedorn`**:
+  an `E₈` point of mass one off the perfect lattice moves at least at `√5/3`, the squeeze's speed, above `1/√3`.
+* **The join.** `SliceEntropy` (open per torus: the excited weight of their spectra at a period `N₀` is at most `K`).
+  **`defect_le_thermal`** (proved): a velocity floor `tanh(δ/2)` and that count bound their time defect at every
+  `N ≥ N₀` by `2K e^{−δ(N − N₀)}`, through the spectra of `SliceGaussLaw.slice_spectrum`.
+  `FamilyBelowHagedorn` (open: their tori grow in physical units, and the count is bounded at a period of bounded
+  physical length). **`familyPeriodDefect_of_thermo`**, **`sliceTransferBridge_of_thermo`**: the velocity floor and
+  the count give the thermal input. Doors **`jointExistenceWithGap_of_lightThermo`** (the light-cone door with its
+  bridge supplied: inputs the velocity floor and `FamilyBelowHagedorn`) and **`jointExistenceWithGap_of_boostThermo`**
+  (the squeeze's boost and the count).
+
+What it leaves. The bridge is no longer a separate input on this door: what replaces it is a bound on the count of
+excited states at one period of bounded physical length, uniform along the family. That count is the lattice side
+of the Hagedorn sum; the free computation on `S³` (`zV`) is a model, not their kernel, and nothing joins the two.
+By their indexing the physical side is the period `period p` (spacing `1/denominator N`, `side = period p ·
+denominator N`; `CubeA1gLevels`' account), which runs through all large volumes along `o.fuse`; that it tends to
+infinity is asked in `FamilyBelowHagedorn`, not proved here. The velocity floor is as open as in Part V.
 -/
 
 set_option autoImplicit false
@@ -1759,6 +1798,272 @@ theorem jointExistenceWithGap_of_readsBoost (h : FamilySliceReadsBoost)
   jointExistenceWithGap_of_surfaceGravity (sliceVelocityInput_of_readsBoost h) hB
 
 end lightcone
+
+/-! ## Part VI: the thermal side (Tom: "combine it with the thermo", "and the geometry that we ahve developed") -/
+
+section thermo
+
+open scoped Topology
+open Filter SurfaceGravity TraceConcentration
+
+/-- **The velocity of a pair is its Gibbs polarisation**: the difference of the two populations `x/(x + y)` and
+`y/(x + y)`. For the pair `(1, e^{−β})` it is `tanh(β/2)` (`SurfaceGravity.tanh_half`): the polarisation of a
+two-level system at inverse temperature `β`, the gap times the period. -/
+theorem velocity_gibbs (x y : ℝ) : velocity x y = x / (x + y) - y / (x + y) := by
+  unfold velocity
+  ring
+
+/-- **The time defect of a pair is its Lorentz factor**: `2 log(x + y) − log(x² + y²) = log(2/(1 + v²))`, `v` the
+pair's velocity. Zero on the light cone (`v = 1`), `log 2` at rest (`v = 0`, two equal levels). -/
+theorem pair_defect_lorentz {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    2 * Real.log (x + y) - Real.log (x ^ 2 + y ^ 2) = Real.log (2 / (1 + velocity x y ^ 2)) := by
+  have hs : x + y ≠ 0 := (add_pos hx hy).ne'
+  have hq : x ^ 2 + y ^ 2 ≠ 0 := by positivity
+  have e : 2 / (1 + velocity x y ^ 2) = (x + y) ^ 2 / (x ^ 2 + y ^ 2) := by
+    unfold velocity
+    field_simp
+    ring
+  rw [e, Real.log_div (pow_ne_zero 2 hs) hq, Real.log_pow]
+  push_cast
+  ring
+
+lemma tanh_pos' {s : ℝ} (hs : 0 < s) : 0 < Real.tanh s := by
+  have h := tanh_half (2 * s)
+  rw [show 2 * s / 2 = s by ring] at h
+  rw [h]
+  unfold velocity
+  have h1 : Real.exp (-(2 * s)) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  exact div_pos (by linarith) (by positivity)
+
+/-- The single-letter partition function of the free gauge field on `S³` at `x = e^{−β}` (`HagedornGibbsBias`). -/
+def zV (x : ℝ) : ℝ := 2 * x ^ 2 * (3 - x) / (1 - x) ^ 3
+
+/-- **The Hagedorn function in the light-cone variable**: for `β > 0`, `t = tanh(β/2)`,
+`1 − z_V(e^{−β}) = (3t² − 1)/(2t³)` (`HagedornGibbsBias.letter_tanh_form`). -/
+theorem hagedorn_tanh {β : ℝ} (hβ : 0 < β) :
+    1 - zV (Real.exp (-β)) = (3 * Real.tanh (β / 2) ^ 2 - 1) / (2 * Real.tanh (β / 2) ^ 3) := by
+  have hx1 : Real.exp (-β) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  have hx0 : 0 < Real.exp (-β) := Real.exp_pos _
+  have ht' : Real.tanh (β / 2) = (1 - Real.exp (-β)) / (1 + Real.exp (-β)) := tanh_half β
+  have ht0 : 0 < Real.tanh (β / 2) := tanh_pos' (by linarith)
+  have hrel : Real.exp (-β) * (1 + Real.tanh (β / 2)) = 1 - Real.tanh (β / 2) := by
+    rw [ht']
+    field_simp
+    ring
+  have h1x : (1 - Real.exp (-β)) ^ 3 ≠ 0 := pow_ne_zero 3 (by linarith)
+  have ht3 : 2 * Real.tanh (β / 2) ^ 3 ≠ 0 := mul_ne_zero two_ne_zero (pow_ne_zero 3 ht0.ne')
+  unfold zV
+  rw [one_sub_div h1x, div_eq_div_iff h1x ht3]
+  linear_combination Framework.Substrate.HagedornGibbsBias.letter_tanh_form _ _ hrel
+
+/-- **Colder than Hagedorn exactly when the pair moves faster than `1/√3`**: for `β > 0`, the single-letter sum is
+below one, so the count of states converges, exactly when `tanh(β/2)² > 1/3`. -/
+theorem below_hagedorn_iff {β : ℝ} (hβ : 0 < β) : zV (Real.exp (-β)) < 1 ↔ 1 / 3 < Real.tanh (β / 2) ^ 2 := by
+  have h := hagedorn_tanh hβ
+  have ht := tanh_pos' (half_pos hβ)
+  have hd : 0 < 2 * Real.tanh (β / 2) ^ 3 := by have := pow_pos ht 3; linarith
+  constructor
+  · intro hz
+    have h0 : 0 < (3 * Real.tanh (β / 2) ^ 2 - 1) / (2 * Real.tanh (β / 2) ^ 3) := by rw [← h]; linarith
+    have h1 := (div_pos_iff_of_pos_right hd).mp h0
+    linarith
+  · intro ht2
+    have h0 : 0 < (3 * Real.tanh (β / 2) ^ 2 - 1) / (2 * Real.tanh (β / 2) ^ 3) := div_pos (by linarith) hd
+    rw [← h] at h0
+    linarith
+
+/-- **The Hagedorn point is at the magic angle**: the free gauge field reaches its Hagedorn point exactly when the
+pair's velocity `tanh(β/2)` is the cosine of the magic angle, the turn of the norm-two half-step `1 + i + j` along
+`[111]`, twice of which is the tetrahedral angle (`BlockAndCurve.diagThree_magic`): the step that does not close in
+three dimensions. -/
+theorem hagedorn_at_magic_angle {β : ℝ} (hβ : 0 < β) :
+    zV (Real.exp (-β)) = 1 ↔
+      Real.tanh (β / 2) ^ 2 = Real.cos (QuaternionLadder.angle BlockAndCurve.diagThree) ^ 2 := by
+  rw [BlockAndCurve.diagThree_magic.1]
+  have h := hagedorn_tanh hβ
+  have ht := tanh_pos' (half_pos hβ)
+  have hd : 2 * Real.tanh (β / 2) ^ 3 ≠ 0 := mul_ne_zero two_ne_zero (pow_ne_zero 3 ht.ne')
+  constructor
+  · intro hz
+    rw [hz, sub_self] at h
+    have h3 := (div_eq_zero_iff.mp h.symm).resolve_right hd
+    linarith
+  · intro ht2
+    have h3 : 3 * Real.tanh (β / 2) ^ 2 - 1 = 0 := by rw [ht2]; norm_num
+    rw [h3, zero_div] at h
+    linarith
+
+/-- **A unit defect moves faster than the Hagedorn velocity**: an `E₈` point of mass `N = 1` off the perfect lattice
+moves at least at `√5/3`, the speed of one level of the squeeze, and `(√5/3)² = 5/9 > 1/3`. -/
+theorem unit_defect_beats_hagedorn (x : E8Block.Ico) (hx : x ≠ CubeSkeleton.icoZero) (hB : E8Block.Ico.B x ≠ 0)
+    (hN : E8Block.Ico.N x = 1) :
+    (Real.sqrt 5 / 3) ^ 2 ≤ velocity (E8Block.Ico.par x) (E8Block.Ico.perp x) ^ 2 ∧
+      (1 : ℝ) / 3 < (Real.sqrt 5 / 3) ^ 2 := by
+  have h := weak_speed_floor x hx hB
+  rw [hN] at h
+  have h5 : (Real.sqrt 5 / 3) ^ 2 = 5 / 9 := by
+    rw [div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  rw [h5]
+  norm_num at h
+  exact ⟨h, by norm_num⟩
+
+/-- **The thermal bound on a spectrum**: if every excited level is at most `ρ` times the vacuum, the time defect at
+a period `N ≥ N₀` is at most twice the Boltzmann factor `ρ^{N − N₀}` times the excited weight at `N₀`,
+`Σ_{i ≠ top} (λᵢ/λ_top)^{N₀}`: energy against the count of states. -/
+theorem spectrum_p_le_thermal {ι : Type*} [Fintype ι] [DecidableEq ι] (S : Spectrum ι) {ρ : ℝ}
+    (hr : ∀ i, i ≠ S.top → S.lam i ≤ ρ * S.lam S.top) {N₀ N : ℕ} (hN : N₀ ≤ N) :
+    S.p N ≤ 2 * ρ ^ (N - N₀) * ∑ i ∈ Finset.univ.erase S.top, (S.lam i / S.lam S.top) ^ N₀ := by
+  have hL0 : 0 < S.lam S.top := S.top_pos
+  have hr0 : ∀ i, 0 ≤ S.lam i / S.lam S.top := fun i => div_nonneg (S.nonneg i) hL0.le
+  have hrρ : ∀ i, i ≠ S.top → S.lam i / S.lam S.top ≤ ρ := fun i hi => (div_le_iff₀ hL0).mpr (hr i hi)
+  have hZ : ∀ n : ℕ, S.Z n = S.lam S.top ^ n *
+      (1 + ∑ i ∈ Finset.univ.erase S.top, (S.lam i / S.lam S.top) ^ n) := by
+    intro n
+    unfold Spectrum.Z
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ S.top), mul_add, mul_one, Finset.mul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [div_pow, mul_div_cancel₀ _ (pow_ne_zero _ hL0.ne')]
+  set s : ℕ → ℝ := fun n => ∑ i ∈ Finset.univ.erase S.top, (S.lam i / S.lam S.top) ^ n with hs
+  have hs0 : ∀ n, 0 ≤ s n := fun n => Finset.sum_nonneg fun i _ => pow_nonneg (hr0 i) n
+  have h1 : 0 < 1 + s N := by linarith [hs0 N]
+  have h2 : 1 ≤ 1 + s (2 * N) := by linarith [hs0 (2 * N)]
+  have hp : S.p N ≤ 2 * Real.log (1 + s N) := by
+    unfold Spectrum.p
+    rw [hZ N, hZ (2 * N), Real.log_mul (pow_ne_zero _ hL0.ne') h1.ne',
+      Real.log_mul (pow_ne_zero _ hL0.ne') (by linarith), Real.log_pow, Real.log_pow]
+    have key : 2 * ((N : ℝ) * Real.log (S.lam S.top) + Real.log (1 + s N)) -
+        (((2 * N : ℕ) : ℝ) * Real.log (S.lam S.top) + Real.log (1 + s (2 * N)))
+        = 2 * Real.log (1 + s N) - Real.log (1 + s (2 * N)) := by
+      push_cast
+      ring
+    rw [key]
+    have := Real.log_nonneg h2
+    linarith
+  have hlog : Real.log (1 + s N) ≤ s N := by
+    have := Real.log_le_sub_one_of_pos h1
+    linarith
+  have hsN : s N ≤ ρ ^ (N - N₀) * s N₀ := by
+    simp only [hs]
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun i hi => ?_
+    have hi' : i ≠ S.top := Finset.ne_of_mem_erase hi
+    have e : (S.lam i / S.lam S.top) ^ N = (S.lam i / S.lam S.top) ^ N₀ * (S.lam i / S.lam S.top) ^ (N - N₀) := by
+      rw [← pow_add]
+      congr 1
+      omega
+    rw [e, mul_comm (ρ ^ (N - N₀))]
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (hr0 i) (hrρ i hi') _) (pow_nonneg (hr0 i) _)
+  calc S.p N ≤ 2 * Real.log (1 + s N) := hp
+    _ ≤ 2 * s N := by linarith
+    _ ≤ 2 * (ρ ^ (N - N₀) * s N₀) := by linarith
+    _ = 2 * ρ ^ (N - N₀) * s N₀ := by ring
+
+/-- **The count of states at a period (open, per torus)**: for every family of finite spectra whose traces converge to
+their partition functions, eventually the excited weight at the period `N₀`, `Σ_{i ≠ top} (λᵢ/λ_top)^{N₀}`, is at
+most `K`. The lattice counterpart of the single-letter sum below its Hagedorn point. -/
+def SliceEntropy (G : YM.Gauge) (β : ℝ) (n : YM.Lattice.Side) (N₀ : ℕ) (K : ℝ) : Prop :=
+  ∀ (d : ℕ → ℕ) (S : ∀ j, Spectrum (Fin (d j))),
+    (∀ N, 0 < N → Tendsto (fun j => (S j).Z N) atTop
+      (𝓝 (SliceGaussLaw.periodZ (G := G) (n := n) YM.timeAxis β N).re)) →
+    ∀ᶠ j in atTop, ∑ i ∈ Finset.univ.erase (S j).top, ((S j).lam i / (S j).lam (S j).top) ^ N₀ ≤ K
+
+/-- **The thermal bound on their torus**: a velocity floor `tanh(δ/2)` and the count `K` at `N₀` bound the time
+defect of their partition functions at every period `N ≥ N₀` by `2K e^{−δ(N − N₀)}`. -/
+theorem defect_le_thermal {G : YM.Gauge} {β : ℝ} (hβ : 0 ≤ β) {n : YM.Lattice.Side} {δ K : ℝ} {N₀ N : ℕ}
+    (hN₀ : 0 < N₀) (hN : N₀ ≤ N) (hv : SliceVelocity G β n (Real.tanh (δ / 2)))
+    (hS : SliceEntropy G β n N₀ K) :
+    SliceDoubling.defect (G := G) (n := n) YM.timeAxis β N ≤ 2 * K * Real.exp (-(δ * ((N - N₀ : ℕ) : ℝ))) := by
+  obtain ⟨d, S, hconv⟩ := SliceGaussLaw.slice_spectrum (G := G) (n := n) YM.timeAxis β hβ
+  have hNpos : 0 < N := lt_of_lt_of_le hN₀ hN
+  have h2N : 0 < 2 * N := by omega
+  have hlim : Tendsto (fun j => (S j).p N) atTop
+      (𝓝 (SliceDoubling.defect (G := G) (n := n) YM.timeAxis β N)) := by
+    unfold Spectrum.p SliceDoubling.defect
+    have h1 := (hconv N hNpos).log (SliceDoubling.periodZ_pos (G := G) (n := n) YM.timeAxis β hβ hNpos).ne'
+    have h2 := (hconv (2 * N) h2N).log (SliceDoubling.periodZ_pos (G := G) (n := n) YM.timeAxis β hβ h2N).ne'
+    exact (h1.const_mul 2).sub h2
+  refine le_of_tendsto hlim ?_
+  filter_upwards [hv d S hconv, hS d S hconv] with j hjv hjs
+  have key : velocity 1 (Real.exp (-δ)) = (1 - Real.exp (-δ)) / (1 + Real.exp (-δ)) := rfl
+  have hρ : ∀ i, i ≠ (S j).top → (S j).lam i ≤ Real.exp (-δ) * (S j).lam (S j).top := by
+    intro i hi
+    have h0 := hjv i hi
+    rw [tanh_half, key] at h0
+    have h1 := (ratio_le_iff_velocity (S j).top_pos ((S j).nonneg i) (Real.exp_pos (-δ))).mpr h0
+    exact (div_le_iff₀ (S j).top_pos).mp h1
+  calc (S j).p N
+      ≤ 2 * Real.exp (-δ) ^ (N - N₀) *
+          ∑ i ∈ Finset.univ.erase (S j).top, ((S j).lam i / (S j).lam (S j).top) ^ N₀ :=
+        spectrum_p_le_thermal (S j) hρ hN
+    _ ≤ 2 * Real.exp (-δ) ^ (N - N₀) * K :=
+        mul_le_mul_of_nonneg_left hjs (by positivity)
+    _ = 2 * K * Real.exp (-(δ * ((N - N₀ : ℕ) : ℝ))) := by
+        rw [← Real.exp_nat_mul]
+        ring_nf
+
+/-- **Below the Hagedorn point along the family (open)**: their tori grow without bound in physical units, and for
+some `K` and some physical length `L₀`, at all large lattices, the excited weight of their time transfer spectra at
+a period `N₀` of physical length at most `L₀` is at most `K`. -/
+def FamilyBelowHagedorn : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S →
+      Tendsto (fun x => VortexDecay.physSide C x) o.fuse atTop ∧
+      ∃ K L₀ : ℝ, ∀ᶠ x in o.fuse, ∃ N₀ : ℕ, 0 < N₀ ∧ N₀ ≤ ((C.side x.1 x.2 : ℕ+) : ℕ) ∧
+        C.S.a x.1 * N₀ ≤ L₀ ∧ SliceEntropy g.core (C.beta x.1 x.2) (C.side x.1 x.2) N₀ K
+
+/-- **The light cone and the count of states give the thermal input**: the velocity floor along the family and the
+count below the Hagedorn point make the time defect at the torus's own period vanish (`FamilyPeriodDefect`). -/
+theorem familyPeriodDefect_of_thermo (hV : FamilySliceVelocityInput) (hH : FamilyBelowHagedorn) :
+    FamilyPeriodDefect := by
+  intro g hg C hm o S F ε hε
+  obtain ⟨Δ, hΔ, hfv⟩ := hV g hg C hm o S F
+  obtain ⟨hgrow, K, L₀, hK⟩ := hH g hg C hm o S F
+  have hT : ∀ᶠ x in o.fuse,
+      2 * |K| * Real.exp (-(Δ * (VortexDecay.physSide C x + -L₀))) < ε := by
+    have h1 := (tendsto_atTop_add_const_right _ (-L₀) hgrow).const_mul_atTop hΔ
+    have h2 := (Real.tendsto_exp_neg_atTop_nhds_zero.comp h1).const_mul (2 * |K|)
+    rw [mul_zero] at h2
+    exact h2.eventually (gt_mem_nhds hε)
+  filter_upwards [hfv, hK, hT] with x hx1 hx2 hx3
+  obtain ⟨N₀, hN₀, hN₀s, hL, hent⟩ := hx2
+  have hd := defect_le_thermal (TimeDefectRoute.beta_nonneg hm x.1 x.2) hN₀ hN₀s hx1 hent
+  have hcast : (((((C.side x.1 x.2 : ℕ+) : ℕ) - N₀ : ℕ)) : ℝ) = (((C.side x.1 x.2 : ℕ+) : ℕ) : ℝ) - N₀ := by
+    rw [Nat.cast_sub hN₀s]
+  rw [hcast] at hd
+  have hexp : Real.exp (-(Δ * C.S.a x.1 * ((((C.side x.1 x.2 : ℕ+) : ℕ) : ℝ) - N₀)))
+      ≤ Real.exp (-(Δ * (VortexDecay.physSide C x + -L₀))) := by
+    apply Real.exp_le_exp.mpr
+    unfold VortexDecay.physSide
+    nlinarith
+  have hK' : 2 * K * Real.exp (-(Δ * C.S.a x.1 * ((((C.side x.1 x.2 : ℕ+) : ℕ) : ℝ) - N₀)))
+      ≤ 2 * |K| * Real.exp (-(Δ * (VortexDecay.physSide C x + -L₀))) := by
+    have e1 := Real.exp_pos (-(Δ * C.S.a x.1 * ((((C.side x.1 x.2 : ℕ+) : ℕ) : ℝ) - N₀)))
+    have hk := le_abs_self K
+    have hk0 := abs_nonneg K
+    nlinarith
+  unfold periodDefect
+  exact lt_of_le_of_lt (hd.trans hK') hx3
+
+/-- **The slice transfer bridge from the light cone and the count of states**, with the proved chessboard bound
+(`familyChessBound`). -/
+theorem sliceTransferBridge_of_thermo (hV : FamilySliceVelocityInput) (hH : FamilyBelowHagedorn) :
+    TimeDefectRoute.SliceTransferBridge :=
+  sliceTransferBridge_of_chessDefect (familyChessDefect_of_bound familyChessBound (familyPeriodDefect_of_thermo hV hH))
+
+/-- **The terminal from the light cone and the count of states**: the light-cone door with its thermal input
+supplied. -/
+theorem jointExistenceWithGap_of_lightThermo (hV : FamilySliceVelocityInput) (hH : FamilyBelowHagedorn) :
+    JointExistenceWithGap :=
+  jointExistenceWithGap_of_surfaceGravity hV (sliceTransferBridge_of_thermo hV hH)
+
+/-- **The terminal from the squeeze's boost and the count of states**. -/
+theorem jointExistenceWithGap_of_boostThermo (h : FamilySliceReadsBoost) (hH : FamilyBelowHagedorn) :
+    JointExistenceWithGap :=
+  jointExistenceWithGap_of_lightThermo (sliceVelocityInput_of_readsBoost h) hH
+
+end thermo
 
 
 end

@@ -1,0 +1,12 @@
+YMGap/CubeTransfer.lean:299:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  (↑(Fintype.card Γ))⁻¹ • Fintype.card Γ • avgMat = avgMat
+
+d : ℕ
+Γ : Type u_1
+inst✝² : Group Γ
+inst✝¹ : MulAction Γ (Fin d)
+inst✝ : Fintype Γ
+⊢ (↑(Fintype.card Γ))⁻¹ • Fintype.card Γ • avgMat = avgMat
+EXIT 1

@@ -1,0 +1,77 @@
+YMGap/CubeTransferQuad.lean:71:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeTransfer.symPiece_sq`:
+  [Group Γ]
+  [DecidableEq Γ]
+  [MulAction Γ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group Γ] [DecidableEq Γ] [MulAction Γ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeTransferQuad.lean:78:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeTransfer.symSample_move`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeTransferQuad.lean:84:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeTransfer.symSample_conjTranspose`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeTransferQuad.lean:92:48: error(lean.unknownIdentifier): Unknown identifier `Analysis.NNKernel`
+YMGap/CubeTransferQuad.lean:135:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.362 • ?m.363
+in the target expression
+  (↑((∏ x, Q.mass μ (i x)) / ↑(Fintype.card Γ) ^ (n + 1)) * cycle k fun a => g a • Q.tag (i a)) =
+    ↑((↑(Fintype.card Γ) ^ (n + 1))⁻¹ * ∏ a, Q.mass μ (i a)) * cycle k fun a => g a • Q.tag (i a)
+
+X : Type u_1
+inst✝⁴ : MeasurableSpace X
+μ : Measure X
+Γ : Type u_2
+inst✝³ : Group Γ
+inst✝² : Fintype Γ
+inst✝¹ : DecidableEq Γ
+inst✝ : MulAction Γ X
+Q : Quad X
+n : ℕ
+k : Fin (n + 1) → K X
+hw :
+  (YM.Holder.combine fun a => symSample μ Γ Q (k a)) = YM.Holder.combine fun a => of (of.symm (symSample μ Γ Q (k a)))
+g : Fin (n + 1) → Γ
+x✝¹ : g ∈ Finset.univ
+i : Fin (n + 1) → Fin Q.size
+x✝ : i ∈ Finset.univ
+p : Fin (n + 1) → Γ × Fin Q.size := fun a => (g a, i a)
+hp : p = fun a => (g a, i a)
+he : ∏ a, symPiece μ Γ Q (p ((finRotate (n + 1)) a)) = ∏ a, symPiece μ Γ Q (p a)
+hc :
+  cycle (fun j => of.symm (symSample μ Γ Q (k j))) p =
+    (∏ a, symPiece μ Γ Q (p a) * symPiece μ Γ Q (p a)) * cycle k fun a => g a • Q.tag (i a)
+⊢ (↑((∏ x, Q.mass μ (i x)) / ↑(Fintype.card Γ) ^ (n + 1)) * cycle k fun a => g a • Q.tag (i a)) =
+    ↑((↑(Fintype.card Γ) ^ (n + 1))⁻¹ * ∏ a, Q.mass μ (i a)) * cycle k fun a => g a • Q.tag (i a)
+YMGap/CubeTransferQuad.lean:129:39: warning: This simp argument is unused:
+  Matrix.of_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [Equiv.symm_apply_apply, M̵a̵t̵r̵i̵x̵.̵o̵f̵_̵a̵p̵p̵l̵y̵,̵ ̵Finset.prod_mul_distrib, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubeTransferQuad.lean:143:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeTransfer.integral_moved_cycle`:
+  [Fintype Γ]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeTransferQuad.lean:166:8: error: Type mismatch
+  YM.Holder.combine fun a => symSample μ Γ (Quad.shrink X i) (V a)
+has type
+  YM.Holder.M (Γ × Fin (Quad.shrink X i).size)
+of sort `Type u_2` but is expected to have type
+  ℂ
+of sort `Type`
+YMGap/CubeTransferQuad.lean:167:8: error: Failed to rewrite using equation theorems for `YM.Holder.combine`
+YMGap/CubeTransferQuad.lean:170:11: error: Invalid argument: Variable `ht` is not a proposition or let-declaration
+YMGap/CubeTransferQuad.lean:170:11: error: `simp` made no progress
+EXIT 1

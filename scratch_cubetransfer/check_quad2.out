@@ -1,0 +1,64 @@
+YMGap/CubeTransferQuad.lean:71:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeTransfer.symPiece_sq`:
+  [Group Γ]
+  [DecidableEq Γ]
+  [MulAction Γ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group Γ] [DecidableEq Γ] [MulAction Γ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeTransferQuad.lean:78:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeTransfer.symSample_move`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeTransferQuad.lean:84:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeTransfer.symSample_conjTranspose`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeTransferQuad.lean:143:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeTransfer.integral_moved_cycle`:
+  [Fintype Γ]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeTransferQuad.lean:173:80: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  closed μ (k :: l) = Fintype.card Γ ^ (l.length + 1) • (↑(Fintype.card Γ) ^ (l.length + 1))⁻¹ • closed μ (k :: l)
+
+X : Type u_1
+inst✝⁹ : MeasurableSpace X
+μ : Measure X
+Γ : Type u_2
+inst✝⁸ : Group Γ
+inst✝⁷ : Fintype Γ
+inst✝⁶ : DecidableEq Γ
+inst✝⁵ : MulAction Γ X
+inst✝⁴ : MetricSpace X
+inst✝³ : BorelSpace X
+inst✝² : CompactSpace X
+inst✝¹ : SecondCountableTopology X
+inst✝ : IsFiniteMeasure μ
+hcont :
+  ∀ (f : Γ),
+    Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, PseudoMetricSpace.toUniformSpace.toTopologicalSpace]
+      fun x => f • x
+hmp : ∀ (f : Γ), MeasurePreserving (fun x => f • x) μ μ
+k : K X
+l : List (K X)
+hp : k :: l ≠ []
+h : ∀ i ∈ k :: l, Continuous[instTopologicalSpaceProd, _] (uncurry i)
+V : Fin (l.length + 1) → K X := (k :: l).get
+he : List.ofFn V = k :: l
+hV : ∀ (a : Fin (l.length + 1)), Continuous[instTopologicalSpaceProd, _] (uncurry (V a))
+ht :
+  ∀ (i : ℕ),
+    (List.map (symSample μ Γ (Quad.shrink X i)) (k :: l)).prod.trace =
+      trace (YM.Holder.combine fun a => symSample μ Γ (Quad.shrink X i) (V a))
+⊢ closed μ (k :: l) = Fintype.card Γ ^ (l.length + 1) • (↑(Fintype.card Γ) ^ (l.length + 1))⁻¹ • closed μ (k :: l)
+YMGap/CubeTransferQuad.lean:180:9: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+EXIT 1

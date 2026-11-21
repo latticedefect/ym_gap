@@ -1,0 +1,7 @@
+YMGap/CubeTransfer.lean:297:11: error: `simp` made no progress
+YMGap/CubeTransfer.lean:796:55: warning: Variable name `hg` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EXIT 1

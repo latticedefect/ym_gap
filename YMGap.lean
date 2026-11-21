@@ -228,6 +228,8 @@ import YMGap.SheetBit
 import YMGap.BraidLadder
 import YMGap.BraidTime
 import YMGap.GoldenCubeGap
+import YMGap.CubeTransfer
+import YMGap.CubeTransferQuad
 import YMGap.GolayCode
 import YMGap.GolayQR
 import YMGap.GolayOctads

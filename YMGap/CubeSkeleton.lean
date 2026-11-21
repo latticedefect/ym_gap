@@ -1,6 +1,7 @@
 import YMGap.CubeAction
 import YMGap.CubeVacuum
 import YMGap.CubeDefect
+import YMGap.CubeA1g
 
 /-!
 # The cube route as a skeleton: the remaining steps as named statements, the assembly proved (2026-11-20)
@@ -35,7 +36,8 @@ permutes. What is left is said below as statements, in the order the assembly us
   `CubeSlab.pulse_invariant`: a cube-invariant symbol gives a cube-invariant kernel. S3a (`orbitSlab_symbol`) is now
   proved: `CubeOrbitSlab` (the symbol of their slab is the orbit insertion on the filled lattice) and `CubeStem`
   (`stem_moveTest_of`: a moved test is the test on the pulled-back lattice, off the seam of the torus). **S3 has no
-  `sorry`.**
+  `sorry`.** A cube-adapted form also carries the limits of its cube-fixed traces, `re tr(Hᴺ P) → re ZA(N)`
+  (`CubeChessSym.symHeat_avg_tendsto`, from the twisted learns `symMat_twist_tendsto`, `symMat_avg_tendsto`).
 * **S4 `vacuum_fixed` (filled: `YMGap/CubeVacuum.lean`, no `sorry`; Perron–Frobenius).** For a positive semidefinite matrix with real
   nonnegative entries invariant under a group acting on its indices, the block of the fixed states attains the
   largest eigenvalue (the hypothesis of `CubeQuad.labelled_iff`). Needs: Rayleigh quotients (`|v|` entrywise is a top
@@ -45,9 +47,14 @@ permutes. What is left is said below as statements, in the order the assembly us
   sufficient condition, the block start along the family, is proved in `CubeDefect`
   (`periodDefect_of_blockStartAt`); it is not the open step here, because the block start is line A's start and in
   its all-group form gives the terminal by itself, which would make S6 superfluous.
-* **S6 `a1gRatio_connected` (open: the gap).** At every simple connected group and family there is `n > 0` such that,
-  at all large lattices, on every cube-adapted form the eigenvalues of the cube-fixed block other than the top are
-  eventually at most `φ^{−n a}` times the top: `n` rungs per unit of physical time on the A₁g states.
+* **S6 `a1gRung_connected` (open: the gap, on the A₁g partition functions).** At every simple connected group and
+  family there is `n > 0` such that at all large lattices, at one time period `N > 0`,
+  `(ZA(N)² − ZA(2N)) ZA(N)² < 2 φ^{−n a N} ZA(2N)²`, with `ZA(N) = (1/48) Σ_g twistZ g N` the average over the cube of
+  the slice's partition functions at time period `N` closed through the cube move `g` (`CubeTwistTrace`; no
+  quadrature, no eigenvalue, no test). **`a1gRatio_connected` is a theorem from it** (`CubeA1g.a1gRatio_of_rung`,
+  through the twisted learns and the vacuum in the fixed block): on every cube-adapted form the eigenvalues of the
+  cube-fixed block other than the top are eventually at most `φ^{−n a}` times the top, `n` rungs per unit of physical
+  time on the A₁g states. Until the twisted learns (2026-11-20) the ratio itself was the open step.
 
 ## The assembly (no further `sorry`)
 
@@ -195,11 +202,31 @@ theorem periodDefect_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : Connecte
     ∀ ε : ℝ, 0 < ε → ∀ᶠ x in o.fuse, periodDefect C x < ε := by
   sorry
 
+/-- **S6 (open: the gap, on the A₁g partition functions).** At every simple connected group and every family their
+construction returns (penalty one), the A₁g rung (`CubeA1g.A1gRungAt`): there is `n > 0` such that at all large
+lattices, at one time period `N > 0` of that lattice, `(ZA(N)² − ZA(2N)) ZA(N)² < 2 φ^{−n a N} ZA(2N)²`, where
+`ZA(N) = (1/48) Σ_g twistZ g N` is the average over the cube of the slice's partition functions at time period `N`
+closed through the cube move `g` (`CubeTwistTrace.twistZ`, `ZA`; at `g = 1` it is their `closed` of `N` copies of
+`heat`, `twistZ_one`). No quadrature level, no eigenvalue and no test enters.
+
+It replaces the ratio on the quadrature forms as the open step (2026-11-20; Tom: "deploy an opus on the twisted
+symSample_learns"): the ratio follows from it (`a1gRatio_connected` below), because
+`(ZA(N)² − ZA(2N)) ZA(N)² / (2 ZA(2N)²)` bounds `(λ₁/λ₀)ᴺ` on the cube-fixed block from above at every quadrature level
+(`CubeA1g.ratio_of_traces`) and the block traces tend to `ZA` (`blockTrace_tendsto`). It is sufficient for the ratio.
+The converse, with an arbitrarily small loss in `n`, needs the limit of the block spectra to be the spectrum of a
+trace-class operator and is not proved in Lean. Not proved either: `twistZ` real and nonnegative, and its
+identification with a Wilson partition function on the lattice glued through `g`. -/
+theorem a1gRung_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedStart.ConnectedGroup g)
+    (C : YM.Family g.core) (hm : C.Makes) (hpen : C.path.levels.clock.kernel.penalty = 1) (o : YM.Extraction.Order)
+    (S : YM.Table C.book) (F : YM.Spec.Final C o S) : A1gRungAt C o := by
+  sorry
+
 open YangMills.GoldenCubeGap YangMills.H4Fold in
-/-- **S6 (open: the gap).** At every simple connected group and every family their construction returns (penalty
-one) there is `n > 0` such that for every orbit family, at all large lattices, on every cube-adapted form, the
-eigenvalues of the cube-fixed block other than the top are eventually at most `φ^{−n a}` times the top: `n` rungs per
-unit of physical time on the A₁g states. -/
+/-- **The ratio on the cube-fixed block** (a theorem from S6 by `CubeA1g.a1gRatio_of_rung`; the open step itself
+until 2026-11-20). At every simple connected group and every family their construction returns (penalty one) there is
+`n > 0` such that for every orbit family, at all large lattices, on every cube-adapted form, the eigenvalues of the
+cube-fixed block other than the top are eventually at most `φ^{−n a}` times the top: `n` rungs per unit of physical
+time on the A₁g states. -/
 theorem a1gRatio_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedStart.ConnectedGroup g)
     (C : YM.Family g.core) (hm : C.Makes) (hpen : C.path.levels.clock.kernel.penalty = 1) (o : YM.Extraction.Order)
     (S : YM.Table C.book) (F : YM.Spec.Final C o S) :
@@ -207,8 +234,8 @@ theorem a1gRatio_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedSta
       ∀ᶠ x in o.fuse, ∀ Q : LatticeCubeChess C x W c, CubeAdapted Q →
         ∀ᶠ j in atTop, ∀ a : Fin (Q.d j), (true, a) ≠ Q.toCubeQuad.topB j →
           Q.toCubeQuad.lamB j (true, a) / Q.toCubeQuad.lamB j (Q.toCubeQuad.topB j)
-            ≤ rungFactor (n * C.S.a x.1) := by
-  sorry
+            ≤ rungFactor (n * C.S.a x.1) :=
+  a1gRatio_of_rung C o (a1gRung_connected g hg hc C hm hpen o S F)
 
 /-! ## The assembly -/
 

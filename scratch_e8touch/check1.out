@@ -1,0 +1,240 @@
+YMGap/E8Touch.lean:75:32: error(lean.unknownIdentifier): Unknown identifier `N`
+
+Note: It is not possible to treat `N` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:75:47: error(lean.unknownIdentifier): Unknown identifier `N`
+
+Note: It is not possible to treat `N` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:76:10: error(lean.unknownIdentifier): Unknown identifier `N_nonneg`
+YMGap/E8Touch.lean:75:54: error: unsolved goals
+x : Ico
+h : sorry ≠ 0
+⊢ 1 ≤ sorry
+YMGap/E8Touch.lean:80:38: error(lean.unknownIdentifier): Unknown identifier `N`
+
+Note: It is not possible to treat `N` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:80:53: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:80:61: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:81:8: error(lean.unknownIdentifier): Unknown identifier `N_eq_par_mul_perp`
+YMGap/E8Touch.lean:80:71: error: unsolved goals
+x : Ico
+h : sorry ≠ 0
+⊢ 1 ≤ sorry * sorry
+YMGap/E8Touch.lean:86:6: error(lean.unknownIdentifier): Unknown identifier `eq_inv_iff_mul_eq_one₀`
+YMGap/E8Touch.lean:84:42: error: unsolved goals
+hφ : 0 < φ ^ 2
+⊢ ψ ^ 2 = (φ ^ 2)⁻¹
+YMGap/E8Touch.lean:95:39: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:95:60: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:102:40: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:102:62: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:110:38: error(lean.unknownIdentifier): Unknown identifier `par`
+YMGap/E8Touch.lean:110:46: error(lean.unknownIdentifier): Unknown identifier `perp`
+YMGap/E8Touch.lean:113:37: error(lean.unknownIdentifier): Unknown identifier `par`
+YMGap/E8Touch.lean:113:45: error(lean.unknownIdentifier): Unknown identifier `perp`
+YMGap/E8Touch.lean:115:6: warning: declaration uses `sorry`
+YMGap/E8Touch.lean:120:37: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:120:54: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:121:11: error(lean.unknownIdentifier): Unknown identifier `up`
+
+Note: It is not possible to treat `up` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:124:6: error(lean.unknownIdentifier): Unknown identifier `par_up`
+YMGap/E8Touch.lean:121:47: error: unsolved goals
+x : Ico
+hp : 0 < sorry
+hq : 0 < sorry
+hφ : 0 < φ
+⊢ Real.log (sorry / sorry) = Real.log (sorry / sorry) + 4 * Real.log φ
+YMGap/E8Touch.lean:132:38: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:132:55: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:133:12: error(lean.unknownIdentifier): Unknown identifier `up`
+
+Note: It is not possible to treat `up` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:139:43: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:139:60: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:140:12: error(lean.unknownIdentifier): Unknown identifier `up`
+
+Note: It is not possible to treat `up` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:149:45: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:149:62: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:150:33: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:150:42: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:156:42: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:157:4: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:157:18: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:157:42: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:157:51: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:160:6: error(lean.unknownIdentifier): Unknown identifier `par_up`
+YMGap/E8Touch.lean:157:61: error: unsolved goals
+x : Ico
+hp : 0 < sorry
+hφ : 0 < φ
+hpne : sorry ≠ 0
+⊢ sorry / sorry = φ⁻¹ ^ 4 * (sorry / sorry)
+YMGap/E8Touch.lean:164:42: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:164:59: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:165:14: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:165:22: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:165:36: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:165:44: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:165:78: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:165:86: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:166:15: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:166:23: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:166:37: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:166:45: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:166:79: error(lean.unknownIdentifier): Unknown identifier `par`
+
+Note: It is not possible to treat `par` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:166:87: error(lean.unknownIdentifier): Unknown identifier `perp`
+
+Note: It is not possible to treat `perp` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/E8Touch.lean:168:16: error(lean.unknownIdentifier): Unknown identifier `par`
+YMGap/E8Touch.lean:168:24: error(lean.unknownIdentifier): Unknown identifier `perp`
+YMGap/E8Touch.lean:188:36: error(lean.unknownIdentifier): Unknown identifier `perp`
+YMGap/E8Touch.lean:188:46: error(lean.unknownIdentifier): Unknown identifier `perp`
+YMGap/E8Touch.lean:188:56: error(lean.unknownIdentifier): Unknown identifier `par`
+YMGap/E8Touch.lean:190:87: error(lean.unknownIdentifier): Unknown identifier `up`
+YMGap/E8Touch.lean:194:8: warning: declaration uses `sorry`
+YMGap/E8Touch.lean:194:70: warning: Variable name `hm` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/E8Touch.lean:195:5: warning: Variable name `h` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/E8Touch.lean:197:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:198:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:201:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:202:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:203:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:204:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:205:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:206:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:207:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:209:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/E8Touch.lean:197:2: warning: 'have hp : 0 < par x₀ := lt_of_lt_of_le hq hle' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/E8Touch.lean:198:2: warning: 'have h0 : 0 ≤ touchE x₀ := by
+  unfold touchE
+  exact div_nonneg (Real.log_nonneg ((one_le_div hq).mpr hle)) (by norm_num)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/E8Touch.lean:201:2: warning: 'have hlog := log_φ_pos' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/E8Touch.lean:202:2: warning: 'refine a1gRungAt_of_touch C hm o ⟨c, hc, ?_⟩' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/E8Touch.lean:203:2: warning: 'filter_upwards [hev] with x hx' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/E8Touch.lean:204:2: warning: 'obtain ⟨N, hN, k, hk, hs⟩ := hx' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/E8Touch.lean:205:2: warning: 'have hit := touchE_iterate x₀ hp hq k' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/E8Touch.lean:206:2: warning: 'refine ⟨N, hN, touchE (up^[k] x₀), ?_, hs, ?_⟩' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/E8Touch.lean:207:2: warning: '·
+  rw [hit]
+  positivity' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/E8Touch.lean:209:2: warning: '·
+  rw [hit]
+  have : (c * C.S.a x.1 * N + 2) * Real.log φ ≤ 2 * k * Real.log φ := mul_le_mul_of_nonneg_right hk hlog.le
+  linarith' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

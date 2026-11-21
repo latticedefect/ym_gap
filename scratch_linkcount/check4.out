@@ -1,0 +1,44 @@
+YMGap/LinkCount.lean:382:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  M h - (E v) (M h)
+in the target expression
+  Far E l (d - m) ((E v ∘SL M) ((E v) h) + (E v ∘SL M) (h - (E v) h)) ∧
+    Far E l (d - m - 1) (M h - ((E v ∘SL M) ((E v) h) + (E v ∘SL M) (h - (E v) h)))
+
+case pos
+H : Type u_1
+inst✝² : SeminormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℝ H
+ι : Type u_2
+E : ι → H →L[ℝ] H
+hEE : ∀ (v w : ι), Commute (E v) (E w)
+P : ι → Prop
+inst✝ : DecidablePred P
+v : ι
+l : List ι
+ih :
+  ∀ (M : H →L[ℝ] H),
+    (∀ w ∈ l, ¬P w → ∀ (x : H), (E w) (M x) = M ((E w) x)) →
+      ∀ (m : ℕ),
+        (List.filter (fun w => decide (P w)) l).length ≤ m → ∀ (d : ℕ) (h : H), Far E l d h → Far E l (d - m) (M h)
+M : H →L[ℝ] H
+hM : ∀ w ∈ v :: l, ¬P w → ∀ (x : H), (E w) (M x) = M ((E w) x)
+m : ℕ
+hm : (List.filter (fun w => decide (P w)) (v :: l)).length ≤ m
+d : ℕ
+h : H
+F0 : Far E l d ((E v) h)
+F1 : Far E l (d - 1) (h - (E v) h)
+hMl : ∀ w ∈ l, ¬P w → ∀ (x : H), (E w) (M x) = M ((E w) x)
+hv : P v
+hlen : (List.filter (fun w => decide (P w)) l).length + 1 ≤ m
+hN₀c : ∀ w ∈ l, ¬P w → ∀ (x : H), (E w) ((E v ∘SL M) x) = (E v ∘SL M) ((E w) x)
+hN₁c : ∀ w ∈ l, ¬P w → ∀ (x : H), (E w) ((M - E v ∘SL M) x) = (M - E v ∘SL M) ((E w) x)
+hm' : (List.filter (fun w => decide (P w)) l).length ≤ m - 1
+A0 : Far E l (d - (m - 1)) ((E v ∘SL M) ((E v) h))
+A1 : Far E l (d - 1 - (m - 1)) ((E v ∘SL M) (h - (E v) h))
+B0 : Far E l (d - (m - 1)) ((M - E v ∘SL M) ((E v) h))
+B1 : Far E l (d - 1 - (m - 1)) ((M - E v ∘SL M) (h - (E v) h))
+e0 : (E v) (M h) = (E v ∘SL M) ((E v) h) + (E v ∘SL M) (h - (E v) h)
+e1 : M h - (E v) (M h) = (M - E v ∘SL M) ((E v) h) + (M - E v ∘SL M) (h - (E v) h)
+⊢ Far E l (d - m) ((E v ∘SL M) ((E v) h) + (E v ∘SL M) (h - (E v) h)) ∧
+    Far E l (d - m - 1) (M h - ((E v ∘SL M) ((E v) h) + (E v ∘SL M) (h - (E v) h)))

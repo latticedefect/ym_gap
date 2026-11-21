@@ -1,0 +1,16 @@
+E8Touch.lean: scripts/lean_check.sh -o YMGap/E8Touch.lean (check4.out)
+exit 0, errors: 0, warnings: 0, sorry in source: 0
+axioms (scratch_e8touch/Axioms.lean):
+'YangMills.CubeSkeleton.horizons_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.N_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.ratio_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.touchE_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.freqE_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.propagator_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.e8_ergo_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.four_cosh_sq_touchE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.four_sinh_sq_touchE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.touch_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.A_up_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.energy_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.a1gRungAt_of_readsE8' depends on axioms: [propext, Classical.choice, Quot.sound]

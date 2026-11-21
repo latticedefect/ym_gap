@@ -1,0 +1,13 @@
+ErgoStiffness.lean: scripts/lean_check.sh -o YMGap/ErgoStiffness.lean (check2.out): exit 0, errors 0, warnings 0, sorry in source 0
+axioms (scratch_ergostiffness/Axioms.lean):
+'YangMills.ErgoStiffness.neg_deriv2_log_twistTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.ergo_thickness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.pairStiff_eq_ergo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.pairStiff_eq_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.pairStiff_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.stiffOf_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.pairStiff_eq_stiffOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.stiffE_eq_stiffOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.stiffE_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.stiffE_iterate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ErgoStiffness.a1gRungAt_of_stiffRungs' depends on axioms: [propext, Classical.choice, Quot.sound]

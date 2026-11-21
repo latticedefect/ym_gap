@@ -1,0 +1,59 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+YMGap/LinkAdjoint.lean:250:40: error: unsolved goals
+G : Gauge
+A B M N : G.Mat
+a : Fin G.repDim
+x✝³ : a ∈ Finset.univ
+c : Fin G.repDim
+x✝² : c ∈ Finset.univ
+e : Fin G.repDim
+x✝¹ : e ∈ Finset.univ
+b : Fin G.repDim
+x✝ : b ∈ Finset.univ
+⊢ A a b * M b a * N c e * B e c = A a b * B e c * ∑ x, (∑ x_1, M b x_1 * unitMat G a c x_1 x) * N x e
+YMGap/LinkAdjoint.lean:244:58: warning: This simp argument is unused:
+  conj_unitMat_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply,̵ ̵c̵o̵n̵j̵_̵u̵n̵i̵t̵M̵a̵t̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/LinkAdjoint.lean:264:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul (Fin G.repDim) G.Mat ?m.265
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+YMGap/LinkAdjoint.lean:276:40: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    (A * (c • unitMat G x✝ x + ((↑(linkZ G β) - c) / ↑G.repDim * Matrix.trace (unitMat G x✝ x)) • 1) * B) x✝
+YMGap/LinkAdjoint.lean:341:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ?m.166), ↑(?m.171 x) ∂?m.168
+in the target expression
+  ∫ (g : G.El), ↑(linkWeight G β g * Complex.normSq (Matrix.trace (G.mat g))) ∂G.probHaar =
+    c * (Matrix.trace 1 * Matrix.trace 1) + (↑(linkZ G β) - c) / ↑G.repDim * (1 * 1).trace
+
+G : Gauge
+hd : 1 < G.repDim
+β : ℝ
+hβ : 0 ≤ β
+c : ℂ
+hc : IsAdjNum G β c
+hZ : 0 < linkZ G β
+hd' : 1 < ↑G.repDim
+hd2 : 0 < ↑G.repDim ^ 2 - 1
+hdc : ↑G.repDim ≠ 0
+hχ :
+  ∀ (g : G.El),
+    ↑(linkWeight G β g) * ((1 * G.mat g).trace * (star (G.mat g) * 1).trace) =
+      ↑(linkWeight G β g * Complex.normSq (Matrix.trace (G.mat g)))
+h :
+  ∫ (g : G.El), ↑(linkWeight G β g * Complex.normSq (Matrix.trace (G.mat g))) ∂G.probHaar =
+    c * (Matrix.trace 1 * Matrix.trace 1) + (↑(linkZ G β) - c) / ↑G.repDim * (1 * 1).trace
+⊢ c = ↑(adjLetter G β * linkZ G β)

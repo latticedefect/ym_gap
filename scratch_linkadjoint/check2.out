@@ -1,0 +1,42 @@
+YMGap/LinkAdjoint.lean:263:92: error: unsolved goals
+G : Gauge
+β : ℝ
+c : ℂ
+hc : IsAdjNum G β c
+A B : G.Mat
+hcont :
+  ∀ (x y : Fin G.repDim),
+    Continuous fun g => ↑(linkWeight G β g) * (A * (G.mat g * unitMat G x y * star (G.mat g)) * B) x y
+e :
+  ∀ (x y : Fin G.repDim),
+    (A * (c • unitMat G x y + ((↑(linkZ G β) - c) / ↑G.repDim * Matrix.trace (unitMat G x y)) • 1) * B) x y =
+      c * (A x x * B y y) + (↑(linkZ G β) - c) / ↑G.repDim * if x = y then (A * B) x y else 0
+hint :
+  ∀ (x y : Fin G.repDim),
+    ∫ (g : G.El), ↑(linkWeight G β g) * (A * (G.mat g * unitMat G x y * star (G.mat g)) * B) x y ∂G.probHaar =
+      c * (A x x * B y y) + (↑(linkZ G β) - c) / ↑G.repDim * if x = y then (A * B) x y else 0
+⊢ c * ∑ i, A i i * ∑ i, B i i + (↑(linkZ G β) - c) / ↑G.repDim * ∑ x, (A * B) x x =
+    c * ∑ i, ∑ j, A i i * B j j + (↑(linkZ G β) - c) / ↑G.repDim * ∑ x, (A * B) x x
+YMGap/LinkAdjoint.lean:362:4: error: ring failed, ring expressions not equal
+G : Gauge
+hd : 1 < G.repDim
+β : ℝ
+hβ : 0 ≤ β
+c : ℂ
+hc : IsAdjNum G β c
+hZ : 0 < linkZ G β
+hd' : 1 < ↑G.repDim
+hd2 : 0 < ↑G.repDim ^ 2 - 1
+hdc : ↑G.repDim ≠ 0
+hχ :
+  ∀ (g : G.El),
+    ↑(linkWeight G β g) * ((1 * G.mat g).trace * (star (G.mat g) * 1).trace) =
+      ↑(linkWeight G β g * Complex.normSq (Matrix.trace (G.mat g)))
+h :
+  ↑(∫ (g : G.El), linkWeight G β g * Complex.normSq (Matrix.trace (G.mat g)) ∂G.probHaar) =
+    c * (↑G.repDim * ↑G.repDim) + (↑(linkZ G β) - c) / ↑G.repDim * ↑G.repDim
+hI2 :
+  ∫ (g : G.El), ↑(linkWeight G β g * Complex.normSq (Matrix.trace (G.mat g))) ∂G.probHaar =
+    ↑(∫ (g : G.El), linkWeight G β g * Complex.normSq (Matrix.trace (G.mat g)) ∂G.probHaar)
+h2 : (↑(linkZ G β) - c) / ↑G.repDim * ↑G.repDim = ↑(linkZ G β) - c
+⊢ c + c * ↑G.n * 2 + c * ↑G.n ^ 2 - c * ↑G.repDim ^ 2 = 0

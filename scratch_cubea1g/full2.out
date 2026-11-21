@@ -1,0 +1,174 @@
+YMGap/CubeA1gFull.lean:287:28: error(lean.unknownIdentifier): Unknown identifier `φ`
+YMGap/CubeA1gFull.lean:287:35: error: failed to prove positivity/nonnegativity/nonzeroness
+YMGap/CubeA1gFull.lean:300:33: error: mod_cast has type
+  P₀ ≤ ↑(C.S.period x.2)
+but is expected to have type
+  ↑P₀ ≤ per
+YMGap/CubeA1gFull.lean:305:42: error(lean.unknownIdentifier): Unknown identifier `φ`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+YMGap/CubeA1gFull.lean:305:96: error: unsolved goals
+g : GaugeGroup
+C : Family g.core
+hm : C.Makes
+o : Extraction.Order
+Δ : ℝ
+hΔ : 0 < Δ
+hev : ∀ᶠ (x : ℕ × ℕ) in o.fuse, periodDefect C x ≤ Real.exp (-(Δ * ↑↑(C.S.period x.2)))
+hlogφ : 0 < Real.log Real.goldenRatio
+P₀ : ℕ
+hP₀ : 2 * Real.log 12 / Δ < ↑P₀
+x : ℕ × ℕ
+hp : P₀ ≤ ↑(C.S.period x.2)
+side : ℕ := ↑(C.side x.1 x.2)
+per : ℝ := ↑↑(C.S.period x.2)
+hx : periodDefect C x ≤ Real.exp (-(Δ * per))
+hside : 0 < side
+hβ : 0 ≤ C.beta x.1 x.2
+D : ℝ := SliceDoubling.defect timeAxis (C.beta x.1 x.2) side
+hD : D ≤ Real.exp (-(Δ * per))
+hD0 : 0 ≤ D
+hper : C.S.a x.1 * ↑side = per
+hP : ↑P₀ ≤ per
+hPlarge : 2 * Real.log 12 < Δ * per
+⊢ -(C.S.a x.1 * Real.log (1 / 2 + √5 * (1 / 2)) * (Real.log sorry)⁻¹) = -C.S.a x.1
+YMGap/CubeA1gFull.lean:316:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp (-?x)
+in the target expression
+  Real.exp 2 ^ (-Real.log 12) = 1 / 144
+
+g : GaugeGroup
+C : Family g.core
+hm : C.Makes
+o : Extraction.Order
+Δ : ℝ
+hΔ : 0 < Δ
+hev : ∀ᶠ (x : ℕ × ℕ) in o.fuse, periodDefect C x ≤ Real.exp (-(Δ * ↑↑(C.S.period x.2)))
+hlogφ : 0 < Real.log Real.goldenRatio
+P₀ : ℕ
+hP₀ : 2 * Real.log 12 / Δ < ↑P₀
+x : ℕ × ℕ
+hp : P₀ ≤ ↑(C.S.period x.2)
+side : ℕ := ↑(C.side x.1 x.2)
+per : ℝ := ↑↑(C.S.period x.2)
+hx : periodDefect C x ≤ Real.exp (-(Δ * per))
+hside : 0 < side
+hβ : 0 ≤ C.beta x.1 x.2
+D : ℝ := SliceDoubling.defect timeAxis (C.beta x.1 x.2) side
+hD : D ≤ Real.exp (-(Δ * per))
+hD0 : 0 ≤ D
+hper : C.S.a x.1 * ↑side = per
+hP : ↑P₀ ≤ per
+hPlarge : 2 * Real.log 12 < Δ * per
+hρ : rungFactor (Δ / (2 * Real.log sorry) * C.S.a x.1) ^ side = Real.exp (-(Δ * per / 2))
+hsmall : Real.exp (-(Δ * per)) ≤ Real.exp (-(2 * Real.log 12))
+⊢ Real.exp 2 ^ (-Real.log 12) = 1 / 144
+YMGap/CubeA1gFull.lean:321:4: error: linarith failed to find a contradiction
+g : GaugeGroup
+C : Family g.core
+hm : C.Makes
+o : Extraction.Order
+Δ : ℝ
+hΔ : 0 < Δ
+hev : ∀ᶠ (x : ℕ × ℕ) in o.fuse, periodDefect C x ≤ Real.exp (-(Δ * ↑↑(C.S.period x.2)))
+hlogφ : 0 < Real.log Real.goldenRatio
+P₀ : ℕ
+hP₀ : 2 * Real.log 12 / Δ < ↑P₀
+x : ℕ × ℕ
+hp : P₀ ≤ ↑(C.S.period x.2)
+side : ℕ := ↑(C.side x.1 x.2)
+per : ℝ := ↑↑(C.S.period x.2)
+hx : periodDefect C x ≤ Real.exp (-(Δ * per))
+hside : 0 < side
+hβ : 0 ≤ C.beta x.1 x.2
+D : ℝ := SliceDoubling.defect timeAxis (C.beta x.1 x.2) side
+hD : D ≤ Real.exp (-(Δ * per))
+hD0 : 0 ≤ D
+hper : C.S.a x.1 * ↑side = per
+hP : ↑P₀ ≤ per
+hPlarge : 2 * Real.log 12 < Δ * per
+hρ : rungFactor (Δ / (2 * Real.log sorry) * C.S.a x.1) ^ side = Real.exp (-(Δ * per / 2))
+hsmall : Real.exp (-(Δ * per)) ≤ Real.exp (-(2 * Real.log 12))
+h12 : Real.exp (-(2 * Real.log 12)) = 1 / 144
+hD1 : D ≤ 1 / 144
+this : Real.exp D ≤ ∑ m ∈ Finset.range 2, D ^ m / ↑m.factorial + D ^ 2 * (↑2 + 1) / (↑(Nat.factorial 2) * ↑2)
+a✝ : 1 + 2 * D < Real.exp D
+⊢ False
+failed
+YMGap/CubeA1gFull.lean:335:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp (Real.log ?m.912)
+in the target expression
+  (Real.exp (Δ * per / 2))⁻¹ < Real.exp (-Real.log 12)
+
+g : GaugeGroup
+C : Family g.core
+hm : C.Makes
+o : Extraction.Order
+Δ : ℝ
+hΔ : 0 < Δ
+hev : ∀ᶠ (x : ℕ × ℕ) in o.fuse, periodDefect C x ≤ Real.exp (-(Δ * ↑↑(C.S.period x.2)))
+hlogφ : 0 < Real.log Real.goldenRatio
+P₀ : ℕ
+hP₀ : 2 * Real.log 12 / Δ < ↑P₀
+x : ℕ × ℕ
+hp : P₀ ≤ ↑(C.S.period x.2)
+side : ℕ := ↑(C.side x.1 x.2)
+per : ℝ := ↑↑(C.S.period x.2)
+hx : periodDefect C x ≤ Real.exp (-(Δ * per))
+hside : 0 < side
+hβ : 0 ≤ C.beta x.1 x.2
+D : ℝ := SliceDoubling.defect timeAxis (C.beta x.1 x.2) side
+hD : D ≤ Real.exp (-(Δ * per))
+hD0 : 0 ≤ D
+hper : C.S.a x.1 * ↑side = per
+hP : ↑P₀ ≤ per
+hPlarge : 2 * Real.log 12 < Δ * per
+hρ : rungFactor (Δ / (2 * Real.log sorry) * C.S.a x.1) ^ side = Real.exp (-(Δ * per / 2))
+hsmall : Real.exp (-(Δ * per)) ≤ Real.exp (-(2 * Real.log 12))
+h12 : Real.exp (-(2 * Real.log 12)) = 1 / 144
+hD1 : D ≤ 1 / 144
+hexpD : Real.exp D ≤ 1 + 2 * D
+hexp3 : Real.exp (3 * D) ≤ 2
+hlhs : (Real.exp D - 1) * Real.exp (3 * D) ≤ 4 * D
+e1 : Real.exp (-(Δ * per)) = Real.exp (-(Δ * per / 2)) * Real.exp (-(Δ * per / 2))
+this : (Real.exp (Δ * per / 2))⁻¹ < Real.exp (-Real.log 12)
+⊢ (Real.exp (Δ * per / 2))⁻¹ < 1 / 12
+YMGap/CubeA1gFull.lean:335:39: error: unsolved goals
+g : GaugeGroup
+C : Family g.core
+hm : C.Makes
+o : Extraction.Order
+Δ : ℝ
+hΔ : 0 < Δ
+hev : ∀ᶠ (x : ℕ × ℕ) in o.fuse, periodDefect C x ≤ Real.exp (-(Δ * ↑↑(C.S.period x.2)))
+hlogφ : 0 < Real.log Real.goldenRatio
+P₀ : ℕ
+hP₀ : 2 * Real.log 12 / Δ < ↑P₀
+x : ℕ × ℕ
+hp : P₀ ≤ ↑(C.S.period x.2)
+side : ℕ := ↑(C.side x.1 x.2)
+per : ℝ := ↑↑(C.S.period x.2)
+hx : periodDefect C x ≤ Real.exp (-(Δ * per))
+hside : 0 < side
+hβ : 0 ≤ C.beta x.1 x.2
+D : ℝ := SliceDoubling.defect timeAxis (C.beta x.1 x.2) side
+hD : D ≤ Real.exp (-(Δ * per))
+hD0 : 0 ≤ D
+hper : C.S.a x.1 * ↑side = per
+hP : ↑P₀ ≤ per
+hPlarge : 2 * Real.log 12 < Δ * per
+hρ : rungFactor (Δ / (2 * Real.log sorry) * C.S.a x.1) ^ side = Real.exp (-(Δ * per / 2))
+hsmall : Real.exp (-(Δ * per)) ≤ Real.exp (-(2 * Real.log 12))
+h12 : Real.exp (-(2 * Real.log 12)) = 1 / 144
+hD1 : D ≤ 1 / 144
+hexpD : Real.exp D ≤ 1 + 2 * D
+hexp3 : Real.exp (3 * D) ≤ 2
+hlhs : (Real.exp D - 1) * Real.exp (3 * D) ≤ 4 * D
+e1 : Real.exp (-(Δ * per)) = Real.exp (-(Δ * per / 2)) * Real.exp (-(Δ * per / 2))
+this : (Real.exp (Δ * per / 2))⁻¹ < Real.exp (-Real.log 12)
+⊢ 0 < ?m.912
+EXIT 1

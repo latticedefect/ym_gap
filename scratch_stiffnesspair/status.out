@@ -1,0 +1,13 @@
+StiffnessPair.lean: scripts/lean_check.sh -o YMGap/StiffnessPair.lean (check2.out): exit 0, errors 0, warnings 0, sorry in source 0
+axioms (scratch_stiffnesspair/Axioms.lean):
+'YangMills.StiffnessPair.secondDiff_eq_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.stiffness_eq_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.stiffness_eq_pairStiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.stiffness_eq_ergo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.stiffness_le_iff_pairStiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.pairStiff_cell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.stiffnessBound_iff_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.doorStiff_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.two_log_cosh_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.doorStiff_double_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessPair.doorStiffE_iterate_le' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+'YangMills.CubeSkeleton.level_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.level_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.limit_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.heatQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.ZA_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.rung_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.rung_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.a1gRungAt_of_periodRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.steps_of_periodRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

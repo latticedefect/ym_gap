@@ -1,0 +1,8 @@
+'YangMills.CubeSkeleton.ergo_touch_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.pair_propagator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.braid_eq_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.ergoA_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.exists_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.rung_iff_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.ladder_iff_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.a1gRungAt_of_touch' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+{
+  "source": "LMFDB through the MCP connector (run_sql), 2026-11-20; rows copied from the tool result, nothing retyped from memory",
+  "query": "SELECT label, name, rank, det_abs, minimum, kissing, aut_size, aut_group, theta_series[1:17] AS theta_norm_0_to_16 FROM lat_lattices_new WHERE label IN ('3.3.4.01.6e.1','4.4.1.9.1','4.4.4.2.c.1','8.8.1.0.1','8.8.1.1.1','8.8.4.2.0.1') ORDER BY rank, det_abs, label",
+  "note": "theta_norm_0_to_16[n] = number of vectors of norm n. No rank-24 unimodular lattice (Leech) is in lat_lattices_new (query: det_abs = 1 AND rank = 24 AND nplus = rank returned no row).",
+  "rows": [
+    {"label": "3.3.4.01.6e.1", "what": "FCC = D3", "rank": 3, "det_abs": 4, "minimum": 2, "kissing": 12, "aut_size": "48",
+     "theta_norm_0_to_16": [1, 0, 12, 0, 6, 0, 24, 0, 12, 0, 24, 0, 8, 0, 48, 0, 6]},
+    {"label": "4.4.1.9.1", "what": "Z^4", "rank": 4, "det_abs": 1, "minimum": 1, "kissing": 8, "aut_size": "384",
+     "theta_norm_0_to_16": [1, 8, 24, 32, 24, 48, 96, 64, 24, 104, 144, 96, 96, 112, 192, 192, 24]},
+    {"label": "4.4.4.2.c.1", "what": "D4", "rank": 4, "det_abs": 4, "minimum": 2, "kissing": 24, "aut_size": "1152",
+     "theta_norm_0_to_16": [1, 0, 24, 0, 24, 0, 96, 0, 24, 0, 144, 0, 96, 0, 192, 0, 24]},
+    {"label": "8.8.1.0.1", "what": "E8", "rank": 8, "det_abs": 1, "minimum": 2, "kissing": 240, "aut_size": "696729600",
+     "theta_norm_0_to_16": [1, 0, 240, 0, 2160, 0, 6720, 0, 17520, 0, 30240, 0, 60480, 0, 82560, 0, 140400]},
+    {"label": "8.8.1.1.1", "what": "Z^8", "rank": 8, "det_abs": 1, "minimum": 1, "kissing": 16, "aut_size": "10321920",
+     "theta_norm_0_to_16": [1, 16, 112, 448, 1136, 2016, 3136, 5504, 9328, 12112, 14112, 21312, 31808, 35168, 38528, 56448, 74864]},
+    {"label": "8.8.4.2.0.1", "what": "D8", "rank": 8, "det_abs": 4, "minimum": 2, "kissing": 112, "aut_size": "10321920",
+     "theta_norm_0_to_16": [1, 0, 112, 0, 1136, 0, 3136, 0, 9328, 0, 14112, 0, 31808, 0, 38528, 0, 74864]}
+  ],
+  "checks_by_hand_against_these_rows": {
+    "E8_from_Hamming_by_Construction_A": "E8 = (1/sqrt2){x in Z^8 : x mod 2 in the Hamming code}. A code word of Hamming weight w has shortest lifts of norm w/2. Norm 2: 16 (weight 0: Z^8 norm 1, row above) + 14*2^4 (weight 4) = 240. Norm 4: 112 (weight 0: Z^8 norm 2, row above) + 14*2^4*8 (weight 4) + 2^8 (weight 8) = 2160. Both equal the E8 row.",
+    "plaquette_letters_are_roots": "D4 norm 2: 24 = 6 planes x 4 signs (the vectors +-e_mu +- e_nu). FCC norm 2: 12 = 3 spatial planes x 4 signs.",
+    "FCC_shells_are_single_cube_orbits_to_norm_16": "norm 2: (+-1,+-1,0) 12; 4: (+-2,0,0) 6; 6: (+-2,+-1,+-1) 24; 8: (+-2,+-2,0) 12; 10: (+-3,+-1,0) 24; 12: (+-2,+-2,+-2) 8; 14: (+-3,+-2,+-1) 48; 16: (+-4,0,0) 6. Each is one orbit of the 48 signed permutations, and the counts equal the FCC row. aut_size of FCC is 48."
+  }
+}

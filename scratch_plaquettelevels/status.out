@@ -1,0 +1,13 @@
+PlaquetteLevels.lean: scripts/lean_check.sh -o YMGap/PlaquetteLevels.lean (check2.out, after a docstring edit)
+exit 0, errors: 0, warnings: 0, sorry in source: 0
+axioms (scratch_plaquettelevels/Axioms.lean):
+'YangMills.PlaquetteLevels.propagator_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteLevels.letter_pow_eq_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteLevels.levelsPerStep_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteLevels.relPlaq_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteLevels.relPlaq_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteLevels.relPlaq_reads_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteLevels.relPlaq_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteLevels.exists_letter_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteLevels.plaquette_levels_su' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PlaquetteLevels.plaquette_levels_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]

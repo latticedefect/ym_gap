@@ -1,0 +1,16 @@
+YMGap/ErgoStiffness.lean:102:2: error: `ring_nf` made no progress on the goal
+YMGap/ErgoStiffness.lean:116:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.cos 0
+in the target expression
+  Real.instAddCommGroup = DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup
+
+case e'_4
+x y : ℝ
+hxy : x + y ≠ 0
+hnum : HasDerivAt (fun t => -(y * Real.sin t)) (-(y * Real.cos 0)) 0
+hden : HasDerivAt (fun t => x + y * Real.cos t) (-(y * Real.sin 0)) 0
+hd0 : x + y * Real.cos 0 ≠ 0
+h :
+  HasDerivAt ((fun t => -(y * Real.sin t)) / fun t => x + y * Real.cos t)
+    ((-(y * Real.cos 0) * (x + y * Real.cos 0) - -(y * Real.sin 0) * -(y * Real.sin 0)) / (x + y * Real.cos 0) ^ 2) 0
+⊢ Real.instAddCommGroup = DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup

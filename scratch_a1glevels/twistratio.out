@@ -1,0 +1,25 @@
+lean_check: waiting for YMGap/CubeA1gPointwise.lean (pid 67186)
+YMGap/CubeA1gTwistRatio.lean:116:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeSkeleton.permM_dbl`:
+  [Fintype ι]
+  [Fintype Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeA1gTwistRatio.lean:158:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeSkeleton.dbl_invariant`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [Fintype Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [Fintype Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeA1gTwistRatio.lean:163:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeSkeleton.kron_nonneg`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scripts/lean_check.sh YMGap/CubeA1gTwistRatio.lean  5.44s user 2.84s system 66% cpu 12.517 total
+exit 0

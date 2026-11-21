@@ -1,0 +1,2 @@
+scripts/lean_check.sh YMGap/CubeA1gMixing.lean  7.38s user 2.70s system 104% cpu 9.632 total
+exit 0

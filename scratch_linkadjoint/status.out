@@ -1,0 +1,17 @@
+ConjCommutant.lean: scripts/lean_check.sh -o YMGap/ConjCommutant.lean (scratch_conjcommutant/check4.out): exit 0, errors 0, warnings 0, sorry in source 0
+LinkAdjoint.lean: scripts/lean_check.sh -o YMGap/LinkAdjoint.lean (check4.out): exit 0, errors 0, warnings 0, sorry in source 0
+axioms (scratch_linkadjoint/Axioms.lean):
+'YangMills.ConjCommutant.conj_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.wConj_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.exists_adjNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.wtrace_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.wtrace_mul_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.kinetic_trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.isAdjNum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.kinetic_trace_pair_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.kinetic_trace_pair_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.adjointCommutant_of_projectively_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.adjointCommutant_unitaryGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.adjointCommutant_suGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.kinetic_trace_pair_su' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LinkAdjoint.kinetic_trace_pair_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+StiffnessConnected.lean: scripts/lean_check.sh -o YMGap/StiffnessConnected.lean (check1.out): exit 0, errors 0, warnings 0, sorry in source 0
+axioms (scratch_stiffnessconnected/Axioms.lean):
+lean_check: waiting for YMGap/IcosianOperators.lean (pid 32542)
+lean_check: waiting for YMGap/IcosianOperators.lean (pid 32542)
+lean_check: waiting for YMGap/IcosianOperators.lean (pid 32542)
+lean_check: waiting for YMGap/IcosianOperators.lean (pid 32542)
+lean_check: waiting for YMGap/IcosianOperators.lean (pid 32542)
+'YangMills.StiffnessConnected.startAt_of_familyScaleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessConnected.familyScaleAt_of_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessConnected.familyScaleAt_of_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessConnected.familyScaleAt_of_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessConnected.jointExistenceWithGapConnected_of_mixing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.StiffnessConnected.jointExistenceWithGapConnected_of_iteration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.StiffnessConnected.jointExistenceWithGapConnected_of_reference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.StiffnessConnected.mixingByConnectedGroup_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffnessConnected.pinnedMixingAt_iff_ergo' depends on axioms: [propext, Classical.choice, Quot.sound]

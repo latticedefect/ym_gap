@@ -1,0 +1,42 @@
+YMGap/ConjCommutant.lean:140:0: warning: automatically included section variable(s) unused in theorem `YangMills.ConjCommutant.star_refl`:
+  [Fintype d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/ConjCommutant.lean:171:0: warning: automatically included section variable(s) unused in theorem `YangMills.ConjCommutant.refl_bb`:
+  [Fintype d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/ConjCommutant.lean:175:0: warning: automatically included section variable(s) unused in theorem `YangMills.ConjCommutant.refl_bc`:
+  [Fintype d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/ConjCommutant.lean:179:0: warning: automatically included section variable(s) unused in theorem `YangMills.ConjCommutant.refl_cb`:
+  [Fintype d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/ConjCommutant.lean:183:0: warning: automatically included section variable(s) unused in theorem `YangMills.ConjCommutant.refl_cc`:
+  [Fintype d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/ConjCommutant.lean:187:0: warning: automatically included section variable(s) unused in theorem `YangMills.ConjCommutant.refl_left_other`:
+  [Fintype d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/ConjCommutant.lean:191:0: warning: automatically included section variable(s) unused in theorem `YangMills.ConjCommutant.refl_right_other`:
+  [Fintype d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

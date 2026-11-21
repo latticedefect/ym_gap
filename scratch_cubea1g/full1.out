@@ -1,0 +1,34 @@
+YMGap/CubeA1gFull.lean:60:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, CubeQuad.lamB ?Q ?j x ^ ?M
+in the target expression
+  (∑ a, Q.lamB j (true, a) ^ N) ^ 2 - ∑ x, (Q.lamB j (true, x) ^ N) ^ 2 ≤
+      (∑ a, Q.lamB j (true, a) ^ N + ∑ a, Q.lamB j (false, a) ^ N) ^ 2 - ∑ x, (Q.lamB j x ^ N) ^ 2 ∧
+    ∑ a, Q.lamB j (true, a) ^ N ≤ ∑ a, Q.lamB j (true, a) ^ N + ∑ a, Q.lamB j (false, a) ^ N ∧
+      ∑ x, (Q.lamB j (true, x) ^ N) ^ 2 ≤ (∑ a, Q.lamB j (true, a) ^ N) ^ 2
+
+G : Gauge
+β : ℝ
+n : Side
+k : ℕ
+P0 P1 P2 : ℝ
+Q : CubeQuad G β n k P0 P1 P2
+j N : ℕ
+h2 : ∀ (x : Bool × Fin (Q.d j)), Q.lamB j x ^ (2 * N) = (Q.lamB j x ^ N) ^ 2
+⊢ (∑ a, Q.lamB j (true, a) ^ N) ^ 2 - ∑ x, (Q.lamB j (true, x) ^ N) ^ 2 ≤
+      (∑ a, Q.lamB j (true, a) ^ N + ∑ a, Q.lamB j (false, a) ^ N) ^ 2 - ∑ x, (Q.lamB j x ^ N) ^ 2 ∧
+    ∑ a, Q.lamB j (true, a) ^ N ≤ ∑ a, Q.lamB j (true, a) ^ N + ∑ a, Q.lamB j (false, a) ^ N ∧
+      ∑ x, (Q.lamB j (true, x) ^ N) ^ 2 ≤ (∑ a, Q.lamB j (true, a) ^ N) ^ 2
+YMGap/CubeA1gFull.lean:89:4: error: `simp` made no progress
+YMGap/CubeA1gFull.lean:267:90: error(lean.unknownIdentifier): Unknown constant `Real.exp_mul_nat`
+YMGap/CubeA1gFull.lean:272:4: error: No goals to be solved
+YMGap/CubeA1gFull.lean:288:16: error(lean.unknownIdentifier): Unknown identifier `log_φ_pos`
+YMGap/CubeA1gFull.lean:286:21: error: unsolved goals
+g : GaugeGroup
+C : Family g.core
+hm : C.Makes
+o : Extraction.Order
+Δ : ℝ
+hΔ : 0 < Δ
+hev : ∀ᶠ (x : ℕ × ℕ) in o.fuse, periodDefect C x ≤ Real.exp (-(Δ * ↑↑(C.S.period x.2)))
+⊢ A1gRungAt C o
+EXIT 1

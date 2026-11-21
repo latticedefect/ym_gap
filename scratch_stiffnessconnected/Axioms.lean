@@ -1,0 +1,11 @@
+import YMGap.StiffnessConnected
+open YangMills.StiffnessConnected
+#print axioms startAt_of_familyScaleAt
+#print axioms familyScaleAt_of_mixing
+#print axioms familyScaleAt_of_iteration
+#print axioms familyScaleAt_of_reference
+#print axioms jointExistenceWithGapConnected_of_mixing
+#print axioms jointExistenceWithGapConnected_of_iteration
+#print axioms jointExistenceWithGapConnected_of_reference
+#print axioms mixingByConnectedGroup_of_all
+#print axioms pinnedMixingAt_iff_ergo

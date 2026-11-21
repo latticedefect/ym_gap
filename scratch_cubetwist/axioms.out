@@ -1,0 +1,16 @@
+'YangMills.CubeSkeleton.symMat_mul_moveMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.twistZ_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.symMat_twist_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.symMat_avg_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.symHeat_avg_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.symChess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.cubeChess_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.blockTrace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.blockTrace_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.ratio_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.a1gRatio_of_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.jointExistenceWithGapConnected_of_cube' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT 0

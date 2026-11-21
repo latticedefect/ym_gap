@@ -1,0 +1,28 @@
+YMGap/CubeChessSym.lean:217:68: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  BorelSpace (Leaf G YM.timeAxis n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+YMGap/CubeChessSym.lean:217:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MulAction CubeG (Tile YM.timeAxis n → G.El)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+YMGap/CubeChessSym.lean:219:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  BorelSpace (Leaf G YM.timeAxis n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+YMGap/CubeChessSym.lean:328:77: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+YMGap/CubeChessSym.lean:328:29: error: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+YMGap/CubeChessSym.lean:265:4: error: (deterministic) timeout at `«abstract nested proofs»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+EXIT 1

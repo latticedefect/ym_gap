@@ -1,0 +1,8 @@
+YMGap/CubeA1gTouch.lean:124:99: error: unsolved goals
+G : Gauge
+n : Side
+β : ℝ
+N : ℕ
+hO : 0 < OA β N
+hne : OA β N ≠ 0
+⊢ (ZA β N).re ^ 2 * 4 = (ZA β N).re ^ 2 * 2 ^ 2

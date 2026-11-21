@@ -1,0 +1,10 @@
+'YangMills.CubeSkeleton.fcc_shell_counts' depends on axioms: [propext]
+'YangMills.CubeSkeleton.cube48_distinct' does not depend on any axioms
+'YangMills.CubeSkeleton.fcc_shells_one_orbit' depends on axioms: [propext]
+'YangMills.CubeSkeleton.fcc_shell_eighteen' depends on axioms: [propext]
+'YangMills.CubeSkeleton.fccOrbit_values' does not depend on any axioms
+'YangMills.CubeSkeleton.fcc_distance' depends on axioms: [propext]
+'YangMills.CubeSkeleton.fccEnum_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.rungs_below_four_of_fcc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.a1gRungAt_of_fcc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.a1gRungAt_of_enumerator' depends on axioms: [propext, Classical.choice, Quot.sound]

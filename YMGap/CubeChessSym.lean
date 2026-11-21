@@ -1,4 +1,5 @@
 import YMGap.CubePlaquettes
+import YMGap.CubeTwistTrace
 
 /-!
 # Their chessboard pairs rebuilt on the symmetrised quadrature of the cube (2026-11-20)
@@ -123,6 +124,36 @@ theorem symMat_trace_pos (T : K X) (hT : Continuous (uncurry T)) (hZ : 0 < (clos
     simpa [Function.comp_def, List.replicate] using h
   exact h'.eventually (lt_mem_nhds hZ)
 
+/-- **The twisted learns**: along `Quad.shrink X i`, `tr((symMat T)^{m+1} M_f)` tends to the cyclic integral of `m`
+copies of `T` and one copy of `twistK f T` (the trace of `T^{m+1}` composed with the move `f`). -/
+theorem symMat_twist_tendsto (T : K X) (hT : Continuous (uncurry T)) (f : Γ) (m : ℕ) :
+    Tendsto (fun i => (symMat μ Γ (Quad.shrink X i) T ^ (m + 1)
+        * @moveMat _ Γ _ (finAct Γ (Quad.shrink X i)) f).trace) atTop
+      (𝓝 (closed μ (List.replicate m T ++ [twistK Γ f T]))) := by
+  have hTf : Continuous (uncurry (twistK Γ f T)) :=
+    hT.comp (continuous_fst.prodMk ((hcont f).comp continuous_snd))
+  have hc : ∀ i ∈ List.replicate m T ++ [twistK Γ f T], Continuous (uncurry i) := by
+    intro i hi
+    simp only [List.mem_append, List.mem_replicate, List.mem_singleton] at hi
+    rcases hi with ⟨_, rfl⟩ | rfl
+    exacts [hT, hTf]
+  refine (symMat_learns μ Γ hcont hmp _ (by simp) hc).congr fun i => ?_
+  rw [symMat_pow_succ_mul_moveMat]
+  simp only [List.map_append, List.map_replicate, List.prod_append, List.prod_replicate, List.map_cons,
+    List.map_nil, List.prod_cons, List.prod_nil, mul_one]
+
+/-- **The averaged twisted learns**: `tr((symMat T)^{m+1} avgMat)` tends to `|Γ|⁻¹ Σ_f` of the twisted cyclic
+integrals. -/
+theorem symMat_avg_tendsto (T : K X) (hT : Continuous (uncurry T)) (m : ℕ) :
+    Tendsto (fun i => (symMat μ Γ (Quad.shrink X i) T ^ (m + 1)
+        * @avgMat _ Γ _ (finAct Γ (Quad.shrink X i)) _).trace) atTop
+      (𝓝 (((Fintype.card Γ : ℂ))⁻¹ * ∑ f : Γ, closed μ (List.replicate m T ++ [twistK Γ f T]))) := by
+  have h := (tendsto_finsetSum Finset.univ fun f _ =>
+    symMat_twist_tendsto μ Γ hcont hmp T hT f m).const_mul ((Fintype.card Γ : ℂ))⁻¹
+  refine h.congr fun i => ?_
+  letI := finAct Γ (Quad.shrink X i)
+  exact (trace_mul_avgMat Γ _).symm
+
 end generic
 
 /-! ## The leaf space: the chessboard pairs on the symmetrised quadrature of the cube -/
@@ -180,18 +211,47 @@ lemma symMat_tag (Q : Quad (Leaf G timeAxis n)) (g : CubeG)
   rw [Equiv.apply_symm_apply]
   exact cubeSmul_mul g _ _
 
+/-- **The cube-fixed traces of the symmetrised quadrature of `heat` tend to the A₁g partition function**:
+`re tr((symMat heat)^N avgMat) → re ZA β N` along the quadratures, from any shift `K`. -/
+theorem symHeat_avg_tendsto (β : ℝ) (K : ℕ) {N : ℕ} (hN : 0 < N) :
+    letI : @BorelSpace (Leaf G YM.timeAxis n) (MetricSpace.toPseudoMetricSpace (α := Leaf G YM.timeAxis n)).toUniformSpace.toTopologicalSpace (inferInstance : MeasurableSpace _) := instBorelSpaceLeaf _
+    letI : @CompactSpace (Leaf G YM.timeAxis n) (MetricSpace.toPseudoMetricSpace (α := Leaf G YM.timeAxis n)).toUniformSpace.toTopologicalSpace := (inferInstance : CompactSpace (Leaf G YM.timeAxis n))
+    letI : MulAction CubeG (Leaf G timeAxis n) := cubeAct
+    Tendsto (fun j => (trace (symMat (trans n G YM.timeAxis) CubeG (Quad.shrink (Leaf G YM.timeAxis n) (j + K))
+        (heat (G := G) (n := n) YM.timeAxis β) ^ N
+        * @avgMat _ CubeG _ (finAct CubeG (Quad.shrink (Leaf G YM.timeAxis n) (j + K))) _)).re) atTop
+      (𝓝 (ZA (G := G) (n := n) β N).re) := by
+  letI : @BorelSpace (Leaf G YM.timeAxis n) (MetricSpace.toPseudoMetricSpace (α := Leaf G YM.timeAxis n)).toUniformSpace.toTopologicalSpace (inferInstance : MeasurableSpace _) := instBorelSpaceLeaf _
+  letI : @SecondCountableTopology (Leaf G YM.timeAxis n) (MetricSpace.toPseudoMetricSpace (α := Leaf G YM.timeAxis n)).toUniformSpace.toTopologicalSpace := instSecondCountableTopologyLeaf _
+  letI : @CompactSpace (Leaf G YM.timeAxis n) (MetricSpace.toPseudoMetricSpace (α := Leaf G YM.timeAxis n)).toUniformSpace.toTopologicalSpace := (inferInstance : CompactSpace (Leaf G YM.timeAxis n))
+  letI : MulAction CubeG (Leaf G timeAxis n) := cubeAct
+  have hcont := fun f : CubeG => cubeSmul_continuous (G := G) (n := n) f
+  have hmp := fun f : CubeG => cubeSmul_measurePreserving (G := G) (n := n) f
+  have hT : Continuous (uncurry (heat (G := G) (n := n) YM.timeAxis β)) := heat_cont YM.timeAxis β
+  obtain ⟨M, rfl⟩ := Nat.exists_eq_add_of_lt hN
+  have h := (Complex.continuous_re.tendsto _).comp
+    (symMat_avg_tendsto (trans n G YM.timeAxis) CubeG hcont hmp _ hT M)
+  have h' := (tendsto_add_atTop_iff_nat K).mpr h
+  rw [show 0 + M + 1 = M + 1 by omega]
+  unfold ZA twistZ
+  rw [show M + 1 - 1 = M by omega]
+  exact h'
+
 /-- **A cube-adapted form**: at every step the indices carry a cube action; the projection is the average of it; the
 matrix is invariant with real nonnegative entries; and every index has a tag in the leaf space, moved by the cube,
-with `H = w · heat(tag, tag) · w`. -/
+with `H = w · heat(tag, tag) · w`; and the traces of the cube-fixed block `re tr(H^N P)` tend to the A₁g
+partition function `re ZA β N` (`CubeTwistTrace.ZA`) for every `N > 0` (supplied by `symHeat_avg_tendsto`). -/
 def CubeAdapted {G : YM.Gauge} {β : ℝ} {n : YM.Lattice.Side} {k : ℕ} {P0 P1 P2 Ch : ℝ}
     (Q : CubeChess G β n k P0 P1 P2 Ch) : Prop :=
   ∀ j, ∃ act : MulAction CubeG (Fin (Q.d j)),
     (Q.proj j).P = @avgMat (Q.d j) CubeG _ act _ ∧
     (∀ (g : CubeG) i i', Q.H j (act.smul g i) (act.smul g i') = Q.H j i i') ∧
     (∀ i i', 0 ≤ (Q.H j i i').re ∧ (Q.H j i i').im = 0) ∧
-    ∃ (tag : Fin (Q.d j) → Leaf G timeAxis n) (w : Fin (Q.d j) → ℝ),
+    (∃ (tag : Fin (Q.d j) → Leaf G timeAxis n) (w : Fin (Q.d j) → ℝ),
       (∀ (g : CubeG) i, tag (act.smul g i) = cubeSmul g (tag i)) ∧
-      ∀ i i', Q.H j i i' = (w i : ℂ) * heat timeAxis β (tag i) (tag i') * (w i' : ℂ)
+      ∀ i i', Q.H j i i' = (w i : ℂ) * heat timeAxis β (tag i) (tag i') * (w i' : ℂ)) ∧
+    ∀ N, 0 < N → Tendsto (fun j' => (trace (Q.H j' ^ N * (Q.proj j').P)).re) atTop
+      (𝓝 (ZA (G := G) (n := n) β N).re)
 
 /-- Cube-adapted chessboard pairs with the same matrices, for equal pairs and chessboard limit. -/
 def cubeRecast {G : YM.Gauge} {β : ℝ} {n : YM.Lattice.Side} {k : ℕ} {P0 P1 P2 Ch P0' P1' P2' Ch' : ℝ}
@@ -269,7 +329,7 @@ def symChess (D : Brick YM.timeAxis G n) {β : ℝ} (hβ : 0 ≤ β) (b : Per n)
     fun g i i' => symMat_invariant (trans n G YM.timeAxis) CubeG _ hTi g i i', ?_, ?_⟩
   · intro i i'
     exact symMat_entry_real (trans n G YM.timeAxis) β _ i i'
-  · exact ⟨_, _, fun g a => symMat_tag _ g a, fun a b' => rfl⟩
+  · exact ⟨⟨_, _, fun g a => symMat_tag _ g a, fun a b' => rfl⟩, fun N hN => symHeat_avg_tendsto β hev.choose hN⟩
 
 end leaf
 

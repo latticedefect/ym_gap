@@ -1,0 +1,7 @@
+YMGap/CubeA1gLevels.lean:143:71: warning: Variable name `hc'` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+scripts/lean_check.sh YMGap/CubeA1gLevels.lean  2.66s user 2.45s system 110% cpu 4.613 total
+exit 0

@@ -1,0 +1,5 @@
+'YangMills.EigenFloor.kinR_update_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.EigenFloor.evenPart_update_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.EigenFloor.heatR_update_left_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.EigenFloor.eigenfunction_link_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.EigenFloor.exists_flat_eigenfunction' depends on axioms: [propext, Classical.choice, Quot.sound]

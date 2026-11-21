@@ -1,0 +1,27 @@
+YMGap/SheetBit.lean:232:2: error: Expected type must not contain free variables
+  (Nat.testBit 15 7 = true → x.x0 = -x.x0) ∧
+    (Nat.testBit 15 6 = true → x.x1 = -x.x1) ∧
+      (Nat.testBit 15 5 = true → x.x2 = -x.x2) ∧
+        (Nat.testBit 15 4 = true → x.x3 = -x.x3) ∧
+          (Nat.testBit 15 3 = false → -x.x4 = x.x4) ∧
+            (Nat.testBit 15 2 = false → -x.x5 = x.x5) ∧ (Nat.testBit 15 1 = false → -x.x6 = x.x6)
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+       24.56 real         8.54 user         5.64 sys
+          9478160384  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              584331  page reclaims
+              147162  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   2  signals received
+               33690  voluntary context switches
+              214036  involuntary context switches
+            33349334  instructions retired
+            17917734  cycles elapsed
+             1147192  peak memory footprint

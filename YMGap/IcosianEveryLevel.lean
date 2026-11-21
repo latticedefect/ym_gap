@@ -1,5 +1,6 @@
 import Mathlib
 import YMGap.IcosianBaseChange
+import YMGap.IcosianTower
 
 /-!
 # The icosian base change at every prime level, with its open inputs as `sorry` (2026-11-21)
@@ -29,7 +30,11 @@ target stays free of `sorry`.
   `2(tr(B₂² − 4) + n) = (1 − χ₋₄) + 2(1 − χ₋₃) + 2(1 − χ₋₇) + 4(1 − χ₋₁₅)` (the roots of `Φ₄(X, X)`). What they need is
   Deuring's criterion and Eichler's formulas; checked by PARI at 667 prime levels in rh-lean.
 
-From them, with no further input: **`icoTrace_every_level`** (the icosian trace at the prime 2 as one closed
+* **`iwasawa_zero`** (`sorry`): `IcosianTower.IwasawaZero`, the `5`-part of the class number of every layer of the
+  icosian Iwasawa tower is trivial (classical; Iwasawa's `μ = λ = ν = 0` for this tower).
+
+From them, with no further input: **`iwasawa_invariants_every_layer`**, **`tower_every_level`** (every odd prime level
+and every layer of the tower: the base-changed eigenvalue inside the bound), **`icoTrace_every_level`** (the icosian trace at the prime 2 as one closed
 polynomial in the level), **`icosian_rung_every_level`** (at every odd prime level the base-changed operator
 `B² − 4` is inside `2√4`), **`classTimeInput_every_level`** (a class model on any prime level is reading A), and the
 terminal **`jointExistenceWithGap_of_classTime_every_level`** (with `ProjectedInputRef` and `ConditionalInput`).
@@ -88,5 +93,26 @@ theorem icoTrace_every_level (q : ℕ) (hq : q.Prime) (h7 : 7 < q) (K : Type) [F
       6 * ((1 - coin (-4) q) + 2 * (1 - coin (-3) q) + 2 * (1 - coin (-7) q) + 4 * (1 - coin (-15) q)) -
         ((q - 1 : ℤ) + 3 * (1 - coin (-4) q) + 4 * (1 - coin (-3) q)) :=
   icoTrace_closed mass_every_level ico_trace_every_level q hq h7 K ι L
+
+
+/-! ## The Iwasawa tower: every layer -/
+
+/-- **The `5`-part of the class number never grows up the icosian Iwasawa tower** (open here; classical:
+`h(ℚ(√5)) = 1` and the tower is totally ramified at the one prime above 5). -/
+theorem iwasawa_zero : IcosianTower.IwasawaZero := by
+  sorry
+
+/-- **Iwasawa's invariants of the tower are zero at every layer.** -/
+theorem iwasawa_invariants_every_layer (n : ℕ) :
+    (padicValNat 5 (NumberField.classNumber (IcosianTower.layer n)) : ℤ) = 0 * 5 ^ n + 0 * n + 0 :=
+  IcosianTower.iwasawa_invariants_zero iwasawa_zero n
+
+/-- **Every odd prime level, every layer of the tower**: an eigenvalue off the constants of the level's half-step family,
+base changed to `layer n`, is inside `2√N(𝔭₂) = 2·2^{5ⁿ}`. -/
+theorem tower_every_level (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (K : Type) [Field K] [CharP K p] (ι : Type)
+    [Fintype ι] (L : TwoIsogenyLevel p K ι) (v : ι → ℝ) (lam : ℝ) (hv : step L.F v = lam • v)
+    (hperp : ∑ i, L.F.mass i * v i = 0) (hne : v ≠ 0) (n : ℕ) :
+    IcosianTower.towerRung lam n ^ 2 ≤ 4 * 2 ^ (2 * 5 ^ n) :=
+  IcosianTower.tower_of_weil weil_every_level p hp hp2 K ι L v lam hv hperp hne n
 
 end YangMills.IcosianEveryLevel

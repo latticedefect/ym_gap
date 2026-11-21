@@ -11,7 +11,7 @@ Facts only, in the manner of the repository's own `CLAUDE.md`. Written 2026-11-1
   proved, and the ratio on the cube-fixed block is a theorem from the second, `YMGap/CubeA1g.lean`),
   and since 2026-11-21 the open inputs of the icosian base change at every prime level in
   `YMGap/IcosianEveryLevel.lean` (`weil_every_level`, `mass_every_level`, `trace_two_every_level`,
-  `ico_trace_every_level`, `shadow_every_level`).
+  `ico_trace_every_level`, `shadow_every_level`, and for the icosian Iwasawa tower `iwasawa_zero`).
 - **Read first, in this order.** `PLAN.md`, its first four sections: their proof point by point (P1–P9), what the
   record says the gap is (Γ1–Γ12), each track on its point of the proof, and **"The attack"** (the two arenas, the
   connections that are theorems, three lines of attack, the facts still to settle, the order). Then

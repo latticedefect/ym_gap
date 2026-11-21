@@ -196,6 +196,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/IcosianOperators.lean` | on `H4Fold.lean`: **the icosian half-steps on `SU(2)` as operators**. Computation (by `decide +kernel`, in chunks); Theorem (the representation is multiplicative, the units are a group, the half-step sums from the cosets). `rep_mul`, `units_mul`, `unitSum_zero`, `unitSum_twelve`, `P_sq`, `P_hecke_two`, `P_hecke_sqrt5`, `P_hecke_eleven`, `halfSteps_nodup`, `halfSteps_sum_zero`, `halfSteps_sum_twelve`, `ramanujan_eleven`. Not on a route |
 | `YMGap/IcosianBaseChange.lean` | on `Level167Curves.lean` and `E8Block.lean`: **the level quaternions as icosian quaternions, at every prime level**. Theorem (the second rung of any Ramanujan family; the loops of every level over three CM curves, from `Φ₂(X, X)`; the every-level door, proved); statements at every level (`WeilEveryLevel`, the closed traces in Dirichlet coins, the shadow); the guide levels 23 and 167, proved. `rung_two`, `eigen_rung_two`, `phiTwo_diag`, `loop_cm`, `icoTrace_closed`, `icosian_rung_of_weil`, `jointExistenceWithGap_of_classTimeEveryLevel`, `icosian_rung_level167`, `shadow167`, `bc23_poly`. Door, open inputs `WeilEveryLevel` and a class model |
 | `YMGap/IcosianEveryLevel.lean` | on `IcosianBaseChange.lean`, **not imported by the root**: the open inputs at every prime level as `sorry` (`weil_every_level`, `mass_every_level`, `trace_two_every_level`, `ico_trace_every_level`, `shadow_every_level`) and their consequences (`icoTrace_every_level`, `icosian_rung_every_level`, `jointExistenceWithGap_of_classTime_every_level`) |
+| `YMGap/IcosianTower.lean` | on `IcosianBaseChange.lean`: **the Iwasawa tower of the icosians, the cyclotomic `ℤ₅`-tower over `ℚ(√5)`, every layer**. Theorem (definite over every layer; 2 a primitive root mod `5^{n+1}`, inert up the tower; the one-layer step `dk_comp`; Ramanujan at every layer of every level); `IwasawaZero` stated. `icosian_definite`, `two_order`, `two_inert`, `dk_comp`, `towerRung_succ`, `towerRung_sq_le`, `tower_of_weil`, `iwasawa_invariants_zero`. Not on a route |
 | `YMGap/GolayCode.lean` | Mathlib only; copied from rh-lean (the sphere-packing project's dimension-24 layer, `GolayConcrete.lean` and what it uses), changes in `GolayCode.pin.diff`: **the extended binary Golay code `[24, 12, 8]`**. The systematic encoder `m ↦ (m \| m X)` from 12 letters to 24, `X` the `12 × 12` matrix of the Paley biplane on `ℤ/11`; `squareSet_eq_squares` (added: its blocks are the translates of the nonzero squares mod 11); **`isExtendedBinaryGolayCode_extendedBinaryGolayConcrete`** (linear, `2¹²` words, minimum distance `8` by the kernel). Not on a route |
 | `YMGap/GolayQR.lean` | on `GolayCode.lean`: **the Golay code is the extended quadratic-residue code mod 23**. `qrSet_eq_squares`, `qrCode` (the span of the 23 cyclic shifts of the indicator of the nonzero squares mod 23), `extendL` (parity), `sigma` (a relabelling of the 24 coordinates, `sigma_bijective`); `shift_mem`, `basis_eq` (by the kernel); **`extQRCode_eq_golay`**, **`golay_eq_extendedQR`**, `isExtendedBinaryGolayCode_extQR`. Not on a route |
 | `YMGap/GolayOctads.lean` | on `GolayCode.lean`: **the 759 octads**. `msgOfNat`, `countFrom` (counting by recursion on `ℕ`), `chunk0` … `chunk15` (`decide +kernel`, 256 messages each), `countFrom_step`, **`count_total`**; `msgEquiv`, `msgOfNat_val`, `weight8_messages`; **`weight8Words_card`** (759 words of weight 8), `support_injective`, **`octads_card`** (759 supports). Not on a route |
@@ -5227,6 +5228,38 @@ statements, `RH.FLTRamanujan.Levels.ramanujan_every_level`), Eichler's count, ru
 (Deuring's criterion; rh-lean `closed_polynomial`, checked by PARI at 667 prime levels), the shadow (class number of
 `ℚ(i, √5)`). Proved at 23 and 167. Not here: that the icosian Brandt operators of level `(p)` on the base change are
 `B₂(p)² − 4` (Jacquet–Langlands and base change); spin above 0 at other levels.
+
+### `IcosianTower.lean`: The Iwasawa tower of the icosians: the cyclotomic `ℤ₅`-tower over `ℚ(√5)`, every layer
+
+**Kind.** Theorem (the layers are totally real number fields; the icosian algebra totally definite over every layer;
+2 a primitive root mod `5^{n+1}` and inert up the tower; the rungs and the one-layer step; Ramanujan at every layer of
+every level); a statement at every layer (`IwasawaZero`), its `sorry` in `IcosianEveryLevel.lean`; Imported, not used
+by a proof (the degree of the layers and cyclotomic reciprocity, the unramifiedness of the icosian algebra at finite
+places).
+
+**What it proves.** Tom, 2026-11-21: "now build the Iwasawa towers instead of brandt" (in rh-lean, the day before: "it's
+the icosian work is Iwasawa towers", "we shoud really change the brandt towers to Iwasawa towers", "via the iconsin").
+A Brandt tower is a tower of levels; this is a tower of fields: `layer n`, the maximal real subfield of `ℚ(ζ_{5^{n+1}})`,
+the `n`-th layer of the cyclotomic `ℤ₅`-extension of `ℚ(√5)`, with the icosian algebra `(−1, −1)` over it.
+**`icosian_definite`**: totally definite over every layer. **`two_order`**, **`two_inert`**: 2 is a primitive root mod
+`5^{n+1}` for every `n`, and its class in `(ℤ/5^{n+1})ˣ/{±1}` has order `2·5ⁿ`: the prime 2 stays inert up the whole
+tower. **`dk_comp`**: one layer of a cyclic tower is a rung of the rung. **`towerRung_zero`** (`λ² − 4` at `ℚ(√5)`),
+**`towerRung_succ`** (the next layer is the fifth rung at norm `2^{2·5ⁿ}`), **`towerRung_sq_le`**: the eigenvalue at
+the prime above 2 is inside Ramanujan's bound at every layer. **`tower_of_family`**, **`tower_of_weil`**: for any
+Ramanujan family of norm 2, and with `WeilEveryLevel` at every odd prime level, at every layer.
+**`iwasawa_invariants_zero`**: if `5 ∤ h(layer n)` at every layer (`IwasawaZero`), Iwasawa's `μ = λ = ν = 0`.
+
+**The proof, in words.** Lifting the exponent gives `v₅(16^{5ⁿ} − 1) = v₅(4^{5ⁿ} + 1) = n + 1`, so `2^{4·5ⁿ} = 1`,
+`2^{2·5ⁿ} = −1`, and `2^{4·5^{n−1}} ≠ 1`: the order is `4·5ⁿ`. A rung is `αˣ + βˣ`; through a complex pair `α, β` with
+`α + β = λ`, `αβ = q`, the rung of the rung is `(αᵐ)ᵏ + (βᵐ)ᵏ`. The bound at every layer is rh-lean's `dk_sq_le`
+(`λ = 2√q cos θ`, rung `x` is `2q^{x/2} cos xθ`).
+
+**Route.** No door of its own; `tower_of_weil` takes `WeilEveryLevel` from `IcosianBaseChange.lean`.
+
+**Status.** Proved at every layer: definiteness, inertness of 2, the tower step, Ramanujan for the base-changed
+eigenvalues. Open: `IwasawaZero` (classical: `h(ℚ(√5)) = 1`, totally ramified at the one prime above 5); the degree
+`2·5ⁿ` and Frobenius at 2 (not in Mathlib at this pin); the icosian classes over a layer and their own Hecke operators;
+the masses `2^{1−d}|ζ(−1)| h` and `#K₂`; the 2-power cyclotomic tower of the alpo.ge tree.
 
 ### `FrobeniusPoints.lean`: The distance `N(π − 1)` as a number of points: curves over `𝔽₂`, `𝔽₄` and `𝔽₁₆₇`
 

@@ -1,0 +1,17 @@
+'YangMills.IcosianTower.icosian_definite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.two_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.two_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.dk_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.dk_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.towerRung_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.towerRung_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.towerRung_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.tower_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.tower_of_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.iwasawa_invariants_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianEveryLevel.tower_every_level' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.IcosianEveryLevel.iwasawa_invariants_every_layer' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+exit 0

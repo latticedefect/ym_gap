@@ -1,0 +1,59 @@
+# rh-lean intake/raw/plans_2026-11-21/closed_polynomial/ExponentEveryLevel.lean (lines 36-113: dk .. dk_sq_le) and
+# ExponentLadder.lean (pw), against YMGap/IcosianTower.lean at this pin. Added here: dk_map_aux, dk_map, dk_comp.
+--- rh-lean ExponentEveryLevel.lean:36-113	2026-11-21 13:08:50
++++ ym_gap YMGap/IcosianTower.lean (Rungs)	2026-11-21 13:08:50
+@@ -1,7 +1,7 @@
++/-! ## Rungs (rh-lean `RH.ExponentEveryLevel`, `RH.ExponentLadder.pw`) -/
+ 
+-/-! ## Every rung from the first -/
++def pw {R : Type*} [CommRing R] (a b : R) (k : ℕ) : R := a ^ k + b ^ k
+ 
+-/-- The rung-`x` power sum as a function of the eigenvalue `lam = a + b` and `q = ab`. -/
+ def dk {R : Type*} [CommRing R] (lam q : R) : ℕ → R
+   | 0 => 2
+   | 1 => lam
+@@ -20,10 +20,36 @@
+     unfold pw
+     ring
+ 
+-/-- For any pair, the rung in exponents is `dk` of the eigenvalue: `a^x + b^x = dk (a + b) (ab) x`. -/
+ theorem pw_eq_dk {R : Type*} [CommRing R] (a b : R) (x : ℕ) : pw a b x = dk (a + b) (a * b) x :=
+   (pw_eq_dk_aux a b x).1
+ 
++theorem dk_map_aux {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (lam q : R) (x : ℕ) :
++    f (dk lam q x) = dk (f lam) (f q) x ∧ f (dk lam q (x + 1)) = dk (f lam) (f q) (x + 1) := by
++  induction x with
++  | zero => exact ⟨by simp [dk, map_ofNat], by simp [dk]⟩
++  | succ n ih =>
++    refine ⟨ih.2, ?_⟩
++    rw [dk_succ_succ, dk_succ_succ, map_sub, map_mul, map_mul, ih.1, ih.2]
++
++theorem dk_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (lam q : R) (x : ℕ) :
++    f (dk lam q x) = dk (f lam) (f q) x := (dk_map_aux f lam q x).1
++
++/-- **One layer up is a rung of the rung**: `dk(dk(λ, q, m), q^m, k) = dk(λ, q, mk)`. -/
++theorem dk_comp (lam q : ℝ) (m k : ℕ) : dk (dk lam q m) (q ^ m) k = dk lam q (m * k) := by
++  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq ((lam : ℂ) ^ 2 - 4 * q) (n := 2) (by norm_num)
++  set a : ℂ := (lam + s) / 2
++  set b : ℂ := (lam - s) / 2
++  have hab : a + b = lam := by simp only [a, b]; ring
++  have hq : a * b = q := by simp only [a, b]; linear_combination (-1 / 4 : ℂ) * hs
++  apply Complex.ofReal_injective
++  have e1 := dk_map Complex.ofRealHom (dk lam q m) (q ^ m) k
++  have e2 := dk_map Complex.ofRealHom lam q m
++  have e3 := dk_map Complex.ofRealHom lam q (m * k)
++  simp only [Complex.ofRealHom_eq_coe, map_pow] at e1 e2 e3
++  rw [e1, e2, e3, ← hab, ← hq, ← pw_eq_dk, ← pw_eq_dk, mul_pow, show pw a b m = a ^ m + b ^ m from rfl,
++    ← pw_eq_dk]
++  simp only [pw, ← pow_mul]
++
+ theorem dk_cos_aux (s θ : ℝ) (x : ℕ) :
+     dk (2 * s * Real.cos θ) (s ^ 2) x = 2 * s ^ x * Real.cos (x * θ) ∧
+       dk (2 * s * Real.cos θ) (s ^ 2) (x + 1) = 2 * s ^ (x + 1) * Real.cos ((x + 1 : ℕ) * θ) := by
+@@ -76,3 +102,6 @@
+   have h1 := (hθ x).2
+   have h2 : 0 ≤ 4 * q ^ x * Real.sin (x * θ) ^ 2 := by positivity
+   linarith
++
++
++/-! ## The eigenvalue up the tower -/

@@ -75,3 +75,11 @@ open YangMills.ProofPath
 #print axioms flowStep_pos
 #print axioms oneDoubling_of_flow
 #print axioms jointExistenceWithGapConnected_of_flow
+-- the time half of the contraction on their kernel
+#print axioms ladderStiff_nonneg
+#print axioms pair_law_ladderStiff
+#print axioms ladderStiff_anti
+#print axioms wilson_stiff_double
+#print axioms wilson_stiff_collapse
+-- keep applying the flow, then the core
+#print axioms flow_then_core

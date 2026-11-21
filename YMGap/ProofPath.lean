@@ -4,6 +4,7 @@ import YMGap.E8Touch
 import YMGap.RicciFlow
 import YMGap.PlaquetteAngle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import YMGap.BlockAndCurve
 
 /-!
 # The proof path as a skeleton: five named open steps, the rest proved (2026-11-21)
@@ -66,6 +67,19 @@ linear flow in the logarithm of the scale) and **`pair_double_le_sq`**, **`pair_
 **`pair_iterate_collapse`** (near disorder a doubling squares it, `h ↦ ≤ h²/4`, so after `j` doublings
 `h ≤ 4(h₀/4)^{2^j}`: doubly exponential, faster than any linear flow).
 
+**The time half of the contraction, on their kernel** (Tom: "okay can we solve contraction"). Proved:
+`ladderStiff s = log(s/(s − 4))`, the stiffness of a ladder value (for a pair at the period `N`, `s = 4cosh²τ` and it
+is `−2 log tanh τ`); **`pair_law_ladderStiff`** (the pair's doubling law sends `ladderStiff s` to
+`ladderStiff ((s − 2)²)`: the tick of `BlockAndCurve` is the pair law in this variable); **`wilson_stiff_double`**
+(at every coupling and on every spatial torus, a time ladder past the cusp at the period `N` is past it at `2N` and
+`ladderStiff (s(2N)) ≤ 2 log cosh(ladderStiff (s(N))/2)`, from `BlockAndCurve.wilson_tick`);
+**`wilson_stiff_collapse`** (along the periods `2^j N₀`, `ladderStiff ≤ 4 (ladderStiff (s(N₀))/4)^(2^j)`: once
+started, the contraction in time runs at least as fast as a pair's, doubly exponentially). What is not proved is
+the start: a period `N₀` of bounded physical size, uniformly in the volume, at which the time ladder is past the
+cusp by a fixed margin. In a large box at a fixed physical period the many excited states pull `s` toward `2`,
+and a start that waits for the volume (`N₀ ≈ log(volume)/m`) gives a rate that falls like `1/log(volume)`. The
+start in a box of bounded size is the space half, P1–P3.
+
 **P2 joined to the Ricci flow's step** (Tom: "Yes, join them"). Proved: **`flow_doubling_step`** (wherever on the
 flow, one doubling of the scale lowers their running coupling by exactly `slope · log 2`, from
 `RicciFlow.flow_flowTime`); `flowStep_pos` (positive at a simple group, through their `GaugeGroup.coreSimple` and
@@ -75,6 +89,19 @@ door **`jointExistenceWithGapConnected_of_flow`**. Open in that form: **`Follows
 above `θ`; at the classical level the stiffness is the coupling, `stiffAt_initial`, which is `c = 1`). It is P2 with
 the drop named, so at least as strong as P2; what it adds is that the drop is the step of their own running,
 continued below their reference level.
+
+**Keep applying the flow, then drop to the core** (Tom: "we need to compress further down to d=4, d2 down to d=1
+which is just the core of the kerr blackhole", "well keep applying ricci flowand drop it yes"). The ladder in the
+record: `8 → 4` the fold, which loses nothing (`H4Fold.fold_top_injective`), and the squeeze (`gravity_squeeze`);
+`4` the quaternion half-step (`HalfBlock`, `QuaternionLadder`); `2` the complex corners `i`, `ρ` (ladder values `0`,
+`1`); `1` the core pair: every cell's stiffness is a pair's (`StiffnessPair.stiffness_eq_pairStiff`, the pair of its
+untwisted and twisted partition functions), on which the doubling law is exact. Open at the bottom rung:
+**`StiffCorePairAt g θ`** (below `θ`, one doubling acts on a cell's stiffness at least as on its core pair,
+`h ↦ 2 log cosh(h/2)`). Proved: **`flow_then_core`** (with the flow above `θ ≤ 4` and the core below it, a side
+`R' ≤ M R` brings any cell to `θ`, and `j` more doublings bring it to `4(θ/4)^{2^j}`). Why two phases, my reading:
+in the stiff regime the pair law would drop the stiffness by nearly `2 log 2` per doubling, faster than the
+running's step `slope · log 2` at `c = 1` whenever `slope < 2`, so above `θ` the flow is the right law and the core's
+law only below it.
 
 For a simple group with several components:
 
@@ -361,6 +388,97 @@ theorem pair_iterate_collapse {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : y < x
     (fun i => (doorStiff_pos (hpos i).1 (hpos i).2.1 (hpos i).2.2).le) hstep j
   simpa only [pow_zero, pow_one] using hc
 
+/-! ## Proved: the time half of the contraction on their kernel (Tom: "okay can we solve contraction") -/
+
+/-- **The stiffness of a ladder value**: `log(s/(s − 4))`. For a pair at the period `N`, `s = 4cosh²τ` and this is the
+pair's stiffness `−2 log tanh τ` (`StiffnessPair.doorStiff` of the pair `(x^N, y^N)`). -/
+def ladderStiff (s : ℝ) : ℝ := Real.log (s / (s - 4))
+
+lemma ladderStiff_nonneg {s : ℝ} (hs : 4 < s) : 0 ≤ ladderStiff s := by
+  unfold ladderStiff
+  apply Real.log_nonneg
+  rw [le_div_iff₀ (by linarith)]
+  linarith
+
+/-- **The pair's doubling law is the tick in the stiffness variable**: `2 log cosh(ladderStiff s / 2) =
+ladderStiff ((s − 2)²)` for `s > 4`. -/
+theorem pair_law_ladderStiff {s : ℝ} (hs : 4 < s) :
+    2 * Real.log (Real.cosh (ladderStiff s / 2)) = ladderStiff ((s - 2) ^ 2) := by
+  have h4 : 0 < s - 4 := by linarith
+  have hs0 : 0 < s := by linarith
+  have hq : 0 < s / (s - 4) := div_pos hs0 h4
+  have hc : Real.cosh (ladderStiff s / 2) ^ 2 = (s - 2) ^ 2 / (s * (s - 4)) := by
+    have e2 : Real.cosh (ladderStiff s / 2) ^ 2 = (Real.cosh (ladderStiff s) + 1) / 2 := by
+      have := Real.cosh_two_mul (ladderStiff s / 2)
+      rw [show 2 * (ladderStiff s / 2) = ladderStiff s by ring, Real.cosh_sq'] at this
+      linarith [Real.cosh_sq (ladderStiff s / 2)]
+    rw [e2, Real.cosh_eq, Real.exp_neg]
+    unfold ladderStiff
+    rw [Real.exp_log hq]
+    field_simp
+    ring
+  have hcpos := Real.cosh_pos (ladderStiff s / 2)
+  have hlog : 2 * Real.log (Real.cosh (ladderStiff s / 2)) = Real.log (Real.cosh (ladderStiff s / 2) ^ 2) := by
+    rw [Real.log_pow]
+    push_cast
+    ring
+  rw [hlog, hc]
+  unfold ladderStiff
+  congr 1
+  rw [show (s - 2) ^ 2 - 4 = s * (s - 4) by ring]
+
+/-- `ladderStiff` falls as the ladder value rises past the cusp. -/
+lemma ladderStiff_anti {a b : ℝ} (ha : 4 < a) (hab : a ≤ b) : ladderStiff b ≤ ladderStiff a := by
+  unfold ladderStiff
+  have h1 : 0 < b - 4 := by linarith
+  have h2 : 0 < a - 4 := by linarith
+  apply Real.log_le_log (div_pos (by linarith) h1)
+  rw [div_le_div_iff₀ h1 h2]
+  nlinarith
+
+open BlockAndCurve in
+/-- **The time half of the contraction, one doubling, on their kernel**: at every coupling `β ≥ 0` and on every
+spatial torus, if the time ladder of the Wilson partition functions is past the cusp at the period `N`, then it is
+past the cusp at `2N` and its stiffness obeys the pair's doubling law as an inequality,
+`ladderStiff (s(2N)) ≤ 2 log cosh (ladderStiff (s(N))/2)` (from `BlockAndCurve.wilson_tick`). -/
+theorem wilson_stiff_double {G : YM.Gauge} {n : YM.Lattice.Side} {β : ℝ} (hβ : 0 ≤ β) {N : ℕ} (hN : 0 < N)
+    (hO : 0 < wilsonOdd G n β (2 * N)) (h4 : 4 < wilsonLadder G n β N) :
+    4 < wilsonLadder G n β (2 * N) ∧
+      ladderStiff (wilsonLadder G n β (2 * N))
+        ≤ 2 * Real.log (Real.cosh (ladderStiff (wilsonLadder G n β N) / 2)) := by
+  have ht := wilson_tick (G := G) (n := n) hβ hN hO
+  have hsq : 4 < (wilsonLadder G n β N - 2) ^ 2 := by nlinarith
+  refine ⟨lt_of_lt_of_le hsq ht, ?_⟩
+  rw [pair_law_ladderStiff h4]
+  exact ladderStiff_anti hsq ht
+
+open BlockAndCurve in
+/-- **The time half of the contraction, iterated, on their kernel**: once the time ladder is past the cusp at a period
+`N₀`, along the periods `2^j N₀` it stays past the cusp and its stiffness falls doubly exponentially,
+`ladderStiff (s(2^j N₀)) ≤ 4 (ladderStiff (s(N₀))/4)^(2^j)`, at every coupling and on every spatial torus (given the
+odd traces there positive). -/
+theorem wilson_stiff_collapse {G : YM.Gauge} {n : YM.Lattice.Side} {β : ℝ} (hβ : 0 ≤ β) {N₀ : ℕ} (hN₀ : 0 < N₀)
+    (hO : ∀ j : ℕ, 0 < wilsonOdd G n β (2 * (2 ^ j * N₀))) (h4 : 4 < wilsonLadder G n β N₀) (j : ℕ) :
+    ladderStiff (wilsonLadder G n β (2 ^ j * N₀))
+      ≤ 4 * (ladderStiff (wilsonLadder G n β N₀) / 4) ^ (2 ^ j) := by
+  have hpast : ∀ j : ℕ, 4 < wilsonLadder G n β (2 ^ j * N₀) := by
+    intro j
+    induction j with
+    | zero => simpa using h4
+    | succ j ih =>
+      have e : 2 ^ (j + 1) * N₀ = 2 * (2 ^ j * N₀) := by ring
+      rw [e]
+      exact (wilson_stiff_double hβ (by positivity) (hO j) ih).1
+  have hstep : ∀ i : ℕ, ladderStiff (wilsonLadder G n β (2 ^ (i + 1) * N₀))
+      ≤ ladderStiff (wilsonLadder G n β (2 ^ i * N₀)) ^ 2 / 4 := by
+    intro i
+    have e : 2 ^ (i + 1) * N₀ = 2 * (2 ^ i * N₀) := by ring
+    rw [e]
+    exact (wilson_stiff_double hβ (by positivity) (hO i) (hpast i)).2.trans (pair_double_le_sq _)
+  have hc := pair_collapse (h := fun i => ladderStiff (wilsonLadder G n β (2 ^ i * N₀)))
+    (fun i => ladderStiff_nonneg (hpast i)) hstep j
+  simpa only [pow_zero, one_mul] using hc
+
 /-! ## Proved: one doubling, repeated, is the iteration -/
 
 /-- **The one-doubling law for the cells of a gauge group**: at every coupling and every side `R ≥ 2`, cells of
@@ -516,6 +634,50 @@ theorem referenceIterationAt_of_flow (hF : FollowsFlowConnected) (g : GaugeGroup
 theorem jointExistenceWithGapConnected_of_flow (hF : FollowsFlowConnected) : JointExistenceWithGapConnected :=
   fun g hg hc => jointExistenceWithGapAt_of_startAt g hg
     (startAt_of_familyScaleAt g (familyScaleAt_of_reference (referenceIterationAt_of_flow hF g hg hc)))
+
+/-- **The core of a cell, the bottom rung `d = 1` (open)**: below the threshold `θ`, one doubling of a cell acts on its
+stiffness at least as the doubling of its core pair, `h ↦ 2 log cosh(h/2)` (`StiffnessPair.doorStiff_double`). Every
+cell's stiffness is the stiffness of a pair, built from its untwisted and twisted partition functions
+(`StiffnessPair.stiffness_eq_pairStiff`); this asks that below `θ` the doubled cell's pair be no stiffer than the
+square of the cell's. -/
+def StiffCorePairAt (g : GaugeGroup) (θ : ℝ) : Prop :=
+  ∀ β : ℝ, 0 ≤ β → ∀ R : ℕ, 2 ≤ R → ∀ h : ℝ, 0 ≤ h → h ≤ θ → StiffAt g β R h →
+    StiffAt g β (2 * R) (2 * Real.log (Real.cosh (h / 2)))
+
+/-- **Keep applying the Ricci flow, then drop to the core** (Tom: "we need to compress further down to d=4, d2 down
+to d=1 which is just the core of the kerr blackhole", "well keep applying ricci flowand drop it yes"). If above `θ`
+the cells follow the flow and below `θ ≤ 4` they double like their core pair, then from any stiffness `h₀` a side
+`R' ≤ M R` brings the cell to `θ` by the flow, and from there `j` more doublings bring it to `4 (θ/4)^(2^j)`. -/
+theorem flow_then_core {g : GaugeGroup} (hg : g.IsSimple) {c θ : ℝ} (hc : 0 < c) (hθ0 : 0 ≤ θ) (hθ4 : θ ≤ 4)
+    (hA : StiffFollowsFlowAt g c θ) (hB : StiffCorePairAt g θ) (h₀ : ℝ) :
+    ∃ M : ℝ, 0 < M ∧ ∀ β : ℝ, 0 ≤ β → ∀ R : ℕ, 2 ≤ R → StiffAt g β R h₀ →
+      ∃ R' : ℕ, R ≤ R' ∧ (R' : ℝ) ≤ M * R ∧ ∀ j : ℕ, StiffAt g β (2 ^ j * R') (4 * (θ / 4) ^ (2 ^ j)) := by
+  obtain ⟨M, hM, hit⟩ := iteratesFrom_of_oneDoubling (flowStep_pos hg hc) (oneDoubling_of_followsFlow hA) h₀
+  refine ⟨M, hM, fun β hβ R hR hs => ?_⟩
+  obtain ⟨R', hRR', hR'M, hθ⟩ := hit β hβ R hR hs
+  refine ⟨R', hRR', hR'M, fun j => ?_⟩
+  have hR'2 : 2 ≤ R' := le_trans hR hRR'
+  induction j with
+  | zero =>
+    simp only [pow_zero, one_mul, pow_one]
+    exact stiffAt_mono hθ (by linarith)
+  | succ j ih =>
+    have hq0 : 0 ≤ θ / 4 := by positivity
+    have hq1 : θ / 4 ≤ 1 := by linarith
+    have hb0 : 0 ≤ 4 * (θ / 4) ^ (2 ^ j) := by positivity
+    have hpow : (θ / 4) ^ (2 ^ j) ≤ (θ / 4) ^ 1 :=
+      pow_le_pow_of_le_one hq0 hq1 (Nat.one_le_two_pow)
+    have hbθ : 4 * (θ / 4) ^ (2 ^ j) ≤ θ := by
+      rw [pow_one] at hpow
+      linarith
+    have h2 : 2 ≤ 2 ^ j * R' := le_trans hR'2 (Nat.le_mul_of_pos_left R' (pow_pos (by norm_num) j))
+    have hstep := hB β hβ (2 ^ j * R') h2 _ hb0 hbθ ih
+    have e : 2 ^ (j + 1) * R' = 2 * (2 ^ j * R') := by ring
+    rw [e]
+    refine stiffAt_mono hstep ?_
+    calc 2 * Real.log (Real.cosh (4 * (θ / 4) ^ (2 ^ j) / 2)) ≤ (4 * (θ / 4) ^ (2 ^ j)) ^ 2 / 4 :=
+          pair_double_le_sq _
+      _ = 4 * (θ / 4) ^ (2 ^ (j + 1)) := by rw [pow_succ 2 j, pow_mul]; ring
 
 end flowstep
 

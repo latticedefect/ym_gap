@@ -85,3 +85,9 @@
  sorryAx,
  Classical.choice,
  Quot.sound]
+'YangMills.ProofPath.ladderStiff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.pair_law_ladderStiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.ladderStiff_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.wilson_stiff_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.wilson_stiff_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.flow_then_core' depends on axioms: [propext, Classical.choice, Quot.sound]

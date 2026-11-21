@@ -421,6 +421,39 @@ of the Hagedorn sum; the free computation on `S³` (`zV`) is a model, not their 
 By their indexing the physical side is the period `period p` (spacing `1/denominator N`, `side = period p ·
 denominator N`; `CubeA1gLevels`' account), which runs through all large volumes along `o.fuse`; that it tends to
 infinity is asked in `FamilyBelowHagedorn`, not proved here. The velocity floor is as open as in Part V.
+
+## Part VII: quantum gravity's rungs, driven by the flow
+
+Tom, the same day: "didn't I have quantum gravity defined" (he did, in `ErgoStiffness`: "the stiffness is the
+erosphere and before it changes down a run e.g. the fundemental quantization of quantum gravity"; on `E₈` the
+stiffness takes only the rung values `1/(1 + φ^{4k} par/perp)`, `ErgoStiffness.stiffE_iterate`: it holds, then drops a
+whole rung); "that with ricci flow should show you something"; "Yes, build it"; and "yeah the flows just pushes
+forward it creates the torus.. think of the higgs field being pushed throuhg the center and curling around the ends".
+
+The reading: their running is continuous and only pushes forward, one doubling lowering the coupling by exactly
+`slope · log 2 > 0` (`flow_doubling_step`, `flowStep_pos`); a quantised stiffness cannot move by less than a rung. So
+it holds until the flow has pushed it off its rung, and then it drops a whole rung. Above a threshold there are
+finitely many rungs, and the uniform drop P2 asks for comes from the quantisation, with no rate asked of the flow.
+(One turn of the flow round the torus as one rung is my reading of Tom's torus, not a statement here.)
+
+* `StiffOnRungsAt g L` (open: the cells' stiffness is quantised on the ladder `L`), `StiffFlowsAt g θ M` (open: within
+  `M` doublings every cell above `θ` falls, by however little). **`flows_of_followsFlow`**: cells that follow their
+  running at any rate `c > 0` push forward in one doubling.
+* **`rung_step`** (on a strictly increasing unbounded ladder, a fall from the rung `k + 1` lands on the rung `k`),
+  **`rung_descent`** (from the rung `k` to `θ` within the factor `2^{M k}`), **`iteratesFrom_of_rungs`**
+  (`ReferenceStiffness.IteratesFrom` from any `h₀`): proved, no `sorry`.
+* **`goldenLadder θ k = θ φ^{4k}`**, `goldenLadder_strictMono`, `goldenLadder_unbounded`, `goldenLadder_zero`, and
+  **`e8_odds_golden`**: the odds of the `E₈` stiffness after `k` levels times `φ^{4k}` are the starting odds; read in
+  the odds, the rungs of `E₈` are the golden ladder.
+* `RungsConnected` (open: at every simple connected group and threshold, a ladder reaching below it, quantisation on
+  it, and the forward flow); **`referenceIterationAt_of_rungs`**, **`jointExistenceWithGapConnected_of_rungs`**,
+  **`jointExistenceWithGap_of_rungs`**: P2 replaced by the rungs, with P1, P3 and P4 as they stand.
+
+What it trades. P2 asked a uniform drop at every doubling for every bound above `θ`; this asks no rate, only that the
+stiffness never fall short of a rung once it falls (quantisation) and that it fall (the flow). The quantisation of
+their cells' stiffness is the open content: the `E₈` ladder is a theorem about icosians, and that their cells sit on
+a ladder, golden or other, is not proved. The ladder is in the units of `StiffAt` (the infinitesimal `cellStiff`);
+the `E₈` identity is in the odds of the pair stiffness, and joining the two units is part of the open input.
 -/
 
 set_option autoImplicit false
@@ -2064,6 +2097,155 @@ theorem jointExistenceWithGap_of_boostThermo (h : FamilySliceReadsBoost) (hH : F
   jointExistenceWithGap_of_lightThermo (sliceVelocityInput_of_readsBoost h) hH
 
 end thermo
+
+/-! ## Part VII: quantum gravity's rungs, driven by the flow (Tom: "Yes, build it") -/
+
+section rungs
+
+open scoped goldenRatio
+
+/-- **The stiffness is quantised on a ladder `L` (open)**: every cell's stiffness sits on a rung or below `L 0`, so a
+bound below the next rung is the rung itself: `StiffAt g β R h` with `L k ≤ h < L (k + 1)` gives
+`StiffAt g β R (L k)`. Tom's quantum gravity: the stiffness holds on a rung, then drops a whole rung
+(`ErgoStiffness.stiffE_iterate`). -/
+def StiffOnRungsAt (g : GaugeGroup) (L : ℕ → ℝ) : Prop :=
+  ∀ β : ℝ, 0 ≤ β → ∀ R : ℕ, 2 ≤ R → ∀ (h : ℝ) (k : ℕ), L k ≤ h → h < L (k + 1) → StiffAt g β R h →
+    StiffAt g β R (L k)
+
+/-- **The flow only pushes forward (open)**: within `M` doublings of the side the stiffness of every cell above `θ`
+falls, by however little; no rate is asked. -/
+def StiffFlowsAt (g : GaugeGroup) (θ : ℝ) (M : ℕ) : Prop :=
+  ∀ β : ℝ, 0 ≤ β → ∀ R : ℕ, 2 ≤ R → ∀ h : ℝ, θ < h → StiffAt g β R h →
+    ∃ h' : ℝ, h' < h ∧ StiffAt g β (2 ^ M * R) h'
+
+/-- **Following the flow at any rate pushes forward in one doubling**: the cells following their running at a rate
+`c > 0` (`StiffFollowsFlowAt`) fall at every doubling, by `c · slope · log 2` (`flowStep_pos`). -/
+theorem flows_of_followsFlow {g : GaugeGroup} (hg : g.IsSimple) {c θ : ℝ} (hc : 0 < c)
+    (h : StiffFollowsFlowAt g c θ) : StiffFlowsAt g θ 1 := by
+  intro β hβ R hR k hk hs
+  refine ⟨k - c * (g.core.slopeConstant * Real.log 2), by linarith [flowStep_pos hg hc], ?_⟩
+  rw [pow_one]
+  exact h β hβ R hR k hk.le hs
+
+lemma two_le_pow_mul {M R : ℕ} (hR : 2 ≤ R) : 2 ≤ 2 ^ M * R :=
+  le_trans hR (Nat.le_mul_of_pos_left R (pow_pos (by norm_num) M))
+
+/-- **On rungs, a fall is a whole rung**: on a strictly increasing, unbounded ladder, if the stiffness is quantised on
+it and falls within `M` doublings, a cell on the rung `k + 1` above `θ` is on the rung `k` after `M` doublings. -/
+theorem rung_step {g : GaugeGroup} {L : ℕ → ℝ} (hL : StrictMono L) (hU : ∀ h : ℝ, ∃ k, h < L k)
+    {θ : ℝ} {M : ℕ} (hQ : StiffOnRungsAt g L) (hF : StiffFlowsAt g θ M) {β : ℝ} (hβ : 0 ≤ β) {R : ℕ}
+    (hR : 2 ≤ R) {k : ℕ} (hk : θ < L (k + 1)) (hs : StiffAt g β R (L (k + 1))) :
+    StiffAt g β (2 ^ M * R) (L k) := by
+  classical
+  obtain ⟨h', hh', hs'⟩ := hF β hβ R hR (L (k + 1)) hk hs
+  by_cases h0 : h' < L 0
+  · exact stiffAt_mono hs' (le_trans h0.le (hL.monotone (Nat.zero_le k)))
+  · have hex : ∃ n, h' < L n := hU h'
+    have hnspec : h' < L (Nat.find hex) := Nat.find_spec hex
+    have hn0 : Nat.find hex ≠ 0 := by
+      intro hz
+      rw [hz] at hnspec
+      exact h0 hnspec
+    obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero hn0
+    have hLj : L j ≤ h' := by
+      exact not_lt.mp (Nat.find_min hex (show j < Nat.find hex by omega))
+    have hj1 : h' < L (j + 1) := by
+      rw [hj] at hnspec
+      exact hnspec
+    have hsj := hQ β hβ (2 ^ M * R) (two_le_pow_mul hR) h' j hLj hj1 hs'
+    have hjk : j < k + 1 := hL.lt_iff_lt.mp (lt_of_le_of_lt hLj hh')
+    exact stiffAt_mono hsj (hL.monotone (by omega))
+
+/-- **Down the ladder**: from the rung `k`, at most `k` falls bring a cell to `θ`, within the factor `2^{M k}` of the
+side, at every coupling. -/
+theorem rung_descent {g : GaugeGroup} {L : ℕ → ℝ} (hL : StrictMono L) (hU : ∀ h : ℝ, ∃ k, h < L k)
+    {θ : ℝ} {M : ℕ} (hb : L 0 ≤ θ) (hQ : StiffOnRungsAt g L) (hF : StiffFlowsAt g θ M) {β : ℝ} (hβ : 0 ≤ β) :
+    ∀ k : ℕ, ∀ R : ℕ, 2 ≤ R → StiffAt g β R (L k) →
+      ∃ R' : ℕ, R ≤ R' ∧ R' ≤ 2 ^ (M * k) * R ∧ StiffAt g β R' θ := by
+  intro k
+  induction k with
+  | zero =>
+    intro R _ hs
+    exact ⟨R, le_rfl, by simp, stiffAt_mono hs hb⟩
+  | succ k ih =>
+    intro R hR hs
+    by_cases hk : θ < L (k + 1)
+    · obtain ⟨R', h2, h3, h4⟩ := ih (2 ^ M * R) (two_le_pow_mul hR) (rung_step hL hU hQ hF hβ hR hk hs)
+      refine ⟨R', le_trans (Nat.le_mul_of_pos_left R (pow_pos (by norm_num) M)) h2, ?_, h4⟩
+      calc R' ≤ 2 ^ (M * k) * (2 ^ M * R) := h3
+        _ = 2 ^ (M * (k + 1)) * R := by ring
+    · exact ⟨R, le_rfl, Nat.le_mul_of_pos_left R (pow_pos (by norm_num) _), stiffAt_mono hs (not_lt.mp hk)⟩
+
+/-- **Quantised and pushed forward gives the iteration**: with no rate asked of the fall, the stiffness goes from any
+`h₀` to `θ` within the factor `2^{M k}` of the side, `k` the first rung above `h₀`
+(`ReferenceStiffness.IteratesFrom`). The uniform drop of P2 comes from the quantisation, not from a rate. -/
+theorem iteratesFrom_of_rungs {g : GaugeGroup} {L : ℕ → ℝ} (hL : StrictMono L) (hU : ∀ h : ℝ, ∃ k, h < L k)
+    {θ : ℝ} {M : ℕ} (hb : L 0 ≤ θ) (hQ : StiffOnRungsAt g L) (hF : StiffFlowsAt g θ M) (h₀ : ℝ) :
+    ∃ M' : ℝ, 0 < M' ∧ IteratesFrom g h₀ θ M' := by
+  obtain ⟨k, hk⟩ := hU h₀
+  refine ⟨(2 : ℝ) ^ (M * k), by positivity, ?_⟩
+  intro β hβ R hR hs
+  obtain ⟨R', h1, h2, h3⟩ := rung_descent hL hU hb hQ hF hβ k R hR (stiffAt_mono hs hk.le)
+  exact ⟨R', h1, by exact_mod_cast h2, h3⟩
+
+/-- **The golden ladder**: rungs `θ φ^{4k}`, spaced by the factor `φ⁴` of one level of the squeeze. -/
+def goldenLadder (θ : ℝ) (k : ℕ) : ℝ := θ * φ ^ (4 * k)
+
+lemma one_lt_phi_four : (1 : ℝ) < φ ^ 4 := one_lt_pow₀ Real.one_lt_goldenRatio (by norm_num)
+
+theorem goldenLadder_strictMono {θ : ℝ} (hθ : 0 < θ) : StrictMono (goldenLadder θ) := by
+  intro a b hab
+  unfold goldenLadder
+  rw [pow_mul, pow_mul]
+  exact mul_lt_mul_of_pos_left (pow_lt_pow_right₀ one_lt_phi_four hab) hθ
+
+theorem goldenLadder_unbounded {θ : ℝ} (hθ : 0 < θ) (h : ℝ) : ∃ k, h < goldenLadder θ k := by
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (h / θ) one_lt_phi_four
+  refine ⟨k, ?_⟩
+  unfold goldenLadder
+  rw [pow_mul, mul_comm]
+  exact (div_lt_iff₀ hθ).mp hk
+
+theorem goldenLadder_zero (θ : ℝ) : goldenLadder θ 0 = θ := by simp [goldenLadder]
+
+/-- **The `E₈` stiffness steps down the golden ladder**: the odds of the stiffness of an icosian raised `k` levels,
+times the rung `φ^{4k}`, are the starting odds `perp/par` (`ErgoStiffness.stiffE_odds`,
+`PlaquetteLevels.propagator_iterate`): read in the odds, the rungs of `E₈` are the golden ladder. -/
+theorem e8_odds_golden (x : E8Block.Ico) (hp : 0 < E8Block.Ico.par x) (hq : 0 < E8Block.Ico.perp x) (k : ℕ) :
+    ErgoStiffness.stiffE (E8Block.Ico.up^[k] x) / (1 - ErgoStiffness.stiffE (E8Block.Ico.up^[k] x)) *
+        goldenLadder 1 k = E8Block.Ico.perp x / E8Block.Ico.par x := by
+  rw [ErgoStiffness.stiffE_odds _ (CubeSkeleton.par_iter_pos x hp k) (CubeSkeleton.perp_iter_pos x hq k),
+    PlaquetteLevels.propagator_iterate, goldenLadder, one_mul, mul_comm, ← mul_assoc, ← mul_pow,
+    mul_inv_cancel₀ Real.goldenRatio_ne_zero, one_pow, one_mul]
+
+/-- **Quantum gravity's rungs at every simple connected group (open)**: for every threshold `θ > 0`, a strictly
+increasing unbounded ladder with its lowest rung at most `θ` on which the cells' stiffness is quantised, and a
+number `M` of doublings within which every cell above `θ` falls. -/
+def RungsConnected : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ConnectedGroup g → ∀ θ : ℝ, 0 < θ →
+    ∃ (L : ℕ → ℝ) (M : ℕ), StrictMono L ∧ (∀ h : ℝ, ∃ k, h < L k) ∧ L 0 ≤ θ ∧
+      StiffOnRungsAt g L ∧ StiffFlowsAt g θ M
+
+/-- The iteration at the reference scale with P2 replaced by the rungs (P1 and P3 as in Part I). -/
+theorem referenceIterationAt_of_rungs (hR : RungsConnected) (g : GaugeGroup) (hg : g.IsSimple)
+    (hc : ConnectedGroup g) : ReferenceIterationAt g := by
+  obtain ⟨θ, Y, K, hθ, hY, hD⟩ := decorrelation_connected g hg hc
+  obtain ⟨L, M, hL, hU, hb, hQ, hF⟩ := hR g hg hc θ hθ
+  exact ⟨θ, Y, K, hY, hD, fun h₀ => iteratesFrom_of_rungs hL hU hb hQ hF h₀, referenceCells_connected g hg hc⟩
+
+/-- **The terminal at every simple connected group with P2 replaced by the rungs**: P1, the rungs, P3. -/
+theorem jointExistenceWithGapConnected_of_rungs (hR : RungsConnected) : JointExistenceWithGapConnected :=
+  fun g hg hc => jointExistenceWithGapAt_of_startAt g hg
+    (startAt_of_familyScaleAt g (familyScaleAt_of_reference (referenceIterationAt_of_rungs hR g hg hc)))
+
+/-- **The terminal with P2 replaced by the rungs**, and P4 for the groups with several components. -/
+theorem jointExistenceWithGap_of_rungs (hR : RungsConnected) : JointExistenceWithGap :=
+  jointExistenceWithGap_iff.mpr fun g hg => by
+    by_cases hc : ConnectedGroup g
+    · exact jointExistenceWithGapConnected_of_rungs hR g hg hc
+    · exact components g hg hc
+
+end rungs
 
 
 end

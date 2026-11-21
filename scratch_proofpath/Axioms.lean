@@ -127,3 +127,14 @@ open YangMills.ProofPath
 #print axioms sliceTransferBridge_of_thermo
 #print axioms jointExistenceWithGap_of_lightThermo
 #print axioms jointExistenceWithGap_of_boostThermo
+-- Part VII: quantum gravity's rungs, driven by the flow
+#print axioms flows_of_followsFlow
+#print axioms rung_step
+#print axioms rung_descent
+#print axioms iteratesFrom_of_rungs
+#print axioms goldenLadder_strictMono
+#print axioms goldenLadder_unbounded
+#print axioms e8_odds_golden
+#print axioms referenceIterationAt_of_rungs
+#print axioms jointExistenceWithGapConnected_of_rungs
+#print axioms jointExistenceWithGap_of_rungs

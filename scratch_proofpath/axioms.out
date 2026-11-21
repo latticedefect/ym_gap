@@ -132,3 +132,16 @@
 'YangMills.ProofPath.sliceTransferBridge_of_thermo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ProofPath.jointExistenceWithGap_of_lightThermo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ProofPath.jointExistenceWithGap_of_boostThermo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.flows_of_followsFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.rung_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.rung_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.iteratesFrom_of_rungs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.goldenLadder_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.goldenLadder_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.e8_odds_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.referenceIterationAt_of_rungs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGapConnected_of_rungs' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGap_of_rungs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

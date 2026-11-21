@@ -1,0 +1,58 @@
+YMGap/ProofPath.lean:717:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:724:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:731:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:780:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:987:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1353:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:2110:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+YMGap/ProofPath.lean:2120:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+YMGap/ProofPath.lean:2122:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  j.succ
+in the target expression
+  h' < L (j + 1)
+
+g : GaugeGroup
+L : ℕ → ℝ
+hL : StrictMono L
+hU : ∀ (h : ℝ), ∃ k, h < L k
+θ : ℝ
+M : ℕ
+hQ : StiffOnRungsAt g L
+hF : StiffFlowsAt g θ M
+β : ℝ
+hβ : 0 ≤ β
+R : ℕ
+hR : 2 ≤ R
+k : ℕ
+hk : θ < L (k + 1)
+hs : StiffAt g β R (L (k + 1))
+h' : ℝ
+hh' : h' < L (k + 1)
+hs' : StiffAt g β (2 ^ M * R) h'
+h0 : L 0 ≤ h'
+hex : ∃ n, h' < L n
+hnspec : h' < L (Nat.find hex)
+hn0 : Nat.find hex ≠ 0
+j : ℕ
+hj : Nat.find hex = j.succ
+hLj : L j ≤ h'
+⊢ h' < L (j + 1)
+YMGap/ProofPath.lean:2145:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```

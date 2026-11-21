@@ -1,0 +1,54 @@
+YMGap/BraidLadder.lean:157:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?a ^ ?n
+in the target expression
+  (fold *ᵥ fun j => ↑(((srmMat * gold) *ᵥ gold ^ k *ᵥ n) j)) (Fin.castAdd 4 i) =
+    ϕ * (fold *ᵥ fun j => ↑((srmMat *ᵥ gold ^ k *ᵥ n) j)) (Fin.castAdd 4 i)
+
+case succ
+i : Fin 4
+k : ℕ
+ih :
+  ∀ (n : Fin 8 → ℤ),
+    (fold *ᵥ fun j => ↑((srmMat *ᵥ gold ^ k *ᵥ n) j)) (Fin.castAdd 4 i) =
+      ϕ ^ k * (fold *ᵥ fun j => ↑((srmMat *ᵥ n) j)) (Fin.castAdd 4 i)
+n : Fin 8 → ℤ
+h :
+  (fold *ᵥ fun j => ↑(((srmMat * gold) *ᵥ gold ^ k *ᵥ n) j)) (Fin.castAdd 4 i) =
+    ϕ * (fold *ᵥ fun j => ↑((srmMat *ᵥ gold ^ k *ᵥ n) j)) (Fin.castAdd 4 i)
+⊢ (fold *ᵥ fun j => ↑((srmMat *ᵥ gold ^ (k + 1) *ᵥ n) j)) (Fin.castAdd 4 i) =
+    ϕ ^ (k + 1) * (fold *ᵥ fun j => ↑((srmMat *ᵥ n) j)) (Fin.castAdd 4 i)
+YMGap/BraidLadder.lean:169:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?a ^ ?n
+in the target expression
+  (twin *ᵥ fun j => ↑(((srmMat * gold) *ᵥ gold ^ k *ᵥ n) j)) i =
+    -φ * (twin *ᵥ fun j => ↑((srmMat *ᵥ gold ^ k *ᵥ n) j)) i
+
+case succ
+i : Fin 4
+k : ℕ
+ih :
+  ∀ (n : Fin 8 → ℤ),
+    (twin *ᵥ fun j => ↑((srmMat *ᵥ gold ^ k *ᵥ n) j)) i = (-φ) ^ k * (twin *ᵥ fun j => ↑((srmMat *ᵥ n) j)) i
+n : Fin 8 → ℤ
+h :
+  (twin *ᵥ fun j => ↑(((srmMat * gold) *ᵥ gold ^ k *ᵥ n) j)) i =
+    -φ * (twin *ᵥ fun j => ↑((srmMat *ᵥ gold ^ k *ᵥ n) j)) i
+⊢ (twin *ᵥ fun j => ↑((srmMat *ᵥ gold ^ (k + 1) *ᵥ n) j)) i = (-φ) ^ (k + 1) * (twin *ᵥ fun j => ↑((srmMat *ᵥ n) j)) i
+       19.48 real         3.24 user         5.28 sys
+          8313733120  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              515018  page reclaims
+              145333  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   2  signals received
+               33605  voluntary context switches
+              165930  involuntary context switches
+            33274386  instructions retired
+            15924165  cycles elapsed
+             1147192  peak memory footprint

@@ -225,6 +225,7 @@ import YMGap.E8Paths
 import YMGap.H4Fold
 import YMGap.PetrieRings
 import YMGap.SheetBit
+import YMGap.BraidLadder
 import YMGap.GolayCode
 import YMGap.GolayQR
 import YMGap.GolayOctads

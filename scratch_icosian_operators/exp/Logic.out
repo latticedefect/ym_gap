@@ -1,0 +1,86 @@
+scratch_icosian_operators/exp/Logic.lean:303:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:305:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:307:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:310:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:312:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:331:46: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Ico.gsmul, gA, gB, Ico.mk.injEq, m̵u̵l̵_̵z̵e̵r̵o̵,̵ ̵add_zero, zero_mul, mul_right_inj' hc] at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_icosian_operators/exp/Logic.lean:415:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:418:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:421:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:425:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:559:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:638:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:641:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:644:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:726:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:730:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:732:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:735:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:740:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:743:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:746:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:750:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:753:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:756:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:775:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:828:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:832:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:837:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:915:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:917:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:919:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:925:15: warning: `Int.ofNat_eq_coe` has been deprecated: Use `Int.ofNat_eq_natCast` instead
+scratch_icosian_operators/exp/Logic.lean:925:15: warning: `Int.ofNat_eq_coe` has been deprecated: Use `Int.ofNat_eq_natCast` instead
+scratch_icosian_operators/exp/Logic.lean:925:15: warning: This simp argument is unused:
+  Int.ofNat_eq_coe
+
+Hint: Omit it from the simp argument list.
+  simp only [̵I̵n̵t̵.̵o̵f̵N̵a̵t̵_̵e̵q̵_̵c̵o̵e̵,̵ ̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵[̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲f̲N̲a̲t̲,̲ ramGap_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_icosian_operators/exp/Logic.lean:933:15: warning: `Int.ofNat_eq_coe` has been deprecated: Use `Int.ofNat_eq_natCast` instead
+scratch_icosian_operators/exp/Logic.lean:933:15: warning: `Int.ofNat_eq_coe` has been deprecated: Use `Int.ofNat_eq_natCast` instead
+scratch_icosian_operators/exp/Logic.lean:933:15: warning: This simp argument is unused:
+  Int.ofNat_eq_coe
+
+Hint: Omit it from the simp argument list.
+  simp only [̵I̵n̵t̵.̵o̵f̵N̵a̵t̵_̵e̵q̵_̵c̵o̵e̵,̵ ̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵[̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲f̲N̲a̲t̲,̲ ramGap_sqrt5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_icosian_operators/exp/Logic.lean:942:15: warning: `Int.ofNat_eq_coe` has been deprecated: Use `Int.ofNat_eq_natCast` instead
+scratch_icosian_operators/exp/Logic.lean:942:15: warning: `Int.ofNat_eq_coe` has been deprecated: Use `Int.ofNat_eq_natCast` instead
+scratch_icosian_operators/exp/Logic.lean:942:15: warning: This simp argument is unused:
+  Int.ofNat_eq_coe
+
+Hint: Omit it from the simp argument list.
+  simp only [̵I̵n̵t̵.̵o̵f̵N̵a̵t̵_̵e̵q̵_̵c̵o̵e̵,̵ ̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵[̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲f̲N̲a̲t̲,̲ ramGap_eleven]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_icosian_operators/exp/Logic.lean:949:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:951:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:953:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:955:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:957:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:972:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:987:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1002:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1017:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1019:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1021:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1038:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1055:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1072:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1089:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1106:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1123:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1125:8: warning: declaration uses `sorry`
+scratch_icosian_operators/exp/Logic.lean:1127:8: warning: declaration uses `sorry`
+        8.00 real        15.54 user         4.14 sys
+          8785985536  maximum resident set size
+           132453744  peak memory footprint

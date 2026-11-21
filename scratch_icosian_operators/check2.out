@@ -1,0 +1,83 @@
+import took 4.15s
+type checking took 506ms
+type checking took 943ms
+type checking took 840ms
+ring took 143ms
+ring took 162ms
+ring took 209ms
+ring took 126ms
+ring took 137ms
+ring took 104ms
+share common exprs took 201ms
+type checking took 176ms
+ring took 149ms
+ring took 158ms
+share common exprs took 103ms
+type checking took 1.2s
+type checking took 1.26s
+elaboration took 161ms
+type checking took 389ms
+type checking took 114ms
+type checking took 2.17s
+type checking took 2.56s
+type checking took 5.19s
+type checking took 714ms
+type checking took 799ms
+type checking took 3.05s
+type checking took 197ms
+type checking took 5.53s
+type checking took 6.44s
+type checking took 10.3s
+type checking took 2.4s
+type checking took 8.58s
+type checking took 22s
+type checking took 20s
+type checking took 19.6s
+type checking took 17.1s
+type checking took 18.4s
+type checking took 18.6s
+type checking took 17.4s
+type checking took 16.1s
+type checking took 16.4s
+type checking took 16.9s
+type checking took 16.1s
+type checking took 16.4s
+type checking took 16s
+type checking took 188ms
+typeclass inference of AddHomClass took 195ms
+typeclass inference of AddHomClass took 174ms
+typeclass inference of AddHomClass took 232ms
+typeclass inference of AddHomClass took 226ms
+simp took 123ms
+cumulative profiling times:
+	attribute application 1.62ms
+	blocked (unaccounted) 3.53e+03s
+	compilation (IR) 12.2ms
+	compilation (LCNF base) 106ms
+	compilation (LCNF impure) 58.7ms
+	compilation (LCNF mono) 128ms
+	congr simp thm 42.9ms
+	elaboration 1.77s
+	fix level params 11.2ms
+	import 4.15s
+	initialization 16.5ms
+	instantiate metavars 15.7ms
+	interpretation 2.02s
+	let-to-have transformation 3.49ms
+	linting 118ms
+	module linting 0.00075ms
+	norm_num 189ms
+	overlappingInstancesLinter 44.8ms
+	parsing 84.7ms
+	process pre-definitions 223ms
+	ring 3.23s
+	share common exprs 413ms
+	simp 3.01s
+	tactic execution 1.6s
+	tacticAnalysis 257ms
+	type checking 285s
+	typeclass inference 5.73s
+      291.53 real       293.97 user        14.68 sys
+         14723186688  maximum resident set size
+           132552144  peak memory footprint
+exit 0

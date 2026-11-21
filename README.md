@@ -193,6 +193,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/E8Names.lean` | on `PlaquetteCell.lean`, `ProjectedAreas.lean` and `NormTwo.lean`, data by `scratch_e8_appendix/gen_lean.py`: **the names of `E₈`, Moxness's appendix B** (256 rows: word, quantum bits, doubled vector, root, height, 41 named structures, octonions). `rows`, `norm_cases`, `root_count`, `ortho8_iff`, `vecs_nodup`, `bits_all`, `root_shapes`, `half_bits`, `name_counts`; **`hamming_code`**, **`hamming_half`**, `idempot_code`, **`support_code`**, **`support_relabel`** (`ProjectedAreas.supports` is the appendix's Hamming code with axes 3, 4 exchanged); **`paperFano_eq`** (the paper's octonion is `PlaquetteCell`'s Fano plane), `fanoTable_fano`, `fanoTable_eleven`, **`fanoTable_seven`**; `thesisFano_eq`, `thesisCode_weights`, `thesisKernel`, **`hamming_puncture`**, **`hamming_extend`** (the appendix's code is the thesis's Hamming code of Ch 8 §8.5.3b with a parity digit, no relabelling), **`codeLabellings_length`** (168 orderings carry the one to the other); **`slots_nodup`** (480 octonions, one to each root and flip bit); **`pascal_row_nine`**, **`nine_bits`**; `cell24_split`, `H4_split`, `H4_partition`; `D8_norm_two`, **`D8_split`**, `D8_count_eq_normTwo`, `D4_iff`, `cube6_half`; **`root_eq_combo`**, `height_eq`. No door |
 | `YMGap/E8Paths.lean` | on `E8Names.lean`: **the paths of `E₈`, Moxness's appendix A**: every positive root a word in the eight simple roots. `cartan_eq_srm`, `posRoots_norm`, `simple_mem`, **`path_word`**, **`path_length`**, **`path_steps`** (every prefix a root), **`height_counts`**, **`exponents`** (`29, 23, 19, 17, 13, 11, 7, 1`), **`highest`**, `rows_on_paths`, `rows_positive`, `hamming_heights`. No door |
 | `YMGap/H4Fold.lean` | on `E8Block.lean`, `E8Names.lean` and `HalfStepLetters.lean`: **the fold of `E₈` onto `H₄` (the paper's eq. (1))**. `fold_symm`, **`fold_mul_foldInv`** (invertible, against the paper's remark), **`fold_eigen`**, `top_bottom`, `top_twin`; `foldIco`, **`fold_top`**, `twin_coord`, **`par_foldIco`**, `perp_foldIco`; **`unfold_fold`**, `foldIco_injective`, `golden_int_eq`, **`fold_top_injective`** (four golden coordinates determine the vector of `ℤ⁸`); **`images_nodup`**, `shells`, `shell_counts`, **`small_eq_down_big`** (the small shell is `Ico.down` of the big one), **`shell_ratio`**, `par_big`, `par_small`; `big_halves`, **`cell24H4_hurwitz`** (the Hurwitz units), **`H4_shells`**; `icoTr`, **`ico_design`** (letters zero up to spin `11/2`), **`ico_spin_six`**, `ico_after`, **`tetra_vs_ico`**; **`esR_eq_fold`**, **`esRbar_eq_twin`** (the thesis's Elser–Sloane `R` is `φ` times eq. (1) after a signed permutation of `E₈`, `R̄` is `ψ` times the twin), `esR_mulVec`, `esR_sq`, `esPerm_roots`; `quarter`, `quarter_quarter`, `quarter_roots`, `U3_orth`, **`twin_quarter`**, `quarter_AB`, **`quarter_par`**, **`quarter_shells`** (a quarter turn of `E₈` carries the fold to its Galois partner and exchanges the two shells). No door |
+| `YMGap/IcosianOperators.lean` | on `H4Fold.lean`: **the icosian half-steps on `SU(2)` as operators**. Computation (by `decide +kernel`, in chunks); Theorem (the representation is multiplicative, the units are a group, the half-step sums from the cosets). `rep_mul`, `units_mul`, `unitSum_zero`, `unitSum_twelve`, `P_sq`, `P_hecke_two`, `P_hecke_sqrt5`, `P_hecke_eleven`, `halfSteps_nodup`, `halfSteps_sum_zero`, `halfSteps_sum_twelve`, `ramanujan_eleven`. Not on a route |
 | `YMGap/GolayCode.lean` | Mathlib only; copied from rh-lean (the sphere-packing project's dimension-24 layer, `GolayConcrete.lean` and what it uses), changes in `GolayCode.pin.diff`: **the extended binary Golay code `[24, 12, 8]`**. The systematic encoder `m ↦ (m \| m X)` from 12 letters to 24, `X` the `12 × 12` matrix of the Paley biplane on `ℤ/11`; `squareSet_eq_squares` (added: its blocks are the translates of the nonzero squares mod 11); **`isExtendedBinaryGolayCode_extendedBinaryGolayConcrete`** (linear, `2¹²` words, minimum distance `8` by the kernel). Not on a route |
 | `YMGap/GolayQR.lean` | on `GolayCode.lean`: **the Golay code is the extended quadratic-residue code mod 23**. `qrSet_eq_squares`, `qrCode` (the span of the 23 cyclic shifts of the indicator of the nonzero squares mod 23), `extendL` (parity), `sigma` (a relabelling of the 24 coordinates, `sigma_bijective`); `shift_mem`, `basis_eq` (by the kernel); **`extQRCode_eq_golay`**, **`golay_eq_extendedQR`**, `isExtendedBinaryGolayCode_extQR`. Not on a route |
 | `YMGap/GolayOctads.lean` | on `GolayCode.lean`: **the 759 octads**. `msgOfNat`, `countFrom` (counting by recursion on `ℕ`), `chunk0` … `chunk15` (`decide +kernel`, 256 messages each), `countFrom_step`, **`count_total`**; `msgEquiv`, `msgOfNat_val`, `weight8_messages`; **`weight8Words_card`** (759 words of weight 8), `support_injective`, **`octads_card`** (759 supports). Not on a route |
@@ -5100,6 +5101,52 @@ of `2.8.a.a`, `2.10.a.a`, `2.16.a.a` and the two forms of weight 14. Still class
 units are the forms of level 2 and weight `n + 2` (Eichler; Jacquet and Langlands), and Deligne's bound. Not here:
 norms above three, spins above seven, that `symMat` is multiplicative, a kinetic step with this weight on the
 submission's objects.
+
+### `IcosianOperators.lean`: The icosian half-steps as operators: zero up to spin `11/2`, a Hecke eigenvalue at spin 6
+
+**Kind.** Computation (`decide +kernel` on integer data: the 120 units, two generators and the words, the sums of the
+symmetric-power matrices over the units in degree 2, 4, 6 at once and in degree 8, 10, 12 in chunks of 60, 30, 20, the projection `P12`,
+the representatives and their products with the units, the Hecke products at spin 6); Theorem (`rep_mul`, `rep_gsmul`,
+`closure_of_words` hence `units_mul`, `sum_odd_zero`, `cosetSum`, `coset_inj`, `halfSteps_sum_zero`,
+`halfSteps_sum_twelve`); Imported, not used by a proof (Jacquet and Langlands, Blasius; class number one for the
+completeness of the lists).
+
+**What it proves.** Tom, 2026-11-18: "Yes, build them"; 2026-11-20: "in the ymgap can you start and finish the icosine
+work please". The icosian version of `HalfStepOperators.lean`, with the 120 unit icosians of `H4Fold` (`units_eq`) in
+place of the 24 Hurwitz units. Over `ℂ`, a doubled icosian acts on binary forms of degree `n` by `rep n x`, and
+**`rep_mul`**: `rep n (xy) = rep n x · rep n y`. **`units_mul`**: the product of two units is twice a unit (the group
+`H4Fold` left open), from two generators and words of length at most 8 (`gen_step`, `words_eval`). **`unitSum_zero`**:
+for `n = 1, …, 11` the sum over the units of `rep n u` is the zero matrix; **`unitSum_twelve`**: at `n = 12` it is the
+matrix `P` (`P12`), with `P² = 2¹²·120·P` and `tr P = 2¹²·120` (`P_sq`, `P_trace`). For the norms `π = 2`, `φ√5`,
+`3 + φ` the half-steps are the units times 5, 6, 12 representatives, halved: 600, 720, 1440 doubled icosians of reduced
+norm `π`, all different (`halfSteps_count`, `halfSteps_norm`, `halfSteps_nodup`). **`P_hecke_two`**,
+**`P_hecke_sqrt5`**, **`P_hecke_eleven`**: `P · T π = 2¹²·t_π·P` with `t = −100`, `−450 − 720φ`, `11916 + 19152φ`.
+**`halfSteps_sum_zero`**: the half-step average of each norm is the zero operator up to spin `11/2`;
+**`halfSteps_sum_twelve`**: at spin 6 it is `t_π · P`. `ramanujan_two`, `ramanujan_sqrt5`, `ramanujan_eleven`: `t_π`
+is inside Ramanujan's bound in both real embeddings of `ℚ(√5)`.
+
+**The proof, in words.** The list matrices of the kernel are read as polynomials over `ℂ` (`toPoly`, `toMat`); column
+`k` of `rep n x` is `(α + γX)^{n−k}(β + δX)^k` for the plane matrix `(α β; γ δ)` of `x`. The plane matrix of a product is
+the product of the plane matrices (`αc_mul` … `δc_mul`, from the Hamilton product and `φ² = φ + 1`), and the
+homogenisation of a product of linear forms is the product of the homogenised forms (`homog_lin_pow`); together they
+give `rep_mul`. The group: if each generator sends the units into twice the units and every unit is a word, the
+product of two units is twice a unit, by induction on the word (`closure_of_words`). Odd degree: `u ↦ −u` permutes
+the units and acts by `−1`, so the sum equals its negative (`sum_odd_zero`). Even degree: the kernel adds the matrices
+in chunks (`chunk_two` … `chunk_twelve_5`; one symmetric-power matrix of degree 12 costs the kernel about 0.8 s and
+0.25 GB, so the draft's single sum over 120 units did not fit). The half-steps: `2ⁿ Σ_x rep n x = (Σ_u rep n u)
+(Σ_a rep n a)` over the cosets (`cosetSum`, from `rep_mul` and `rep_gsmul`), so the averages vanish with the units'
+and at spin 6 are `t_π · P` by `P_hecke_*`; no sum over the half-steps is computed. Different units or
+representatives give different half-steps (`coset_inj`, by conjugation and the cancellation `x α ᾱ = N(α) x`).
+
+**Route.** No door's proof uses it. It imports `H4Fold.lean` and nothing imports it.
+
+**Status.** Not on a route. Settled: the unit icosians are a group; their average is the zero operator on
+`SU(2)` up to spin `11/2` and `2¹²·120` times a projection of rank one at spin 6; the half-steps of norms `2`, `φ√5`,
+`3 + φ` are `120 (N π + 1)` distinct icosians of that norm, and their average is zero up to spin `11/2` and `t_π` times
+the projection at spin 6, inside Ramanujan's bound. Not here: that the lists are all the icosians of these norms
+(Sage finds the same sets in a box, `scratch_icosian_operators/compute.sage`; in Lean it needs the icosian ring mod 2
+and an enumeration); that `t_π` are Hecke eigenvalues of a Hilbert modular form of weight `(14, 2)` over `ℚ(√5)`
+(Jacquet and Langlands); other primes and spins (Blasius); a kinetic step with this weight on the submission's objects.
 
 ### `FrobeniusPoints.lean`: The distance `N(π − 1)` as a number of points: curves over `𝔽₂`, `𝔽₄` and `𝔽₁₆₇`
 

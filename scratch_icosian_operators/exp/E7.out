@@ -1,0 +1,4 @@
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+       18.54 real        13.15 user         3.63 sys
+         10485972992  maximum resident set size
+           133731840  peak memory footprint

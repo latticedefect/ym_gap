@@ -1,0 +1,27 @@
+type checking took 2.33s
+cumulative profiling times:
+	attribute application 0.292ms
+	compilation (IR) 1.28ms
+	compilation (LCNF base) 12.4ms
+	compilation (LCNF impure) 7.07ms
+	compilation (LCNF mono) 9.37ms
+	congr simp thm 0.0442ms
+	elaboration 96.2ms
+	fix level params 0.122ms
+	instantiate metavars 1.15ms
+	interpretation 0.0878ms
+	let-to-have transformation 0.477ms
+	linting 173ms
+	module linting 0.000917ms
+	overlappingInstancesLinter 7.4ms
+	parsing 5.84ms
+	process pre-definitions 10.2ms
+	share common exprs 1.08ms
+	simp 0.188ms
+	tactic execution 8.31ms
+	tacticAnalysis 26.4ms
+	type checking 2.34s
+	typeclass inference 26.9ms
+        8.24 real         5.08 user         3.30 sys
+          8843034624  maximum resident set size
+           132765208  peak memory footprint

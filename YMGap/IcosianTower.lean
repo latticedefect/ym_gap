@@ -51,6 +51,13 @@ statement here is for every layer `n`; no layer is singled out.
   **`tower_of_family_at`** (for any Ramanujan family at `ℓ`). So the tower gives the bound at every `q = N(𝔭)` of every
   layer: each layer extends every residue field at once. (At every level and every `ℓ ≠ p` the input is rh-lean's
   `ramanujan_every_level`; here the every-level input is stated for `ℓ = 2`, `WeilEveryLevel`.)
+* **The class door at every layer** (Tom: "yep do both"). `kappa_le_four_div` (`κ ≤ 4/q`),
+  `kappa_lt_one_of_two_le`; **`rate_eq_floor`**: once `4/q` is below the holonomy floor `(1 − e^{−2β}/linkZ β)²`,
+  `ClassClock`'s rate is the floor; **`exists_layer_rate_eq_floor`**: for every coupling with a positive floor, beyond
+  some layer every family at the prime above 2 has the floor as its rate: up the tower the walk on the classes stops
+  limiting the contraction, and what is left is the holonomy within a class. `ClassTimeInputTower` (a class model on a
+  Ramanujan family at a tower norm `ℓ^f`, open), **`classTimeInput_of_tower`**, the door
+  **`jointExistenceWithGap_of_classTimeTower`**.
 * **The tower's Iwasawa invariants.** `IwasawaZero`: `5 ∤ h(layer n)` for every `n` (classical: `h(ℚ(√5)) = 1` and the
   tower is totally ramified at the one prime above 5, so the `5`-part of the class number never grows; Iwasawa's
   `μ = λ = ν = 0` here). **`iwasawa_invariants_zero`**: from it, `v₅(h(layer n)) = 0 = μ·5ⁿ + λ·n + ν` at every layer.
@@ -475,5 +482,71 @@ theorem iwasawa_invariants_zero (h : IwasawaZero) (n : ℕ) :
     (padicValNat 5 (classNumber (layer n)) : ℤ) = 0 * 5 ^ n + 0 * n + 0 := by
   rw [padicValNat.eq_zero_of_not_dvd (h n)]
   simp
+
+/-! ## The class door at every layer -/
+
+/-- `κ = 4q/(q + 1)² ≤ 4/q`. -/
+theorem kappa_le_four_div {ι : Type*} [Fintype ι] (F : HalfStepFamily ι) (hq : 0 < F.q) :
+    F.kappa ≤ 4 / F.q := by
+  unfold HalfStepFamily.kappa
+  have hq' : (0 : ℝ) < F.q := by exact_mod_cast hq
+  rw [div_le_div_iff₀ (by positivity) hq']
+  nlinarith
+
+theorem kappa_lt_one_of_two_le {ι : Type*} [Fintype ι] (F : HalfStepFamily ι) (hq : 2 ≤ F.q) : F.kappa < 1 := by
+  unfold HalfStepFamily.kappa
+  have hq' : (2 : ℝ) ≤ F.q := by exact_mod_cast hq
+  rw [div_lt_one (by positivity)]
+  nlinarith
+
+/-- **Once `4/q` is below the holonomy floor, the class route's rate is the floor**: the walk on the classes no longer
+limits the contraction. -/
+theorem rate_eq_floor (G : YM.Gauge) {ι : Type*} [Fintype ι] (F : HalfStepFamily ι) (β : ℝ) (hq : 0 < F.q)
+    (h : 4 / (F.q : ℝ) ≤ (1 - Real.exp (-(2 * β)) / LatticeLetter.linkZ G β) ^ 2) :
+    ClassClock.rate G F β = (1 - Real.exp (-(2 * β)) / LatticeLetter.linkZ G β) ^ 2 :=
+  max_eq_right ((kappa_le_four_div F hq).trans h)
+
+/-- **Up the tower the class part drops out**: for every coupling with a positive holonomy floor there is a layer
+beyond which every half-step family at the prime above 2 (norm `2^{2·5ⁿ}`) has the floor as its rate. -/
+theorem exists_layer_rate_eq_floor (G : YM.Gauge) (β : ℝ)
+    (hfl : 0 < (1 - Real.exp (-(2 * β)) / LatticeLetter.linkZ G β) ^ 2) :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ (ι : Type) [Fintype ι] (F : HalfStepFamily ι), F.q = 2 ^ (2 * 5 ^ n) →
+      ClassClock.rate G F β = (1 - Real.exp (-(2 * β)) / LatticeLetter.linkZ G β) ^ 2 := by
+  set fl := (1 - Real.exp (-(2 * β)) / LatticeLetter.linkZ G β) ^ 2
+  obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt (4 / fl) (by norm_num : (1 : ℝ) < 2)
+  refine ⟨N, fun n hn ι _ F hq => rate_eq_floor G F β (by rw [hq]; positivity) ?_⟩
+  have h1 : (2 : ℝ) ^ N ≤ (2 : ℝ) ^ (2 * 5 ^ n) := by
+    apply pow_le_pow_right₀ (by norm_num)
+    have : n < 5 ^ n := Nat.lt_pow_self (by norm_num)
+    omega
+  rw [hq]
+  push_cast
+  rw [div_le_iff₀ (by positivity)]
+  have := (div_lt_iff₀ hfl).1 hN
+  nlinarith
+
+/-- **A class model on a layer of the tower (open).** Every family with their history and reference coupling above
+`6.5·10⁵` has, at some layer `n` and some prime `ℓ ≠ 5`, a half-step family of norm `N(𝔭) = ℓ^f` (`f` the residue
+degree) with the bound of Ramanujan and Deligne and a class model of its reference-level theory on it. -/
+def ClassTimeInputTower : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    (650000 : ℝ) < C.path.levels.clock.bar →
+      ∃ (n ℓ : ℕ) (hℓ : ℓ.Coprime 5), 2 ≤ ℓ ∧ ∃ (ι : Type) (_ : Fintype ι) (F : HalfStepFamily ι),
+        F.q = ℓ ^ resDeg ℓ hℓ n ∧ F.Ramanujan ∧ Nonempty (ClassClock.ClassTimeModel C.path F)
+
+/-- **A model on any layer is reading A.** -/
+theorem classTimeInput_of_tower (h : ClassTimeInputTower) : ClassTimeInput := by
+  intro g hg C hm hbar
+  obtain ⟨n, ℓ, hℓ, h2, ι, _, F, hq, hR, hM⟩ := h g hg C hm hbar
+  refine ⟨ι, inferInstance, F, hR, kappa_lt_one_of_two_le F ?_, hM⟩
+  rw [hq]
+  calc 2 ≤ ℓ := h2
+    _ = ℓ ^ 1 := (pow_one ℓ).symm
+    _ ≤ ℓ ^ resDeg ℓ hℓ n := Nat.pow_le_pow_right (by omega) (resDeg_pos ℓ hℓ n)
+
+/-- **The terminal from a class model on a layer of the tower** and the two decay statements of the descent. -/
+theorem jointExistenceWithGap_of_classTimeTower (h : ClassTimeInputTower) (h1 : ProjectedInputRef)
+    (h2 : ConditionalInput) : JointExistenceWithGap :=
+  jointExistenceWithGap_of_classTime (classTimeInput_of_tower h) h1 h2
 
 end YangMills.IcosianTower

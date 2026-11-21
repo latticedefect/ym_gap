@@ -28,3 +28,8 @@ open YangMills.IcosianTower YangMills.IcosianEveryLevel
 #print axioms towerRungAt_sq_le
 #print axioms towerRungAt_split
 #print axioms tower_of_family_at
+#print axioms kappa_le_four_div
+#print axioms rate_eq_floor
+#print axioms exists_layer_rate_eq_floor
+#print axioms classTimeInput_of_tower
+#print axioms jointExistenceWithGap_of_classTimeTower

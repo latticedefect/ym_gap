@@ -24,4 +24,11 @@
 'YangMills.IcosianTower.towerRungAt_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.IcosianTower.towerRungAt_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.IcosianTower.tower_of_family_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.kappa_le_four_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.rate_eq_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.exists_layer_rate_eq_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.classTimeInput_of_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianTower.jointExistenceWithGap_of_classTimeTower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 exit 0

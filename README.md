@@ -196,7 +196,8 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/IcosianOperators.lean` | on `H4Fold.lean`: **the icosian half-steps on `SU(2)` as operators**. Computation (by `decide +kernel`, in chunks); Theorem (the representation is multiplicative, the units are a group, the half-step sums from the cosets). `rep_mul`, `units_mul`, `unitSum_zero`, `unitSum_twelve`, `P_sq`, `P_hecke_two`, `P_hecke_sqrt5`, `P_hecke_eleven`, `halfSteps_nodup`, `halfSteps_sum_zero`, `halfSteps_sum_twelve`, `ramanujan_eleven`. Not on a route |
 | `YMGap/IcosianBaseChange.lean` | on `Level167Curves.lean` and `E8Block.lean`: **the level quaternions as icosian quaternions, at every prime level**. Theorem (the second rung of any Ramanujan family; the loops of every level over three CM curves, from `Φ₂(X, X)`; the every-level door, proved); statements at every level (`WeilEveryLevel`, the closed traces in Dirichlet coins, the shadow); the guide levels 23 and 167, proved. `rung_two`, `eigen_rung_two`, `phiTwo_diag`, `loop_cm`, `icoTrace_closed`, `icosian_rung_of_weil`, `jointExistenceWithGap_of_classTimeEveryLevel`, `icosian_rung_level167`, `shadow167`, `bc23_poly`. Door, open inputs `WeilEveryLevel` and a class model |
 | `YMGap/IcosianEveryLevel.lean` | on `IcosianBaseChange.lean`, **not imported by the root**: the open inputs at every prime level as `sorry` (`weil_every_level`, `mass_every_level`, `trace_two_every_level`, `ico_trace_every_level`, `shadow_every_level`) and their consequences (`icoTrace_every_level`, `icosian_rung_every_level`, `jointExistenceWithGap_of_classTime_every_level`) |
-| `YMGap/IcosianTower.lean` | on `IcosianBaseChange.lean`: **the Iwasawa tower of the icosians, the cyclotomic `ℤ₅`-tower over `ℚ(√5)`, every layer**. Theorem (definite over every layer; 2 a primitive root mod `5^{n+1}`, inert up the tower; the one-layer step `dk_comp`; Ramanujan at every layer of every level); `IwasawaZero` stated. `icosian_definite`, `two_order`, `two_inert`, `dk_comp`, `towerRung_succ`, `towerRung_sq_le`, `tower_of_weil`, `iwasawa_invariants_zero`; every prime `ℓ ≠ 5`: `card_galLayer`, `resDeg_dvd`, `resDeg_dvd_succ`, `towerRungAt_succ`, `towerRungAt_sq_le`, `tower_of_family_at`. Not on a route |
+| `YMGap/IcosianTower.lean` | on `IcosianBaseChange.lean`: **the Iwasawa tower of the icosians, the cyclotomic `ℤ₅`-tower over `ℚ(√5)`, every layer**. Theorem (definite over every layer; 2 a primitive root mod `5^{n+1}`, inert up the tower; the one-layer step `dk_comp`; Ramanujan at every layer of every level); `IwasawaZero` stated. `icosian_definite`, `two_order`, `two_inert`, `dk_comp`, `towerRung_succ`, `towerRung_sq_le`, `tower_of_weil`, `iwasawa_invariants_zero`; every prime `ℓ ≠ 5`: `card_galLayer`, `resDeg_dvd`, `resDeg_dvd_succ`, `towerRungAt_succ`, `towerRungAt_sq_le`, `tower_of_family_at`; the class door at every layer: `rate_eq_floor`, `exists_layer_rate_eq_floor`, `jointExistenceWithGap_of_classTimeTower`. Door, open input `ClassTimeInputTower` |
+| `YMGap/IcosianLadder.lean` | on `IcosianTower.lean`, `BraidTime.lean`: **the icosian ladder: the rungs of the tower on the braid ladder of the time steps**. Theorem (the braid ladder is the rung sequence of `λ = 3`, `q = 1`; one layer up the tower is the ×5 step; a pair at the period `kN` is rung `k`; the ticks of their kernel compose, every period `2ᵃ`); Refutation (the tick of period 5 below the edge); `PeriodTick`, `FinitePeriodTick`, `SORungTowerAt` stated. `braid_eq_dk`, `braid_mul`, `braid_five_pow`, `braid_layer_succ`, `braid_cosh`, `dk_one_mono`, `pair_rung_pow`, `periodTick_mul`, `periodTick_two_pow`, `periodTick_of_finite`, `not_tick_five_below_edge`, `soBraidRungAt_of_tower`, `jointExistenceWithGapAt₂_of_dyadic`, `jointExistenceWithGapAt₂_of_quinary`. Door at `SO(3) × ℤ/2`, open inputs `FinitePeriodTick 5` and the start `SORungTowerAt` |
 | `YMGap/GolayCode.lean` | Mathlib only; copied from rh-lean (the sphere-packing project's dimension-24 layer, `GolayConcrete.lean` and what it uses), changes in `GolayCode.pin.diff`: **the extended binary Golay code `[24, 12, 8]`**. The systematic encoder `m ↦ (m \| m X)` from 12 letters to 24, `X` the `12 × 12` matrix of the Paley biplane on `ℤ/11`; `squareSet_eq_squares` (added: its blocks are the translates of the nonzero squares mod 11); **`isExtendedBinaryGolayCode_extendedBinaryGolayConcrete`** (linear, `2¹²` words, minimum distance `8` by the kernel). Not on a route |
 | `YMGap/GolayQR.lean` | on `GolayCode.lean`: **the Golay code is the extended quadratic-residue code mod 23**. `qrSet_eq_squares`, `qrCode` (the span of the 23 cyclic shifts of the indicator of the nonzero squares mod 23), `extendL` (parity), `sigma` (a relabelling of the 24 coordinates, `sigma_bijective`); `shift_mem`, `basis_eq` (by the kernel); **`extQRCode_eq_golay`**, **`golay_eq_extendedQR`**, `isExtendedBinaryGolayCode_extQR`. Not on a route |
 | `YMGap/GolayOctads.lean` | on `GolayCode.lean`: **the 759 octads**. `msgOfNat`, `countFrom` (counting by recursion on `ℕ`), `chunk0` … `chunk15` (`decide +kernel`, 256 messages each), `countFrom_step`, **`count_total`**; `msgEquiv`, `msgOfNat_val`, `weight8_messages`; **`weight8Words_card`** (759 words of weight 8), `support_injective`, **`octads_card`** (759 supports). Not on a route |
@@ -5253,19 +5254,60 @@ tower. **`dk_comp`**: one layer of a cyclic tower is a rung of the rung. **`towe
 **`towerRung_succ`** (the next layer is the fifth rung at norm `2^{2·5ⁿ}`), **`towerRung_sq_le`**: the eigenvalue at
 the prime above 2 is inside Ramanujan's bound at every layer. **`tower_of_family`**, **`tower_of_weil`**: for any
 Ramanujan family of norm 2, and with `WeilEveryLevel` at every odd prime level, at every layer.
-**`iwasawa_invariants_zero`**: if `5 ∤ h(layer n)` at every layer (`IwasawaZero`), Iwasawa's `μ = λ = ν = 0`. **Every prime of every layer** (Tom: "its over more q's", "yeah all of htem"): the layer's Galois group `(ℤ/5^{n+1})ˣ/{±1}` has order `2·5ⁿ` (`card_galLayer`); the Frobenius class of each `ℓ ≠ 5` has order the residue degree `f`, dividing `2·5ⁿ` with `2·5ⁿ/f` primes above `ℓ` (`resDeg_dvd`, `resDeg_mul_numPrimes`), and `f(n) ∣ f(n+1)` (`resDeg_dvd_succ`, through `restrict`); the eigenvalue above `ℓ` is the rung `dk(λ, ℓ, f)`, one layer up a rung of it (`towerRungAt_succ`), inside `2√N(𝔭)` at every prime of every layer (`towerRungAt_sq_le`, `tower_of_family_at`).
+**`iwasawa_invariants_zero`**: if `5 ∤ h(layer n)` at every layer (`IwasawaZero`), Iwasawa's `μ = λ = ν = 0`. **Every prime of every layer** (Tom: "its over more q's", "yeah all of htem"): the layer's Galois group `(ℤ/5^{n+1})ˣ/{±1}` has order `2·5ⁿ` (`card_galLayer`); the Frobenius class of each `ℓ ≠ 5` has order the residue degree `f`, dividing `2·5ⁿ` with `2·5ⁿ/f` primes above `ℓ` (`resDeg_dvd`, `resDeg_mul_numPrimes`), and `f(n) ∣ f(n+1)` (`resDeg_dvd_succ`, through `restrict`); the eigenvalue above `ℓ` is the rung `dk(λ, ℓ, f)`, one layer up a rung of it (`towerRungAt_succ`), inside `2√N(𝔭)` at every prime of every layer (`towerRungAt_sq_le`, `tower_of_family_at`). **The class door at every layer** (Tom: "yep do both"): `κ ≤ 4/q` (`kappa_le_four_div`), so beyond some layer the class route's rate is the holonomy floor (`rate_eq_floor`, `exists_layer_rate_eq_floor`); a class model on a Ramanujan family at a layer (`ClassTimeInputTower`, open) gives reading A (`classTimeInput_of_tower`) and the terminal (`jointExistenceWithGap_of_classTimeTower`).
 
 **The proof, in words.** Lifting the exponent gives `v₅(16^{5ⁿ} − 1) = v₅(4^{5ⁿ} + 1) = n + 1`, so `2^{4·5ⁿ} = 1`,
 `2^{2·5ⁿ} = −1`, and `2^{4·5^{n−1}} ≠ 1`: the order is `4·5ⁿ`. A rung is `αˣ + βˣ`; through a complex pair `α, β` with
 `α + β = λ`, `αβ = q`, the rung of the rung is `(αᵐ)ᵏ + (βᵐ)ᵏ`. The bound at every layer is rh-lean's `dk_sq_le`
 (`λ = 2√q cos θ`, rung `x` is `2q^{x/2} cos xθ`).
 
-**Route.** No door of its own; `tower_of_weil` takes `WeilEveryLevel` from `IcosianBaseChange.lean`.
+**Route.** The door `jointExistenceWithGap_of_classTimeTower` reaches the terminal with `ClassTimeInputTower`, `ProjectedInputRef` and `ConditionalInput`; `tower_of_weil` takes `WeilEveryLevel` from `IcosianBaseChange.lean`.
 
 **Status.** Proved at every layer: definiteness, inertness of 2, the tower step, Ramanujan for the base-changed
 eigenvalues. Open: `IwasawaZero` (classical: `h(ℚ(√5)) = 1`, totally ramified at the one prime above 5); the degree
 `2·5ⁿ` and Frobenius at 2 (not in Mathlib at this pin); the icosian classes over a layer and their own Hecke operators;
 the masses `2^{1−d}|ζ(−1)| h` and `#K₂`; the 2-power cyclotomic tower of the alpo.ge tree.
+
+### `IcosianLadder.lean`: The icosian ladder: the rungs of the Iwasawa tower on the braid ladder of the time steps
+
+**Kind.** Theorem (the braid ladder as rungs, the ×5 step up the tower, the pair at the period `kN`, the ticks of their
+kernel at every period `2ᵃ`, the doors); Refutation (the ticks of period 5 and 4 are false below the edge for finite
+spectra); statements used only as hypotheses (`PeriodTick`, `FinitePeriodTick`, `SORungTowerAt`). An Opus agent's
+module, checked here: no `sorry`, the standard axioms (`scratch_icosian_ladder/axioms_recheck.out`).
+
+**What it proves.** Tom, 2026-11-21: "can we wire this up now", "yep do both dispacthc and agent": the rungs of
+`IcosianTower.lean` joined to the braid ladder of `BraidLadder.lean` and `BraidTime.lean`. **`braid_eq_dk`**: the
+braid ladder `2, 3, 7, 18, 47, …` is the rung sequence `dk 3 1 n` of `λ = 3` at the norm `1`; **`braid_mul`**:
+`braid (mk) = dk (braid m) 1 k`, so doubling and tripling (`BraidTime`) are the cases `k = 2, 3`, and
+**`braid_five_pow`**: `braid (5ᵉm)` is `t ↦ t⁵ − 5t³ + 5t` iterated. **`braid_layer_succ`**: at the residue degrees
+`2·5ⁿ` of the inert prime 2, one layer up the tower is the ×5 step, at the norm `1` of the unit `φ²` where `towerRung`
+has `2^{2·5ⁿ}`; **`braid_cosh`**, **`braid_sq_gt`**: the braid rungs are boosts, outside Ramanujan's bound at every
+rung, where the tower's rungs are rotations. **`pair_rung_pow`**: for two eigenvalues the ladder value at the period
+`kN` is exactly `dk (t(N)) 1 k`. **`periodTick_mul`**, **`periodTick_two_pow`**: the tick of period `k` on their
+kernel above the edge `t > 2` composes, and their kernel ticks at every period `2ᵃ`. **`periodTick_of_finite`**: the
+tick on their kernel follows from the same inequality for finite spectra. **`not_tick_five_below_edge`**: below the
+edge the tick of period 5 is false (four equal eigenvalues, `t = 2/3`, `dk(2/3, 1, 5) = 482/243`). The doors:
+**`soBraidRungAt_of_tower`** (with `PeriodTick k`, a rung at `n/kᵉ` gives `BraidTime.SOBraidRungAt`),
+**`jointExistenceWithGapAt₂_of_dyadic`** (no input beyond the start) and **`jointExistenceWithGapAt₂_of_quinary`**
+(with `FinitePeriodTick 5`), both to `ConnectedStart.JointExistenceWithGapAt` at `SO(3) × ℤ/2`.
+
+**The proof, in words.** A rung is `αˣ + βˣ`; with `α + β = 3`, `αβ = 1` it is `φ^{2x} + φ^{−2x}`, and `dk_comp`
+makes the rung of the rung. For a pair the ladder value is `x/y + y/x`, and raising both to the `k`-th power is the
+rung `k`. The tick composes because `t ↦ dk t 1 k` is monotone on `[2, ∞)` (`dk_one_mono`) and the edge is kept by
+each tick; their partition functions are limits of finite spectra (`SliceGaussLaw.slice_spectrum`), so a finite tick
+passes to the limit (`tendsto_dk`).
+
+**Route.** The doors `jointExistenceWithGapAt₂_of_dyadic` and `jointExistenceWithGapAt₂_of_quinary` reach the
+terminal at `SO(3) × ℤ/2` through `BraidTime.jointExistenceWithGapAt₂_of_braidRung`; inputs: the start
+`SORungTowerAt` (and `FinitePeriodTick 5` for the quinary door).
+
+**Status.** Proved: the ladder as rungs, the ×5 step, the pair, the ticks at every `2ᵃ`, the reduction to finite
+spectra, the refutations below the edge, the doors. Open: `FinitePeriodTick 5` (believed true: an equality for every
+pair, and an exact check of random spectra with 3 to 6 eigenvalues found no violation at `k = 3, 5, 7`,
+`scratch_icosian_ladder/tick_check.out`; evidence, not proof); the start `SORungTowerAt`; that the ladder value grows
+with the period between the periods `kᵉN₀`. The doors restate the time defect: `SORungTowerAt k` asks the same rung at
+the smaller period at the same rate, so the ×5 step adds the divisors `n/5ᵉ` as starting points and does not raise
+the rate; where `5 ∤ n` it is `SOBraidRungAt` itself.
 
 ### `FrobeniusPoints.lean`: The distance `N(π − 1)` as a number of points: curves over `𝔽₂`, `𝔽₄` and `𝔽₁₆₇`
 

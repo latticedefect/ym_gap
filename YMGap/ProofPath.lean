@@ -344,9 +344,44 @@ selects the sector with no flux. That is what our side sees and their library do
   for the `ℤ/2` centre, is the pair of its two flux sectors.
 
 What the cut leaves, said plainly. The no-flux half is not a centre statement: with the centre element `1`, the only
-one a group with no centre has, it is line A's torus start itself (`CentrelessDoors.noFluxDecay_iff`), and at `SU(N)` it is the gap of the colour-neutral states, the
-glueball gap. Phase closure removes the flux sectors from the problem and leaves that gap as it was. The centre
-stiffness's area decay is 't Hooft's confinement criterion at bounded physical size, not proved here either.
+one a group with no centre has, it is line A's torus start itself (`CentrelessDoors.noFluxDecay_iff`), and at
+`SU(N)` it is the gap of the colour-neutral states, the glueball gap. Phase closure removes the flux sectors from the
+problem and leaves that gap as it was. The centre stiffness's area decay is 't Hooft's confinement criterion at
+bounded physical size, not proved here either.
+
+## Part V: the light cone
+
+Tom, the same day: "lets think about light the boost cones.. its moving stright the the light cones all the little
+spiral insight it perfectly twoards gravity it doesn't experimence time, at this scale there is no measurement it
+needs to measure from the past.. primes give you that but you got to rememebr that that twist is nessisry because
+hexagons can't tile 3d", "its also why we have music its the circle osf fiths"; to joining the twist's floor to the
+light-cone door: "Yes, join them"; and "take the matter cone and remove the light cone you'll get the mass gap".
+
+Their terminal's mass gap is that sentence: no spectrum with `p ≠ 0` and `p² < Δ²`, the forward cone with the light
+cone and the shells below `Δ` removed; `WightmanTheory.hasMassGap_of_energy_gap` (`LorentzGap`) proves, by boosts, that an energy gap
+gives it. A pair of levels is a point in light-cone coordinates: its velocity `(x − y)/(x + y)` is `tanh` of its
+rapidity (`SurfaceGravity.velocity_param`), and doubling the period adds that rapidity to itself
+(`SurfaceGravity.velocity_sq`). On the `E₈` lattice the coordinates are `(par, perp)` and the mass is `N = par · perp`.
+
+* **`matter_minus_light`**: the lattice meets the light cone only at the vacuum, every other point has
+  `par · perp ≥ 1`, and the squeeze keeps `par · perp`: the lattice's matter cone with the light cone removed lies on
+  or above the mass shell `N = 1`, by integrality. **`velocity_lt_one`**: every point off the vacuum moves strictly
+  inside the cone.
+* **`squeeze_speed`**, **`squeeze_boost`**: one level of gravity's squeeze is a boost of speed `√5/3`, rapidity
+  `2 log φ` (`φ² − ψ² = √5`, `φ² + ψ² = 3`), composed by the relativistic law.
+* **`velocity_sq_E8`**, **`weak_speed_floor`**: `v² = 5B²/(5B² + 4N)`; off the perfect lattice a point moves at
+  least at `√(5/(5 + 4N))`. The weak floor is a floor on the speed.
+* **`SliceReadsBoost`** (open): their (vacuum, excited) pairs are boosted over `N` steps at least as far as an `E₈`
+  point raised `k` levels, `c a N ≤ 2k`. **`familySliceVelocity_of_readsBoost`**: it gives the light-cone floor
+  `tanh(Δ a/2)` with `Δ = 2c log φ`. **`jointExistenceWithGap_of_readsBoost`**: the terminal, through
+  `jointExistenceWithGap_of_surfaceGravity`, with that door's second input `TimeDefectRoute.SliceTransferBridge`.
+
+What it is and is not. The lattice statements are theorems. The reading is the door's floor written in the
+squeeze's units, `c` levels per unit of physical time; it asks no less than the floor it gives, and it is the same
+reading as Part II's G, on the slice spectra instead of the cube-fixed ratio. The slice transfer bridge is open
+(it follows from a block start with the proved chess bound, `BlockPeriod.sliceTransferBridge_of_blockStart_chessBound`).
+In the lattice the gap is the mass shell `N ≥ 1`, kept by the boost; in the door it is a floor on the rapidity per
+unit time. The step between them, that their spectrum is a lattice of this kind, is the open reading.
 -/
 
 set_option autoImplicit false
@@ -1582,6 +1617,148 @@ theorem centreStiff_two {G : Gauge} {n : Side} (a : Axis) {z : G.El} {β : ℝ} 
   ring
 
 end centre
+
+/-! ## Part V: the light cone (Tom: "take the matter cone and remove the light cone you'll get the mass gap") -/
+
+section lightcone
+
+open scoped goldenRatio
+open E8Block CubeSkeleton SurfaceGravity
+
+/-- `tanh` is monotone. -/
+lemma tanh_mono {s t : ℝ} (h : s ≤ t) : Real.tanh s ≤ Real.tanh t := by
+  rw [Real.tanh_eq, Real.tanh_eq, div_le_div_iff₀ (by positivity) (by positivity)]
+  have h1 : Real.exp (s - t) ≤ Real.exp (t - s) := Real.exp_le_exp.mpr (by linarith)
+  have e1 : Real.exp s * Real.exp (-t) = Real.exp (s - t) := by rw [← Real.exp_add]; ring_nf
+  have e2 : Real.exp (-s) * Real.exp t = Real.exp (t - s) := by rw [← Real.exp_add]; ring_nf
+  nlinarith [e1, e2, h1]
+
+/-- **One level of gravity's squeeze is a boost of speed `√5/3`**: the pair `(φ², ψ²)` moves at `√5/3`
+(`φ² − ψ² = √5`, `φ² + ψ² = 3`), and that is `tanh (2 log φ)`, the rapidity `2 log φ` of one level. -/
+theorem squeeze_speed :
+    velocity (φ ^ 2) (ψ ^ 2) = Real.sqrt 5 / 3 ∧ Real.tanh (2 * Real.log φ) = Real.sqrt 5 / 3 := by
+  have hd : (φ : ℝ) ^ 2 - ψ ^ 2 = Real.sqrt 5 := by
+    have e : (φ : ℝ) ^ 2 - ψ ^ 2 = (φ - ψ) * (φ + ψ) := by ring
+    rw [e, Real.goldenRatio_sub_goldenConj, Real.goldenRatio_add_goldenConj, mul_one]
+  have hs : (φ : ℝ) ^ 2 + ψ ^ 2 = 3 := by
+    have e : (φ : ℝ) ^ 2 + ψ ^ 2 = (φ + ψ) ^ 2 - 2 * (φ * ψ) := by ring
+    rw [e, Real.goldenRatio_add_goldenConj, Real.goldenRatio_mul_goldenConj]
+    norm_num
+  have hv : velocity (φ ^ 2) (ψ ^ 2) = Real.sqrt 5 / 3 := by
+    unfold velocity
+    rw [hd, hs]
+  refine ⟨hv, ?_⟩
+  have h1 : Real.exp (2 * Real.log φ) = φ ^ 2 := by
+    rw [show 2 * Real.log φ = Real.log φ + Real.log φ by ring, Real.exp_add,
+      Real.exp_log Real.goldenRatio_pos]
+    ring
+  have h2 : Real.exp (-(2 * Real.log φ)) = ψ ^ 2 := by
+    rw [Real.exp_neg, h1]
+    exact inv_eq_of_mul_eq_one_right phi_psi_sq
+  rw [Real.tanh_eq, h1, h2, hd, hs]
+
+/-- **The squeeze composes as a boost**: one level adds the speed `√5/3` to an `E₈` point's velocity by the
+relativistic law (`SurfaceGravity.velocity_mul`). -/
+theorem squeeze_boost (x : Ico) (hp : 0 < Ico.par x) (hq : 0 < Ico.perp x) :
+    velocity (Ico.par (Ico.up x)) (Ico.perp (Ico.up x))
+      = (velocity (Ico.par x) (Ico.perp x) + Real.sqrt 5 / 3) /
+          (1 + velocity (Ico.par x) (Ico.perp x) * (Real.sqrt 5 / 3)) := by
+  rw [Ico.par_up, Ico.perp_up, mul_comm (φ ^ 2), mul_comm (ψ ^ 2),
+    velocity_mul hp hq (pow_pos Real.goldenRatio_pos 2) psi_sq_pos, squeeze_speed.1]
+
+/-- **The matter cone with the light cone removed, on the `E₈` lattice** (Tom: "take the matter cone and remove the
+light cone you'll get the mass gap"). In its light-cone coordinates `(par, perp)` the lattice meets the light cone
+only at the vacuum, every other point lies on or above the mass shell `par · perp = 1`, and the squeeze, a boost,
+keeps the mass. -/
+theorem matter_minus_light (x : Ico) :
+    (Ico.par x = 0 ∨ Ico.perp x = 0 → x = icoZero) ∧ (x ≠ icoZero → 1 ≤ Ico.par x * Ico.perp x) ∧
+      Ico.par (Ico.up x) * Ico.perp (Ico.up x) = Ico.par x * Ico.perp x := by
+  refine ⟨fun h => h.elim (eq_zero_of_par_eq_zero x) (eq_zero_of_perp_eq_zero x), horizons_bound x, ?_⟩
+  rw [Ico.par_up, Ico.perp_up]
+  linear_combination (Ico.par x * Ico.perp x) * phi_psi_sq
+
+/-- Every point off the vacuum moves strictly inside the light cone. -/
+theorem velocity_lt_one (x : Ico) (hx : x ≠ icoZero) : |velocity (Ico.par x) (Ico.perp x)| < 1 := by
+  have hp := par_pos x hx
+  have hq := perp_pos x hx
+  unfold velocity
+  rw [abs_div, abs_of_pos (add_pos hp hq), div_lt_one (add_pos hp hq), abs_lt]
+  constructor <;> linarith
+
+/-- **The weak term as a speed**: `v² = 5B²/(5B² + 4N)` for the velocity of every `E₈` point. -/
+theorem velocity_sq_E8 (x : Ico) :
+    velocity (Ico.par x) (Ico.perp x) ^ 2
+      = 5 * (Ico.B x : ℝ) ^ 2 / (5 * (Ico.B x : ℝ) ^ 2 + 4 * (Ico.N x : ℝ)) := by
+  have hsum : (Ico.par x + Ico.perp x) ^ 2 = 5 * (Ico.B x : ℝ) ^ 2 + 4 * (Ico.N x : ℝ) := by
+    rw [Ico.N_eq_par_mul_perp, ← par_sub_perp_sq]
+    ring
+  unfold velocity
+  rw [div_pow, hsum, par_sub_perp_sq]
+
+/-- **The weak floor as a speed**: off the perfect lattice (`B ≠ 0`) a point moves at least at `√(5/(5 + 4N))`. -/
+theorem weak_speed_floor (x : Ico) (hx : x ≠ icoZero) (hB : Ico.B x ≠ 0) :
+    5 / (5 + 4 * (Ico.N x : ℝ)) ≤ velocity (Ico.par x) (Ico.perp x) ^ 2 := by
+  rw [velocity_sq_E8 x]
+  have hN : (0 : ℝ) < (Ico.N x : ℝ) := by exact_mod_cast one_le_N x hx
+  have h0 : 0 < Ico.B x ^ 2 := by positivity
+  have h1 : 1 ≤ Ico.B x ^ 2 := by omega
+  have hB1 : (1 : ℝ) ≤ (Ico.B x : ℝ) ^ 2 := by exact_mod_cast h1
+  rw [div_le_div_iff₀ (by positivity) (by positivity)]
+  nlinarith [mul_nonneg hN.le (sub_nonneg.mpr hB1)]
+
+lemma sliceVelocity_mono {G : YM.Gauge} {β : ℝ} {n : YM.Lattice.Side} {v v' : ℝ} (h : SliceVelocity G β n v)
+    (hle : v' ≤ v) : SliceVelocity G β n v' := by
+  intro d S hS
+  filter_upwards [h d S hS] with j hj i hi
+  exact hle.trans (hj i hi)
+
+/-- **Their slice spectra read the squeeze's boost (open)**: an `E₈` point `x₀ ≠ 0` with `perp ≤ par` and a rate
+`c > 0` such that, at all large lattices of the order, some period `N` and some number of levels `k` with
+`c · a · N ≤ 2k` have every (vacuum, excited) pair of their time transfer spectra moving, per step, at least at
+`tanh(touch(upᵏ x₀)/N)`: over `N` steps every pair is boosted at least as far as `x₀` raised `k` levels of the
+squeeze. -/
+def SliceReadsBoost {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) : Prop :=
+  ∃ (c : ℝ) (x₀ : Ico), 0 < c ∧ x₀ ≠ icoZero ∧ Ico.perp x₀ ≤ Ico.par x₀ ∧
+    ∀ᶠ x in o.fuse, ∃ N : ℕ, 0 < N ∧ ∃ k : ℕ, c * C.S.a x.1 * N ≤ 2 * (k : ℝ) ∧
+      SliceVelocity g.core (C.beta x.1 x.2) (C.side x.1 x.2) (Real.tanh (touchE (Ico.up^[k] x₀) / N))
+
+/-- **The boost gives the light-cone floor**: with `Δ = 2c log φ`, the velocity of every (vacuum, excited) pair is
+at least `tanh(Δ a/2)` along the family (`SurfaceGravity.FamilySliceVelocity`). -/
+theorem familySliceVelocity_of_readsBoost {g : GaugeGroup} {C : YM.Family g.core} {o : YM.Extraction.Order}
+    (h : SliceReadsBoost C o) : ∃ Δ : ℝ, 0 < Δ ∧ FamilySliceVelocity C o Δ := by
+  obtain ⟨c, x₀, hc, hx0, hle, hev⟩ := h
+  have hlog : 0 < Real.log φ := Real.log_pos Real.one_lt_goldenRatio
+  refine ⟨2 * c * Real.log φ, by positivity, ?_⟩
+  filter_upwards [hev] with x hx
+  obtain ⟨N, hN, k, hk, hS⟩ := hx
+  refine sliceVelocity_mono hS (tanh_mono ?_)
+  have hp := par_pos x₀ hx0
+  have hq := perp_pos x₀ hx0
+  have ht0 : 0 ≤ touchE x₀ := by
+    unfold touchE
+    have h1 : 1 ≤ Ico.par x₀ / Ico.perp x₀ := (one_le_div hq).mpr hle
+    have h2 := Real.log_nonneg h1
+    linarith
+  rw [touchE_iterate x₀ hp hq k]
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
+  rw [le_div_iff₀ hNpos]
+  nlinarith [mul_le_mul_of_nonneg_right hk hlog.le]
+
+/-- The reading at every simple group (open). -/
+def FamilySliceReadsBoost : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S → SliceReadsBoost C o
+
+theorem sliceVelocityInput_of_readsBoost (h : FamilySliceReadsBoost) : FamilySliceVelocityInput :=
+  fun g hg C hm o S F => familySliceVelocity_of_readsBoost (h g hg C hm o S F)
+
+/-- **The terminal from the squeeze's boost**, through the light-cone door
+(`jointExistenceWithGap_of_surfaceGravity`), with its second input, the slice transfer bridge. -/
+theorem jointExistenceWithGap_of_readsBoost (h : FamilySliceReadsBoost)
+    (hB : TimeDefectRoute.SliceTransferBridge) : JointExistenceWithGap :=
+  jointExistenceWithGap_of_surfaceGravity (sliceVelocityInput_of_readsBoost h) hB
+
+end lightcone
 
 
 end

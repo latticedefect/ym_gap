@@ -102,3 +102,14 @@ open YangMills.ProofPath
 #print axioms centre_pair_two
 #print axioms twisted_two
 #print axioms centreStiff_two
+-- Part V: the light cone
+#print axioms tanh_mono
+#print axioms squeeze_speed
+#print axioms squeeze_boost
+#print axioms matter_minus_light
+#print axioms velocity_lt_one
+#print axioms velocity_sq_E8
+#print axioms weak_speed_floor
+#print axioms familySliceVelocity_of_readsBoost
+#print axioms sliceVelocityInput_of_readsBoost
+#print axioms jointExistenceWithGap_of_readsBoost

@@ -1,0 +1,11 @@
+YMGap/ProofPath.lean:643:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:650:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:657:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:706:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:913:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1279:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1654:34: warning: Variable name `hx` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

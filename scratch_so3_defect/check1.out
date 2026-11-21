@@ -1,0 +1,30 @@
+lean_check: waiting for YMGap/CycleDoor.lean (pid 33233)
+YMGap/SO3Defect.lean:150:23: error(lean.unknownIdentifier): Unknown identifier `BlockPeriod.eventually_period_ge`
+YMGap/SO3Defect.lean:286:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp (Real.log (Kp / c))
+in the target expression
+  (Real.exp (↑m / X 60))⁻¹ < Real.exp (-Real.log (Kp / c))
+
+X : ℝ → ℝ
+K : ℝ
+hX : 0 < X 60
+h : PinnedMixingAt gauge₂ X K
+c : ℝ := 29 / 16 * Real.log 2
+hcdef : c = 29 / 16 * Real.log 2
+hc : 0 < c
+Kp : ℝ := max K c
+hKp : Kp = max K c
+hKp0 : 0 < Kp
+m : ℕ
+hm : max (X 60) (X 60 * (Real.log (Kp / c) + 1)) < ↑m
+hm0 : 0 < m
+n : Side := ⟨m, hm0⟩
+hn : n = ⟨m, hm0⟩
+hnm : ↑↑n = ↑m
+hb : StiffnessBound gauge₂ 30 60
+hXn : X 60 ≤ ↑↑n
+hup : doublingDefect gauge₂ n 30 ≤ K * Real.exp (-(↑↑n / X 60))
+hlow : 29 / 16 * Real.log 2 ≤ doublingDefect gauge₂ n 30
+hlog : Real.log (Kp / c) < ↑m / X 60
+h1 : (Real.exp (↑m / X 60))⁻¹ < Real.exp (-Real.log (Kp / c))
+⊢ Real.exp (-(↑m / X 60)) < c / Kp

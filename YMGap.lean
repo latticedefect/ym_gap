@@ -310,6 +310,7 @@ import YMGap.TimeCover
 import YMGap.CycleCount
 import YMGap.CycleDefect
 import YMGap.CycleDoor
+import YMGap.SO3Defect
 import YMGap.FlatCode
 import YMGap.CellCode
 import YMGap.LetterBits

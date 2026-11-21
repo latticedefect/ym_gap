@@ -5,9 +5,13 @@ import YMGap.RicciFlow
 import YMGap.PlaquetteAngle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import YMGap.BlockAndCurve
+import YMGap.QuarterTwist
+import YMGap.VortexDecay
+import YMGap.FluxCost
+import YMGap.SectorCycles
 
 /-!
-# The proof path as a skeleton: five named open steps, the rest proved (2026-11-21)
+# The proof path as a skeleton: six named open steps, the rest proved (2026-11-21)
 
 **This file is imported by nothing** (as `YMGap/Challenge.lean` and `YMGap/CubeSkeleton.lean`): the default target has
 no `sorry`. Each `sorry` below is a named step; `#print axioms` of the final theorems shows `sorryAx` entering only
@@ -42,7 +46,7 @@ build a proof path skeleton even if it has sorries that can be filled".
 
 For a simple connected group:
 
-* **P1 `referenceCells_connected`** (open: a reading of their library). Along every family, cells of bounded physical
+* **P1 `referenceCells_connected`** (open: their renormalisation group on pinned, twisted cells). Along every family, cells of bounded physical
   size have stiffness at most a number of the family: their running, read on our cells.
 * **P2 `oneDoubling_connected`** (open: the core). `OneDoublingAt g θ δ`: one doubling of the side of a cell lowers
   its stiffness by `δ` while it is above `θ`. For a pair in the period this is a theorem with
@@ -114,20 +118,28 @@ law only below it.
 
 For a simple group with several components:
 
-* **P4 `components`** (open). The terminal at that group.
+* **P4 `componentsSectorDefects`** (open, cut 2026-11-21 to the sectors): the sectors' time defects at that group
+  (`SectorDefectsAt`, every joint flux sector about its own top); **`jointExistenceWithGapAt_of_sectorDefects`**
+  (proved) gives the terminal there, and `components` is proved from it.
 
 Then **`jointExistenceWithGap_of_path`**: the terminal.
 
 ## What each step would take
 
-* P1: their library carries the running as bounds on effective densities (`History.Selected.represents`); the bound
-  on `cellStiff` has to be read off them. A construction on their Lean, no new mathematics expected.
+* P1: not a reading of their library (scoped 2026-11-21, after a read of `YM/RG/`). Their renormalisation group
+  controls the torus partition function only: its representatives must be gauge invariant and covariant under
+  every torus symmetry (`Activities.Valid.moves`), and a pinned cell has neither; a non-central twist also
+  breaks gauge invariance, and their walks are read through the adjoint (`Slot.eval`), which does not see a
+  centre phase. Pushing the pinned, twisted weight down their levels is routine (`push_integral` and the block
+  density are local); bounding the result at the reference level, a boundary-conditioned step with derivative
+  bounds on their forced gas, is new analysis.
 * P3: the argument exists for O(3) (`preliminary.tex`, "From small stiffness to local decorrelation"); for a gauge
   field the twists are of links, and it has to be redone.
 * P2: the passage from weak to strong coupling, one doubling at a time. `ReferenceStiffness` records that in four
   dimensions the quadratic count gives no gain (`ModeGain`) and that the gain has to come from the fluctuations
   transverse to the commuting directions. Today's exact handle on those is the adjoint letter. Not derived.
-* P4: the count of vacua and the sectors, for a general group with finitely many components.
+* P4: the time defect of each joint flux sector about its own top, for a general group with finitely many
+  components; the door from it is proved (Part IV).
 
 ## What is not here
 
@@ -239,6 +251,8 @@ Turok's CPT-symmetric cosmologies). Proved:
   exactly when `n ≤ 6`, exactly when the `(2,3,n)` triangle closes, spherical or flat (`LadderGap.excess n ≥ 0`).
   The hexagon is the flat triangle; the Hurwitz triangle `(2,3,7)`, the frustration's `7`, is the first
   hyperbolic one.
+* **`archimedes`**, **`cusp_distance_pi`** (Tom: "andn then we stuff at many triangles around the cricle to give
+  pi"): `n · sin(π/n) → π`, and the corners close in on the cusp at that rate, `n²(4 − ladderS n)/4 → π²`.
 * **`linkAngle_zero`**: at zero coupling the step's link angle is `π/2`: the corner `i` of the modular triangle, the
   quarter turn. At their reference coupling the link term is near `1`, the cusp. The ladder values of the three
   corners `i, ρ, ∞` are `0, 1, 4` (`LadderBridge.ladderS_two`, `ladderS_three`, `ladderS_tendsto`).
@@ -301,6 +315,38 @@ tends to the cusp at their reference coupling.
 
 Set aside, not used: the first Part II of that day, on the Brandt tables of level 167 (Tom: "you're … doing finit
 again"); its text is kept in `scratch_proofpath/PartII_level167_set_aside.lean.txt`.
+
+## Part IV: the centre cut
+
+Tom, the same day, after the scope of P1 found their renormalisation group blind to the centre (their walks are
+read through the adjoint, `PathActions.Slot.eval`; their representatives are gauge invariant and torus covariant,
+`Activities.Valid.moves`): "well maybe why they can't prove it", "time is complex on on the imaginary axis..", and to
+building the stiffness line on centre twists: "exactly yes our shit works so cut it up and fix it".
+
+A centre twist in the time direction is a phase in imaginary time: the twisted partition functions are the Fourier
+transform of the electric-flux sectors (`FluxSplit.twisted_eq_sum`, from `FluxSectors.twTrace_eq_sum_flux`), each
+sector is nonnegative (`FluxSectors.flux_nonneg`), and phase closure, `Σ_r χ(re) = q` at `e = 0` and `0` otherwise,
+selects the sector with no flux. That is what our side sees and their library does not. Cut along it:
+
+* **P4 to the sectors.** `SectorDefectsAt g` (the sectors' time defects, `QuarterTwist.SectorDefectGap`, each joint
+  sector about its own top); **`jointExistenceWithGapAt_of_sectorDefects`** (proved: the terminal at that group,
+  through `SectorBrick`, `SectorSum`). P4's `sorry` is now `componentsSectorDefects`, this form at a group with
+  several components, in place of the terminal itself; it is the form the record does not refute at `SO(3) × ℤ/2`
+  (`SectorBridge`).
+* **The stiffness line on centre twists.** `centreStiff D n β s k = 2 log Z − log Z(z^k) − log Z(z^{−k})` on their
+  torus. **`deficit_le_stiff`**, **`phiAt_le_centreStiff`** (proved, every coupling and side, no hypothesis): the
+  vortex deficit is at most half the mean centre stiffness. **`vortexArea_of_centreStiff`**: area decay of the
+  centre stiffness (`CentreStiffArea`, open) gives the confinement half `VortexDecay.VortexArea`;
+  **`jointExistenceWithGap_of_centreStiff`**: with the no-flux half `VortexDecay.NoFluxDecay`, the terminal.
+* **The `ℤ/2` centre is the core pair.** **`twisted_two`** (`Z(z) = Z₀ − Z₁`), **`centre_pair_two`**,
+  **`centreStiff_two`** (proved, on their torus of even side, every coupling): the `ℤ/2` centre stiffness is exactly
+  `doorStiff Z₀ Z₁`, the door stiffness of the pair (no flux, flux). The bottom rung's core pair (`StiffCorePairAt`),
+  for the `ℤ/2` centre, is the pair of its two flux sectors.
+
+What the cut leaves, said plainly. The no-flux half is not a centre statement: with the centre element `1`, the only
+one a group with no centre has, it is line A's torus start itself (`CentrelessDoors.noFluxDecay_iff`), and at `SU(N)` it is the gap of the colour-neutral states, the
+glueball gap. Phase closure removes the flux sectors from the problem and leaves that gap as it was. The centre
+stiffness's area decay is 't Hooft's confinement criterion at bounded physical size, not proved here either.
 -/
 
 set_option autoImplicit false
@@ -591,7 +637,7 @@ theorem iteratesFrom_of_oneDoubling {g : GaugeGroup} {θ δ : ℝ} (hδ : 0 < δ
 
 /-! ## P1, P2, P3: the open steps at a simple connected group -/
 
-/-- **P1 (open: a reading of their library).** Along every family of a simple connected group, eventually, cells of
+/-- **P1 (open: their renormalisation group on pinned, twisted cells).** Along every family of a simple connected group, eventually, cells of
 some side `R₀ ≥ 2` and physical size `a · R₀ ≤ L₀` have stiffness at most `h₀`, with `h₀`, `L₀` fixed for the family:
 their running, read on our cells (`ReferenceStiffness.ReferenceCellStiffnessAt`). -/
 theorem referenceCells_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGroup g) :
@@ -631,14 +677,40 @@ theorem jointExistenceWithGapConnected_of_path : JointExistenceWithGapConnected 
 
 /-! ## P4: the groups with several components, and the terminal -/
 
-/-- **P4 (open: the components).** The terminal at a simple group whose image is not connected. Its start is false
-as stated (`TwoComponent.not_ownStart`): the degenerate vacua keep the defect above a constant. With the number of
-vacua known the constant comes out (`TwistKept`), and for `SO(3) × ℤ/2` the terminal is reached from the identity
-component and the proved `ℤ/2` sectors (`CycleDoor.jointExistenceWithGapAt₂_of_SO`). The general statement is not
-written. -/
-theorem components (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g) :
+/-- **The sectors' time defects at one group**: a central `z` of order `q` and three directions of the time slice
+such that, along every family their construction returns, the time defect of every joint flux sector of the brick
+decays with the period (`QuarterTwist.SectorDefectGap`). Each sector is measured against its own top, so degenerate
+vacua in different sectors cost nothing. -/
+def SectorDefectsAt (g : GaugeGroup) : Prop :=
+  ∃ (q : ℕ) (_ : NeZero q) (z : g.core.El) (_ : ∀ h, z * h = h * z) (hzq : z ^ q = 1)
+    (i j l : YM.Slice.Flat YM.timeAxis), ∀ C : YM.Family g.core, C.Makes →
+      C.path.levels.clock.kernel.penalty = 1 → ∀ (o : YM.Extraction.Order) (S : YM.Table C.book),
+        YM.Spec.Final C o S → QuarterTwist.SectorDefectGap q z hzq i j l C o
+
+/-- **The door by sectors at one group**: the sectors' time defects give the terminal at that group, through the
+gap by sectors on their kernel (`QuarterTwist.brickSectorGap_of_sectorDefect`, `SectorBrick`, `SectorSum`). -/
+theorem jointExistenceWithGapAt_of_sectorDefects (g : GaugeGroup) (hg : g.IsSimple) (h : SectorDefectsAt g) :
     JointExistenceWithGapAt g := by
+  obtain ⟨q, hq, z, hz, hzq, i, j, l, hC⟩ := h
+  exact SectorSum.jointExistenceWithGapAt_of_sumGapAt g hg fun C hm hp o S F =>
+    SectorBrick.sumGapFamily_of_brickSectorGap C o
+      (QuarterTwist.brickSectorGap_of_sectorDefect hg C hm o S F q z hz hzq i j l (hC C hm hp o S F))
+
+/-- **P4 (open: the components, cut to their sectors).** At a simple group whose image is not connected, the
+sectors' time defects. Line A's start is false there as stated (`TwoComponent.not_ownStart`): the degenerate vacua,
+one in each sector of the component group, keep the one-top defect above a constant. This asks less: every sector
+about its own top (`SectorBridge`, "the reading corrected"), the form that is not refuted at `SO(3) × ℤ/2`, where
+the terminal is reached from the identity component and the proved `ℤ/2` sectors
+(`CycleDoor.jointExistenceWithGapAt₂_of_SO`). At a connected group line A's start gives the same form with `q = 1`
+(`SectorStart.sectorDefectGap_of_startAt`). -/
+theorem componentsSectorDefects (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g) :
+    SectorDefectsAt g := by
   sorry
+
+/-- **The terminal at a group with several components**, from its sectors' time defects (P4). -/
+theorem components (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g) :
+    JointExistenceWithGapAt g :=
+  jointExistenceWithGapAt_of_sectorDefects g hg (componentsSectorDefects g hg hnc)
 
 /-- **The terminal**, from P1, P2, P3, P4. -/
 theorem jointExistenceWithGap_of_path : JointExistenceWithGap :=
@@ -1124,6 +1196,36 @@ theorem cornerPasses_iff_closes {n : ℕ} (h2 : 2 ≤ n) :
     have hneg : LadderGap.excess n < 0 := (LadderGap.excess_neg_iff hn).mpr (by omega)
     linarith
 
+/-- **Archimedes: the triangles around the circle give `π`** (Tom: "andn then we stuff at many triangles around the
+cricle to give pi"): `n · sin(π/n) → π`, half the perimeter of the regular `n`-gon inscribed in the unit circle. -/
+theorem archimedes :
+    Filter.Tendsto (fun n : ℕ => (n : ℝ) * Real.sin (Real.pi / n)) Filter.atTop (nhds Real.pi) := by
+  have hs := (Real.hasDerivAt_sin 0).tendsto_slope_zero
+  simp only [zero_add, Real.sin_zero, sub_zero, Real.cos_zero, smul_eq_mul] at hs
+  have h0 : Filter.Tendsto (fun n : ℕ => Real.pi / n) Filter.atTop (nhdsWithin 0 {0}ᶜ) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨tendsto_const_div_atTop_nhds_zero_nat Real.pi, ?_⟩
+    filter_upwards [Filter.eventually_gt_atTop 0] with n hn
+    exact (div_pos Real.pi_pos (by exact_mod_cast hn)).ne'
+  have h := (hs.comp h0).const_mul Real.pi
+  rw [mul_one] at h
+  refine h.congr' ?_
+  filter_upwards [Filter.eventually_gt_atTop 0] with n hn
+  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+  have hp := Real.pi_ne_zero
+  simp only [Function.comp]
+  field_simp
+
+/-- **The corners close in on the cusp at the rate `π`**: `n² (4 − ladderS n)/4 = (n sin(π/n))² → π²`. The ladder
+value of the corner `π/n` is `4cos²(π/n)`, its distance to the cusp `4` is `4sin²(π/n)`, and Archimedes' triangles
+measure it. -/
+theorem cusp_distance_pi :
+    Filter.Tendsto (fun n : ℕ => (n : ℝ) ^ 2 * (4 - LadderGap.ladderS n) / 4) Filter.atTop
+      (nhds (Real.pi ^ 2)) := by
+  refine (archimedes.pow 2).congr (fun n => ?_)
+  unfold LadderGap.ladderS
+  rw [mul_pow, Real.sin_sq]
+  ring
+
 /-- **At zero coupling the step sits at the corner `i`**: the link term vanishes and the link angle is `π/2`, the
 quarter turn of the time corner. -/
 theorem linkAngle_zero (G : YM.Gauge) : linkAngle G 0 = Real.pi / 2 := by
@@ -1343,6 +1445,143 @@ theorem jitter_one (k : Fin 3) (a b : Bool) : jitterA 1 k a b = jitterB 1 k a b 
   simp [jitterA, jitterB]
 
 end jitterbug
+
+/-! ## Part IV: the centre cut (Tom: "exactly yes our shit works so cut it up and fix it") -/
+
+section centre
+
+open YM YM.Lattice YM.Wilson YM.Slice FluxSectors VortexDecay
+
+/-- **The vortex deficit is at most half the mean centre stiffness**, for any positive `S` and positive twisted
+values: `Φ = (1/q) Σ_k (1 − w_k/S) ≤ (1/2q) Σ_k (2 log S − log w_k − log w_{−k})`, from `1 − x ≤ −log x` and the
+reflection `k ↦ −k`. -/
+theorem deficit_le_stiff {q : ℕ} [NeZero q] {S : ℝ} (hS : 0 < S) {w : ZMod q → ℝ} (hw : ∀ k, 0 < w k) :
+    FluxSplit.deficit S w ≤ (2 * (q : ℝ))⁻¹ * ∑ k, (2 * Real.log S - Real.log (w k) - Real.log (w (-k))) := by
+  have hq : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
+  have hneg : ∑ k, Real.log (w (-k)) = ∑ k, Real.log (w k) :=
+    Fintype.sum_equiv (Equiv.neg _) _ _ (fun k => rfl)
+  have hterm : ∀ k, 1 - w k / S ≤ Real.log S - Real.log (w k) := by
+    intro k
+    have h := Real.log_le_sub_one_of_pos (div_pos (hw k) hS)
+    rw [Real.log_div (hw k).ne' hS.ne'] at h
+    linarith
+  have hsum : ∑ k, (1 - w k / S) ≤ ∑ k, (Real.log S - Real.log (w k)) :=
+    Finset.sum_le_sum fun k _ => hterm k
+  have hcs : ∑ k, (2 * Real.log S - Real.log (w k) - Real.log (w (-k)))
+      = 2 * ∑ k, (Real.log S - Real.log (w k)) := by
+    simp only [Finset.sum_sub_distrib, hneg, ← Finset.mul_sum]
+    ring
+  unfold FluxSplit.deficit
+  rw [hcs, ← mul_assoc, mul_inv_rev, mul_assoc (q : ℝ)⁻¹, inv_mul_cancel₀ two_ne_zero, mul_one]
+  exact mul_le_mul_of_nonneg_left hsum (inv_nonneg.mpr hq.le)
+
+/-- **The stiffness of a centre twist** on their cubic torus of side `n`: the second difference of the free energy in
+the 't Hooft twist `z^k` on the sheet `xᵢ = s`, `2 log Z − log Z(z^k) − log Z(z^{−k})` (the finite-twist stiffness of
+`PinnedStiffness.stiffness`, for a central twist of the whole torus). -/
+def centreStiff {g : GaugeGroup} (D : CentreData g) (n : Side) (β : ℝ) (s : Per n) (k : ZMod (D.q + 1)) : ℝ :=
+  2 * Real.log (partition g.core n β) - Real.log (FluxSplit.twisted D.a β D.z D.i s k)
+    - Real.log (FluxSplit.twisted D.a β D.z D.i s (-k))
+
+lemma partition_pos' {G : Gauge} (n : Side) (β : ℝ) : 0 < partition G n β := by
+  have h := FluxCost.twistZ_pos (G := G) (n := n) (fun _ => 1) β
+  rwa [twistZ_one] at h
+
+/-- **The vortex deficit on their torus is at most half the mean centre stiffness**, at every coupling and side. -/
+theorem phiAt_le_centreStiff {g : GaugeGroup} (D : CentreData g) (n : Side) (β : ℝ) (s : Per n) :
+    phiAt D n β s ≤ (2 * ((D.q + 1 : ℕ) : ℝ))⁻¹ * ∑ k, centreStiff D n β s k :=
+  deficit_le_stiff (partition_pos' n β) fun _ => FluxCost.twistZ_pos _ β
+
+theorem phiAt_le_of_centreStiff {g : GaugeGroup} (D : CentreData g) (n : Side) (β : ℝ) (s : Per n) {B : ℝ}
+    (hB : 0 ≤ B) (hk : ∀ k, centreStiff D n β s k ≤ B) : phiAt D n β s ≤ B := by
+  refine (phiAt_le_centreStiff D n β s).trans ?_
+  have hq : (0 : ℝ) < ((D.q + 1 : ℕ) : ℝ) := by positivity
+  calc (2 * ((D.q + 1 : ℕ) : ℝ))⁻¹ * ∑ k, centreStiff D n β s k
+      ≤ (2 * ((D.q + 1 : ℕ) : ℝ))⁻¹ * ∑ _k : ZMod (D.q + 1), B :=
+        mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ => hk k) (by positivity)
+    _ = B / 2 := by
+        rw [Finset.sum_const, Finset.card_univ, ZMod.card, nsmul_eq_mul]
+        field_simp
+    _ ≤ B := by linarith
+
+/-- **The stiffness line on centre twists, along the family (open)**: the stiffness of every centre twist decays
+like the area of the cross-section, on the family's torus and its double. -/
+def CentreStiffArea {g : GaugeGroup} (C : YM.Family g.core) (o : YM.Extraction.Order) (D : CentreData g) : Prop :=
+  ∃ ρ K : ℝ, 0 < ρ ∧ 0 < K ∧ ∀ᶠ x in o.fuse,
+    ∀ (s₁ : Per (C.side x.1 x.2)) (s₂ : Per (2 * C.side x.1 x.2)) (k : ZMod (D.q + 1)),
+      centreStiff D (C.side x.1 x.2) (C.beta x.1 x.2) s₁ k ≤ K * Real.exp (-(ρ * physSide C x ^ 2)) ∧
+      centreStiff D (2 * C.side x.1 x.2) (C.beta x.1 x.2) s₂ k ≤ K * Real.exp (-(ρ * physSide C x ^ 2))
+
+/-- **The centre stiffness gives the vortex half** (`VortexDecay.VortexArea`, the confinement criterion along the
+family), with the same constants. -/
+theorem vortexArea_of_centreStiff {g : GaugeGroup} {C : YM.Family g.core} {o : YM.Extraction.Order}
+    {D : CentreData g} (h : CentreStiffArea C o D) : VortexArea C o D := by
+  obtain ⟨ρ, K, hρ, hK, hev⟩ := h
+  refine ⟨ρ, K, hρ, hK, ?_⟩
+  filter_upwards [hev] with x hx
+  intro s₁ s₂
+  have hB : 0 ≤ K * Real.exp (-(ρ * physSide C x ^ 2)) := by positivity
+  exact ⟨phiAt_le_of_centreStiff D _ _ s₁ hB fun k => (hx s₁ s₂ k).1,
+    phiAt_le_of_centreStiff D _ _ s₂ hB fun k => (hx s₁ s₂ k).2⟩
+
+/-- **The centre stiffness and the no-flux half (open)**, at every simple group, with one choice of centre data. -/
+def FamilyCentreStiffHalves : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S →
+      ∃ D : CentreData g, CentreStiffArea C o D ∧ NoFluxDecay C o D
+
+theorem centreHalves_of_centreStiff (h : FamilyCentreStiffHalves) : FamilyCentreHalves := by
+  intro g hg C hm o S F
+  obtain ⟨D, h1, h2⟩ := h g hg C hm o S F
+  exact ⟨D, vortexArea_of_centreStiff h1, h2⟩
+
+/-- **The terminal from the centre stiffness and the no-flux half**, through `VortexDecay.jointExistenceWithGap_of_halves`. -/
+theorem jointExistenceWithGap_of_centreStiff (h : FamilyCentreStiffHalves) : JointExistenceWithGap :=
+  jointExistenceWithGap_of_halves (centreHalves_of_centreStiff h)
+
+/-! ### The `ℤ/2` centre: the core pair is the pair of flux sectors -/
+
+/-- With `Z = F₀ + F₁` and both twisted values `F₀ − F₁`, the door's pair is `(F₀, F₁)`. -/
+theorem centre_pair_two {F₀ F₁ : ℝ} (h : F₁ ≤ F₀) :
+    pairX (F₀ + F₁) (F₀ - F₁) (F₀ - F₁) = F₀ ∧ pairY (F₀ + F₁) (F₀ - F₁) (F₀ - F₁) = F₁ := by
+  have hs : Real.sqrt ((F₀ - F₁) * (F₀ - F₁)) = F₀ - F₁ := Real.sqrt_mul_self (by linarith)
+  unfold pairX pairY
+  rw [hs]
+  constructor <;> ring
+
+/-- **The `ℤ/2` twist in imaginary time is the difference of the two sectors** on their cubic torus of even side:
+`Z(z) = Z₀ − Z₁` (`FluxSplit.twisted_eq_sum` with `χ(1) = −1`). -/
+theorem twisted_two {G : Gauge} {n : Side} (a : Axis) {z : G.El} {β : ℝ} (hβ : 0 ≤ β)
+    (hz : ∀ h, z * h = h * z) (hzq : z ^ 2 = 1) (i : Flat a) (s : Per n) {m : ℕ} (hn : (n : ℕ) = 2 * m + 1 + 1) :
+    FluxSplit.twisted (q := 2) a β z i s 1 = FluxSplit.sector a β hzq i s 0 - FluxSplit.sector a β hzq i s 1 := by
+  have h := FluxSplit.twisted_eq_sum a hβ hz hzq i s hn 1
+  rw [SectorCycles.univ_zmod2] at h
+  rw [Finset.sum_pair (by decide), mul_zero, one_mul, AddChar.map_zero_eq_one, SectorCycles.chi_two_one] at h
+  have h2 := congrArg Complex.re h
+  simp only [Complex.ofReal_re, Complex.add_re, Complex.neg_re, one_mul, neg_mul] at h2
+  linarith
+
+/-- **The `ℤ/2` centre stiffness is the door stiffness of the pair (no flux, flux)**: on their cubic torus of even
+side, at every coupling, `2 log Z − log Z(z) − log Z(z⁻¹) = doorStiff Z₀ Z₁`. The core pair of the bottom rung,
+for the `ℤ/2` centre, is the pair of its two electric-flux sectors. -/
+theorem centreStiff_two {G : Gauge} {n : Side} (a : Axis) {z : G.El} {β : ℝ} (hβ : 0 ≤ β)
+    (hz : ∀ h, z * h = h * z) (hzq : z ^ 2 = 1) (i : Flat a) (s : Per n) {m : ℕ} (hn : (n : ℕ) = 2 * m + 1 + 1) :
+    2 * Real.log (partition G n β) - Real.log (FluxSplit.twisted (q := 2) a β z i s 1)
+        - Real.log (FluxSplit.twisted (q := 2) a β z i s (-1))
+      = doorStiff (FluxSplit.sector a β hzq i s 0) (FluxSplit.sector a β hzq i s 1) := by
+  have hneg : (-1 : ZMod 2) = 1 := rfl
+  have ht := twisted_two a hβ hz hzq i s hn
+  have hsum := FluxSplit.sum_sector (G := G) (n := n) a β hzq i s
+  rw [SectorCycles.univ_zmod2, Finset.sum_pair (by decide)] at hsum
+  have hpos : 0 < FluxSplit.twisted (q := 2) a β z i s 1 := FluxCost.twistZ_pos _ β
+  have hP : 0 < partition G n β := partition_pos' n β
+  rw [hneg, ← hsum, ht]
+  rw [ht] at hpos
+  rw [← hsum] at hP
+  unfold doorStiff SurfaceGravity.velocity
+  rw [Real.log_div hpos.ne' hP.ne']
+  ring
+
+end centre
 
 
 end

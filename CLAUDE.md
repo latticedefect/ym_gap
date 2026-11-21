@@ -10,8 +10,9 @@ Facts only, in the manner of the repository's own `CLAUDE.md`. Written 2026-11-1
   cube-twisted partition functions `ZA` of `YMGap/CubeTwistTrace.lean`; every construction step of that route is
   proved, and the ratio on the cube-fixed block is a theorem from the second, `YMGap/CubeA1g.lean`), and since
   2026-11-21 the four named steps of the path through the stiffness door in `YMGap/ProofPath.lean`
-  (`referenceCells_connected`, `oneDoubling_connected`, `decorrelation_connected`, `components`; the assembly to the
-  terminal is proved) and, in its Part II, `weakAboveCusp_connected` (the code compression as gravity's squeeze:
+  (`referenceCells_connected`, `oneDoubling_connected`, `decorrelation_connected`, `componentsSectorDefects`, the
+  last cut on 2026-11-21 from the terminal at a group with several components to its sectors' time defects; the
+  assembly to the terminal is proved) and, in its Part II, `weakAboveCusp_connected` (the code compression as gravity's squeeze:
   their cube-fixed ratio above the cusp 4 by the weak term `5B²/N` of an `E₈` level raised `k` levels, `k` linear in
   the physical period; it gives the cube route's S6, and ProofPath imports `CubeSkeleton` for its S5) and, in its
   Part III, `cornerClassInput` (a class model of their descent on a norm-3 half-step family whose step's link angle

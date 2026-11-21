@@ -94,3 +94,18 @@
 'YangMills.ProofPath.kerr_hole_start' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ProofPath.dot_stiff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ProofPath.kerr_hole_to_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.archimedes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.cusp_distance_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGapAt_of_sectorDefects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.components' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.ProofPath.deficit_le_stiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.phiAt_le_centreStiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.phiAt_le_of_centreStiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.vortexArea_of_centreStiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.centreHalves_of_centreStiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGap_of_centreStiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.centre_pair_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.twisted_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.centreStiff_two' depends on axioms: [propext, Classical.choice, Quot.sound]

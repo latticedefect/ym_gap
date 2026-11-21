@@ -87,3 +87,18 @@ open YangMills.ProofPath
 #print axioms kerr_hole_start
 #print axioms dot_stiff
 #print axioms kerr_hole_to_dot
+-- the triangles give pi
+#print axioms archimedes
+#print axioms cusp_distance_pi
+-- Part IV: the centre cut
+#print axioms jointExistenceWithGapAt_of_sectorDefects
+#print axioms components
+#print axioms deficit_le_stiff
+#print axioms phiAt_le_centreStiff
+#print axioms phiAt_le_of_centreStiff
+#print axioms vortexArea_of_centreStiff
+#print axioms centreHalves_of_centreStiff
+#print axioms jointExistenceWithGap_of_centreStiff
+#print axioms centre_pair_two
+#print axioms twisted_two
+#print axioms centreStiff_two

@@ -1,0 +1,3 @@
+import YMGap.CubeInvariance
+#print axioms YangMills.CubeSkeleton.threadMove_measurePreserving
+#print axioms YangMills.CubeSkeleton.heat_of_invariant

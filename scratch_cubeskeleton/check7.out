@@ -1,0 +1,4 @@
+YMGap/CubeSkeleton.lean:108:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:143:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:153:8: warning: declaration uses `sorry`
+EXIT 0

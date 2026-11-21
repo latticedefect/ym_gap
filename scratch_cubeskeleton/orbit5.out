@@ -1,0 +1,24 @@
+YMGap/CubeOrbitSlab.lean:276:30: error(lean.unknownIdentifier): Unknown identifier `cube_spatial`
+
+Note: It is not possible to treat `cube_spatial` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/CubeOrbitSlab.lean:278:119: error: unsolved goals
+G : Gauge
+C : Family G
+m : ℕ
+W : Fin m → Table.PastTest C.book YM.timeAxis
+c : Fin m → ℂ
+N p : ℕ
+hst :
+  ∀ (g : Cube) (i : Fin m) (U : Config G (C.side N p)),
+    stem C (moveTest ↑g ⋯ (W i)) N p U = stem C (W i) N p (pull (↑g) 0 U)
+t : CubeG
+U : Config G (C.side N p)
+e :
+  ∀ (V : Config G (C.side N p)),
+    ∑ k, orbitCoeffs c k * stem C (orbitTests W k) N p V = ∑ q, c q.2 * stem C (W q.2) N p (pull (↑q.1) 0 V)
+g : Cube
+x✝¹ : g ∈ Finset.univ
+i : Fin m
+x✝ : i ∈ Finset.univ
+⊢ stem C (W i) N p (pull (↑t * (↑t * ↑g)) 0 U) = stem C (W i) N p (pull (↑g) 0 U) ∨ c i = 0
+EXIT 1

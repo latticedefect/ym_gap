@@ -1,0 +1,6 @@
+YMGap/CubeChessSym.lean:78:52: warning: Variable name `i` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EXIT 0

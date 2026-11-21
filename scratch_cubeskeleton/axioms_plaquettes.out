@@ -1,0 +1,4 @@
+'YangMills.CubeSkeleton.potential_cubeSmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.transition_cubeSmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.heat_cubeAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

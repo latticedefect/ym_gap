@@ -1,0 +1,18 @@
+'YangMills.CubeSkeleton.cubeGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.leafMove_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.vacuum_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.heat_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.heat_cubeAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.labelRatio_of_fixedRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.cubeTransferGapFamily_of_steps' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CubeSkeleton.jointExistenceWithGapConnected_of_cube' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CubeSkeleton.rungFactor_48_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.word_bound_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.word_bound_unit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.decay_rate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

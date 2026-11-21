@@ -1,0 +1,75 @@
+YMGap/CubeStem.lean:92:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Order.cells C N p fun i => affine s 0 (r i)
+in the target expression
+  W.f ((pmove s⁻¹.ortho W.n) (Order.cells C N p fun i => affine s 0 (r i))) = W.f (Order.cells C N p r)
+
+case pos
+G : Gauge
+C : Family G
+N p : ℕ
+W : Table.PastTest C.book YM.timeAxis
+s : Signed
+hs : Spatial s
+hsuit : suitable C.S p W.f
+r : Fin W.n → Site (C.side N p)
+hcells : ∀ (q : Fin W.n → Site (C.side N p)), Order.cells C N p q = points fun i => C.S.place (q i)
+hzero : ∀ x ∉ Inside C.S p W.n, W.f x = 0
+hgood : ∀ (i : Fin W.n) (k : YM.Axis), s.flip k = true → 2 * (r i k).val ≠ ↑(C.side N p)
+e : (Order.cells C N p fun i => affine s 0 (r i)) = (pmove s.ortho W.n) (Order.cells C N p r)
+⊢ W.f ((pmove s⁻¹.ortho W.n) (Order.cells C N p fun i => affine s 0 (r i))) = W.f (Order.cells C N p r)
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    i
+  has type
+    Fin (moveTest s hs W).n
+  but is expected to have type
+    Fin W.n
+  in the application
+    r i
+YMGap/CubeStem.lean:104:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Order.cells C N p ?q
+in the target expression
+  -C.S.radius p < (((pmove s⁻¹.ortho W.n) (Order.cells C N p fun i => affine s 0 (r i))).ofLp i).ofLp k ∧
+    (((pmove s⁻¹.ortho W.n) (Order.cells C N p fun i => affine s 0 (r i))).ofLp i).ofLp k < C.S.radius p
+
+case neg.a
+G : Gauge
+C : Family G
+N p : ℕ
+W : Table.PastTest C.book YM.timeAxis
+s : Signed
+hs : Spatial s
+hsuit : suitable C.S p W.f
+r : Fin W.n → Site (C.side N p)
+hcells : ∀ (q : Fin W.n → Site (C.side N p)), Order.cells C N p q = points fun i => C.S.place (q i)
+hzero : ∀ x ∉ Inside C.S p W.n, W.f x = 0
+i : Fin W.n
+k : YM.Axis
+hk : s.flip k = true
+hseam : 2 * (r i k).val = ↑(C.side N p)
+hin : (pmove s⁻¹.ortho W.n) (Order.cells C N p fun i => affine s 0 (r i)) ∈ Inside C.S p W.n
+h1 :
+  -C.S.radius p < (((pmove s⁻¹.ortho W.n) (Order.cells C N p fun i => affine s 0 (r i))).ofLp i).ofLp k ∧
+    (((pmove s⁻¹.ortho W.n) (Order.cells C N p fun i => affine s 0 (r i))).ofLp i).ofLp k < C.S.radius p
+⊢ False
+YMGap/CubeStem.lean:138:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, base C (moveTest s hs W) N p x U
+in the target expression
+  ∑ r, base C (moveTest s hs W) N p r U = ∑ r, base C W N p r (pull s 0 U)
+
+G : Gauge
+C : Family G
+N p : ℕ
+H : C.Makes
+W : Table.PastTest C.book YM.timeAxis
+s : Signed
+hs : Spatial s
+hsuit : suitable C.S p W.f
+hsuf : C.sufficient N W.v
+U : Config G (C.side N p)
+hinj : Injective fun r i => affine s 0 (r i)
+hbij : Surjective fun r i => affine s 0 (r i)
+⊢ ∑ r, base C (moveTest s hs W) N p r U = ∑ r, base C W N p r (pull s 0 U)
+EXIT 1

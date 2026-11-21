@@ -37,12 +37,12 @@ NOT_HIERARCHY_LEVELS = ["YMGap.LatticeClasses", "YMGap.ClassField", "YMGap.Polya
 # in the commit that adds it.
 AREAS = [
     ("statement", "The statement: the mass gap on the public specification, and the open statement",
-     "MassGap PhaseUniqueness Challenge CentrelessGroup CentrelessDoors G2Group"),
+     "MassGap PhaseUniqueness Challenge CubeSkeleton CentrelessGroup CentrelessDoors G2Group"),
     ("reduction", "The reduction: from the terminal to named inputs, on the public axioms",
      "GapSupport EnergyGap Reduction Boost LorentzGap EuclideanGap ComplexTime ZeroMomentumGap"),
     ("construction", "On the submission's construction: the one-scale inequality and its forms",
      "ConstructedVectors ConstructedTransfer ConstructedPhases BlockContraction LatticeContraction SmearedVectors "
-     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction OpeningWord KreinPencil ParitySwap OddFromEven ThreeMirrors DiagonalPositivity CubeChessboard CubeSchwarz CubeCluster CubeGap GoldenCubeGap MixedToSelected GroundCube CubeSector CubeLattice CubeBridge CubeTransfer CubeTransferQuad ReplicaArea HeckeStep GapCertificate"),
+     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction OpeningWord KreinPencil ParitySwap OddFromEven ThreeMirrors DiagonalPositivity CubeChessboard CubeSchwarz CubeCluster CubeGap GoldenCubeGap MixedToSelected GroundCube CubeSector CubeLattice CubeBridge CubeTransfer CubeTransferQuad CubeAction CubeInvariance CubeVacuum CubePlaquettes CubeChessSym CubeSlab CubeOrbitSlab CubeStem CubeDefect ReplicaArea HeckeStep GapCertificate"),
     ("levels", "The levels: the submission's renormalisation group, level by level",
      "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling ProjectedLocality LevelRoute RicciFlow"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",

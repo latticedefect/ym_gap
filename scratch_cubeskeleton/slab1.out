@@ -1,0 +1,12 @@
+YMGap/CubeSlab.lean:47:4: error: unsolved goals
+case refine_2.refine_2
+X : Type u_1
+k : ℕ
+f : X → X
+a : Fin k → X
+x y : X
+i : Fin (k + 1 + 1)
+j : Fin (k + 1)
+l : Fin k
+⊢ Fin.snoc (Fin.cons (f x) fun i => f (a i)) (f y) l.castSucc.succ = f (Fin.snoc (Fin.cons x a) y l.castSucc.succ)
+EXIT 1

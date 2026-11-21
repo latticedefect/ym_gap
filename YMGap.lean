@@ -230,6 +230,15 @@ import YMGap.BraidTime
 import YMGap.GoldenCubeGap
 import YMGap.CubeTransfer
 import YMGap.CubeTransferQuad
+import YMGap.CubeAction
+import YMGap.CubeInvariance
+import YMGap.CubeVacuum
+import YMGap.CubePlaquettes
+import YMGap.CubeChessSym
+import YMGap.CubeSlab
+import YMGap.CubeOrbitSlab
+import YMGap.CubeStem
+import YMGap.CubeDefect
 import YMGap.GolayCode
 import YMGap.GolayQR
 import YMGap.GolayOctads

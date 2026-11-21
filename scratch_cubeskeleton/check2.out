@@ -1,0 +1,11 @@
+YMGap/CubeSkeleton.lean:118:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:124:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:129:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:135:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:153:0: warning: Definition `YangMills.CubeSkeleton.cubeAct` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+YMGap/CubeSkeleton.lean:164:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:187:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:198:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:209:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:219:8: warning: declaration uses `sorry`
+EXIT 0

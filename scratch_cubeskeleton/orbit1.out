@@ -1,0 +1,74 @@
+YMGap/CubeOrbitSlab.lean:138:18: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  b ≥ 1
+  b - 2*d ≤ 0
+  b - d ≥ 1
+  b - d ≥ 1
+  a ≥ 1
+where
+ a := ↑q
+ b := ↑↑(C.S.denominator (o.mesh.choose j))
+ d := ↑D.width
+YMGap/CubeOrbitSlab.lean:162:18: error: Application type mismatch: The argument
+  hv (↑i) i.isLt
+has type
+  ZMod.val (0 + ↑↑i - 0) = ↑i
+but is expected to have type
+  ↑?m.115 = ↑?m.116
+in the application
+  Fin.ext (hv (↑i) i.isLt)
+YMGap/CubeOrbitSlab.lean:165:46: error: Type mismatch
+  i.isLt
+has type
+  ↑i < m + 1
+but is expected to have type
+  ↑i < m + 2
+YMGap/CubeOrbitSlab.lean:167:18: error: Application type mismatch: The argument
+  hv (↑i) (Decidable.byContradiction fun a => crop_fill._proof_1_2 i a)
+has type
+  ZMod.val (0 + ↑↑i - 0) = ↑i
+but is expected to have type
+  ↑?m.157 = ↑?m.158
+in the application
+  Fin.ext (hv (↑i) (Decidable.byContradiction fun a => crop_fill._proof_1_2 i a))
+YMGap/CubeOrbitSlab.lean:235:53: error: Ambiguous term
+  half
+Possible interpretations:
+  TimeDefectRoute.half : NNReal
+  
+  Cells.half : Schedule → ℕ → ℕ → Side
+YMGap/CubeOrbitSlab.lean:235:60: error: Ambiguous term
+  half
+Possible interpretations:
+  TimeDefectRoute.half : NNReal
+  
+  Cells.half : Schedule → ℕ → ℕ → Side
+YMGap/CubeOrbitSlab.lean:237:53: error: Ambiguous term
+  half
+Possible interpretations:
+  TimeDefectRoute.half : NNReal
+  
+  Cells.half : Schedule → ℕ → ℕ → Side
+YMGap/CubeOrbitSlab.lean:237:60: error: Ambiguous term
+  half
+Possible interpretations:
+  TimeDefectRoute.half : NNReal
+  
+  Cells.half : Schedule → ℕ → ℕ → Side
+YMGap/CubeOrbitSlab.lean:237:68: error: Ambiguous term
+  half
+Possible interpretations:
+  TimeDefectRoute.half : NNReal
+  
+  Cells.half : Schedule → ℕ → ℕ → Side
+YMGap/CubeOrbitSlab.lean:237:75: error: Ambiguous term
+  half
+Possible interpretations:
+  TimeDefectRoute.half : NNReal
+  
+  Cells.half : Schedule → ℕ → ℕ → Side
+YMGap/CubeOrbitSlab.lean:246:30: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+EXIT 1

@@ -1,0 +1,13 @@
+YMGap/CubeOrbitSlab.lean:167:4: error: Type mismatch
+  hv (↑i) i.isLt
+has type
+  ZMod.val (0 + ↑↑i - 0) = ↑i
+but is expected to have type
+  ↑↑(S.1 ⟨ZMod.val (0 + ↑↑i - 0), h0⟩ x✝) i✝ j✝ = ↑↑(S.1 i x✝) i✝ j✝
+YMGap/CubeOrbitSlab.lean:175:4: error: Type mismatch
+  hv (↑i) (Decidable.byContradiction fun a => crop_fill._proof_1_2 i a)
+has type
+  ZMod.val (0 + ↑↑i - 0) = ↑i
+but is expected to have type
+  ↑↑(S.2 ⟨ZMod.val (0 + ↑↑i - 0), h0⟩ x✝) i✝ j✝ = ↑↑(S.2 i x✝) i✝ j✝
+EXIT 1

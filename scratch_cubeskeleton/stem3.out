@@ -1,0 +1,35 @@
+YMGap/CubeStem.lean:142:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  weightValue C (moveTest s hs W) N p fun i => affine s 0 (r i)
+in the target expression
+  ↑(C.S.a N) ^ (4 * W.n) * weightValue C W N p r * ∏ i, C.seen (W.v i) (r i) (pull s 0 U) =
+    (↑(C.S.a N) ^ (4 * (moveTest s hs W).n) * weightValue C (moveTest s hs W) N p fun i => affine s 0 (r i)) *
+      ∏ i, C.seen ((moveTest s hs W).v i) ((fun i => affine s 0 (r i)) i) U
+
+G : Gauge
+C : Family G
+N p : ℕ
+H : C.Makes
+W : Table.PastTest C.book YM.timeAxis
+s : Signed
+hs : Spatial s
+hsuit : suitable C.S p W.f
+hsuf : C.sufficient N W.v
+U : Config G (C.side N p)
+hinj : Injective fun r i => affine s 0 (r i)
+hbij : Surjective fun r i => affine s 0 (r i)
+r : Fin W.n → Site (C.side N p)
+⊢ ↑(C.S.a N) ^ (4 * W.n) * weightValue C W N p r * ∏ i, C.seen (W.v i) (r i) (pull s 0 U) =
+    (↑(C.S.a N) ^ (4 * (moveTest s hs W).n) * weightValue C (moveTest s hs W) N p fun i => affine s 0 (r i)) *
+      ∏ i, C.seen ((moveTest s hs W).v i) ((fun i => affine s 0 (r i)) i) U
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun i => affine s 0 (r i)
+  has type
+    Fin W.n → Four (ZMod ↑(C.side N p))
+  but is expected to have type
+    Fin (moveTest s hs W).n → Lattice.Site (C.side N p)
+  in the application
+    weightValue C (moveTest s hs W) N p fun i => affine s 0 (r i)
+EXIT 1

@@ -1,0 +1,118 @@
+YMGap/CubeVacuum.lean:75:0: warning: automatically included section variable(s) unused in theorem `YangMills.CubeSkeleton.moveMat_mulVec_apply`:
+  [Fintype Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/CubeVacuum.lean:150:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?r • ?x
+in the target expression
+  Q.lamB j (Q.topB j) • u = ↑(Q.lamB j (Q.topB j)) • u
+
+G : YM.Gauge
+β : ℝ
+n : YM.Lattice.Side
+k : ℕ
+P0 P1 P2 : ℝ
+Q : CubeQuad G β n k P0 P1 P2
+j : ℕ
+u : (i : Fin (Q.d j)) → (fun x => ℂ) i := (⋯.eigenvectorBasis (Q.topB j).2).ofLp
+b : Bool := (Q.topB j).1
+he : Q.Hb j b *ᵥ u = ⋯.eigenvalues (Q.topB j).2 • u
+hμ : ⋯.eigenvalues (Q.topB j).2 = Q.lamB j (Q.topB j)
+hne : Q.lamB j (Q.topB j) ≠ 0
+hP : ⋯.eigenvalues (Q.topB j).2 • (Q.proj j).blk b *ᵥ u = ⋯.eigenvalues (Q.topB j).2 • u
+hfix : (Q.proj j).blk b *ᵥ u = u
+hHu : Q.H j *ᵥ u = Q.Hb j b *ᵥ u
+⊢ Q.lamB j (Q.topB j) • u = ↑(Q.lamB j (Q.topB j)) • u
+YMGap/CubeVacuum.lean:168:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?z * (starRingEnd ℂ) ?z
+in the target expression
+  u i * star (u i) = ↑‖u i‖ ^ 2
+
+G : YM.Gauge
+β : ℝ
+n : YM.Lattice.Side
+k : ℕ
+P0 P1 P2 : ℝ
+Q : CubeQuad G β n k P0 P1 P2
+j : ℕ
+hpos : ∀ (i i' : Fin (Q.d j)), 0 ≤ (Q.H j i i').re ∧ (Q.H j i i').im = 0
+u : (i : Fin (Q.d j)) → (fun x => ℂ) i := (⋯.eigenvectorBasis (Q.topB j).2).ofLp
+w : Fin (Q.d j) → ℂ := fun i => ↑‖u i‖
+μ : ℝ := Q.lamB j (Q.topB j)
+hu :
+  have u := (⋯.eigenvectorBasis (Q.topB j).2).ofLp;
+  Q.H j *ᵥ u = ↑(Q.lamB j (Q.topB j)) • u
+hreal : ∀ (i i' : Fin (Q.d j)), Q.H j i i' = ↑(Q.H j i i').re
+i : Fin (Q.d j)
+x✝ : i ∈ Finset.univ
+⊢ u i * star (u i) = ↑‖u i‖ ^ 2
+YMGap/CubeVacuum.lean:176:74: error: unsolved goals
+G : YM.Gauge
+β : ℝ
+n : YM.Lattice.Side
+k : ℕ
+P0 P1 P2 : ℝ
+Q : CubeQuad G β n k P0 P1 P2
+j : ℕ
+hpos : ∀ (i i' : Fin (Q.d j)), 0 ≤ (Q.H j i i').re ∧ (Q.H j i i').im = 0
+u : (i : Fin (Q.d j)) → (fun x => ℂ) i := (⋯.eigenvectorBasis (Q.topB j).2).ofLp
+w : Fin (Q.d j) → ℂ := fun i => ↑‖u i‖
+μ : ℝ := Q.lamB j (Q.topB j)
+hu :
+  have u := (⋯.eigenvectorBasis (Q.topB j).2).ofLp;
+  Q.H j *ᵥ u = ↑(Q.lamB j (Q.topB j)) • u
+hreal : ∀ (i i' : Fin (Q.d j)), Q.H j i i' = ↑(Q.H j i i').re
+hsu : star u ⬝ᵥ u = ↑(∑ i, ‖u i‖ ^ 2)
+hsw : star w ⬝ᵥ w = ↑(∑ i, ‖u i‖ ^ 2)
+hqu : star u ⬝ᵥ Q.H j *ᵥ u = ↑μ * ↑(∑ i, ‖u i‖ ^ 2)
+e1 : star u ⬝ᵥ Q.H j *ᵥ u = ∑ i, ∑ i', star (u i) * Q.H j i i' * u i'
+e2 : (star w ⬝ᵥ Q.H j *ᵥ w).re = ∑ i, ∑ i', ‖u i‖ * (Q.H j i i').re * ‖u i'‖
+i : Fin (Q.d j)
+x✝¹ : i ∈ Finset.univ
+i' : Fin (Q.d j)
+x✝ : i' ∈ Finset.univ
+⊢ ‖u i‖ * (Q.H j i i').re * ‖u i'‖ = ‖u i‖ * (↑(Q.H j i i').re).re * ‖u i'‖
+YMGap/CubeVacuum.lean:244:25: error(lean.unknownIdentifier): Unknown identifier `univ_nonempty_of_trace`
+YMGap/CubeVacuum.lean:244:15: error: Tactic `rcases` failed: `x✝ : ?m.633` is not an inductive datatype
+YMGap/CubeVacuum.lean:257:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?z * (starRingEnd ℂ) ?z
+in the target expression
+  v i * star (v i) = ↑‖v i‖ ^ 2
+
+G : YM.Gauge
+β : ℝ
+n : YM.Lattice.Side
+k : ℕ
+P0 P1 P2 : ℝ
+Q : CubeQuad G β n k P0 P1 P2
+j : ℕ
+Γ : Type
+inst✝¹ : Group Γ
+inst✝ : Fintype Γ
+act : MulAction Γ (Fin (Q.d j))
+hP : (Q.proj j).P = avgMat
+hH : ∀ (g : Γ) (i i' : Fin (Q.d j)), Q.H j (g • i) (g • i') = Q.H j i i'
+hpos : ∀ (i i' : Fin (Q.d j)), 0 ≤ (Q.H j i i').re ∧ (Q.H j i i').im = 0
+μ : ℝ := Q.lamB j (Q.topB j)
+u : (i : Fin (Q.d j)) → (fun x => ℂ) i := (⋯.eigenvectorBasis (Q.topB j).2).ofLp
+w : Fin (Q.d j) → ℂ := fun i => ↑‖u i‖
+hw : Q.H j *ᵥ w = ↑μ • w
+v : Fin (Q.d j) → ℂ := (Q.proj j).P *ᵥ w
+hu0 : u ≠ 0
+hsum : ∑ i, v i = ∑ i, w i
+hw_pos : 0 < ∑ i, ‖u i‖
+hv0 : v ≠ 0
+hPv : (Q.proj j).P *ᵥ v = v
+hHPv : (Q.H j * (Q.proj j).P) *ᵥ v = ↑μ • v
+a : Fin (Q.d j)
+M : ℝ := Q.lamB j (true, a)
+ha : ∀ x' ∈ Finset.univ, Q.lamB j (true, x') ≤ M
+hMpsd : (↑M • 1 - Q.Hb j true).PosSemidef
+hHb : Q.Hb j true = Q.H j * (Q.proj j).P
+hq : 0 ≤ (↑M - ↑μ) * star v ⬝ᵥ v
+i : Fin (Q.d j)
+x✝ : i ∈ Finset.univ
+⊢ v i * star (v i) = ↑‖v i‖ ^ 2
+EXIT 1

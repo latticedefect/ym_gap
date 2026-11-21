@@ -1,0 +1,57 @@
+YMGap/CubeVacuum.lean:180:91: error: unsolved goals
+G : YM.Gauge
+β : ℝ
+n : YM.Lattice.Side
+k : ℕ
+P0 P1 P2 : ℝ
+Q : CubeQuad G β n k P0 P1 P2
+j : ℕ
+hpos : ∀ (i i' : Fin (Q.d j)), 0 ≤ (Q.H j i i').re ∧ (Q.H j i i').im = 0
+u : (i : Fin (Q.d j)) → (fun x => ℂ) i := (⋯.eigenvectorBasis (Q.topB j).2).ofLp
+w : Fin (Q.d j) → ℂ := fun i => ↑‖u i‖
+μ : ℝ := Q.lamB j (Q.topB j)
+hu :
+  have u := (⋯.eigenvectorBasis (Q.topB j).2).ofLp;
+  Q.H j *ᵥ u = ↑(Q.lamB j (Q.topB j)) • u
+hreal : ∀ (i i' : Fin (Q.d j)), Q.H j i i' = ↑(Q.H j i i').re
+hsu : star u ⬝ᵥ u = ↑(∑ i, ‖u i‖ ^ 2)
+hsw : star w ⬝ᵥ w = ↑(∑ i, ‖u i‖ ^ 2)
+hqu : star u ⬝ᵥ Q.H j *ᵥ u = ↑μ * ↑(∑ i, ‖u i‖ ^ 2)
+e1 : star u ⬝ᵥ Q.H j *ᵥ u = ∑ i, ∑ i', star (u i) * Q.H j i i' * u i'
+i : Fin (Q.d j)
+x✝¹ : i ∈ Finset.univ
+i' : Fin (Q.d j)
+x✝ : i' ∈ Finset.univ
+⊢ ‖u i‖ * ((Q.H j i i').re * ‖u i'‖) = ‖u i‖ * (Q.H j i i').re * ‖u i'‖
+YMGap/CubeVacuum.lean:177:74: error: unsolved goals
+G : YM.Gauge
+β : ℝ
+n : YM.Lattice.Side
+k : ℕ
+P0 P1 P2 : ℝ
+Q : CubeQuad G β n k P0 P1 P2
+j : ℕ
+hpos : ∀ (i i' : Fin (Q.d j)), 0 ≤ (Q.H j i i').re ∧ (Q.H j i i').im = 0
+u : (i : Fin (Q.d j)) → (fun x => ℂ) i := (⋯.eigenvectorBasis (Q.topB j).2).ofLp
+w : Fin (Q.d j) → ℂ := fun i => ↑‖u i‖
+μ : ℝ := Q.lamB j (Q.topB j)
+hu :
+  have u := (⋯.eigenvectorBasis (Q.topB j).2).ofLp;
+  Q.H j *ᵥ u = ↑(Q.lamB j (Q.topB j)) • u
+hreal : ∀ (i i' : Fin (Q.d j)), Q.H j i i' = ↑(Q.H j i i').re
+hsu : star u ⬝ᵥ u = ↑(∑ i, ‖u i‖ ^ 2)
+hsw : star w ⬝ᵥ w = ↑(∑ i, ‖u i‖ ^ 2)
+hqu : star u ⬝ᵥ Q.H j *ᵥ u = ↑μ * ↑(∑ i, ‖u i‖ ^ 2)
+e1 : star u ⬝ᵥ Q.H j *ᵥ u = ∑ i, ∑ i', star (u i) * Q.H j i i' * u i'
+e2 : (star w ⬝ᵥ Q.H j *ᵥ w).re = ∑ i, ∑ i', ‖u i‖ * (Q.H j i i').re * ‖u i'‖
+i : Fin (Q.d j)
+x✝¹ : i ∈ Finset.univ
+i' : Fin (Q.d j)
+x✝ : i' ∈ Finset.univ
+⊢ ‖u i‖ * (Q.H j i i').re * ‖u i'‖ = ‖u i‖ * (↑(Q.H j i i').re).re * ‖u i'‖
+YMGap/CubeVacuum.lean:207:43: warning: Variable name `hH` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EXIT 1

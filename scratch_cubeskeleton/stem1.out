@@ -1,0 +1,21 @@
+YMGap/CubeStem.lean:73:85: error(lean.unknownIdentifier): Unknown identifier `Spatial`
+
+Note: It is not possible to treat `Spatial` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/CubeStem.lean:127:94: error(lean.unknownIdentifier): Unknown identifier `Spatial`
+
+Note: It is not possible to treat `Spatial` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/CubeStem.lean:129:66: error: unsolved goals
+G : Gauge
+C : Family G
+N p : ℕ
+H : C.Makes
+W : Table.PastTest C.book YM.timeAxis
+s : Signed
+hs : sorry
+hsuit : suitable C.S p W.f
+hsuf : C.sufficient N W.v
+U : Config G (C.side N p)
+hinj : Injective fun r i => affine s 0 (r i)
+hbij : Surjective fun r i => affine s 0 (r i)
+⊢ ∑ r, base C (moveTest s ⋯ W) N p r U = ∑ r, base C W N p r (pull s 0 U)
+EXIT 1

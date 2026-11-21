@@ -1,0 +1,6 @@
+YMGap/CubeSkeleton.lean:110:27: error(lean.unknownIdentifier): Unknown identifier `YM.Slice.Time.Brick`
+YMGap/CubeSkeleton.lean:129:18: error(lean.unknownIdentifier): Unknown identifier `orbitSlab_invariant`
+YMGap/CubeSkeleton.lean:130:9: error: Tactic `rcases` failed: `hx : ?m.23 x` is not an inductive datatype
+YMGap/CubeSkeleton.lean:143:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:153:8: warning: declaration uses `sorry`
+EXIT 1

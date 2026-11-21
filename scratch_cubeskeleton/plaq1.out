@@ -1,0 +1,85 @@
+YMGap/CubePlaquettes.lean:44:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  timeAxis
+in the target expression
+  j = (Equiv.symm (↑s).perm) j
+
+s : CubeG
+j : Axis
+hj : j ≠ timeAxis
+h : (Equiv.symm (↑s).perm) j = timeAxis
+⊢ j = (Equiv.symm (↑s).perm) j
+YMGap/CubePlaquettes.lean:132:4: error: No goals to be solved
+YMGap/CubePlaquettes.lean:157:14: error: Function expected at
+  (↑s).act (plane timeAxis z v) - step ((↑s).perm ↑i)
+but this term has type
+  ?m.98
+
+Note: Expected a function because this term is being applied to the argument
+  timeAxis
+YMGap/CubePlaquettes.lean:157:103: error: unsolved goals
+G : Gauge
+n : Side
+s : CubeG
+x : Slice.Circle G timeAxis n
+z : Per n
+v : Row timeAxis n
+i : Flat timeAxis
+hj : (↑s).perm ↑i ≠ timeAxis
+hf : (↑s).flip ↑i = true
+⊢ sorry () = z
+YMGap/CubePlaquettes.lean:166:4: error: Tactic `rfl` failed: The left-hand side
+  ((x (((↑s).act (plane timeAxis z v) - step ((↑s).perm ↑i)) timeAxis)).1
+      (rowMap s v - Pi.single (imAxis s i) 1, ⟨(↑s).perm ↑i, ⋯⟩))⁻¹
+is not definitionally equal to the right-hand side
+  ((x z).1 (rowMap s v - Pi.single (imAxis s i) 1, imAxis s i))⁻¹
+
+case pos
+G : Gauge
+n : Side
+s : CubeG
+x : Slice.Circle G timeAxis n
+z : Per n
+v : Row timeAxis n
+i : Flat timeAxis
+hj : (↑s).perm ↑i ≠ timeAxis
+hf : (↑s).flip ↑i = true
+ht : sorry = z
+hd : drop timeAxis ((↑s).act (plane timeAxis z v) - step ((↑s).perm ↑i)) = rowMap s v - Pi.single (imAxis s i) 1
+⊢ ((x (((↑s).act (plane timeAxis z v) - step ((↑s).perm ↑i)) timeAxis)).1
+        (rowMap s v - Pi.single (imAxis s i) 1, ⟨(↑s).perm ↑i, ⋯⟩))⁻¹ =
+    ((x z).1 (rowMap s v - Pi.single (imAxis s i) 1, imAxis s i))⁻¹
+YMGap/CubePlaquettes.lean:158:12: warning: This simp argument is unused:
+  act_plane_time
+
+Hint: Omit it from the simp argument list.
+  simp [a̵c̵t̵_̵p̵l̵a̵n̵e̵_̵t̵i̵m̵e̵,̵ ̵step_apply, Ne.symm hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubePlaquettes.lean:158:28: warning: This simp argument is unused:
+  step_apply
+
+Hint: Omit it from the simp argument list.
+  simp [act_plane_time, s̵t̵e̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵Ne.symm hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubePlaquettes.lean:158:40: warning: This simp argument is unused:
+  Ne.symm hj
+
+Hint: Omit it from the simp argument list.
+  simp [act_plane_time, step_apply,̵ ̵N̵e̵.̵s̵y̵m̵m̵ ̵h̵j̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubePlaquettes.lean:165:38: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  simp only [chain, hj, dite_false, ht̵,̵ ̵h̵d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubePlaquettes.lean:220:46: error: Invalid argument name `G` for function `send_spatialFace`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `s`: G̵s̲
+  • `f`: G̵f̲
+YMGap/CubePlaquettes.lean:220:2: error: expected a term of the shape `∀ xs, ∃ a, p xs a` or `∀ xs, p xs ∧ q xs`
+EXIT 1

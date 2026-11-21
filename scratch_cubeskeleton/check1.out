@@ -1,0 +1,88 @@
+YMGap/CubeSkeleton.lean:118:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:124:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:129:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:135:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:147:32: error: Ambiguous term
+  mul_inv_rev
+Possible interpretations:
+  _root_.mul_inv_rev : ∀ (a b : ?m.44), (a * b)⁻¹ = b⁻¹ * a⁻¹
+  
+  Matrix.mul_inv_rev : ∀ (A B : Matrix ?m.44 ?m.44 ?m.45), (A * B)⁻¹ = B⁻¹ * A⁻¹
+YMGap/CubeSkeleton.lean:145:20: error: unsolved goals
+G : Gauge
+n : Side
+a b : CubeG
+X : Leaf G timeAxis n
+⊢ leafMove (↑(a * b)⁻¹) X = leafMove (↑b⁻¹ * ↑a⁻¹) X
+YMGap/CubeSkeleton.lean:156:21: error: failed to synthesize
+  HSMul CubeG (Leaf G timeAxis n) ?m.7
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+YMGap/CubeSkeleton.lean:156:29: error: failed to synthesize
+  HSMul CubeG (Leaf G timeAxis n) ?m.11
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+YMGap/CubeSkeleton.lean:171:45: error: failed to synthesize
+  HSMul CubeG (Leaf G timeAxis n) ?m.99
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+YMGap/CubeSkeleton.lean:178:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:189:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:200:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:210:8: warning: declaration uses `sorry`
+YMGap/CubeSkeleton.lean:244:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Q.toCubeQuad.topB j
+in the target expression
+  (Q.toCubeQuad.idx j) i = (true, a)
+
+G : Gauge
+β : ℝ
+n : Side
+k : ℕ
+P0 P1 P2 Ch : ℝ
+Q : CubeChess G β n k P0 P1 P2 Ch
+hQ : CubeAdapted Q
+r : ℝ
+j : ℕ
+h :
+  ∀ (a : Fin (Q.d j)),
+    (true, a) ≠ Q.toCubeQuad.topB j → Q.toCubeQuad.lamB j (true, a) / Q.toCubeQuad.lamB j (Q.toCubeQuad.topB j) ≤ r
+act : MulAction CubeG (Fin (Q.d j))
+hP : (Q.proj j).P = avgMat
+hH : ∀ (g : CubeG) (i i' : Fin (Q.d j)), Q.H j (SMul.smul g i) (SMul.smul g i') = Q.H j i i'
+hpos : ∀ (i i' : Fin (Q.d j)), 0 ≤ (Q.H j i i').re ∧ (Q.H j i i').im = 0
+hv : ∃ a, ∀ (x : Bool × Fin (Q.toCubeQuad.d j)), Q.toCubeQuad.lamB j x ≤ Q.toCubeQuad.lamB j (true, a)
+i : Fin (Q.toCubeQuad.toCubeRep.d j)
+hA : Q.toCubeQuad.toCubeRep.A j i
+hi : i ≠ (Q.toCubeQuad.toCubeRep.S j).top
+a : Fin (Q.toCubeQuad.d j)
+hx hx' : (Q.toCubeQuad.idx j) i = (true, a)
+he : (true, a) = Q.toCubeQuad.topB j
+⊢ i = (Q.toCubeQuad.toCubeRep.S j).top
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    i
+  has type
+    Fin (Q.toCubeQuad.toCubeRep.d j)
+  but is expected to have type
+    Fin (Q.toCubeQuad.d' j)
+  in the application
+    (Q.toCubeQuad.idx j) i
+EXIT 1

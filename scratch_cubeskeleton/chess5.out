@@ -1,0 +1,13 @@
+YMGap/CubeChessSym.lean:173:72: error: Function expected at
+  Q.recast h0 h1 h2
+but this term has type
+  QuadPairs G β n k P0' P1' P2'
+
+Note: Expected a function because this term is being applied to the argument
+  hc
+YMGap/CubeChessSym.lean:182:24: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+EXIT 1

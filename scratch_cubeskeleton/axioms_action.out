@@ -1,0 +1,6 @@
+'YangMills.CubeSkeleton.leafMove_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.leafMove_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.leafMove_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.leafMove_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.cubeAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

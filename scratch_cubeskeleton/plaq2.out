@@ -1,0 +1,12 @@
+YMGap/CubePlaquettes.lean:103:2: error: unsolved goals
+case pos.e_fst
+n : Side
+s : CubeG
+v : Row timeAxis n
+i : Flat timeAxis
+h✝ : (↑s).flip ↑i = true
+k : Flat timeAxis
+this : step ((↑s).perm ↑i) ↑k = Pi.single (imAxis s i) 1 k
+⊢ (↑s).act (plane timeAxis 0 v) ↑k - Pi.single (imAxis s i) 1 k = rowMap s v k - Pi.single (imAxis s i) 1 k
+YMGap/CubePlaquettes.lean:133:4: error: No goals to be solved
+EXIT 1

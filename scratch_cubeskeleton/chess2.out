@@ -1,0 +1,17 @@
+YMGap/CubeChessSym.lean:141:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ?m.14), ↑(?m.19 x) ∂?m.16
+in the target expression
+  0 ≤ (∫ (u : Row timeAxis n → G.El), ↑(Slice.weight timeAxis β X Y u) ∂threads n G timeAxis).re ∧
+    (∫ (u : Row timeAxis n → G.El), ↑(Slice.weight timeAxis β X Y u) ∂threads n G timeAxis).im = 0
+
+G : Gauge
+n : Side
+β : ℝ
+X Y : Leaf G timeAxis n
+⊢ 0 ≤ (∫ (u : Row timeAxis n → G.El), ↑(Slice.weight timeAxis β X Y u) ∂threads n G timeAxis).re ∧
+    (∫ (u : Row timeAxis n → G.El), ↑(Slice.weight timeAxis β X Y u) ∂threads n G timeAxis).im = 0
+YMGap/CubeChessSym.lean:159:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MetricSpace (Leaf G YM.timeAxis n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+EXIT 1

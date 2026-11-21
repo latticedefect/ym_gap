@@ -1,0 +1,13 @@
+YMGap/CubeOrbitSlab.lean:166:19: error: Type mismatch
+  this
+has type
+  ZMod.val (0 + ↑↑i - 0) = ↑i
+but is expected to have type
+  ↑?m.140 = ↑?m.141
+YMGap/CubeOrbitSlab.lean:173:19: error: Type mismatch
+  this
+has type
+  ZMod.val (0 + ↑↑i - 0) = ↑i
+but is expected to have type
+  ↑?m.225 = ↑?m.226
+EXIT 1

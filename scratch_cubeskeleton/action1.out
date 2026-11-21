@@ -1,0 +1,62 @@
+YMGap/CubeAction.lean:148:15: error: Application type mismatch: The argument
+  plane_pos ?m.32 ?m.33 ?m.34
+has type
+  plane ?m.32 ?m.33 ?m.34 ?m.32 = ?m.33
+but is expected to have type
+  (plane timeAxis 0 t.1, ↑t.2).1 timeAxis = 0
+in the application
+  And.intro (plane_pos ?m.32 ?m.33 ?m.34)
+YMGap/CubeAction.lean:160:17: error: Application type mismatch: The argument
+  plane_pos ?m.72 ?m.73 ?m.74
+has type
+  plane ?m.72 ?m.73 ?m.74 ?m.72 = ?m.73
+but is expected to have type
+  (plane timeAxis 0 t'.1, ↑t'.2).1 timeAxis = 0
+in the application
+  And.intro (plane_pos ?m.72 ?m.73 ?m.74)
+YMGap/CubeAction.lean:162:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pull (↑r) 0 (extendLeaf (leafMove (↑s) X)) (plane timeAxis 0 t.1, ↑t.2)
+in the target expression
+  pull (↑r) 0 (extendLeaf fun t => pull (↑s) 0 (extendLeaf X) (plane timeAxis 0 t.1, ↑t.2))
+      (plane timeAxis 0 t.1, ↑t.2) =
+    pull (↑s * ↑r) 0 (extendLeaf X) (plane timeAxis 0 t.1, ↑t.2)
+
+G : Gauge
+n : Side
+s r : CubeG
+X : Leaf G timeAxis n
+t : Tile timeAxis n
+hag :
+  ∀ (t' : Tile timeAxis n),
+    extendLeaf (leafMove (↑s) X) (plane timeAxis 0 t'.1, ↑t'.2) =
+      pull (↑s) 0 (extendLeaf X) (plane timeAxis 0 t'.1, ↑t'.2)
+⊢ pull (↑r) 0 (extendLeaf fun t => pull (↑s) 0 (extendLeaf X) (plane timeAxis 0 t.1, ↑t.2))
+      (plane timeAxis 0 t.1, ↑t.2) =
+    pull (↑s * ↑r) 0 (extendLeaf X) (plane timeAxis 0 t.1, ↑t.2)
+YMGap/CubeAction.lean:203:51: error: unsolved goals
+case e'_6
+G : Gauge
+n : Side
+s : CubeG
+e : Equiv.Perm (Tile timeAxis n) := Equiv.ofBijective (sliceTile s) ⋯
+hm :
+  MeasurePreserving (⇑(MeasurableEquiv.piCongrLeft (fun x => G.El) (Equiv.symm e))) (Measure.pi fun i' => G.probHaar)
+    (Measure.pi fun x => G.probHaar)
+⊢ Slice.trans n G timeAxis = Measure.pi fun i' => G.probHaar
+
+case e'_7
+G : Gauge
+n : Side
+s : CubeG
+e : Equiv.Perm (Tile timeAxis n) := Equiv.ofBijective (sliceTile s) ⋯
+hm :
+  MeasurePreserving (⇑(MeasurableEquiv.piCongrLeft (fun x => G.El) (Equiv.symm e))) (Measure.pi fun i' => G.probHaar)
+    (Measure.pi fun x => G.probHaar)
+⊢ Slice.trans n G timeAxis = Measure.pi fun x => G.probHaar
+YMGap/CubeAction.lean:214:6: error: Type mismatch: After simplification, term
+  MeasurePreserving.id G.probHaar
+ has type
+  @MeasurePreserving G.El G.El G.elMeasurableSpace G.elMeasurableSpace id G.probHaar G.probHaar
+but is expected to have type
+  @MeasurePreserving G.El G.El G.elMeasurableSpace G.elMeasurableSpace (fun u => u) G.probHaar G.probHaar
+EXIT 1

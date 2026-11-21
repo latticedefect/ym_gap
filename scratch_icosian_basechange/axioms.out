@@ -1,0 +1,27 @@
+'YangMills.IcosianBaseChange.rung_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.eigen_rung_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.weil_level23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.weil_level167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.icosian_rung_of_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.icosian_rung_level23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.icosian_rung_level167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.shadow23' depends on axioms: [propext]
+'YangMills.IcosianBaseChange.shadow167' depends on axioms: [propext]
+'YangMills.classTimeInput_of_everyLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistenceWithGap_of_classTimeEveryLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianEveryLevel.icosian_rung_every_level' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.IcosianEveryLevel.jointExistenceWithGap_of_classTime_every_level' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.IcosianBaseChange.phiTwo_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.loop_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.icoTrace_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.bc23_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.IcosianBaseChange.shadow_level23' depends on axioms: [propext]
+'YangMills.IcosianBaseChange.shadow_level167' depends on axioms: [propext]
+'YangMills.IcosianEveryLevel.icoTrace_every_level' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 0

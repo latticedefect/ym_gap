@@ -1,0 +1,6 @@
+YMGap/IcosianEveryLevel.lean:45:8: warning: declaration uses `sorry`
+YMGap/IcosianEveryLevel.lean:49:8: warning: declaration uses `sorry`
+YMGap/IcosianEveryLevel.lean:70:8: warning: declaration uses `sorry`
+YMGap/IcosianEveryLevel.lean:75:8: warning: declaration uses `sorry`
+YMGap/IcosianEveryLevel.lean:80:8: warning: declaration uses `sorry`
+exit 0

@@ -194,6 +194,8 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/E8Paths.lean` | on `E8Names.lean`: **the paths of `E₈`, Moxness's appendix A**: every positive root a word in the eight simple roots. `cartan_eq_srm`, `posRoots_norm`, `simple_mem`, **`path_word`**, **`path_length`**, **`path_steps`** (every prefix a root), **`height_counts`**, **`exponents`** (`29, 23, 19, 17, 13, 11, 7, 1`), **`highest`**, `rows_on_paths`, `rows_positive`, `hamming_heights`. No door |
 | `YMGap/H4Fold.lean` | on `E8Block.lean`, `E8Names.lean` and `HalfStepLetters.lean`: **the fold of `E₈` onto `H₄` (the paper's eq. (1))**. `fold_symm`, **`fold_mul_foldInv`** (invertible, against the paper's remark), **`fold_eigen`**, `top_bottom`, `top_twin`; `foldIco`, **`fold_top`**, `twin_coord`, **`par_foldIco`**, `perp_foldIco`; **`unfold_fold`**, `foldIco_injective`, `golden_int_eq`, **`fold_top_injective`** (four golden coordinates determine the vector of `ℤ⁸`); **`images_nodup`**, `shells`, `shell_counts`, **`small_eq_down_big`** (the small shell is `Ico.down` of the big one), **`shell_ratio`**, `par_big`, `par_small`; `big_halves`, **`cell24H4_hurwitz`** (the Hurwitz units), **`H4_shells`**; `icoTr`, **`ico_design`** (letters zero up to spin `11/2`), **`ico_spin_six`**, `ico_after`, **`tetra_vs_ico`**; **`esR_eq_fold`**, **`esRbar_eq_twin`** (the thesis's Elser–Sloane `R` is `φ` times eq. (1) after a signed permutation of `E₈`, `R̄` is `ψ` times the twin), `esR_mulVec`, `esR_sq`, `esPerm_roots`; `quarter`, `quarter_quarter`, `quarter_roots`, `U3_orth`, **`twin_quarter`**, `quarter_AB`, **`quarter_par`**, **`quarter_shells`** (a quarter turn of `E₈` carries the fold to its Galois partner and exchanges the two shells). No door |
 | `YMGap/IcosianOperators.lean` | on `H4Fold.lean`: **the icosian half-steps on `SU(2)` as operators**. Computation (by `decide +kernel`, in chunks); Theorem (the representation is multiplicative, the units are a group, the half-step sums from the cosets). `rep_mul`, `units_mul`, `unitSum_zero`, `unitSum_twelve`, `P_sq`, `P_hecke_two`, `P_hecke_sqrt5`, `P_hecke_eleven`, `halfSteps_nodup`, `halfSteps_sum_zero`, `halfSteps_sum_twelve`, `ramanujan_eleven`. Not on a route |
+| `YMGap/IcosianBaseChange.lean` | on `Level167Curves.lean` and `E8Block.lean`: **the level quaternions as icosian quaternions, at every prime level**. Theorem (the second rung of any Ramanujan family; the loops of every level over three CM curves, from `Φ₂(X, X)`; the every-level door, proved); statements at every level (`WeilEveryLevel`, the closed traces in Dirichlet coins, the shadow); the guide levels 23 and 167, proved. `rung_two`, `eigen_rung_two`, `phiTwo_diag`, `loop_cm`, `icoTrace_closed`, `icosian_rung_of_weil`, `jointExistenceWithGap_of_classTimeEveryLevel`, `icosian_rung_level167`, `shadow167`, `bc23_poly`. Door, open inputs `WeilEveryLevel` and a class model |
+| `YMGap/IcosianEveryLevel.lean` | on `IcosianBaseChange.lean`, **not imported by the root**: the open inputs at every prime level as `sorry` (`weil_every_level`, `mass_every_level`, `trace_two_every_level`, `ico_trace_every_level`, `shadow_every_level`) and their consequences (`icoTrace_every_level`, `icosian_rung_every_level`, `jointExistenceWithGap_of_classTime_every_level`) |
 | `YMGap/GolayCode.lean` | Mathlib only; copied from rh-lean (the sphere-packing project's dimension-24 layer, `GolayConcrete.lean` and what it uses), changes in `GolayCode.pin.diff`: **the extended binary Golay code `[24, 12, 8]`**. The systematic encoder `m ↦ (m \| m X)` from 12 letters to 24, `X` the `12 × 12` matrix of the Paley biplane on `ℤ/11`; `squareSet_eq_squares` (added: its blocks are the translates of the nonzero squares mod 11); **`isExtendedBinaryGolayCode_extendedBinaryGolayConcrete`** (linear, `2¹²` words, minimum distance `8` by the kernel). Not on a route |
 | `YMGap/GolayQR.lean` | on `GolayCode.lean`: **the Golay code is the extended quadratic-residue code mod 23**. `qrSet_eq_squares`, `qrCode` (the span of the 23 cyclic shifts of the indicator of the nonzero squares mod 23), `extendL` (parity), `sigma` (a relabelling of the 24 coordinates, `sigma_bijective`); `shift_mem`, `basis_eq` (by the kernel); **`extQRCode_eq_golay`**, **`golay_eq_extendedQR`**, `isExtendedBinaryGolayCode_extQR`. Not on a route |
 | `YMGap/GolayOctads.lean` | on `GolayCode.lean`: **the 759 octads**. `msgOfNat`, `countFrom` (counting by recursion on `ℕ`), `chunk0` … `chunk15` (`decide +kernel`, 256 messages each), `countFrom_step`, **`count_total`**; `msgEquiv`, `msgOfNat_val`, `weight8_messages`; **`weight8Words_card`** (759 words of weight 8), `support_injective`, **`octads_card`** (759 supports). Not on a route |
@@ -5183,6 +5185,48 @@ the projection at spin 6, inside Ramanujan's bound. Not here: that the lists are
 (Sage finds the same sets in a box, `scratch_icosian_operators/compute.sage`; in Lean it needs the icosian ring mod 2
 and an enumeration); that `t_π` are Hecke eigenvalues of a Hilbert modular form of weight `(14, 2)` over `ℚ(√5)`
 (Jacquet and Langlands); other primes and spins (Blasius); a kinetic step with this weight on the submission's objects.
+
+### `IcosianBaseChange.lean`: The level quaternions are icosian quaternions: the inert base change at every prime level
+
+**Kind.** Theorem (the second rung of any Ramanujan family, `rung_two`, `eigen_rung_two`; the loops of every level
+over three CM curves, `phiTwo_diag`, `loop_cm`; the closed icosian trace from two closed statements,
+`icoTrace_closed`; the every-level door, `classTimeInput_of_everyLevel`, `jointExistenceWithGap_of_classTimeEveryLevel`);
+statements at every prime level (`WeilEveryLevel`, `MassEveryLevel`, `TraceTwoEveryLevel`, `IcoTraceEveryLevel`,
+`ShadowEveryLevel`), their `sorry` in `IcosianEveryLevel.lean` outside the root; Computation at the guide levels 23 and
+167 (`decide +kernel`: `bc23_poly`, `shadow23`, `shadow167`); Identification by receipt (LMFDB `2.2.5.1-529.1-c`).
+
+**What it proves.** Tom, 2026-11-21: "it should be for all levels"; "we have holomony the quaterions are a shadow o the
+octoninas"; "yes and the modular cycles"; "BUild it … it should be all lelves (we should have weild bound if not sorry
+it)"; "the finite levels are a guide the primes level are essentall the levels"; "with the map we can extract the closed
+polynominal". A level is any finite set of `j`-invariants in characteristic `p` closed under 2-isogeny with the
+multiplicities of a half-step family of norm 2 (`TwoIsogenyLevel`); in odd characteristic that is the supersingular
+family. **`rung_two`**: for any family with the bound of Ramanujan and Deligne at norm `q`, `B² − 2q` is inside the
+bound at norm `q²` on the observables off the constants; that is the eigenvalue `α² + β² = a² − 2q` of the base change
+to `ℚ(√5)` at an inert prime, the doubled Satake angle (`eigen_rung_two`). **`loop_cm`**: at every level the loops of
+the walk sit over `j = 8000, 1728, −3375`, the roots of `Φ₂(X, X)` (`phiTwo_diag`). **`icoTrace_closed`**: Eichler's
+count and rung 2 of the closed polynomial give the trace of `B₂² − 4` at every prime level `q > 7` as one polynomial in
+`q` and the coins `χ₋₄, χ₋₃, χ₋₇, χ₋₁₅`. **`icosian_rung_of_weil`** and the door
+**`jointExistenceWithGap_of_classTimeEveryLevel`**: with the Weil bound at every level, the base-changed operator is
+inside `2√4` at every odd prime level, and `ClassClock.lean`'s class door runs on any prime level. The guide levels:
+`icosian_rung_level23`, `icosian_rung_level167` (no hypothesis); `shadow23`, `shadow167` (`p = a² + b²` in `ℤ[φ]`, so
+`J = a j + b k` has `J² = −p` and anticommutes with `i`: the level algebra in the icosian algebra); `bc23_poly`
+(`B₂(23)² − 4` has LMFDB's Hecke polynomial `x² + 5x + 5` of the base change of `23.2.a.a`).
+
+**The proof, in words.** `B` is symmetric for the masses and keeps mass zero (balance, Ward), so
+`‖(B² − 2q)u‖² = ‖B(Bu)‖² − 4q‖Bu‖² + 4q²‖u‖²`, and the bound applied to `Bu` gives `≤ 4q²‖u‖²`. A loop at `i`
+makes `Φ₂(jᵢ, jᵢ) = 0` through the fibre identity, and the diagonal factors. The closed trace is arithmetic on the two
+closed statements. The door feeds `ClassTimeInput` with the family of the level and `κ = 8/9`.
+
+**Route.** The door `jointExistenceWithGap_of_classTimeEveryLevel` reaches the terminal with `WeilEveryLevel`,
+`ClassTimeInputEveryLevel`, `ProjectedInputRef` and `ConditionalInput` as inputs; `IcosianEveryLevel.lean` discharges
+the first with a `sorry`.
+
+**Status.** Proved at every level: the second rung, the loops over the CM curves, the closed trace from its two inputs,
+the door. Open at every level (as `sorry` in `IcosianEveryLevel.lean`): the Weil bound (rh-lean has it from twenty FLT
+statements, `RH.FLTRamanujan.Levels.ramanujan_every_level`), Eichler's count, rungs 1 and 2 of the closed polynomial
+(Deuring's criterion; rh-lean `closed_polynomial`, checked by PARI at 667 prime levels), the shadow (class number of
+`ℚ(i, √5)`). Proved at 23 and 167. Not here: that the icosian Brandt operators of level `(p)` on the base change are
+`B₂(p)² − 4` (Jacquet–Langlands and base change); spin above 0 at other levels.
 
 ### `FrobeniusPoints.lean`: The distance `N(π − 1)` as a number of points: curves over `𝔽₂`, `𝔽₄` and `𝔽₁₆₇`
 

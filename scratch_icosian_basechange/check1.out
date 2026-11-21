@@ -1,0 +1,97 @@
+YMGap/IcosianBaseChange.lean:75:5: error: unknown namespace `YangMills.E8Block`
+YMGap/IcosianBaseChange.lean:103:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, F.mass x * ∑ j, ↑(F.count x j) * u j
+in the target expression
+  ∑ i, F.mass i * step F u i = (↑F.q + 1) * ∑ i, F.mass i * u i
+
+ι : Type u_1
+inst✝ : Fintype ι
+F : HalfStepFamily ι
+u : ι → ℝ
+h : ∑ x, F.mass x * ∑ j, ↑(F.count x j) * u j = ∑ x, F.mass x * u x * ∑ x_1, ↑(F.count x x_1)
+⊢ ∑ i, F.mass i * step F u i = (↑F.q + 1) * ∑ i, F.mass i * u i
+YMGap/IcosianBaseChange.lean:140:37: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+YMGap/IcosianBaseChange.lean:156:2: error: unsolved goals
+case refine_1
+lam q : ℝ
+hq : 0 < q
+h : lam ^ 2 ≤ 4 * q
+hs : 0 < √q
+hs2 : √q ^ 2 = q
+c : ℝ := lam / (2 * √q)
+hc2 : c ^ 2 ≤ 1
+hc : -1 ≤ c ∧ c ≤ 1
+⊢ lam = 2 * √q * c
+YMGap/IcosianBaseChange.lean:158:40: error: unsolved goals
+lam q : ℝ
+hq : 0 < q
+h : lam ^ 2 ≤ 4 * q
+hs : 0 < √q
+hs2 : √q ^ 2 = q
+c : ℝ := lam / (2 * √q)
+hc2 : c ^ 2 ≤ 1
+hc : -1 ≤ c ∧ c ≤ 1
+⊢ lam = 2 * √q * c
+YMGap/IcosianBaseChange.lean:253:9: error: type expected, got
+  (Ico : ?m.1 → ?m.1 → Finset ?m.1)
+YMGap/IcosianBaseChange.lean:256:24: error: type expected, got
+  (Ico : ?m.1 → ?m.1 → Finset ?m.1)
+YMGap/IcosianBaseChange.lean:259:10: error: type expected, got
+  (Ico : ?m.1 → ?m.1 → Finset ?m.1)
+YMGap/IcosianBaseChange.lean:262:11: error: type expected, got
+  (Ico : ?m.1 → ?m.1 → Finset ?m.1)
+YMGap/IcosianBaseChange.lean:267:4: error(lean.unknownIdentifier): Unknown constant `Finset.Ico.mul`
+YMGap/IcosianBaseChange.lean:267:20: error(lean.unknownIdentifier): Unknown identifier `negScalar`
+
+Note: It is not possible to treat `negScalar` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/IcosianBaseChange.lean:267:34: error(lean.unknownIdentifier): Unknown constant `Finset.Ico.mul`
+YMGap/IcosianBaseChange.lean:267:52: error(lean.unknownIdentifier): Unknown identifier `negScalar`
+
+Note: It is not possible to treat `negScalar` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/IcosianBaseChange.lean:268:6: error(lean.unknownIdentifier): Unknown constant `Finset.Ico.mul`
+YMGap/IcosianBaseChange.lean:268:23: error(lean.unknownIdentifier): Unknown constant `Finset.Ico.gsmul`
+YMGap/IcosianBaseChange.lean:269:26: error: No applicable extensionality theorem found for type
+  ?m.6
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+YMGap/IcosianBaseChange.lean:269:26: error: No applicable extensionality theorem found for type
+  ?m.12
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+YMGap/IcosianBaseChange.lean:269:26: error: No applicable extensionality theorem found for type
+  ?m.21
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+YMGap/IcosianBaseChange.lean:273:4: error(lean.unknownIdentifier): Unknown constant `Finset.Ico.mul`
+YMGap/IcosianBaseChange.lean:273:20: error(lean.unknownIdentifier): Unknown identifier `negScalar`
+
+Note: It is not possible to treat `negScalar` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/IcosianBaseChange.lean:273:34: error(lean.unknownIdentifier): Unknown constant `Finset.Ico.mul`
+YMGap/IcosianBaseChange.lean:273:54: error(lean.unknownIdentifier): Unknown identifier `negScalar`
+
+Note: It is not possible to treat `negScalar` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+YMGap/IcosianBaseChange.lean:274:6: error(lean.unknownIdentifier): Unknown constant `Finset.Ico.mul`
+YMGap/IcosianBaseChange.lean:274:24: error(lean.unknownIdentifier): Unknown constant `Finset.Ico.gsmul`
+YMGap/IcosianBaseChange.lean:275:26: error: No applicable extensionality theorem found for type
+  ?m.6
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+YMGap/IcosianBaseChange.lean:275:26: error: No applicable extensionality theorem found for type
+  ?m.12
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+YMGap/IcosianBaseChange.lean:275:26: error: No applicable extensionality theorem found for type
+  ?m.21
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+YMGap/IcosianBaseChange.lean:282:10: error: type expected, got
+  (Ico : ?m.20 → ?m.20 → Finset ?m.20)
+YMGap/IcosianBaseChange.lean:284:31: error: type expected, got
+  (Ico : ?m.2 → ?m.2 → Finset ?m.2)
+YMGap/IcosianBaseChange.lean:285:3: error(lean.unknownIdentifier): Unknown identifier `J23`
+YMGap/IcosianBaseChange.lean:288:10: error: type expected, got
+  (Ico : ?m.2 → ?m.2 → Finset ?m.2)
+YMGap/IcosianBaseChange.lean:289:3: error(lean.unknownIdentifier): Unknown identifier `J167`
+       16.96 real         3.10 user         3.98 sys
+          8287272960  maximum resident set size
+           132388232  peak memory footprint

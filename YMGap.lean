@@ -227,6 +227,7 @@ import YMGap.E8Names
 import YMGap.E8Paths
 import YMGap.H4Fold
 import YMGap.IcosianOperators
+import YMGap.IcosianBaseChange
 import YMGap.PetrieRings
 import YMGap.SheetBit
 import YMGap.BraidLadder

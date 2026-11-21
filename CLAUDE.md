@@ -4,11 +4,14 @@ Facts only, in the manner of the repository's own `CLAUDE.md`. Written 2026-11-1
 
 - **What this is.** Additions to the OpenAI Yang–Mills Lean (submission of 2026-10-28), aiming at their existence
   statement with a mass gap: `YangMills.JointExistenceWithGap` (`YMGap/MassGap.lean`). `sorry`s, all
-  outside the default target, in two files that nothing imports: `YangMills.wordLossContraction` in
+  outside the default target, in files that nothing imports: `YangMills.wordLossContraction` in
   `YMGap/Challenge.lean`, and since 2026-11-20 the two open steps of the cube route in `YMGap/CubeSkeleton.lean`
   (`periodDefect_connected`, line A's thermal input, and `a1gRung_connected`, the gap as one inequality on the
   cube-twisted partition functions `ZA` of `YMGap/CubeTwistTrace.lean`; every construction step of that route is
-  proved, and the ratio on the cube-fixed block is a theorem from the second, `YMGap/CubeA1g.lean`).
+  proved, and the ratio on the cube-fixed block is a theorem from the second, `YMGap/CubeA1g.lean`),
+  and since 2026-11-21 the open inputs of the icosian base change at every prime level in
+  `YMGap/IcosianEveryLevel.lean` (`weil_every_level`, `mass_every_level`, `trace_two_every_level`,
+  `ico_trace_every_level`, `shadow_every_level`).
 - **Read first, in this order.** `PLAN.md`, its first four sections: their proof point by point (P1–P9), what the
   record says the gap is (Γ1–Γ12), each track on its point of the proof, and **"The attack"** (the two arenas, the
   connections that are theorems, three lines of attack, the facts still to settle, the order). Then

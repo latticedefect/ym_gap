@@ -15,7 +15,8 @@ Facts only. Written 2026-11-21, when ym_gap became its own repository.
   - `YMGap/IcosianEveryLevel.lean`: `weil_every_level`, `mass_every_level`, `trace_two_every_level`,
     `ico_trace_every_level`, `shadow_every_level`, `iwasawa_zero`.
 - **This repository.** Split from `latticedefect/new-physics` on 2026-11-21 with `git subtree split --prefix=ym_gap`:
-  236 commits, the last `f9a6d53`. Commit messages before the split name paths as `ym_gap/…`. No remote. The old
+  236 commits, the last `f9a6d53`. Commit messages before the split name paths as `ym_gap/…`. Remote since 2026-11-22: `origin`,
+  `github.com/latticedefect/ym_gap` (private, like `new-physics`), branch `master`. The old
   copy `new-physics/ym_gap` is still on disk and is not kept in step with this one.
 - **The thesis is not part of this repository.** ym_gap work does not read `new-physics/thesis_final` and writes
   nothing there (Tom, 2026-11-21).

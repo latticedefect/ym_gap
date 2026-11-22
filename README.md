@@ -8041,6 +8041,33 @@ least `2`, every rectangle but the whole plane. No open hypothesis.
 a rate linear in the side, and `(e^{−nm})^{RT/n²} = e^{−m RT/n}` is not an area law. Confinement needs the holes spun
 down as `e^{−ρ n²}`, exponentially in the cross-section, faster than the gap alone gives. Neither rate is proved.
 
+## The photon, the gluon and the touch: a dictionary (2026-11-22)
+
+Tom, 2026-11-22: "QFT is we think these are compressing a lattice of kerr blackholes"; "if you look at the rh-lean the
+photon is pure touch1 and just perfect transfers.. gluons is like folding a photon or the gluons or an unfolded gluon";
+"gluons can only happen between colours but cycling through the next half step"; "binding energy is those quaks in
+there guage compressed fiels exhanging energy e.g. black hole flipping"; "or to the next color but it through the wick
+rotation adn the cycle"; "Yes, record it". No Lean changed; each entry names the proved statements it rests on, and
+what is reading is marked as such.
+
+| Tom's words | Proved statement | Where |
+|---|---|---|
+| a lattice of Kerr holes | two eigenvalues `x > y` of the transfer step to the power of the period are the horizons of a hole with `2M = x + y`, `a² = xy` (`horizon_factor`) | `KerrOrbits` |
+| compressing them | doubling the time period: `Z(2N)/Z(N)² = 1 − ½(a/M)²` (`double_ratio`); each doubling squares `x/y`, so a hole with a gap spins down | `KerrOrbits`; `SpinWilson.spinSq_two_level` |
+| the touch | rh-lean's `touch D = ½ log(r₊/r₋)` with `spin · cosh(touch) = mass` (`TouchStep.ergospheres_touch`) is ym_gap's `a/M = 1/cosh τ` (`spin_param`) with `τ = N m/2`: the touch is half the gap times the period | rh-lean `Vendor/Whole/Nov16/TouchStep.lean`; `KerrOrbits` |
+| the photon, pure touch, perfect transfers | rh-lean: the photon at `s` touches has energy `g^s + 1`, momentum `g^s − 1`, a boost (`GreenLadder`, `boostR`); in ym_gap a transfer with no loss is `m = 0`: equal eigenvalues, the extremal hole `a = M`, touch `0`, no gap | rh-lean `RH.GreenLadder` (commit `453a02529`); `KerrOrbits.ladder_eq_four_iff` |
+| gluons between colours, cycling to the next | the shift matrix (colour `k → k + 1`) and the clock matrix (colour `k` times `e^{2πik/N}`) commute up to the centre phase, `S C = z C S`: 't Hooft's twist eaters, which make a centre twist a twist; they cost the proved Tomboulis–Yaffe chain its constant `d²` (the `Q8` count) | `KanazawaTheorem2`, `KanazawaEndgame` |
+| the cost of threading the colour flux | for a twist equal to its inverse the vortex free energy is half the stiffness (`vortexFreeEnergy_eq`); for the sheet twists the vortex deficit is at most the mean sheet stiffness (`vortexDeficit_le`) and at most `(a/M)²/2` (`vortexDeficit_le_spinSq`); every Wilson loop is bounded by either (`wilson_le_sheetStiffness`, `wilson_le_spinSq`) | `TwistRatio`, `SheetStiffness`, `SpinWilson` |
+| binding energy, black-hole flipping | the flip `r ↦ 2M − r` exchanges the horizons, vacuum and first excited level, and is the reflection through a link of the submission's reflection positivity (`horizon_flip`); the energy one flip moves is `log(r₊/r₋) = N m`, the gap times the period: in pure Yang–Mills the glueball mass, mass made of field energy | `HorizonFlip`; `KerrOrbits` |
+| the next colour through the Wick rotation and the cycle | the photon orbit solves `u³ − 3u` at a real angle and the tripled trace is the same cubic at an imaginary angle, `cos ↔ cosh` (`photonOrbit_of_angle`, `triple_param`, `orbit_param`); the colour cycle `e^{2πik/N}` is the real side (rotation, no loss), the touch `e^{τ}` the hyperbolic side (mass) | `KerrOrbits`; the pairing of the colour cycle with the real side is reading |
+
+**What it does for the proof.** Every proved entry is an exact identity, so the dictionary restates the open problem
+and does not shrink it. In its words the missing inequality is: along the family, as the lattice is refined at fixed
+physical size, the compressed holes stay a fixed touch away from extremal (the gap), and for confinement they spin
+down as `e^{−ρ n²}` (`SpinWilson`: a gap alone gives `(a/M)² ≤ 4 e^{−n m}`, a linear rate). With quarks in the
+fundamental representation the centre twist is no longer a symmetry, so the entries on the colour flux lose their
+meaning as symmetry sectors; the dictionary is for pure Yang–Mills, the terminal's theory.
+
 ## Build
 
     lake exe cache get

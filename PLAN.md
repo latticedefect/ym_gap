@@ -91,6 +91,16 @@ Sage of `thesis_other/`.
 Already carried here: `letter_through_potential` (`SpinlessBootstrap` → `LetterFlip.lean`), the bootstrap and
 Hawking–Page folders (§2 H, §2 I).
 
+**Re-checked 2026-11-22** against rh-lean's work of 2026-11-19 to 11-22 (the folders `plans_2026-11-19` to
+`plans_2026-11-22`, commits to `b0014f80a`, and its uncommitted files), read here, not by an agent. Still no intake file
+discharges an open input above. The number-theory inputs of `IcosianEveryLevel` rest on the same open pieces there:
+`RH.FLTRamanujan.Levels.ramanujan_every_level` takes 19 FLT statements as hypotheses (unchanged since 11-19;
+`GeometricClock`, `DeepEveryLevel` assume the bound); `closed_polynomial` keeps `hasse_8000`, `hasse_3375` as `sorry`;
+nothing on `IwasawaZero` or the shadow. `HeckeTouch`, `TowerTouch`, `ErgoBand` are stated on our `HalfStepFamily` with
+Ramanujan as a hypothesis, and what they prove we have (`BlockAndCurve`, `GapCertificate`, `IcosianBaseChange.lam_sq_le`).
+Brought in (Tom: "Two-thread pinning"): `PrimeDimensions` and `CrossThread` as `TwoThreads.lean` (`TwoThreads.pin.diff`),
+and the `O(3)` uniqueness mechanism on it as `TwoScales.lean` (§2 B, B2).
+
 **Not in the intake, not read for this:** `thesis_final/15_self_energy_synthesis/paper/lean_ym/` and `lean_ym_sp/` (82
 Lean files, `YMClay`; inventoried by rh-lean on 2026-11-01, never copied), and openai-math's `ClassicalON` (§3).
 
@@ -838,8 +848,16 @@ After T7 the project's single `sorry` would be T8: an inequality between five pa
 - Next: B1, its lattice form: the connected reflected pair of `F` with `F_t` tends to zero as `t → ∞`, with no
   rate, uniformly along the family; equivalent to `UniqueHeat` by their `emerges` and the density of the smeared
   vectors (the density needs `tendsto_mean_bulb` once more).
-- To read: B2, the `O(3)` paper's `uniqueness.tex` ("two descriptions of one cutoff", two incommensurable periods)
-  and the `O(4)` paper's "unique periodic local limit".
+- B2, the `O(3)` paper's `uniqueness.tex`, read 2026-11-22: it is the uniqueness of the continuum limit (the offset
+  drops out) and its rotation invariance, not the vacuum directly. Two descriptions of one cutoff give two periods in
+  the offset with length factors `L = 2ᵏ` and `1/5`; unique factorization makes them incommensurable, so a continuous
+  family with both is constant; the inclined rotation (`cos ϑ = 3/5`) is an irrational fraction of a turn. The
+  mechanism is in Lean on rh-lean's two-thread pinning (`TwoThreads`): `TwoScales.const_of_two_scales`,
+  `o3_scales_independent`, `two_three_scales_independent` (one doubling against a block by a quaternion of norm `3`),
+  `three_four_five_irrational`, `invariant_of_three_four_five`; standard axioms (`scratch_twothreads/axioms.out`). Not a
+  door: it needs, for their family, limiting objects indexed by an offset and two descriptions of one cutoff (a doubling
+  and a non-cubic block), and in four dimensions a dense subgroup of `SO(4)` for the rotation step. Still to read: the
+  `O(4)` paper's "unique periodic local limit".
 - Picture (literature, not formalised): with `N` coexisting phases the transfer matrix has `N` top eigenvalues
   split by a surface tension times the cross-section, then a gap (Borgs–Imbrie).
 

@@ -1,0 +1,83 @@
+# The header docstring and the namespace YangMills.TwoThreads (for RH.PrimeDimensions, RH.LightCone, RH.CrossThread) are
+# new; below, the bodies. Changes: the three files joined under one namespace, with `open Finset` kept to a section over
+# the PrimeDimensions part and `open Real` after it; `RH.LightCone.lam`, `RH.LightCone.lam_re_im`,
+# `RH.PrimeDimensions.line_never_closes` written as local names; from LightCone only `lam`, `cpow_re_im`, `lam_re_im`;
+# from CrossThread not `two_threads_iff_casimir` and `rh_iff_two_threads` (they import rh-lean's statement hub).
+# No proof changed: every body compiles unchanged at Lean 4.32.0, Mathlib 81a5d25.
+--- rh-lean intake/raw/plans_2026-11-21/prime_dimensions/PrimeDimensions.lean, Vendor/Whole/Nov16/LightCone.lean (lam, cpow_re_im, lam_re_im), intake/raw/plans_2026-11-21/cross_thread/CrossThread.lean (to screw_cross_threaded), Lean 4.33.1, joined
++++ ym_gap/YMGap/TwoThreads.lean (Lean 4.32.0, Mathlib 81a5d25), from the first theorem to the end of the namespace
+@@ -1,4 +1,3 @@
+--- [PrimeDimensions.lean]
+ /-- The factorization of a product of powers of distinct primes reads off the exponents. -/
+ theorem factorization_prod_prime_pow (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) (k : ℕ → ℕ) (q : ℕ) (hq : q ∈ S) :
+     (∏ p ∈ S, p ^ k p).factorization q = k q := by
+@@ -84,7 +83,12 @@
+   have h0 : t * Real.log p = 0 := by rw [hm]; push_cast; ring
+   exact ht ((mul_eq_zero.mp h0).resolve_right hlog.ne')
+ 
+--- [LightCone.lean]
++end PrimeDimensions
++
++open Real
++
++/-! ## The eigenvalue of a mode at a place (rh-lean `RH.LightCone`, sealed there) -/
++
+ /-- The eigenvalue `p^s + p^(1−s)` of the mode with spectral parameter `s` at `p`. On the Kerr / scattering and
+ Connes–van Suijlekom routes (the doors `rh_iff_zeros_confined` and `connes_zeros_confined`). -/
+ noncomputable def lam (p : ℝ) (s : ℂ) : ℂ := (p : ℂ) ^ s + (p : ℂ) ^ (1 - s)
+@@ -115,7 +119,6 @@
+   rw [Complex.add_re, Complex.add_im, a1, a2, b1, b2]
+   constructor <;> ring
+ 
+--- [CrossThread.lean]
+ /-! ## The photon: a pure boost -/
+ 
+ /-- The photon's deficit at rung `x` is minus a boost: `4ℓ^x − (ℓ^x + 1)² = −4ℓ^x sinh²(x log ℓ / 2)`. On the exponent-form
+@@ -244,8 +247,8 @@
+ /-- At a place `p > 1` the eigenvalue is real exactly when the mode is on the line or its twist `γ log p` is a multiple of
+ `π`. -/
+ theorem lam_real_iff {p : ℝ} (hp : 1 < p) (s : ℂ) :
+-    (RH.LightCone.lam p s).im = 0 ↔ s.re = 1 / 2 ∨ Real.sin (Real.log p * s.im) = 0 := by
+-  obtain ⟨-, him⟩ := RH.LightCone.lam_re_im (by linarith) s
++    (lam p s).im = 0 ↔ s.re = 1 / 2 ∨ Real.sin (Real.log p * s.im) = 0 := by
++  obtain ⟨-, him⟩ := lam_re_im (by linarith) s
+   have hL : 0 < Real.log p := Real.log_pos hp
+   have hA : Real.exp (Real.log p * s.re) - Real.exp (Real.log p * (1 - s.re)) = 0 ↔ s.re = 1 / 2 := by
+     rw [sub_eq_zero, Real.exp_eq_exp]
+@@ -257,9 +260,9 @@
+   rw [him, mul_eq_zero, hA]
+ 
+ /-- **Two threads.** The eigenvalue is real at `2` and at `3` exactly when the mode is on the line or does not twist: the
+-threads `log 2` and `log 3` never line up (`RH.PrimeDimensions.line_never_closes`). -/
++threads `log 2` and `log 3` never line up (`line_never_closes`). -/
+ theorem two_threads_iff (s : ℂ) :
+-    ((RH.LightCone.lam 2 s).im = 0 ∧ (RH.LightCone.lam 3 s).im = 0) ↔ (s.re = 1 / 2 ∨ s.im = 0) := by
++    ((lam 2 s).im = 0 ∧ (lam 3 s).im = 0) ↔ (s.re = 1 / 2 ∨ s.im = 0) := by
+   rw [lam_real_iff (by norm_num), lam_real_iff (by norm_num)]
+   constructor
+   · rintro ⟨h2 | h2, h3⟩
+@@ -269,7 +272,7 @@
+     right
+     obtain ⟨m, hm⟩ := Real.sin_eq_zero_iff.mp h2
+     obtain ⟨n, hn⟩ := Real.sin_eq_zero_iff.mp h3
+-    have ht := RH.PrimeDimensions.line_never_closes Nat.prime_two Nat.prime_three (by norm_num)
++    have ht := line_never_closes Nat.prime_two Nat.prime_three (by norm_num)
+       (t := 2 * s.im) (m := m) (n := n)
+       (by push_cast; linear_combination (-2) * hm) (by push_cast; linear_combination (-2) * hn)
+     linarith
+@@ -279,13 +282,13 @@
+ 
+ /-- **Matter is pinned.** A twisting mode (`γ ≠ 0`) whose eigenvalues at `2` and `3` are real cannot advance: it is on the
+ line. -/
+-theorem twisting_pinned {s : ℂ} (h2 : (RH.LightCone.lam 2 s).im = 0) (h3 : (RH.LightCone.lam 3 s).im = 0)
++theorem twisting_pinned {s : ℂ} (h2 : (lam 2 s).im = 0) (h3 : (lam 3 s).im = 0)
+     (hγ : s.im ≠ 0) : s.re = 1 / 2 :=
+   ((two_threads_iff s).1 ⟨h2, h3⟩).resolve_right hγ
+ 
+ /-- **Cross-threaded.** A mode that both twists and advances has a complex eigenvalue at `2` or at `3`. -/
+ theorem screw_cross_threaded {s : ℂ} (hσ : s.re ≠ 1 / 2) (hγ : s.im ≠ 0) :
+-    (RH.LightCone.lam 2 s).im ≠ 0 ∨ (RH.LightCone.lam 3 s).im ≠ 0 := by
++    (lam 2 s).im ≠ 0 ∨ (lam 3 s).im ≠ 0 := by
+   by_contra h
+   push Not at h
+   exact hσ (twisting_pinned h.1 h.2 hγ)

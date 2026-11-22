@@ -7652,6 +7652,39 @@ word exactly when their planes close (`triple_invariant_iff`, a Fano line); two 
 `ℓ`, the pseudoscalar `F_{01}F_{23}`. Not here: the words of the higher jets, and their chosen basis letters (which
 need not be reflection eigenvectors).
 
+## Two threads pin a twist, and the `O(3)` uniqueness mechanism (2026-11-22)
+
+Tom, 2026-11-22: "maybe we should bring some of it in.. its not reflection positivity for us because it matter in rhlean
+it more about the vaccume stabiliyt and light/photon mass is created from gravity and defect and distorition"; then
+"Two-thread pinning". Modules `TwoThreads` (ported from rh-lean, `TwoThreads.pin.diff`), `TwoScales`; axioms receipt
+`scratch_twothreads/axioms.out` (all 28 theorems on `propext`, `Classical.choice`, `Quot.sound` or fewer).
+
+**What was brought in.** rh-lean's `PrimeDimensions` and `CrossThread` (2026-11-21), with `lam` and two lemmas from its
+sealed `LightCone`; every proof compiles unchanged at this pin. The logarithms of distinct primes are independent over
+`ℤ` (`log_primes_independent`), so the line `t ↦ (t log p)_p` closes in no torus of two primes (`line_never_closes`). A
+mode `s = σ + iγ` has at `p` the eigenvalue `p^s + p^{1−s}`: a boost by `(σ − ½) log p` and a twist by `γ log p`. The
+photon's deficit is minus a boost and never comes back (`photon_deficit`, `boost_never_returns`); a twist comes back near
+zero (`twist_returns`); a twist `πa/b` lines up with the photon's axis once every `b` rungs and an irrational one never
+(`aligned_iff_dvd`, `never_aligned`). Real at `2` and at `3` together means on the line or not twisting
+(`two_threads_iff`): a twisting mode real at two primes is pinned (`twisting_pinned`).
+
+**What it is for.** `PLAN.md` §2 B listed the `O(3)` paper's uniqueness argument as reading owed (B2). Read: it proves
+that the continuum limit does not depend on the offset, and that it is rotation invariant, by two descriptions of one
+cutoff. One more step shifts the offset by `γ` and scales lengths by `2ᵏ`; an inclined first step shifts it by `d`,
+scales by `1/5` and rotates by `ϑ`, `cos ϑ = 3/5`. That is the two-thread pinning twice. In `TwoScales`:
+`const_of_two_periods` (a continuous function with two periods of irrational ratio is constant, from Mathlib's
+`dense_addSubgroupClosure_pair_iff`), `ratio_irrational_of_scales` and `independent_of_prime_powers` (scale factors that
+are roots of powers of two distinct primes give incommensurable periods), **`const_of_two_scales`** (the mechanism),
+`o3_scales_independent` (the paper's `2ᵏ` and `1/5`), `two_three_scales_independent` (one doubling against a block by a
+quaternion of norm `3`, the threads `2` and `3`), and the rotation: `gauss_pow_ne` (`(3 ± 4i)ⁿ ≠ 5ⁿ` in `ℤ[i]`, by the
+map to `ZMod 5` sending `i` to `2` or `3`), **`three_four_five_irrational`** (`cos ϑ = 3/5` gives `ϑ/π` irrational),
+**`invariant_of_three_four_five`**.
+
+**What it is not.** Not a door. For their family it needs limiting objects indexed by an offset, continuous in it, with
+two descriptions of one cutoff (a doubling and a block by a non-cubic similarity of `ℤ⁴`); in four dimensions the
+rotation step needs a dense subgroup of `SO(4)`. The paper's local form (relations on an interval, extended to `ℝ`) is
+not written. `VacuumUnique` and `OneScaleGap` are open as before; nothing here is a step on `WordLossContraction`.
+
 ## Build
 
     lake exe cache get

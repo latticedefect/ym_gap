@@ -1,0 +1,30 @@
+import YMGap.TwoThreads
+import YMGap.TwoScales
+#print axioms YangMills.TwoThreads.factorization_prod_prime_pow
+#print axioms YangMills.TwoThreads.log_primes_independent
+#print axioms YangMills.TwoThreads.angles_independent
+#print axioms YangMills.TwoThreads.line_never_closes
+#print axioms YangMills.TwoThreads.cpow_re_im
+#print axioms YangMills.TwoThreads.lam_re_im
+#print axioms YangMills.TwoThreads.photon_deficit
+#print axioms YangMills.TwoThreads.boost_never_returns
+#print axioms YangMills.TwoThreads.twist_returns
+#print axioms YangMills.TwoThreads.aligned_iff_dvd
+#print axioms YangMills.TwoThreads.never_aligned
+#print axioms YangMills.TwoThreads.cycle_iff_dvd
+#print axioms YangMills.TwoThreads.cycle_iff_aligned
+#print axioms YangMills.TwoThreads.lam_real_iff
+#print axioms YangMills.TwoThreads.two_threads_iff
+#print axioms YangMills.TwoThreads.twisting_pinned
+#print axioms YangMills.TwoThreads.screw_cross_threaded
+#print axioms YangMills.TwoScales.const_of_two_periods
+#print axioms YangMills.TwoScales.scale_zsmul
+#print axioms YangMills.TwoScales.ratio_irrational_of_scales
+#print axioms YangMills.TwoScales.independent_of_prime_powers
+#print axioms YangMills.TwoScales.const_of_two_scales
+#print axioms YangMills.TwoScales.o3_scales_independent
+#print axioms YangMills.TwoScales.two_three_scales_independent
+#print axioms YangMills.TwoScales.rotation_const
+#print axioms YangMills.TwoScales.gauss_pow_ne
+#print axioms YangMills.TwoScales.three_four_five_irrational
+#print axioms YangMills.TwoScales.invariant_of_three_four_five

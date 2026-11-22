@@ -7974,6 +7974,30 @@ a coarse variable, such as a cell holonomy, whose conditional law minorizes Haar
 cluster expansion at the coarse scale (R6's strong-coupling gap is the lattice-scale analogue). `PLAN.md` R2 and R8 rows
 corrected.
 
+## The twist ratio of a cell from its stiffness: the vortex free energy (2026-11-22)
+
+Tom, 2026-11-22: "Yes, build it" (the first Wilson lemma toward P3). Module `TwistRatio`; axioms receipt
+`scratch_twistratio/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**Why.** The O(3) decorrelation resamples coarse orientation variables whose law minorizes Haar measure when the
+stiffness is small. For the Wilson law the coarse variable is the flux through a cell, and the cost of inserting it is
+the twisted-to-untwisted ratio of the cell's partition function: 't Hooft's vortex free energy, the standard order
+parameter for confinement.
+
+**What is proved**, for the discrete stiffness `stiffness β ν τ = 2 log Z(1) − log Z(τ) − log Z(τ⁻¹)` of
+`PinnedStiffness` and any probability measure `ν` (the pinned law of a cell included). **`cellZ_mul_inv`**:
+`Z(τ) Z(τ⁻¹) = Z(1)² e^{−stiffness τ}`. `sqrt_cellZ_mul_inv`, **`max_cellZ_ge`**: the geometric mean is
+`Z(1) e^{−stiffness/2}`, so one of `τ`, `τ⁻¹` costs at most half the stiffness. **`cellZ_of_involutive`**,
+**`vortexFreeEnergy_eq`**: for a twist equal to its inverse at every plaquette (`SU(2)`'s centre `−1` on any set of
+plaquettes, `involutive_sheet`), `Z(τ) = Z(1) e^{−stiffness/2}`: the vortex free energy is exactly half the stiffness.
+**`cellZ_ge_of_le`**: if `Z(τ⁻¹) ≤ Z(1)` (centre twists of the periodic torus, `FluxSectors.abs_twistZ_le`), then
+`Z(τ) ≥ Z(1) e^{−stiffness τ}`. `cellZ_ge_of_stiffness_le`, `cellZ_ge_of_involutive_le` (with a bound `θ`),
+`cellZ_involutive_ge_start` (with their starting bound: `Z(τ) ≥ Z(1) e^{−β·fieldEnergy τ}`).
+
+**What it does not do.** `StiffAt` (`StiffnessIteration`) bounds the curvature at zero twist, not this second
+difference at a finite twist; the two are not related here. No coarse coupling or cluster expansion is built. Twist
+ratios alone cannot give the cube rung S6 (`CubeA1gTwistRatio.no_ratio_criterion`). P3 stays open.
+
 ## Build
 
     lake exe cache get

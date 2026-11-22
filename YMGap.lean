@@ -173,6 +173,7 @@ import YMGap.PointBound
 import YMGap.ChessBound
 import YMGap.HodgeIndex
 import YMGap.PinnedStiffness
+import YMGap.TwistRatio
 import YMGap.ConfinedTrace
 import YMGap.BlockAndCurve
 import YMGap.SpaceTick

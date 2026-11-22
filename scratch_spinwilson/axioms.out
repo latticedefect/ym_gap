@@ -1,0 +1,4 @@
+'YangMills.SpinWilson.wilson_le_spinSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SpinWilson.vortexDeficit_le_spinSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SpinWilson.spinSq_two_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SpinWilson.spin_two_level_le' depends on axioms: [propext, Classical.choice, Quot.sound]

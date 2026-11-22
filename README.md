@@ -8020,6 +8020,27 @@ least `2`. No open hypothesis.
 doubling defect: two routes into the same proved chain. An area law needs `ε ≤ e^{−ρ n²}` (the form of
 `VortexDecay.VortexArea`), which is not proved; and it is confinement of Wilson loops, not the mass gap.
 
+## The Wilson loops bounded by the spin of the holes (2026-11-22)
+
+Tom, 2026-11-22: "okay sorry QFT is we think these are compressing a lattice of kerr blackholes", "Yes, check it".
+Module `SpinWilson`; axioms receipt `scratch_spinwilson/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**The check.** `KerrOrbits` reads two eigenvalues of the time transfer as a Kerr hole and proves
+`Z(2N)/Z(N)² = 1 − ½(a/M)²` for the doubling of the time period. `FluxCost.periodZ_double_le` doubles the same thing,
+`Z(n; 2n) ≤ Z₀(n) Z(n)`, at the torus's own period. So the vortex deficit is bounded by the spin directly, without the
+box defect (which doubles all four sides).
+
+**What is proved.** `spinSqAt β = 2(1 − Z(n; 2n)/Z(n)²)`, the spin ratio squared for the whole spectrum;
+**`spinSq_two_level`** (for two levels it is `KerrOrbits`' `(a/M)²`), `spin_two_level_le` (two levels `g e^{±τ}`:
+at most `4 e^{−2τ}`). **`vortexDeficit_le_spinSq`**: `Φ(n) ≤ (a/M)²/2` for every centre twist through every time sheet,
+at every `β ≥ 0`. **`wilson_le_spinSq`**: through the proved `wilson_le_vortexDeficit`,
+`|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) ((a/M)²/2)^{RT/n²}`, every gauge group with a scalar centre element of order at
+least `2`, every rectangle but the whole plane. No open hypothesis.
+
+**What it says.** Compression spinning the holes down bounds the Wilson loops. A gap `m` gives `(a/M)² ≤ 4 e^{−n m}`:
+a rate linear in the side, and `(e^{−nm})^{RT/n²} = e^{−m RT/n}` is not an area law. Confinement needs the holes spun
+down as `e^{−ρ n²}`, exponentially in the cross-section, faster than the gap alone gives. Neither rate is proved.
+
 ## Build
 
     lake exe cache get

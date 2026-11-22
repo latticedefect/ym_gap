@@ -1,0 +1,6 @@
+'YM.Multi.modeReadout_quiet_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Multi.bulk_part_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Multi.readout_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Multi.polymerTerm_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Multi.subset_halo_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Multi.Banked.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]

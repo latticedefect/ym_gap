@@ -7800,6 +7800,46 @@ the clusters touching all its marks (`cTermS_eq_zero`), local up to an exponenti
 large-field regions where their gas is a covered sum; `Ready` for their activities with insertions; the tail in
 physical distance. Nothing here is a step on `WordLossContraction` by itself.
 
+## The readout at a field with no large-field flags (2026-11-22)
+
+Tom, 2026-11-22: "Yes, start it" (the bridge from the readouts to their polymer sum `gasPoly`). Module
+`QuietReadout`; axioms receipt `scratch_quietreadout/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**What their polymer sum is at a fixed field.** `gasPoly` sums over the families of packs in
+`Pack.clears (flags U)`: packs with disjoint zones whose flagged sites, each nonempty, are together exactly the
+large-field flags of `U`. Every pack is forced by a flag. The small-field polymers are already in the exponent, which
+cancels in every readout. With no flags only the empty family clears (`clears_empty`): `gasPoly_quiet` and
+`gasUnit_quiet` (the polymer sum and its normalisation are `1`), **`readout_quiet`** and **`modeReadout_quiet`**
+(the readout of a group is the part at the group of the bulk factor, the product over the groups of `1 +` the bulk
+part of the pulse), `polymerTerm_quiet` (the polymer term of `many_connected_split` is `0`).
+`readout_eq_bulk_gasUnit` is the split at every field.
+
+**The bulk parts are local up to tails.** Their exported bound on the pulses (`Rolling.accepts`) is a `Credit` on
+the sites of the group: a constant plus a `Banked` sum of masked pieces, each reading a support `T ⊇ X`, with
+`∑ exp((supportExponent + r) · coverNumber T) · b ≤ c`. `masked_localOn`: a masked piece reads its support and the
+plaquettes touching it (`flags_agree`). **`Banked.truncate`**, `Credit.bulk_truncate`: the pieces of cover number at
+most `L` read only `reach B L X` and are within `c · exp(−(supportExponent + r)(L + 1))` of the whole, at every field.
+`subset_halo_of_cover`: such a support lies within lattice separation `L (4B + 2) + 2B` of each point of `X`
+(`Corona.extent`). `markSize_prod_le`, `markSize_prod_sub_prod_le`. **`bulk_part_local`**: the part at a group of
+the bulk factor is within `(∑ c_T) · exp(−supportExponent (L + 1)) · ∏ (1 + 2 c_T)` of a function reading only the
+reaches of the groups inside it, at every field. **`modeReadout_quiet_local`**: for their `Rolling`, at every level
+of the descent, the readout of a group at a field with no flags is within that bound (their prices) of such a function.
+
+**What this corrects.** `MarkedLog` (and `PLAN.md` B2 before this entry) said that the readouts carry the global polymer
+gas, so `DescentLocal` needs the logarithm identity for the marked polymer sum. At a field with no flags the polymer
+sum is `1`: the readout is the bulk factor's part exactly, local up to the tails of their own `Credit` bound. The
+resummation of the unforced polymers (`Covered.exclusion`) with its marks is part of their step, which their `rolling`
+proves. `MarkedLog`, `MarkedLogN` and `MomentCumulant` are not on this path. The docstring of
+`YangMills.ConditionalDecay` tried the marked identity "for fields with no large-field region"; there the polymer
+term is `0`.
+
+**What remains for `DescentLocal`.** (1) Fields with flags: the readout is `∑_{t₁ ⊔ t₂ = t}` (bulk part at `t₁`) ·
+(normalised polymer sum at `t₂`); for nonempty `t₂` the marks sit on packs whose zone contains the group, exponentially
+small in the distance to the flags, times a ratio of covered sums with that pack pinned, for which their library has no
+bound. (2) Lattice separation at a level to physical distance at the reference level. (3) Their `Rolling` down to the
+reference level: their `rolling` needs the points of a group `Spaced` (separation at least `coverSize²`) at every level,
+and `DescentLocal` asks for groups at any separation `η > 0`.
+
 ## Build
 
     lake exe cache get

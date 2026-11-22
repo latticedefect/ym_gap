@@ -7949,6 +7949,31 @@ within `ε` of a local function, up to the inverse scaling factor of the top sta
 with none); the geometry from the carried set to the group's physical position, and the separation of the two groups'
 supports. The tail grows linearly in `j₀(η)`, which `DescentLocal` allows since its constants depend on the shape.
 
+## Line A re-read, and P3 read: not a port (2026-11-22)
+
+Tom, 2026-11-22: "are we bearing down on the proof though", "deploy an agent to revaluate line A base don what we have
+been doing", then "Start P3". No Lean changed.
+
+**Line A, re-read.** `FamilyOwnStart`, the open input of route R2 as listed, is refuted (`TwoComponent.not_ownStart`).
+Line A's live input is the connected start (`ConnectedStart.FamilyStartConnected`, reduced in `ProofPath` to P1
+`referenceCells_connected`, P2 `oneDoubling_connected`, P3 `decorrelation_connected`) and the cube form (S5
+`periodDefect_connected`, S6 `a1gRung_connected`, `CubeSkeleton`). S6 holds at each lattice; what is open is one rate
+along the family (`CubeA1gPointwise`: the per-lattice rate tends to `0`). Both forms, like line B's inputs, end on the
+gap at a physical scale uniformly in the cutoff. Today's line-B modules (`QuietReadout` to `StepLocality`) do not bear on
+line A, which never uses the descent; `RicciScaling` adds a door on the start path without shrinking what is open.
+
+**P3, read.** The O(3) paper's decorrelation (`preliminary.tex` l. 700–943) has three stages: small stiffness makes slow
+rotations of a cell cheap under any conditioning outside a collar; coarse orientation variables, adjoined Haar
+variables acting through the global rotation symmetry, are resampled by disagreement percolation; centred one-site decay
+extends to all observables, and to the doubling bound, by Ginibre's inequality, FKG and the XY/Ising decomposition of the
+O(3) spin. Its Lean (`openai-math/lean/OAI/Probability/ClassicalON`, 117 files, `main : ExponentialDecay`) is built on
+those inequalities (`FinFKG`, `IsingGinibre`, `PlanarGinibre`, `BondAssociation`). The Wilson law has no global
+orientation on gauge-invariant observables and none of the inequalities, and `StiffAt` bounds the twist curvature at
+zero twist only, while a twisted cell is not a pinned cell with other pins. So P3 for the Wilson law is new mathematics:
+a coarse variable, such as a cell holonomy, whose conditional law minorizes Haar under small stiffness, and a coupling or
+cluster expansion at the coarse scale (R6's strong-coupling gap is the lattice-scale analogue). `PLAN.md` R2 and R8 rows
+corrected.
+
 ## Build
 
     lake exe cache get

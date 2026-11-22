@@ -1,0 +1,4 @@
+'YangMills.StrongConfinement.area_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.card_witness_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.wilson_rect_area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.wilson_rect_area_law_half' depends on axioms: [propext, Classical.choice, Quot.sound]

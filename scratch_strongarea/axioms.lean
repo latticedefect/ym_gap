@@ -1,0 +1,5 @@
+import YMGap.StrongAnimals
+#print axioms YangMills.StrongConfinement.area_le_card
+#print axioms YangMills.StrongConfinement.card_witness_le
+#print axioms YangMills.StrongConfinement.wilson_rect_area_law
+#print axioms YangMills.StrongConfinement.wilson_rect_area_law_half

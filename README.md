@@ -8152,6 +8152,63 @@ Tom, 2026-11-22: "Start part 2". Module `StrongWitness`; axioms receipt `scratch
 (strip cochains with two parallel sheets), and the witnesses of each size are at most `c^{size + perimeter}` in number
 (a lattice-animal count through the connectedness that `Reach` gives).
 
+## Confinement at strong coupling, part 2, stages two and three: the area law (2026-11-22)
+
+Tom, 2026-11-22: "we know the area law for teh RXt and we have the torus on the vertexs", then "yeah where you were
+going before". Modules `StrongArea`, `StrongAnimals`; axioms receipt `scratch_strongarea/axioms.out` (`propext`,
+`Classical.choice`, `Quot.sound`).
+
+**Stage two, the area of a witness.** **`area_le_card`**: every `A ∈ connectedWitness q (rect l R T)` has at least
+`R · min(T, l − T)` plaquettes, for `R ≤ l`, `T < l`. A witness carries a chain mod `q`, supported in `A`, with boundary
+the rectangle. If `A` were smaller, a strip of `RectangleSpans.spans_rect` would have coboundary zero on `A` and pairing
+`−1` with the rectangle, and `Bounds` would give `q ∣ −1`. (`spans_rect` is stated for a complex `ω ≠ 1`. Taking
+`ω = e^{2πi/q}`, a primitive root, turns it into divisibility.) `wilson_rect_le_area`: the bound of stage one, summed
+only over the witnesses of at least that size.
+
+**Stage three, the count.** The plaquettes and the positions `0, …, |γ| − 1` of the loop are made one graph:
+* plaquettes are joined when they share a link;
+* positions are joined when they are consecutive;
+* a plaquette is joined to the *first* position of the loop on one of its links.
+
+Then:
+* At most `30` plaquettes contain a link (`card_plaqsAt_le`): a plaquette is fixed by its plane and the offset of its
+  base, one of `0, e_0, …, e_3`.
+* So at most `120` plaquettes share a link with a plaquette (`card_shares_le`), and every vertex has at most `121`
+  neighbours (`card_nbr_le`).
+* A witness together with all the positions is reached from position `0` (`reach_withLoop`).
+* On any finite graph, a set of `s` vertices reached from `v` within itself is the vertex set of a walk of `2(s − 1)`
+  steps from `v`: grow it one vertex at a time, each by a detour out and back (`Animals.exists_walk`). So there are at
+  most `D^{2(s − 1)}` such sets (`Animals.card_le_walks`).
+* **`card_witness_le`**: the witnesses of size `s` of a nonempty loop number at most `121^{2(s + |γ| − 1)}`, whatever
+  the side `l`.
+
+**The area law.** **`wilson_rect_area_law`**, for:
+* every gauge group with a scalar centre element of prime order `q` whose phase is a primitive `q`-th root;
+* every `β > 0` with `121² (e^{2β} − 1) ≤ 1/2`;
+* every torus side `l`;
+* every rectangle with `1 ≤ R ≤ l` and `T < l`.
+
+The bound is
+
+  `|⟨W(R × T)⟩| ≤ 2 · 121^{4(R + T)} · (121² (e^{2β} − 1))^{R · min(T, l − T)}`.
+
+**`wilson_rect_area_law_half`**: for `2T ≤ l` the exponent is the area `R T`. This is the Osterwalder–Seiler area law
+on the public lattice, uniform in the volume, with no open hypothesis:
+* string tension `σ = −log(121² (e^{2β} − 1)) > 0`;
+* perimeter term `4 log 121 · (R + T)`.
+
+`SU(N)` qualifies with `q` any prime dividing `N`.
+
+**What it is not.**
+* The constant `121` is crude. On a large torus a plaquette shares a link with `20` others.
+* The range of `β` is a small neighbourhood of `0`, and the family's couplings lie far outside it.
+* It is confinement at strong coupling (R6), not along their family: the crossover stays the open part.
+
+The count sees the lattice only through the number of neighbours of a vertex (`card_le_walks` is stated for any finite
+graph). On another packing of cells, such as Tom's picture of the same day (each hole an `E8` cell, the cells packed
+`FCC` and coupled), the same count holds with that packing's coordination. That lattice is not the submission's, and
+nothing here is proved on it.
+
 ## Build
 
     lake exe cache get

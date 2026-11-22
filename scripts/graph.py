@@ -51,7 +51,7 @@ AREAS = [
     ("strong-coupling", "Strong coupling: clustering, the infinite-volume limit and its gap at small β",
      "HankelLattice HankelGap ChannelGap Replica Activity ClusterBound Clustering PlaquetteCount TimeClustering "
      "SlabClustering SpectralGap HankelLimit VolumeComparison BoxPotential BoxEmbedding InfiniteVolume LimitGap "
-     "MomentOperator ChannelOperator PlaquetteActivity PlaquetteWeightClustering StrongConfinement StrongWitness"),
+     "MomentOperator ChannelOperator PlaquetteActivity PlaquetteWeightClustering StrongConfinement StrongWitness StrongArea StrongAnimals"),
     ("transfer-kernel", "The submission's transfer kernel on a time slice: Gauss's law, the letter, the first two eigenvalues",
      "SliceGaussLaw SliceGap SliceDoubling LatticeLetter PlaquetteLetter UnitaryCommutant SpecialUnitary ConjCommutant "
      "PlaquetteDecay LetterCoupling LetterFlip TensorContraction KineticDoeblin SliceTensor KineticSlice LinkCount "

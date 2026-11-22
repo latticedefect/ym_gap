@@ -7718,6 +7718,38 @@ contraction instead of the core pair's squaring. `FlowDoorConnected` is open; so
 is ported and not read on their kernel: nothing here says what a doubling of the lattice does to the generator of their
 transfer, and nothing here is a step on `WordLossContraction`.
 
+## The marked logarithm identity, one mark (2026-11-22)
+
+Tom, 2026-11-22: "Local: the words"; "Yes, dig for it"; "Yes, build it". Module `MarkedLog`; axioms receipt
+`scratch_markedlog/axioms.out` (all ten theorems on `propext`, `Classical.choice`, `Quot.sound`).
+
+**What the dig found.** On the word route the local inputs are those of `jointExistenceWithGap_of_descentAbove`:
+`ReferenceGapAbove`, `ProjectedInputRef` (from `ReferenceSlabClusters` and `DescentLocal`) and `ConditionalInput`.
+`DescentLocal` looked like "the renormalisation group alone". It is not provable from their library as it stands. For
+their insertions the descent is exact (`condDown_modeReadout`), so `DescentLocal` asks the locality up to tails of the
+reference-level readout, `(marked density at the group) / (density)` (`YM.Multi.modeReadout`). Their density at a level
+is `exp(local action) × polymer gas` (`Rep.eval`, with `Lawful` bounds), and both sides of the ratio carry the gas over
+the whole lattice: the far polymers cancel exactly when the marked polymer sum has its logarithm identity. That is item
+(2) of `ConditionalDecay` too. Their library proves the identity for unmarked real weights only
+(`YM.Push.AbsoluteSums.Gas.price_log`, by an ODE on a real interval).
+
+**What is built.** A marked part is a derivative of the real identity in one real parameter per mark; one mark here.
+With weights `w₀ + s w₁` and their criterion `Ready` at `‖w₀‖ + (ε + η)‖w₁‖`: `ready_mono` (the criterion holds for
+`|s| ≤ ε`), `eta_sum_erase_prod_le` (`η Σ_j v_j ∏_{i≠j} u_i ≤ ∏(u + η v)`, the bound on the derivative of a product),
+`hasDerivAt_term`, `norm_termD_le`, `hasDerivAt_logSum` (the cluster series differentiated termwise, Mathlib's
+`hasDerivAt_tsum_of_isPreconnected`), `hasDerivAt_total` (on a finite alphabet the total is a polynomial in `s`), and
+**`marked_log_one`**: `markedTotal / total = Σ_clusters coefficient · (Σ_j w₁(z_j) ∏_{i≠j} w₀(z_i)) / (m+1)!`.
+`markedTerm_eq_zero`: only the clusters that touch the mark contribute. **`marked_tail`**: if the mark sits on
+polymers through a site `x`, the clusters of cover number at least `c` weigh at most `η⁻¹ γ (1 − q)⁻¹ e^{−a c}` (their
+`log_hit_tail`): the one-mark readout is local up to an exponential tail in cover number, the shape `DescentLocal`
+asks.
+
+**What is not done.** A group of `n` insertions needs `n` marks: the mixed derivative and the partition formula. The
+tail is in cover number, not yet in the physical distance of `DescentLocal`. The bridge from `markedTotal` to the part
+of their `gasPoly` at a fixed field is not built, and at fields with large-field regions their gas is a covered sum,
+where only `Covered.exclusion` applies; nor is it shown that their activities with an insertion meet `Ready`. So
+`DescentLocal` and `ConditionalDecay` stay open; nothing here is a step on `WordLossContraction` by itself.
+
 ## Build
 
     lake exe cache get

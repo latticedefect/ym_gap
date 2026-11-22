@@ -7685,6 +7685,39 @@ two descriptions of one cutoff (a doubling and a block by a non-cubic similarity
 rotation step needs a dense subgroup of `SO(4)`. The paper's local form (relations on an interval, extended to `ℝ`) is
 not written. `VacuumUnique` and `OneScaleGap` are open as before; nothing here is a step on `WordLossContraction`.
 
+## The Ricci-scaling door at the bottom rung (2026-11-22)
+
+Tom, 2026-11-22: "Mass from defect and distortion (WidenRicci, FlowedPrimes). Dilating the photon's leg adds a mass,
+(1 − λ⁻²)/4 (poleOp_dilate). The open step is 'the defect between the flowed metric and the rigid primes'. The door
+widen_of_ricciScaling says: positive approximants whose defect shrinks by e^(−δ) at each flow step force positivity at
+the end." Modules `RicciScaling` (ported from rh-lean, `RicciScaling.pin.diff`), `ProofPath` Part IX; axioms receipt
+`scratch_flowdoor/axioms.out`.
+
+**What was brought in.** From rh-lean's `WidenRicci` the parts that use Mathlib only: the dilation `log(n+1)/log n` of
+a widening step and its Ricci time `(λ² − 1)/2` (`ricciEigen_dilation`, `prod_stepDilation`, `ricciTime_path`), and
+**`poleOp_dilate`**: on `h(·/λ)`, `−d²/dw² + ¼ = λ⁻²(−d²/du² + ¼) + (1 − λ⁻²)/4`, the mass a dilation adds. From
+`FlowedPrimes` and rh-lean's `BanachWiden` the door, abstracted from rh-lean's Weil form to any target `W`:
+**`nonneg_of_ricciScaling`** (numbers `Q k ≥ 0` whose distance to `W` contracts by `e^{−Δ_k}`, `Δ_k ≥ δ > 0`, force
+`W ≥ 0`), the flow `flowFamily W Q0 t k = W + e^{−kt}(Q0 − W)`, `flowFamily_scale`, `flowFamily_pos_iff`. All 17
+theorems on the standard axioms.
+
+**Where it fits here, read against the pair.** Not P2. While a cell is stiff, one doubling drops a pair's stiffness by
+at most `2 log 2` (`pair_drop_le`), the running's step (`flow_doubling_step`): a bounded drop, so no fixed factor
+`e^{−δ}` holds there. Near disorder the pair squares (`pair_double_le_sq`), faster than any fixed factor. The door is
+the shape in between, the soft regime. In `ProofPath` Part IX: `StiffContractsBelowAt g θ δ` (below `θ`, one doubling
+multiplies a cell's stiffness by at most `e^{−δ}`); **`stiff_flow_below`** (the bounds along the doublings are
+rh-lean's flow to `0`, `flowFamily 0 θ δ k`); **`contractsBelow_of_corePair`** (the core pair below `θ < 4` gives it,
+`e^{−δ} = θ/4`); **`iteratesFrom_of_flowDoor`** (P2 at one threshold `θ₁` and the contraction below it bring a cell of
+any stiffness to any `θ > 0` within a fixed factor of the side); `FlowDoorConnected` (open), `flowDoorAt_of_flowCore`
+(the flow above and the core below give it); doors **`jointExistenceWithGapConnected_of_flowDoor`**,
+**`jointExistenceWithGap_of_flowDoor`** (route R8ᶠ). The four lemmas are on the standard axioms; the doors carry P1, P3
+and P4, which are `sorry`.
+
+**What it gains and what it does not.** P2 is asked at one threshold instead of every one, and below it a fixed
+contraction instead of the core pair's squaring. `FlowDoorConnected` is open; so are P1, P3, P4. The mass of a dilation
+is ported and not read on their kernel: nothing here says what a doubling of the lattice does to the generator of their
+transfer, and nothing here is a step on `WordLossContraction`.
+
 ## Build
 
     lake exe cache get

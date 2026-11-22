@@ -1,0 +1,151 @@
+# The header docstring and the namespace YangMills.RicciScaling (for RH.WidenRicci, RH.Thesis.BanachWiden) are new;
+# below, the bodies. Changes: from WidenRicci only what uses Mathlib (not isWindow_compress, moment_compress_eq_zero,
+# weilForm_step_ricci, widen_iff_ricci, which use rh-lean's windows and Weil form); the hub's
+# contraction_of_ricciScaling written out from its vendored proof; from FlowedPrimes, `WidenAt`, `integrable_pole`, the
+# flowed-primes start and its doors left out, and `widen_of_ricciScaling`, `flowFamily`, `flowFamily_scale`,
+# `flowFamily_pos_iff` ABSTRACTED: rh-lean's level-n Weil form `weilForm n g` on windows becomes any real `W`, its
+# start `Q0 n g` any real `Q0`, its Ricci time `ricciTime (stepDilation n)` any `t > 0`, the door's
+# window-and-level quantifiers drop away (`widen_of_ricciScaling` becomes `nonneg_of_ricciScaling`). Added:
+# `flowFamily_zero`. Every other proof is the source's and compiles unchanged at Lean 4.32.0, Mathlib 81a5d25.
+--- rh-lean intake/raw/plans_2026-11-21/widen_ricci/WidenRicci.lean (Mathlib parts), Vendor/Nov01/BanachWiden.lean (contraction_of_ricciScaling_vendored), intake/raw/plans_2026-11-21/widen_ricci/FlowedPrimes.lean (to flowFamily_pos_iff), Lean 4.33.1, joined
++++ ym_gap/YMGap/RicciScaling.lean (Lean 4.32.0, Mathlib 81a5d25), from the first definition to the end of the namespace
+@@ -1,4 +1,3 @@
+--- [WidenRicci.lean]
+ /-- The dilation of the widening step at level `n`: `λ_n = log(n+1)/log n`. -/
+ def stepDilation (n : ℕ) : ℝ := Real.log ((n : ℝ) + 1) / Real.log n
+ 
+@@ -51,6 +50,8 @@
+     1 + 2 * ricciTime (∏ k ∈ Finset.Ico 3 N, stepDilation k) = (Real.log N / Real.log 3) ^ 2 := by
+   rw [one_add_two_ricciTime, prod_stepDilation hN]
+ 
++/-! ## The mass of a dilation (rh-lean `RH.WidenRicci`) -/
++
+ /-- The pole operator with mass `c`: `−h'' + c h`; the photon's leg is `c = ¼`. -/
+ def poleOp (c : ℝ) (h : ℝ → ℝ) (w : ℝ) : ℝ := -(deriv (deriv h) w) + c * h w
+ 
+@@ -83,33 +84,30 @@
+   field_simp
+   ring
+ 
+--- [BanachWiden.lean]
+-theorem contraction_of_ricciScaling_vendored (d : ℕ → ℝ) (Δ : ℕ → ℝ) {δ : ℝ}
++/-! ## The door (rh-lean `BanachWiden`, `FlowedPrimes`, abstracted) -/
++
++/-- **The distance contracts.** If `d (k+1) = e^{−Δ_k} d k` with `Δ_k ≥ δ`, then `|d (k+1)| ≤ e^{−δ} |d k|`. -/
++theorem contraction_of_ricciScaling (d : ℕ → ℝ) (Δ : ℕ → ℝ) {δ : ℝ}
+     (hΔ : ∀ k, δ ≤ Δ k) (hscale : ∀ k, d (k + 1) = Real.exp (-Δ k) * d k) :
+     ∀ k, |d (k + 1)| ≤ Real.exp (-δ) * |d k| := by
+   intro k
+   rw [hscale k, abs_mul, abs_of_pos (Real.exp_pos _)]
+   exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (by linarith [hΔ k])) (abs_nonneg _)
+ 
+--- [FlowedPrimes.lean]
+ theorem le_of_lower_geom {W C r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (h : ∀ k : ℕ, -(r ^ k * C) ≤ W) : 0 ≤ W := by
+-  have ht : Tendsto (fun k : ℕ => -(r ^ k * C)) atTop (nhds 0) := by
++  have ht : Filter.Tendsto (fun k : ℕ => -(r ^ k * C)) Filter.atTop (nhds 0) := by
+     have := (tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1).mul_const C
+     simpa using this.neg
+   exact le_of_tendsto' ht h
+ 
+-/-- **Any family meeting the Ricci-scaling door's hypotheses forces the widening step.** -/
+-theorem widen_of_ricciScaling (Q : ℕ → ℕ → (ℝ → ℝ) → ℝ)
+-    (hpos : ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+-      ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → ∀ k, 0 ≤ Q n k g)
+-    (hscale : ∀ n : ℕ, 2 ≤ n → ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
+-      ∃ δ : ℝ, 0 < δ ∧ ∃ Δ : ℕ → ℝ, (∀ k, δ ≤ Δ k) ∧
+-        ∀ k, Q n (k + 1) g - weilForm (n : ℝ) g = Real.exp (-Δ k) * (Q n k g - weilForm (n : ℝ) g)) :
+-    ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → WidenAt n := by
+-  intro n hn hPF g hg hM
+-  obtain ⟨δ, hδ, Δ, hΔ, hrec⟩ := hscale n hn g hg hM
+-  set d : ℕ → ℝ := fun k => Q n k g - weilForm (n : ℝ) g with hd
+-  have hc := RH.Thesis.BanachWiden.contraction_of_ricciScaling d Δ hΔ (fun k => hrec k)
++/-- **The Ricci-scaling door.** Nonnegative numbers `Q k` whose distance to `W` contracts by `e^{−Δ_k}`, `Δ_k ≥ δ > 0`,
++force `W ≥ 0`. -/
++theorem nonneg_of_ricciScaling (Q : ℕ → ℝ) (W : ℝ) (hpos : ∀ k, 0 ≤ Q k)
++    (hscale : ∃ δ : ℝ, 0 < δ ∧ ∃ Δ : ℕ → ℝ, (∀ k, δ ≤ Δ k) ∧
++      ∀ k, Q (k + 1) - W = Real.exp (-Δ k) * (Q k - W)) : 0 ≤ W := by
++  obtain ⟨δ, hδ, Δ, hΔ, hrec⟩ := hscale
++  set d : ℕ → ℝ := fun k => Q k - W with hd
++  have hc := contraction_of_ricciScaling d Δ hΔ (fun k => hrec k)
+   have hb : ∀ k : ℕ, |d k| ≤ Real.exp (-δ) ^ k * |d 0| := by
+     intro k
+     induction k with
+@@ -120,43 +118,39 @@
+         _ = Real.exp (-δ) ^ (k + 1) * |d 0| := by ring
+   refine le_of_lower_geom (r := Real.exp (-δ)) (C := |d 0|) (Real.exp_pos _).le
+     (Real.exp_lt_one_iff.2 (by linarith)) (fun k => ?_)
+-  have h1 := hpos n hn hPF g hg hM k
+-  have h2 : Q n k g - weilForm (n : ℝ) g ≤ |d k| := le_abs_self _
++  have h1 := hpos k
++  have h2 : Q k - W ≤ |d k| := le_abs_self _
+   linarith [hb k]
+ 
+-/-- **The flow along Ricci time** from a start `Q0` to the level-`n` form. -/
+-def flowFamily (Q0 : ℕ → (ℝ → ℝ) → ℝ) (n k : ℕ) (g : ℝ → ℝ) : ℝ :=
+-  weilForm (n : ℝ) g + Real.exp (-((k : ℝ) * ricciTime (stepDilation n))) * (Q0 n g - weilForm (n : ℝ) g)
++/-- **The flow along Ricci time** from a start `Q0` to the target `W`, time `t` per step. -/
++def flowFamily (W Q0 t : ℝ) (k : ℕ) : ℝ := W + Real.exp (-((k : ℝ) * t)) * (Q0 - W)
+ 
+ theorem exp_flow (t : ℝ) (k : ℕ) : Real.exp (-((k : ℝ) * t)) = Real.exp (-t) ^ k := by
+   rw [← Real.exp_nat_mul]; congr 1; ring
+ 
+-/-- **The flow meets the door's contraction** with `Δ_k = t_n`. -/
+-theorem flowFamily_scale (Q0 : ℕ → (ℝ → ℝ) → ℝ) (n : ℕ) (hn : 2 ≤ n) (g : ℝ → ℝ) :
++/-- **The flow meets the door's contraction** with `Δ_k = t`. -/
++theorem flowFamily_scale (W Q0 : ℝ) {t : ℝ} (ht : 0 < t) :
+     ∃ δ : ℝ, 0 < δ ∧ ∃ Δ : ℕ → ℝ, (∀ k, δ ≤ Δ k) ∧
+-      ∀ k, flowFamily Q0 n (k + 1) g - weilForm (n : ℝ) g =
+-        Real.exp (-Δ k) * (flowFamily Q0 n k g - weilForm (n : ℝ) g) := by
+-  refine ⟨ricciTime (stepDilation n), ricciTime_step_pos hn, fun _ => ricciTime (stepDilation n), fun _ => le_rfl,
+-    fun k => ?_⟩
++      ∀ k, flowFamily W Q0 t (k + 1) - W = Real.exp (-Δ k) * (flowFamily W Q0 t k - W) := by
++  refine ⟨t, ht, fun _ => t, fun _ => le_rfl, fun k => ?_⟩
+   unfold flowFamily
+   rw [exp_flow, exp_flow]
+   ring
+ 
+-/-- **From a nonnegative start the flow stays nonnegative exactly when the level-`n` form is.** -/
+-theorem flowFamily_pos_iff (Q0 : ℕ → (ℝ → ℝ) → ℝ) {n : ℕ} (hn : 2 ≤ n) (g : ℝ → ℝ) (h0 : 0 ≤ Q0 n g) :
+-    (∀ k, 0 ≤ flowFamily Q0 n k g) ↔ 0 ≤ weilForm (n : ℝ) g := by
+-  have ht := ricciTime_step_pos hn
+-  set r := Real.exp (-ricciTime (stepDilation n)) with hr
++/-- **From a nonnegative start the flow stays nonnegative exactly when the target is.** -/
++theorem flowFamily_pos_iff (W Q0 : ℝ) {t : ℝ} (ht : 0 < t) (h0 : 0 ≤ Q0) :
++    (∀ k, 0 ≤ flowFamily W Q0 t k) ↔ 0 ≤ W := by
++  set r := Real.exp (-t) with hr
+   have hr0 : 0 ≤ r := (Real.exp_pos _).le
+   have hr1 : r < 1 := Real.exp_lt_one_iff.2 (by linarith)
+   constructor
+   · intro h
+-    refine le_of_lower_geom hr0 hr1 (C := |Q0 n g - weilForm (n : ℝ) g|) (fun k => ?_)
++    refine le_of_lower_geom hr0 hr1 (C := |Q0 - W|) (fun k => ?_)
+     have := h k
+     unfold flowFamily at this
+     rw [exp_flow, ← hr] at this
+     have hk : 0 ≤ r ^ k := pow_nonneg hr0 k
+-    have : r ^ k * (Q0 n g - weilForm (n : ℝ) g) ≤ r ^ k * |Q0 n g - weilForm (n : ℝ) g| :=
++    have : r ^ k * (Q0 - W) ≤ r ^ k * |Q0 - W| :=
+       mul_le_mul_of_nonneg_left (le_abs_self _) hk
+     linarith
+   · intro hW k
+@@ -166,15 +160,8 @@
+     have hk1 : r ^ k ≤ 1 := pow_le_one₀ hr0 hr1.le
+     nlinarith
+ 
+-theorem integrable_pole {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
+-    Integrable (fun w => g w * Real.exp (-w / 2)) := by
+-  refine Continuous.integrable_of_hasCompactSupport
+-    (hg.smooth.continuous.mul (Real.continuous_exp.comp (continuous_neg.div_const 2))) ?_
+-  refine HasCompactSupport.intro (isCompact_Icc (a := -(Real.log x / 2)) (b := Real.log x / 2)) (fun w hw => ?_)
+-  have : Real.log x / 2 < |w| := by
+-    rw [Set.mem_Icc, not_and_or, not_le, not_le] at hw
+-    rw [lt_abs]
+-    rcases hw with h | h
+-    · right; linarith
+-    · left; exact h
+-  rw [hg.support w this, zero_mul]
++/-- The flow to the target `0` is the geometric sequence: `flowFamily 0 Q0 t k = (e^{−t})^k · Q0`. -/
++theorem flowFamily_zero (Q0 t : ℝ) (k : ℕ) : flowFamily 0 Q0 t k = Real.exp (-t) ^ k * Q0 := by
++  unfold flowFamily
++  rw [exp_flow]
++  ring

@@ -10,6 +10,7 @@ import YMGap.VortexDecay
 import YMGap.FluxCost
 import YMGap.SectorCycles
 import YMGap.HagedornGibbsBias
+import YMGap.RicciScaling
 
 /-!
 # The proof path as a skeleton: six named open steps, the rest proved (2026-11-21)
@@ -475,6 +476,34 @@ Tom, the same day, after the count that every form ends at the same core: "try a
   physical length `L₀ + c log(physical side)`), **`belowHagedornLog_of_belowHagedorn`** (it asks less),
   **`tendsto_sub_log`**, **`familyPeriodDefect_of_thermoLog`** and door **`jointExistenceWithGap_of_lightThermoLog`**
   (proved): the period of the torus, linear in its side, still beats the logarithm.
+
+## Part IX: the Ricci-scaling door at the bottom rung (2026-11-22)
+
+Tom: "Mass from defect and distortion (WidenRicci, FlowedPrimes)… The door widen_of_ricciScaling says: positive
+approximants whose defect shrinks by e^(−δ) at each flow step force positivity at the end. That's the shape of our P2
+(one doubling lowers the stiffness by δ while it's above θ) and of the doubling defect D(n)." Read against the pair, it
+is the shape of the soft regime, not of P2: while a cell is stiff one doubling drops it by a bounded amount
+(`pair_drop_le`, at most `2 log 2`; the running's step, `flow_doubling_step`), so a fixed factor `e^{−δ}` per doubling
+cannot hold there; below a threshold the pair squares (`pair_double_le_sq`, `h ↦ ≤ h²/4`), faster than any fixed
+factor. rh-lean's door (ported in `RicciScaling`: `nonneg_of_ricciScaling`, `flowFamily`, `flowFamily_pos_iff`) sits
+between the two, and asks less at the bottom than the core pair.
+
+* **`StiffContractsBelowAt g θ δ`**: below `θ`, one doubling multiplies a cell's stiffness by at most `e^{−δ}`.
+  **`stiff_flow_below`** (proved): along the doublings the bounds are rh-lean's flow to the target `0`,
+  `RicciScaling.flowFamily 0 θ δ k = e^{−kδ} θ`.
+* **`contractsBelow_of_corePair`** (proved): the core pair below `θ < 4` (`StiffCorePairAt`) gives the contraction with
+  `e^{−δ} = θ/4`.
+* **`iteratesFrom_of_flowDoor`** (proved): P2 at one threshold `θ₁` and the contraction below `θ₁` bring a cell of any
+  stiffness to any `θ > 0` within a fixed factor of the side. P2 is asked at one threshold, not at every one.
+* **`FlowDoorConnected`** (open): at every simple connected group, P2 at one threshold and the contraction below it.
+  **`flowDoorAt_of_flowCore`** (proved: the flow above `θ` and the core pair below give it, so it asks no more than
+  `flow_then_core`'s two inputs); **`referenceIterationAt_of_flowDoor`**, door
+  **`jointExistenceWithGapConnected_of_flowDoor`**, **`jointExistenceWithGap_of_flowDoor`** (proved, with P1, P3 and
+  P4 as they stand, so from the `sorry`s).
+
+Not proved: `FlowDoorConnected`, P1, P3, P4. The mass of a dilation (`RicciScaling.poleOp_dilate`: on `h(·/λ)`,
+`−d²/dw² + ¼ = λ⁻²(−d²/du² + ¼) + (1 − λ⁻²)/4`) is ported and not read on their kernel; nothing here says what a
+doubling of the lattice does to the generator of their transfer.
 -/
 
 set_option autoImplicit false
@@ -2371,6 +2400,107 @@ theorem jointExistenceWithGap_of_lightThermoLog (hV : FamilySliceVelocityInput) 
       (familyPeriodDefect_of_thermoLog hV hH)))
 
 end attempts
+
+/-! ## Part IX: the Ricci-scaling door at the bottom rung -/
+
+section flowdoor
+
+/-- **Below `θ` the stiffness contracts by a fixed factor per doubling** (rh-lean's Ricci-scaling shape): at every
+coupling and every side `R ≥ 2`, cells of stiffness `0 ≤ h ≤ θ` have, at twice the side, stiffness at most `e^{−δ} h`. -/
+def StiffContractsBelowAt (g : GaugeGroup) (θ δ : ℝ) : Prop :=
+  ∀ β : ℝ, 0 ≤ β → ∀ R : ℕ, 2 ≤ R → ∀ h : ℝ, 0 ≤ h → h ≤ θ → StiffAt g β R h →
+    StiffAt g β (2 * R) (Real.exp (-δ) * h)
+
+/-- **Along the doublings below `θ` the bounds are rh-lean's flow to `0`**: from stiffness `θ` at side `R`, stiffness
+`flowFamily 0 θ δ k = e^{−kδ} θ` at side `2^k R`. -/
+theorem stiff_flow_below {g : GaugeGroup} {θ δ : ℝ} (hθ : 0 ≤ θ) (hδ : 0 ≤ δ) (hcon : StiffContractsBelowAt g θ δ)
+    {β : ℝ} (hβ : 0 ≤ β) {R : ℕ} (hR : 2 ≤ R) (hs : StiffAt g β R θ) (k : ℕ) :
+    StiffAt g β (2 ^ k * R) (RicciScaling.flowFamily 0 θ δ k) := by
+  rw [RicciScaling.flowFamily_zero]
+  have hr0 : 0 ≤ Real.exp (-δ) := (Real.exp_pos _).le
+  have hr1 : Real.exp (-δ) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  induction k with
+  | zero => simpa using hs
+  | succ k ih =>
+    have h2 : 2 ≤ 2 ^ k * R := le_trans hR (Nat.le_mul_of_pos_left R (pow_pos (by norm_num) k))
+    have hb0 : 0 ≤ Real.exp (-δ) ^ k * θ := mul_nonneg (pow_nonneg hr0 k) hθ
+    have hbθ : Real.exp (-δ) ^ k * θ ≤ θ := mul_le_of_le_one_left hθ (pow_le_one₀ hr0 hr1)
+    have hstep := hcon β hβ (2 ^ k * R) h2 _ hb0 hbθ ih
+    have e : 2 ^ (k + 1) * R = 2 * (2 ^ k * R) := by ring
+    rw [e]
+    refine stiffAt_mono hstep (le_of_eq ?_)
+    ring
+
+/-- **The core pair gives the contraction**: below `θ < 4`, doubling like the core pair (`h ↦ 2 log cosh(h/2)`, at most
+`h²/4`) multiplies the stiffness by at most `θ/4 = e^{−log(4/θ)}`. -/
+theorem contractsBelow_of_corePair {g : GaugeGroup} {θ : ℝ} (hθ0 : 0 < θ) (hθ4 : θ < 4) (hB : StiffCorePairAt g θ) :
+    0 < Real.log (4 / θ) ∧ StiffContractsBelowAt g θ (Real.log (4 / θ)) := by
+  refine ⟨Real.log_pos ((one_lt_div hθ0).mpr hθ4), fun β hβ R hR h hh0 hhθ hs => ?_⟩
+  refine stiffAt_mono (hB β hβ R hR h hh0 hhθ hs) ?_
+  have he : Real.exp (-Real.log (4 / θ)) = θ / 4 := by
+    rw [Real.exp_neg, Real.exp_log (by positivity)]
+    field_simp
+  rw [he]
+  calc 2 * Real.log (Real.cosh (h / 2)) ≤ h ^ 2 / 4 := pair_double_le_sq h
+    _ ≤ θ / 4 * h := by nlinarith
+
+/-- **P2 at one threshold and the contraction below it give the iteration to every threshold**: from stiffness `h₀`,
+within a fixed factor of the side, stiffness `θ`, for every `θ > 0`. P2 brings the cell to `θ₁`
+(`iteratesFrom_of_oneDoubling`); `j` more doublings bring it to `e^{−jδ₂} θ₁ < θ` (`stiff_flow_below`). -/
+theorem iteratesFrom_of_flowDoor {g : GaugeGroup} {θ₁ δ₁ δ₂ : ℝ} (hθ₁ : 0 < θ₁) (hδ₁ : 0 < δ₁) (hδ₂ : 0 < δ₂)
+    (hone : OneDoublingAt g θ₁ δ₁) (hcon : StiffContractsBelowAt g θ₁ δ₂) {θ : ℝ} (hθ : 0 < θ) (h₀ : ℝ) :
+    ∃ M : ℝ, 0 < M ∧ IteratesFrom g h₀ θ M := by
+  obtain ⟨M₁, hM₁, hit⟩ := iteratesFrom_of_oneDoubling hδ₁ hone h₀
+  obtain ⟨j, hj⟩ := exists_pow_lt_of_lt_one (div_pos hθ hθ₁) (Real.exp_lt_one_iff.mpr (by linarith : -δ₂ < 0))
+  refine ⟨(2 : ℝ) ^ j * M₁, by positivity, ?_⟩
+  intro β hβ R hR hs
+  obtain ⟨R', hRR', hR'M, hs'⟩ := hit β hβ R hR hs
+  have hR'2 : 2 ≤ R' := le_trans hR hRR'
+  have hflow := stiff_flow_below hθ₁.le hδ₂.le hcon hβ hR'2 hs' j
+  rw [RicciScaling.flowFamily_zero] at hflow
+  refine ⟨2 ^ j * R', le_trans hRR' (Nat.le_mul_of_pos_left R' (pow_pos (by norm_num) j)), ?_, ?_⟩
+  · push_cast
+    calc (2 : ℝ) ^ j * R' ≤ 2 ^ j * (M₁ * R) := by gcongr
+      _ = 2 ^ j * M₁ * R := by ring
+  · refine stiffAt_mono hflow ?_
+    have := (lt_div_iff₀ hθ₁).mp hj
+    linarith
+
+/-- **The flow door at every simple connected group (open)**: P2 at one threshold `θ₁`, and below `θ₁` the stiffness
+contracts by a fixed factor per doubling. -/
+def FlowDoorConnected : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ConnectedGroup g →
+    ∃ θ₁ δ₁ δ₂ : ℝ, 0 < θ₁ ∧ 0 < δ₁ ∧ 0 < δ₂ ∧ OneDoublingAt g θ₁ δ₁ ∧ StiffContractsBelowAt g θ₁ δ₂
+
+/-- **The flow above and the core pair below give the flow door** at a simple group: `StiffFollowsFlowAt g c θ`
+(`c > 0`) and `StiffCorePairAt g θ` (`0 < θ < 4`), the two inputs of `flow_then_core`. -/
+theorem flowDoorAt_of_flowCore {g : GaugeGroup} (hg : g.IsSimple) {c θ : ℝ} (hc : 0 < c) (hθ0 : 0 < θ)
+    (hθ4 : θ < 4) (hA : StiffFollowsFlowAt g c θ) (hB : StiffCorePairAt g θ) :
+    ∃ θ₁ δ₁ δ₂ : ℝ, 0 < θ₁ ∧ 0 < δ₁ ∧ 0 < δ₂ ∧ OneDoublingAt g θ₁ δ₁ ∧ StiffContractsBelowAt g θ₁ δ₂ := by
+  obtain ⟨hpos, hcon⟩ := contractsBelow_of_corePair hθ0 hθ4 hB
+  exact ⟨θ, _, _, hθ0, flowStep_pos hg hc, hpos, oneDoubling_of_followsFlow hA, hcon⟩
+
+/-- The iteration at the reference scale with P2 replaced by the flow door (P1 and P3 as in Part I). -/
+theorem referenceIterationAt_of_flowDoor (hF : FlowDoorConnected) (g : GaugeGroup) (hg : g.IsSimple)
+    (hc : ConnectedGroup g) : ReferenceIterationAt g := by
+  obtain ⟨θ, Y, K, hθ, hY, hD⟩ := decorrelation_connected g hg hc
+  obtain ⟨θ₁, δ₁, δ₂, hθ₁, hδ₁, hδ₂, hone, hcon⟩ := hF g hg hc
+  exact ⟨θ, Y, K, hY, hD, fun h₀ => iteratesFrom_of_flowDoor hθ₁ hδ₁ hδ₂ hone hcon hθ h₀,
+    referenceCells_connected g hg hc⟩
+
+/-- **The terminal at every simple connected group with P2 replaced by the flow door**: P1, the flow door, P3. -/
+theorem jointExistenceWithGapConnected_of_flowDoor (hF : FlowDoorConnected) : JointExistenceWithGapConnected :=
+  fun g hg hc => jointExistenceWithGapAt_of_startAt g hg
+    (startAt_of_familyScaleAt g (familyScaleAt_of_reference (referenceIterationAt_of_flowDoor hF g hg hc)))
+
+/-- **The terminal with P2 replaced by the flow door**, and P4 for the groups with several components. -/
+theorem jointExistenceWithGap_of_flowDoor (hF : FlowDoorConnected) : JointExistenceWithGap :=
+  jointExistenceWithGap_iff.mpr fun g hg => by
+    by_cases hc : ConnectedGroup g
+    · exact jointExistenceWithGapConnected_of_flowDoor hF g hg hc
+    · exact components g hg hc
+
+end flowdoor
 
 
 end

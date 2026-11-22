@@ -7840,6 +7840,35 @@ bound. (2) Lattice separation at a level to physical distance at the reference l
 reference level: their `rolling` needs the points of a group `Spaced` (separation at least `coverSize²`) at every level,
 and `DescentLocal` asks for groups at any separation `η > 0`.
 
+## Where their descent can stop: the spacing of a group across the levels (2026-11-22)
+
+Tom, 2026-11-22: "The spacing first" (the third open piece of `DescentLocal` after `QuietReadout`). Module
+`LevelSpacing`; axioms receipt `scratch_levelspacing/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**The question.** `DescentLocal` asks the readouts of a group at the reference level `0`, for groups of every
+physical separation `η > 0`. Their `rolling` builds the descent from the cutoff down to a level `i` only if the
+points of the group are `Spaced` at every level from `i` up: lattice separation at least `coverSize m ²`, with
+`coverSize m = ⌈(log β̂ m)²⌉` and `β̂ m = bar + slope · log (den m)`. Their `sectioning` gives the other per-level
+hypothesis, `Locale`, only for all levels from some level on.
+
+**What is proved.** `separation_embed` (their embedding multiplies separations exactly by the block factor),
+`separation_chain` (`sep_N · den m = sep_m · den N` along embedded chains), `norm_place_le` (physical distance at
+most `2 · mesh · lattice separation`), **`coverSize_sq_le`** (`coverSize m ² ≤ c · den m` for all large `m`, every
+`c > 0`: the cover size is of order `(log log den)²`). **`spaced_of_separated`**: for every `η > 0` there is `j₀`
+such that every group carried from the level-`j` lattice (`j ≥ j₀`) to the finest one by their embeddings, with
+distinct points at physical distance at least `η`, is `Spaced` at every level from `j` to the cutoff: the hypothesis
+`hh` of their `rolling`. **`rolling_of_separated`**: so their `Rolling` exists down to every such `j`, given the rest
+of their hypotheses (`C.ref d ≤ j`, `Locale`, `Mint`). `not_spaced_of_lt`.
+
+**What it says about `DescentLocal`.** At level `0` the mesh is `1` and `coverSize 0 = ⌈(log bar)²⌉`, so their descent
+reaches the reference level only for groups whose points are at least `⌈(log bar)²⌉²` apart there (sup norm), a large
+distance at weak coupling. For separation `η` it stops at a level `j₀(η)` that gets finer as `η` shrinks. So the
+readouts can serve `DescentLocal` only at the levels `j ≥ j₀(shape)`, the form `ProjectedDecay` (one level per shape)
+and `ProjectedDecayOn` already have. Moving the level moves the slab gap with it: `ReferenceSlabClusters` is then
+needed at level `j₀(η)`, at arbitrarily fine levels with one rate as `η → 0`. That is the record's `LevelTransfer`
+(clustering at level `0` gives clustering at every level), open. Not done: the level-`j` form of
+`projectedDecay_of_slab`.
+
 ## Build
 
     lake exe cache get

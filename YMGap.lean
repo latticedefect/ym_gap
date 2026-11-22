@@ -219,6 +219,7 @@ import YMGap.VortexDecay
 import YMGap.WilsonAreaLaw
 import YMGap.SheetStiffness
 import YMGap.SpinWilson
+import YMGap.ThermalPurity
 import YMGap.VortexSquare
 import YMGap.TorusTwist
 import YMGap.BoxFromDirections

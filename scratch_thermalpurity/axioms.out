@@ -1,0 +1,6 @@
+'YangMills.ThermalPurity.purity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalPurity.p_eq_neg_log_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalPurity.one_sub_purity_le_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalPurity.spinSqAt_half_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalPurity.wilson_le_timeDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalPurity.wilson_le_of_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]

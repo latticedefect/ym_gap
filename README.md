@@ -8068,6 +8068,38 @@ down as `e^{−ρ n²}` (`SpinWilson`: a gap alone gives `(a/M)² ≤ 4 e^{−n 
 fundamental representation the centre twist is no longer a symmetry, so the entries on the colour flux lose their
 meaning as symmetry sectors; the dictionary is for pure Yang–Mills, the terminal's theory.
 
+## The dictionary in standard terms: the spin is the impurity of the thermal state (2026-11-22)
+
+Tom, 2026-11-22: "try it or translate it to the more formal math methods". Module `ThermalPurity`, and
+`ProofPath.wilson_le_thermal`; axioms receipts `scratch_thermalpurity/axioms.out`, `scratch_thermalpurity/axiomsPP.out`
+(`propext`, `Classical.choice`, `Quot.sound`).
+
+**The translation.** With `T` the transfer matrix of the time direction and `ρ_N = T^N / Tr T^N` the density operator
+of the Euclidean-time Gibbs state at inverse temperature `N`:
+
+| Dictionary | Standard object | Proved |
+|---|---|---|
+| the holes' spin `(a/M)²` | twice the linear entropy `1 − Tr ρ_N²` of the thermal state | `purity_eq` (finite spectra: `Z(2N)/Z(N)² = Σ pᵢ²`, `pᵢ` the Gibbs weights); `spinSqAt_half_eq` on their lattice: `(a/M)²/2 = 1 − e^{−D(n)}` |
+| compression (doubling the period) | squaring the density operator; the time defect is the Rényi-2 entropy `−log Tr ρ²` | `p_eq_neg_log_purity`, `one_sub_purity_le_p` |
+| the holes spinning down | the thermal state purifying to the vacuum (ground-state dominance) | `weight_top` (`p_top = 1/(1 + s)`), `one_sub_purity_le_s` (impurity at most twice the excited weight `s`, `s_eq_excited`) |
+| the Hagedorn count | the excited weight `Σ_{i ≠ top} (λᵢ/λ_top)^N`, the partition function of the excitations | `ProofPath.SliceEntropy` (open input) |
+| the touch | the rapidity: half the log of the eigenvalue ratio, `τ = N m/2` | `KerrOrbits.spin_param` |
+| the flip | the Osterwalder–Seiler reflection through a link | `HorizonFlip.horizon_flip` |
+| the colour cycle | the clock and shift matrices, a projective representation of `ℤ_N × ℤ_N` ('t Hooft's twist eaters) | `KanazawaTheorem2`, `KanazawaEndgame` |
+| the cost of the colour flux | 't Hooft's vortex free energy, bounding the Wilson loops by the Tomboulis–Yaffe–Kanazawa inequality | `TwistRatio`, `SheetStiffness`, `WilsonAreaLaw.wilson_le_vortexDeficit` |
+
+**What is proved on the way.** **`wilson_le_timeDefect`**: `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (1 − e^{−D(n)})^{RT/n²}`,
+`D(n)` the time defect at the torus's own period, and `wilson_le_of_defect_le` with `D(n) ≤ ε`; no open hypothesis.
+**`ProofPath.wilson_le_thermal`**: the two thermal inputs of R8ᵗ per torus, a velocity floor `tanh(δ/2)`
+(`SliceVelocity`) and the excited weight `K` at a period `N₀ ≤ n` (`SliceEntropy`), give
+`|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (2K e^{−δ(n − N₀)})^{RT/n²}` (through `defect_le_thermal`).
+
+**The open inequality, formally.** In these terms the dictionary's missing statement is the standard one: along the
+family, the Gibbs state of the transfer matrix at physical inverse temperature `L` on the spatial torus of physical side
+`L` purifies as `L → ∞` uniformly in the lattice spacing (a gap and a bound on the density of excited states:
+`SliceVelocity` and `SliceEntropy`), and for confinement its impurity in the centre-twisted sectors falls as
+`e^{−ρ L²}`. The first gives the linear rate above; the second is the area law. Neither is proved.
+
 ## Build
 
     lake exe cache get

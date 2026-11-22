@@ -11,6 +11,7 @@ import YMGap.FluxCost
 import YMGap.SectorCycles
 import YMGap.HagedornGibbsBias
 import YMGap.RicciScaling
+import YMGap.ThermalPurity
 
 /-!
 # The proof path as a skeleton: six named open steps, the rest proved (2026-11-21)
@@ -2085,6 +2086,26 @@ theorem defect_le_thermal {G : YM.Gauge} {β : ℝ} (hβ : 0 ≤ β) {n : YM.Lat
     _ = 2 * K * Real.exp (-(δ * ((N - N₀ : ℕ) : ℝ))) := by
         rw [← Real.exp_nat_mul]
         ring_nf
+
+open YangMills.FluxSectors YangMills.VortexMerge YangMills.WilsonDoubling YangMills.VortexChain
+  YangMills.KanazawaTheorem2 YangMills.KanazawaEndgame YangMills.WilsonAreaLaw in
+/-- **The thermal inputs bound the Wilson loops** (2026-11-22, `ThermalPurity`; Tom: "try it or translate it to the
+more formal math methods"). On the public lattice of even side, for every gauge group with a scalar centre element of
+order `q ≥ 2`: a velocity floor `tanh(δ/2)` of the time transfer and the count `K` of its excited weight at a period
+`N₀ ≤ n` (the two thermal inputs of R8ᵗ, per torus) bound every rectangle of the plane (`i`, time) other than the whole
+plane, `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (2K e^{−δ(n − N₀)})^{RT/n²}`: the time defect at the torus's own period is the
+Rényi-2 entropy of the thermal state, `defect_le_thermal` bounds it, and `ThermalPurity.wilson_le_of_defect_le` carries
+it to the loops. The rate is linear in the side: not an area law. -/
+theorem wilson_le_thermal {g : GaugeGroup} {l : ℕ+} {L : ℕ} (hL : l.val = 2 * L) {β : ℝ} (hβ : 0 ≤ β)
+    {z : g.image} {ω : ℂ} (hz : IsScalar z ω) {q : ℕ} [NeZero q] (hq : 1 < q) (hωχ : ω = chi q 1)
+    {i : Axis} (hi : i ≠ timeAxis) (y : Site l) (p q' R T : ℕ) (hR : 2 ^ p * R = l.val)
+    (hT : 2 ^ q' * T = l.val) (hpq : 1 ≤ p + q') {δ K : ℝ} {N₀ : ℕ} (hN₀ : 0 < N₀) (hN : N₀ ≤ (l : ℕ))
+    (hv : SliceVelocity g.core β l (Real.tanh (δ / 2))) (hS : SliceEntropy g.core β l N₀ K) :
+    ‖∫ U, rect U y i timeAxis R T ∂wilsonLaw g l β (coreHaar g)‖
+      ≤ (((g.core.repDim : ℝ) ^ 2) ^ ((R * T : ℝ) / ((l.val : ℝ) * l.val)) + 1)
+        * (2 * K * Real.exp (-(δ * (((l : ℕ) - N₀ : ℕ) : ℝ)))) ^ ((R * T : ℝ) / ((l.val : ℝ) * l.val)) :=
+  ThermalPurity.wilson_le_of_defect_le hL hβ hz hq hωχ hi y p q' R T hR hT hpq
+    (defect_le_thermal hβ hN₀ hN hv hS)
 
 /-- **Below the Hagedorn point along the family (open)**: their tori grow without bound in physical units, and for
 some `K` and some physical length `L₀`, at all large lattices, the excited weight of their time transfer spectra at

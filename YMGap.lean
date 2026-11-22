@@ -378,3 +378,4 @@ import YMGap.TwoScales
 import YMGap.RicciScaling
 import YMGap.MarkedLog
 import YMGap.MarkedLogN
+import YMGap.MomentCumulant

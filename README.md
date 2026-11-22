@@ -7775,6 +7775,31 @@ exponential: the moment–cumulant formula `Σ_π ∏_{B ∈ π} kappa_B` over t
 as for one mark: the bridge to their `gasPoly` at a fixed field, large-field regions, `Ready` for their activities with
 insertions, and the tail in physical distance.
 
+## The moment–cumulant formula for the marked gas (2026-11-22)
+
+Tom, 2026-11-22: "Yes, build it". Module `MomentCumulant`; axioms receipt `scratch_markedlog/axiomsMC.out` (all
+seventeen theorems on `propext`, `Classical.choice`, `Quot.sound`).
+
+**Why.** The readout of a group of insertions is a moment, the marked total over the total; `MarkedLogN` gave the
+cumulants. The two are joined here, with marks indexed by a finite set so that sub-collections are subsets and the
+order of the marks does not matter.
+
+**What is proved.** `placeS u v S`, the placements of the marks `S` on distinct positions; `placeS_insert` (a placement
+of `insert k S` is one of `S` and a free position: `Finset.subtypeInsertEquivOption`, `optionEmbeddingEquiv`),
+`hasDerivAt_placeS`, `pow_mul_placeS_le`. The moment `Mo R b W S` (placements on separated families; `Mo_empty` is their
+`total`) and the cumulant `Ka R b W S` (the cluster sum; `Ka ∅ = logSum = log total`), each gaining a mark under one
+derivative: `hasDerivAt_Mo` (exact) and `hasDerivAt_Ka` (termwise, at a base of level at most `|T|`, with the levels
+`Good`, `good_shift`, `good_dom`, `good_dom2` keeping every base inside `Ready` at
+`‖b₀‖ + ((|T| + 1) ε + η) Σ_T ‖W‖`). **`moment_cumulant`**: for `k₀ ∈ T`, `S ⊆ T ∖ {k₀}`,
+`Mo (insert k₀ S) = Σ_{U ⊆ S} Ka (insert k₀ (S ∖ U)) · Mo U`. The base is `d/dt log total = total′ / total`; each step
+differentiates the identity along the next mark and regroups the subsets of `insert k S` by whether they contain `k`.
+So every readout `Mo T / total` is a polynomial in the cumulants of the subsets of `T`, and each cumulant is a sum over
+the clusters touching all its marks (`cTermS_eq_zero`), local up to an exponential tail.
+
+**What remains for `DescentLocal`.** The bridge from `Mo` to the part of their `gasPoly` at a fixed field, with the
+large-field regions where their gas is a covered sum; `Ready` for their activities with insertions; the tail in
+physical distance. Nothing here is a step on `WordLossContraction` by itself.
+
 ## Build
 
     lake exe cache get

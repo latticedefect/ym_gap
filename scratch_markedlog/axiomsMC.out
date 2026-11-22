@@ -1,0 +1,36 @@
+'YangMills.MarkedLog.placeS_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.placeS_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.hasDerivAt_placeS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.pow_mul_placeS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.abs_placeS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.cTermS_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.Mo_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.hasDerivAt_cTermS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.hasDerivAt_Mo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.norm_cTermS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.cTermS_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.good_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.good_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.good_dom2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.hasDerivAt_Ka' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.moment_cumulant_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MarkedLog.moment_cumulant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@YangMills.MarkedLog.moment_cumulant : ∀ {ι : Type u_1} (R : ι → ι → Prop) {K : Type u_2} [inst : DecidableEq K]
+  [inst_1 : Fintype ι],
+  YM.Push.AbsoluteSums.Gas.Hard R →
+    ∀ {N : YM.Lattice.Side} (X : ι → YM.Lattice.Support N) (B : ℕ),
+      YM.Push.AbsoluteSums.Ursell.Tests R X →
+        ∀ {a γ δ q ε η : ℝ},
+          0 ≤ a →
+            0 < ε →
+              0 < η →
+                ∀ (b : ι → ℝ) (W : K → ι → ℝ) (T : Finset K),
+                  YM.Push.AbsoluteSums.Trees.Ready X B (YangMills.MarkedLog.domS b W T ((↑T.card + 1) * ε + η)) a γ δ
+                      q →
+                    ∀ {k₀ : K},
+                      k₀ ∈ T →
+                        ∀ {S : Finset K},
+                          S ⊆ T.erase k₀ →
+                            YangMills.MarkedLog.Mo R b W (insert k₀ S) =
+                              ∑ U ∈ S.powerset,
+                                YangMills.MarkedLog.Ka R b W (insert k₀ (S \ U)) * YangMills.MarkedLog.Mo R b W U

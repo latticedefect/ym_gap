@@ -7750,6 +7750,31 @@ of their `gasPoly` at a fixed field is not built, and at fields with large-field
 where only `Covered.exclusion` applies; nor is it shown that their activities with an insertion meet `Ready`. So
 `DescentLocal` and `ConditionalDecay` stay open; nothing here is a step on `WordLossContraction` by itself.
 
+## The marked logarithm identity, `n` marks (2026-11-22)
+
+Tom, 2026-11-22: "n marks". Module `MarkedLogN`; axioms receipt `scratch_markedlog/axiomsN.out` (all twelve theorems
+on `propext`, `Classical.choice`, `Quot.sound`).
+
+**The placements.** A group of `n` insertions is `n` marks. With marks of weights `L k`, the derivative of a cluster's
+product in the strength of each mark in turn places the marks on distinct polymers of the cluster:
+`embSum u v = Σ_{e : Fin n ↪ positions} ∏_{j unmarked} u j · ∏_k v k (e k)`. `embSum_cons` (one more mark is a position
+not yet taken, by Mathlib's `Equiv.embeddingFinSucc`), `hasDerivAt_embSum` (along `u + t w` the derivative adds the mark
+`w`), **`pow_mul_embSum_le`** (`ηⁿ · embSum u v ≤ ∏_j (u j + η Σ_k v k j)` for `u, v ≥ 0`, the one-mark bound
+iterated).
+
+**The identity.** `cTerm R b L z = coefficient(z) · embSum (b ∘ z) (L ∘ z) / (m+1)!`; `kappa n L b` is `log total`
+differentiated in each mark in turn at `0` (the cumulant of the marks). **`marked_log`**, by induction on the marks:
+under their `Ready` at `‖b‖ + (ε + η) Σ_k ‖L k‖`, `kappa n L b = Σ_z cTerm R b L z`. Each step is the step of
+`marked_log_one` at the shifted base `b + t L₀`, with the bound `‖cTerm‖ ≤ η⁻ⁿ ‖term at ‖b‖ + η Σ ‖L k‖‖`
+(`norm_cTerm_le`) uniform on `|t| < ε`. **`cTerm_eq_zero`**: a cluster that misses one of the marks contributes nothing.
+**`markedN_tail`**: if a mark sits on polymers through a site `x`, the clusters of cover number at least `c` weigh at most
+`η⁻ⁿ γ (1 − q)⁻¹ e^{−a c}`.
+
+**Still open on the way to `DescentLocal`.** The readout is the moment `part_t total / total`, the cumulant's
+exponential: the moment–cumulant formula `Σ_π ∏_{B ∈ π} kappa_B` over the partitions of the marks is not written. Then,
+as for one mark: the bridge to their `gasPoly` at a fixed field, large-field regions, `Ready` for their activities with
+insertions, and the tail in physical distance.
+
 ## Build
 
     lake exe cache get

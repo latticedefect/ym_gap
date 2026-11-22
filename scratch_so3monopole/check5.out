@@ -1,0 +1,16 @@
+lean_check: waiting for scratch_e8_matrices/E8Matrices.lean (pid 54938)
+lean_check: waiting for scratch_e8_matrices/E8ColourMatch.lean (pid 55140)
+'YangMills.SO3Lift.ad_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_conj_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.map_ad_probHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.trace_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.price_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.energy_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.partition_SO_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.cube_bianchi' depends on axioms: [propext, Quot.sound]
+'YangMills.SO3Lift.exists_tr2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.monopole_face_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.monopole_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.monopole_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+scripts/lean_check.sh scratch_so3monopole/SO3Lift.lean  49.53s user 8.26s system 59% cpu 1:37.83 total

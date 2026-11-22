@@ -1,0 +1,47 @@
+scratch .lean files: 192
+with ≥3 theorems, no sorry, no YMGap module of the same name (candidates to promote):
+  scratch_chessboard/Test1.lean: 181 lines, 4 theorems | imports DiagonalPositivity
+  scratch_closed_tail/closed_nine_middle.lean: 54 lines, 9 theorems | imports 
+  scratch_e8_appendix/converse_draft.lean: 205 lines, 13 theorems | imports TriangleHodge
+  scratch_e8_appendix/e10_draft.lean: 65 lines, 8 theorems | imports TriangleLattice
+  scratch_e8_appendix/golden_joins.lean: 109 lines, 13 theorems | imports H4Fold,GoldenTree,GoldenCurve
+  scratch_e8_appendix/hodge_join_draft.lean: 160 lines, 12 theorems | imports HodgeIndex,TriangleLattice
+  scratch_e8_appendix/paper_checks.lean: 153 lines, 21 theorems | imports H4Fold
+  scratch_e8_appendix/shioda_join.lean: 39 lines, 4 theorems | imports E8Paths,E8Hodge
+  scratch_e8_appendix/starbil_draft.lean: 206 lines, 23 theorems | imports TriangleHodge
+  scratch_e8_appendix/triangle_draft.lean: 208 lines, 16 theorems | imports LadderGap,E8Paths
+  scratch_e8_matrices/E8ColourMatch.lean: 77 lines, 6 theorems | imports ProofPath
+  scratch_e8_matrices/E8Matrices.lean: 658 lines, 55 theorems | imports Mathlib,E8Names
+  scratch_g2/Proto.lean: 1036 lines, 87 theorems | imports Mathlib,YM.Gauge.Lie,PublicTheory
+  scratch_golay/test_octads.lean: 105 lines, 6 theorems | imports Mathlib,GolayCode
+  scratch_hamming/HammingCube.lean: 46 lines, 3 theorems | imports E8Names
+  scratch_hamming/LevelCode.lean: 60 lines, 5 theorems | imports YM.RG.History,CellCode
+  scratch_icosian_operators/Bridge.lean: 722 lines, 76 theorems | imports Mathlib
+  build/results.lean: 118 lines, 16 theorems | imports 
+  exp/E1.lean: 230 lines, 5 theorems | imports Mathlib,H4Fold
+  scratch_icosian_tower/TowerTest.lean: 300 lines, 32 theorems | imports Mathlib
+  scratch_icosian_tower/rh_dk_block.lean: 52 lines, 4 theorems | imports 
+  scratch_linkcount/LinkCount_before_local.lean: 495 lines, 14 theorems | imports KineticSlice
+  scratch_linkcount/LinkCount_before_slice2.lean: 601 lines, 18 theorems | imports KineticSlice
+  scratch_petrie/PetrieRings.template.lean: 529 lines, 53 theorems | imports Mathlib,H4Fold
+  scratch_proofpath/CellStiffDeriv.lean: 497 lines, 35 theorems | imports StiffnessIteration,Mathlib.Analysis.Calculus.ParametricInteg
+  scratch_proofpath/CentreCut.lean: 142 lines, 11 theorems | imports QuarterTwist,VortexDecay,FluxCost,SectorCycles,StiffnessPair
+  scratch_so3monopole/RotCore.lean: 390 lines, 37 theorems | imports Mathlib
+  scratch_so3monopole/SO3Lift.lean: 953 lines, 92 theorems | imports TwoComponent,SpecialUnitary
+
+same name as a YMGap module (likely the working copy of a module already promoted):
+  scratch_icosian_operators/IcosianOperators.lean
+
+with sorry:
+  scratch_closed_tail/ClosedNine_skeleton.lean: 200 sorry, 258 theorems
+  scratch_icosian_basechange/axioms.lean: 2 sorry, 0 theorems
+  scratch_icosian_tower/axioms.lean: 1 sorry, 0 theorems
+  scratch_slabtwist/Cut0.lean: 1 sorry, 10 theorems
+  scratch_slabtwist/Cut1.lean: 1 sorry, 10 theorems
+  scratch_slabtwist/Cut2.lean: 1 sorry, 10 theorems
+  scratch_slabtwist/Cut3.lean: 1 sorry, 10 theorems
+  scratch_slabtwist/Cut4.lean: 1 sorry, 10 theorems
+  scratch_slabtwist/Cut5.lean: 1 sorry, 10 theorems
+  scratch_slabtwist/Cut6.lean: 1 sorry, 10 theorems
+
+small (<3 theorems: tests, receipts): 155

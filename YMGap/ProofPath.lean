@@ -421,6 +421,8 @@ of the Hagedorn sum; the free computation on `S³` (`zV`) is a model, not their 
 By their indexing the physical side is the period `period p` (spacing `1/denominator N`, `side = period p ·
 denominator N`; `CubeA1gLevels`' account), which runs through all large volumes along `o.fuse`; that it tends to
 infinity is asked in `FamilyBelowHagedorn`, not proved here. The velocity floor is as open as in Part V.
+(Later the same day, Part VIII: `FamilyBelowHagedorn` is very likely false as stated, since the excited weight at a
+fixed physical period grows with the volume; the door survives with the logarithmic window `FamilyBelowHagedornLog`.)
 
 ## Part VII: quantum gravity's rungs, driven by the flow
 
@@ -454,6 +456,25 @@ stiffness never fall short of a rung once it falls (quantisation) and that it fa
 their cells' stiffness is the open content: the `E₈` ladder is a theorem about icosians, and that their cells sit on
 a ladder, golden or other, is not proved. The ladder is in the units of `StiffAt` (the infinitesimal `cellStiff`);
 the `E₈` identity is in the odds of the pair stiffness, and joining the two units is part of the open input.
+(Part VIII: one ladder for every coupling needs the stiffness to jump in the coupling, `not_onRungs_of_continuous`;
+with the ladder allowed to depend on the coupling, the uniformity of the number of rungs is P2 again.)
+## Part VIII: what the attempts found
+
+Tom, the same day, after the count that every form ends at the same core: "try a bunch of shit".
+
+* **The rungs of Part VII need the stiffness to jump.** **`not_onRungs_of_continuous`** (proved): if at some side the
+  least bound of the cells' stiffness is continuous in the coupling on an interval and passes from at most the lowest
+  rung to above the next, `StiffOnRungsAt` fails there (the intermediate value theorem). The least bound is a Gibbs
+  average, continuous in `β` (physics, not proved here), and it grows with the coupling, so one ladder for all
+  couplings is very likely false. What rescues it: a ladder that depends on the coupling, with the number of rungs
+  above the threshold bounded uniformly in it; that uniformity is P2's content.
+* **The fixed window of Part VI is too small.** At a fixed physical period the excited weight of a torus grows with
+  its spatial volume (the free energy is extensive), so `FamilyBelowHagedorn`, which asks the count bounded at a
+  fixed physical length together with tori that grow, is very likely false (physics, not proved here). The rescue is
+  the window `log(volume)/m` that a gas of excitations needs: **`FamilyBelowHagedornLog`** (the count at a period of
+  physical length `L₀ + c log(physical side)`), **`belowHagedornLog_of_belowHagedorn`** (it asks less),
+  **`tendsto_sub_log`**, **`familyPeriodDefect_of_thermoLog`** and door **`jointExistenceWithGap_of_lightThermoLog`**
+  (proved): the period of the torus, linear in its side, still beats the logarithm.
 -/
 
 set_option autoImplicit false
@@ -2246,6 +2267,110 @@ theorem jointExistenceWithGap_of_rungs (hR : RungsConnected) : JointExistenceWit
     · exact components g hg hc
 
 end rungs
+
+/-! ## Part VIII: what the attempts found (Tom: "try a bunch of shit") -/
+
+section attempts
+
+open scoped Topology
+open Filter SurfaceGravity
+
+/-- **One ladder for every coupling needs the stiffness to jump** (an obstruction to `StiffOnRungsAt`): if at some side
+the least bound `s β` of the cells' stiffness is continuous in the coupling on `[β₀, β₁]` and passes from at most the
+lowest rung to above the next, the quantisation fails: at some coupling between, `s β` sits strictly between the two
+rungs. -/
+theorem not_onRungs_of_continuous {g : GaugeGroup} {L : ℕ → ℝ} (hL : StrictMono L) {R : ℕ} (hR : 2 ≤ R)
+    (s : ℝ → ℝ) (hs : ∀ β, 0 ≤ β → ∀ h, StiffAt g β R h ↔ s β ≤ h) {β₀ β₁ : ℝ} (h0 : 0 ≤ β₀) (h01 : β₀ ≤ β₁)
+    (hcont : ContinuousOn s (Set.Icc β₀ β₁)) (hlo : s β₀ ≤ L 0) (hhi : L 1 < s β₁) : ¬ StiffOnRungsAt g L := by
+  intro hQ
+  have hL01 : L 0 < L 1 := hL (by norm_num)
+  have hmid : (L 0 + L 1) / 2 ∈ Set.Icc (s β₀) (s β₁) := ⟨by linarith, by linarith⟩
+  obtain ⟨β, hβ, hsβ⟩ := intermediate_value_Icc h01 hcont hmid
+  have hβ0 : 0 ≤ β := le_trans h0 hβ.1
+  have hst : StiffAt g β R (s β) := (hs β hβ0 _).mpr le_rfl
+  have hq := hQ β hβ0 R hR (s β) 0 (by rw [hsβ]; linarith) (by rw [hsβ, zero_add]; linarith) hst
+  have h2 := (hs β hβ0 _).mp hq
+  rw [hsβ] at h2
+  linarith
+
+/-- `p − c log p → ∞`. -/
+lemma tendsto_sub_log {c : ℝ} (hc : 0 ≤ c) : Tendsto (fun p : ℝ => p - c * Real.log p) atTop atTop := by
+  have hε : (0 : ℝ) < 1 / (2 * (c + 1)) := by positivity
+  have hb := Real.isLittleO_log_id_atTop.bound hε
+  have hlow : ∀ᶠ p in atTop, p / 2 ≤ p - c * Real.log p := by
+    filter_upwards [hb, eventually_ge_atTop (1 : ℝ)] with p hp hp1
+    have hlog0 : 0 ≤ Real.log p := Real.log_nonneg hp1
+    simp only [id, Real.norm_eq_abs, abs_of_nonneg hlog0, abs_of_nonneg (show (0 : ℝ) ≤ p by linarith)] at hp
+    have h1 : c * Real.log p ≤ c * (1 / (2 * (c + 1)) * p) := mul_le_mul_of_nonneg_left hp hc
+    have h2 : c * (1 / (2 * (c + 1)) * p) = (c / (c + 1)) * (p / 2) := by field_simp
+    have h3 : c / (c + 1) ≤ 1 := (div_le_one (by linarith)).mpr (by linarith)
+    have h4 : (c / (c + 1)) * (p / 2) ≤ p / 2 := by nlinarith
+    linarith
+  exact tendsto_atTop_mono' atTop hlow (tendsto_id.atTop_div_const (by norm_num : (0 : ℝ) < 2))
+
+/-- **The count of states at a period growing like the logarithm of the volume (open)**: their tori grow in physical
+units, and for some `K`, `L₀` and `c ≥ 0`, at all large lattices, the excited weight of their time transfer spectra
+at a period `N₀` of physical length at most `L₀ + c log(physical side)` is at most `K`. It asks less than
+`FamilyBelowHagedorn` (`belowHagedornLog_of_belowHagedorn`), whose fixed window is very likely false at growing
+volume: at a fixed temperature the excited weight grows with the volume, since the free energy is extensive. A
+window of order `log(volume)/m` is what a gas of excitations of mass `m` needs, and the period of the torus, linear in
+its side, still beats it. -/
+def FamilyBelowHagedornLog : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+    ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S →
+      Tendsto (fun x => VortexDecay.physSide C x) o.fuse atTop ∧
+      ∃ K L₀ c : ℝ, 0 ≤ c ∧ ∀ᶠ x in o.fuse, ∃ N₀ : ℕ, 0 < N₀ ∧ N₀ ≤ ((C.side x.1 x.2 : ℕ+) : ℕ) ∧
+        C.S.a x.1 * N₀ ≤ L₀ + c * Real.log (VortexDecay.physSide C x) ∧
+        SliceEntropy g.core (C.beta x.1 x.2) (C.side x.1 x.2) N₀ K
+
+theorem belowHagedornLog_of_belowHagedorn (h : FamilyBelowHagedorn) : FamilyBelowHagedornLog := by
+  intro g hg C hm o S F
+  obtain ⟨hgrow, K, L₀, hK⟩ := h g hg C hm o S F
+  refine ⟨hgrow, K, L₀, 0, le_rfl, ?_⟩
+  filter_upwards [hK] with x ⟨N₀, h1, h2, h3, h4⟩
+  exact ⟨N₀, h1, h2, by simpa using h3, h4⟩
+
+/-- **The thermal input from the logarithmic window**: the velocity floor and the count at a period of physical length
+`L₀ + c log(side)` make the time defect at the torus's own period vanish. -/
+theorem familyPeriodDefect_of_thermoLog (hV : FamilySliceVelocityInput) (hH : FamilyBelowHagedornLog) :
+    FamilyPeriodDefect := by
+  intro g hg C hm o S F ε hε
+  obtain ⟨Δ, hΔ, hfv⟩ := hV g hg C hm o S F
+  obtain ⟨hgrow, K, L₀, c, hc, hK⟩ := hH g hg C hm o S F
+  have hT : ∀ᶠ x in o.fuse, 2 * |K| * Real.exp (-(Δ * ((VortexDecay.physSide C x -
+      c * Real.log (VortexDecay.physSide C x)) + -L₀))) < ε := by
+    have h1 := (tendsto_atTop_add_const_right _ (-L₀) ((tendsto_sub_log hc).comp hgrow)).const_mul_atTop hΔ
+    have h2 := (Real.tendsto_exp_neg_atTop_nhds_zero.comp h1).const_mul (2 * |K|)
+    rw [mul_zero] at h2
+    exact h2.eventually (gt_mem_nhds hε)
+  filter_upwards [hfv, hK, hT] with x hx1 hx2 hx3
+  obtain ⟨N₀, hN₀, hN₀s, hL, hent⟩ := hx2
+  have hd := defect_le_thermal (TimeDefectRoute.beta_nonneg hm x.1 x.2) hN₀ hN₀s hx1 hent
+  have hcast : (((((C.side x.1 x.2 : ℕ+) : ℕ) - N₀ : ℕ)) : ℝ) = (((C.side x.1 x.2 : ℕ+) : ℕ) : ℝ) - N₀ := by
+    rw [Nat.cast_sub hN₀s]
+  rw [hcast] at hd
+  have hexp : Real.exp (-(Δ * C.S.a x.1 * ((((C.side x.1 x.2 : ℕ+) : ℕ) : ℝ) - N₀)))
+      ≤ Real.exp (-(Δ * ((VortexDecay.physSide C x - c * Real.log (VortexDecay.physSide C x)) + -L₀))) := by
+    apply Real.exp_le_exp.mpr
+    unfold VortexDecay.physSide at hL ⊢
+    nlinarith
+  have hK' : 2 * K * Real.exp (-(Δ * C.S.a x.1 * ((((C.side x.1 x.2 : ℕ+) : ℕ) : ℝ) - N₀)))
+      ≤ 2 * |K| * Real.exp (-(Δ * ((VortexDecay.physSide C x - c * Real.log (VortexDecay.physSide C x)) + -L₀))) := by
+    have e1 := Real.exp_pos (-(Δ * C.S.a x.1 * ((((C.side x.1 x.2 : ℕ+) : ℕ) : ℝ) - N₀)))
+    have hk := le_abs_self K
+    have hk0 := abs_nonneg K
+    nlinarith
+  unfold periodDefect
+  exact lt_of_le_of_lt (hd.trans hK') hx3
+
+/-- **The light-cone door with the logarithmic window**: the velocity floor and `FamilyBelowHagedornLog`. -/
+theorem jointExistenceWithGap_of_lightThermoLog (hV : FamilySliceVelocityInput) (hH : FamilyBelowHagedornLog) :
+    JointExistenceWithGap :=
+  jointExistenceWithGap_of_surfaceGravity hV
+    (sliceTransferBridge_of_chessDefect (familyChessDefect_of_bound familyChessBound
+      (familyPeriodDefect_of_thermoLog hV hH)))
+
+end attempts
 
 
 end

@@ -369,3 +369,7 @@ import YMGap.GroundCube
 import YMGap.CubeSector
 import YMGap.CubeLattice
 import YMGap.CubeBridge
+import YMGap.CodeLevels
+import YMGap.CellStiffDeriv
+import YMGap.SO3Lift
+import YMGap.E8Matrices

@@ -1,0 +1,13 @@
+scratch_particles/FoldCount.lean:3:114: error: unexpected token '#eval'; expected 'lemma'
+[("YangMills.E8Matrices.PName.nuE", 8, 0), ("YangMills.E8Matrices.PName.e", 6, 2),
+  ("YangMills.E8Matrices.PName.tau", 8, 0), ("YangMills.E8Matrices.PName.b", 12, 12),
+  ("YangMills.E8Matrices.PName.d", 10, 14), ("YangMills.E8Matrices.PName.u", 8, 16),
+  ("YangMills.E8Matrices.PName.W", 0, 2), ("YangMills.E8Matrices.PName.eSphi", 2, 6),
+  ("YangMills.E8Matrices.PName.nuMu", 8, 0), ("YangMills.E8Matrices.PName.s", 6, 18),
+  ("YangMills.E8Matrices.PName.c", 12, 12), ("YangMills.E8Matrices.PName.mu", 6, 2),
+  ("YangMills.E8Matrices.PName.eTphi", 2, 6), ("YangMills.E8Matrices.PName.omegaR", 0, 2),
+  ("YangMills.E8Matrices.PName.omegaL", 0, 2), ("YangMills.E8Matrices.PName.B", 2, 0),
+  ("YangMills.E8Matrices.PName.phix1", 6, 0), ("YangMills.E8Matrices.PName.phix2", 6, 0),
+  ("YangMills.E8Matrices.PName.phix3", 6, 0), ("YangMills.E8Matrices.PName.gRGbar", 0, 2),
+  ("YangMills.E8Matrices.PName.gRBbar", 0, 2), ("YangMills.E8Matrices.PName.gGBbar", 0, 2),
+  ("YangMills.E8Matrices.PName.nuTau", 6, 2), ("YangMills.E8Matrices.PName.t", 6, 18)]

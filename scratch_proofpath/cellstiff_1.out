@@ -1,0 +1,37 @@
+scratch_proofpath/CellStiffDeriv.lean:286:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+scratch_proofpath/CellStiffDeriv.lean:406:8: error: (kernel) unknown constant 'YangMills.CellStiffDeriv.C2Family.tendsto_second_diff_beta'
+scratch_proofpath/CellStiffDeriv.lean:421:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidablePred fun x => x ∈ cellLinks m x₀
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+scratch_proofpath/CellStiffDeriv.lean:422:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidablePred fun x => x ∈ cellLinks m x₀
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+scratch_proofpath/CellStiffDeriv.lean:423:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (inBox m x₀ p.1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+scratch_proofpath/CellStiffDeriv.lean:432:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidablePred fun x => x ∈ cellLinks m x₀
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+scratch_proofpath/CellStiffDeriv.lean:433:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (inBox m x₀ p.1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+scratch_proofpath/CellStiffDeriv.lean:434:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidablePred fun x => x ∈ cellLinks m x₀
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'YangMills.CellStiffDeriv.C2Family.neg_deriv2_logZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellStiffDeriv.cellStiff_eq_neg_deriv2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellStiffDeriv.cellStiff_cell_eq_neg_deriv2' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CellStiffDeriv.tendsto_stiffness_cell' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

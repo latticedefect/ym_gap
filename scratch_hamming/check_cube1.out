@@ -1,0 +1,50 @@
+scratch_hamming/HammingCube.lean:24:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Finset.toList', which is 'noncomputable'
+scratch_hamming/HammingCube.lean:28:53: error: Tactic `decide` failed for proposition
+  cubeSyms.length = 48
+because its `Decidable` instance
+  instDecidableEqNat cubeSyms.length 48
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+  match h : cubeSyms.length.beq 48 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+scratch_hamming/HammingCube.lean:35:2: error: Tactic `decide` failed for proposition
+  ∀ s ∈ cubeSyms, ∀ w ∈ E8Names.hammingWords, permWord (act s.1 s.2) w ∈ E8Names.hammingWords
+because its `Decidable` instance
+  Fintype.decidableForallFintype
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      (↑⟨({
+                toFun :=
+                  ⇑((Equiv.refl (Fin 3)).equivCongr
+                      ((List.Nodup.getEquivOfForallMemList (List.finRange ({ len := 2 }.len + 1)) ⋯ ⋯).symm.trans
+                        (Eq.recOn ⋯
+                          (List.Nodup.getEquivOfForallMemList (List.finRange ({ len := 2 }.len + 1)) ⋯ ⋯).symm.symm))),
+                inj' := ⋯ }
+              1,
+            { toFun := fun f a => f a ⋯, inj' := ⋯ }
+              (Multiset.Pi.cons
+                ⟦(fun x1 x2 => (fun i => i) x1 :: x2) ⟨1, ⋯⟩ ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨2, ⋯⟩ [])⟧
+                ((fun i => i) ⟨0, ⋯⟩) true
+                (Multiset.Pi.cons ⟦(fun x1 x2 => (fun i => i) x1 :: x2) ⟨2, ⋯⟩ []⟧ ((fun i => i) ⟨1, ⋯⟩) true
+                  (Multiset.Pi.cons ⟦[]⟧ ((fun i => i) ⟨2, ⋯⟩) true (Multiset.Pi.empty fun a => Bool))))),
+          ⋯⟩)
+      cubeSyms,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch_hamming/HammingCube.lean:40:2: error: Tactic `decide` failed for proposition
+  (List.map (fun s => List.map (act s.1 s.2) (List.finRange 8)) cubeSyms).Nodup
+because its `Decidable` instance
+  (List.map (fun s => List.map (act s.1 s.2) (List.finRange 8)) cubeSyms).nodupDecidable
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  (List.map (fun s => List.map (act s.1 s.2) (List.finRange 8)) cubeSyms).instDecidablePairwise
+'YangMills.HammingCube.cube_preserves_hamming' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

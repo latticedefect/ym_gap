@@ -1,0 +1,9 @@
+'YangMills.SO3Lift.ad_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_conj_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.map_ad_probHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.trace_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.price_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.energy_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.partition_SO_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+scripts/lean_check.sh scratch_so3monopole/SO3Lift.lean  44.66s user 7.77s system 216% cpu 24.209 total

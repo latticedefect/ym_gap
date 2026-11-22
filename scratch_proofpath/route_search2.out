@@ -1,0 +1,115 @@
+statements 668 proved 94 terminal proved? True
+smallest open frontier of the terminal: 0 []
+
+all doors to the terminal with 1 open leaf (no sorry):
+0 CentrelessDoors.jointExistenceWithGap_of_torusStartConst | 
+0 PenaltyOne.jointExistenceWithGap_of_torusStartConstOne | 
+0 SplitDoor.jointExistenceWithGap_of_split | 
+0 VortexDecay.jointExistenceWithGap_of_halves | 
+0 jointExistenceWithGap_of_confined | 
+0 jointExistenceWithGap_of_dominated | 
+0 jointExistenceWithGap_of_dominated_thermal | 
+0 jointExistenceWithGap_of_hodge | 
+0 jointExistenceWithGap_of_isometry | 
+0 jointExistenceWithGap_of_ownStart | 
+0 jointExistenceWithGap_of_ownTorusStart | 
+0 jointExistenceWithGap_of_periodRate | 
+0 jointExistenceWithGap_of_sliceGap | 
+0 jointExistenceWithGap_of_sliceGap_periodDefect | 
+0 jointExistenceWithGap_of_sliceGap_thermal | 
+0 jointExistenceWithGap_of_starIsometry | 
+0 jointExistenceWithGap_of_surfaceGravity | 
+1 Centreless.jointExistenceWithGap_of_coarseClass | CoarseClassInput
+1 CubeBridge.jointExistenceWithGap_of_cubeSliceGap | CubeBridge.FamilyCubeSliceGap
+1 CubeGap.jointExistenceWithGap_of_selectedCubeGap | CubeGap.SelectedCubeGap
+1 CubeLattice.jointExistenceWithGap_of_latticeCubeGap | CubeLattice.LatticeCubeGap
+1 CubeSector.jointExistenceWithGap_of_mixedCubeGap | CubeSector.MixedCubeGap
+1 CubeTransfer.jointExistenceWithGap_of_cubeTransfer | CubeTransfer.FamilyCubeTransferGap
+1 DirectionalStart.jointExistenceWithGap_of_directional | DirectionalStart.FamilyDirectionalStart
+1 FluxTelescope.jointExistenceWithGap_of_areaStart | FluxTelescope.FamilyAreaStartHalves
+1 GoldenCubeGap.jointExistenceWithGap_of_goldenCubeGap | GoldenCubeGap.GoldenSelectedCubeGap
+1 MixedToSelected.jointExistenceWithGap_of_selectedCubeGapRead | MixedToSelected.SelectedCubeGapRead
+1 MixingExponent.jointExistenceWithGap_of_mixingByGroup | MixingExponent.MixingByGroup
+1 OddFromEven.jointExistenceWithGap_of_selectedEvenGap | OddFromEven.SelectedEvenGap
+1 ProofPath.jointExistenceWithGap_of_centreStiff | ProofPath.FamilyCentreStiffHalves
+1 ProofPath.jointExistenceWithGap_of_corner | ProofPath.CornerClassInput
+1 ProofPath.jointExistenceWithGap_of_lightThermo | ProofPath.FamilyBelowHagedorn
+1 ProofPath.jointExistenceWithGap_of_readsBoost | ProofPath.FamilySliceReadsBoost
+1 QuarterTwist.jointExistenceWithGap_of_sectorDefect | QuarterTwist.FamilySectorDefectGap
+1 ReferenceStiffness.jointExistenceWithGap_of_referenceIteration | ReferenceStiffness.ReferenceIterationByGroup
+1 SectorBrick.jointExistenceWithGap_of_brickSectorGap | SectorBrick.FamilyBrickSectorGap
+1 SectorBridge.jointExistenceWithGap_of_sectorGap | SectorBridge.FamilySectorGap
+1 SectorRatio.jointExistenceWithGap_of_twistDefect | SectorRatio.FamilyTwistDefectGap
+1 SectorSum.jointExistenceWithGap_of_sumGap | SectorSum.FamilySumGap
+1 SheetDoor.jointExistenceWithGap_of_sheetPurity | SheetDoor.FamilySheetPurityHalves
+1 SheetDoor.jointExistenceWithGap_of_vortexTwists | SheetDoor.FamilyVortexTwistHalves
+1 SlabTwist.jointExistenceWithGap_of_twistSpectra | SlabTwist.FamilyTwistSpectraGap
+1 StiffnessIteration.jointExistenceWithGap_of_iterationByGroup | StiffnessIteration.IterationByGroup
+1 ThreeMirrors.jointExistenceWithGap_of_selectedFullEvenGap | ThreeMirrors.SelectedFullEvenGap
+1 jointExistenceWithGap_of_area | AreaClassInput
+1 jointExistenceWithGap_of_areaContraction | ConstructedAreaContraction
+1 jointExistenceWithGap_of_blockContraction | ConstructedBlockContraction
+1 jointExistenceWithGap_of_blockDefect | BlockRoute.FamilyBlockDefect
+1 jointExistenceWithGap_of_blockDefect_thermal | BlockRoute.FamilyBlockDefect
+1 jointExistenceWithGap_of_blockStart | FamilyBlockStart
+1 jointExistenceWithGap_of_blockStart_chessBound | FamilyBlockStart
+1 jointExistenceWithGap_of_boxStart | FamilyBoxStart
+1 jointExistenceWithGap_of_certificate | GapCertificate.ConstructedCertificate
+1 jointExistenceWithGap_of_classBlock | ClassBlockInput
+1 jointExistenceWithGap_of_classBlock167 | ClassBlockInput167
+1 jointExistenceWithGap_of_classBlock23 | ClassBlockInput23
+1 jointExistenceWithGap_of_classBlock_heat | ClassBlockInputHeat
+1 jointExistenceWithGap_of_classBlock_onLine | ClassBlockInputOnLine
+1 jointExistenceWithGap_of_coarseArea | CoarseClassInput
+1 jointExistenceWithGap_of_compressionRate | WordCompressionRate
+1 jointExistenceWithGap_of_constructedClustering | ConstructedClusteringInput
+1 jointExistenceWithGap_of_cubicStart | CubicRoute.FamilyCubicStart
+1 jointExistenceWithGap_of_cubicStart_chessBound | CubicRoute.FamilyCubicStart
+1 jointExistenceWithGap_of_cubicStart_thermal | CubicRoute.FamilyCubicStart
+1 jointExistenceWithGap_of_dyadicDrop | WordDyadicDrop
+1 jointExistenceWithGap_of_gap | OneScaleGap
+1 jointExistenceWithGap_of_inequality | OneScaleInequality
+1 jointExistenceWithGap_of_kreinIndexOne | ConstructedKreinIndexOne
+1 jointExistenceWithGap_of_latticeArea | ConstructedLatticeArea
+1 jointExistenceWithGap_of_latticeContraction | ConstructedLatticeContraction
+1 jointExistenceWithGap_of_levelClustering | ConstructedLevelClustering
+1 jointExistenceWithGap_of_lossContraction | WordLossContraction
+1 jointExistenceWithGap_of_mixedWordDecay | MixedWordDecay
+1 jointExistenceWithGap_of_polePaid | GapCertificate.ConstructedPolePaid
+1 jointExistenceWithGap_of_quadPoincare | TripleRatio.FamilyQuadPoincare
+1 jointExistenceWithGap_of_quadPoincare_thermal | TripleRatio.FamilyQuadPoincare
+1 jointExistenceWithGap_of_slicePoincare | TripleJoin.FamilySlicePoincare
+1 jointExistenceWithGap_of_slicePoincare_thermal | TripleJoin.FamilySlicePoincare
+1 jointExistenceWithGap_of_timeDefect | TimeDefectRoute.FamilyTimeDefect
+1 jointExistenceWithGap_of_timeDefect_chess | TimeDefectRoute.FamilyTimeDefect
+1 jointExistenceWithGap_of_timeDefect_chessBound | TimeDefectRoute.FamilyTimeDefect
+1 jointExistenceWithGap_of_timeDefect_quad | TimeDefectRoute.FamilyTimeDefect
+1 jointExistenceWithGap_of_timeDefect_thermal | TimeDefectRoute.FamilyTimeDefect
+1 jointExistenceWithGap_of_uniformClustering | ConstructedUniformClustering
+
+open leaves by how many doors use them:
+10 ConditionalInput
+9 ProjectedInputRef
+7 TimeDefectRoute.FamilyTimeDefect
+6 TransferInput
+4 CubicRoute.FamilyCubicStart
+4 ClusteringInput
+3 BlockRoute.FamilyBlockDefect
+3 TimeDefectRoute.ThermalByDefect
+3 ReferenceGap
+3 ReferenceGapAbove
+2 CoarseClassInput
+2 ProofPath.FamilyBelowHagedorn
+2 ProofPath.FamilySliceReadsBoost
+2 FamilyBlockStart
+2 ConstructedClusteringInput
+2 OneScaleGap
+2 TripleRatio.FamilyQuadPoincare
+2 TripleJoin.FamilySlicePoincare
+2 ReferenceBridge
+2 ReconstructionInput
+1 CubeBridge.FamilyCubeSliceGap
+1 CubeGap.SelectedCubeGap
+1 CubeLattice.LatticeCubeGap
+1 CubeSector.MixedCubeGap
+1 CubeTransfer.FamilyCubeTransferGap

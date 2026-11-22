@@ -1,0 +1,14 @@
+scratch_hamming/LevelCode.lean:34:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  affine ?s ?b ?x
+in the target expression
+  (fun x => f (affine s b x)) x = c + ∑ i, ℓ i * b i + ∑ i, (fun j => ℓ (s.perm j)) i * x i
+
+s : Signed
+b : Four (ZMod 2)
+f : Four (ZMod 2) → ZMod 2
+c : ZMod 2
+ℓ : Fin 4 → ZMod 2
+hcl : ∀ (x : Fin 4 → ZMod 2), f x = c + ∑ i, ℓ i * x i
+x : Fin 4 → ZMod 2
+⊢ (fun x => f (affine s b x)) x = c + ∑ i, ℓ i * b i + ∑ i, (fun j => ℓ (s.perm j)) i * x i
+'YangMills.LevelCode.code_kept_every_level' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

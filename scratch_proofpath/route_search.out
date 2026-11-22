@@ -1,0 +1,61 @@
+statements 389 proved 178 terminal proved? True
+smallest open frontier of the terminal: 0
+
+doors (non-sorry) by number of open leaves:
+0 YangMills.CentrelessDoors.jointExistenceWithGap_of_torusStartConst | 
+0 YangMills.MixedToSelected.jointExistenceWithGap_of_selectedCubeGapRead | 
+0 YangMills.PenaltyOne.jointExistenceWithGap_of_torusStartConstOne | 
+0 YangMills.SplitDoor.jointExistenceWithGap_of_split | 
+0 YangMills.VortexDecay.jointExistenceWithGap_of_halves | 
+0 YangMills.jointExistenceWithGap_of_compressionRate | 
+0 YangMills.jointExistenceWithGap_of_confined | 
+0 YangMills.jointExistenceWithGap_of_dominated | 
+0 YangMills.jointExistenceWithGap_of_dominated_thermal | 
+0 YangMills.jointExistenceWithGap_of_dyadicDrop | 
+0 YangMills.jointExistenceWithGap_of_hodge | 
+0 YangMills.jointExistenceWithGap_of_isometry | 
+0 YangMills.jointExistenceWithGap_of_lossContraction | 
+0 YangMills.jointExistenceWithGap_of_mixedWordDecay | 
+0 YangMills.jointExistenceWithGap_of_ownStart | 
+0 YangMills.jointExistenceWithGap_of_ownTorusStart | 
+0 YangMills.jointExistenceWithGap_of_periodRate | 
+0 YangMills.jointExistenceWithGap_of_sliceGap | 
+0 YangMills.jointExistenceWithGap_of_sliceGap_periodDefect | 
+0 YangMills.jointExistenceWithGap_of_sliceGap_thermal | 
+0 YangMills.jointExistenceWithGap_of_starIsometry | 
+0 YangMills.jointExistenceWithGap_of_surfaceGravity | 
+1 YangMills.Centreless.jointExistenceWithGap_of_coarseClass | CoarseClassInput
+1 YangMills.CubeBridge.jointExistenceWithGap_of_cubeSliceGap | CubeBridge.FamilyCubeSliceGap
+1 YangMills.CubeGap.jointExistenceWithGap_of_selectedCubeGap | ThreeMirrors.SelectedFullEvenGap
+
+leaves in doors with ≤ 2 open leaves:
+7 TimeDefectRoute.FamilyTimeDefect
+6 GapCertificate.ConstructedPolePaid
+5 OneScaleGap
+5 FamilyBlockStart
+4 ProofPath.CornerClassInput
+4 CubicRoute.FamilyCubicStart
+3 TimeDefectRoute.ThermalByDefect
+2 CoarseClassInput
+2 ThreeMirrors.SelectedFullEvenGap
+2 DirectionalStart.DirectionalMixingAt
+2 OddFromEven.SelectedEvenGap
+2 ProofPath.FamilyBelowHagedorn
+2 ProofPath.FamilySliceReadsBoost
+2 SheetDoor.FamilySheetPurityHalves
+2 ConstructedUniformClustering
+2 TripleRatio.FamilyQuadPoincare
+2 TripleJoin.FamilySlicePoincare
+2 TransferInput
+2 ReferenceBridge
+1 CubeBridge.FamilyCubeSliceGap
+1 CubeTransfer.FamilyCubeTransferGap
+1 FluxTelescope.FamilyAreaStartHalves
+1 MixingExponent.MixingByGroup
+1 ParitySwap.SectorLossContraction
+1 ProofPath.FamilyCentreStiffHalves
+1 QuarterTwist.FamilySectorDefectGap
+1 ReferenceStiffness.ReferenceIterationByGroup
+1 SectorBrick.FamilyBrickSectorGap
+1 SectorBridge.FamilySectorGap
+1 SectorRatio.FamilyTwistDefectGap

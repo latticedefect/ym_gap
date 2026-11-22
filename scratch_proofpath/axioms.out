@@ -145,3 +145,8 @@
  Classical.choice,
  Quot.sound]
 'YangMills.ProofPath.jointExistenceWithGap_of_rungs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.ProofPath.not_onRungs_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.tendsto_sub_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.belowHagedornLog_of_belowHagedorn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.familyPeriodDefect_of_thermoLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGap_of_lightThermoLog' depends on axioms: [propext, Classical.choice, Quot.sound]

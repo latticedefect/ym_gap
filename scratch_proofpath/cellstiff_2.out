@@ -1,0 +1,4 @@
+'YangMills.CellStiffDeriv.C2Family.neg_deriv2_logZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellStiffDeriv.cellStiff_eq_neg_deriv2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellStiffDeriv.cellStiff_cell_eq_neg_deriv2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CellStiffDeriv.tendsto_stiffness_cell' depends on axioms: [propext, Classical.choice, Quot.sound]

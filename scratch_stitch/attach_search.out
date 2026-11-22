@@ -1,0 +1,65 @@
+sorry-free theorems whose conclusion mixes a kernel object and a mechanism object: 59 in 21 modules
+== ClassHolonomy (15)
+    holonomyStep_character | kernel ['linkZ'] | mech ['holonomyStep'] | named hyps 1 | family-level
+    holonomyStep_contracts | kernel ['linkZ'] | mech ['holonomyStep'] | named hyps 1 | family-level
+    holonomyStep_eq_edge | kernel ['linkZ'] | mech ['holonomyStep'] | named hyps 0 | family-level
+    holonomyStep_eq_sum | kernel ['linkZ'] | mech ['holonomyStep'] | named hyps 0 | family-level
+== WordHolonomy (7)
+    coordStep_hol_not_mem | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+    integral_iterate | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+    iterate_sq_le | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+    kinR_plaquette_word | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+== CubeA1gCount (5)
+    rung_of_dominatedAt | kernel ['ZA'] | mech ['rungFactor'] | named hyps 1 
+    rung_of_enumerator | kernel ['ZA'] | mech ['rungFactor'] | named hyps 1 
+    rungs_below_four_of_hamming | kernel ['ZA'] | mech ['rungFactor'] | named hyps 1 | family-level
+    rungs_below_of_dominated | kernel ['ZA'] | mech ['rungFactor'] | named hyps 1 | family-level
+== WordHalfStep (5)
+    block_word_sq_le | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+    iterate_sub_const | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+    nstepK_dev_sq_le | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+    nstepK_sq_le | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+== CurrentMoment (4)
+    current_moment | kernel ['pinnedLaw'] | mech ['φ'] | named hyps 0 
+    secondBil_exact_diag | kernel ['pinnedLaw'] | mech ['φ'] | named hyps 0 
+    secondBil_exact_right | kernel ['pinnedLaw'] | mech ['φ'] | named hyps 0 
+    ward_current | kernel ['pinnedLaw'] | mech ['φ'] | named hyps 0 
+== SpatialFirstOrder (4)
+    kinR_two_plaquettes | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+    prodStep_face_repaint | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+    prodStep_two_words | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+    prodStep_two_words_eq | kernel ['linkZ'] | mech ['φ'] | named hyps 0 
+== CommutatorBound (2)
+    Z_axis_add_exact | kernel ['pinnedLaw'] | mech ['φ'] | named hyps 0 
+    secondResp_add_exact | kernel ['pinnedLaw'] | mech ['φ'] | named hyps 0 
+== CubeA1gPointwise (2)
+    rung_at_each_lattice | kernel ['ZA'] | mech ['rungFactor'] | named hyps 0 | family-level
+    rung_pointwise_rate | kernel ['ZA'] | mech ['rungFactor'] | named hyps 0 
+== IcosianLadder (2)
+    not_tick_five_below_edge | kernel ['oddTr', 'Spectrum'] | mech ['dk'] | named hyps 0 
+    not_tick_four_below_edge | kernel ['oddTr', 'Spectrum'] | mech ['dk'] | named hyps 0 
+== PlaquetteNeighbour (2)
+    kin_neighbours_levels | kernel ['kin', 'linkZ'] | mech ['rungFactor'] | named hyps 2 
+    kinetic_neighbour_levels | kernel ['linkZ'] | mech ['rungFactor'] | named hyps 2 
+== BlockAndCurve (1)
+    wilsonLadder_eq_ladderOfDefect | kernel ['SliceDoubling.defect'] | mech ['ladder'] | named hyps 0 
+== ClassClock (1)
+    time | kernel ['levelLaw'] | mech ['holonomyStep'] | named hyps 1 
+== CubeA1gTouch (1)
+    ladder_iff_touch | kernel ['sA'] | mech ['goldenRatio'] | named hyps 0 
+== CubeA1gFcc (1)
+    rungs_below_four_of_fcc | kernel ['ZA'] | mech ['rungFactor'] | named hyps 1 | family-level
+== IcosianTower (1)
+    exists_layer_rate_eq_floor | kernel ['linkZ'] | mech ['HalfStepFamily'] | named hyps 0 
+== Level23 (1)
+    level23_two_holonomy | kernel ['linkZ'] | mech ['holonomyStep'] | named hyps 0 
+== LinkAdjoint (1)
+    kinetic_trace_pair_levels | kernel ['linkZ'] | mech ['rungFactor'] | named hyps 1 
+== KreinSquares (1)
+    odd_le_even | kernel ['wilsonLaw'] | mech ['φ'] | named hyps 0 
+== ReflectionPositivity (1)
+    reflection_positive | kernel ['wilsonLaw'] | mech ['φ'] | named hyps 0 
+== HalfEnergy (1)
+    reflection_positive_wilsonLaw | kernel ['wilsonLaw'] | mech ['φ'] | named hyps 0 
+== PlaquetteTree (1)
+    time_clustering_golden | kernel ['wilsonLaw'] | mech ['goldenRatio'] | named hyps 0 

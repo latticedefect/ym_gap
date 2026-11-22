@@ -138,3 +138,9 @@ open YangMills.ProofPath
 #print axioms referenceIterationAt_of_rungs
 #print axioms jointExistenceWithGapConnected_of_rungs
 #print axioms jointExistenceWithGap_of_rungs
+-- Part VIII: what the attempts found
+#print axioms not_onRungs_of_continuous
+#print axioms tendsto_sub_log
+#print axioms belowHagedornLog_of_belowHagedorn
+#print axioms familyPeriodDefect_of_thermoLog
+#print axioms jointExistenceWithGap_of_lightThermoLog

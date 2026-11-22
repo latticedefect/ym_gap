@@ -1,0 +1,1 @@
+'YangMills.HammingSectors.hamming_eq_characters' depends on axioms: [propext, Quot.sound]

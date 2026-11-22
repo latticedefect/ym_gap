@@ -1,0 +1,190 @@
+scratch_so3monopole/SO3Lift.lean:452:33: error: unsolved goals
+case «0».«0»
+⊢ 1 - (1 0 1).re ^ 2 + (1 0 1).im ^ 2 = 1
+
+case «0».«1»
+⊢ (1 0 1).re = 0 ∨ (1 0 1).im = 0
+
+case «0».«2»
+⊢ (1 0 1).re = 0
+
+case «1».«0»
+⊢ (1 0 1).re = 0 ∨ (1 0 1).im = 0
+
+case «1».«1»
+⊢ 1 + (1 0 1).re ^ 2 - (1 0 1).im ^ 2 = 1
+
+case «1».«2»
+⊢ (1 0 1).im = 0
+
+case «2».«0»
+⊢ (1 0 1).re = 0
+
+case «2».«1»
+⊢ (1 0 1).im = 0
+
+case «2».«2»
+⊢ 1 - (1 0 1).re ^ 2 - (1 0 1).im ^ 2 = 1
+scratch_so3monopole/SO3Lift.lean:478:14: error: unsolved goals
+⊢ 1 = 1
+scratch_so3monopole/SO3Lift.lean:481:18: error: unsolved goals
+g h : SU2.El
+⊢ emb (rotSU g) * emb (rotSU h) = emb (rotSU g) * emb (rotSU h)
+scratch_so3monopole/SO3Lift.lean:489:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul SU2.Mat (Matrix (Fin 2) (Fin 2) ℂ) ?m.27
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+scratch_so3monopole/SO3Lift.lean:534:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul SO.Mat M7 ?m.18
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+scratch_so3monopole/SO3Lift.lean:535:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul M7 SO.Mat ?m.28
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+scratch_so3monopole/SO3Lift.lean:530:50: error: unsolved goals
+A : SO.El
+hm : TwoComponent.unSO A ∈ Centreless.imageSO
+hr : IsReal (SO.mat A)
+hE : sorry
+hE' : sorry
+hd : Matrix.det (SO.mat A) = 1
+hu : SO.mat A * star (SO.mat A) = 1
+a1 a2 b1 b2 : ℝ
+hn : a1 ^ 2 + a2 ^ 2 + b1 ^ 2 + b2 ^ 2 = 1
+hrot : rot a1 a2 b1 b2 = block (SO.mat A)
+⊢ emb (block (SO.mat A)) = SO.mat A
+scratch_so3monopole/SO3Lift.lean:563:4: error: unsolved goals
+case mp.inl.«0».«0»
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+hf : SU2.mat g = !![SU2.mat g 0 0, SU2.mat g 0 1; -star (SU2.mat g 0 1), star (SU2.mat g 0 0)]
+h01 : SU2.mat g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = 1
+h00 : SU2.mat g 0 0 = 1
+⊢ 1 = 1 ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)
+
+case mp.inl.«0».«1»
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+hf : SU2.mat g = !![SU2.mat g 0 0, SU2.mat g 0 1; -star (SU2.mat g 0 1), star (SU2.mat g 0 0)]
+h01 : SU2.mat g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = 1
+h00 : SU2.mat g 0 0 = 1
+⊢ 0 = 1 ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)
+
+case mp.inl.«1».«0»
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+hf : SU2.mat g = !![SU2.mat g 0 0, SU2.mat g 0 1; -star (SU2.mat g 0 1), star (SU2.mat g 0 0)]
+h01 : SU2.mat g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = 1
+h00 : SU2.mat g 0 0 = 1
+⊢ 0 = 1 ((fun i => i) ⟨1, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)
+
+case mp.inl.«1».«1»
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+hf : SU2.mat g = !![SU2.mat g 0 0, SU2.mat g 0 1; -star (SU2.mat g 0 1), star (SU2.mat g 0 0)]
+h01 : SU2.mat g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = 1
+h00 : SU2.mat g 0 0 = 1
+⊢ 1 = 1 ((fun i => i) ⟨1, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)
+scratch_so3monopole/SO3Lift.lean:569:4: error: unsolved goals
+case mp.inr.«0».«0»
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+hf : SU2.mat g = !![SU2.mat g 0 0, SU2.mat g 0 1; -star (SU2.mat g 0 1), star (SU2.mat g 0 0)]
+h01 : SU2.mat g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = -1
+h00 : SU2.mat g 0 0 = -1
+⊢ 1 = 1 0 0
+
+case mp.inr.«0».«1»
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+hf : SU2.mat g = !![SU2.mat g 0 0, SU2.mat g 0 1; -star (SU2.mat g 0 1), star (SU2.mat g 0 0)]
+h01 : SU2.mat g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = -1
+h00 : SU2.mat g 0 0 = -1
+⊢ 1 0 1 = 0
+
+case mp.inr.«1».«0»
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+hf : SU2.mat g = !![SU2.mat g 0 0, SU2.mat g 0 1; -star (SU2.mat g 0 1), star (SU2.mat g 0 0)]
+h01 : SU2.mat g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = -1
+h00 : SU2.mat g 0 0 = -1
+⊢ 1 1 0 = 0
+
+case mp.inr.«1».«1»
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+hf : SU2.mat g = !![SU2.mat g 0 0, SU2.mat g 0 1; -star (SU2.mat g 0 1), star (SU2.mat g 0 0)]
+h01 : SU2.mat g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = -1
+h00 : SU2.mat g 0 0 = -1
+⊢ 1 = 1 1 1
+scratch_so3monopole/SO3Lift.lean:577:4: error: unsolved goals
+case mpr.inr
+⊢ 1 = 1
+scratch_so3monopole/SO3Lift.lean:613:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Matrix.trace (emb ?R)
+in the target expression
+  Matrix.trace (emb (rotSU g)) = ↑(Complex.normSq (Matrix.trace (SU2.mat g)) - 1) + 4
+
+g : SU2.El
+⊢ Matrix.trace (emb (rotSU g)) = ↑(Complex.normSq (Matrix.trace (SU2.mat g)) - 1) + 4
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    emb (rotSU g)
+  has type
+    M7
+  but is expected to have type
+    Matrix (Fin SO.repDim) (Fin SO.repDim) ℂ
+  in the application
+    Matrix.trace (emb (rotSU g))
+'YangMills.SO3Lift.ad_surjective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_eq_one_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_conj_pauli' does not depend on any axioms
+'YangMills.SO3Lift.map_ad_probHaar' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.trace_ad' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.price_ad' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.energy_ad' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.partition_SO_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+scripts/lean_check.sh scratch_so3monopole/SO3Lift.lean  48.54s user 12.53s system 143% cpu 42.441 total

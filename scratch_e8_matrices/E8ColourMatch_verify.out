@@ -1,0 +1,5 @@
+'YangMills.E8ColourMatch.recon_eq_colourCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.E8ColourMatch.recon_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.E8ColourMatch.printed_eq' depends on axioms: [propext, Quot.sound]
+'YangMills.E8ColourMatch.printed_not_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.E8ColourMatch.corrected_on_plane' depends on axioms: [propext, Classical.choice, Quot.sound]

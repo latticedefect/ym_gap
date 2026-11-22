@@ -1,0 +1,50 @@
+scratch_so3monopole/SO3Lift.lean:483:18: error: unsolved goals
+g h : SU2.El
+⊢ emb (rotSU g) * emb (rotSU h) = emb (rotSU g) * emb (rotSU h)
+scratch_so3monopole/SO3Lift.lean:582:47: error: unsolved goals
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+h01 : SU2.mat g 0 1 = 0
+hf : m2 g = !![m2 g 0 0, m2 g 0 1; -star (m2 g 0 1), star (m2 g 0 0)]
+h01' : m2 g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = -1
+⊢ (SU2.mat g 0 0).re = -1
+scratch_so3monopole/SO3Lift.lean:582:67: error: unsolved goals
+g : SU2.El
+h : ad g = 1
+h1 : emb (rotSU g) = emb 1
+ha2 : (SU2.mat g 0 0).im = 0
+hb1 : (SU2.mat g 0 1).re = 0
+hb2 : (SU2.mat g 0 1).im = 0
+h01 : SU2.mat g 0 1 = 0
+hf : m2 g = !![m2 g 0 0, m2 g 0 1; -star (m2 g 0 1), star (m2 g 0 0)]
+h01' : m2 g 0 1 = 0
+ha1 : (SU2.mat g 0 0).re = -1
+⊢ (SU2.mat g 0 0).im = 0
+scratch_so3monopole/SO3Lift.lean:582:60: warning: This simp argument is unused:
+  ha1
+
+Hint: Omit it from the simp argument list.
+  simp [m2,̵ ̵h̵a̵1̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:582:80: warning: This simp argument is unused:
+  ha2
+
+Hint: Omit it from the simp argument list.
+  simp [m2,̵ ̵h̵a̵2̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'YangMills.SO3Lift.ad_surjective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_eq_one_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_conj_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.map_ad_probHaar' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.trace_ad' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.price_ad' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.energy_ad' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.partition_SO_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+scripts/lean_check.sh scratch_so3monopole/SO3Lift.lean  49.05s user 11.76s system 223% cpu 27.165 total

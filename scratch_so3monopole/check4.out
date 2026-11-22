@@ -1,0 +1,127 @@
+lean_check: waiting for scratch_e8_matrices/E8Matrices.lean (pid 54651)
+scratch_so3monopole/SO3Lift.lean:692:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  y + step i + step j - step i
+in the target expression
+  travel U y (Lattice.square i j) = U (y, i) * U (y + step i, j) * (U (y + step j, i))⁻¹ * (U (y, j))⁻¹
+
+R : Type u_1
+K : Type u_2
+inst✝² : AddCommGroup R
+inst✝¹ : One R
+inst✝ : Group K
+U : Links R K
+y : Four R
+i j : Axis
+h : i < j
+e1 : y + step i + step j - step i = y + step j
+e2 : y + step i + step j + -step i - step j = y
+⊢ travel U y (Lattice.square i j) = U (y, i) * U (y + step i, j) * (U (y + step j, i))⁻¹ * (U (y, j))⁻¹
+scratch_so3monopole/SO3Lift.lean:688:24: warning: This simp argument is unused:
+  square
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, s̵q̵u̵a̵r̵e̵,̵ ̵travel, Step.read, posDir, negDir, Step.used, Step.vec, if_true, if_false,
+      Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:688:32: warning: This simp argument is unused:
+  travel
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, square, t̵r̵a̵v̵e̵l̵,̵ ̵Step.read, posDir, negDir, Step.used, Step.vec, if_true, if_false,
+      Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:688:40: warning: This simp argument is unused:
+  Step.read
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, square, travel, S̵t̵e̵p.̵r̵e̵a̵d̵,̵ ̵p̵osDir, negDir, Step.used, Step.vec, if_true, if_false,
+      Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:688:51: warning: This simp argument is unused:
+  posDir
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, square, travel, Step.read, p̵o̵s̵D̵i̵r̵,̵ ̵negDir, Step.used, Step.vec, if_true, if_false,
+      Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:688:59: warning: This simp argument is unused:
+  negDir
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, square, travel, Step.read, posDir, n̵e̵g̵D̵i̵r̵,̵ ̵Step.used, Step.vec, if_true, if_false,
+      Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:688:67: warning: This simp argument is unused:
+  Step.used
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, square, travel, Step.read, posDir, negDir, Step.u̵s̵e̵d̵,̵ ̵S̵t̵e̵p̵.̵vec, if_true, if_false,
+      Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:688:78: warning: This simp argument is unused:
+  Step.vec
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, square, travel, Step.read, posDir, negDir, Step.used, S̵t̵e̵p̵.̵v̵e̵c̵,̵ ̵if_true, if_false,
+      Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:688:88: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, square, travel, Step.read, posDir, negDir, Step.used, Step.vec, if_t̵r̵u̵e̵,̵ ̵i̵f_̵f̵alse,
+      Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:688:97: warning: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, square, travel, Step.read, posDir, negDir, Step.used, Step.vec, if_true, ̵i̵f̵_̵f̵a̵l̵s̵e̵,̵
+      Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:689:4: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [faceValue, square, travel, Step.read, posDir, negDir, Step.used, Step.vec, if_true,
+  ̲  ̲ ̲ ̲i̵f̵_̵f̵a̵l̵s̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵]̵i̲f̲_̲f̲a̲l̲s̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_so3monopole/SO3Lift.lean:759:46: error: Type mismatch
+  if_neg ?m.9
+has type
+  (if ?m.7 then ?m.11 else ?m.12) = ?m.12
+but is expected to have type
+  ofSign (-1) = negSU
+scratch_so3monopole/SO3Lift.lean:759:57: error: Expected type must not contain metavariables
+  ¬?m.7
+scratch_so3monopole/SO3Lift.lean:787:71: error: unsolved goals
+a : SU2.El
+l : List SU2.El
+ih : (List.map flip l).prod = ofSign (List.map sgn l).prod * l.prod
+⊢ a * ofSign (List.map sgn l).prod * l.prod * ofSign (sgn a) =
+    ofSign (sgn a) * (ofSign (List.map sgn l).prod * a * l.prod)
+'YangMills.SO3Lift.ad_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.ad_conj_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.map_ad_probHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.trace_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.price_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.energy_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.partition_SO_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.cube_bianchi' depends on axioms: [propext, sorryAx, Quot.sound]
+'YangMills.SO3Lift.exists_tr2_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.monopole_face_cost' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.monopole_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'YangMills.SO3Lift.monopole_weight' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+scripts/lean_check.sh scratch_so3monopole/SO3Lift.lean  54.70s user 11.08s system 121% cpu 54.244 total

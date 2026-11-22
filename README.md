@@ -8128,6 +8128,30 @@ cochains with two parallel sheets); and their number of each size is at most `c^
 count). That gives the area law `|⟨W(R × T)⟩| ≤ C^{R+T} (c (e^{2β} − 1))^{RT}` at small `β`. It is classical, and it does
 not reach the family's couplings.
 
+## Confinement at strong coupling, part 2, stage one: the connected witness family (2026-11-22)
+
+Tom, 2026-11-22: "Start part 2". Module `StrongWitness`; axioms receipt `scratch_strongconf/axiomsW.out` (`propext`,
+`Classical.choice`, `Quot.sound`).
+
+**What is proved**, for `q` prime (the order of a scalar centre element whose phase `ω` is a primitive `q`-th root).
+* `pairF`: the pairing of a field mod `q` with a path, as a linear map; `pairF_intCast`: on integer fields it reduces
+  their `linkPairing`. `Bounds q γ m`: the chain `m` mod `q` on the plaquettes has boundary `γ`, stated dually
+  (`Σ_p m_p (δk)_p ≡ ⟨k, γ⟩ (mod q)` for every integer field `k`).
+* **`separate_of_not_bounds`** (duality): if no chain supported in `S` has boundary `γ`, some integer field has
+  coboundary divisible by `q` on `S` and pairing with `γ` not divisible by `q`. Linear algebra over `ZMod q`:
+  `LinearMap.range_dualMap_eq_dualAnnihilator_ker` and `LinearMap.pi_apply_eq_sum_univ`.
+* `pathLinks`, `plaqLinks`, `Touches`, `Shares`, `Reach` (reachability inside a set, from the plaquettes touching the
+  loop, through plaquettes sharing a link); `linkPairing_congr`, `plaqCoboundary_congr`, `linkPairing_eq_zero`.
+* **`bounds_restrict`**: a chain with boundary `γ`, restricted to the plaquettes of its support reached from the
+  loop, still has boundary `γ` (the unreached part shares no link with the reached part or with the loop).
+* `connectedWitness`, **`spanWitness_connected`**: the sets in which every plaquette is reached from the loop and
+  which carry a chain with boundary the loop form a witness family; **`wilson_le_connected`**:
+  `|⟨W(γ)⟩| ≤ Σ_{A ∈ connectedWitness} (e^{2β} − 1)^{|A|}`, for every closed loop, at every `β > 0`.
+
+**What is left for the area law.** For a rectangle `R × T`: every witness has at least `R · min(T, n − T)` plaquettes
+(strip cochains with two parallel sheets), and the witnesses of each size are at most `c^{size + perimeter}` in number
+(a lattice-animal count through the connectedness that `Reach` gives).
+
 ## Build
 
     lake exe cache get

@@ -1,0 +1,4 @@
+'YangMills.StrongConfinement.wilson_le_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.spanWitness_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.separate_of_not_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.bounds_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+import YMGap.StrongWitness
+#print axioms YangMills.StrongConfinement.wilson_le_connected
+#print axioms YangMills.StrongConfinement.spanWitness_connected
+#print axioms YangMills.StrongConfinement.separate_of_not_bounds
+#print axioms YangMills.StrongConfinement.bounds_restrict

@@ -102,7 +102,10 @@ every page has the others in its Pages menu.
 - **Opening the pages.** In a browser, from the files (`open dag/viewer/lab.html`): every link works there. The
   preview pane of the Claude desktop app shows a file as a static snapshot, so links from one page to another do
   nothing in it (links to a section of the same page scroll by script and do work), and it does not open
-  `index.html`, which is too large for it.
+  `index.html`, which is too large for it. Served over HTTP every link works, in the pane too, the statement
+  graph included (checked 2026-11-22):
+
+      python3 -m http.server 8765 --bind 127.0.0.1 --directory dag/viewer    # then http://localhost:8765/sheet.html
 - **A new page**: `scripts/VIEWER_BRIEF.md` has the rules; add its line to `PAGES` in `scripts/viewlib.py` and its
   row to the table above.
 

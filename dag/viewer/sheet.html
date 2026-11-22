@@ -468,10 +468,16 @@ const box = (lo, hi, c, a, e) => { const [x0, y0, z0] = lo, [x1, y1, z1] = hi, V
 const wire = (lo, hi, c, a, w, dash) => { const [x0, y0, z0] = lo, [x1, y1, z1] = hi, P = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
   return [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].map(([i, j]) => ({t: 'l', p: [P[i], P[j]], c, a, w: w || 1, dash})); };
 const SIDES = [4, 8, 16], lg2 = n => Math.round(Math.log2(n));
+// the three drawn axes, as extensions of the box's edges from its corner 0, each labelled at its tip, so the labels stay on their edges as the model turns
+const axes3 = (n, P, ink) => { const e = n * 0.16, out = [];
+  [['i', [1, 0, 0]], ['j', [0, 1, 0]], ['time', [0, 0, 1]]].forEach(([nm, d]) => {
+    out.push({t: 'l', p: [P(d.map(x => x * n)), P(d.map(x => x * (n + e)))], c: ink, w: 1.4});
+    out.push({t: 'x', p: P(d.map(x => x * (n + e * 1.5))), s: nm, c: ink, size: 13}); });
+  return out; };
 const toggle = (id, cb) => { const b = $(id); b.addEventListener('click', () => { b.classList.toggle('on'); cb(); }); return () => b.classList.contains('on'); };
 
 // ---------------------------------------------------------------------------------------------- 1 · the torus and its sheet
-const S_A = scene($('cv-sheet'), {az: -0.75, el: 0.42, scale: 1.75});
+const S_A = scene($('cv-sheet'), {az: -0.75, el: 0.42, scale: 1.95});
 const A_vort = toggle('a-vort', () => drawSheet()), A_loop = toggle('a-loop', () => drawSheet()), A_grid = toggle('a-grid', () => drawSheet());
 function drawSheet(){
   const n = SIDES[+$('an').value], sEl = $('as'); sEl.max = n - 1; if (+sEl.value > n - 1) sEl.value = n - 1;
@@ -493,7 +499,7 @@ function drawSheet(){
     if (R * T <= 64) for (let a = 0; a < R; a++) for (let b = 0; b < T; b++) quad([P([a, 0, b]), P([a + 1, 0, b]), P([a + 1, 0, b + 1]), P([a, 0, b + 1])], blue, 0.0, 0.35).forEach(x => items.push(x));
     [[0, 0], [R, 0], [R, T], [0, T]].forEach((c0, k) => { const c1 = [[R, 0], [R, T], [0, T], [0, 0]][k]; items.push({t: 'l', p: [P([c0[0], 0, c0[1]]), P([c1[0], 0, c1[1]])], c: blue, w: 3.4, z: -0.03}); });
     items.push({t: 'p', p: P([0, 0, 0]), c: blue, r: 4}); items.push({t: 'x', p: P([R / 2, -0.9, T + 0.7]), s: 'W(' + R + ' × ' + T + ')', c: blue, size: 12}); }
-  items.push({t: 'x', p: P([n + 0.9, -0.6, -0.5]), s: 'i', c: ink, size: 13}); items.push({t: 'x', p: P([-0.6, n + 0.9, -0.5]), s: 'j', c: ink, size: 13}); items.push({t: 'x', p: P([-0.9, -0.9, n + 0.6]), s: 'time', c: ink, size: 13});
+  axes3(n, P, ink).forEach(x => items.push(x));
   S_A.render(items);
   const e = R * T / (n * n);
   $('st-sheet').innerHTML = stat(n + ' × ' + n + ' × ' + n + ' × ' + n, 'the torus (k not drawn)') + stat(String(n * n), 'twisted plaquettes, n per column × n along k') + stat(R + ' × ' + T, 'the loop R × T')
@@ -503,7 +509,7 @@ S_A.redraw = drawSheet;
 ['an', 'as', 'ap', 'aq'].forEach(id => $(id).addEventListener('input', drawSheet));
 
 // ---------------------------------------------------------------------------------------------- 2 · the chessboard
-const S_B = scene($('cv-chess'), {az: -0.35, el: 0.22, scale: 1.45});
+const S_B = scene($('cv-chess'), {az: -0.35, el: 0.22, scale: 1.75});
 function chessState(){
   const n = SIDES[+$('bn').value], m = lg2(n), pEl = $('bp'), qEl = $('bq'), kEl = $('bk');
   pEl.max = m; qEl.max = m; if (+pEl.value > m) pEl.value = m; if (+qEl.value > m) qEl.value = m;
@@ -532,7 +538,9 @@ function drawChess(){
   // the mirror of the last doubling
   if (k > 0){ const wall = (k <= q) ? [P(0, -n / 4, BT / 2), P(BR, -n / 4, BT / 2), P(BR, n / 4, BT / 2), P(0, n / 4, BT / 2)] : [P(BR / 2, -n / 4, 0), P(BR / 2, n / 4, 0), P(BR / 2, n / 4, BT), P(BR / 2, -n / 4, BT)];
     quad(wall, RGB(5), 0.28, 0.6).forEach(x => items.push(x)); }
-  items.push({t: 'x', p: P(n + 0.8, 0, -0.4), s: 'i', c: ink, size: 13}); items.push({t: 'x', p: P(-0.7, 0, n + 0.6), s: 'time', c: ink, size: 13});
+  const ext = n * 0.16;
+  items.push({t: 'l', p: [P(n, 0, 0), P(n + ext, 0, 0)], c: ink, w: 1.4}); items.push({t: 'x', p: P(n + ext * 1.45, 0, 0), s: 'i', c: ink, size: 13});
+  items.push({t: 'l', p: [P(0, 0, n), P(0, 0, n + ext)], c: ink, w: 1.4}); items.push({t: 'x', p: P(0, 0, n + ext * 1.45), s: 'time', c: ink, size: 13});
   S_B.render(items);
   const N = 2 ** k, last = k === p + q;
   $('st-chess').innerHTML = stat(String(N), 'copies of the loop') + stat(BR + ' × ' + BT, 'the block they fill')

@@ -8209,6 +8209,40 @@ graph). On another packing of cells, such as Tom's picture of the same day (each
 `FCC` and coupled), the same count holds with that packing's coordination. That lattice is not the submission's, and
 nothing here is proved on it.
 
+## P3 at the lattice scale: the doubling defect decays at strong coupling (2026-11-22)
+
+Tom, 2026-11-22: "okay so what is next on the proof path", then "Yes, build it". Module `StrongDefect`; axioms receipt
+`scratch_strongdefect/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+P3 (`ProofPath.decorrelation_connected`) asks that small stiffness of cells of side `m` make the doubling defect
+`D(n) = log Z(n) − log Z(2n)/16` decay like `e^{−n/(Y m)}`, at every coupling. This file proves the lattice-scale
+form: at small `β`, with no stiffness hypothesis, `D(n)` decays exponentially.
+
+**The argument.**
+* `D = 0` at `β = 0`, where both partition functions are `1`.
+* `(log Z)'(β) = −⟨E⟩` (`hasDerivAt_log_bZ`, under the integral; `mean_energy_eq`).
+* By translation invariance (`integral_pE_shift`, `integral_energy`), `⟨E⟩_n = n⁴ Σ_planes ⟨e⟩_n`, with `e` the energy
+  of the plaquette at the origin. The `16` of the defect is `(2n)⁴/n⁴`, so `D' = −n⁴ Σ_planes (⟨e⟩_n − ⟨e⟩_{2n})`.
+* That plaquette is an observable of the box `[0, 2)⁴` (`placed_boxE`). `InfiniteVolume.torusMean_sub_le` compares it
+  on the two tori (`plaquetteMean_sub_le`): `|⟨e⟩_n − ⟨e⟩_{2n}| ≤ 8 λ^{⌊(n−2)/2⌋−1} (22/21)^{384}`, with
+  `λ = 63 (e^{4β} − 1)`.
+* The mean value theorem on `[0, β]` closes it.
+
+**What is proved.**
+* **`abs_doublingDefect_le`**: for every gauge group, `β ≥ 0`, `n ≥ 2`,
+  `|D(n)| ≤ 48 (22/21)^{384} · β · n⁴ · λ^{⌊(n−2)/2⌋−1}`.
+* **`doublingDefect_le_exp`**: for `63 (e^{4β} − 1) ≤ e^{−4}` (`β ≲ 7·10⁻⁵`), `|D(n)| ≤ K₀ e^{−n}`, where
+  `K₀ = 1152 e^{10} (22/21)^{384}` (about `10^{15}`).
+* **`stiffDecorrelationAt_of_above`**: P3's statement `StiffDecorrelationAt g θ Y K` (with `Y ≥ 1` and constant
+  `max K K₀`) follows from the same decay at the couplings *outside* that range alone. P3 is open only above
+  `β ≈ 7·10⁻⁵`.
+
+**What it is not.**
+* It is not P3, and the family's couplings are far above the range.
+* The missing step is the lift. Small stiffness at side `m` would have to make each cell's conditional law close to
+  Haar, so that this argument can run at scale `m`. `StiffAt` bounds only the curvature at zero twist, which may not be
+  enough. That is the new mathematics P3 needs.
+
 ## Build
 
     lake exe cache get

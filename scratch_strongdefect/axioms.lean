@@ -1,0 +1,5 @@
+import YMGap.StrongDefect
+#print axioms YangMills.StrongDefect.plaquetteMean_sub_le
+#print axioms YangMills.StrongDefect.abs_doublingDefect_le
+#print axioms YangMills.StrongDefect.doublingDefect_le_exp
+#print axioms YangMills.StrongDefect.stiffDecorrelationAt_of_above

@@ -1,0 +1,4 @@
+'YangMills.StrongDefect.plaquetteMean_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongDefect.abs_doublingDefect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongDefect.doublingDefect_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongDefect.stiffDecorrelationAt_of_above' depends on axioms: [propext, Classical.choice, Quot.sound]

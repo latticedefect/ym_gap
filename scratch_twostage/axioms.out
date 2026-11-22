@@ -1,0 +1,6 @@
+'YM.Multi.condDown_insertions_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Multi.condDown_insertions_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.Multi.condDown_readout_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.RG.History.condDown_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.RG.History.condDown_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.RG.History.condC_sub' depends on axioms: [propext, Classical.choice, Quot.sound]

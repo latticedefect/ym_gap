@@ -34,6 +34,13 @@ covered sums); lattice separation to physical distance at level `j`; and points 
 carried from the level-`j` lattice (their `Rolling` needs the points on that lattice, the form `OnLevel`). The slab gap
 is now asked at arbitrarily fine levels with one rate: that is the content of the record's `LevelTransfer`, open, and
 it needs reflection positivity of the level laws (PLAN, F2) as at level `0`. Nothing here proves an input.
+
+**This door asks more than the level-`0` door** (read the same day, "Look at LevelTransfer"). By their exact identity
+`covariance_descent`, the slab gap at level `j` from the one at level `0` needs, for every bounded local observable,
+both the locality of the descent from `j` to `0` and the decay of the mean conditional covariance between them. The
+level-`0` door (`ProjectedLocality.jointExistenceWithGap_of_slabLocality`) needs only the locality of that descent,
+for the readouts: `TwoStageDescent.condDown_insertions_split` splits its `DescentLocal` into their `Rolling` from the
+cutoff to `j₀` and the descent from `j₀` to `0`. The level-`0` door is the one to pursue.
 -/
 
 set_option autoImplicit false

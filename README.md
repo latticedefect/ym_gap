@@ -7894,6 +7894,33 @@ and points of the finest lattice not carried from the level-`j` lattice. The sla
 the content of `LevelTransfer`, open; like the level-`0` gap it needs reflection positivity of the level laws (F2).
 No input is proved here.
 
+## `LevelTransfer`, and the descent to the reference level in two stages (2026-11-22)
+
+Tom, 2026-11-22: "Look at LevelTransfer", then "Yes, build it". Module `TwoStageDescent`; axioms receipt
+`scratch_twostage/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**What `LevelTransfer` asks.** Their identity `covariance_descent` is exact for any bounded measurable observables: the
+truncated correlation at level `j` is the projected term (the level-`0` correlation of the conditional expectations
+given the level-`0` field) plus the conditional term (the mean conditional covariance). So the slab gap at level `j`
+from the one at level `0` needs, for every bounded local observable, both the locality of the descent from `j` to `0`
+and the decay of the conditional term: B2 and B1 for all local observables, not only the insertions. Their library
+bounds the effective action of each step, not these. The door restated at level `j` (`LevelLocality`) therefore asks
+more than the door at level `0` (`ProjectedLocality`), which is kept.
+
+**What is proved.** `condC_sub`, **`condDown_sub`**: the descent is additive on bounded measurable observables (their
+library had the scalar rule and the contraction `condDown_norm_le`). **`condDown_comp`**: descending over `k + r` levels
+is descending over the top `r`, then over `k`. **`condDown_readout_split`**, **`condDown_insertions_split`**: for their
+`Rolling` down to level `i`, the level-`0` conditional expectation of the product of the insertions at the cutoff is the
+inverse scaling factor of the top stage times the descent from `i` to `0` of the group's readout at level `i`.
+**`condDown_insertions_approx`**: if that readout is within `ε` of a bounded measurable `Φ` at every field, the level-`0`
+conditional expectation of the insertions is within `‖c‖ ε` of `c` times the descent of `Φ` from `i` to `0`.
+
+**What `DescentLocal` at level `0` now asks**, for groups carried from the level-`j₀(η)` lattice: (1) the readout at
+`j₀` local up to tails at every field, proved at fields with no flags (`QuietReadout`), open with flags; (2) the descent
+from `j₀` to `0` of a bounded function local up to tails, again local up to tails, uniformly in the cutoff and `j₀`:
+only the locality of the descent, no conditional decay, open; (3) the geometry. Corrected in the docstrings of
+`LevelSpacing` and `LevelLocality`: level `0` is out of reach of their `Rolling` alone, not of the descent.
+
 ## Build
 
     lake exe cache get

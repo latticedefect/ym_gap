@@ -37,6 +37,12 @@ levels `j ≥ j₀(shape)`, which is the form `ProjectedDecay` (one level per sh
 from some `j₀` on) already have. With the level moved, the slab gap `ReferenceSlabClusters` is needed at level `j₀(η)`
 instead of `0`, at arbitrarily fine levels as `η → 0` with one rate: that is the record's `LevelTransfer` (clustering
 at level `0` gives clustering at every level), open. Not done here: the level-`j` form of `projectedDecay_of_slab`.
+
+**Corrected the same day** (`LevelLocality`, `TwoStageDescent`). Level `0` is out of reach of their `Rolling` alone,
+not of the descent: `DescentLocal` at level `0` splits into their `Rolling` from the cutoff to `j₀(η)` and the descent
+of the readout from `j₀` to `0` (`TwoStageDescent.condDown_insertions_split`). That keeps the level-`0` door and asks
+less than moving the slab gap to level `j₀`: by `covariance_descent`, `LevelTransfer` asks both the locality of the
+descent and the conditional decay between the levels, for every local observable.
 -/
 
 set_option autoImplicit false

@@ -1,0 +1,5 @@
+'YangMills.SheetStiffness.wilson_le_sheetStiffness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetStiffness.vortexDeficit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetStiffness.vortex_of_neg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetStiffness.vortex_add_neg_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SheetStiffness.sheetStiffness_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

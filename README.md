@@ -7998,6 +7998,28 @@ plaquettes, `involutive_sheet`), `Z(τ) = Z(1) e^{−stiffness/2}`: the vortex f
 difference at a finite twist; the two are not related here. No coarse coupling or cluster expansion is built. Twist
 ratios alone cannot give the cube rung S6 (`CubeA1gTwistRatio.no_ratio_criterion`). P3 stays open.
 
+## The stiffness of a sheet twist, and the Tomboulis–Yaffe base (2026-11-22)
+
+Tom, 2026-11-22: "Yes, tie it in". Module `SheetStiffness`; axioms receipt `scratch_sheetstiff/axioms.out` (`propext`,
+`Classical.choice`, `Quot.sound`).
+
+**The tie.** `TwistRatio`'s stiffness, the second difference of the free energy along a twist, taken for the 't Hooft
+sheet twists of `TomboulisYaffe` on their lattice: `sheetStiffness k = −log(⟨O^{[k]}⟩ ⟨O^{[−k]}⟩) = 2 log Z −
+log Z^{[k]} − log Z^{[−k]}` (`sheetStiffness_eq`).
+
+**What is proved.** `vortex_mul_neg` (`⟨O^{[k]}⟩⟨O^{[−k]}⟩ = e^{−stiffness}`); **`vortex_of_neg_eq`** (when `−k = k`,
+every `k` for `SU(2)`: `⟨O^{[k]}⟩ = e^{−stiffness/2}`, the vortex free energy is half the sheet stiffness);
+`vortex_add_neg_ge`, `sum_vortex_ge`; **`vortexDeficit_le`**: the Tomboulis–Yaffe base `1 − ⟨F⁰⟩` is at most
+`(1/q) Σ_k (1 − e^{−stiffness/2}) ≤ (1/(2q)) Σ_k stiffness`. **`wilson_le_sheetStiffness`**: through the proved
+`WilsonAreaLaw.wilson_le_vortexDeficit` (the repaired chain of `KanazawaEndgame`), if every sheet stiffness of the
+time sheet is at most `ε`, every rectangle of the plane but the whole plane has
+`|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (ε/2)^{RT/n²}`, for every gauge group with a scalar centre element of order at
+least `2`. No open hypothesis.
+
+**What it means.** It is `wilson_le_doublingDefect` with P3's quantity, the stiffness of a twist, in place of line A's
+doubling defect: two routes into the same proved chain. An area law needs `ε ≤ e^{−ρ n²}` (the form of
+`VortexDecay.VortexArea`), which is not proved; and it is confinement of Wilson loops, not the mass gap.
+
 ## Build
 
     lake exe cache get

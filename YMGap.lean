@@ -217,6 +217,7 @@ import YMGap.FluxSplit
 import YMGap.SplitDoor
 import YMGap.VortexDecay
 import YMGap.WilsonAreaLaw
+import YMGap.SheetStiffness
 import YMGap.VortexSquare
 import YMGap.TorusTwist
 import YMGap.BoxFromDirections

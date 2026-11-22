@@ -43,7 +43,10 @@ PAGES = [('lab.html', 'Where the gap lives: a lab'), ('lfun.html', 'Characters a
          ('gap.html', 'The gap, geometrically'), ('kerr.html', 'Kerr'), ('plaquette.html', 'Plaquette action and E₈'),
          ('code.html', 'The code of E₈ (Moxness)'),
          ('trace.html', 'Trace route'), ('holonomy.html', 'Holonomy and classes'),
-         ('area.html', 'Area law, vortices and the start'), ('attack.html', 'The attack'),
+         ('area.html', 'Area law, vortices and the start'),
+         ('seven.html', 'The coarse loop and order seven'), ('sectors.html', 'Line A’s start: ℤ/2 sectors'),
+         ('cube.html', 'The cube route'), ('path.html', 'The proof path'),
+         ('attack.html', 'The attack'),
          ('index.html#/live', 'Statement graph →')]
 
 
@@ -346,13 +349,15 @@ def footer(extra=''):
     """The standard footer: where every status comes from, and what the reading does not have."""
     L = lean()
     absent = ', '.join(m[len('YMGap.'):] for m in L['absent']) or 'none'
+    sor = sorted(short(n) for n, t in L['T'].items() if t['sorry'])   # counted from the reading, never typed in
+    sors = ', '.join(f'<code>{s}</code>' for s in sor)
     return (f'{extra} Every status on this page is read from <code>dag/graph.jsonl</code> and '
             f'<code>dag/statements.jsonl</code>, written by <code>scripts/graph.py</code> from the compiled project on '
-            f'{L["read_on"]}: {len(L["T"])} theorems, {len(L["S"])} statements, {len(L["doors"])} doors, one '
-            f'<code>sorry</code> (<code>{short(OPEN_THEOREM)}</code>). Modules of <code>YMGap/</code> on disk with no '
-            f'theorem in that reading: {absent}. The terminal <code>{short(TERMINAL)}</code> is proved from the '
-            f'<code>sorry</code>; nothing here says the gap is proved. Regenerate: <code>python3 scripts/graph.py</code>, '
-            f'then this page\'s script.')
+            f'{L["read_on"]}: {len(L["T"])} theorems, {len(L["S"])} statements, {len(L["doors"])} doors, '
+            f'{len(sor)} theorems proved by <code>sorry</code> ({sors}), all in files the default target does not '
+            f'import. Modules of <code>YMGap/</code> on disk with no theorem in that reading: {absent}. The terminal '
+            f'<code>{short(TERMINAL)}</code> is proved only from a <code>sorry</code>; nothing here says the gap is '
+            f'proved. Regenerate: <code>python3 scripts/graph.py</code>, then this page\'s script.')
 
 
 def page(self_href, title, anchors, body, foot, blob, script):

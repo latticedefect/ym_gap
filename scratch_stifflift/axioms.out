@@ -1,0 +1,4 @@
+'YangMills.StiffLift.cellLinks_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffLift.stiffAt_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffLift.decay_side_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StiffLift.stiffDecorrelationAt_of_above_three' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -52,6 +52,7 @@ import YMGap.StrongWitness
 import YMGap.StrongArea
 import YMGap.StrongAnimals
 import YMGap.StrongDefect
+import YMGap.StiffLift
 import YMGap.LadderGap
 import YMGap.ReferenceLevel
 import YMGap.LevelLatticeTransfer

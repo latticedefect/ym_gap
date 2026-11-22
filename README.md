@@ -8243,6 +8243,45 @@ form: at small `β`, with no stiffness hypothesis, `D(n)` decays exponentially.
   Haar, so that this argument can run at scale `m`. `StiffAt` bounds only the curvature at zero twist, which may not be
   enough. That is the new mathematics P3 needs.
 
+## The lift of P3 tried: what small stiffness gives, and where it stops (2026-11-22)
+
+Tom, 2026-11-22: "Yes, try the lift". Module `StiffLift`; axioms receipt `scratch_stifflift/axioms.out` (`propext`,
+`Classical.choice`, `Quot.sound`).
+
+**Two regimes.** `StiffAt g β m θ` (the cell stiffness at zero twist, over every boundary, is at most `θ`) holds for
+one of two reasons:
+* **(I) Small coupling.** The stiffness is at most `β` (`stiffAt_initial`). Below `SmallCoupling`, `StrongDefect` gives
+  the decay with no stiffness at all.
+* **(II) Disorder at weak coupling.** The cell is larger than the correlation length, and its free energy no longer
+  feels a twist. This is the regime P3 is for, and the one the family lives in (reading).
+
+**At side 2 only regime (I) exists** (proved):
+* `cellLinks_two`: a cell of side 2 has no free links.
+* `pinnedLaw_empty`: so its pinned law is the point mass at the boundary.
+* `cellStiff_dirac`: so its stiffness is `β` times the contact.
+* `Bg_flat_unitTwist`: at the flat boundary, the contact of a unit twist along `C` is `−tr(C²)/d`.
+* **`stiffAt_two_le`**: so `StiffAt g β 2 θ` forces `β · (−tr C²/d) ≤ θ`. For small `θ` that is `SmallCoupling`.
+* `decay_side_two`: P3's conclusion holds at side 2.
+* **`stiffDecorrelationAt_of_above_three`**: P3 follows from its statement at sides `m ≥ 3` and couplings above
+  `SmallCoupling` alone. It takes as given a `C` in the Lie algebra with `‖C‖ ≤ 1` and `−tr C² > 0`; any nonzero
+  skew-Hermitian `C` qualifies.
+
+**Where the lift stops** (reading, not Lean).
+* Strong coupling cannot reach regime (II). Every tool of `StrongConfinement`, `InfiniteVolume` and `StrongDefect`
+  expands in `e^{2β} − 1`, and in regime (II) `β` is large.
+* The naive coarse variable collapses to regime (I). Suppose the whole interior of a cell had a conditional law
+  minorizing Haar, `e^{−βE}/Z ≥ 1 − ε`. Since `Z ≥ e^{−β⟨E⟩}` (Jensen), this gives `β (E(W) − ⟨E⟩) ≤ log 1/(1 − ε)` at
+  every `W`. A cell's energy varies by about its number of plaquettes, `m⁴`, so this holds only for `β ≲ ε/m⁴`. The
+  coarse variable therefore has to be reduced, for example the holonomy of a loop through the middle of the cell. Its
+  law being near Haar is confinement at the scale `m`, which is open.
+* The O(3) resampling does not carry over. A constant twist of a cell would be a change of its boundary only through
+  the substitution `W_e ↦ exp(t α_e C) W_e`, which works only when `C` commutes with the links. So `StiffAt`'s bound
+  at zero twist does not propagate along the twist, and the boundary cannot be rotated cheaply as it is for spins.
+
+**What P3 now is.** A single-scale decorrelation theorem for gauge fields, at sides `m ≥ 3` and couplings above about
+`7·10⁻⁵`: small stiffness of cells of side `m` makes a reduced cell variable near Haar, and that decorrelates on the
+scale `m`. The O(3) form is the paper the submission ports. No gauge form is known to this record.
+
 ## Build
 
     lake exe cache get

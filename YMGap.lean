@@ -47,6 +47,7 @@ import YMGap.PrimeTrees
 import YMGap.PlaquetteTree
 import YMGap.PlaquetteActivity
 import YMGap.PlaquetteWeightClustering
+import YMGap.StrongConfinement
 import YMGap.LadderGap
 import YMGap.ReferenceLevel
 import YMGap.LevelLatticeTransfer

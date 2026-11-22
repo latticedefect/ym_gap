@@ -1,0 +1,5 @@
+'YangMills.StrongConfinement.wilson_le_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.integral_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.sum_superset_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.boltzmann_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StrongConfinement.weight_split' depends on axioms: [propext, Classical.choice, Quot.sound]

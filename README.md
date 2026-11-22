@@ -8100,6 +8100,34 @@ family, the Gibbs state of the transfer matrix at physical inverse temperature `
 `SliceVelocity` and `SliceEntropy`), and for confinement its impurity in the centre-twisted sectors falls as
 `e^{−ρ L²}`. The first gives the linear rate above; the second is the area law. Neither is proved.
 
+## Confinement at strong coupling, part 1: the analytic reduction (2026-11-22)
+
+Tom, 2026-11-22: "prove the gap and confinement" (answered: along the family both are open, at the weak-to-strong
+crossover; the gap at strong coupling is R6), then "Strong-coupling confinement". Module `StrongConfinement`; axioms
+receipt `scratch_strongconf/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**The argument (Osterwalder–Seiler), its analytic half.** For `β > 0`:
+* `weight_split`: each plaquette weight is `e^{−β(1 − rtr u)} = (1 − ε) + ε h(u)`, `ε = 1 − e^{−2β}`, `0 ≤ h ≤ 1`
+  (`hw_nonneg`, `hw_le_one`); `boltzmann_expand`: the Boltzmann weight is a sum over the sets of open plaquettes with
+  weight `(1 − ε)^{#closed} ε^{#open} Π_open h`.
+* **`sum_superset_le`** (deletion): for any antitone nonnegative weight of the open sets, those containing a given set
+  `A` weigh at most `(ε/(1 − ε))^{|A|} = (e^{2β} − 1)^{|A|}` of the whole. Removing `A` maps them injectively onto sets,
+  and the conditional weight `∫ Π h` only grows. This is the step that is uniform in the volume.
+* **`integral_vanish`** (centre symmetry): if an integer field `k` on the links has coboundary divisible by `q` on
+  every open plaquette and `ω^{⟨k, γ⟩} ≠ 1`, the centre twist `U ↦ z^k U` (their `linkTwist`, Haar-preserving) leaves
+  the open plaquettes and multiplies the loop by `ω^{⟨k, γ⟩}`, so the term is `0`.
+* **`wilson_le_witness`**: for any finite family `𝒲` of plaquette sets such that every set of open plaquettes contains
+  a member of `𝒲` or admits such a separating field (`SpanWitness`), `|⟨W(γ)⟩| ≤ Σ_{A ∈ 𝒲} (e^{2β} − 1)^{|A|}`, on
+  every torus, at every `β > 0`, for every gauge group with a scalar centre element of finite order.
+  (`spanWitness_empty`: the family `{∅}` gives the trivial bound `1`.)
+
+**What is left (part 2).** The combinatorics for a rectangle `R × T`: the witness family of the plaquette sets that touch
+the loop, are connected, and carry a chain mod `q` with boundary the loop (when no such chain exists, the separating
+field comes from linear algebra over `ZMod q`, `q` prime); their area is at least `R · min(T, n − T)` (by strip
+cochains with two parallel sheets); and their number of each size is at most `c^{size + perimeter}` (a lattice-animal
+count). That gives the area law `|⟨W(R × T)⟩| ≤ C^{R+T} (c (e^{2β} − 1))^{RT}` at small `β`. It is classical, and it does
+not reach the family's couplings.
+
 ## Build
 
     lake exe cache get

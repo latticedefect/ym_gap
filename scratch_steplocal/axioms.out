@@ -1,0 +1,4 @@
+'YM.Multi.insertions_local_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.RG.History.descent_local_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.RG.History.halo_image_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YM.RG.History.radius_le' depends on axioms: [propext, Quot.sound]

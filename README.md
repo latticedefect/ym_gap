@@ -7921,6 +7921,34 @@ from `j₀` to `0` of a bounded function local up to tails, again local up to ta
 only the locality of the descent, no conditional decay, open; (3) the geometry. Corrected in the docstrings of
 `LevelSpacing` and `LevelLocality`: level `0` is out of reach of their `Rolling` alone, not of the descent.
 
+## The locality of the descent, from the locality of one step (2026-11-22)
+
+Tom, 2026-11-22: "Descent locality". Module `StepLocality`; axioms receipt `scratch_steplocal/axioms.out` (`propext`,
+`Classical.choice`, `Quot.sound`).
+
+**Why.** `TwoStageDescent` left, as the second stage of `DescentLocal` at level `0`, the descent from the level `j₀(η)`
+where their `Rolling` stops down to level `0`: a function local up to tails must stay local up to tails. That is a
+statement over `j₀` levels; this entry reduces it to one level.
+
+**The input.** `StepLocal A κ` (open): one block-spin step, the conditional expectation given the level-`m` field of a
+function bounded by `B` that reads only the sites of `X` at level `m + 1`, is within `B K e^{−κ r}` of a function
+bounded by `B` reading only the sites within lattice separation `r` of the parents of `X`, uniformly in the level, the
+cutoff and the volume. It is the decay of correlations of the fluctuation field given the coarse field, at one scale.
+Their library bounds the effective action of each step and has no such statement.
+
+**What is proved.** `halo_image_parent`: with block factor at least `3`, the `r`-halo of the parents of the `ρ`-halo of
+`X` lies in the `(⌊ρ/3⌋ + 1 + r)`-halo of the parents of `X` (their `Corona.foreshorten`). `carry` (a set carried down
+to level `0` by the parents), `radius`, `radius_le` (after any number of steps the radius is at most
+`max ρ (2(1 + r))`). **`descent_local_of_step`**: under `StepLocal`, a bounded function at level `j` within `ε` of one
+reading the `ρ`-halo of `X` descends to level `0` within `ε + j B K e^{−κ r}` of one reading the `max ρ (2(1 + r))`-halo
+of `X` carried to level `0`, where the mesh is `1`. **`insertions_local_of_step`**: with `condDown_insertions_split`,
+the same for the level-`0` conditional expectation of a group of insertions, from a readout at the stopping level `i`
+within `ε` of a local function, up to the inverse scaling factor of the top stage.
+
+**What remains for `DescentLocal`.** `StepLocal`; the first stage at fields with flags (`QuietReadout` covers fields
+with none); the geometry from the carried set to the group's physical position, and the separation of the two groups'
+supports. The tail grows linearly in `j₀(η)`, which `DescentLocal` allows since its constants depend on the shape.
+
 ## Build
 
     lake exe cache get

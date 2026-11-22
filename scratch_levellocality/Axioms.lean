@@ -1,0 +1,7 @@
+import YMGap.LevelLocality
+#print axioms YangMills.LevelLocality.jointExistenceWithGap_of_levelLocality
+#print axioms YangMills.LevelLocality.projectedDecay_of_levels
+#print axioms YangMills.LevelLocality.projected_le_at
+#print axioms YangMills.LevelLocality.projectedInputRef_of_levels
+#print axioms YangMills.LevelLocality.referenceSlabClusters_iff_zero
+#print axioms YangMills.LevelLocality.descentLocalAt_zero

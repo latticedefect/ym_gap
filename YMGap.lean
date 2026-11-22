@@ -381,3 +381,4 @@ import YMGap.MarkedLogN
 import YMGap.MomentCumulant
 import YMGap.QuietReadout
 import YMGap.LevelSpacing
+import YMGap.LevelLocality

@@ -7869,6 +7869,31 @@ needed at level `j₀(η)`, at arbitrarily fine levels with one rate as `η → 
 (clustering at level `0` gives clustering at every level), open. Not done: the level-`j` form of
 `projectedDecay_of_slab`.
 
+## Line B's door at the levels where the descent stops (2026-11-22)
+
+Tom, 2026-11-22: "Restate the door". Module `LevelLocality`; axioms receipt `scratch_levellocality/axioms.out`
+(`propext`, `Classical.choice`, `Quot.sound`).
+
+**Why.** `LevelSpacing` showed that their descent reaches, for a group of physical separation `η`, the levels from some
+`j₀(η)` on, and not the fixed reference level. The door of `ProjectedLocality` asks the slab gap and the locality of the
+descent at level `0`. Here both are stated at a general level `j`, and the locality only from some level on, per shape,
+which `ProjectedDecay` allows.
+
+**What is proved.** `SlabClustersAt C j Δ` (the slab gap at level `j`, uniformly in the cutoff `N ≥ j` and the volume;
+`referenceSlabClusters_iff_zero`: at `j = 0` it is `ReferenceSlabClusters`). `DescentLocalAt C κ j v w M η` (the body
+of `DescentLocal` at level `j`; `descentLocalAt_zero`: `DescentLocal` is its form at `0`) and `DescentLocalAbove C κ`
+(for every shape, at every level from some `j₀` on). **`projected_le_at`**: at one level the two bound the projected
+term at rate `min(Δ/4, κ/8)` (the proof of `projectedDecay_of_slab`, carried to level `j`). **`projectedDecay_of_levels`**:
+the slab gap at every level from some level on, with one rate, and `DescentLocalAbove` give `ProjectedDecay`;
+`projectedInputRef_of_levels`. **`jointExistenceWithGap_of_levelLocality`**: the slab gap at every level with one rate,
+`DescentLocalAbove` and `ConditionalInput` give `JointExistenceWithGap`.
+
+**What the inputs are.** `DescentLocalAbove` is the form their descent can serve (`rolling_of_separated`,
+`modeReadout_quiet_local`); still open in it: fields with flags, lattice separation to physical distance at level `j`,
+and points of the finest lattice not carried from the level-`j` lattice. The slab gap at every level with one rate is
+the content of `LevelTransfer`, open; like the level-`0` gap it needs reflection positivity of the level laws (F2).
+No input is proved here.
+
 ## Build
 
     lake exe cache get

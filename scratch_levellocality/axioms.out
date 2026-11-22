@@ -1,0 +1,8 @@
+'YangMills.LevelLocality.jointExistenceWithGap_of_levelLocality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.LevelLocality.projectedDecay_of_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LevelLocality.projected_le_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LevelLocality.projectedInputRef_of_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LevelLocality.referenceSlabClusters_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LevelLocality.descentLocalAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+import YMGap.CompressionDoor
+#print axioms YangMills.CompressionDoor.compression_iterate
+#print axioms YangMills.CompressionDoor.doublingDefect_le_uniform
+#print axioms YangMills.CompressionDoor.timeDefect_le_uniform
+#print axioms YangMills.CompressionDoor.periodRateAt_of_compression
+#print axioms YangMills.CompressionDoor.jointExistenceWithGapAt_of_compression
+#print axioms YangMills.CompressionDoor.familyPeriodRateConnected_of_compression
+#print axioms YangMills.CompressionDoor.jointExistenceWithGapConnected_of_compression
+#print axioms YangMills.CompressionDoor.stiffDecorrelationAt_of_aboveFlip
+#print axioms YangMills.CompressionDoor.corr_iterate
+#print axioms YangMills.CompressionDoor.corr_sum_le
+#print axioms YangMills.CompressionDoor.periodRateAt_of_compressionCorr
+#print axioms YangMills.CompressionDoor.jointExistenceWithGapAt_of_compressionCorr
+#print axioms YangMills.CompressionDoor.jointExistenceWithGapConnected_of_compressionCorr
+#print axioms YangMills.CompressionDoor.familyCompressionCorr_of_compression

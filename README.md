@@ -279,6 +279,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/StrongRange.lean` | on `StrongThermal.lean`: **the strong end widened to `β < log(64/63)/4 ≈ 3.9·10⁻³`**, more than fifty times the range of `StrongDefect`. Theorem. `RangeAt`, `smallCoupling_iff`, `smallCoupling_le`, `doublingDefect_le_rate`, `lt_edge_iff`, `le_edge_of_le`, `rangeAt_of_lt`, `doublingDefect_decays`, `fifty_times_wider`, `timeDefect_le_rate`, `timeDefect_decays`, `vortexDeficit_le_rate`, `stiffDecorrelationAt_of_aboveRange` |
 | `YMGap/FlipContraction.lean` | on Mathlib: **the flip contracts** (Dobrushin's argument, abstract). Theorem. `integral_cov`, `cov_le`, `amgm_le`, `tilt_sub_le`, **`tilt_sub_le_tanh`** (one flip's influence is `tanh β`), `OscBound`, `osc_le_sum`, `upd`, `IsFlip`, `sweep`, `sweepVec`, `mass`, `mass_upd`, `mass_sweepVec_le`, `sweep_bound`, **`sweep_inv`**, **`leak`** |
 | `YMGap/WilsonFlip.lean` | on `StrongRange.lean`, `FlipContraction.lean`: **the Wilson flips: the strong end to `β < log(19/17)/2 ≈ 0.0556`**. Theorem. `mp_update`, `integral_resample`, `flip`, `gm`, `integral_boost_flip`, `gm_flip`, `gm_univ`, `gibbsMean_ofReal`, `flip_univ_eq`, `flip_influence`, `kk`, `Cw`, `sum_kk_le`, `row_le`, `isFlip_univ`, `gm_iterate`, `abs_gm_sub_le`, `gm_univ_sub_gm_le`, `torus_sub_box_flip`, `torusMean_sub_le_flip`, `plaquetteMean_sub_le_flip`, **`abs_doublingDefect_le_flip`**, **`doublingDefect_decays_flip`**, **`timeDefect_decays_flip`**, `flip_edge_iff`, `flip_range_of_le`, `flip_range_wider` |
+| `YMGap/CompressionDoor.lean` | on `WilsonFlip.lean`, `PeriodRateConnected.lean`: **the compression door: block down the `E₈` ladder to the flip's base**. Theorem; Conjecture (`CompressionAt`, `DescentAt`, `FamilyCompression`, open). `P`, `compression_iterate`, `doublingDefect_le_uniform`, `timeDefect_le_uniform`, `periodRateAt_of_compression`. Doors: `jointExistenceWithGapAt_of_compression`, `jointExistenceWithGapConnected_of_compression`; `familyPeriodRateConnected_of_compression`; `stiffDecorrelationAt_of_aboveFlip` (P3 open only above the flip's range); with a prime scale and vacuum corrections: `corr`, `CompressionCorrAt`, `DescentQAt`, `corr_iterate`, `corr_sum_le`, `periodRateAt_of_compressionCorr`, `jointExistenceWithGapAt_of_compressionCorr`, `FamilyCompressionCorr`, `jointExistenceWithGapConnected_of_compressionCorr`, `compressionCorr_of_compression`, `familyCompressionCorr_of_compression` |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
 | `YMGap/SpaceTick.lean` | on `CubicRoute.lean`: **the tick for any transfer kernel, and along every axis**. Theorem. `odd_double_le`, `dfc_double_le`, `lineL_sq`, `axisOdd_double_le`, `axis_tick`, `axis_defect_double_le`. Not on a route |
@@ -8662,6 +8663,54 @@ plaquettes of `Q` in the action.
 **Where it stops.** Past `log(19/17)/2` the influences no longer sum below one: Dobrushin's condition is a
 strong-coupling condition. The SU(2) crossover at time extent 4 is at `β ≈ 2.3`, about forty times `1/20`, and their
 family's couplings are above `6.5·10⁵`. The weak side, the half-step rotation, is not started.
+
+## The compression door: block down the ladder to the flip's base (2026-11-23)
+
+Tom, 2026-11-22/23: "its the wick rotation, spatial blocking its compressing dimensions and going down the e8
+ladders.. we should have this"; "Build compression door". Module `CompressionDoor`; axioms receipt
+`scratch_compression/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**What the record had.**
+* The half-step rotation is the Wick rotation. Two half-steps `1 + i` are `2i`: one doubling and a quarter turn
+  (`HalfStepClock`; `ProofPath` Part III, `quarterTurn`). On their torus the quarter turn is a relabelling of the
+  axes (`TorusSymmetry`).
+* Blocking goes down the `E₈` ladder: `E8Block`, `H4Fold`, `E8Touch`, `PlaquetteLevels`, `ProofPath` Parts II and V.
+* rh-lean's `compress_to_base` has the same shape: compress until the base, where a sealed theorem applies.
+
+Here the base is the flip.
+
+**What is proved.**
+* **`compression_iterate`**: if one compression does not lower the own-period defect (`CompressionAt`:
+  `P_β(2n) ≤ P_{Rβ}(n)`), then `j` compressions give `P_β(2ʲn) ≤ P_{Rʲβ}(n)`.
+* **`timeDefect_le_uniform`**: on the base `[0, b₁]` with `18 tanh b₁ < 1`, one `K e^{−rn}` bounds every coupling.
+  This is `WilsonFlip`, made uniform.
+* **`periodRateAt_of_compression`**: compression, the descent and the base give `PeriodRateAt g`, the own-period
+  defect with a rate along every family. **`jointExistenceWithGapAt_of_compression`** and
+  **`jointExistenceWithGapConnected_of_compression`** carry it to the terminal.
+* `familyPeriodRateConnected_of_compression`: `FamilyCompression` implies the one open statement for connected
+  groups.
+
+The descent (`DescentAt`) asks that at all large lattices of the family the side is `2ʲ m`, that `Rʲ β ≤ b₁`, and
+that the coarse side `m` is at least `c` times the physical period.
+
+**What is open.** The compression and the descent are the renormalisation group.
+* With the exact effective action the compression is an equality. With the Wilson action it is the comparison of
+  their kernel with its blocking, which is the way back up from the base, open in rh-lean too.
+* The descent is asymptotic freedom carried through the crossover: their coupling has to reach `β < log(19/17)/2`
+  within `log₂(1/a)` plus a constant blockings.
+
+What the door does is put the flip on a route to the terminal.
+
+**With a prime scale and vacuum corrections** (Tom: "I think the prime exponent will change and we'll be adding
+vaccume corrections with phi^exponents", "Build it"). `CompressionCorrAt g q R C a` blocks by a scale `q`: two
+half-steps of norm `q` are the scalar block `q`. It holds up to a vacuum correction `C φ^{−a n}` in the coarse side,
+and `DescentQAt` counts in powers of `q`.
+* **`corr_sum_le`**: for `q ≥ 2` the corrections along the descent add up to at most `2 C φ^{−a n}`, however many
+  compressions there are, because the side grows by `q` at each step.
+* **`periodRateAt_of_compressionCorr`** and **`jointExistenceWithGapConnected_of_compressionCorr`**: the door closes
+  with the corrections, at the rate `min(r, a log φ)`.
+* `familyCompressionCorr_of_compression`: the first door is the case `q = 2`, `C = 0`, so the corrected statement
+  asks less.
 
 ## Compression toward Haar, and the two-sided bound on bond moving (2026-11-23)
 

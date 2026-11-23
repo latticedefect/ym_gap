@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The compression door: the geometry</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07); --c1:#2a5bd7; --c2:#c2410c; --c3:#2f7d4f; --c4:#7c3aed; --c5:#b7791f; --c6:#0f766e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09); --c1:#7aa2ff; --c2:#ff9b6a; --c3:#6fcf97; --c4:#b794f6; --c5:#f2c35b; --c6:#5eead4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 52px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:16px;margin:22px 0 6px;font-weight:650}
+h4{font-size:14px;margin:14px 0 4px;font-weight:650}
+p{margin:0 0 10px;max-width:920px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:920px}
+.eq{font-family:var(--mono);font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:8px 14px;margin:0 0 12px;max-width:920px;overflow-x:auto;white-space:pre-wrap}
+.open-note{border-left:3px solid var(--open);padding:2px 0 2px 12px;margin:0 0 12px;max-width:920px}
+.pic-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-route{color:var(--door);background:var(--door-bg)}
+.b-hyp{color:var(--equiv);background:var(--equiv-bg)} .b-stmt{color:var(--muted);border-color:var(--line)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.b-amb{border-style:dashed;cursor:help}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0;margin:0 0 14px}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.grid2 .chart{margin:0}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:132px}
+.stat b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:currentColor}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px solid currentColor;vertical-align:3px;background:none}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.say{color:var(--ink);font-size:13.5px;margin:1px 0 2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.card.lean h4{margin:0 0 6px;font-size:12px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.pic .axis{stroke:var(--line);stroke-width:1} .pic .gridl{stroke:var(--grid);stroke-width:1}
+.written{margin:14px 0 0}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:none}
+p.li{padding-left:26px;text-indent:-26px}
+p.li2{margin-left:26px}
+p.quote{border-left:3px solid var(--line);padding-left:12px;color:var(--muted)}
+.mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>The compression door: the geometry</h1>
+  <nav class="sec"><a href="#half">Half-step</a><a href="#wick">Wick rotation</a><a href="#ladder">E₈ ladder</a><a href="#flip">The flip</a><a href="#descent">Down to the base</a><a href="#not">Not here</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="lab.html">Where the gap lives: a lab</a><a href="lfun.html">Characters and L-functions: a lab</a><a href="model.html">The model in 3D</a><a href="statement.html">The mass gap statement</a><a href="gap.html">The gap, geometrically</a><a href="kerr.html">Kerr</a><a href="plaquette.html">Plaquette action and E₈</a><a href="code.html">The code of E₈ (Moxness)</a><a href="trace.html">Trace route</a><a href="holonomy.html">Holonomy and classes</a><a href="area.html">Area law, vortices and the start</a><a href="sheet.html">The area law in 3D</a><a href="seven.html">The coarse loop and order seven</a><a href="sectors.html">Line A’s start: ℤ/2 sectors</a><a href="cube.html">The cube route</a><a href="path.html">The proof path</a><a href="routes.html">Routes, reassessed</a><a href="attack.html">The attack</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+
+<section id="half"><h2>1. The half-step rotation</h2>
+<p class="lede">A half-step of a block is multiplication by a quaternion of norm two, <span class="mono">α = 1 + i</span>: a
+rotation with a dilation by √2. Drawn on one plane of the integer quaternions (the Gaussian integers): the filled points
+are the coarse lattice <span class="mono">αᵏ ℤ[i]</span>, the arrows its basis. Two half-steps are the doubling and a
+quarter turn; on their four-period torus the quarter turn is a relabelling of the axes, which the partition functions do
+not see. So two half-step rotations are one compression of the own-period torus. A picture of the formula
+<span class="mono">α x</span>, not a status.</p>
+<div class="controls"><div class="ctl"><label>half-steps <span class="mono">k</span> = <b id="kv"></b></label>
+<input type="range" id="k" min="0" max="8" step="1" value="2"></div></div>
+<div class="chart" id="halfpic"></div>
+<div class="stats" id="st1"></div>
+<p class="note" id="halfnote"></p>
+<div class="card lean"><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfStepClock.halfStep_eq">HalfStepClock.halfStep_eq</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.HalfBlock.Q4)
+⊢ YangMills.HalfBlock.mul YangMills.HalfStepClock.alpha x =
+  (x.1 - x.2.1, x.1 + x.2.1, x.2.2.1 - x.2.2.2, x.2.2.1 + x.2.2.2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfStepClock.mem_halfStep_iff">HalfStepClock.mem_halfStep_iff</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.HalfBlock.Q4)
+⊢ (∃ y, x = YangMills.HalfBlock.mul YangMills.HalfStepClock.alpha y) ↔ (x.1 - x.2.1) % 2 = 0 ∧ (x.2.2.1 - x.2.2.2) % 2 = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfStepClock.two_halfSteps">HalfStepClock.two_halfSteps</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.HalfBlock.Q4)
+⊢ YangMills.HalfBlock.mul YangMills.HalfStepClock.alpha (YangMills.HalfBlock.mul YangMills.HalfStepClock.alpha x) =
+  YangMills.HalfStepClock.scale 2 (YangMills.HalfStepClock.quarter x)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.HalfStepClock.four_halfSteps">HalfStepClock.four_halfSteps</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.HalfBlock.Q4)
+⊢ YangMills.HalfBlock.mul YangMills.HalfStepClock.alpha
+    (YangMills.HalfBlock.mul YangMills.HalfStepClock.alpha
+      (YangMills.HalfBlock.mul YangMills.HalfStepClock.alpha
+        (YangMills.HalfBlock.mul YangMills.HalfStepClock.alpha x))) =
+  YangMills.HalfStepClock.scale (-4) x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.TorusSymmetry.torusL_perm">TorusSymmetry.torusL_perm</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+(τ : Equiv.Perm (Fin 4))
+(x : Fin 4 → ℕ)
+⊢ YangMills.TorusExtension.torusL G β (x ∘ ⇑τ) = YangMills.TorusExtension.torusL G β x</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.compression_iterate">CompressionDoor.compression_iterate</a> <span class="badge b-sealed">proved</span><pre class="cc">(hR : YangMills.CompressionDoor.CompressionAt g R)
+(j : ℕ)
+(_ : 0 ≤ β)
+(n : YM.Lattice.Side)
+⊢ YangMills.CompressionDoor.P g β (2 ^ j * n) ≤ YangMills.CompressionDoor.P g (R^[j] β) n</pre></div></div>
+</section>
+<section id="wick"><h2>2. The Wick rotation</h2>
+<p class="lede">On the <span class="mono">(q+1)</span>-regular tree a rotation by <span class="mono">θ</span> costs
+<span class="mono">q + 1 − 2√q cos θ</span>, never below <span class="mono">(√q − 1)²</span>. Turned to the imaginary
+angle <span class="mono">θ = iu</span>, cos becomes cosh and the energy falls to zero at <span class="mono">u = ½ log q</span>:
+the vacuum. The gap is the drop between the two branches where they meet, at the fold <span class="mono">θ = 0</span>.
+On the class walks of level 167 it is the degree minus the bound of Ramanujan: strong <span class="mono">q = 3</span>, weak
+<span class="mono">q = 5</span>. Drawn from the formulas of the statements below.</p>
+<div class="controls"><div class="ctl"><label><span class="mono">q</span> = <b id="qv"></b></label>
+<input type="range" id="q" min="2" max="13" step="1" value="3"></div></div>
+<div class="chart" id="wickpic"></div>
+<div class="stats" id="st2"></div>
+<div class="card lean"><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.rotEnergy_wick">LadderGap.rotEnergy_wick</a> <span class="badge b-sealed">proved</span><pre class="cc">(q : ℝ)
+(u : ℝ)
+⊢ ↑q + 1 - 2 * ↑√q * Complex.cos (↑u * Complex.I) = ↑(LadderGap.wickEnergy q u)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.wickEnergy_photon">LadderGap.wickEnergy_photon</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ LadderGap.wickEnergy q (Real.log q / 2) = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.gap_le_rotEnergy">LadderGap.gap_le_rotEnergy</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 ≤ q)
+(θ : ℝ)
+⊢ (√q - 1) ^ 2 ≤ LadderGap.rotEnergy q θ</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.gap_eq_rot_sub_wick">LadderGap.gap_eq_rot_sub_wick</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ (√q - 1) ^ 2 = LadderGap.rotEnergy q 0 - LadderGap.wickEnergy q (Real.log q / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/LadderGap.contraction_eq_sech">LadderGap.contraction_eq_sech</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 0 &lt; q)
+⊢ 2 * √q / (q + 1) = 1 / Real.cosh (Real.log q / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.ClassCount.gap_eq_sq">ClassCount.gap_eq_sq</a> <span class="badge b-sealed">proved</span><pre class="cc">(q : ℕ)
+⊢ ↑q + 1 - 2 * √↑q = (√↑q - 1) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.ClassCount.ham_gap">ClassCount.ham_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">(F : YangMills.HalfStepFamily ι)
+(hR : F.Ramanujan)
+(x : EuclideanSpace ℂ ι)
+(hx : inner ℂ (YangMills.ClassCount.vac F) x = 0)
+⊢ (↑F.q + 1 - 2 * √↑F.q) * ‖x‖ ^ 2 ≤ (inner ℂ x ((YangMills.InertiaFlow.op (YangMills.ClassCount.ham F)) x)).re</pre></div></div>
+</section>
+<section id="ladder"><h2>3. The E₈ ladder: down is the squeeze</h2>
+<p class="lede">A point of the icosians has two squared lengths, <span class="mono">par</span> and <span class="mono">perp</span>,
+on the two four-dimensional spaces of the fold of E₈. One level up multiplies <span class="mono">par</span> by
+<span class="mono">φ²</span> and <span class="mono">perp</span> by <span class="mono">φ⁻²</span>: a boost along the hyperbola
+<span class="mono">par · perp = N</span>, which no level changes; one level down is the squeeze. The dashed diagonal is the
+perfect lattice (touch zero); the axes are the light cone, which a point off the vacuum never reaches
+(<span class="mono">N ≥ 1</span>). The point starts on the diagonal at <span class="mono">par = perp = A</span>. Logarithmic
+axes; a picture of the formulas below.</p>
+<div class="controls"><div class="ctl"><label><span class="mono">A</span> (so <span class="mono">N = A²</span>) = <b id="Av"></b></label>
+<input type="range" id="A" min="1" max="6" step="1" value="1"></div>
+<div class="ctl"><label>level <span class="mono">k</span> = <b id="levv"></b> (negative: down, the squeeze)</label>
+<input type="range" id="lev" min="-6" max="6" step="1" value="-2"></div></div>
+<div class="chart" id="ladpic"></div>
+<div class="stats" id="st3"></div>
+<div class="card lean"><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.par_up">E8Block.Ico.par_up</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.up.par = Real.goldenRatio ^ 2 * x.par</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.perp_up">E8Block.Ico.perp_up</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.up.perp = Real.goldenConj ^ 2 * x.perp</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.E8Block.Ico.N_up">E8Block.Ico.N_up</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.up.N = x.N</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.H4Fold.par_down">H4Fold.par_down</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.down.par = YangMills.GoldenTree.goldenWeight * x.par</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.H4Fold.perp_down">H4Fold.perp_down</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.down.perp = YangMills.GoldenTree.goldenWeight⁻¹ * x.perp</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CubeSkeleton.touchE_up">CubeSkeleton.touchE_up</a> <span class="badge b-sealed">proved</span><span class="badge b-route">on a route</span><pre class="cc">(x : YangMills.E8Block.Ico)
+(hp : 0 &lt; x.par)
+(hq : 0 &lt; x.perp)
+⊢ YangMills.CubeSkeleton.touchE x.up = YangMills.CubeSkeleton.touchE x + 2 * Real.log Real.goldenRatio</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CubeSkeleton.propagator_up">CubeSkeleton.propagator_up</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ x.up.perp / x.up.par = Real.goldenRatio⁻¹ ^ 4 * (x.perp / x.par)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CubeSkeleton.horizons_bound">CubeSkeleton.horizons_bound</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+(hx : x ≠ YangMills.CubeSkeleton.icoZero)
+⊢ 1 ≤ x.par * x.perp</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CubeSkeleton.touch_gap">CubeSkeleton.touch_gap</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+(hx : x ≠ YangMills.CubeSkeleton.icoZero)
+(hB : x.B ≠ 0)
+⊢ 5 / ↑x.N ≤ 4 * Real.sinh (YangMills.CubeSkeleton.touchE x) ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.ProofPath.squeeze_boost">ProofPath.squeeze_boost</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+(hp : 0 &lt; x.par)
+(hq : 0 &lt; x.perp)
+⊢ YangMills.SurfaceGravity.velocity x.up.par x.up.perp =
+  (YangMills.SurfaceGravity.velocity x.par x.perp + √5 / 3) /
+    (1 + YangMills.SurfaceGravity.velocity x.par x.perp * (√5 / 3))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.ProofPath.matter_minus_light">ProofPath.matter_minus_light</a> <span class="badge b-sealed">proved</span><pre class="cc">(x : YangMills.E8Block.Ico)
+⊢ (x.par = 0 ∨ x.perp = 0 → x = YangMills.CubeSkeleton.icoZero) ∧
+  (x ≠ YangMills.CubeSkeleton.icoZero → 1 ≤ x.par * x.perp) ∧ x.up.par * x.up.perp = x.par * x.perp</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.PlaquetteLevels.relPlaq_levels">PlaquetteLevels.relPlaq_levels</a> <span class="badge b-sealed">proved</span><pre class="cc">(hirr : YangMills.LatticeLetter.ScalarCommutant G)
+(hβ : 0 ≤ β)
+(a : YangMills.Axis)
+(hn : 1 &lt; ↑n)
+(f : YM.Slice.SmallFace a n)
+(X : YM.Slice.Leaf G a n)
+(h : YangMills.LatticeLetter.letter G β ^ k = Real.goldenRatio⁻¹ ^ m)
+(j : ℕ)
+⊢ YangMills.LetterCoupling.relPlaq a β f X (j * k) =
+  ↑(Real.goldenRatio⁻¹ ^ (4 * (j * m))) * YangMills.PlaquetteDecay.plaq G a f X</pre></div></div>
+</section>
+<section id="flip"><h2>4. The flip at the base</h2>
+<p class="lede">Strong is the flip: resample one link from its law given the others. A neighbour that shares a plaquette
+tilts that law by a factor in <span class="mono">[e^{−2β}, e^{2β}]</span>, which moves any mean by at most
+<span class="mono">tanh β</span> of its oscillation. In four dimensions a link shares a plaquette with 18 others, so the
+influences sum to <span class="mono">18 tanh β</span>; below one, Dobrushin's sweeps contract and every defect decays.
+That range is the base the compression goes down to.</p>
+<div class="controls"><div class="ctl"><label><span class="mono">β</span> = <b id="bv"></b></label>
+<input type="range" id="beta" min="0" max="0.1" step="0.0005" value="0.03"></div></div>
+<div class="chart" id="flippic"></div>
+<div class="stats" id="st4"></div>
+<div class="card lean"><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FlipContraction.tilt_sub_le_tanh">FlipContraction.tilt_sub_le_tanh</a> <span class="badge b-sealed">proved</span><pre class="cc">(ν : MeasureTheory.Measure Ω)
+(hgm : Measurable g)
+(hhm : Measurable h)
+(hω : 0 ≤ ω)
+(hb : 0 &lt; b)
+(hg : ∀ (x : Ω), c ≤ g x ∧ g x ≤ c + ω)
+(hh : ∀ (x : Ω), Real.exp (-(2 * b)) ≤ h x ∧ h x ≤ Real.exp (2 * b))
+⊢ |(∫ (x : Ω), g x * h x ∂ν) / ∫ (y : Ω), h y ∂ν - ∫ (x : Ω), g x ∂ν| ≤ ω * Real.tanh b</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.FlipContraction.leak">FlipContraction.leak</a> <span class="badge b-sealed">proved</span><pre class="cc">(hP : YangMills.FlipContraction.IsFlip A P C J)
+(hC : ∀ (i j : I), 0 ≤ C i j)
+(hw1 : ∀ j ∈ J, 1 ≤ w j)
+(hW : 0 &lt; W)
+(hwW : ∀ j ∉ J, W ≤ w j)
+(hα0 : 0 ≤ α)
+(hα : α &lt; 1)
+(hrow : ∀ i ∈ J, ∑ j, C i j * w j ≤ α * w i)
+(L : List I)
+(hL : L.Nodup)
+(hLJ : L.toFinset = J)
+(hA : A f)
+(hf : YangMills.FlipContraction.OscBound f d)
+(hd : ∀ (k : I), 0 ≤ d k)
+(hε : 0 &lt; ε)
+⊢ ∃ K,
+  A ((YangMills.FlipContraction.sweep P L)^[K] f) ∧
+    YangMills.FlipContraction.OscBound ((YangMills.FlipContraction.sweep P L)^[K] f)
+        ((YangMills.FlipContraction.sweepVec C L)^[K] d) ∧
+      ∑ j, (YangMills.FlipContraction.sweepVec C L)^[K] d j ≤ ε + YangMills.FlipContraction.mass w d / W</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonFlip.flip_influence">WilsonFlip.flip_influence</a> <span class="badge b-sealed">proved</span><pre class="cc">(haar : MeasureTheory.Measure ↥g.image)
+(β : ℝ)
+(hF : Measurable F)
+(hc : ∀ (U : YangMills.Configuration g l), |F U| ≤ c)
+(hd : YangMills.FlipContraction.OscBound F d)
+(_hne : e&#x27; ≠ e)
+(hUV : ∀ (j : YangMills.Site l × YangMills.Axis), j ≠ e&#x27; → U j = V j)
+⊢ |YangMills.WilsonFlip.flip haar β Finset.univ e F U - YangMills.WilsonFlip.flip haar β Finset.univ e F V| ≤
+  d e&#x27; + Real.tanh (|β| * ↑(YangMills.WilsonFlip.kk e e&#x27;)) * d e</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonFlip.sum_kk_le">WilsonFlip.sum_kk_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(i : YangMills.Site l × YangMills.Axis)
+⊢ ∑ j ∈ Finset.univ.erase i, YangMills.WilsonFlip.kk i j ≤ 18</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonFlip.flip_edge_iff">WilsonFlip.flip_edge_iff</a> <span class="badge b-sealed">proved</span><pre class="cc">(β : ℝ)
+⊢ 18 * Real.tanh β &lt; 1 ↔ β &lt; Real.log (19 / 17) / 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.WilsonFlip.timeDefect_decays_flip">WilsonFlip.timeDefect_decays_flip</a> <span class="badge b-sealed">proved</span><pre class="cc">(hβ : 0 ≤ β)
+(h : 18 * Real.tanh β &lt; 1)
+⊢ ∃ K r,
+  0 &lt; K ∧
+    0 &lt; r ∧
+      ∀ (n : YM.Lattice.Side), 2 ≤ ↑n → YangMills.SliceDoubling.defect YM.timeAxis β ↑n ≤ K * Real.exp (-(r * ↑↑n))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.LetterFlip.letter_eq_flip">LetterFlip.letter_eq_flip</a> <span class="badge b-sealed">proved</span><pre class="cc">(G : YM.Gauge)
+(β : ℝ)
+⊢ YangMills.LatticeLetter.letter G β = 1 - 2 * YangMills.LetterFlip.flipFraction G β</pre></div></div>
+</section>
+<section id="descent"><h2>5. Down the ladder to the base</h2>
+<p class="lede">The compression door: block the own-period torus down the ladder until the coupling lies in the flip's
+range, where the defect decays. The axis below is their coupling: the proved base on the left, their reference coupling
+(read from PLAN.md: 650000) on the right, and between them the SU(2) crossover at time extent 4 that
+<code>scratch_halfturn</code> compares with (2.299, read from its <code>RESULTS.md</code>). Nothing proved crosses it.</p>
+<div class="chart" id="axpic"></div>
+<p class="lede">The descent in an approximation: the Migdal–Kadanoff count of <code>scratch_mkflow/mk_steps.out</code>, the
+number of blockings of scale 2 in four dimensions that bring the SU(2) plaquette coefficient below 0.1. Read from the
+run's file. It has the shape <span class="mono">DescentAt</span> asks; the approximation bounds the step from one side only,
+and the two-sided bound is the open compression. A laboratory, not a proof.</p>
+<div class="chart" id="mkpic"></div>
+<h3>Route R10, as PLAN.md writes it</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>live open input</th><th>what is known against it</th><th>where it joins</th></tr></thead><tbody><tr><td>R10</td><td><a class="mono" href="index.html#/stmt/YangMills.CompressionDoor.FamilyCompressionCorr">CompressionDoor.FamilyCompressionCorr</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span> (weaker than <a class="mono" href="index.html#/stmt/YangMills.CompressionDoor.FamilyCompression">CompressionDoor.FamilyCompression</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span>): <a class="mono" href="index.html#/stmt/YangMills.CompressionDoor.CompressionCorrAt">CompressionCorrAt</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span> (blocking by a scale <code>q</code>, up to a correction <code>C φ^{−a n}</code>), <a class="mono" href="index.html#/stmt/YangMills.CompressionDoor.DescentQAt">DescentQAt</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span></td><td>the base is proved (<a class="mono" href="index.html#/node/YangMills.CompressionDoor.timeDefect_le_uniform">CompressionDoor.timeDefect_le_uniform</a> <span class="badge b-sealed">proved</span>); the descent is asymptotic freedom (Migdal–Kadanoff laboratory: <code>4β − 2</code> blockings to Haar); the compression needs a two-sided bound on bond moving</td><td><a class="mono" href="index.html#/stmt/YangMills.PeriodRateConnected.FamilyPeriodRateConnected">FamilyPeriodRateConnected</a> <span class="badge b-stmt">statement</span><span class="badge b-hyp">hypothesis</span></td></tr></tbody></table></div>
+<div class="card lean"><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.CompressionDoor.CompressionAt">CompressionDoor.CompressionAt</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun g R =&gt;
+  ∀ (β : ℝ),
+    0 ≤ β →
+      0 ≤ R β ∧ ∀ (n : YM.Lattice.Side), YangMills.CompressionDoor.P g β (2 * n) ≤ YangMills.CompressionDoor.P g (R β) n</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.CompressionDoor.DescentAt">CompressionDoor.DescentAt</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun g R b₁ c =&gt;
+  ∀ (C : YM.Family g.core),
+    C.Makes →
+      C.path.levels.clock.kernel.penalty = 1 →
+        ∀ (o : YM.Extraction.Order) (S : YM.Table C.book) (a : YM.Spec.Final C o S),
+          ∀ᶠ (x : ℕ × ℕ) in o.fuse,
+            ∃ j m, C.side x.1 x.2 = 2 ^ j * m ∧ 2 ≤ ↑m ∧ R^[j] (C.beta x.1 x.2) ≤ b₁ ∧ c * ↑↑(C.S.period x.2) ≤ ↑↑m</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.compression_iterate">CompressionDoor.compression_iterate</a> <span class="badge b-sealed">proved</span><pre class="cc">(hR : YangMills.CompressionDoor.CompressionAt g R)
+(j : ℕ)
+(_ : 0 ≤ β)
+(n : YM.Lattice.Side)
+⊢ YangMills.CompressionDoor.P g β (2 ^ j * n) ≤ YangMills.CompressionDoor.P g (R^[j] β) n</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.timeDefect_le_uniform">CompressionDoor.timeDefect_le_uniform</a> <span class="badge b-sealed">proved</span><pre class="cc">(hb0 : 0 ≤ b₁)
+(hb₁ : 18 * Real.tanh b₁ &lt; 1)
+⊢ ∃ K r,
+  0 &lt; K ∧
+    0 &lt; r ∧
+      ∀ (β : ℝ),
+        0 ≤ β → β ≤ b₁ → ∀ (n : YM.Lattice.Side), 2 ≤ ↑n → YangMills.CompressionDoor.P g β n ≤ K * Real.exp (-(r * ↑↑n))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.periodRateAt_of_compression">CompressionDoor.periodRateAt_of_compression</a> <span class="badge b-sealed">proved</span><pre class="cc">(hb0 : 0 ≤ b₁)
+(hb₁ : 18 * Real.tanh b₁ &lt; 1)
+(hc : 0 &lt; c)
+(hR : YangMills.CompressionDoor.CompressionAt g R)
+(hD : YangMills.CompressionDoor.DescentAt g R b₁ c)
+⊢ YangMills.PeriodRateConnected.PeriodRateAt g</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.jointExistenceWithGapConnected_of_compression">CompressionDoor.jointExistenceWithGapConnected_of_compression</a> <span class="badge b-sealed">proved</span><pre class="cc">(h : YangMills.CompressionDoor.FamilyCompression)
+⊢ YangMills.ConnectedStart.JointExistenceWithGapConnected</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.stiffDecorrelationAt_of_aboveFlip">CompressionDoor.stiffDecorrelationAt_of_aboveFlip</a> <span class="badge b-sealed">proved</span><pre class="cc">(hb0 : 0 ≤ b₁)
+(hb₁ : 18 * Real.tanh b₁ &lt; 1)
+⊢ ∃ Y₀ K₀,
+  ∀ {θ Y K : ℝ},
+    1 ≤ Y →
+      Y₀ ≤ Y →
+        (∀ (β : ℝ),
+            0 ≤ β →
+              b₁ &lt; β →
+                ∀ (m : ℕ),
+                  2 ≤ m →
+                    YangMills.StiffnessIteration.StiffAt g β m θ →
+                      ∀ (n : YM.Lattice.Side),
+                        Y * ↑m ≤ ↑↑n →
+                          YangMills.StiffnessDoor.doublingDefect g n β ≤ K * Real.exp (-(↑↑n / (Y * ↑m)))) →
+          YangMills.StiffnessIteration.StiffDecorrelationAt g (fun x =&gt; θ) (fun x =&gt; Y) (max K K₀)</pre></div></div>
+<h3>With a prime scale and vacuum corrections in powers of φ</h3>
+<p class="lede">Blocking by a scale <span class="mono">q</span> (two half-steps of norm <span class="mono">q</span> are the scalar block <span class="mono">q</span>), up to a vacuum correction <span class="mono">C φ^{−a n}</span> at each compression. Along the descent the side grows by <span class="mono">q</span> each step, so the corrections fall geometrically and add up to at most twice the last one; the door still closes. The first door is the case <span class="mono">q = 2</span>, <span class="mono">C = 0</span>.</p>
+<div class="card lean"><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.CompressionDoor.CompressionCorrAt">CompressionDoor.CompressionCorrAt</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun g q R C a =&gt;
+  ∀ (β : ℝ),
+    0 ≤ β →
+      0 ≤ R β ∧
+        ∀ (n : YM.Lattice.Side),
+          YangMills.CompressionDoor.P g β (q * n) ≤
+            YangMills.CompressionDoor.P g (R β) n + YangMills.CompressionDoor.corr C a n</pre></div><div class="ctx"><a class="mono" href="index.html#/stmt/YangMills.CompressionDoor.DescentQAt">CompressionDoor.DescentQAt</a> <span class="badge b-stmt">statement</span><span class="badge v-inc">predicate</span><pre class="cc">fun g q R b₁ c =&gt;
+  ∀ (C : YM.Family g.core),
+    C.Makes →
+      C.path.levels.clock.kernel.penalty = 1 →
+        ∀ (o : YM.Extraction.Order) (S : YM.Table C.book) (a : YM.Spec.Final C o S),
+          ∀ᶠ (x : ℕ × ℕ) in o.fuse,
+            ∃ j m, C.side x.1 x.2 = q ^ j * m ∧ 2 ≤ ↑m ∧ R^[j] (C.beta x.1 x.2) ≤ b₁ ∧ c * ↑↑(C.S.period x.2) ≤ ↑↑m</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.corr_iterate">CompressionDoor.corr_iterate</a> <span class="badge b-sealed">proved</span><pre class="cc">(hR : YangMills.CompressionDoor.CompressionCorrAt g q R C a)
+(j : ℕ)
+(_ : 0 ≤ β)
+(n : YM.Lattice.Side)
+⊢ YangMills.CompressionDoor.P g β (q ^ j * n) ≤
+  YangMills.CompressionDoor.P g (R^[j] β) n + ∑ i ∈ Finset.range j, YangMills.CompressionDoor.corr C a (q ^ i * n)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.corr_sum_le">CompressionDoor.corr_sum_le</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 2 ≤ ↑q)
+(hC : 0 ≤ C)
+(ha : 0 &lt; a)
+(n : YM.Lattice.Side)
+(j : ℕ)
+(hρ : Real.goldenRatio ^ (-(a * ↑↑n)) ≤ 1 / 2)
+⊢ ∑ i ∈ Finset.range j, YangMills.CompressionDoor.corr C a (q ^ i * n) ≤ 2 * C * Real.goldenRatio ^ (-(a * ↑↑n))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.periodRateAt_of_compressionCorr">CompressionDoor.periodRateAt_of_compressionCorr</a> <span class="badge b-sealed">proved</span><pre class="cc">(hq : 2 ≤ ↑q)
+(hCv : 0 ≤ Cv)
+(ha : 0 &lt; a)
+(hb0 : 0 ≤ b₁)
+(hb₁ : 18 * Real.tanh b₁ &lt; 1)
+(hc : 0 &lt; c)
+(hR : YangMills.CompressionDoor.CompressionCorrAt g q R Cv a)
+(hD : YangMills.CompressionDoor.DescentQAt g q R b₁ c)
+⊢ YangMills.PeriodRateConnected.PeriodRateAt g</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.jointExistenceWithGapConnected_of_compressionCorr">CompressionDoor.jointExistenceWithGapConnected_of_compressionCorr</a> <span class="badge b-sealed">proved</span><pre class="cc">(h : YangMills.CompressionDoor.FamilyCompressionCorr)
+⊢ YangMills.ConnectedStart.JointExistenceWithGapConnected</pre></div><div class="ctx"><a class="mono" href="index.html#/node/YangMills.CompressionDoor.familyCompressionCorr_of_compression">CompressionDoor.familyCompressionCorr_of_compression</a> <span class="badge b-sealed">proved</span><pre class="cc">(h : YangMills.CompressionDoor.FamilyCompression)
+⊢ YangMills.CompressionDoor.FamilyCompressionCorr</pre></div></div>
+</section>
+<section id="not"><h2>What is not here</h2>
+<details class="wr"><summary><code>YMGap/CompressionDoor.lean</code>: What it does not do</summary><p class="">The compression and the descent are the renormalisation group, and both are open. The compression asks that the blocked theory at the blocked coupling carries at least the fine defect; with the exact effective action this is an equality, with the Wilson action it is the open comparison of their kernel with its blocking (the step that is open in rh-lean too: coming back up from the base). The descent asks that their coupling reaches the flip's range (<code>β &lt; log(19/17)/2</code>) after a number of blockings no more than <code>log₂</code> of the inverse spacing plus a constant; at weak coupling the running is logarithmic (physics, not Lean), so this is asymptotic freedom carried through the crossover.</p></details>
+<details class="wr"><summary><code>YMGap/WilsonFlip.lean</code>: What it does not do</summary><p class="">It widens the strong end and changes nothing else. The SU(2) crossover at time extent 4 is at <code>β ≈ 2.3</code> (<code>scratch_crossover/RESULTS.md</code>), about forty times <code>1/20</code>, and their family's couplings are above <code>6.5·10⁵</code>. Past <code>log(19/17)/2</code> the influences no longer sum below one: Dobrushin's condition is a strong-coupling condition, and the crossover needs something else (Tom's weak side, the half-step rotation, not started).</p></details>
+<details class="wr"><summary><code>YMGap/FlipContraction.lean</code>: What is not here</summary><p class="">The Wilson flips themselves (the heat-bath kernel of a link of their lattice, its invariance for <code>wilsonLaw</code>, the count of 18 links sharing a plaquette with a link in four dimensions) and the defect bound they give: Dobrushin's condition <code>18 tanh β &lt; 1</code>, that is <code>β &lt; atanh(1/18) ≈ 0.0556</code>, against <code>log(64/63)/4 ≈ 0.0039</code> for the cluster induction (<code>StrongRange</code>). That is the next module.</p></details>
+<details class="wr"><summary><code>YMGap/HalfStep.lean</code>: What is not here</summary><p class="li"><span class="mk">•</span> A measure. The noise kernel is <code>YMGap/HalfStepNoise.lean</code>; Haar measure carried to Haar measure is <code>YMGap/HalfStepHaar.lean</code>.</p><p class="li"><span class="mk">•</span> The lattices of the fifteen classes at level 167 and their half-steps as integer matrices <code>M</code> (from the Brandt module); <code>halfStep</code> takes any <code>M</code>, and none of those is entered here.</p><p class="li"><span class="mk">•</span> Any contraction.</p></details>
+<p class="note">The compression and the descent are open: nothing here crosses the crossover, and the terminal rests on
+the project's one <code>sorry</code>.</p>
+</section>
+<footer>Geometry of 2026-11-23. Every status on this page is read from <code>dag/graph.jsonl</code> and <code>dag/statements.jsonl</code>, written by <code>scripts/graph.py</code> from the compiled project on 2026-11-23: 10102 theorems, 531 statements, 128 doors, 16 theorems proved by <code>sorry</code> (<code>CubeSkeleton.a1gRung_connected</code>, <code>CubeSkeleton.periodDefect_connected</code>, <code>IcosianEveryLevel.ico_trace_every_level</code>, <code>IcosianEveryLevel.iwasawa_zero</code>, <code>IcosianEveryLevel.mass_every_level</code>, <code>IcosianEveryLevel.shadow_every_level</code>, <code>IcosianEveryLevel.trace_two_every_level</code>, <code>IcosianEveryLevel.weil_every_level</code>, <code>ProofPath.componentsNonCentral</code>, <code>ProofPath.componentsSectorDefects</code>, <code>ProofPath.cornerClassInput</code>, <code>ProofPath.decorrelation_connected</code>, <code>ProofPath.oneDoubling_connected</code>, <code>ProofPath.referenceCells_connected</code>, <code>ProofPath.weakAboveCusp_connected</code>, <code>wordLossContraction</code>), all in files the default target does not import. Modules of <code>YMGap/</code> on disk with no theorem in that reading: none. The terminal <code>JointExistenceWithGap</code> is proved only from a <code>sorry</code>; nothing here says the gap is proved. Regenerate: <code>python3 scripts/graph.py</code>, then this page's script.</footer>
+</main>
+<div id="tip"></div>
+<script>
+'use strict';
+const D = {"mk":[[2.0,6],[3.0,10],[4.0,14],[5.0,18],[6.0,22],[8.0,30],[10.0,38],[12.0,46]],"bc":2.299,"ref":650000.0};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : !isFinite(v) ? String(v) : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open, w}],
+//   hlines: [{y, label, color}], vlines: [{x, label, color}], bands: [{y0, y1, label}], xbands: [{x0, x1, label}], marks: [{x, y, label, color}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label || '')}</text>`; });
+  (o.xbands || []).forEach(b => { const x0 = fx(Math.max(b.x0, o.x.min)), x1 = fx(Math.min(b.x1, o.x.max));
+    s += `<rect class="bandr" x="${x0}" y="${m.t}" width="${x1 - x0}" height="${H - m.t - m.b}"/><text x="${(x0 + x1) / 2}" y="${m.t + 13}" text-anchor="middle">${esc(b.label || '')}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { if (h.y < o.y.min || h.y > o.y.max) return; const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.vlines || []).forEach(h => { if (h.x < o.x.min || h.x > o.x.max) return; const x = fx(h.x); s += `<line class="hl" x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${x + 5}" y="${m.t + 12}" fill="${h.color || 'var(--open)'}">${esc(h.label || '')}</text>`; });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', inb = p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max && isFinite(p[1]);
+    if (q.line && q.pts.length > 1){ let d = '', pen = false; q.pts.forEach(p => { if (inb(p)){ d += (pen ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1); pen = true; } else pen = false; });
+      s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${q.w || 1.8}"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`; }
+    if (q.r !== 0 && !(q.line && q.r === undefined)) q.pts.filter(inb).forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  (o.marks || []).forEach(k => { if (k.x < o.x.min || k.x > o.x.max || k.y < o.y.min || k.y > o.y.max) return; const c = k.color || 'var(--ink)';
+    s += `<circle cx="${fx(k.x).toFixed(1)}" cy="${fy(k.y).toFixed(1)}" r="4.5" fill="${c}" stroke="var(--panel)" stroke-width="1.5"/><text class="hl-t" x="${(fx(k.x) + 8).toFixed(1)}" y="${(fy(k.y) - 7).toFixed(1)}" fill="${c}">${esc(k.label || '')}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || (Number.isInteger(b.v) ? String(b.v) : fmt(b.v, 3)))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+// a free drawing: frame(W, H, x0, x1, y0, y1) gives {X, Y, s} maps from data to pixels with equal or free scales
+function frame(W, H, x0, x1, y0, y1, pad = 14){ const X = v => pad + (v - x0) / (x1 - x0) * (W - 2 * pad), Y = v => H - pad - (v - y0) / (y1 - y0) * (H - 2 * pad); return {X, Y, W, H}; }
+const pathOf = (pts, F) => pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ',' + F.Y(p[1]).toFixed(1)).join('');
+// a slider bound to a readout: slider(id, v => {...}) calls back with the number now and on every input
+function slider(id, cb){ const el = $(id), run = () => cb(+el.value); el.addEventListener('input', run); run(); }
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+// a link to a place on this page scrolls by script, so it also works where the page is shown as a snapshot (a data: URL has no fragment navigation)
+document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+  let id = a.getAttribute('href').slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (!el) return;
+  ev.preventDefault(); el.scrollIntoView({block: 'start'}); if (location.protocol !== 'data:'){ try { history.pushState(null, '', '#' + encodeURIComponent(id)); } catch (e) {} } });
+addEventListener('popstate', () => { let id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch (e) {} const el = id && document.getElementById(id); if (el) el.scrollIntoView({block: 'start'}); else if (!id) scrollTo(0, 0); });
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const PHI = (1 + Math.sqrt(5)) / 2;
+const stat = (v, l) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+
+// 1. the half-step rotation on a plane of the integer quaternions
+function divisible(a, b, k){ for (let j = 0; j < k; j++){ if (((a + b) % 2 + 2) % 2) return false; const na = (a + b) / 2, nb = (b - a) / 2; a = na; b = nb; } return true; }
+function alphaPow(k){ let re = 1, im = 0; for (let j = 0; j < k; j++){ const r = re - im, i = re + im; re = r; im = i; } return [re, im]; }
+function drawHalf(k){
+  const W = 620, H = 380, S = 22, cx = W / 2, cy = H / 2;
+  let s = '';
+  for (let x = -13; x <= 13; x++) for (let y = -8; y <= 8; y++){
+    const px = cx + x * S, py = cy - y * S; if (px < 8 || px > W - 8 || py < 8 || py > H - 8) continue;
+    s += divisible(x, y, k) ? `<circle cx="${px}" cy="${py}" r="5" fill="var(--c4)" data-tip="${x} + ${y}i, a point of α^${k} ℤ[i]"/>`
+                            : `<circle cx="${px}" cy="${py}" r="1.8" fill="var(--muted)"/>`;
+  }
+  const [a, b] = alphaPow(k), ok = Math.abs(a) <= 13 && Math.abs(b) <= 8;
+  if (ok){
+    s += `<line x1="${cx}" y1="${cy}" x2="${cx + a * S}" y2="${cy - b * S}" stroke="var(--c2)" stroke-width="2.4"/>`;
+    s += `<line x1="${cx}" y1="${cy}" x2="${cx - b * S}" y2="${cy - a * S}" stroke="var(--c3)" stroke-width="2.4"/>`;
+  }
+  $('halfpic').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The coarse lattice after k half-steps">${s}</svg>`;
+  const fac = ['1', '1 + i', '2i', '−2 + 2i', '−4', '−4 − 4i', '−8i', '8 − 8i', '16'][k];
+  $('kv').textContent = k;
+  $('st1').innerHTML = stat(fmt(Math.pow(Math.SQRT2, k), 4), 'scale √2^k') + stat((45 * k) + '°', 'turn 45° · k') + stat(fac, 'αᵏ, α = 1 + i')
+    + stat(k % 2 === 0 ? 'the doubling ' + (k / 2) + '×' : 'between two', 'up to the turn');
+  $('halfnote').textContent = k === 0 ? 'The fine lattice.'
+    : k % 2 ? 'An odd number of half-steps: the coarse lattice is turned by an odd multiple of 45°, not a cubic sublattice (HalfStep.coarsePeriod_not_cubic).'
+    : 'An even number: αᵏ = (2i)^(k/2), the doubling taken k/2 times with k/2 quarter turns (two_halfSteps, four_halfSteps). Their torus does not see the turns (TorusSymmetry.torusL_perm), so this is the compression of CompressionAt taken k/2 times.';
+}
+
+// 2. the Wick rotation on the (q+1)-regular tree
+function drawWick(q){
+  const s = Math.sqrt(q), g = (s - 1) * (s - 1), us = 0.5 * Math.log(q), umax = 1.7;
+  const rot = [], wick = [];
+  for (let i = 0; i <= 160; i++){ const t = Math.PI * i / 160; rot.push([t, q + 1 - 2 * s * Math.cos(t)]); }
+  for (let i = 0; i <= 160; i++){ const u = umax * i / 160; wick.push([-u, q + 1 - 2 * s * Math.cosh(u)]); }
+  const ymin = Math.min(-1, q + 1 - 2 * s * Math.cosh(umax)), ymax = (s + 1) * (s + 1) * 1.05;
+  plot($('wickpic'), {w: 620, h: 330, aria: 'Rotation and Wick rotation',
+    x: {min: -umax, max: Math.PI, label: 'imaginary angle θ = iu  ←  0  →  real angle θ', fmt: v => v < 0 ? 'iu=' + fmt(-v, 2) : fmt(v, 2)},
+    y: {min: ymin, max: ymax, label: 'energy q + 1 − 2√q cos θ'},
+    hlines: [{y: 0, label: 'zero', color: 'var(--muted)'}],
+    series: [{pts: rot, color: 'var(--c2)', line: true, r: 0}, {pts: wick, color: 'var(--c1)', line: true, r: 0}],
+    marks: [{x: 0, y: g, label: 'the gap (√q − 1)²', color: 'var(--c3)'}, {x: -us, y: 0, label: 'the vacuum, u = ½ log q', color: 'var(--c1)'}]});
+  $('qv').textContent = q + (q === 3 ? ' (strong)' : q === 5 ? ' (weak)' : '');
+  $('st2').innerHTML = stat(fmt(g, 4), 'gap (√q − 1)² = q + 1 − 2√q') + stat(fmt(us, 4), 'vacuum at u = ½ log q')
+    + stat(fmt(2 * s / (q + 1), 4), 'contraction 2√q/(q+1) = sech(½ log q)') + stat(fmt((s + 1) * (s + 1), 4), 'top of the rotation (√q + 1)²');
+}
+
+// 3. the E8 ladder: a point of the icosians with par = perp = A, stepped k levels
+function drawLadder(){
+  const A = +$('A').value, k = +$('lev').value, N = A * A;
+  const lo = 1e-4 * N, hi = 1e4 * N, hyp = [], orbit = [];
+  for (let i = 0; i <= 120; i++){ const p = Math.pow(10, Math.log10(lo) + (Math.log10(hi) - Math.log10(lo)) * i / 120); hyp.push([p, N / p]); }
+  for (let j = -6; j <= 6; j++){ const p = A * Math.pow(PHI, 2 * j); orbit.push([p, N / p, `level ${j}: par = ${fmt(p, 4)}, perp = ${fmt(N / p, 4)}`]); }
+  const par = A * Math.pow(PHI, 2 * k), perp = A * Math.pow(PHI, -2 * k);
+  plot($('ladpic'), {w: 620, h: 360, aria: 'The E8 ladder',
+    x: {min: lo, max: hi, log: true, label: 'par (the reduced norm at φ)'}, y: {min: lo, max: hi, log: true, label: 'perp (at its conjugate)'},
+    series: [{pts: [[lo, lo], [hi, hi]], color: 'var(--muted)', line: true, r: 0, dash: true},
+             {pts: hyp, color: 'var(--c4)', line: true, r: 0}, {pts: orbit, color: 'var(--c4)', r: 3.2}],
+    marks: [{x: par, y: perp, label: k === 0 ? 'the perfect lattice, touch 0' : (k > 0 ? 'up ' + k : 'down ' + (-k) + ': the squeeze'), color: 'var(--c2)'}]});
+  $('Av').textContent = A; $('levv').textContent = k;
+  $('st3').innerHTML = stat(fmt(par, 4), 'par = A φ^{2k}') + stat(fmt(perp, 4), 'perp = A φ^{−2k}') + stat(String(N), 'N = par · perp, kept')
+    + stat(fmt(2 * k * Math.log(PHI), 4), 'touch ½ log(par/perp) = 2k log φ') + stat(fmt(Math.pow(PHI, -4 * k), 4), 'propagator perp/par = φ^{−4k}')
+    + stat(fmt(Math.sqrt(5) / 3, 4), 'one level: a boost of speed √5/3');
+}
+
+// 4. the flip at the base
+function drawFlip(b){
+  const t = Math.tanh(b), pts = [];
+  for (let i = 0; i <= 200; i++){ const x = 0.1 * i / 200; pts.push([x, 18 * Math.tanh(x)]); }
+  const e1 = Math.exp(-4) / 252, e2 = Math.log(64 / 63) / 4, e3 = Math.log(19 / 17) / 2;
+  plot($('flippic'), {w: 620, h: 300, aria: 'The row sum of the influences',
+    x: {min: 0, max: 0.1, label: 'their coupling β'}, y: {min: 0, max: 2, label: 'Σ over the 18 neighbours of tanh β'},
+    hlines: [{y: 1, label: 'one: Dobrushin’s condition', color: 'var(--open)'}],
+    vlines: [{x: e2, label: 'StrongRange', color: 'var(--muted)'}, {x: e3, label: 'the flip’s edge', color: 'var(--c3)'}],
+    xbands: [{x0: 0, x1: e3, label: 'the base'}],
+    series: [{pts, color: 'var(--c1)', line: true, r: 0}], marks: [{x: b, y: 18 * t, label: 'β = ' + fmt(b, 3), color: 'var(--c2)'}]});
+  $('bv').textContent = fmt(b, 3);
+  const ok = 18 * t < 1;
+  $('st4').innerHTML = stat(fmt(t, 4), 'one neighbour’s influence tanh β') + stat(fmt(18 * t, 4), 'the row sum 18 tanh β')
+    + stat(ok ? 'yes' : 'no', 'in the base: the defects decay') + stat(fmt(e3, 4), 'the edge log(19/17)/2')
+    + stat(fmt(e1, 3), 'StrongDefect’s edge e^{−4}/252');
+}
+
+// 5. down the ladder to the base
+function drawDescent(){
+  const e3 = Math.log(19 / 17) / 2, bc = D.bc, ref = D.ref, xmax = 1e9;
+  const vl = [{x: e3, label: 'flip edge', color: 'var(--c3)'}], mk = [];
+  if (bc){ vl.push({x: bc, label: '', color: 'var(--open)'}); mk.push({x: bc, y: 0.55, label: 'SU(2) crossover, β ≈ ' + bc + ' (lab)', color: 'var(--open)'}); }
+  if (ref){ vl.push({x: ref, label: '', color: 'var(--c1)'}); mk.push({x: ref, y: 0.25, label: 'their reference coupling', color: 'var(--c1)'}); }
+  plot($('axpic'), {w: 620, h: 210, aria: 'The coupling axis',
+    x: {min: 1e-5, max: xmax, log: true, label: 'their coupling β (log)', ticks: [1e-4, 1e-2, 1, 1e2, 1e4, 1e6, 1e8], fmt: v => '10^' + Math.round(Math.log10(v))}, y: {min: 0, max: 1, label: '', ticks: []},
+    xbands: [{x0: 1e-5, x1: e3, label: 'proved: the base'}].concat(ref ? [{x0: ref, x1: xmax, label: ''}] : []),
+    vlines: vl, marks: mk, series: []});
+  plot($('mkpic'), {w: 620, h: 300, aria: 'Blockings to Haar',
+    x: {min: 0, max: Math.max(...D.mk.map(p => p[0])) * 1.08, label: 'their coupling β (SU(2))'},
+    y: {min: 0, max: Math.max(...D.mk.map(p => p[1])) * 1.12, label: 'blockings to a₁/₂ < 0.1'},
+    series: [{pts: D.mk.map(p => [p[0], p[1], `β = ${p[0]}: ${p[1]} blockings`]), color: 'var(--c2)', r: 4.5}]});
+}
+
+slider('k', drawHalf); slider('q', drawWick);
+$('A').addEventListener('input', drawLadder); $('lev').addEventListener('input', drawLadder); drawLadder();
+slider('beta', drawFlip); drawDescent();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+'YangMills.CompressionDoor.compression_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CompressionDoor.doublingDefect_le_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CompressionDoor.timeDefect_le_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CompressionDoor.periodRateAt_of_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CompressionDoor.jointExistenceWithGapAt_of_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CompressionDoor.familyPeriodRateConnected_of_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CompressionDoor.jointExistenceWithGapConnected_of_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CompressionDoor.stiffDecorrelationAt_of_aboveFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CompressionDoor.corr_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CompressionDoor.corr_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CompressionDoor.periodRateAt_of_compressionCorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CompressionDoor.jointExistenceWithGapAt_of_compressionCorr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CompressionDoor.jointExistenceWithGapConnected_of_compressionCorr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CompressionDoor.familyCompressionCorr_of_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

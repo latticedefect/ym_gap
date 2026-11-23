@@ -46,7 +46,7 @@ PAGES = [('lab.html', 'Where the gap lives: a lab'), ('lfun.html', 'Characters a
          ('area.html', 'Area law, vortices and the start'), ('sheet.html', 'The area law in 3D'),
          ('seven.html', 'The coarse loop and order seven'), ('sectors.html', 'Line A’s start: ℤ/2 sectors'),
          ('cube.html', 'The cube route'), ('path.html', 'The proof path'),
-         ('attack.html', 'The attack'),
+         ('routes.html', 'Routes, reassessed'), ('compression.html', 'Compression: the geometry'), ('attack.html', 'The attack'),
          ('index.html#/live', 'Statement graph →')]
 
 

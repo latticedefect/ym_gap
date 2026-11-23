@@ -39,9 +39,13 @@ so `2L · g` is of order one, and nothing contracts. That is the deconfined side
 is the vacuum's finite-size energy turning from a power law to an exponential: a statement about the ground state
 alone. Not proved, along the family or anywhere off strong coupling.
 
+**Corrected the same day** (`ThermalWiring.wilsonVac_split`): on their tori the vacuum term is a sum of time defects
+along the spatial axes, so in a gapped theory it is of the order of the seed, not of its square. The recursion keeps
+the defect small at the rate of the vacuum term; `collapses` (no vacuum term) is not the gapped case.
+
 **What is not here.** The link to their lattice: that their `periodZ` at spatial side `L` is the trace of a countable
 spectrum (plan steps T5, T6, as in `TraceCountable`), and the chessboard bound at fixed period from
-`TorusExtension.torus_positivity`.
+`TorusExtension.torus_positivity`. The second and the law without the spectrum: `ThermalWiring`, the same day.
 -/
 
 set_option autoImplicit false

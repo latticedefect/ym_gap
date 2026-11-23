@@ -8424,6 +8424,11 @@ stop feeling the torus:
 So the crossover is the vacuum's finite-size energy turning from a power law into an exponential: a statement about
 the ground state alone. It is open.
 
+**Corrected the same day** (`ThermalWiring.wilsonVac_split`, next section). The vacuum term is not a second, smaller
+quantity: on their tori it is a sum of time defects along the spatial axes. In a gapped theory it is exponentially
+small, but of the order of the seed, not of its square. The recursion keeps the defect small, at the rate of the
+vacuum term; it does not collapse doubly exponentially.
+
 **Not here.** The link to their lattice: it is in `ThermalWiring` (next section), without the spectrum.
 
 ## Compression squares the thermal defect, on their partition functions (2026-11-22)
@@ -8446,9 +8451,24 @@ down). This module runs the law on those partition functions, trace by trace.
 * **`wilson_stays_small`**: at one coupling, along the sides `n = 2^j m₀` at the torus's own period. A seed
   `D_{m₀}(m₀) ≤ ε ≤ 1/128`, with vacuum terms at most `ε/2`, keeps `D_n(n) ≤ ε` at every `j`.
 
-**What it leaves.** Two things, both open:
-* **The vacuum term.** The free energy per unit time of the spatial torus at long periods has to stop feeling the
-  torus.
+**The vacuum term is thermal** (Tom, the same day: "Yes, prove it"; `vac_split`, `wilsonVac_split`,
+`wilson_one_doubling_axes`). Doubling the three spatial sides one at a time splits the vacuum term exactly:
+`8 log Z_m(M) − log Z_{2m}(M) = 4 d₁ + 2 d₂ + d₃`. On their lattice each `d_i` is a time defect along a spatial axis
+(`TorusExtension.torusL_line`: the torus read with that axis as time). It is the thermal defect at period `m` of a
+torus that is long (`M`) in their time direction, with cross-sections `(M, m, m)`, `(M, 2m, m)` and `(M, 2m, 2m)`. So
+the change of the vacuum energy under compression is the thermal defect turned by 90°. The one-doubling law becomes
+`D_{2m}(2N) ≤ 64 D_m(N)² + 2 (4 d₁ + 2 d₂ + d₃)/2^k`, with every term a time defect.
+
+**What it leaves** (a reading, not proved). Two things, both open:
+* **The vacuum term.** It is not smaller than the seed:
+  * In a confined theory with lightest mass `μ`, the seed and each `d_i` are one excitation at scale `m`, of order
+    `e^{−μm}` times the volume. At the torus's own period the vacuum term is then a multiple of the seed, not of its
+    square.
+  * So the squaring is not what carries the recursion. The law says that confinement at temperature `1/m`, on tori
+    whose sides are at least `m` and per unit length of the long side, gives confinement at temperature `1/(2m)` on
+    the doubled torus. The rate is the vacuum term's, about half the mass.
+  * The open input is one quantity on tori of every shape: the thermal defect at period `m`, along any axis, of a
+    torus whose other sides are at least `m`, per unit length of the long one, small with a rate.
 * **The family.** The ladder runs at one coupling, but the family's tori change coupling with the lattice. So the seed
   has to be found at each coupling, at a side that is physically fixed (a torus larger than `1/T_c`). And the rate
   that `PeriodRateConnected` asks for needs the vacuum terms to fall exponentially in the physical size, not only to

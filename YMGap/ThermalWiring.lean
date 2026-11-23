@@ -33,9 +33,20 @@ of the whole torus: **compression squares the thermal defect, up to the vacuum's
 partition functions, every coupling, no hypothesis. **`wilson_stays_small`** is the ladder at one coupling: a seed
 `D_{m₀}(m₀) ≤ ε ≤ 1/128` and vacuum terms at most `ε/2` keep `D_n(n) ≤ ε` at every side `n = 2^j m₀`.
 
-**What it leaves.** Two things, both open. The vacuum term: `8 log Z_m(M) − log Z_{2m}(M)` small against `2^k`, i.e.
-the free energy per unit time of the spatial torus at long periods stops feeling the torus. That is the open crossover
-in its ground-state form (`ThermalContraction`, docstring). And the family: the ladder runs at one coupling, while the
+**The vacuum term is thermal** (Tom, the same day: "Yes, prove it"). `vac_split`: doubling the spatial sides one at
+a time, `8 F(m, M) − F(2m, M) = 4 D₁ + 2 D₂ + D₃`. On their lattice (`D_torus`, `wilsonVac_split`) each `D_i` is
+`axisDefect`: the time defect at period `m` along the spatial axis of the direction `i` (`torusL_line`), of the torus
+that is long (`M`) in their time direction, cross-sections `(M, m, m)`, `(M, 2m, m)`, `(M, 2m, 2m)`. So
+**`wilson_one_doubling_axes`**: `D_{2m}(2N) ≤ 64 D_m(N)² + 2 (4 d₁ + 2 d₂ + d₃)/2^k`, every term a time defect. The
+change of the vacuum energy under compression is the thermal defect turned by 90°.
+
+**What it leaves** (a reading, not proved). Two things, both open. The vacuum term is not smaller than the seed: in a
+confined theory with lightest mass `μ` both are one excitation at scale `m`, of order `e^{−μm}` times the volume, so at
+the torus's own period the vacuum term is a multiple of the seed, not of its square. The squaring does not carry the
+recursion: the law carries confinement from temperature `1/m` (on tori with sides at least `m`, per unit length of the
+long side) to temperature `1/(2m)`, at the rate of the vacuum term, about half the mass. The open input is that one
+quantity on tori of every shape. This corrects the reading in `ThermalContraction` ("exponentially small, and the
+recursion runs"): it runs, but it does not collapse. And the family: the ladder runs at one coupling, while the
 family's tori change coupling with the lattice, so the seed has to be found at each coupling at a side that is
 physically fixed (a torus larger than `1/T_c`), and the rate `e^{−Δ·period}` asked by `PeriodRateConnected` needs the
 vacuum terms to fall exponentially in the physical size, not only to stay small.
@@ -214,11 +225,44 @@ theorem stays_small (hP : Positivity L) {m₀ : ℕ} {ε : ℝ} (hε : ε ≤ 1 
     rw [show 2 * (2 ^ j * m₀) = 2 ^ (j + 1) * m₀ by ring] at h hV'
     nlinarith [mul_le_mul ih ih ha0 hε0, mul_nonneg hε0 (sub_nonneg.mpr hε)]
 
-/-! ## 2. On their partition functions -/
+/-! ## 2. The vacuum term, direction by direction -/
+
+/-- The box between `box M m` and `box M (2m)` with the first spatial side doubled. -/
+def b₁ (M m : ℕ) : Fin 4 → ℕ := Function.update (CubicRoute.box M m) 1 (2 * m)
+
+/-- The box with the first two spatial sides doubled. -/
+def b₂ (M m : ℕ) : Fin 4 → ℕ := Function.update (b₁ M m) 2 (2 * m)
+
+/-- **The vacuum term is three spatial doubling defects at the long period**, the spatial sides doubled one at a
+time: `8 F(m, M) − F(2m, M) = 4 D₁(box M m) + 2 D₂(b₁) + D₃(b₂)`. -/
+theorem vac_split (m M : ℕ) :
+    8 * F L m M - F L (2 * m) M
+      = 4 * D L 1 (CubicRoute.box M m) + 2 * D L 2 (b₁ M m) + D L 3 (b₂ M m) := by
+  have e1 : Function.update (CubicRoute.box M m) 1 (2 * CubicRoute.box M m 1) = b₁ M m := by
+    have : CubicRoute.box M m 1 = m := by simp [CubicRoute.box]
+    rw [this]; rfl
+  have e2 : Function.update (b₁ M m) 2 (2 * b₁ M m 2) = b₂ M m := by
+    have : b₁ M m 2 = m := by simp [b₁, CubicRoute.box]
+    rw [this]; rfl
+  have e3 : Function.update (b₂ M m) 3 (2 * b₂ M m 3) = CubicRoute.box M (2 * m) := by
+    funext j
+    fin_cases j <;> simp [b₂, b₁, CubicRoute.box]
+  unfold D F
+  rw [e1, e2, e3]
+  ring
+
+theorem V_split (m N k : ℕ) :
+    V L m N k = 2 * (4 * D L 1 (CubicRoute.box (2 ^ k * (2 * N)) m) + 2 * D L 2 (b₁ (2 ^ k * (2 * N)) m)
+      + D L 3 (b₂ (2 ^ k * (2 * N)) m)) / 2 ^ k := by
+  unfold V
+  rw [vac_split]
+
+/-! ## 3. On their partition functions -/
 
 section Wilson
 
 open YM YM.Lattice YM.Wilson YM.Slice YangMills.SliceGaussLaw YangMills.TorusExtension
+open YangMills.TorusLeaf YangMills.TorusLattice
 
 variable (G : Gauge) {β : ℝ}
 
@@ -287,6 +331,51 @@ theorem wilson_stays_small (hβ : 0 ≤ β) (m₀ : Side) {ε : ℝ} (hε : ε �
   have h := stays_small hP hε hk h0' hV' j
   rw [← hc j, P_torus G _ (2 ^ j * m₀ : Side).pos] at h
   exact h
+
+/-- **The time defect along the axis that carries the direction `i`** of the four-period torus `x`: the transfer
+along that axis over its own cross-section (`TorusLeaf.gL`), `2 gL(x_i) − gL(2 x_i)`; zero if a period is zero. For
+`i ≠ 0` the axis is spatial and the torus is read with it as time: a thermal defect at period `x_i`. -/
+def axisDefect (β : ℝ) (i : Fin 4) (x : Fin 4 → ℕ) : ℝ :=
+  if h : ∀ j, 0 < x j then
+    2 * gL G (axisOf i) (rest (axisOf i) (periodsOf x h)) β (x i)
+      - gL G (axisOf i) (rest (axisOf i) (periodsOf x h)) β (2 * x i)
+  else 0
+
+/-- Every doubling defect of the extension is the time defect along its own axis. -/
+lemma D_torus (x : Fin 4 → ℕ) (i : Fin 4) : D (torusL G β) i x = axisDefect G β i x := by
+  by_cases hx : ∀ j, 0 < x j
+  · have h1 := torusL_line G β hx i (axisOf i) rfl (x i)
+    rw [Function.update_eq_self] at h1
+    unfold D axisDefect
+    rw [dif_pos hx, h1, torusL_line G β hx i (axisOf i) rfl (2 * x i)]
+  · unfold D axisDefect
+    rw [dif_neg hx, torusL_of_not_pos G β hx, torusL_of_not_pos G β (not_pos_update hx i)]
+    norm_num
+
+lemma axisDefect_nonneg (hβ : 0 ≤ β) (i : Fin 4) (x : Fin 4 → ℕ) : 0 ≤ axisDefect G β i x := by
+  rw [← D_torus]
+  exact (torus_positivity G β hβ).nonneg i x
+
+/-- **The vacuum term on their tori is thermal**: with `M = 2^k · 2N`, it is `2 (4 d₁ + 2 d₂ + d₃)/2^k`, where `d_i`
+is the time defect at period `m` along the spatial axis of the direction `i`, of the torus that is long (`M`) in
+their time direction: cross-sections `(M, m, m)`, `(M, 2m, m)`, `(M, 2m, 2m)`. -/
+theorem wilsonVac_split (m : Side) {N : ℕ} (hN : 0 < N) (k : ℕ) :
+    wilsonVac G β m N k
+      = 2 * (4 * axisDefect G β 1 (CubicRoute.box (2 ^ k * (2 * N)) m)
+          + 2 * axisDefect G β 2 (b₁ (2 ^ k * (2 * N)) m) + axisDefect G β 3 (b₂ (2 ^ k * (2 * N)) m)) / 2 ^ k := by
+  rw [← V_torus G m hN k, V_split, D_torus, D_torus, D_torus]
+
+/-- **One doubling with the vacuum term read as thermal defects**: on their tori, if `D_m(N) ≤ 1/16`, then for every
+`k ≥ 1`, `D_{2m}(2N) ≤ 64 D_m(N)² + 2 (4 d₁ + 2 d₂ + d₃)/2^k`, the `d_i` the time defects at period `m` along the
+three spatial axes of the tori long in their time direction (`wilsonVac_split`). -/
+theorem wilson_one_doubling_axes (hβ : 0 ≤ β) (m : Side) {N : ℕ} (hN : 0 < N) {k : ℕ} (hk : 1 ≤ k)
+    (hp : SliceDoubling.defect (G := G) (n := m) YM.timeAxis β N ≤ 1 / 16) :
+    SliceDoubling.defect (G := G) (n := 2 * m) YM.timeAxis β (2 * N)
+      ≤ 64 * SliceDoubling.defect (G := G) (n := m) YM.timeAxis β N ^ 2
+        + 2 * (4 * axisDefect G β 1 (CubicRoute.box (2 ^ k * (2 * N)) m)
+          + 2 * axisDefect G β 2 (b₁ (2 ^ k * (2 * N)) m) + axisDefect G β 3 (b₂ (2 ^ k * (2 * N)) m)) / 2 ^ k := by
+  rw [← wilsonVac_split G m hN k]
+  exact wilson_one_doubling G hβ m hN hk hp
 
 end Wilson
 

@@ -1,0 +1,8 @@
+beta=  2.0  steps to a_1/2 < 0.1:   6   2^steps = 64
+beta=  3.0  steps to a_1/2 < 0.1:  10   2^steps = 1.02e+03
+beta=  4.0  steps to a_1/2 < 0.1:  14   2^steps = 1.64e+04
+beta=  5.0  steps to a_1/2 < 0.1:  18   2^steps = 2.62e+05
+beta=  6.0  steps to a_1/2 < 0.1:  22   2^steps = 4.19e+06
+beta=  8.0  steps to a_1/2 < 0.1:  30   2^steps = 1.07e+09
+beta= 10.0  steps to a_1/2 < 0.1:  38   2^steps = 2.75e+11
+beta= 12.0  steps to a_1/2 < 0.1:  46   2^steps = 7.04e+13

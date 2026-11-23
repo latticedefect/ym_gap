@@ -276,6 +276,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/SectorResonance.lean` | on `ResonanceDoor.lean` and `FluxCost.lean`: **route R9 sector by sector**. Theorem (`sum_sector_closed`: the flux sectors add up to the kernel; `sector_heat_zero`, `sectorQuad_zero_zero`, `sectorQuad_zero_ne`: at `β = 0` the sector `0` is the constant kernel and every excited sector is zero; `sectorQuad_neg`, `resonanceFree_neg`: the sector `−e` is the conjugate of `e`, so they cross together; `sliceRatio_of_sectorResonanceFree`: the union of the sector spectra gives `SliceRatio`; `familySliceGapInput_of_sectorResonanceFree`); Conjecture (`SectorResonanceFree`, `FamilySectorResonanceFree`, open: no crossing of `e^{−Δa}` times the top of the sector `0` in any flux sector along `[0, β]`). Doors: `jointExistenceWithGap_of_sectorResonanceFree` (with T7), `_sectorResonanceFree_thermal` |
 | `YMGap/LevelCount.lean` | on `PeriodRateConnected.lean`: **a gap and a count of the low levels give the period rate**. Theorem (`excited_le_of_count`: a gap `t₀` and a count growing like `A e^{b(t−t₀)}` bound the excited weight; `p_le_two_excited`; `defect_le_of_levelCount`; `periodRate_of_levelCount`, `periodRateAt_of_levelCountAt`); Conjecture (`SliceLevelCount`, `LevelCountAlong`, `LevelCountAt`, `FamilyLevelCountConnected` open; `FamilyLevelCount` false, `not_levelCount`). Doors: `jointExistenceWithGapConnected_of_levelCount`, `jointExistenceWithGap_of_levelCount` |
 | `YMGap/ClassCount.lean` | on `LevelCount.lean`, `Ramanujan167a.lean`, `InertiaFlow.lean`: **the count door on the class walks of degree 4 and 6 at level 167** (strong `q = 3`, weak `q = 5`). Theorem. `sym_contracts` (Ramanujan in the frame of the masses), `eig_one_or_le`, `eig_one_unique`, `classSpectrum` (top `1`), `classSpectrum_gap`, `classSpectrum_count`, `classSpectrum_excited`, `classSpectrum_p`, `strong_p`, `weak_p`, `composite_contracts`, `strong_weak_composite` (`5/12`); the gap as the difference of the degree and Ramanujan's bound: `ham_vac`, `ham_gap`, `energy_zero_or_ge`, `ham_kernel`, `strong_gap` (`(√3 − 1)²`), `weak_gap` (`4/φ²`, `weak_gap_golden`), `gap_grows`, `composite_gap` (`24 − 4√15`) |
+| `YMGap/StrongRange.lean` | on `StrongThermal.lean`: **the strong end widened to `β < log(64/63)/4 ≈ 3.9·10⁻³`**, more than fifty times the range of `StrongDefect`. Theorem. `RangeAt`, `smallCoupling_iff`, `smallCoupling_le`, `doublingDefect_le_rate`, `lt_edge_iff`, `le_edge_of_le`, `rangeAt_of_lt`, `doublingDefect_decays`, `fifty_times_wider`, `timeDefect_le_rate`, `timeDefect_decays`, `vortexDeficit_le_rate`, `stiffDecorrelationAt_of_aboveRange` |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
 | `YMGap/SpaceTick.lean` | on `CubicRoute.lean`: **the tick for any transfer kernel, and along every axis**. Theorem. `odd_double_le`, `dfc_double_le`, `lineL_sq`, `axisOdd_double_le`, `axis_tick`, `axis_defect_double_le`. Not on a route |
@@ -8537,6 +8538,29 @@ record already runs that start along their blocks to the terminal, with every st
 bounded shape, at the family's own coupling and side, with a rate in the physical size. These are the quantities the
 SU(2) laboratory saw jump at deconfinement. It is stronger than `PeriodRateConnected`, which asks only for the first
 of the four. Open.
+
+## The strong end, widened (2026-11-22)
+
+Tom, 2026-11-22: "continue the proof tell me what you need", then "Widen the strong end". Module `StrongRange`; axioms
+receipt `scratch_strongrange/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+`StrongDefect` bounds the box defect `D(n) = log Z(n) − log Z(2n)/16` by `48 (22/21)^{384} β n⁴ λ^{⌊(n−2)/2⌋−1}`,
+`λ = 63 (e^{4β} − 1)`, and then asks `λ ≤ e^{−4}`, which is `β ≤ e^{−4}/252 ≈ 7.3·10⁻⁵`. That restriction only made the
+rate come out as `e^{−n}`. The bound decays as soon as `λ < 1`.
+
+**What is proved,** every gauge group, every side `n ≥ 2`:
+* **`doublingDefect_le_rate`**: if `λ ≤ e^{−2s}` with `s > 0`, then `|D(n)| ≤ K(s) e^{−sn/2}`, with
+  `K(s) = 18432 (22/21)^{384} e^{5s}/s⁴`. The old range is the case `s = 2` (`smallCoupling_iff`).
+* **`doublingDefect_decays`**, **`timeDefect_decays`**: for every `0 ≤ β < log(64/63)/4`, the box defect and the
+  time defect at the torus's own period (the Rényi-2 entropy of the thermal state) fall like `K e^{−rn}` with `r > 0`.
+  The edge is above `1/256 ≈ 3.9·10⁻³` (`le_edge_of_le`), more than fifty times the old one (`fifty_times_wider`).
+* `vortexDeficit_le_rate`: the mean vortex deficit, likewise.
+* **`stiffDecorrelationAt_of_aboveRange`**: P3 is open only above `RangeAt s`, for any `s > 0`, with `Y ≥ max 1 (1/s)`.
+
+**Where it stops.** The method is the cluster induction of `ClusterBound`, with 21 plaquettes meeting a plaquette. Its
+best constant is `21 (22/21)^{21} ≈ 55.8` in place of `63`, which would move the edge only to about `4.4·10⁻³`. The
+SU(2) crossover at time extent 4 is at `β ≈ 2.3`, about 600 times higher, and their family's couplings are above
+`6.5·10⁵`. Going further needs a different expansion.
 
 ## Build
 

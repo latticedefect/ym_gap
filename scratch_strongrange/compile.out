@@ -1,0 +1,1 @@
+YMGap/StrongRange.lean:132:83: warning: exponent 384 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold

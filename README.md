@@ -8315,7 +8315,32 @@ statement.
 
 **Not here.** A bound on `s(n)` for the Wilson transfer operator. At strong coupling it would come from a cluster
 expansion of their heat-kernel trace `SliceGaussLaw.periodZ`, the time-doubling analogue of `StrongDefect`. Along the
-family it is open.
+family it is open. (Done the same day without that expansion: next section.)
+
+## The thermal input at strong coupling: the thermal state is nearly pure (2026-11-22)
+
+Tom, 2026-11-22: "Yes, build it". Module `StrongThermal`; axioms receipt `scratch_strongthermal/axioms.out`
+(`propext`, `Classical.choice`, `Quot.sound`).
+
+The quantity is the time defect at the torus's own period, `P(n) = 2 log Z(n) − log Z(n; 2n)`. It is the Rényi-2
+entropy of the thermal state `ρ = Tⁿ/Tr Tⁿ` of their transfer kernel, and by `HolonomyLevels` the same quantity as the
+thermal holonomy near Haar.
+
+**No new expansion was needed.** `FluxCost.doublingDefect_ge_time` (another session's, through the four-period
+extension `TorusExtension.torus_positivity`) already bounds the time defect by twice the box defect at every `β ≥ 0`
+(**`timeDefect_le_two_doublingDefect`**: `P(n) ≤ 2 D(n)`). `StrongDefect` bounds `D(n)` at strong coupling.
+
+**What is proved,** for `63 (e^{4β} − 1) ≤ e^{−4}`, every gauge group, every side `n ≥ 2`:
+* **`timeDefect_le_exp`**: `P(n) ≤ 2 K₀ e^{−n}`.
+* **`purity_ge`**: `Tr ρ² ≥ e^{−2 K₀ e^{−n}}`. The thermal state at the torus's own period is pure up to `e^{−n}`.
+* **`spinSq_le_exp`**: the spin of the holes is at most `4 K₀ e^{−n}`.
+* **`wilson_le_thermal_strong`**: the thermal chain through to the Wilson loops,
+  `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (2 K₀ e^{−n})^{RT/n²}`. Its rate is `RT/n`, linear in the side as `SpinWilson`
+  said, and weaker than the area law of `StrongAnimals`.
+
+**What it is.** The base case of the merged statement: the thermal input holds at strong coupling, uniformly in the
+torus. It does not reach R8ᵗ's door, which asks the excited weight at a bounded physical period on growing tori, along
+the family. There it is open.
 
 ## Build
 

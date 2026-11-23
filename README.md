@@ -157,6 +157,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/Challenge.lean` | one named open statement, a `sorry` (`wordLossContraction`: for each single word, the loss of its reflected two-point function in the mixed state over one time step contracts by `κ < 1` in the next, at arbitrarily late steps; before that `mixedWordDecay`, `oneScaleGap` and `oneScaleInequality`), and `YangMills.jointExistenceWithGap` proved from it and their theorem by `YMGap/LossContraction.lean`; not in the default target |
 | `YMGap/WordDecay.lean` | on their copied library: **the terminal from decay of single words in the mixed state**. `Hierarchy.MixedDiagonalDecay` (`DiagonalDecay` for the mixed state `none`, on the public correlations); a word whose diagonal heat kernel converges exponentially has its part orthogonal to the ground space decaying (`mem_groundDecaying_of_inner`); if every word does, one step contracts everything orthogonal to the ground space (`contracts_off_ground_of_groundDecaying`); **`jointExistenceWithGap_of_mixedWordDecay : MixedWordDecay → JointExistenceWithGap`** and **`mixedWordDecay_of_gap : OneScaleGap → MixedWordDecay`**; no `sorry` |
 | `YMGap/LossContraction.lean` | on their copied library: **the open statement as a contraction of the loss**. For a word, `C(t) = S(θW · τ_t W)` and `D_k = Re C(ks) − Re C((k+1)s)`; `Hierarchy.MixedLossContraction`: `D_{m+1} ≤ κ D_m` for arbitrarily large `m`. The loss is logarithmically convex in the step (`loss_sq_le`), so a late contraction is an early one; the ground space drops out of the loss (`loss_offGround`); **`wordLossContraction_iff_mixedWordDecay`**, `jointExistenceWithGap_of_lossContraction`. The entropy form: `Hierarchy.wordCompression` (`log D_k − log D_{k+1}`, in nats) never increases (`wordCompression_succ_le`), and a rate of compression `Δ` is the contraction with `κ = e^{−Δs}` (**`wordCompressionRate_iff_lossContraction`**); no `sorry` |
+| `YMGap/TowerPullback.lean` | on `LossContraction.lean` and `LatticeClasses.lean`: **the tower's pullback as the contraction of words**. Theorem (`step_sq_le`, `lazy_sq_le`, `lazy_sq_ge`, `PagePullback.E_le`, `PagePullback.ofContract`, `TowerPullbackAt.offGround_contract`, `wordLossContraction_of_towerPullback`); Conjecture (`PagePullback`, `TowerPullbackAt`, `FamilyTowerPullback`). |
 | `YMGap/WalkEntropy.lean` | Mathlib only: **entropy on a reversible walk**, from the thesis's Turok correspondence. `Walk`: positive weights, a nonnegative kernel with row sums one (Ward) and detailed balance. For a positive density `f`, `R(f) = −Σ π_i log f_i` obeys `dR/dt = −½ Σ c_ij (f_i − f_j)²/(f_i f_j)` along `df/dt = (P − 1)f` (**`sum_rate_eq_dissipation`**, `hasDerivAt_R`); `R(Pf) ≤ R(f)` (`R_step_le`); the quadratic loss is `½ Σ c_ij (u_i − u_j)²` (`loss_eq`); the entropy's rate is at least the loss of `log f` (`loss_log_le_dissipation`); no `sorry` |
 | `YMGap/LevelEntropy.lean` | on their copied library: **the loss and the entropy at every level** of the submission's renormalisation group. For a history `A` and each level `k`: the walk of the level, `levelWalk = lift ∘ cond` (one step down and back), fixes the constants and is self-adjoint for the level law (`levelWalk_const`, `integral_mul_levelWalk`); `levelLoss` is the mean conditional variance and the loss of that walk (`levelLoss_eq`, `levelLoss_eq_walk`); the entropy `levelR m f = −⟨log f⟩_m` obeys `levelR k (cond f) + levelLoss k f/(4M²) ≤ levelR (k+1) f` (**`levelR_step`**) and the same through any number of levels (**`levelR_descent`**); no `sorry` |
 | `dag/`, `scripts/graph.py`, `scripts/graph_body.lean` | **the graph of this project**, read from the compiled Lean: `dag/ROUTES.md` (every closed statement, its computed status, its route to the terminal, the diagram, which statement gives which, the level statements), `dag/INVENTORY.md`, `dag/graph.jsonl` (one line per theorem), `dag/statements.jsonl`; regenerate with `python3 scripts/graph.py` (one file with `lake env lean`, no build) |
@@ -9020,6 +9021,46 @@ apart only if S5 and S6 are proved without it.
   ask the thermal input), from refuted statements, or between inputs that each reach the terminal alone.
 * `TransferForm` (T7a) is proved and no door names it. The routes use its lemmas directly.
 * It cannot see joins that need a lemma in between.
+
+## The tower's pullback as the contraction of words (2026-11-23)
+
+Tom, 2026-11-23: "we have the light cones and the pull back which is wordcontraction"; "Yes, state it"; "that's the
+gap", "its not pure intertwin because of compression", "yes use the norm-matching born rule". Module
+`TowerPullback`; axioms receipt `scratch_pullback/axioms.out` (standard axioms); rates `scratch_pullback/rates.out`.
+
+**The statement** (open). A pullback of a tower page into their chamber at the time step `h` is a real-linear map `J`
+from the page's fields to the chamber. On matter (mass-weighted sum zero) it is
+* isometric;
+* off the ground space;
+* dominated by the tower: `‖e^{−hH} J u‖² ≤ Σ m (L u)²`, with `L = (1 + P)/2` the lazy averaged half-step.
+
+This is the Born rule `C(2t) = ‖e^{−tH}z‖²` matched against the tower, as a bound. The tower's version has a sequence
+of Ramanujan pages (`κ ≤ κ₀ < 1`) whose images are dense off the ground space (`TowerPullbackAt`, `FamilyTowerPullback`).
+
+**Not an intertwining, because of compression.** Exact intertwining on finite pages with dense images would give
+their Hamiltonian pure point spectrum off the vacuum.
+
+**The lazy step, not `P`.** Their step is positive and injective. `P` has negative and possibly zero eigenvalues on
+matter, so the Born rule against `P` fails at any zero Hecke eigenvalue.
+
+**Proved.**
+* The half-steps keep matter.
+* Ramanujan gives `Σ m (P u)² ≤ κ Σ m u²`. Cauchy–Schwarz for the masses gives
+  `((1 − √κ)/2)² ≤ ‖L u‖²/‖u‖² ≤ ((1 + √κ)/2)²`.
+* The pullback contracts their semigroup off the ground space by `(1 + √κ₀)/2`, by density and continuity
+  (`TowerPullbackAt.offGround_contract`).
+* So the loss of every word contracts by `((1 + √κ₀)/2)²` at the step `2h`, and **`FamilyTowerPullback →
+  WordLossContraction`** (`wordLossContraction_of_towerPullback`), hence the terminal.
+
+**What it is: the gap.**
+* Conversely, on a page, a contraction of their step by `(1 − √κ)/2` off the ground space makes every isometry a
+  pullback (`PagePullback.ofContract`). A gap `m` gives that at `h ≥ −log((1 − √κ)/2)/m`: at `q = 2`,
+  `h·m ≥ 3.56`.
+* With the step free, the pullback asks the gap and no more. What is left is to choose isometries of pages of unbounded
+  dimension with dense images, which is not done in Lean here.
+* Tied to their lattice step `h = a`, it asks `a·m ≥ −log((1 + √κ₀)/2)`, at least `0.029` at `q = 2`. That is a gap
+  of order one in lattice units, where asymptotic freedom puts it near `e^{−bar/slope}`: false at weak coupling.
+* The tower gives a rate per step and no scale. As in R8ʰ, a count needs a second scale.
 
 ## Build
 

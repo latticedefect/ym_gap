@@ -1,0 +1,17 @@
+'YangMills.TowerPullback.step_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TowerPullback.step_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TowerPullback.lazy_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TowerPullback.lazy_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TowerPullback.lazy_sq_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TowerPullback.PagePullback.E_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TowerPullback.PagePullback.ofContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TowerPullback.TowerPullbackAt.offGround_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TowerPullback.mixedLossContraction_of_towerPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.TowerPullback.wordLossContraction_of_towerPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.TowerPullback.jointExistenceWithGap_of_towerPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

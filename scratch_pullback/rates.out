@@ -1,0 +1,14 @@
+       q      kappa  rate (1+sk)/2  floor (1-sk)/2  gap from rate: -log rate   h_min*m
+       2   0.888889       0.971405       2.860e-02                  0.029012     3.555
+       3   0.750000       0.933013       6.699e-02                  0.069336     2.703
+       4   0.640000       0.900000       1.000e-01                  0.105361     2.303
+       5   0.555556       0.872678       1.273e-01                  0.136189     2.061
+       9   0.360000       0.800000       2.000e-01                  0.223144     1.609
+      11   0.305556       0.776385       2.236e-01                  0.253106     1.498
+      23   0.159722       0.699826       3.002e-01                  0.356923     1.203
+     167   0.023668       0.576922       4.231e-01                  0.550049     0.860
+1.02e+03   0.003899       0.531220       4.688e-01                  0.632580     0.758
+1.13e+15   0.000000       0.500000       5.000e-01                  0.693147     0.693
+
+At their lattice step h = a the pullback asks exp(-a m) <= rate < 1, i.e. a m >= -log rate: a gap of order one
+in lattice units, where asymptotic freedom puts a m near exp(-bar/slope). With h free it is the gap.

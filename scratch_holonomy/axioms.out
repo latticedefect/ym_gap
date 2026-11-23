@@ -1,0 +1,15 @@
+'YangMills.HolonomyLetter.letterBound_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.letter_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.letter_defining_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.holonomyStep_sq_le_of_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.holonomyStep_contracts_of_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.rateL_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.exists_layer_rateL_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.letterSup_of_letterBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.letterBound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.sqNorm_iterate_le_of_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.decayRate_le_decayRateL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.abs_pair_iterate_le_of_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLetter.referenceClusters_of_classTime_letter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

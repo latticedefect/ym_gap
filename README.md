@@ -198,6 +198,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/IcosianOperators.lean` | on `H4Fold.lean`: **the icosian half-steps on `SU(2)` as operators**. Computation (by `decide +kernel`, in chunks); Theorem (the representation is multiplicative, the units are a group, the half-step sums from the cosets). `rep_mul`, `units_mul`, `unitSum_zero`, `unitSum_twelve`, `P_sq`, `P_hecke_two`, `P_hecke_sqrt5`, `P_hecke_eleven`, `halfSteps_nodup`, `halfSteps_sum_zero`, `halfSteps_sum_twelve`, `ramanujan_eleven`. Not on a route |
 | `YMGap/IcosianBaseChange.lean` | on `Level167Curves.lean` and `E8Block.lean`: **the level quaternions as icosian quaternions, at every prime level**. Theorem (the second rung of any Ramanujan family; the loops of every level over three CM curves, from `Φ₂(X, X)`; the every-level door, proved); statements at every level (`WeilEveryLevel`, the closed traces in Dirichlet coins, the shadow); the guide levels 23 and 167, proved. `rung_two`, `eigen_rung_two`, `phiTwo_diag`, `loop_cm`, `icoTrace_closed`, `icosian_rung_of_weil`, `jointExistenceWithGap_of_classTimeEveryLevel`, `icosian_rung_level167`, `shadow167`, `bc23_poly`. Door, open inputs `WeilEveryLevel` and a class model |
 | `YMGap/IcosianEveryLevel.lean` | on `IcosianBaseChange.lean`, **not imported by the root**: the open inputs at every prime level as `sorry` (`weil_every_level`, `mass_every_level`, `trace_two_every_level`, `ico_trace_every_level`, `shadow_every_level`) and their consequences (`icoTrace_every_level`, `icosian_rung_every_level`, `jointExistenceWithGap_of_classTime_every_level`) |
+| `YMGap/HolonomyLetter.lean` | on `IcosianTower.lean`: **the holonomy within a class at the rate of its letters**. Theorem (`LetterBound`, `letterBound_floor`, `letter_sq_le`, `letter_defining_sq_le`, `holonomyStep_contracts_of_letter`, `exists_layer_rateL_eq`); Conjecture (`PeterWeylBound`, classical, not in Mathlib; `letterBound_iff`). |
 | `YMGap/IcosianTower.lean` | on `IcosianBaseChange.lean`: **the Iwasawa tower of the icosians, the cyclotomic `ℤ₅`-tower over `ℚ(√5)`, every layer**. Theorem (definite over every layer; 2 a primitive root mod `5^{n+1}`, inert up the tower; the one-layer step `dk_comp`; Ramanujan at every layer of every level); `IwasawaZero` stated. `icosian_definite`, `two_order`, `two_inert`, `dk_comp`, `towerRung_succ`, `towerRung_sq_le`, `tower_of_weil`, `iwasawa_invariants_zero`; every prime `ℓ ≠ 5`: `card_galLayer`, `resDeg_dvd`, `resDeg_dvd_succ`, `towerRungAt_succ`, `towerRungAt_sq_le`, `tower_of_family_at`; the class door at every layer: `rate_eq_floor`, `exists_layer_rate_eq_floor`, `jointExistenceWithGap_of_classTimeTower`. Door, open input `ClassTimeInputTower` |
 | `YMGap/IcosianLadder.lean` | on `IcosianTower.lean`, `BraidTime.lean`: **the icosian ladder: the rungs of the tower on the braid ladder of the time steps**. Theorem (the braid ladder is the rung sequence of `λ = 3`, `q = 1`; one layer up the tower is the ×5 step; a pair at the period `kN` is rung `k`; the ticks of their kernel compose, every period `2ᵃ`); Refutation (the tick of period 5 below the edge); `PeriodTick`, `FinitePeriodTick`, `SORungTowerAt` stated. `braid_eq_dk`, `braid_mul`, `braid_five_pow`, `braid_layer_succ`, `braid_cosh`, `dk_one_mono`, `pair_rung_pow`, `periodTick_mul`, `periodTick_two_pow`, `periodTick_of_finite`, `not_tick_five_below_edge`, `soBraidRungAt_of_tower`, `jointExistenceWithGapAt₂_of_dyadic`, `jointExistenceWithGapAt₂_of_quinary`. Door at `SO(3) × ℤ/2`, open inputs `FinitePeriodTick 5` and the start `SORungTowerAt` |
 | `YMGap/GolayCode.lean` | Mathlib only; copied from rh-lean (the sphere-packing project's dimension-24 layer, `GolayConcrete.lean` and what it uses), changes in `GolayCode.pin.diff`: **the extended binary Golay code `[24, 12, 8]`**. The systematic encoder `m ↦ (m \| m X)` from 12 letters to 24, `X` the `12 × 12` matrix of the Paley biplane on `ℤ/11`; `squareSet_eq_squares` (added: its blocks are the translates of the nonzero squares mod 11); **`isExtendedBinaryGolayCode_extendedBinaryGolayConcrete`** (linear, `2¹²` words, minimum distance `8` by the kernel). Not on a route |
@@ -8941,6 +8942,41 @@ cube-fixed block (S6). S5 also follows from `ChessRoute.FamilyPeriodDefect` and 
 checks this and finds none. The statements still off every route are proved constructions that nothing consumes as a
 closed statement (`SlabPairs`, `TransferForm`, `QuadratureForm`), consequences of line A's start (`FamilyVortexStart`,
 `FamilyStartWilson`), and their own `JointExistence`.
+
+## The holonomy within a class, at the rate of its letters (2026-11-23)
+
+Tom, 2026-11-23: "Yes, the holonomy"; "Yes, prove it". Module `HolonomyLetter`; axioms receipt
+`scratch_holonomy/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`); numbers `scratch_holonomy/rates.out`.
+
+**What it was.** Up the icosian Iwasawa tower the class part of the half-step with a holonomy drops out, and the
+rate is the Doeblin floor of the link weight (`IcosianTower.rate_eq_floor`). The floor is built from the denominator
+alone. At their reference coupling it is `1 − 10^{−564574}`. The kinetic step acts on each irreducible representation
+by its letter exactly (`RepLetter.kinetic_rep_entry`); for SU(2) at spin ½ that is `I₂(β)/I₁(β)`, which is
+`1 − 2.31·10⁻⁶ = 1 − 1.5/β` there.
+
+**What is proved.**
+* **The one-link bound at any rate.** `LetterBound G β a`, of which the floor is one (`letterBound_floor`).
+* **No rate below a letter.** `letter_sq_le`: every rate is at least every nontrivial irreducible letter. The test
+  function is the character, which the step multiplies by its numerator and whose mean is zero.
+  `letter_defining_sq_le`: for the defining representation, `LatticeLetter.letter`.
+* **The chain at any valid rate.** The half-step with a holonomy contracts every mean-zero observable by `max κ a²`
+  (`holonomyStep_contracts_of_letter`). Up the tower the rate is `a²` (`exists_layer_rateL_eq`).
+* **The top letter, under Peter–Weyl.** With the completeness of the representations' entries in `L²` as a named
+  classical input (`PeterWeylBound`; not in Mathlib), the one-link rates are exactly the bounds of the letters
+  (`letterBound_iff`). So the best rate within a class is the top nontrivial letter.
+* **Wired into the class door.** The iterates contract by `(max κ a²)ᵗ` (`sqNorm_iterate_le_of_letter`), the
+  covariance decays at `Δ = −½ log max(max κ a², ½)` (`abs_pair_iterate_le_of_letter`), and reading A clusters at
+  that `Δ` (`referenceClusters_of_classTime_letter`). It is never below the floor's `Δ` (`decayRate_le_decayRateL`).
+* **Tested** (`scratch_holonomy/step_spectrum.py`, `.out`). The one-link step on SU(2) class functions is discretised
+  from its exact kernel, `e^{β(cos(a−b)−1)}(1 − e^{−2β sin a sin b})/(2β sin a sin b)`, and diagonalised with no
+  Peter–Weyl used. Its eigenvalues are the letters `I₂/I₁, I₃/I₁, I₄/I₁` to eight digits at `β = 1, 2.3, 4, 10, 30,
+  100`. At `β = 1` the second eigenvalue is 0.240 against the floor's 0.674; at `β = 100`, 0.985 against
+  `1 − 1.7·10⁻⁸⁴`.
+
+**What it does not change.** The doors already hold with any rate below one, and `ClassTimeInputTower` is open. This
+is the free letter, of the theory with no spatial plaquette. With the plaquettes on, the rate within a class is set by
+tunnelling between the centre sectors: the half-turn lab sees the holonomy leave Haar at weak coupling on tori of
+fixed time extent (`scratch_halfturn`).
 
 ## Build
 

@@ -1,0 +1,6 @@
+N= 2 trivial: Gopt=9.1153e-02   same configuration, random gauge: Gopt=1.4637e-02 Gopt/H_N=9.7578e-03 [0s]
+N= 3 trivial: Gopt=1.2363e-01   same configuration, random gauge: Gopt=1.1564e-02 Gopt/H_N=6.3077e-03 [0s]
+N= 4 trivial: Gopt=1.5177e-01   same configuration, random gauge: Gopt=9.9018e-03 Gopt/H_N=4.7528e-03 [0s]
+N= 6 trivial: Gopt=1.9578e-01   same configuration, random gauge: Gopt=8.5313e-03 Gopt/H_N=3.4822e-03 [1s]
+N= 8 trivial: Gopt=2.2851e-01   same configuration, random gauge: Gopt=7.9264e-03 Gopt/H_N=2.9164e-03 [4s]
+N=10 trivial: Gopt=2.5418e-01   same configuration, random gauge: Gopt=7.5269e-03 Gopt/H_N=2.5698e-03 [12s]

@@ -1,0 +1,21 @@
+YMGap/HolonomyLetter.lean:118:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : G.El), ∑ i ∈ ?m.118, (Complex.re ∘ fun u => R.mat u i i) a ∂G.probHaar
+in the target expression
+  ∫ (g : G.El), ∑ i, (R.mat g i i).re ∂G.probHaar = 0
+
+G : Gauge
+d : ℕ
+R : RepLetter.Rep G d
+hd : d ≠ 0
+hirr : RepLetter.Irreducible R
+h₀ : G.El
+hne : R.mat h₀ ≠ 1
+hM : RepLetter.repMatrix R 0 = 0
+hentry : ∀ (i : Fin d), ∫ (g : G.El), R.mat g i i ∂G.probHaar = 0
+e : (fun g => (R.mat g).trace.re) = fun g => ∑ i, (R.mat g i i).re
+⊢ ∫ (g : G.El), ∑ i, (R.mat g i i).re ∂G.probHaar = 0
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    R.mat g i

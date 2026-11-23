@@ -66,7 +66,7 @@ AREAS = [
      "TraceLadder CubicClock CubicRoute Z2Poisson Z2Torus Z2Count Z2Vacua Z2Animals Z2Peierls Z2Gauge TwoComponent BlockProduct ConnectedStart PeriodRateRefuted TwistKept Z2FluxFano TwistProduct ClosedGas ClosedGasReady TorusCover TorusPoly TorusClusters ClusterReach DualStart SectorBridge SectorSum SectorKernel SectorBrick SlabTwist SectorRatio SectorChess QuarterTwist SectorStart SectorProduct SectorFourier SectorTorus SectorCycles SignedGas SignedGasReady SmallExact SignedTail TimeCoverPoly TimeCoverClusters TimeCover CycleCount CycleDefect CycleDoor SO3Defect FlatCode SO3Lift"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
      "HalfBlock HalfBlockKernel HalfStepKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
-     "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy WordHalfStep "
+     "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy HolonomyLetter WordHalfStep "
      "Flip167 Level167Curves Ramanujan167a Ramanujan167b ClassCount QuaternionLadder BlockAndCurve "
      "HurwitzOrder FrobeniusPoints GoldenCurve HalfStepLetters HalfStepOperators "
      "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair TwoThreads E8Names E8Paths H4Fold IcosianOperators IcosianBaseChange IcosianTower IcosianLadder IcosianEveryLevel PetrieRings SheetBit BraidLadder BraidTime TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23 CMReduction23 CellCode LetterBits E8Matrices E8ColourMatch CodeLevels"),

@@ -1,0 +1,17 @@
+import YMGap.HolonomyLetter
+
+open YangMills
+
+#print axioms HolonomyLetter.letterBound_floor
+#print axioms HolonomyLetter.letter_sq_le
+#print axioms HolonomyLetter.letter_defining_sq_le
+#print axioms HolonomyLetter.holonomyStep_sq_le_of_letter
+#print axioms HolonomyLetter.holonomyStep_contracts_of_letter
+#print axioms HolonomyLetter.rateL_le_rate
+#print axioms HolonomyLetter.exists_layer_rateL_eq
+#print axioms HolonomyLetter.letterSup_of_letterBound
+#print axioms HolonomyLetter.letterBound_iff
+#print axioms HolonomyLetter.sqNorm_iterate_le_of_letter
+#print axioms HolonomyLetter.decayRate_le_decayRateL
+#print axioms HolonomyLetter.abs_pair_iterate_le_of_letter
+#print axioms HolonomyLetter.referenceClusters_of_classTime_letter

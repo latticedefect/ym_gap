@@ -895,7 +895,8 @@ quadruples, counted by machine). With the block-diagonal embedding the partition
 block. The one-top defect then stays near `log 21` and cannot decay.
 
 What would replace the `sorry`:
-* the factorization for every block-diagonal direct product (the general form of `TwoComponent.partition_eq₂`);
+* the factorization for every block-diagonal direct product (the general form of `TwoComponent.partition_eq₂`):
+  **done 2026-11-23**, `BlockProduct.boxZ_prod`, `timeDefect_prod` (the time defects add, at couplings `w₁β`, `w₂β`);
 * the sectors of the component group in place of the centre's, a door by those sectors (the counterpart of
   `SectorBrick`, `SectorSum`), and, for its input, a Peierls bound for the finite factor at weak coupling;
 * for a component group acting by outer automorphisms (`PU(3) ⋊ ℤ/2`), the connected statement with twisted

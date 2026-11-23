@@ -8762,6 +8762,31 @@ multiplies a small coefficient by four and decimation raises it to the fourth po
 seed along the descent. The `ThermalWiring` ladder is not of this form: its vacuum term is of the order of the seed,
 not of its square, so as a correction it grows like `log(1/a_j)`.
 
+## The block-diagonal product: the partition function factors, the time defects add (2026-11-23)
+
+Tom, 2026-11-23: "Yes, restate P4", "okay keep going attack". Module `BlockProduct`; axioms receipt
+`scratch_blockproduct/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+P4 is now split. P4a covers groups whose component group is central. P4b covers the rest, such as `SO(3) × S₃`, where
+the old form failed because the `S₃` block's zero-temperature time defect is `log 21`. P4b's first ingredient is that
+a block-diagonal product is two independent gauge theories. `TwoComponent.partition_eq₂` proved this for
+`SO(3) × ℤ/2` on the cubic tori. This module proves it for any two gauge groups.
+
+**What is proved.**
+* `prodGauge G₁ G₂`: the matrices `diag(a, b)`. The block matrix is a homomorphism of unitary groups, and the image is
+  closed (compact).
+* **`probHaar_prod`**: the Haar probability of the product is the image of the product of the two Haar
+  probabilities, by uniqueness of Haar measure.
+* **`price_Phi`**: `price(diag(a, b)) = w₁ price(a) + w₂ price(b)`, with `w_i = (n_i + 1)/(n₁ + n₂ + 2)` and
+  `w₁ + w₂ = 1`.
+* **`boxZ_prod`**: on every box with four periods, `Z_{G₁×G₂}(x, β) = Z_{G₁}(x, w₁β) · Z_{G₂}(x, w₂β)`.
+* **`torusL_prod`**, `D_prod`, **`timeDefect_prod`** (`β ≥ 0`): the logarithms add, so every doubling defect adds,
+  and every time defect: `D_{G₁×G₂}(β) = D_{G₁}(w₁β) + D_{G₂}(w₂β)`.
+
+**What it gives P4b.** For a direct product, P4b is the connected factor's input plus the finite factor's own theory.
+That second part needs a Peierls bound for the finite group at weak coupling, and a door by its sectors, each
+measured against its own top. Both are open. The direct-product half of the reduction is now proved.
+
 ## Build
 
     lake exe cache get

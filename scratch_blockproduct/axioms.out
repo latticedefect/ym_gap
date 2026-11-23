@@ -1,0 +1,5 @@
+'YangMills.BlockProduct.probHaar_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BlockProduct.price_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BlockProduct.boxZ_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BlockProduct.torusL_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BlockProduct.timeDefect_prod' depends on axioms: [propext, Classical.choice, Quot.sound]

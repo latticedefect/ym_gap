@@ -1,6 +1,7 @@
 import Mathlib
 import YMGap.IcosianBaseChange
 import YMGap.IcosianTower
+import YMGap.RicciClip
 
 /-!
 # The icosian base change at every prime level, with its open inputs as `sorry` (2026-11-21)
@@ -37,7 +38,8 @@ From them, with no further input: **`iwasawa_invariants_every_layer`**, **`tower
 and every layer of the tower: the base-changed eigenvalue inside the bound), **`icoTrace_every_level`** (the icosian trace at the prime 2 as one closed
 polynomial in the level), **`icosian_rung_every_level`** (at every odd prime level the base-changed operator
 `B² − 4` is inside `2√4`), **`classTimeInput_every_level`** (a class model on any prime level is reading A), and the
-terminal **`jointExistenceWithGap_of_classTime_every_level`** (with `ProjectedInputRef` and `ConditionalInput`).
+terminal **`jointExistenceWithGap_of_classTime_every_level`** (with `ProjectedInputRef` and `ConditionalInput`). And the Ricci clip at every level and every layer (`RicciClip`):
+**`ricciClip_at_every_level`**, **`ricciFixed_at_every_level`**, **`ricciClip_tower_every_level`**.
 -/
 
 set_option autoImplicit false
@@ -114,5 +116,32 @@ theorem tower_every_level (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (K : Type) [F
     (hperp : ∑ i, L.F.mass i * v i = 0) (hne : v ≠ 0) (n : ℕ) :
     IcosianTower.towerRung lam n ^ 2 ≤ 4 * 2 ^ (2 * 5 ^ n) :=
   IcosianTower.tower_of_weil weil_every_level p hp hp2 K ι L v lam hv hperp hne n
+
+/-! ## The Ricci clip at every level and every layer (2026-11-23; `RicciClip`) -/
+
+/-- **At every odd prime level the Ricci flow clips off the photon and its ghost** at the rate `1 − dt (3 − 2√2)`
+per step, `0 ≤ dt ≤ 1/3`. -/
+theorem ricciClip_at_every_level (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (K : Type) [Field K] [CharP K p] (ι : Type)
+    [Fintype ι] [Nonempty ι] (L : TwoIsogenyLevel p K ι) {dt : ℝ} (hdt0 : 0 ≤ dt) (hdt1 : dt * 3 ≤ 1)
+    (u : ι → ℝ) (N : ℕ) :
+    L.F.walk.ip (fun i => (RicciClip.ricciStep L.F dt)^[N] u i - L.F.walk.wsum u / L.F.walk.total)
+        (fun i => (RicciClip.ricciStep L.F dt)^[N] u i - L.F.walk.wsum u / L.F.walk.total)
+      ≤ ((1 - dt * (3 - 2 * Real.sqrt 2)) ^ 2) ^ N * L.F.walk.var u :=
+  RicciClip.ricciClip_every_level weil_every_level p hp hp2 K ι L hdt0 hdt1 u N
+
+/-- **At every odd prime level the Ricci flow fixes exactly the photon line.** -/
+theorem ricciFixed_at_every_level (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (K : Type) [Field K] [CharP K p]
+    (ι : Type) [Fintype ι] [Nonempty ι] (L : TwoIsogenyLevel p K ι) {dt : ℝ} (hdt0 : 0 < dt) (hdt1 : dt * 3 ≤ 1)
+    (u : ι → ℝ) : RicciClip.ricciStep L.F dt u = u ↔ ∀ i j, u i = u j :=
+  RicciClip.ricciFixed_every_level weil_every_level p hp hp2 K ι L hdt0 hdt1 u
+
+/-- **Every odd prime level, every layer of the tower**: the Ricci flow at layer `n` multiplies every mode off the
+photon by at most `1 − dt (2^{5ⁿ} − 1)²` per step. -/
+theorem ricciClip_tower_every_level (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (K : Type) [Field K] [CharP K p]
+    (ι : Type) [Fintype ι] (L : TwoIsogenyLevel p K ι) (v : ι → ℝ) (lam : ℝ) (hv : step L.F v = lam • v)
+    (hperp : ∑ i, L.F.mass i * v i = 0) (hne : v ≠ 0) (n : ℕ) {dt : ℝ} (hdt0 : 0 ≤ dt)
+    (hdt1 : dt * ((2 : ℝ) ^ (2 * 5 ^ n) + 1) ≤ 1) :
+    |1 - dt * ((2 : ℝ) ^ (2 * 5 ^ n) + 1 - IcosianTower.towerRung lam n)| ≤ 1 - dt * ((2 : ℝ) ^ 5 ^ n - 1) ^ 2 :=
+  RicciClip.tower_clip_weil weil_every_level p hp hp2 K ι L v lam hv hperp hne n hdt0 hdt1
 
 end YangMills.IcosianEveryLevel

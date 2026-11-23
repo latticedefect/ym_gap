@@ -273,6 +273,7 @@ import YMGap.H4Fold
 import YMGap.IcosianOperators
 import YMGap.IcosianBaseChange
 import YMGap.IcosianTower
+import YMGap.RicciClip
 import YMGap.HolonomyLetter
 import YMGap.IcosianLadder
 import YMGap.PetrieRings

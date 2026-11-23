@@ -198,6 +198,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/H4Fold.lean` | on `E8Block.lean`, `E8Names.lean` and `HalfStepLetters.lean`: **the fold of `E₈` onto `H₄` (the paper's eq. (1))**. `fold_symm`, **`fold_mul_foldInv`** (invertible, against the paper's remark), **`fold_eigen`**, `top_bottom`, `top_twin`; `foldIco`, **`fold_top`**, `twin_coord`, **`par_foldIco`**, `perp_foldIco`; **`unfold_fold`**, `foldIco_injective`, `golden_int_eq`, **`fold_top_injective`** (four golden coordinates determine the vector of `ℤ⁸`); **`images_nodup`**, `shells`, `shell_counts`, **`small_eq_down_big`** (the small shell is `Ico.down` of the big one), **`shell_ratio`**, `par_big`, `par_small`; `big_halves`, **`cell24H4_hurwitz`** (the Hurwitz units), **`H4_shells`**; `icoTr`, **`ico_design`** (letters zero up to spin `11/2`), **`ico_spin_six`**, `ico_after`, **`tetra_vs_ico`**; **`esR_eq_fold`**, **`esRbar_eq_twin`** (the thesis's Elser–Sloane `R` is `φ` times eq. (1) after a signed permutation of `E₈`, `R̄` is `ψ` times the twin), `esR_mulVec`, `esR_sq`, `esPerm_roots`; `quarter`, `quarter_quarter`, `quarter_roots`, `U3_orth`, **`twin_quarter`**, `quarter_AB`, **`quarter_par`**, **`quarter_shells`** (a quarter turn of `E₈` carries the fold to its Galois partner and exchanges the two shells). No door |
 | `YMGap/IcosianOperators.lean` | on `H4Fold.lean`: **the icosian half-steps on `SU(2)` as operators**. Computation (by `decide +kernel`, in chunks); Theorem (the representation is multiplicative, the units are a group, the half-step sums from the cosets). `rep_mul`, `units_mul`, `unitSum_zero`, `unitSum_twelve`, `P_sq`, `P_hecke_two`, `P_hecke_sqrt5`, `P_hecke_eleven`, `halfSteps_nodup`, `halfSteps_sum_zero`, `halfSteps_sum_twelve`, `ramanujan_eleven`. Not on a route |
 | `YMGap/IcosianBaseChange.lean` | on `Level167Curves.lean` and `E8Block.lean`: **the level quaternions as icosian quaternions, at every prime level**. Theorem (the second rung of any Ramanujan family; the loops of every level over three CM curves, from `Φ₂(X, X)`; the every-level door, proved); statements at every level (`WeilEveryLevel`, the closed traces in Dirichlet coins, the shadow); the guide levels 23 and 167, proved. `rung_two`, `eigen_rung_two`, `phiTwo_diag`, `loop_cm`, `icoTrace_closed`, `icosian_rung_of_weil`, `jointExistenceWithGap_of_classTimeEveryLevel`, `icosian_rung_level167`, `shadow167`, `bc23_poly`. Door, open inputs `WeilEveryLevel` and a class model |
+| `YMGap/RicciClip.lean` | on `IcosianTower.lean`, `ZeroPair.lean`: **the Ricci flow clips off the photon and the ghost, at every level and every layer of the tower**. Theorem. The flow of a reversible walk (`lazy`): `lazy_contracts`, `clip` (to the photon part at `(1 − s(1 − r))^N`), `fixed_iff` (it fixes exactly the constants). At a family with the bound: `ricciStep_eq` (the flow `u − dt((q + 1) − B)u` is the lazy walk at `s = dt(q + 1)`), `ricci_clip` (rate `1 − dt(√q − 1)²`, `dt ≤ 1/(q + 1)`), `ricci_fixed_iff`, `ricci_clip_onLine` (the photon is the pole pair at `β = 1`, the ghost its mirror; the rest on the line). Every level: `ricciClip_every_level`, `ricciFixed_every_level` (from `WeilEveryLevel`), `ricciClip_level23`, `ricciClip_level167` (no hypothesis). Every layer: `mode_clip`, `dk_photon`, `towerRung_photon` (`2^{2·5ⁿ} + 1`), `towerRungAt_photon`, `tower_clip` (rate `(2^{5ⁿ} − 1)²`), `tower_clip_weil`, `tower_clip_at` (every prime `ℓ ≠ 5` of every layer), `largest_step_factor` (`2√N/(N + 1)`). No spectral theorem: the triangle inequality with `HalfStepFamily.contracts` |
 | `YMGap/IcosianEveryLevel.lean` | on `IcosianBaseChange.lean`, **not imported by the root**: the open inputs at every prime level as `sorry` (`weil_every_level`, `mass_every_level`, `trace_two_every_level`, `ico_trace_every_level`, `shadow_every_level`) and their consequences (`icoTrace_every_level`, `icosian_rung_every_level`, `jointExistenceWithGap_of_classTime_every_level`) |
 | `YMGap/HolonomyLetter.lean` | on `IcosianTower.lean`: **the holonomy within a class at the rate of its letters**. Theorem (`LetterBound`, `letterBound_floor`, `letter_sq_le`, `letter_defining_sq_le`, `holonomyStep_contracts_of_letter`, `exists_layer_rateL_eq`); Conjecture (`PeterWeylBound`, classical, not in Mathlib; `letterBound_iff`). |
 | `YMGap/IcosianTower.lean` | on `IcosianBaseChange.lean`: **the Iwasawa tower of the icosians, the cyclotomic `ℤ₅`-tower over `ℚ(√5)`, every layer**. Theorem (definite over every layer; 2 a primitive root mod `5^{n+1}`, inert up the tower; the one-layer step `dk_comp`; Ramanujan at every layer of every level); `IwasawaZero` stated. `icosian_definite`, `two_order`, `two_inert`, `dk_comp`, `towerRung_succ`, `towerRung_sq_le`, `tower_of_weil`, `iwasawa_invariants_zero`; every prime `ℓ ≠ 5`: `card_galLayer`, `resDeg_dvd`, `resDeg_dvd_succ`, `towerRungAt_succ`, `towerRungAt_sq_le`, `tower_of_family_at`; the class door at every layer: `rate_eq_floor`, `exists_layer_rate_eq_floor`, `jointExistenceWithGap_of_classTimeTower`. Door, open input `ClassTimeInputTower` |
@@ -4044,6 +4045,34 @@ class route asks beyond them is `ClassTimeModel`, the Wilson theory's two-point 
 walk (Γ12); on the slice side the same step is the Poincaré inequality of `D·K·D` uniform in the volume
 (`TripleJoin.FamilySlicePoincare`), proved at strong coupling (`StrongSlice.sliceRatio_strong`) and with a gap
 `e^{−2β·#tiles}` at every volume (`TripleJoin.slicePoincare_finite_volume`). No `L`-value enters either.
+
+### The Ricci clip at every level and every layer (2026-11-23)
+
+Tom, 2026-11-23: "if we apply ricci flow we clip off the photon and the the ghost"; "it should be for all lelves and
+the isowash now". Module `RicciClip`; axioms receipt `scratch_ricciclip/axioms.out` (`propext`, `Classical.choice`,
+`Quot.sound`). rh-lean has the clip at level 167 (`plans_2026-11-01/ricci_brandt/`: `RicciClip.lean`, `Ricci167.lean`,
+the flow `x ↦ x − dt·Hx` with `H = (3 − B)D` and the rate `3 − 2√2` from the sealed bound, by the spectral theorem).
+Here it is proved for every family with the bound, with no spectral theorem: the flow `u ↦ u − dt((q + 1) − B)u` is
+the lazy walk `(1 − s)u + s·Pu` at `s = dt(q + 1)`, and the triangle inequality with the walk's contraction
+(`HalfStepFamily.contracts`, `r = 2√q/(q + 1)`) gives the factor `1 − s(1 − r) = 1 − dt(√q − 1)²`.
+
+* **The photon and the ghost.** The constants are fixed (Ward), and are the pole pair `q^β + q^{1−β}` at `β = 1`
+  (`HalfStepFamily.vacuum_pair`); its mirror `β = 0` is the ghost, the root `u = 1/q` of the photon's factor
+  `(1 − u)(1 − qu)` in Ihara's pencil. The flow fixes exactly the photon line (`ricci_fixed_iff`, `q ≥ 2`), and what
+  is left after the clip is on the line (`ricci_clip_onLine`, through `ramanujan_iff_onLine`).
+* **Every level.** At every odd prime level the 2-isogeny walk clips at `1 − dt(3 − 2√2)` for `dt ≤ 1/3`
+  (`ricciClip_every_level`, from `WeilEveryLevel`; in `IcosianEveryLevel.lean` with its `sorry` as
+  `ricciClip_at_every_level`), and at 23 and 167 with no hypothesis.
+* **Every layer, every prime.** The layers' operators are known through their eigenvalues (`IcosianTower`): the
+  photon base-changes to the photon `ℓ^f + 1` (`dk_photon`), and every other mode of a family with the bound is
+  clipped at every prime above `ℓ` of every layer at `1 − dt(√(ℓ^f) − 1)²` (`tower_clip_at`); above 2,
+  `(2^{5ⁿ} − 1)²` (`tower_clip`). At the largest step the factor is `2√N/(N + 1)` (`largest_step_factor`), which goes to
+  zero up the tower: the clip gets sharper at every layer.
+
+On the slice of the Wilson theory the clip is the same statement with the jump Laplacian of `D·K·D` as the Ricci
+operator and the vacuum `Ω` as the photon; its rate is the slice Poincaré inequality (`TripleJoin.SlicePoincare`),
+proved at strong coupling uniformly in the volume (`StrongSlice`) and open along the family. The class walks have no
+gauge field: what joins them to the Wilson theory is still `ClassTimeModel` (Γ12).
 
 ## The first flip with the plaquettes on (2026-11-17)
 

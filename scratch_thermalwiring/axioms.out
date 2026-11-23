@@ -1,0 +1,3 @@
+'YangMills.ThermalWiring.wilson_chess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalWiring.wilson_one_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalWiring.wilson_stays_small' depends on axioms: [propext, Classical.choice, Quot.sound]

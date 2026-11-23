@@ -8424,8 +8424,35 @@ stop feeling the torus:
 So the crossover is the vacuum's finite-size energy turning from a power law into an exponential: a statement about
 the ground state alone. It is open.
 
-**Not here.** The link to their lattice: their `periodZ` as the trace of a countable spectrum (steps T5, T6), and the
-chessboard at fixed period from `TorusExtension.torus_positivity`.
+**Not here.** The link to their lattice: it is in `ThermalWiring` (next section), without the spectrum.
+
+## Compression squares the thermal defect, on their partition functions (2026-11-22)
+
+Tom, 2026-11-22: "wire this stuff up". Module `ThermalWiring`; axioms receipt `scratch_thermalwiring/axioms.out`
+(`propext`, `Classical.choice`, `Quot.sound`). `ThermalContraction` needed a spectrum; their lattice gives none. It
+gives what the law uses: the torus with four periods (`TorusExtension`), equal to their `periodZ` on boxes with a
+cubic cross-section and positive in every direction (each direction's doubling defect is `≥ 0` and squares from `1/4`
+down). This module runs the law on those partition functions, trace by trace.
+
+**What is proved,** writing `Z_m(N)` for `Re periodZ` at spatial side `m` and period `N`, and
+`D_m(N) = 2 log Z_m(N) − log Z_m(2N)` for the time defect.
+* **`wilson_chess`**: `log Z_{2m}(M) ≤ 8 log Z_m(M)` at every period. This is the spatial chessboard, from positivity
+  in the three spatial directions.
+* **`wilson_one_doubling`**: at every gauge group and `β ≥ 0`, if `D_m(N) ≤ 1/16`, then for every `k ≥ 1`
+  `D_{2m}(2N) ≤ 64 D_m(N)² + 2 (8 log Z_m(M) − log Z_{2m}(M))/2^k`, with `M = 2^k · 2N`. The proof telescopes along
+  doubled periods (`telescope`): the small torus's terms are at most `4 D²` once `D ≤ 1/16` (`P_le_of_small`), the
+  doubled torus's first term is its own defect, and the chessboard at the long period `M` joins them. The last term is
+  the vacuum term at a finite period. It is `≥ 0`, and as `M → ∞` it is `4N g` with `ThermalContraction`'s `g`.
+* **`wilson_stays_small`**: at one coupling, along the sides `n = 2^j m₀` at the torus's own period. A seed
+  `D_{m₀}(m₀) ≤ ε ≤ 1/128`, with vacuum terms at most `ε/2`, keeps `D_n(n) ≤ ε` at every `j`.
+
+**What it leaves.** Two things, both open:
+* **The vacuum term.** The free energy per unit time of the spatial torus at long periods has to stop feeling the
+  torus.
+* **The family.** The ladder runs at one coupling, but the family's tori change coupling with the lattice. So the seed
+  has to be found at each coupling, at a side that is physically fixed (a torus larger than `1/T_c`). And the rate
+  that `PeriodRateConnected` asks for needs the vacuum terms to fall exponentially in the physical size, not only to
+  stay small.
 
 ## Build
 

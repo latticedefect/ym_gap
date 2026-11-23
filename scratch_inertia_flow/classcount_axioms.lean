@@ -7,3 +7,14 @@ import YMGap.ClassCount
 #print axioms YangMills.ClassCount.strong_p
 #print axioms YangMills.ClassCount.weak_p
 #print axioms YangMills.ClassCount.strong_weak_composite
+#print axioms YangMills.ClassCount.ham_vac
+#print axioms YangMills.ClassCount.ham_gap
+#print axioms YangMills.ClassCount.gap_eq_sq
+#print axioms YangMills.ClassCount.energy_zero_or_ge
+#print axioms YangMills.ClassCount.ham_kernel
+#print axioms YangMills.ClassCount.strong_gap
+#print axioms YangMills.ClassCount.weak_gap
+#print axioms YangMills.ClassCount.strong_gap_eq
+#print axioms YangMills.ClassCount.weak_gap_golden
+#print axioms YangMills.ClassCount.gap_grows
+#print axioms YangMills.ClassCount.composite_gap

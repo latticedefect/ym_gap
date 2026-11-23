@@ -284,8 +284,15 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/FlipContraction.lean` | on Mathlib: **the flip contracts** (Dobrushin's argument, abstract). Theorem. `integral_cov`, `cov_le`, `amgm_le`, `tilt_sub_le`, **`tilt_sub_le_tanh`** (one flip's influence is `tanh β`), `OscBound`, `osc_le_sum`, `upd`, `IsFlip`, `sweep`, `sweepVec`, `mass`, `mass_upd`, `mass_sweepVec_le`, `sweep_bound`, **`sweep_inv`**, **`leak`** |
 | `YMGap/WilsonFlip.lean` | on `StrongRange.lean`, `FlipContraction.lean`: **the Wilson flips: the strong end to `β < log(19/17)/2 ≈ 0.0556`**. Theorem. `mp_update`, `integral_resample`, `flip`, `gm`, `integral_boost_flip`, `gm_flip`, `gm_univ`, `gibbsMean_ofReal`, `flip_univ_eq`, `flip_influence`, `kk`, `Cw`, `sum_kk_le`, `row_le`, `isFlip_univ`, `gm_iterate`, `abs_gm_sub_le`, `gm_univ_sub_gm_le`, `torus_sub_box_flip`, `torusMean_sub_le_flip`, `plaquetteMean_sub_le_flip`, **`abs_doublingDefect_le_flip`**, **`doublingDefect_decays_flip`**, **`timeDefect_decays_flip`**, `flip_edge_iff`, `flip_range_of_le`, `flip_range_wider` |
 | `YMGap/CompressionDoor.lean` | on `WilsonFlip.lean`, `PeriodRateConnected.lean`: **the compression door: block down the `E₈` ladder to the flip's base**. Theorem; Conjecture (`CompressionAt`, `DescentAt`, `FamilyCompression`, open). `P`, `compression_iterate`, `doublingDefect_le_uniform`, `timeDefect_le_uniform`, `periodRateAt_of_compression`. Doors: `jointExistenceWithGapAt_of_compression`, `jointExistenceWithGapConnected_of_compression`; `familyPeriodRateConnected_of_compression`; `stiffDecorrelationAt_of_aboveFlip` (P3 open only above the flip's range); with a prime scale and vacuum corrections: `corr`, `CompressionCorrAt`, `DescentQAt`, `corr_iterate`, `corr_sum_le`, `periodRateAt_of_compressionCorr`, `jointExistenceWithGapAt_of_compressionCorr`, `FamilyCompressionCorr`, `jointExistenceWithGapConnected_of_compressionCorr`, `compressionCorr_of_compression`, `familyCompressionCorr_of_compression` |
+| `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
-| `YMGap/TrajectoryDoor.lean` | on `VitaliDoor.lean`: **R10 along their trajectory: compress level by level with their own blocks and running couplings**. Theorem; Conjecture (`TrajectoryCompressionAt`, `FamilyTrajectory`, `FamilyTrajectoryStrip`, open). `two_pow_dvd_side` (why the fixed-scale descent fails), `side_succ`, `side_zero`, `period_add_le_side`, `trajectory_iterate`, `defect_le_bar`, `corr_sum_side_le`. Doors: `periodRateAt_of_trajectory`, `jointExistenceWithGapAt_of_trajectory`, `familyPeriodRateConnected_of_trajectory`, `jointExistenceWithGapConnected_of_trajectory`, `familyTrajectory_of_strip`, `jointExistenceWithGapConnected_of_trajectoryStrip` |
+| `YMGap/TrajectoryDoor.lean` | on `VitaliDoor.lean`: **R10 along their trajectory: compress level by level with their own blocks and running couplings**. Theorem; Conjecture (`TrajectoryCompressionAt`, `FamilyTrajectory`, `FamilyTrajectoryStrip`, open). `two_pow_dvd_side` (why the fixed-scale descent fails), `side_succ`, `side_zero`, `period_add_le_side`, `trajectory_iterate`, `defect_le_bar`, `corr_sum_side_le`. Doors: `periodRateAt_of_trajectory`, `jointExistenceWithGapAt_of_trajectory`, `familyPeriodRateConnected_of_trajectory`, `jointExistenceWithGapConnected_of_trajectory`, `familyTrajectory_of_strip`, `jointExistenceWithGapConnected_of_trajectoryStrip`, `corr_bound_small`, `periodDefectAt_of_trajectoryLocal`, `FamilyTrajectoryLocal`, `periodDefectConnected_of_trajectoryLocal`, `jointExistenceWithGapConnected_of_trajectoryLocal_sliceGap`, `jointExistenceWithGapConnected_of_trajectoryLocal_cubeGap`, `one_lt_bar`, `familyTrajectoryLocal_of_strip` |
+| `YMGap/HalfPeriodDoor.lean` | on `DoorWiring.lean`, `TrajectoryDoor.lean`: **the half-period door: a gap of the spectra and a bound at half the own period give the rate**. Theorem; Conjecture (`HalfPeriodBoundAt`, `FamilyHalfPeriodBoundConnected`, open). `Spectrum.E`, `Spectrum.Z_eq`, `Spectrum.p_eq`, `Spectrum.E_two_mul_le`, `Spectrum.E_two_mul_le_ratio`, `Spectrum.p_two_mul_le`, `tendsto_p`, `defect_two_mul_le_of_sliceRatio`, `halfDefect`. Doors: `periodRateAt_of_sliceGap_half`, `jointExistenceWithGapAt_of_sliceGap_half`, `familyPeriodRateConnected_of_sliceGap_half`, `jointExistenceWithGapConnected_of_sliceGap_half`, `Ph`, `HalfTrajectoryCompressionAt`, `HalfBaseAt`, `half_trajectory_iterate`, `halfPeriodBoundAt_of_trajectory`, `periodRateAt_of_sliceGap_halfTrajectory`, `FamilyHalfTrajectory`, `halfPeriodBoundConnected_of_halfTrajectory`, `jointExistenceWithGapConnected_of_sliceGap_halfTrajectory` |
+| `YMGap/LogConvexGap.lean` | Mathlib only: **the log-convex converter of `ym-2026-11`, ported verbatim** (Tom Blackburn and Seth Schultz; snapshot `snapshot-20261123T145742Z`, `LogConvexGap.pin.diff`). Theorem. Namespace `YMCentre.LogConvexGap`: `seq_ratio_le`, `norm_iterate_sq_le`, `norm_le_of_gram_windows`, `discrete_gap_of_windows`, `semigroup_iterate`, `semigroup_norm_sq`, `semigroup_single_of_windows`, `semigroup_single_of_growth`, `gapSubmodule`, **`semigroup_gap_of_windows`** |
+| `YMGap/WindowGap.lean` | on `LogConvexGap.lean`, `PhaseGap.lean`: **the window door: Gram bounds on windows of time give the mass gap**. Theorem; Conjecture (`WindowGapInput`, open). `realT`, `realT_zero`, `realT_add`, `realT_self`, **`offGround_of_windows`**, **`hasMassGap_of_windows`**, **`jointExistenceWithGap_of_windowGap`**; `orth_E_eq_zero`, `norm_E_nsmul_le`, `norm_E_le_exp`, `windows_of_contraction`, **`windowGapInput_of_oneScaleGap`** |
+| `YMGap/ClusterWindows.lean` | on `WindowGap.lean`, `ConstructedPhases.lean`: **the class route through the window door: uniform clustering gives the window bounds**. Theorem; Conjecture (`ConstructedWindows`, open). `inner_offGround`, `orth_offGround`, `WindowAt`, `windowGapInput_iff`, `offGroundWords`, `smul_mem_span`, **`dense_offGround`**, **`windows_offGround`**, **`windowAt_of_clustersUniformly`**, **`constructedWindows_of_uniform`**, **`constructedWindows_of_windowGap`**, **`jointExistenceWithGap_of_constructedWindows`** |
+| `YMGap/FoldTrajectory.lean` | on `HalfPeriodDoor.lean`, `TorusFactor.lean`: **compression is the fold: rapidity down their trajectory gives the gap of the spectra**. Theorem; Conjecture (`RatioCompressionAt`, `RatioBaseAt`, `FamilyFoldTrajectory`, open). `den_succ_cast`, **`ratio_down_trajectory`**, **`sliceGapAt_of_foldTrajectory`**, `sliceGapConnected_of_fold`, **`jointExistenceWithGapConnected_of_fold_defect`**, **`jointExistenceWithGapConnected_of_fold_half`**; `BarBlockStartAt`, **`ratioBaseAt_of_barBlockStart`**, `FamilyFoldBlockStart`, `familyFoldTrajectory_of_blockStart` |
+| `YMGap/FoldReading.lean` | on `ProofPath.lean`, `FoldTrajectory.lean` (outside the default target, as `ProofPath`): **the fold reading is exactly the gap of the spectra**. Theorem. `icoUnit`, `touchE_icoUnit`, **`readsBoost_of_familySliceVelocity`**, **`readsBoost_iff`**, **`readsBoost_of_foldTrajectory`** |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
 | `YMGap/SpaceTick.lean` | on `CubicRoute.lean`: **the tick for any transfer kernel, and along every axis**. Theorem. `odd_double_le`, `dfc_double_le`, `lineL_sq`, `axisOdd_double_le`, `axis_tick`, `axis_defect_double_le`. Not on a route |
@@ -4010,6 +4017,33 @@ errors, no warnings; its 28 `#print axioms` lines give `propext`, `Classical.cho
 it (`python3 scripts/graph.py`): 55 doors, one `sorry`. The page's own arithmetic agrees with the runs on every row
 of its tables (13, 17 and 7), and its script passes `node --check`; it was opened in headless Chrome with no errors.
 No `lake build` was run.
+
+### The every-level statements on LMFDB (2026-11-23)
+
+Tom, 2026-11-23: "LMFB has dirchelt and F, L values where its hiding". The Dirichlet characters and `L`-values of
+the proof are in the open statements of `IcosianEveryLevel.lean`: Eichler's count `12n = (q − 1) + 3(1 − χ₋₄) +
+4(1 − χ₋₃)`, rung 1 `2 tr B₂ = (1 − χ₋₄) + (1 − χ₋₈) + 2(1 − χ₋₇)`, rung 2 `2(tr(B₂² − 4) + n) = (1 − χ₋₄) +
+2(1 − χ₋₃) + 2(1 − χ₋₇) + 4(1 − χ₋₁₅)`, and the bound of Weil. With the Brandt module `M₂(Γ₀(q))`, `tr B₂ = 3 + tr T₂`
+and `T₂² = T₄ + 2`, each is linear in LMFDB's trace forms, and Weil has the necessary form `Σ a₂⁸ ≤ 8⁴ g` from the
+traces at `2, 4, 16, 64, 256`. Run in LMFDB's own SQL (`scratch_lmfdb_everylevel/query.sql`, `receipt.txt`):
+
+| statement | prime levels | failures |
+|---|---|---|
+| `mass_every_level` | 78,494 (11 to 999,983) | 0 |
+| `trace_two_every_level` | 78,494 | 0 |
+| `ico_trace_every_level` | 78,494 | 0 |
+| `weil_every_level`, the form `Σ a₂⁸ ≤ 8⁴ g` | 78,494 | 0 (largest `(Σ a₂⁸/g)^{1/8}` is 0.841 of `2√2`) |
+
+`h = 1`, unconditionally, for `ℚ(√5)` (layer 0 of the tower), `ℚ(ζ₂₅)⁺` (layer 1, `10.10.762939453125.1`) and
+`ℚ(i, √5)` (`4.0.400.1`, the field of `shadow_every_level`); layer 2 has degree 50 and is not in LMFDB. rh-lean's PARI
+check was at 667 levels. LMFDB's dimensions are the genus formula and the Eichler–Selberg trace formula at `n = 2, 4`
+is these polynomials, so this tests that the Lean statements are written right at every level, not a proof of them.
+
+What they carry: the class walks' contraction (Weil, `κ = 4q/(q + 1)² < 1` at every level) and their count. What the
+class route asks beyond them is `ClassTimeModel`, the Wilson theory's two-point function as `⟨E Φ, Sᵗ E₀ Ψ⟩` on a class
+walk (Γ12); on the slice side the same step is the Poincaré inequality of `D·K·D` uniform in the volume
+(`TripleJoin.FamilySlicePoincare`), proved at strong coupling (`StrongSlice.sliceRatio_strong`) and with a gap
+`e^{−2β·#tiles}` at every volume (`TripleJoin.slicePoincare_finite_volume`). No `L`-value enters either.
 
 ## The first flip with the plaquettes on (2026-11-17)
 
@@ -8893,6 +8927,11 @@ coupling, `β N p 0 = bar` (`Selected.reaches`, inside `C.Makes`), and its side 
   decaying in the side. There is no continuum limit in this statement. Through `VitaliDoor` it is the absence of
   partition-function zeros near `[0, bar]`.
 
+**No rate is needed for S5** (Tom: "we're missing something obvious here"). `DoorWiring` splits the connected terminal into S5 (the own-period defect tends to zero) and a gap. **`periodDefectAt_of_trajectoryLocal`**: the
+trajectory and the Vitali door at `bar` with locally bounded ratios (`VitaliDoor.LocalBoundAt`) give S5, with no
+strip bound, no three lines and no rate. Doors: `jointExistenceWithGapConnected_of_trajectoryLocal_sliceGap` (line
+A), `jointExistenceWithGapConnected_of_trajectoryLocal_cubeGap` (the cube route); `familyTrajectoryLocal_of_strip`.
+
 **Lee–Yang** (Tom: "we have lee yang already"). The Lee–Yang in the record is the circle theorem for ferromagnetic
 Ising pair couplings in complex fields (rh-lean `RH.Ruelle.NSpinFull.lee_yang_n_spin_ferromagnetic`, the thesis's
 `Vendored/LeeYang*`). The strip bound is about zeros in the gauge coupling of a plaquette interaction. That coupling
@@ -8945,6 +8984,68 @@ checks this and finds none. The statements still off every route are proved cons
 closed statement (`SlabPairs`, `TransferForm`, `QuadratureForm`), consequences of line A's start (`FamilyVortexStart`,
 `FamilyStartWilson`), and their own `JointExistence`.
 
+## The half-period door: a gap and a bound at half the period give the rate (2026-11-23)
+
+Tom, 2026-11-23: "the 0.5 is the imaginary time. time is complex", "Half-period door". Module `HalfPeriodDoor`;
+axioms receipt `scratch_halfperiod/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**The inequality.** On the time transfer spectra of the torus of spatial side `n`, let `x_i = λ_i/λ_top` and
+`E(N) = Σ_{i ≠ top} x_i^N`, the share of the excited states at time period `N`. Then the time defect is
+`P(N) = 2 log(1 + E(N)) − log(1 + E(2N))`, and:
+* `P(2m) ≤ 2 E(2m)`;
+* `E(2m) ≤ r^m E(m)` when every excited ratio is at most `r`;
+* `E(m) ≤ e^{P(m)} − 1`.
+
+So **`P(2m) ≤ 2 r^m (e^{P(m)} − 1)`** (`Spectrum.p_two_mul_le`). **`defect_two_mul_le_of_sliceRatio`** carries it to
+the Wilson partition functions through their approximating spectra.
+
+**The door.** Along the family `r = e^{−Δ a}` and `n a = period`, so `r^{n/2} = e^{−Δ·period/2}`. The half period
+exists because their sides are divisible by four.
+* **`periodRateAt_of_sliceGap_half`**: the gap of the spectra (`DoorWiring.SliceGapAt`) and a bounded defect at half
+  the own period (`HalfPeriodBoundAt`) give the own-period rate `e^{−(Δ/4)·period}`.
+* `jointExistenceWithGapConnected_of_sliceGap_half` takes it to the terminal at connected groups.
+
+**Down their trajectory** (Tom: "Yes, carry it"). As for S5, their levels carry the bound to `bar`.
+**`halfPeriodBoundAt_of_trajectory`**: `HalfTrajectoryCompressionAt` (one block at their running coupling does not
+raise the half-period defect) and `HalfBaseAt g bar` (at the one coupling `bar` the half-period defect stays bounded
+on large tori) give `HalfPeriodBoundAt`. Door: `jointExistenceWithGapConnected_of_sliceGap_halfTrajectory`.
+
+**What it changes.** `DoorWiring` noted that a gap and a vanishing defect do not give a rate, because the number of
+excited states grows with the spatial volume. Here that number is paid once, at half the period, and only a bound is
+asked there. **Open:** the gap of the spectra, and the half-period bound.
+
+## The window door: the converter of `ym-2026-11` on the submission's semigroup (2026-11-23)
+
+Tom, 2026-11-23: "Port it". Modules `LogConvexGap` (ported verbatim) and `WindowGap`; axioms receipt
+`scratch_logconvex/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**The port.** `ym-2026-11` (Tom Blackburn and Seth Schultz) has a log-convex converter in
+`lean/src/YMCentre/LogConvexGap.lean` and `LogConvexSemigroup.lean`. Both files match the hashes in the snapshot's
+`SHA256SUMS`. Concatenated, with the second file's import removed and a provenance note added, they compile at this
+pin (Lean 4.32.0, Mathlib `81a5d25`) unchanged (`LogConvexGap.pin.diff`).
+* **`semigroup_gap_of_windows`**: on a real inner-product space with a symmetric semigroup, Gram bounds
+  `⟨w, T(t) w⟩ ≤ K e^{−(Δ−δ)t}` on windows `[T₁, 2T₁]` of arbitrarily large `T₁`, for a generating set, give
+  `‖T(t) w‖ ≤ e^{−Δt} ‖w‖` on the closure of its span.
+* Each vector has its own constant and windows, and nothing is uniform in time. The vectors with the sharp bound
+  form a closed subspace (`gapSubmodule`).
+
+**The door.**
+* **`offGround_of_windows`**: the submission's semigroup (`YM.OS.Semigroup`, complex, time in `ℝ≥0`) is a symmetric
+  semigroup on its real structure (`realT`, `t ↦ E(max t 0)`). With a set whose real span is dense off the ground
+  space, the window bounds give the contraction off the ground space. The vacuum need not be unique.
+* **`hasMassGap_of_windows`**: on the room of a `Final`, through `PhaseGap.diagonalDecay_of_off_ground`, the mass gap
+  of the selected phase.
+* **`jointExistenceWithGap_of_windowGap`**: the terminal from `WindowGapInput`.
+
+**Linked in** (Tom: "Yes, link it"). **`windowGapInput_of_oneScaleGap`**: R1's `OneScaleGap` implies
+`WindowGapInput`. The lattice gap inequality gives a contraction of the room's semigroup off the ground space at one
+time `ℓ` (`gapAbove_of_lattice`, `contracts_off_ground_of_gapAbove`). Off the ground space stays off it
+(`orth_E_eq_zero`), so the contraction iterates (`norm_E_nsmul_le`) to `‖E(t) v‖ ≤ w⁻¹ e^{−Δt} ‖v‖` at every time
+(`norm_E_le_exp`), and the windows hold on all off-ground vectors (`windows_of_contraction`).
+
+**How strong the input is.** It is the gap in its weakest form. By the converter and Cauchy–Schwarz it is
+equivalent to the contraction off the ground space. What it removes is uniformity in time.
+
 ## The holonomy within a class, at the rate of its letters (2026-11-23)
 
 Tom, 2026-11-23: "Yes, the holonomy"; "Yes, prove it". Module `HolonomyLetter`; axioms receipt
@@ -8979,6 +9080,66 @@ by its letter exactly (`RepLetter.kinetic_rep_entry`); for SU(2) at spin ½ that
 is the free letter, of the theory with no spatial plaquette. With the plaquettes on, the rate within a class is set by
 tunnelling between the centre sectors: the half-turn lab sees the holonomy leave Haar at weak coupling on tori of
 fixed time extent (`scratch_halfturn`).
+
+## The class route through the window door (2026-11-23)
+
+Tom, 2026-11-23: "and is this all with the Iwasawa towers", "Yes, check it", "Build it". Module `ClusterWindows`;
+axioms receipt `scratch_clusterwindows/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**Why it was apart.** The tower route (B4ᵗ) ends at `ConstructedUniformClustering`, uniform lattice clustering of the
+constructed family. It reached the terminal through the selected phase, never through the room's semigroup, so it did
+not meet the window door.
+
+**What is proved.**
+* **`windowAt_of_clustersUniformly`**: uniform clustering gives the window bounds on the room of every `Final` of
+  the family, at the same rate.
+  * The vectors are the off-ground parts `p − Πp` of the word vectors at increasing positive times, and their complex
+    multiples (`offGroundWords`).
+  * Their Gram values are the connected heat values: `⟨p − Πp, E(t)(p − Πp)⟩ = ⟨p, E(t) p⟩ − ⟨p, Πp⟩`
+    (`inner_offGround`), and `⟨p, Πp⟩ = |⟨Ω, p⟩|²`. So `ConstructedPhases.heat_plant_bound` bounds them
+    (`windows_offGround`).
+  * The word vectors are total, so their off-ground parts are dense off the ground space (`dense_offGround`).
+* **`ConstructedWindows`**, the window bounds at the constructed family. `constructedWindows_of_uniform` gives it from
+  the class route's end, and `constructedWindows_of_windowGap` from `WindowGapInput`.
+  `jointExistenceWithGap_of_constructedWindows` takes it to the terminal.
+
+**What it means.** Both routes now pass through the window bounds:
+`OneScaleGap ⟹ WindowGapInput ⟹ ConstructedWindows` and `ConstructedUniformClustering ⟹ ConstructedWindows`, then
+the terminal. Nothing open is supplied: the class route still asks `ClassTimeInput` and the descent.
+
+## Compression is the fold: the pieces joined (2026-11-23)
+
+Tom, 2026-11-23: "they are already packed as tight as possible and in higher dimension the compression is dimensional
+reduction", "the compression is the fold wick rotation can you tie it in the proof we've done all this". Modules
+`FoldTrajectory` and `FoldReading`; axioms receipt `scratch_fold/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**The pieces, and how they join.**
+* **The `E₈` side** (`H4Fold`, `E8Touch`, `ProofPath` Part V): the fold squeezes the parallel part by the golden
+  weight a step (`par_down`), and the touch rises `2 log φ` a level (`touchE_iterate`). Read by their transfer
+  (`SliceReadsBoost`), it gives the velocity floor (`familySliceVelocity_of_readsBoost`).
+* **The floor is the gap of the spectra** (`SurfaceGravity.familySliceGap_iff_velocity`). **Its converse is new here:**
+  `FoldReading.readsBoost_of_familySliceVelocity`, using the unit icosian (touch `0`). So the fold reading is exactly the
+  gap of the spectra (`readsBoost_iff`).
+* **Compression is a boost.** A pair at ratio `e^{−δ}` has rapidity `δ/2`, and `b` fine steps compose to one coarse
+  step. Along their trajectory (level `0` pinned at `bar`, sides multiplied by their blocks):
+  * `RatioCompressionAt` (open): one block divides the rapidity by at most the block.
+  * `RatioBaseAt` (open): a gap at `bar`.
+  * Together they give the ratio `e^{−δ₀ a_N}` at the cutoff (`ratio_down_trajectory`), that is `SliceGapAt`
+    (`sliceGapAt_of_foldTrajectory`), and the fold reading (`readsBoost_of_foldTrajectory`).
+
+**The base at `bar` from one start box** (Tom: "Yes, wire it"). The record's fixed-coupling block recursion
+(`TorusFactor.wilson_block_ratio`) turns one box inequality at a coupling into a fixed gap of the spectra at every side
+built from budgeted blocks. At `bar` it gives `RatioBaseAt` (`ratioBaseAt_of_barBlockStart`) from `BarBlockStartAt`:
+one start box at `bar`, and their periods of the block form. That last clause is a condition on their schedule, which
+only makes the periods multiples of four.
+
+**To the terminal.** `jointExistenceWithGapConnected_of_fold_defect` uses this gap with S5 from `TrajectoryDoor`, and
+`jointExistenceWithGapConnected_of_fold_half` uses it with the half-period bound down their trajectory.
+
+**What is open.**
+* The rapidity compression per block at their running coupling.
+* The gap at the one coupling `bar`.
+* The defect's or the half-period's own compression and base.
 
 ## S5 split by the centre, and the cube route from the start (2026-11-23)
 

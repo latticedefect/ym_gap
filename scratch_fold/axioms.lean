@@ -1,0 +1,10 @@
+import YMGap.FoldReading
+#print axioms YangMills.FoldTrajectory.ratio_down_trajectory
+#print axioms YangMills.FoldTrajectory.sliceGapAt_of_foldTrajectory
+#print axioms YangMills.FoldTrajectory.jointExistenceWithGapConnected_of_fold_defect
+#print axioms YangMills.FoldTrajectory.jointExistenceWithGapConnected_of_fold_half
+#print axioms YangMills.FoldReading.readsBoost_of_familySliceVelocity
+#print axioms YangMills.FoldReading.readsBoost_iff
+#print axioms YangMills.FoldReading.readsBoost_of_foldTrajectory
+#print axioms YangMills.FoldTrajectory.ratioBaseAt_of_barBlockStart
+#print axioms YangMills.FoldTrajectory.familyFoldTrajectory_of_blockStart

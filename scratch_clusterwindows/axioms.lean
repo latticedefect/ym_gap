@@ -1,0 +1,9 @@
+import YMGap.ClusterWindows
+open YangMills.ClusterWindows
+#print axioms inner_offGround
+#print axioms dense_offGround
+#print axioms windows_offGround
+#print axioms windowAt_of_clustersUniformly
+#print axioms constructedWindows_of_uniform
+#print axioms constructedWindows_of_windowGap
+#print axioms jointExistenceWithGap_of_constructedWindows

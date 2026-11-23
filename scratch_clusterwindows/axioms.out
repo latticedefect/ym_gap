@@ -1,0 +1,9 @@
+'YangMills.ClusterWindows.inner_offGround' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClusterWindows.dense_offGround' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClusterWindows.windows_offGround' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClusterWindows.windowAt_of_clustersUniformly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClusterWindows.constructedWindows_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClusterWindows.constructedWindows_of_windowGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClusterWindows.jointExistenceWithGap_of_constructedWindows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

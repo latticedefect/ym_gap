@@ -37,12 +37,12 @@ NOT_HIERARCHY_LEVELS = ["YMGap.LatticeClasses", "YMGap.ClassField", "YMGap.Polya
 # in the commit that adds it.
 AREAS = [
     ("statement", "The statement: the mass gap on the public specification, and the open statement",
-     "MassGap PhaseUniqueness Challenge CubeSkeleton ProofPath CentrelessGroup CentrelessDoors G2Group"),
+     "MassGap PhaseUniqueness Challenge CubeSkeleton ProofPath FoldReading CentrelessGroup CentrelessDoors G2Group"),
     ("reduction", "The reduction: from the terminal to named inputs, on the public axioms",
      "GapSupport EnergyGap Reduction Boost LorentzGap EuclideanGap ComplexTime ZeroMomentumGap"),
     ("construction", "On the submission's construction: the one-scale inequality and its forms",
-     "ConstructedVectors ConstructedTransfer ConstructedPhases BlockContraction LatticeContraction SmearedVectors "
-     "TheirTheorem SecondDifference PhaseGap WordDecay LossContraction TowerPullback OpeningWord KreinPencil FormCertificate PencilCertificate ParitySwap OddFromEven ThreeMirrors DiagonalPositivity CubeChessboard CubeSchwarz CubeCluster CubeGap GoldenCubeGap MixedToSelected GroundCube CubeSector CubeLattice CubeBridge CubeTransfer CubeTransferQuad CubeAction CubeInvariance CubeVacuum CubePlaquettes CubeChessSym CubeSlab CubeOrbitSlab CubeStem CubeDefect CubeTwistTrace CubeA1g CubeA1gFull CubeA1gDefect CubeA1gBraid CubeA1gPointwise CubeA1gLevels CubeA1gMixing CubeA1gTwistRatio CubeA1gCount CubeA1gFcc CubeA1gTouch E8Touch PlaquetteLevels ErgoStiffness StiffnessPair StiffnessConnected ReplicaArea HeckeStep GapCertificate"),
+     "ConstructedVectors ConstructedTransfer ConstructedPhases ClusterWindows BlockContraction LatticeContraction SmearedVectors "
+     "TheirTheorem SecondDifference PhaseGap LogConvexGap WindowGap WordDecay LossContraction TowerPullback OpeningWord KreinPencil FormCertificate PencilCertificate ParitySwap OddFromEven ThreeMirrors DiagonalPositivity CubeChessboard CubeSchwarz CubeCluster CubeGap GoldenCubeGap MixedToSelected GroundCube CubeSector CubeLattice CubeBridge CubeTransfer CubeTransferQuad CubeAction CubeInvariance CubeVacuum CubePlaquettes CubeChessSym CubeSlab CubeOrbitSlab CubeStem CubeDefect CubeTwistTrace CubeA1g CubeA1gFull CubeA1gDefect CubeA1gBraid CubeA1gPointwise CubeA1gLevels CubeA1gMixing CubeA1gTwistRatio CubeA1gCount CubeA1gFcc CubeA1gTouch E8Touch PlaquetteLevels ErgoStiffness StiffnessPair StiffnessConnected ReplicaArea HeckeStep GapCertificate"),
     ("levels", "The levels: the submission's renormalisation group, level by level",
      "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling ProjectedLocality LevelRoute RicciFlow TwoScales RicciScaling MarkedLog MarkedLogN MomentCumulant QuietReadout LevelSpacing LevelLocality TwoStageDescent StepLocality"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
@@ -61,7 +61,7 @@ AREAS = [
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
      "TraceDoubling TraceConcentration HolonomyTrace HolonomyLevels ThermalContraction ThermalWiring TorusTwoD ThermalStart TorusSymmetry BondMoving VacuumExponent WindingCopies TraceFamily TraceCountable "
      "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace BrickPairs SlabPairs "
-     "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate PeriodRateConnected DoorWiring LevelCount CompressionDoor VitaliDoor TrajectoryDoor HodgeIndex ConfinedTrace SpaceTick TorusLeaf TorusLattice TorusExtension TorusStartConst PenaltyOne BoxWinding TorusWinding FactorChange TorusFactor BoxDoor "
+     "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate PeriodRateConnected DoorWiring LevelCount CompressionDoor StrongSlice VitaliDoor TrajectoryDoor HalfPeriodDoor FoldTrajectory HodgeIndex ConfinedTrace SpaceTick TorusLeaf TorusLattice TorusExtension TorusStartConst PenaltyOne BoxWinding TorusWinding FactorChange TorusFactor BoxDoor "
      "OpeningGrowth OpeningSize InertiaFlow ResonanceDoor SectorResonance KerrOrbits SurfaceGravity BlockRoute SpectralTriple TripleRatio TripleJoin "
      "TraceLadder CubicClock CubicRoute Z2Poisson Z2Torus Z2Count Z2Vacua Z2Animals Z2Peierls Z2Gauge TwoComponent BlockProduct ConnectedStart PeriodRateRefuted TwistKept Z2FluxFano TwistProduct ClosedGas ClosedGasReady TorusCover TorusPoly TorusClusters ClusterReach DualStart SectorBridge SectorSum SectorKernel SectorBrick SlabTwist SectorRatio SectorChess QuarterTwist SectorStart SectorProduct SectorFourier FluxDefect SectorTorus SectorCycles SignedGas SignedGasReady SmallExact SignedTail TimeCoverPoly TimeCoverClusters TimeCover CycleCount CycleDefect CycleDoor SO3Defect FlatCode SO3Lift"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",

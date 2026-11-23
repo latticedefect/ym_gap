@@ -1,0 +1,31 @@
+--- ym-2026-11 lean/src/YMCentre/LogConvexGap.lean + LogConvexSemigroup.lean, concatenated (Lean 4.33.1)
++++ ym_gap/YMGap/LogConvexGap.lean (Lean 4.32.0, Mathlib 81a5d25)
+@@ -1,6 +1,20 @@
+ import Mathlib
+ 
+ /-!
++# Ported: the log-convex converter of `ym-2026-11` (2026-11-23)
++
++Tom, 2026-11-23: "Port it". From the joint project `ym-2026-11` (Tom Blackburn and Seth Schultz), frozen snapshot
++`snapshot-20261123T145742Z` (Git HEAD `a406b8a42c452a181af6ce5203ee5e0166b57166`, Lean 4.33.1, Mathlib `0df444a`):
++`lean/src/YMCentre/LogConvexGap.lean` (SHA-256 `0701f0325704f3695d389fff8bb6eb2ef620ecd15a372d3fbb82f350dbed9a1c`)
++followed by `lean/src/YMCentre/LogConvexSemigroup.lean` (SHA-256
++`e96f31e7a0ad79b25a57146f54753c2d6504b426af375b908eab0bce4055d781`), both matching the snapshot's `SHA256SUMS`. The
++two files are concatenated, the second one's `import YMCentre.LogConvexGap` removed; nothing else changed. They
++compile at this repository's pin (Lean 4.32.0, Mathlib `81a5d25`) as they are. The changes are in
++`LogConvexGap.pin.diff`. Their namespace `YMCentre.LogConvexGap` is kept. The door onto the submission's semigroup is
++`YMGap/WindowGap.lean`.
++-/
++
++/-!
+ # Log-convexity converter (`YMCentre/LogConvexGap.lean`)
+ 
+ PATH_PLAN (`coordination/notes/PATH_PLAN.md`) task T2, Lemmas C1/C2 of §1.4: the YM analog of
+@@ -164,7 +178,6 @@
+ 
+ end YMCentre.LogConvexGap
+ 
+-import YMCentre.LogConvexGap
+ 
+ /-!
+ # Continuous-time converter (`YMCentre/LogConvexSemigroup.lean`), PATH_PLAN T2 Lemma C2

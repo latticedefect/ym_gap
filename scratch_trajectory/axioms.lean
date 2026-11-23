@@ -7,3 +7,7 @@ open YangMills.TrajectoryDoor
 #print axioms periodRateAt_of_trajectory
 #print axioms jointExistenceWithGapConnected_of_trajectory
 #print axioms jointExistenceWithGapConnected_of_trajectoryStrip
+#print axioms periodDefectAt_of_trajectoryLocal
+#print axioms jointExistenceWithGapConnected_of_trajectoryLocal_sliceGap
+#print axioms jointExistenceWithGapConnected_of_trajectoryLocal_cubeGap
+#print axioms familyTrajectoryLocal_of_strip

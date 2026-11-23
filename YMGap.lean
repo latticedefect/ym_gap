@@ -59,8 +59,14 @@ import YMGap.StrongRange
 import YMGap.FlipContraction
 import YMGap.WilsonFlip
 import YMGap.CompressionDoor
+import YMGap.StrongSlice
 import YMGap.VitaliDoor
 import YMGap.TrajectoryDoor
+import YMGap.HalfPeriodDoor
+import YMGap.LogConvexGap
+import YMGap.WindowGap
+import YMGap.ClusterWindows
+import YMGap.FoldTrajectory
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring
 import YMGap.PeriodRateRefuted

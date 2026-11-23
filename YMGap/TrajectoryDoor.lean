@@ -1,4 +1,5 @@
 import YMGap.VitaliDoor
+import YMGap.DoorWiring
 
 /-!
 # R10 along their trajectory: compress level by level with their own blocks and couplings (2026-11-23)
@@ -33,6 +34,12 @@ lattice at level `0` has side `period(p)` (`side_zero`). So the descent needs no
   coupling `bar` has a defect decaying in the side), the own-period rate along every family. The door to the terminal
   for connected groups: `jointExistenceWithGapConnected_of_trajectory` (`FamilyTrajectory`), and with the base from
   the strip, `jointExistenceWithGapConnected_of_trajectoryStrip` (`FamilyTrajectoryStrip`).
+
+* **No rate is needed for S5** (`DoorWiring`: the connected terminal is S5, the defect tending to zero, plus a gap).
+  **`periodDefectAt_of_trajectoryLocal`**: the trajectory and the Vitali door at `bar` (`VitaliDoor.LocalBoundAt`,
+  locally bounded ratios on a region round the flip's segment and `bar`) give S5 with no strip bound, no three lines
+  and no rate. Doors: `jointExistenceWithGapConnected_of_trajectoryLocal_sliceGap` (line A) and
+  `jointExistenceWithGapConnected_of_trajectoryLocal_cubeGap` (the cube route); `familyTrajectoryLocal_of_strip`.
 
 ## What is open, and what it now says
 
@@ -279,5 +286,113 @@ theorem familyTrajectory_of_strip (h : FamilyTrajectoryStrip) : FamilyTrajectory
 theorem jointExistenceWithGapConnected_of_trajectoryStrip (h : FamilyTrajectoryStrip) :
     JointExistenceWithGapConnected :=
   jointExistenceWithGapConnected_of_trajectory (familyTrajectory_of_strip h)
+
+/-! ## 5. The vanishing defect needs no rate: Vitali at their reference coupling
+
+`DoorWiring` splits the connected terminal into S5, the own-period defect tending to zero with no rate
+(`DoorWiring.PeriodDefectAt`), and a gap (of the transfer spectra for line A, on the cube-fixed block for the cube
+route). For S5 the Vitali door is enough as it is: locally bounded ratios round the flip's segment and `bar` give
+`P_bar(n) → 0` (`VitaliDoor.tendsto_of_localBound`), and the trajectory takes the cutoff's defect to it. No strip
+bound, no three lines, no rate. -/
+
+/-- **The corrections fall below any `ε` once the period is large.** -/
+lemma corr_bound_small {Cv a ε : ℝ} (hCv : 0 ≤ Cv) (ha : 0 < a) (hε : 0 < ε) :
+    ∃ T : ℕ, ∀ t : ℝ, (T : ℝ) ≤ t →
+      Cv * Real.exp (-(a * Real.log Real.goldenRatio * t)) /
+        (1 - Real.exp (-(a * Real.log Real.goldenRatio))) < ε := by
+  set s := a * Real.log Real.goldenRatio with hs
+  have hs0 : 0 < s := mul_pos ha (Real.log_pos Real.one_lt_goldenRatio)
+  set ρ := Real.exp (-s) with hρ
+  have hρ1 : ρ < 1 := by
+    have := Real.exp_lt_exp.mpr (show -s < 0 by linarith)
+    rwa [Real.exp_zero] at this
+  have h1ρ : 0 < 1 - ρ := by linarith
+  set c := (Cv + 1) / (ε * (1 - ρ)) with hc
+  have hc0 : 0 < c := by positivity
+  obtain ⟨T, hT⟩ := exists_nat_gt (Real.log c / s)
+  refine ⟨T, fun t ht => ?_⟩
+  have h1 : Real.log c < s * t := by
+    have := (div_lt_iff₀ hs0).mp hT
+    have := mul_le_mul_of_nonneg_left ht hs0.le
+    linarith
+  have h2 : Real.exp (-(s * t)) < 1 / c := by
+    rw [one_div, ← Real.exp_log hc0, ← Real.exp_neg]
+    exact Real.exp_lt_exp.mpr (by linarith)
+  have h3 : Cv * Real.exp (-(s * t)) < (Cv + 1) * (1 / c) := by
+    have he := (Real.exp_pos (-(s * t))).le
+    nlinarith
+  have h4 : (Cv + 1) * (1 / c) = ε * (1 - ρ) := by
+    rw [hc]; field_simp
+  rw [div_lt_iff₀ h1ρ]
+  linarith
+
+/-- **S5 at one group from the trajectory and the Vitali door at each family's reference coupling.** -/
+theorem periodDefectAt_of_trajectoryLocal {Cv a : ℝ} (hCv : 0 ≤ Cv) (ha : 0 < a)
+    (hT : TrajectoryCompressionAt g Cv a)
+    (hU : ∀ C : YM.Family g.core, C.Makes →
+      ∃ U : Set ℂ, LocalBoundAt g U ∧ ((C.path.levels.clock.bar : ℝ) : ℂ) ∈ U) :
+    DoorWiring.PeriodDefectAt g := by
+  intro C hm hpen o S F ε hε
+  obtain ⟨U, hLU, hbarU⟩ := hU C hm
+  have hbar : 0 ≤ C.path.levels.clock.bar := C.path.levels.clock.bar_pos.le
+  have hlim := tendsto_of_localBound hLU hbar hbarU
+  obtain ⟨n₀, hn₀⟩ := eventually_atTop.mp (hlim.eventually (gt_mem_nhds (half_pos hε)))
+  obtain ⟨P₁, hdef⟩ := defect_le_bar hT C hm hpen
+  obtain ⟨T, hTc⟩ := corr_bound_small hCv ha (half_pos hε)
+  filter_upwards [YangMills.eventually_period_ge C o (max (max P₁ n₀.val) T)] with x hx
+  have hP₁ : P₁ ≤ (C.S.period x.2).val := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hx
+  have hn : n₀ ≤ C.S.period x.2 := by
+    have : n₀.val ≤ (C.S.period x.2).val := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hx
+    exact this
+  have hTx : (T : ℝ) ≤ ((C.S.period x.2).val : ℝ) := by
+    have : T ≤ (C.S.period x.2).val := le_trans (le_max_right _ _) hx
+    exact_mod_cast this
+  have h1 := hdef x.1 x.2 hP₁
+  have h2 := hn₀ _ hn
+  have h3 := (corr_sum_side_le C.S hCv ha x.1 x.2).trans (hTc _ hTx).le
+  show P g (C.beta x.1 x.2) (C.side x.1 x.2) < ε
+  linarith
+
+/-- **The compression along their trajectory and the Vitali door at their reference coupling, for every simple
+connected group** (open). -/
+def FamilyTrajectoryLocal : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ConnectedGroup g →
+    ∃ Cv a : ℝ, 0 ≤ Cv ∧ 0 < a ∧ TrajectoryCompressionAt g Cv a ∧
+      ∀ C : YM.Family g.core, C.Makes →
+        ∃ U : Set ℂ, LocalBoundAt g U ∧ ((C.path.levels.clock.bar : ℝ) : ℂ) ∈ U
+
+/-- **S5 for connected groups.** -/
+theorem periodDefectConnected_of_trajectoryLocal (h : FamilyTrajectoryLocal) :
+    DoorWiring.FamilyPeriodDefectConnected := by
+  intro g hg hc
+  obtain ⟨Cv, a, hCv, ha, hT, hU⟩ := h g hg hc
+  exact periodDefectAt_of_trajectoryLocal hCv ha hT hU
+
+/-- **Line A without the rate**: S5 from the trajectory and Vitali, with the gap of the transfer spectra. -/
+theorem jointExistenceWithGapConnected_of_trajectoryLocal_sliceGap (h : FamilyTrajectoryLocal)
+    (hG : DoorWiring.FamilySliceGapConnected) : JointExistenceWithGapConnected :=
+  DoorWiring.jointExistenceWithGapConnected_of_defect_gap (periodDefectConnected_of_trajectoryLocal h) hG
+
+/-- **The cube route**: S5 from the trajectory and Vitali, with the gap on the cube-fixed block. -/
+theorem jointExistenceWithGapConnected_of_trajectoryLocal_cubeGap (h : FamilyTrajectoryLocal)
+    (hG : DoorWiring.FamilyCubeGapConnected) : JointExistenceWithGapConnected :=
+  DoorWiring.jointExistenceWithGapConnected_of_defect_cubeGap (periodDefectConnected_of_trajectoryLocal h) hG
+
+/-- Their reference coupling is above `1`: `1 < hatBeta 0 = bar` (`Fits.delayed`). -/
+lemma one_lt_bar (C : YM.Family g.core) : 1 < C.path.levels.clock.bar := by
+  have h := C.path.levels.fits.delayed 0
+  have e : C.path.levels.clock.hatBeta 0 = C.path.levels.clock.bar := by
+    simp [YM.RG.Calendar.hatBeta, YM.Schedule.scale, YM.Schedule.a]
+  rwa [e] at h
+
+/-- **The strip version gives the local one** (the strip is a region round `[0, bar]`). -/
+theorem familyTrajectoryLocal_of_strip (h : FamilyTrajectoryStrip) : FamilyTrajectoryLocal := by
+  intro g hg hc
+  obtain ⟨Cv, a, hCv, ha, hT, hS⟩ := h g hg hc
+  refine ⟨Cv, a, hCv, ha, hT, fun C hm => ?_⟩
+  obtain ⟨w, hw, hSw⟩ := hS C hm
+  have hb := one_lt_bar (g := g) C
+  refine ⟨strip C.path.levels.clock.bar w, localBoundAt_of_stripBound (by linarith) hw hSw, ?_⟩
+  refine ⟨?_, ?_, ?_⟩ <;> simp <;> linarith
 
 end YangMills.TrajectoryDoor

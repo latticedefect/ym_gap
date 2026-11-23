@@ -1,0 +1,10 @@
+'YangMills.HalfPeriodDoor.Spectrum.p_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HalfPeriodDoor.defect_two_mul_le_of_sliceRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HalfPeriodDoor.periodRateAt_of_sliceGap_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HalfPeriodDoor.jointExistenceWithGapConnected_of_sliceGap_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.HalfPeriodDoor.halfPeriodBoundAt_of_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HalfPeriodDoor.jointExistenceWithGapConnected_of_sliceGap_halfTrajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

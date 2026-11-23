@@ -1,0 +1,13 @@
+'YangMills.FoldTrajectory.ratio_down_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FoldTrajectory.sliceGapAt_of_foldTrajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FoldTrajectory.jointExistenceWithGapConnected_of_fold_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.FoldTrajectory.jointExistenceWithGapConnected_of_fold_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.FoldReading.readsBoost_of_familySliceVelocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FoldReading.readsBoost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FoldReading.readsBoost_of_foldTrajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FoldTrajectory.ratioBaseAt_of_barBlockStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FoldTrajectory.familyFoldTrajectory_of_blockStart' depends on axioms: [propext, Classical.choice, Quot.sound]

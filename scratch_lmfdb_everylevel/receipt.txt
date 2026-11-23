@@ -1,0 +1,21 @@
+LMFDB, 2026-11-23, queries in query.sql.
+
+Every-level statements of YMGap/IcosianEveryLevel.lean, at the weight-2 newspaces of trivial character:
+  levels 78494 (every prime 11 <= q <= 999983; 13 has dim 0 and no traces, read as 0)
+  mass_every_level      (12n = (q-1) + 3(1-chi_-4) + 4(1-chi_-3))                         failures 0
+  trace_two_every_level (2 tr B_2 = (1-chi_-4) + (1-chi_-8) + 2(1-chi_-7))                 failures 0
+  ico_trace_every_level (2(icoTrace + n) = (1-chi_-4) + 2(1-chi_-3) + 2(1-chi_-7) + 4(1-chi_-15)) failures 0
+  weil, necessary test  (sum a_2^8 <= 4096 g)                                               failures 0
+  largest (sum a_2^8 / g)^(1/8) / (2 sqrt 2) = 0.8410; largest rms(a_2) / (2 sqrt 2) = 0.7071 (q = 11, a_2 = -2)
+  tr T_2 on S_2 between -3 and 1 at every level.
+
+Class numbers (nf_fields, used_grh false for all three):
+  2.2.5.1               Q(sqrt 5), layer 0 of the tower            h = 1
+  10.10.762939453125.1  Q(zeta_25)^+, layer 1, conductor 25, 5^17  h = 1
+  4.0.400.1             Q(i, sqrt 5), the shadow's field           h = 1
+  layer 2 (degree 50) is not in LMFDB.
+
+What the test is: LMFDB's dimensions are the genus formula of X_0(q), and the table does not say how its traces at
+large levels were computed; the Eichler-Selberg trace formula at n = 2 and n = 4 is these same polynomials (class
+numbers of the discriminants t^2 - 4n). So this checks that the Lean statements are stated with the right signs,
+factors and coins at every level LMFDB holds; it is not an independent proof of them.

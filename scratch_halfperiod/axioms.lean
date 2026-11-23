@@ -1,0 +1,8 @@
+import YMGap.HalfPeriodDoor
+open YangMills.HalfPeriodDoor
+#print axioms Spectrum.p_two_mul_le
+#print axioms defect_two_mul_le_of_sliceRatio
+#print axioms periodRateAt_of_sliceGap_half
+#print axioms jointExistenceWithGapConnected_of_sliceGap_half
+#print axioms halfPeriodBoundAt_of_trajectory
+#print axioms jointExistenceWithGapConnected_of_sliceGap_halfTrajectory

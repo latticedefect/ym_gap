@@ -1,0 +1,8 @@
+'YMCentre.LogConvexGap.semigroup_gap_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCentre.LogConvexGap.discrete_gap_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.WindowGap.offGround_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.WindowGap.hasMassGap_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.WindowGap.jointExistenceWithGap_of_windowGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.WindowGap.norm_E_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.WindowGap.windows_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.WindowGap.windowGapInput_of_oneScaleGap' depends on axioms: [propext, Classical.choice, Quot.sound]

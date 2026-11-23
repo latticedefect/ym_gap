@@ -59,6 +59,14 @@ places.
    simple group, the own start, the period rate and the count are false (`TwoComponent.not_ownStart`,
    `PeriodRateRefuted.not_periodRate`, `LevelCount.not_levelCount`); groups with several components go through P4
    (R8ᶻ), which as written looks false at a centreless direct factor.
+   **Wired 2026-11-23 (`DoorWiring`; Tom: "we should have stuff already in the proof that should be wired
+   together").** The rate is used for two things only, so it is two weaker statements: S5, the own-period defect
+   tending to zero with no rate (`FamilyPeriodDefectConnected`), and a gap of the transfer spectra
+   (`FamilySliceGapConnected`); `jointExistenceWithGapConnected_of_defect_gap`. The cube route asks the same S5 with a
+   gap on the cube-fixed block (`cubeTransferGapAt_iff`; S6 gives it, `CubeSkeleton.cubeGapConnected_of_a1gRung`). P4
+   is one closed statement, `ComponentsTerminal` (from P4a and P4b, `ProofPath.componentsTerminal_of_inputs`), and
+   `jointExistenceWithGap_iff_connected` takes every connected door to the terminal with it: in the graph the
+   statements that reach the terminal went from 117 to 137.
 3. **Their levels and the renormalisation group**: R3, R3′, R8 (P1–P3), R8ʰ, R8ˡ, R8ᶠ, R9: control of the theory from
    their reference coupling (above `6.5·10⁵`) down.
 
@@ -76,7 +84,7 @@ found a gap) and the descent (`DescentAt`, asymptotic freedom carried through th
 |---|---|---|---|
 | R1 | `WordLossContraction` (the `sorry`) | its forms are proved equivalent (`MixedWordDecay`, `WordCompressionRate`, `WordLossRate`) | the terminal |
 | R1ᵉ–R1ᵐᶜ | `OddFromEven.SelectedEvenGap` ⟹ `ThreeMirrors.SelectedFullEvenGap` ⟹ `CubeGap.SelectedCubeGap`; `CubeSector.MixedCubeGap` | the reductions to the `A₁g` sector are proved (doubling across the mirrors, the chessboard, the clustering of the 48 copies); the `A₁g` gap is the channel of the lightest scalar | the terminal |
-| R2 | `ConnectedStart.FamilyStartConnected` ⟺ `ThermalStart.FamilyThermalStartConnected` ⟹ `PeriodRateConnected.FamilyPeriodRateConnected` | false asked of every simple group (`TwoComponent.not_ownStart`, `PeriodRateRefuted.not_periodRate`); compression squares the thermal defect up to a vacuum term that is itself thermal (`ThermalWiring`), a multiple of the seed, so the ladder runs and does not collapse; on SU(2) tori the defect is zero within noise until the torus is smaller than about `1/T_c` (`scratch_crossover`) | the connected terminal |
+| R2 | `ConnectedStart.FamilyStartConnected` ⟺ `ThermalStart.FamilyThermalStartConnected` ⟹ `PeriodRateConnected.FamilyPeriodRateConnected` ⟹ `DoorWiring.FamilyPeriodDefectConnected` (S5, no rate) ∧ `DoorWiring.FamilySliceGapConnected` (the gap of the spectra), which is enough | false asked of every simple group (`TwoComponent.not_ownStart`, `PeriodRateRefuted.not_periodRate`); compression squares the thermal defect up to a vacuum term that is itself thermal (`ThermalWiring`), a multiple of the seed, so the ladder runs and does not collapse; on SU(2) tori the defect is zero within noise until the torus is smaller than about `1/T_c` (`scratch_crossover`) | the connected terminal |
 | R2, the count | `LevelCount.FamilyLevelCountConnected` | false asked of every simple group (`LevelCount.not_levelCount`); both hypotheses hold on the class walks at 167, which have no gauge field (`ClassCount`) | `FamilyPeriodRateConnected` |
 | R3 | `ReferenceGapAbove` with B1, B2 | their reference coupling is above `6.5·10⁵`: the gap there is the whole problem at weak coupling | the terminal |
 | R3′ | `ClassBlockInput`, `ClassTimeInput`, `AreaClassInput`, `CoarseClassInput` | the class walks contract by Ramanujan, and their gap is the degree minus `2√q` (`ClassCount`); the step from the classes to their fields is open (Γ12) | the terminal |
@@ -85,7 +93,7 @@ found a gap) and the descent (`DescentAt`, asymptotic freedom carried through th
 | R6 | proved | the gap and clustering for `\|β\| < 0.0039`; the area law (`StrongAnimals`); the defects decay for `β < log(19/17)/2` (`WilsonFlip.doublingDefect_decays_flip`, `WilsonFlip.timeDefect_decays_flip`) | R10's base |
 | R7 | the decay of the vortex free energy | `FamilyScalarCentreHalves` is false; every vortex input with a no-flux half asks line A's start at `SO(3) ⊕ 1₄`; the flux half holds at strong coupling (`StrongThermal.vortexDeficit_le_exp`) | the terminal |
 | R8 | P1, P2, P3 (`sorry`s of `ProofPath`) | P3 is open only above the flip's range (`CompressionDoor.stiffDecorrelationAt_of_aboveFlip`); what P3 is for, small stiffness at a large side at weak coupling, is open (`StiffLift`); P2 is the core | the connected terminal |
-| R8ᶻ | P4 `componentsSectorDefects` | as written its sectors come from the centre; at a centreless direct factor (`SO(3) × S₃`) it asks the whole own-period defect to decay, which looks false | with the connected terminal, the terminal |
+| R8ᶻ | P4: `ProofPath.ComponentsCentralInput` (P4a, `componentsSectorDefects`) and `ComponentsNonCentralInput` (P4b, `componentsNonCentral`), which give `DoorWiring.ComponentsTerminal` | as written its sectors come from the centre; at a centreless direct factor (`SO(3) × S₃`) it asks the whole own-period defect to decay, which looks false | with the connected terminal, the terminal (`DoorWiring.jointExistenceWithGap_iff_connected`) |
 | R8ʰ, R8ˡ | G `weakAboveCusp_connected`, `FamilySliceReadsBoost` | the `E₈` side is proved (the squeeze, the boost, the weak floor); that their kernel reads `c` levels of `E₈` per unit of physical time is open, one reading for both | the connected terminal |
 | R8ᶜ | `cornerClassInput` | at least as strong as `AreaClassInput` | the terminal |
 | R8ᵗ, R8ᵃ | `FamilyBelowHagedorn`, `FamilyBelowHagedornLog` | the fixed window is very likely false (the excited weight is extensive); the log window is open | the terminal |

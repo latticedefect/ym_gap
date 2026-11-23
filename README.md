@@ -275,6 +275,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/ResonanceDoor.lean` | on `InertiaFlow.lean`, `OpeningSize.lean` and `TimeDefectRoute.lean`: **the door from zero coupling, if no resonance is crossed**. Theorem (`ratio_of_family`, `sliceRatio_of_spectra`, `sliceRatio_doeblin`: one family of spectra with ratio `r'` gives the ratio `r > r'` on every family; `heat_continuous_beta`, `heat_zero`, `heatQuad_zero_rank`: their kernel is continuous in `β` and constant at `β = 0`, so every quadrature matrix has rank one there; `quad_spectra_of_resonanceFree`, `familySliceGapInput_of_resonanceFree`); Conjecture (`QuadResonanceFree`, `FamilyResonanceFree`, open: along `[0, β]` the threshold `e^{−Δa}·λ_top` is never a singular value of the quadrature matrices). Doors: `jointExistenceWithGap_of_resonanceFree` (with T7), `jointExistenceWithGap_of_resonanceFree_thermal` |
 | `YMGap/SectorResonance.lean` | on `ResonanceDoor.lean` and `FluxCost.lean`: **route R9 sector by sector**. Theorem (`sum_sector_closed`: the flux sectors add up to the kernel; `sector_heat_zero`, `sectorQuad_zero_zero`, `sectorQuad_zero_ne`: at `β = 0` the sector `0` is the constant kernel and every excited sector is zero; `sectorQuad_neg`, `resonanceFree_neg`: the sector `−e` is the conjugate of `e`, so they cross together; `sliceRatio_of_sectorResonanceFree`: the union of the sector spectra gives `SliceRatio`; `familySliceGapInput_of_sectorResonanceFree`); Conjecture (`SectorResonanceFree`, `FamilySectorResonanceFree`, open: no crossing of `e^{−Δa}` times the top of the sector `0` in any flux sector along `[0, β]`). Doors: `jointExistenceWithGap_of_sectorResonanceFree` (with T7), `_sectorResonanceFree_thermal` |
 | `YMGap/LevelCount.lean` | on `PeriodRateConnected.lean`: **a gap and a count of the low levels give the period rate**. Theorem (`excited_le_of_count`: a gap `t₀` and a count growing like `A e^{b(t−t₀)}` bound the excited weight; `p_le_two_excited`; `defect_le_of_levelCount`; `periodRate_of_levelCount`, `periodRateAt_of_levelCountAt`); Conjecture (`SliceLevelCount`, `LevelCountAlong`, `LevelCountAt`, `FamilyLevelCountConnected` open; `FamilyLevelCount` false, `not_levelCount`). Doors: `jointExistenceWithGapConnected_of_levelCount`, `jointExistenceWithGap_of_levelCount` |
+| `YMGap/DoorWiring.lean` | on `PeriodRateConnected.lean`, `CubeTransfer.lean`, `CubicRoute.lean`: **the doors wired together**. Theorem (`jointExistenceWithGap_iff_connected`: the terminal is the connected terminal and P4, `ComponentsTerminal`; `jointExistenceWithGapAt_of_defect_gap`: line A's rate is used only for S5 and the gap of the spectra; `cubeTransferGapAt_iff`: the cube route asks the same S5; `ownPeriodDefectVanishes_iff`). |
 | `YMGap/ClassCount.lean` | on `LevelCount.lean`, `Ramanujan167a.lean`, `InertiaFlow.lean`: **the count door on the class walks of degree 4 and 6 at level 167** (strong `q = 3`, weak `q = 5`). Theorem. `sym_contracts` (Ramanujan in the frame of the masses), `eig_one_or_le`, `eig_one_unique`, `classSpectrum` (top `1`), `classSpectrum_gap`, `classSpectrum_count`, `classSpectrum_excited`, `classSpectrum_p`, `strong_p`, `weak_p`, `composite_contracts`, `strong_weak_composite` (`5/12`); the gap as the difference of the degree and Ramanujan's bound: `ham_vac`, `ham_gap`, `energy_zero_or_ge`, `ham_kernel`, `strong_gap` (`(√3 − 1)²`), `weak_gap` (`4/φ²`, `weak_gap_golden`), `gap_grows`, `composite_gap` (`24 − 4√15`) |
 | `YMGap/StrongRange.lean` | on `StrongThermal.lean`: **the strong end widened to `β < log(64/63)/4 ≈ 3.9·10⁻³`**, more than fifty times the range of `StrongDefect`. Theorem. `RangeAt`, `smallCoupling_iff`, `smallCoupling_le`, `doublingDefect_le_rate`, `lt_edge_iff`, `le_edge_of_le`, `rangeAt_of_lt`, `doublingDefect_decays`, `fifty_times_wider`, `timeDefect_le_rate`, `timeDefect_decays`, `vortexDeficit_le_rate`, `stiffDecorrelationAt_of_aboveRange` |
 | `YMGap/FlipContraction.lean` | on Mathlib: **the flip contracts** (Dobrushin's argument, abstract). Theorem. `integral_cov`, `cov_le`, `amgm_le`, `tilt_sub_le`, **`tilt_sub_le_tanh`** (one flip's influence is `tanh β`), `OscBound`, `osc_le_sum`, `upd`, `IsFlip`, `sweep`, `sweepVec`, `mass`, `mass_upd`, `mass_sweepVec_le`, `sweep_bound`, **`sweep_inv`**, **`leak`** |
@@ -8817,6 +8818,50 @@ for any `α`, with no measure.
 **What it leaves.** This is the block map, not a contraction. The half-stepped law is not the Wilson law at a blocked
 coupling. The record's doors (the Krein pencil, the Hecke step, the Ward and Grassmann forms, PLAN §2 G) need each
 half-step to contract, uniformly, at their weak coupling. That is the open step, unchanged.
+
+## The doors wired together (2026-11-23)
+
+Tom, 2026-11-23: "okay we should have stuff already in the proof that should be wired together". Module `DoorWiring`,
+with closed statements added to `CubeSkeleton` and `ProofPath`; axioms receipt `scratch_doorwiring/axioms.out`
+(`propext`, `Classical.choice`, `Quot.sound` for every wire). The generated graph showed where proved theorems had not
+been composed. No new input is assumed.
+
+**The connected doors did not reach the terminal.** Fifteen theorems conclude the connected terminal: line A's start,
+its thermal form, the period rate, the count, the compressions, the strip, the stiffness iterations, the flow, the
+roots. But the groups with several components (P4) were not a closed statement, so none of these doors reached
+`JointExistenceWithGap` in the graph.
+* **`ComponentsTerminal`**: the terminal at every simple group whose image is not connected.
+* **`jointExistenceWithGap_iff_connected`**: the terminal is the connected terminal together with `ComponentsTerminal`.
+* **`ProofPath.componentsTerminal_of_inputs`**: P4a (`ComponentsCentralInput`) and P4b (`ComponentsNonCentralInput`)
+  give it. They are the two `sorry`s, now as closed statements.
+
+In the graph the closed statements that reach the terminal went from 117 to 137.
+
+**Line A's one open statement is two weaker ones.** The door from the period rate uses the rate
+`periodDefect ≤ e^{−Δ · period}` for two things only: the own-period defect tends to zero, and the transfer spectra
+have a gap. The rest is proved.
+* **`PeriodDefectAt`** (S5, no rate) and **`SliceGapAt`** (the gap of the spectra), at the families their
+  construction returns.
+* **`jointExistenceWithGapAt_of_defect_gap`**: the two give the terminal at the group. The rate gives each
+  (`periodDefectAt_of_periodRateAt`, `sliceGapAt_of_periodRateAt`).
+* The converse is not claimed. A gap and a vanishing defect do not give a rate, because the number of excited states
+  grows with the spatial volume.
+
+**The cube route asks the same S5.** `CubeTransfer.CubeTransferGapAt` is S5 together with a gap on the cube-adapted
+forms (**`cubeTransferGapAt_iff`**). `CubeSkeleton`'s S5 and S6 are now closed statements:
+* `DoorWiring.FamilyPeriodDefectConnected` and `CubeSkeleton.A1gRungConnected`;
+* **`jointExistenceWithGapConnected_of_defect_rung`** (no `sorry`), and the assembly `jointExistenceWithGapConnected_of_cube`
+  goes through it.
+
+So the two connected routes share S5 and differ only in the gap they ask: of the transfer spectra (line A) or on the
+cube-fixed block (S6). S5 also follows from `ChessRoute.FamilyPeriodDefect` and from `CubeTransfer.FamilyCubeTransferGap`.
+`CubicRoute.OwnPeriodDefectVanishes` is `FamilyPeriodDefect` with its body unfolded (`ownPeriodDefectVanishes_iff`, by
+`Iff.rfl`).
+
+**What did not wire.** No hypothesis statement follows from proved ones by composing existing theorems. The graph
+checks this and finds none. The statements still off every route are proved constructions that nothing consumes as a
+closed statement (`SlabPairs`, `TransferForm`, `QuadratureForm`), consequences of line A's start (`FamilyVortexStart`,
+`FamilyStartWilson`), and their own `JointExistence`.
 
 ## Build
 

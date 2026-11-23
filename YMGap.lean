@@ -60,6 +60,7 @@ import YMGap.FlipContraction
 import YMGap.WilsonFlip
 import YMGap.CompressionDoor
 import YMGap.PeriodRateConnected
+import YMGap.DoorWiring
 import YMGap.PeriodRateRefuted
 import YMGap.ThermalContraction
 import YMGap.ThermalWiring

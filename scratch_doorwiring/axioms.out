@@ -1,0 +1,22 @@
+'YangMills.DoorWiring.jointExistenceWithGap_iff_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DoorWiring.jointExistenceWithGapAt_of_defect_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DoorWiring.jointExistenceWithGapConnected_of_defect_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.DoorWiring.periodDefectConnected_of_periodRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DoorWiring.sliceGapConnected_of_periodRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DoorWiring.cubeTransferGapAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DoorWiring.jointExistenceWithGapConnected_of_defect_cubeGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.DoorWiring.ownPeriodDefectVanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.cubeGapConnected_of_a1gRung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeSkeleton.jointExistenceWithGapConnected_of_defect_rung' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.CubeSkeleton.jointExistenceWithGapConnected_of_cube' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ProofPath.componentsTerminal_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ProofPath.jointExistenceWithGap_of_path' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

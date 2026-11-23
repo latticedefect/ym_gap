@@ -1,0 +1,18 @@
+import YMGap.DoorWiring
+import YMGap.ProofPath
+
+open YangMills
+
+#print axioms DoorWiring.jointExistenceWithGap_iff_connected
+#print axioms DoorWiring.jointExistenceWithGapAt_of_defect_gap
+#print axioms DoorWiring.jointExistenceWithGapConnected_of_defect_gap
+#print axioms DoorWiring.periodDefectConnected_of_periodRate
+#print axioms DoorWiring.sliceGapConnected_of_periodRate
+#print axioms DoorWiring.cubeTransferGapAt_iff
+#print axioms DoorWiring.jointExistenceWithGapConnected_of_defect_cubeGap
+#print axioms DoorWiring.ownPeriodDefectVanishes_iff
+#print axioms CubeSkeleton.cubeGapConnected_of_a1gRung
+#print axioms CubeSkeleton.jointExistenceWithGapConnected_of_defect_rung
+#print axioms CubeSkeleton.jointExistenceWithGapConnected_of_cube
+#print axioms ProofPath.componentsTerminal_of_inputs
+#print axioms ProofPath.jointExistenceWithGap_of_path

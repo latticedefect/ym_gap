@@ -905,13 +905,31 @@ theorem componentsNonCentral (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ Connec
     (hcc : ¬ CentralComponents g) : JointExistenceWithGapAt g := by
   sorry
 
+/-- **P4a as one closed statement** (open): the sectors' time defects at every simple group whose image is not
+connected and whose component group is central. Its only proof here is the `sorry` of `componentsSectorDefects`. -/
+def ComponentsCentralInput : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ¬ ConnectedGroup g → CentralComponents g → SectorDefectsAt g
+
+/-- **P4b as one closed statement** (open): the terminal at every simple group whose image is not connected and
+whose component group is not central. Its only proof here is the `sorry` of `componentsNonCentral`. -/
+def ComponentsNonCentralInput : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ¬ ConnectedGroup g → ¬ CentralComponents g → JointExistenceWithGapAt g
+
+/-- **P4 from P4a and P4b** (no `sorry`): `DoorWiring.ComponentsTerminal`, which with the connected terminal is the
+terminal (`DoorWiring.jointExistenceWithGap_iff_connected`). -/
+theorem componentsTerminal_of_inputs (ha : ComponentsCentralInput) (hb : ComponentsNonCentralInput) :
+    DoorWiring.ComponentsTerminal := by
+  intro g hg hnc
+  by_cases hcc : CentralComponents g
+  · exact jointExistenceWithGapAt_of_sectorDefects g hg (ha g hg hnc hcc)
+  · exact hb g hg hnc hcc
+
 /-- **The terminal at a group with several components**: from its sectors' time defects when the component group is
 central (P4a), and P4b otherwise. -/
 theorem components (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g) :
-    JointExistenceWithGapAt g := by
-  by_cases hcc : CentralComponents g
-  · exact jointExistenceWithGapAt_of_sectorDefects g hg (componentsSectorDefects g hg hnc hcc)
-  · exact componentsNonCentral g hg hnc hcc
+    JointExistenceWithGapAt g :=
+  componentsTerminal_of_inputs (fun g hg hnc hcc => componentsSectorDefects g hg hnc hcc)
+    (fun g hg hnc hcc => componentsNonCentral g hg hnc hcc) g hg hnc
 
 /-- **The terminal**, from P1, P2, P3, P4. -/
 theorem jointExistenceWithGap_of_path : JointExistenceWithGap :=

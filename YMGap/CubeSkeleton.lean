@@ -2,6 +2,7 @@ import YMGap.CubeAction
 import YMGap.CubeVacuum
 import YMGap.CubeDefect
 import YMGap.CubeA1g
+import YMGap.DoorWiring
 
 /-!
 # The cube route as a skeleton: the remaining steps as named statements, the assembly proved (2026-11-20)
@@ -273,12 +274,11 @@ theorem labelRatio_of_fixedRatio {G : YM.Gauge} {β : ℝ} {n : YM.Lattice.Side}
 /-- `φ^{−(n log φ) a}`: the rate `Δ = n log φ` per lattice step is `rungFactor (n a)`. -/
 lemma exp_eq_rung (n a : ℝ) : Real.exp (-(n * Real.log φ * a)) = rungFactor (n * a) := exp_rate_eq_rung n a
 
-/-- **S3, S4, S6 give the input of `CubeTransfer` at the rate `n log φ`.** -/
-theorem cubeTransferGapFamily_of_steps (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedStart.ConnectedGroup g)
-    (C : YM.Family g.core) (hm : C.Makes) (hpen : C.path.levels.clock.kernel.penalty = 1) (o : YM.Extraction.Order)
-    (S : YM.Table C.book) (F : YM.Spec.Final C o S) :
+/-- **S3, S4 and the A₁g rung at one family give the input of `CubeTransfer` at the rate `n log φ`.** -/
+theorem cubeTransferGapFamily_of_rung (g : GaugeGroup) (C : YM.Family g.core) (hm : C.Makes)
+    (o : YM.Extraction.Order) (hR : A1gRungAt C o) :
     ∃ n : ℝ, 0 < n ∧ CubeTransferGapFamily C o (n * Real.log φ) := by
-  obtain ⟨n, hn, h6⟩ := a1gRatio_connected g hg hc C hm hpen o S F
+  obtain ⟨n, hn, h6⟩ := a1gRatio_of_rung C o hR
   refine ⟨n, hn, fun m W c => ?_⟩
   filter_upwards [cubeChess_exists g C hm o W c, h6 m W c] with x hx h6x
   obtain ⟨Q, hQ⟩ := hx
@@ -288,16 +288,48 @@ theorem cubeTransferGapFamily_of_steps (g : GaugeGroup) (hg : g.IsSimple) (hc : 
   rw [e]
   exact labelRatio_of_fixedRatio Q hQ j hj
 
+/-- **S3, S4, S6 give the input of `CubeTransfer` at the rate `n log φ`.** -/
+theorem cubeTransferGapFamily_of_steps (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedStart.ConnectedGroup g)
+    (C : YM.Family g.core) (hm : C.Makes) (hpen : C.path.levels.clock.kernel.penalty = 1) (o : YM.Extraction.Order)
+    (S : YM.Table C.book) (F : YM.Spec.Final C o S) :
+    ∃ n : ℝ, 0 < n ∧ CubeTransferGapFamily C o (n * Real.log φ) :=
+  cubeTransferGapFamily_of_rung g C hm o (a1gRung_connected g hg hc C hm hpen o S F)
+
+/-- **S6 as one closed statement** (open): the A₁g rung at every family of every simple connected group that their
+construction returns (penalty one). Its only proof here is the `sorry` of `a1gRung_connected`. -/
+def A1gRungConnected : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ConnectedStart.ConnectedGroup g → ∀ C : YM.Family g.core, C.Makes →
+    C.path.levels.clock.kernel.penalty = 1 → ∀ (o : YM.Extraction.Order) (S : YM.Table C.book),
+      YM.Spec.Final C o S → A1gRungAt C o
+
+/-- **S6 gives the cube gap at every simple connected group** (`DoorWiring.FamilyCubeGapConnected`; no `sorry`). -/
+theorem cubeGapConnected_of_a1gRung (h : A1gRungConnected) : DoorWiring.FamilyCubeGapConnected := by
+  intro g hg hc C hm hpen o S F
+  obtain ⟨n, hn, hfam⟩ := cubeTransferGapFamily_of_rung g C hm o (h g hg hc C hm hpen o S F)
+  exact ⟨n * Real.log φ, mul_pos hn log_φ_pos, hfam⟩
+
+/-- **The cube route from S5 and S6, as closed statements** (no `sorry`): S5 is
+`DoorWiring.FamilyPeriodDefectConnected`, the first input of line A's split as well. -/
+theorem jointExistenceWithGapConnected_of_defect_rung (hD : DoorWiring.FamilyPeriodDefectConnected)
+    (hR : A1gRungConnected) : ConnectedStart.JointExistenceWithGapConnected :=
+  DoorWiring.jointExistenceWithGapConnected_of_defect_cubeGap hD (cubeGapConnected_of_a1gRung hR)
+
+/-- S5 from its `sorry` (`periodDefect_connected`, asked of every family; the closed statement asks penalty one). -/
+theorem periodDefectConnected_of_step : DoorWiring.FamilyPeriodDefectConnected :=
+  fun g hg hc C hm _ o S F => periodDefect_connected g hg hc C hm o S F
+
+/-- S6 from its `sorry` (`a1gRung_connected`). -/
+theorem a1gRungConnected_of_step : A1gRungConnected := a1gRung_connected
+
 /-- **The input of `CubeTransfer` at every simple connected group** (S3–S6). -/
 theorem cubeTransferGapAt_of_steps (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedStart.ConnectedGroup g) :
-    CubeTransferGapAt g := by
-  intro C hm hpen o S F
-  obtain ⟨n, hn, h⟩ := cubeTransferGapFamily_of_steps g hg hc C hm hpen o S F
-  exact ⟨periodDefect_connected g hg hc C hm o S F, n * Real.log φ, mul_pos hn log_φ_pos, h⟩
+    CubeTransferGapAt g :=
+  (DoorWiring.cubeTransferGapAt_iff g).mpr ⟨periodDefectConnected_of_step g hg hc,
+    cubeGapConnected_of_a1gRung a1gRungConnected_of_step g hg hc⟩
 
 /-- **The terminal at every simple connected group, from the steps.** -/
 theorem jointExistenceWithGapConnected_of_cube : ConnectedStart.JointExistenceWithGapConnected :=
-  fun g hg hc => jointExistenceWithGapAt_of_cubeTransferAt g hg (cubeTransferGapAt_of_steps g hg hc)
+  jointExistenceWithGapConnected_of_defect_rung periodDefectConnected_of_step a1gRungConnected_of_step
 
 /-- Two half steps make the unit step: `(φ^{−n/48})² = φ^{−n/24}`. -/
 lemma rungFactor_48_sq (n : ℝ) : rungFactor (n / 48) ^ 2 = rungFactor (n / 24) := by

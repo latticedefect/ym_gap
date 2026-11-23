@@ -1,0 +1,8 @@
+lean_check: waiting for YMGap/TrajectoryDoor.lean (pid 25325)
+YMGap/ProofPath.lean:805:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:812:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:819:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:881:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:904:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1132:8: warning: declaration uses `sorry`
+YMGap/ProofPath.lean:1498:8: warning: declaration uses `sorry`

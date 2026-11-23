@@ -1,0 +1,5 @@
+'YangMills.TorusSymmetry.boxZ_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusSymmetry.torusL_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusSymmetry.D_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusSymmetry.doublingDefect_split_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusSymmetry.wilsonVac_split_time' depends on axioms: [propext, Classical.choice, Quot.sound]

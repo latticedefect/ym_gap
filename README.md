@@ -8562,6 +8562,36 @@ best constant is `21 (22/21)^{21} ≈ 55.8` in place of `63`, which would move t
 SU(2) crossover at time extent 4 is at `β ≈ 2.3`, about 600 times higher, and their family's couplings are above
 `6.5·10⁵`. Going further needs a different expansion.
 
+## Their torus is symmetric under relabelling the axes (2026-11-22)
+
+Tom, 2026-11-22: "okay keep solving and reducing proof". Module `TorusSymmetry`; axioms receipt
+`scratch_torussymmetry/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+`TorusExtension` used no symmetry under permutations of the periods: each direction had its own kernel. So the
+spatial defects of `ThermalWiring` and `ThermalStart` stayed on their own spatial kernels. This module proves the
+symmetry for their lattice.
+
+**What is proved.**
+* **`boxZ_perm`**: for every permutation `σ` of the axes, `boxZ G (x ∘ σ) β = boxZ G x β`.
+  * Relabelling the axes is a bijection of the links that preserves the Haar product (Mathlib's
+    `measurePreserving_piCongrLeft`).
+  * It sends each plaquette to a plaquette, or to its inverse when its two axes change order, and the price does not
+    see the inverse (`price_inv`).
+  * The Wilson energy, written as half the sum over ordered pairs of distinct axes, is therefore unchanged.
+* `torusL_perm`, **`D_swap`**: the extension is symmetric too, and the doubling defect of any direction is a time
+  defect, `D i x = D 0 (x ∘ swap 0 i)`. On a cube every direction has the defect of the time axis (`D_cube`).
+* **`doublingDefect_split_time`**: line A's start is
+  `log Z(n) − log Z(2n)/16 = D_n(n)/2 + (4 D_{(2n,n,n)}(n) + 2 D_{(2n,2n,n)}(n) + D_{2n}(n))/16`.
+  * These are the time defects at period `n` over the spatial boxes `n³`, `2n·n²`, `(2n)²·n` and `(2n)³`.
+  * The last one is their own torus of side `2n` at half its own period.
+* `wilsonVac_split_time`: `ThermalWiring`'s vacuum term is made of time defects at period `m`, over spatial boxes that
+  are long in one direction.
+
+**What it says.** Every open input of the thermal route is now one kind of number: the time defect of their transfer
+at some period over some spatial box, at the family's coupling. The routes differ only in which boxes they need. Line
+A needs the four between `n³` and `(2n)³`. `PeriodRateConnected`, the weakest door in the record, needs only `n³` at
+period `n`.
+
 ## Build
 
     lake exe cache get

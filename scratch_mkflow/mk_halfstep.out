@@ -1,0 +1,23 @@
+ beta   doublings to base   half-steps to base   half-steps / 2
+  1.0        3                    4                 2.0
+  2.0        7                   10                 5.0
+  3.0       11                   15                 7.5
+  4.0       15                   21                10.5
+  6.0       23                   33                16.5
+  8.0       31                   45                22.5
+
+corrections per half-step, c_j = log a_{j+1} - 2 log a_j (ideal p = 2), at beta = 4:
+   0  a = 6.5805e-01   c = 0.4382
+   4  a = 6.4011e-01   c = 0.4221
+   8  a = 5.7005e-01   c = 0.5225
+  12  a = 4.6566e-01   c = 0.6874
+  16  a = 2.9592e-01   c = 0.9945
+  17  a = 2.3672e-01   c = 1.1069
+  18  a = 1.6951e-01   c = 1.2263
+  19  a = 9.7934e-02   c = 1.3275
+  20  a = 3.6172e-02   c = 1.3777
+  21  a = 5.1890e-03   c = 1.3861
+  22  a = 1.0768e-04   c = 1.3863
+  23  a = 4.6382e-08   c = 1.3863
+  24  a = 8.6053e-15   c = 1.3906
+near Haar the half-step correction is log 4 = 1.3863; collapse below 1/4 (p = 2: a < e^(-C))

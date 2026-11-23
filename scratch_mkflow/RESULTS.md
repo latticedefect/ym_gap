@@ -106,3 +106,23 @@ Ideal compression raises the coefficient to the fourth power. The MK step's corr
   run, `a` then falls like `exp(−δ 4^k)`.
 
 The last entry of each run (`c` in the tens or hundreds) is below the quadrature's precision floor, not the flow.
+
+## The half-step compression, scale `√2` (`mk_halfstep.py`, `mk_halfstep.out`; for `YMGap/HalfStepKernel.lean`)
+
+The half-step `1 + i` is a compression by `√2`. In MK with `b = √2`: bond moving raises the weight to the power
+`b^{d−2} = 2`, and decimation glues `b² = 2` plaquettes, `a ↦ a²`. Two half-steps are one doubling in scale.
+
+| β | doublings to the flip's base | half-steps | half-steps / 2 |
+|---|---|---|---|
+| 2 | 7 | 10 | 5.0 |
+| 4 | 15 | 21 | 10.5 |
+| 6 | 23 | 33 | 16.5 |
+| 8 | 31 | 45 | 22.5 |
+
+* **Near Haar the correction per half-step is exactly `log 4`.** Bond moving doubles a small coefficient and
+  decimation squares it. The collapse starts below `1/4`.
+* **At weak coupling the correction is small and the flow is marginal:** `0.44` at `β = 4`.
+* **The two step sizes disagree on the scale.** The half-step reaches the base after `2^{2.8β}` lattice spacings; the
+  doubling needs `2^{4β}`. Their exponents are `1.94` and `2.77`, against one-loop asymptotic freedom's `2.69`.
+* **So the MK error depends on the step.** The `b = 2` flow is close to asymptotic freedom; the half-step is not. The
+  true descent is fixed by the physics, and choosing the step only changes the approximation, not the open bridge.

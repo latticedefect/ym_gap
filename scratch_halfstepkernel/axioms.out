@@ -1,0 +1,6 @@
+'YangMills.HalfStepKernel.halfStep_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HalfStepKernel.price_hface_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HalfStepKernel.hEnergy_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HalfStepKernel.sheet_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HalfStepKernel.sheet_swap₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HalfStepKernel.integral_halfLaw' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -8787,6 +8787,37 @@ a block-diagonal product is two independent gauge theories. `TwoComponent.partit
 That second part needs a Peierls bound for the finite group at weak coupling, and a door by its sectors, each
 measured against its own top. Both are open. The direct-product half of the reduction is now proved.
 
+## The half-step on their torus: octahedral down to tetrahedral (2026-11-23)
+
+Tom, 2026-11-23: "look you need to use the ward identity, a tweak born rules, the phi fields, and th ekrien index.. we
+have the greometry but this is futher compression from the octahedral down to the tetrahedreal the unfolding and the
+sheet swaps is giving this", "Yes, build it". Module `HalfStepKernel`; axioms receipt `scratch_halfstepkernel/axioms.out`
+(`propext`, `Classical.choice`, `Quot.sound`). Lab `scratch_mkflow/RESULTS.md`, last section.
+
+**The geometry.** Left multiplication by the quaternion `α = 1 + i` sends `ℤ⁴` (the Lipschitz quaternions, units `Q₈`)
+onto the index-4 sublattice `{a ≡ b, c ≡ d mod 2}`. Its steps `e₀ ± e₁`, `e₂ ± e₃` are plaquette diagonals: a dilation
+by `√2` and a turn by 45°. This is the passage to the tetrahedral side (the 24 Hurwitz units `2T`, the `D₄` roots). Two
+half-steps make the doubling.
+
+**What is proved,** on their torus with four periods. `HalfBlockKernel` (2026-11-15) had the map on the infinite `ℤ⁴`,
+for any `α`, with no measure.
+* **`halfStep_gauge`**: the half-step link, a two-link holonomy round a plaquette, is gauge covariant. The middle site
+  cancels.
+* **`price_hface_gauge`**, `hEnergy_gauge`: a half-step plaquette is an eight-link fine loop, conjugated by every fine
+  gauge transformation, so its price and the half-step Wilson energy are gauge invariant.
+* **`sheet_v`**, **`sheet_swap₀`**, `sheet_swap₂` (even periods): the half-step steps keep the sheet, and one fine unit
+  step swaps it. These are the sheet swaps; the four sheets are the cosets of `αℤ⁴`.
+* `halfLaw`, **`integral_halfLaw`**: the half-stepped law, the image of a fine law. It is exact for every observable
+  of the half-step links.
+
+**The laboratory** (MK, scale `√2`; not proved). The correction per half-step is `log 4` near Haar and `0.44` at
+`β = 4`, so the flow is marginal at weak coupling. The half-step's scale exponent is `1.94`, against the doubling's
+`2.77` and asymptotic freedom's `2.69`. The MK error depends on the step; the true descent does not.
+
+**What it leaves.** This is the block map, not a contraction. The half-stepped law is not the Wilson law at a blocked
+coupling. The record's doors (the Krein pencil, the Hecke step, the Ward and Grassmann forms, PLAN §2 G) need each
+half-step to contract, uniformly, at their weak coupling. That is the open step, unchanged.
+
 ## Build
 
     lake exe cache get

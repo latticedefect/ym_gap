@@ -8282,6 +8282,41 @@ one of two reasons:
 `7·10⁻⁵`: small stiffness of cells of side `m` makes a reduced cell variable near Haar, and that decorrelates on the
 scale `m`. The O(3) form is the paper the submission ports. No gauge form is known to this record.
 
+## The thermal holonomy near Haar is the excited weight (2026-11-22)
+
+Tom, 2026-11-22: "check the RHlean repo on the haar", then "Yes, the thermal holonomy". Module `HolonomyLevels`; axioms
+receipt `scratch_holonomylevels/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**What rh-lean has on Haar.** The Hawking–Page holonomy model (`RH.HawkingPage`, `RH.HawkingRungs`; hexagon:2611.00175).
+* By Gauss's law the trace over gauge-invariant states is a Haar integral over the holonomy round the time circle.
+  The holonomy's density against Haar is `exp Σ_k z_k |tr Uᵏ|²/k`.
+* `zRung_cold`, `polyakovMass_le_one`: it is exactly Haar at the rest rung, the most confined one.
+* `confined_all_windings`: below the Hagedorn point every winding mode is massive.
+* `exchange_lower_bound`: integrating out the second winding only lowers the quartic term.
+* `density_nonneg_iff`, `gww_join`: the Gross–Witten–Wadia density.
+* Not in Lean anywhere: the Haar integrals themselves (Diaconis–Shahshahani, Schur orthogonality).
+* ym_gap ported the core on 2026-11-16 as `HolonomyTrace`, with `Dominated` as its open hypothesis. In their Lean the
+  temporal link is that holonomy integral (`heat_eq_gauge_average`).
+
+**What is proved here.** For a finite spectrum, `Dominated` is the excited-weight bound and nothing more.
+* `levels`, `z_levels`: the excited levels, as letters, have letter function `s(n) = Σ_{i≠top} (λᵢ/λ_top)ⁿ`.
+* **`dominated_levels`**: they dominate the trace whenever `s(n) < 1`.
+* **`s_lt_one_of_dominated`**: any letters with `z(n) ≤ 1/4` that dominate the trace give `s(n) < 1`.
+* **`impurity_bounds`**: `s/(1 + s) ≤ 1 − Tr ρ² ≤ 2s` for the thermal state.
+
+So the thermal holonomy near Haar, the excited weight, the time defect `p = −log Tr ρ²` and the spin of the holes are
+one quantity at one period. The letter picture adds content only when the letters are fewer than the levels: a free gas
+of single particles generating the multi-particle states, which is not proved for the Wilson spectrum.
+
+**What it says for the proof path.** P3's lift, with the coarse variable aimed at the thermal holonomy, is R8ᵗ's
+thermal input: `FamilyBelowHagedorn`, or R8ᵃ's `FamilyBelowHagedornLog`. The log form is the right one, because on a
+large torus the excited weight grows with the volume. The stiffness route and the thermal route meet in one open
+statement.
+
+**Not here.** A bound on `s(n)` for the Wilson transfer operator. At strong coupling it would come from a cluster
+expansion of their heat-kernel trace `SliceGaussLaw.periodZ`, the time-doubling analogue of `StrongDefect`. Along the
+family it is open.
+
 ## Build
 
     lake exe cache get

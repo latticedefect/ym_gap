@@ -1,0 +1,4 @@
+'YangMills.HolonomyLevels.z_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLevels.dominated_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLevels.s_lt_one_of_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.HolonomyLevels.impurity_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

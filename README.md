@@ -8511,6 +8511,33 @@ curvature, so the zero modes see none and small tori deconfine.
 
 **What it leaves.** That the half-turn survives as `a → 0` on tori larger than `1/T_c`: the open crossover, unchanged.
 
+## Line A's start, read thermally (2026-11-22)
+
+Tom, 2026-11-22: "continue the proof". Module `ThermalStart`; axioms receipt `scratch_thermalstart/axioms.out`
+(`propext`, `Classical.choice`, `Quot.sound`).
+
+`ThermalWiring`'s ladder doubles one direction at a time, so it needs a vacuum term at every level, on tori that are
+long in time. Line A does not. Its start doubles the family's own torus in all four directions at once, and the
+record already runs that start along their blocks to the terminal, with every step proved (`BoxWinding`,
+`TorusFactor`, `BoxDoor`, `PenaltyOne`, `ConnectedStart`). This module reads that start as time defects.
+
+**What is proved.**
+* **`doublingDefect_split`**, exact at every coupling:
+  `log Z(n) − log Z(2n)/16 = D_n(n)/2 + (4 d₁ + 2 d₂ + d₃)/16`.
+  * `D_n(n)` is the time defect at the torus's own period.
+  * `d₁, d₂, d₃` (`spaceDefects`) are the time defects at period `n` along the three spatial axes, of the tori between
+    `(2n, n, n, n)` and `(2n, 2n, 2n, n)`. Their sum is `ThermalWiring`'s vacuum term at its shortest period.
+  * All four are thermal defects at temperature `1/n`, of tori with sides `n` or `2n`. No long torus enters.
+* **`thermalStart_iff_start`**: `FamilyThermalStartConnected`, all four falling like `e^{−ΔL}` at the family's own
+  torus (`L` its physical side), is `ConnectedStart.FamilyStartConnected`. One direction holds at any coupling, the
+  other at the families their construction makes (`β ≥ 0`).
+* **`jointExistenceWithGapConnected_of_thermalStart`**: the terminal at every simple connected group.
+
+**What it says.** Line A's open input is exactly a confinement statement: at temperature `1/n`, on four tori of
+bounded shape, at the family's own coupling and side, with a rate in the physical size. These are the quantities the
+SU(2) laboratory saw jump at deconfinement. It is stronger than `PeriodRateConnected`, which asks only for the first
+of the four. Open.
+
 ## Build
 
     lake exe cache get

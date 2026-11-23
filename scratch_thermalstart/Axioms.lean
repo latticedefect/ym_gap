@@ -1,0 +1,4 @@
+import YMGap.ThermalStart
+#print axioms YangMills.ThermalStart.doublingDefect_split
+#print axioms YangMills.ThermalStart.thermalStart_iff_start
+#print axioms YangMills.ThermalStart.jointExistenceWithGapConnected_of_thermalStart

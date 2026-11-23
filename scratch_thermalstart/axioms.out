@@ -1,0 +1,5 @@
+'YangMills.ThermalStart.doublingDefect_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalStart.thermalStart_iff_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalStart.jointExistenceWithGapConnected_of_thermalStart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

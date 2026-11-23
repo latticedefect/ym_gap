@@ -1,0 +1,38 @@
+== 1. the walk on E8's 240 nodes (56 neighbours) ==
+   spectrum: 56^1, 28^8, 8^35, -2^112, -4^84
+   gap of the walk: 1 − 28/56 = 0.500 (second eigenvalue 28)
+
+== 2. the golden fold, iterated (projecting down) ==
+   eigenvalues of the fold: -2.0000, -1.2361, 1.2361, 1.2361, 1.2361, 2.0000, 2.0000, 2.0000
+   step 0: Σ|off the block|² / Σ|on it|² = 1.000000e+00
+   step 1: Σ|off the block|² / Σ|on it|² = 3.819660e-01   ratio to step 0: 0.381966
+   step 2: Σ|off the block|² / Σ|on it|² = 1.458980e-01   ratio to step 1: 0.381966
+   step 3: Σ|off the block|² / Σ|on it|² = 5.572809e-02   ratio to step 2: 0.381966
+   step 4: Σ|off the block|² / Σ|on it|² = 2.128624e-02   ratio to step 3: 0.381966
+   step 5: Σ|off the block|² / Σ|on it|² = 8.130619e-03   ratio to step 4: 0.381966
+   step 6: Σ|off the block|² / Σ|on it|² = 3.105620e-03   ratio to step 5: 0.381966
+   the off-block part shrinks by ϕ² = 0.381966 in square length (ϕ in length) per fold: the fold has a gap
+   the 240 nodes under the iterated fold: {'keep 0 of 2': 24, 'keep 1 of 2': 192, 'keep 2 of 2': 24} — 24 lie in the twin and are annihilated, 24 lie in the block and survive whole, 192 keep half their square length
+   Moxness's projection (rows 1–4): shells ['1.5279', '4.0000'] counts [120, 120] , ratio of radii 1.618034 = φ
+   each projected node has 12 nearest neighbours on its 600-cell; E8 edges that are 600-cell edges: 720; E8 edges between the two 600-cells: 2880; the rest of the 6720 become longer chords
+
+== 3. the half-step 1 + i on each pair ==
+   |eigenvalues|: [np.float64(1.414214)]  — the same √2 in every direction: a similarity
+   images of the roots: square lengths [np.float64(4.0)] (each root goes to the diagonal of 7 squares)
+   the 240 roots fall into 15 classes modulo the half-step's image, sizes [np.int64(16)]; the partition is equitable: True
+   walk on the classes: 56.000, -4.000, -4.000, -4.000, -4.000, -4.000, -4.000, -4.000, -4.000, -4.000, -4.000, -4.000, -4.000, -4.000, -4.000 ; normalised second -0.071 (the E8 walk's is 0.500)
+
+== 4. the theta series as a partition function, Z(t) = Θ_E8(it) ==
+   modular check Z(1/t) = t⁴ Z(t) at t = 1.7: 8.398149 vs 8.398149
+   the gap: Z(t) − 1 ≈ 240 e^(−2πt), energy 2π (the shell of norm 2)
+   D at the Wick fold's fixed point t = 1 (τ = i): 0.750224
+   D at the half-step's fixed point t = 1/√2 (2t = 1/t): 2.805292
+   down the half-steps (level k: the lattice scaled by 2^(-k/2), so t → 2^(-k) t at fixed physical t = 1):
+     level 0: D =     0.7502   (−4 log t + 4 log 2 = 2.7726 at small t)
+     level 1: D =     5.1713   (−4 log t + 4 log 2 = 5.5452 at small t)
+     level 2: D =     8.3169   (−4 log t + 4 log 2 = 8.3178 at small t)
+     level 3: D =    11.0904   (−4 log t + 4 log 2 = 11.0904 at small t)
+     level 4: D =    13.8629   (−4 log t + 4 log 2 = 13.8629 at small t)
+     level 5: D =    16.6296   (−4 log t + 4 log 2 = 16.6355 at small t)
+     level 6: D =    19.0471   (−4 log t + 4 log 2 = 19.4081 at small t)
+   at each level's own period, t = 1, D is the same number: the defect does not fold away.

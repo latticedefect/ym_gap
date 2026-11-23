@@ -11,9 +11,10 @@ torus's own period, `P(n) = 2 log Z(n) − log Z(n; 2n)`, the Rényi-2 entropy o
 
 **The statement is already in the record**, with a door: `FamilyPeriodRate` (`PeriodRate`, 2026-11-18): along every
 family, `P(n) ≤ e^{−Δ · (physical period)}`, and `jointExistenceWithGap_of_periodRate`. As stated it is asked of
-every simple `GaugeGroup`. It cannot hold at `SO(3) × ℤ/2` (reading, not proved here): the `ℤ/2` part is deconfined
-at their couplings (`TwoComponent`), and the exact `ℤ/2` count gives its time defect `log 8` at weak coupling (the
-flat `ℤ/2` connections: `log Z(n) = (3 − 3n⁴) log 2`, `log Z(n; 2n) = (3 − 6n⁴) log 2`), so `P` does not fall. The
+every simple `GaugeGroup`. It is false there: `PeriodRateRefuted.not_periodRate` (the same day). At `SO(3) × ℤ/2`
+the `ℤ/2` part is deconfined at their couplings (`TwoComponent`), the two flux sectors of a sheet carry comparable
+weight, and the time defect stays above `log(4/3)` on every torus (`periodDefect₂_ge`; by the exact count of flat
+`ℤ/2` connections it is `log 8` at weak coupling). The
 same mechanism refuted line A's start (`TwoComponent.not_ownStart`), and `ConnectedStart` restricted the start to
 connected groups. This file does the same for the period rate.
 

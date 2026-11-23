@@ -8357,8 +8357,8 @@ Tom, 2026-11-22: "keep pushing YM wil surrender". Module `PeriodRateConnected`; 
 
 After the day's merges every route asks one quantity along the family: the time defect at the torus's own period,
 `P(n) = 2 log Z(n) − log Z(n; 2n)`, the Rényi-2 entropy of the thermal state. Line A already had it with a rate and a
-door (`FamilyPeriodRate`, `jointExistenceWithGap_of_periodRate`, 2026-11-18). Asked of every simple group it cannot
-hold at `SO(3) × ℤ/2`, whose `ℤ/2` part keeps the time defect at `log 8` (reading, by the exact `ℤ/2` count). So:
+door (`FamilyPeriodRate`, `jointExistenceWithGap_of_periodRate`, 2026-11-18). Asked of every simple group it is
+false (`PeriodRateRefuted.not_periodRate`, next section). So:
 * `PeriodRateAt g`, **`jointExistenceWithGapAt_of_periodRateAt`**: the rate at one group gives the terminal there.
 * **`FamilyPeriodRateConnected`**, **`jointExistenceWithGapConnected_of_periodRate`**: the one open statement for
   connected groups, and its door.
@@ -8368,6 +8368,31 @@ hold at `SO(3) × ℤ/2`, whose `ℤ/2` part keeps the time defect at `log 8` (r
 The SU(2) laboratory measures exactly this quantity: zero within noise until the torus is physically smaller than
 about `1/T_c`, then a jump (`scratch_crossover/RESULTS.md`). So the statement reads: along the family, the tori stay
 confined at the temperature of their own size, with a rate. That is the open crossover.
+
+## The period rate is false for `SO(3) × ℤ/2` (2026-11-22)
+
+Tom, 2026-11-22: "Prove the refutation". Module `PeriodRateRefuted`; axioms receipt
+`scratch_periodrate/refuted_axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**`not_periodRate : ¬ FamilyPeriodRate`.** The argument:
+* **The twist lands on the `ℤ/2` part.** The centre element `ε = Φ(1, −1)` of `SO(3) × ℤ/2` has order 2 and acts on
+  the `ℤ/2` factor only. So the partition function with `ε` on a sheet factors like `TwoComponent.partition_eq₂`
+  (`twistZ₂_eq`).
+* **The twisted `ℤ/2` sum.** It is `Σ_s q^{|d1 s + c|}` (`twistZ_sheet_eq`), with `c` the sheet: a translated co-torus,
+  closed with odd flux through a coordinate torus (`Z2Torus.cotorusAt_mem_kerM`, `cotorusAt_dot_torus`). So every
+  twisted plaquette field is closed with odd flux.
+* **Peierls.** It bounds those fields by `|ker d1| · G · closedSum` (`oddSum_le`). The untwisted sum is at least
+  `8 · 2^V · Peven · closedSum` (`Zs_lower` with `closedSum_eq`). So **`ZsTw_le_mul`**: `ZsTw ≤ (G/Peven) · Zs`,
+  uniformly in the volume.
+* **At their couplings** (`β ≥ 30`), `G/Peven ≤ 1/2`: **`twistZ₂_le_half`**.
+* **`FluxCost.timeDefect_ge`** turns that into the time defect at the torus's own period, giving
+  **`periodDefect₂_ge`**: `P(n) ≥ log(4/3)` on every torus.
+* **Their family** for `SO(3) × ℤ/2` has coupling above `30` everywhere, and its periods grow. The rate asks
+  `P ≤ e^{−Δ·period} → 0`, which is the contradiction.
+
+**What it means.** The one statement has to be asked of connected groups (`PeriodRateConnected`). On a torus the
+vacua of a discrete part are degenerate, and the thermal state at the torus's own period stays mixed. The terminal is
+not touched: a deconfined `ℤ/2` field is gapped in infinite volume.
 
 ## Build
 

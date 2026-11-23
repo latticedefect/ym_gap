@@ -1,0 +1,4 @@
+'YangMills.Z2Torus.ZsTw_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PeriodRateRefuted.twistZ₂_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PeriodRateRefuted.periodDefect₂_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PeriodRateRefuted.not_periodRate' depends on axioms: [propext, Classical.choice, Quot.sound]

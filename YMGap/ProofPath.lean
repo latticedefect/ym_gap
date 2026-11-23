@@ -121,9 +121,13 @@ law only below it.
 
 For a simple group with several components:
 
-* **P4 `componentsSectorDefects`** (open, cut 2026-11-21 to the sectors): the sectors' time defects at that group
-  (`SectorDefectsAt`, every joint flux sector about its own top); **`jointExistenceWithGapAt_of_sectorDefects`**
-  (proved) gives the terminal there, and `components` is proved from it.
+* **P4a `componentsSectorDefects`** (open, cut 2026-11-21 to the sectors; restated 2026-11-23 to the groups whose
+  component group is central, `CentralComponents`): the sectors' time defects at that group (`SectorDefectsAt`, every
+  joint flux sector about its own top); **`jointExistenceWithGapAt_of_sectorDefects`** (proved) gives the terminal
+  there.
+* **P4b `componentsNonCentral`** (open, 2026-11-23): at a group whose component group is not central (`SO(3) × S₃`),
+  the terminal itself. There the centre's sectors miss the components: the `S₃` block's zero-temperature time defect
+  is `log 21`, so the 2026-11-21 form looked false. `components` is proved from P4a and P4b.
 
 Then **`jointExistenceWithGap_of_path`**: the terminal.
 
@@ -854,8 +858,16 @@ theorem jointExistenceWithGapAt_of_sectorDefects (g : GaugeGroup) (hg : g.IsSimp
     SectorBrick.sumGapFamily_of_brickSectorGap C o
       (QuarterTwist.brickSectorGap_of_sectorDefect hg C hm o S F q z hz hzq i j l (hC C hm hp o S F))
 
-/-- **P4 (open: the components, cut to their sectors).** At a simple group whose image is not connected, the
-sectors' time defects. Line A's start is false there as stated (`TwoComponent.not_ownStart`): the degenerate vacua,
+/-- **The component group is central**: a central `z` of finite order `q` such that every element of the group is a
+power of `z` times an element of the identity component. (A reading, not proved here: `SO(3) × ℤ/2`,
+`TwoComponent.gauge₂`, is such a group with `z = diag(1₃, −1₄)`; `SO(3) × S₃`, with `S₃` by permutation matrices in a
+second block, is not, since its centre is trivial.) -/
+def CentralComponents (g : GaugeGroup) : Prop :=
+  ∃ (q : ℕ) (z : g.core.El), (∀ h, z * h = h * z) ∧ z ^ q = 1 ∧
+    ∀ u : g.core.El, ∃ k : ℕ, z ^ k * u ∈ connectedComponent (1 : g.core.El)
+
+/-- **P4a (open: the components, when the component group is central, cut to their sectors).** At a simple group
+whose image is not connected and whose components are the powers of a central element, the sectors' time defects. Line A's start is false there as stated (`TwoComponent.not_ownStart`): the degenerate vacua,
 one in each sector of the component group, keep the one-top defect above a constant. This asks less: every sector
 about its own top (`SectorBridge`, "the reading corrected"), the form that is not refuted at `SO(3) × ℤ/2`, where
 the terminal is reached from the identity component and the proved `ℤ/2` sectors
@@ -863,16 +875,42 @@ the terminal is reached from the identity component and the proved `ℤ/2` secto
 (`SectorStart.sectorDefectGap_of_startAt`). **Read again 2026-11-22 (reading, not Lean):** the sectors here come from a
 central `z`; at a group with trivial centre (`SO(3) × S₃` is simple in the sense of `GaugeGroup.IsSimple`) every
 sector `e ≠ 0` is the zero kernel, `SectorDefectGap` then forces `q = 1`, and the statement asks the whole own-period
-defect to decay, which the deconfined `S₃` part should prevent. As written this `sorry` looks false at such groups;
-the sectors should be those of the component group (PLAN, row R8ᶻ). -/
-theorem componentsSectorDefects (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g) :
-    SectorDefectsAt g := by
+defect to decay, which the deconfined `S₃` part should prevent. **Restated 2026-11-23** (Tom: "Yes, restate P4"):
+this `sorry` is now asked only where the component group is central (`CentralComponents`), where the centre's flux
+sectors are the component group's; the other groups are P4b. -/
+theorem componentsSectorDefects (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g)
+    (hcc : CentralComponents g) : SectorDefectsAt g := by
   sorry
 
-/-- **The terminal at a group with several components**, from its sectors' time defects (P4). -/
+/-- **P4b (open: the terminal itself, when the component group is not central).** At such a group the centre's
+sectors do not see the components, so no form of `SectorDefectsAt` is the right input, and no door from a sector
+statement exists yet. The `sorry` is the terminal at that group, which is what it should be until that door is built.
+
+Why P4 as written fails there (a reading; the count is exact, the large-`β` statement is not proved). In the
+zero-temperature limit a finite gauge group `Γ` on a torus sits on its flat connections. Their number on a box with
+`V` sites and `E` links is `|Γ|^{V−1}·|Hom(ℤ⁴, Γ)|`, so the time defect at the torus's own period is
+`log(|Hom(ℤ⁴, Γ)|/|Γ|)`: `log 8` for `ℤ/2` (as in `PeriodRateRefuted`), `log 21` for `S₃` (126 commuting
+quadruples, counted by machine). With the block-diagonal embedding the partition function factors
+(`TwoComponent.partition_eq₂` is the `ℤ/2` case), so the time defect of `SO(3) × S₃` is at least that of its `S₃`
+block. The one-top defect then stays near `log 21` and cannot decay.
+
+What would replace the `sorry`:
+* the factorization for every block-diagonal direct product (the general form of `TwoComponent.partition_eq₂`);
+* the sectors of the component group in place of the centre's, a door by those sectors (the counterpart of
+  `SectorBrick`, `SectorSum`), and, for its input, a Peierls bound for the finite factor at weak coupling;
+* for a component group acting by outer automorphisms (`PU(3) ⋊ ℤ/2`), the connected statement with twisted
+  boundary conditions. -/
+theorem componentsNonCentral (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g)
+    (hcc : ¬ CentralComponents g) : JointExistenceWithGapAt g := by
+  sorry
+
+/-- **The terminal at a group with several components**: from its sectors' time defects when the component group is
+central (P4a), and P4b otherwise. -/
 theorem components (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g) :
-    JointExistenceWithGapAt g :=
-  jointExistenceWithGapAt_of_sectorDefects g hg (componentsSectorDefects g hg hnc)
+    JointExistenceWithGapAt g := by
+  by_cases hcc : CentralComponents g
+  · exact jointExistenceWithGapAt_of_sectorDefects g hg (componentsSectorDefects g hg hnc hcc)
+  · exact componentsNonCentral g hg hnc hcc
 
 /-- **The terminal**, from P1, P2, P3, P4. -/
 theorem jointExistenceWithGap_of_path : JointExistenceWithGap :=

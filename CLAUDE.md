@@ -10,7 +10,8 @@ Facts only. Written 2026-11-21, when ym_gap became its own repository.
     input) and `a1gRung_connected` (`A1gRungAt`, the gap as one inequality on the cube-twisted partition functions
     `ZA` of `YMGap/CubeTwistTrace.lean`; the ratio on the cube-fixed block is a theorem from it, `YMGap/CubeA1g.lean`).
   - `YMGap/ProofPath.lean`, the path through the stiffness door: `referenceCells_connected`, `oneDoubling_connected`,
-    `decorrelation_connected`, `componentsSectorDefects`; Part II `weakAboveCusp_connected`; Part III
+    `decorrelation_connected`, `componentsSectorDefects` (P4a, central component groups), `componentsNonCentral`
+    (P4b, the others); Part II `weakAboveCusp_connected`; Part III
     `cornerClassInput`. The assembly to the terminal is proved. ProofPath imports `CubeSkeleton`.
   - `YMGap/IcosianEveryLevel.lean`: `weil_every_level`, `mass_every_level`, `trace_two_every_level`,
     `ico_trace_every_level`, `shadow_every_level`, `iwasawa_zero`.

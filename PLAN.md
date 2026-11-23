@@ -1417,8 +1417,58 @@ Order of carrying, none started:
 | I0k | the projected areas in `D₈`, `E₈`: is it eight, as two for each gauge field and time forwards and back | Tom, 2026-11-17: "the projected area should give 8 in d8 e8 it should be 2Xeach gauge field plus ergent time fwd and back"; the thesis's eight-dimensional cell (Chapter 4: three equal rotation planes, an unrotated direction, time) | **counted 2026-11-17**, `ProjectedAreas.lean`: for a root (norm 4 in doubled coordinates) the projected areas add to eight, as four planes of area two: `1 + i + j + k` on `ℤ⁴` in every plane; the roots of `E₈` on `ℤ⁸` when the coarse plaquette lies in the four axes of its sides (otherwise fourteen or sixteen). For norm 3 on `ℤ⁴` the seven is two for each of the three pairs of complementary planes and one more on the coarse plaquette's pair. Open: what the three gauge fields and time are in these counts (the three pairs of complementary planes in four dimensions? in eight?); the count on the lattices `D₈`, `E₈` themselves (links along roots, their plaquettes), if that is what is meant; closed sets in eight dimensions |
 | I1 | `Dominated` as a statement about the action of the temporal holonomy on their slice kernel: a positive mass in every winding, uniformly in the volume | method point 1; `SliceGaussLaw.lean` (`heat_eq_gauge_average`) | the confined phase stated on their Lean. It is an input of the strength of T8 |
 
-**Read for this.** The paper §1–§10 in full; not its appendices. `hawking_page/NOTES.md` §5c–§8; not §0–§5b.
-`thesis_holonomy/` not read. The bodies of `HawkingPage.lean` not read.
+**Read for this.** The paper §1–§10 in full; not its appendices (all 42 pages, appendices included, on 2026-11-22:
+below). `hawking_page/NOTES.md` §5c–§8; not §0–§5b. `thesis_holonomy/` not read. The bodies of `HawkingPage.lean` not
+read.
+
+**Read again in full, against the open input (2026-11-22).** Tom: "we should have the confinment and tempearture from
+the hawking paper and modular boostrap", "did you get all the tempeartures", "why don't you read the paper again". The
+paper (all 42 pages) and the statements of rh-lean's `HawkingPage.lean` (`z_yH`, `confined_iff`, `confined_iff_temp`,
+`confined_all_windings`) and `hecke_touch/HawkingRungs.lean` (`kap`, `tAdS`, `hawkingPage_photon_rung`, `kap_le`) were
+read for this.
+
+* **A correction to a reading in session, not to this file.** `z(y) = 2y²(3 − y)/(1 − y)³` (eq. 9, rh-lean's `z`) is
+  the single-letter function of **N = 4** super Yang–Mills: bosons and fermions together. Its Hagedorn point is
+  `y_H = 2 − √3`, so `x_H = 7 − 4√3`.
+  * Pure glue is §8.2: `z_V = (6x² − 2x³)/(1 − x)³` (table 1) and Hagedorn point `x_c = 2 − √3`.
+  * Its quartic coefficient is `b = −4.3 × 10⁻⁴ λ_A²` against AMMPV's `−5.7 × 10⁻⁴`. One class of diagrams (3c, 3f,
+    3n) is unresolved (table 5).
+* **Every temperature in the paper**, on the unit sphere, so each is a number times `1/R`:
+
+  | | temperature | where |
+  |---|---|---|
+  | gravity, AdS₅ | `T_min = √2/(πR)`, `T_HP = 3/(2πR)` | eq. (1) |
+  | free N = 4 | `T_H⁽⁰⁾ = 1/ln(7 + 4√3) = 0.37966`, `β₀ = 2.6339158` | eqs. (2), (15) |
+  | free pure glue | `x_c = 2 − √3`, `T = 1/ln(2 + √3) ≈ 0.759` | §8.2 |
+  | one loop | `T_H = T_H⁽⁰⁾(1 + λ/8π² + …)` (Spradlin–Volovich) | eqs. (4), (39) |
+  | two loops, integrability | `T_H = T_H⁽⁰⁾(1 + 2g² − 11.50399 g⁴ + 98.048 g⁶ − …)` | eqs. (42), (43) |
+  | the transition at weak coupling | `T_H`, `T_c`, `T_min = T_H⁽⁰⁾(1 + 2g² − {11.50, 13.84, 16.18} g⁴)`, so `T_min < T_c < T_H` | eq. (67) |
+  | its window | `(T_H − T_c)/T_H = −b/6β₀ = 9.37 × 10⁻⁵ λ²`; `(T_H − T_min)/T_H = −b/3β₀ = 4.67 g⁴` (`b < 0`) | eqs. (25), (66) |
+  | strong coupling | `T_H` grows like `λ^{1/4}/(2√2 π)`; `T_c` tends to `3/2π = 0.477` | §10.2 |
+  | near-BPS | `T̃ = T/(1 − Ω)`, with one Hagedorn point per decoupled sector | §7.3, table 3 |
+
+  * The four regimes of table 2 are those of gravity: below `T_min` only the confined saddle; then an unstable saddle
+    (the small black hole) and a deconfined one (the large black hole); dominance exchanged at `T_c`; the confined
+    saddle unstable above `T_H`.
+  * The latent heat is `(3/8) N²/R` (eq. 26).
+* **What it gives the open input.**
+  * The paper itself says there is no dynamical scale to set its temperature (§1.1). Its transition comes from Gauss's
+    law on a compact space, with energies measured in units of `1/R` (§2).
+  * Every one of its temperatures, and every rung temperature of rh-lean (`rungTemp`, `kap`, `tAdS`, the Kerr `κ±`), is
+    a pure number in such units.
+  * In the free theory the time defect at the sphere's own period depends on `period/R` alone. It is near `12 x²` for
+    pure glue at small `x`. So it does not fall as the sphere grows.
+  * The input left open (`ThermalStart.FamilyThermalStartConnected`, `PeriodRateConnected`) asks for exactly that fall
+    with the physical size: a temperature fixed in physical units, a dynamical scale.
+  * Neither paper supplies one. For the modular bootstrap: a CFT, the vacuum term a Casimir energy of order one.
+* **Strong and weak** (Tom: "the strong should be the flipping of the plaquest the weak should be the half step roation
+  around e8"). The paper has a weak end (letters, the Hagedorn point of a tensionless string) and a strong end (black
+  holes). It shows that one first-order line from `λ = 0` to `λ = ∞` is allowed, and says a weak-coupling computation
+  cannot test whether it continues through intermediate coupling (§10.1). Here:
+  * The strong end is proved: plaquette flips, the area law, `StrongDefect`, `StrongThermal`.
+  * The half-step is proved at small coupling: `SpatialCluster`, `SevenUniform`, the class walks.
+  * The flow between them is open: half-steps carrying the family's weak coupling to the strong end with no transition
+    on the way. The paper leaves the same link open on its side.
 
 ## 3. Where things live
 

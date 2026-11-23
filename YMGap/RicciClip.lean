@@ -130,6 +130,18 @@ lemma ip_step_le {r : ℝ} (hr0 : 0 ≤ r) (hc : w.Contracts (r ^ 2)) (u : ι �
       _ = (r * w.ip u u) ^ 2 := by ring
   exact (le_abs_self _).trans (abs_le_of_sq_le_sq hsq (mul_nonneg hr0 (w.ip_self_nonneg u)))
 
+/-- **The algebra of the flow.** With `X = ‖u‖²`, `Y = ⟨u, Pu⟩ ≤ r X` and `Z = ‖Pu‖² ≤ r² X`, the square norm
+`(1 − s)² X + 2(1 − s)s Y + s² Z` of `(1 − s)u + s Pu` is at most `(1 − s(1 − r))² X`, for `0 ≤ s ≤ 1`. -/
+theorem lazy_bound {X Y Z r s : ℝ} (hY : Y ≤ r * X) (hZ : Z ≤ r ^ 2 * X) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+    (1 - s) ^ 2 * X + 2 * (1 - s) * s * Y + s ^ 2 * Z ≤ (1 - s * (1 - r)) ^ 2 * X := by
+  have h1 : 2 * (1 - s) * s * Y ≤ 2 * (1 - s) * s * (r * X) :=
+    mul_le_mul_of_nonneg_left hY (by nlinarith)
+  have h2 : s ^ 2 * Z ≤ s ^ 2 * (r ^ 2 * X) := mul_le_mul_of_nonneg_left hZ (sq_nonneg s)
+  have e : (1 - s * (1 - r)) ^ 2 * X = (1 - s) ^ 2 * X + 2 * (1 - s) * s * (r * X) + s ^ 2 * (r ^ 2 * X) := by
+    ring
+  rw [e]
+  linarith
+
 /-- **The flow contracts off the photon**: by `(1 − s(1 − r))²` in the square norm, for `0 ≤ s ≤ 1`, when one step of
 the walk contracts it by `r²`. -/
 theorem lazy_contracts {r s : ℝ} (hr0 : 0 ≤ r) (hc : w.Contracts (r ^ 2)) (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
@@ -141,16 +153,8 @@ theorem lazy_contracts {r s : ℝ} (hr0 : 0 ≤ r) (hc : w.Contracts (r ^ 2)) (h
     unfold Walk.ip lazy
     rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i _ => by ring
-  have hY := ip_step_le w hr0 hc u hu
-  have hZ := hc u hu
-  have h1 : 2 * (1 - s) * s * w.ip u (w.step u) ≤ 2 * (1 - s) * s * (r * w.ip u u) :=
-    mul_le_mul_of_nonneg_left hY (by nlinarith)
-  have h2 : s ^ 2 * w.ip (w.step u) (w.step u) ≤ s ^ 2 * (r ^ 2 * w.ip u u) :=
-    mul_le_mul_of_nonneg_left hZ (sq_nonneg s)
-  have e : (1 - s * (1 - r)) ^ 2 * w.ip u u
-      = (1 - s) ^ 2 * w.ip u u + 2 * (1 - s) * s * (r * w.ip u u) + s ^ 2 * (r ^ 2 * w.ip u u) := by ring
-  rw [expand, e]
-  linarith
+  rw [expand]
+  exact lazy_bound (ip_step_le w hr0 hc u hu) (hc u hu) hs0 hs1
 
 theorem iterate_lazy_contracts {r s : ℝ} (hr0 : 0 ≤ r) (hc : w.Contracts (r ^ 2)) (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (u : ι → ℝ) (hu : w.wsum u = 0) (N : ℕ) :

@@ -61,7 +61,7 @@ AREAS = [
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
      "TraceDoubling TraceConcentration HolonomyTrace HolonomyLevels ThermalContraction ThermalWiring TorusTwoD ThermalStart TorusSymmetry BondMoving VacuumExponent WindingCopies TraceFamily TraceCountable "
      "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace BrickPairs SlabPairs "
-     "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate PeriodRateConnected DoorWiring LevelCount CompressionDoor StrongSlice VitaliDoor TrajectoryDoor HalfPeriodDoor FoldTrajectory HodgeIndex ConfinedTrace SpaceTick TorusLeaf TorusLattice TorusExtension TorusStartConst PenaltyOne BoxWinding TorusWinding FactorChange TorusFactor BoxDoor "
+     "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate PeriodRateConnected DoorWiring LevelCount CompressionDoor StrongSlice VitaliDoor TrajectoryDoor HalfPeriodDoor FoldTrajectory RatioCompressionDoor HodgeIndex ConfinedTrace SpaceTick TorusLeaf TorusLattice TorusExtension TorusStartConst PenaltyOne BoxWinding TorusWinding FactorChange TorusFactor BoxDoor "
      "OpeningGrowth OpeningSize InertiaFlow ResonanceDoor SectorResonance KerrOrbits SurfaceGravity BlockRoute SpectralTriple TripleRatio TripleJoin "
      "TraceLadder CubicClock CubicRoute Z2Poisson Z2Torus Z2Count Z2Vacua Z2Animals Z2Peierls Z2Gauge TwoComponent BlockProduct ConnectedStart PeriodRateRefuted TwistKept Z2FluxFano TwistProduct ClosedGas ClosedGasReady TorusCover TorusPoly TorusClusters ClusterReach DualStart SectorBridge SectorSum SectorKernel SectorBrick SlabTwist SectorRatio SectorChess QuarterTwist SectorStart SectorProduct SectorFourier FluxDefect SectorTorus SectorCycles SignedGas SignedGasReady SmallExact SignedTail TimeCoverPoly TimeCoverClusters TimeCover CycleCount CycleDefect CycleDoor SO3Defect FlatCode SO3Lift"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
@@ -69,7 +69,7 @@ AREAS = [
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy HolonomyLetter WordHalfStep "
      "Flip167 Level167Curves Ramanujan167a Ramanujan167b ClassCount QuaternionLadder BlockAndCurve "
      "HurwitzOrder FrobeniusPoints GoldenCurve HalfStepLetters HalfStepOperators "
-     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair TwoThreads E8Names E8Paths H4Fold IcosianOperators IcosianBaseChange IcosianTower RicciClip IcosianLadder IcosianEveryLevel PetrieRings SheetBit BraidLadder BraidTime TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23 CMReduction23 CellCode LetterBits E8Matrices E8ColourMatch CodeLevels"),
+     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair TwoThreads E8Names E8Paths H4Fold IcosianOperators IcosianBaseChange IcosianTower RicciClip RicciClassDoor IcosianLadder IcosianEveryLevel PetrieRings SheetBit BraidLadder BraidTime TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23 CMReduction23 CellCode LetterBits E8Matrices E8ColourMatch CodeLevels"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
      "HagedornGibbsBias LadderBridge"),

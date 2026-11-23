@@ -1,0 +1,20 @@
+'YangMills.RatioCompressionDoor.ratioBlock_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.RatioCompressionDoor.sliceGapAt_of_ratioBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.RatioCompressionDoor.sliceGapConnected_of_ratioCompression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.RatioCompressionDoor.jointExistenceWithGapConnected_of_ratioCompression_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.RatioCompressionDoor.jointExistenceWithGapConnected_of_ratioCompression_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.RicciClassDoor.classMean_ricci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.RicciClassDoor.classMean_iterate_ricci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.RicciClassDoor.sqNorm_ricci_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.RicciClassDoor.abs_pair_iterate_ricci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.RicciClassDoor.referenceClusters_of_classRicci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistenceWithGap_of_classRicci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistenceWithGap_of_classRicci_everyLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistenceWithGap_of_classRicciTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.RicciClip.lazy_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]

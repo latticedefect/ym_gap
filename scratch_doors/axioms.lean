@@ -1,0 +1,16 @@
+import YMGap.RicciClassDoor
+import YMGap.RatioCompressionDoor
+#print axioms YangMills.RatioCompressionDoor.ratioBlock_iterate
+#print axioms YangMills.RatioCompressionDoor.sliceGapAt_of_ratioBlock
+#print axioms YangMills.RatioCompressionDoor.sliceGapConnected_of_ratioCompression
+#print axioms YangMills.RatioCompressionDoor.jointExistenceWithGapConnected_of_ratioCompression_defect
+#print axioms YangMills.RatioCompressionDoor.jointExistenceWithGapConnected_of_ratioCompression_half
+#print axioms YangMills.RicciClassDoor.classMean_ricci
+#print axioms YangMills.RicciClassDoor.classMean_iterate_ricci
+#print axioms YangMills.RicciClassDoor.sqNorm_ricci_le
+#print axioms YangMills.RicciClassDoor.abs_pair_iterate_ricci
+#print axioms YangMills.RicciClassDoor.referenceClusters_of_classRicci
+#print axioms YangMills.jointExistenceWithGap_of_classRicci
+#print axioms YangMills.jointExistenceWithGap_of_classRicci_everyLevel
+#print axioms YangMills.jointExistenceWithGap_of_classRicciTower
+#print axioms YangMills.RicciClip.lazy_contracts

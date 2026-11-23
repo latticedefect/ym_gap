@@ -67,6 +67,7 @@ import YMGap.LogConvexGap
 import YMGap.WindowGap
 import YMGap.ClusterWindows
 import YMGap.FoldTrajectory
+import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring
 import YMGap.PeriodRateRefuted
@@ -275,6 +276,7 @@ import YMGap.IcosianOperators
 import YMGap.IcosianBaseChange
 import YMGap.IcosianTower
 import YMGap.RicciClip
+import YMGap.RicciClassDoor
 import YMGap.HolonomyLetter
 import YMGap.IcosianLadder
 import YMGap.PetrieRings

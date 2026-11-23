@@ -1,0 +1,24 @@
+== the scaling check ==
+   two-loop from β = 2.74 to 2.50: a√σ = 0.1672; measured 0.1871(10): off by 0.89×
+
+== the measured couplings ==
+   β = 2.5: a·m(0++) = 0.7074;  free within-class step at β: rate −log ℓ = 0.6789 (ℓ = 0.5072);  defect (step / glueball) = 0.960;  β_eff = 2.396 (β_eff/β = 0.958)
+      strong coupling's glueball, a tube of four plaquettes, −4 log ℓ = 2.7154: 3.84× the measured a·m
+   β = 2.74: a·m(0++) = 0.3444;  free within-class step at β: rate −log ℓ = 0.6201 (ℓ = 0.5379);  defect (step / glueball) = 1.800;  β_eff = 4.797 (β_eff/β = 1.751)
+      strong coupling's glueball, a tube of four plaquettes, −4 log ℓ = 2.4805: 7.20× the measured a·m
+
+== carried by asymptotic freedom to larger β ==
+           β         log(a·m)    −log ℓ(β)    log(defect)      log β_eff
+           3         -1.72744   5.6577e-01        1.15787        2.13291
+           4          -4.2979   4.1848e-01        3.42677        4.70336
+           6         -9.51042   2.7086e-01        8.20426        9.91589
+          10          -20.062   1.5761e-01        18.2143        20.4674
+          30         -73.4331   5.0840e-02         70.454        73.8386
+         100         -261.345   1.5075e-02        257.151        261.751
+        1000         -2682.91   1.5008e-03        2676.41        2683.32
+       1e+04         -26907.3   1.5001e-04        26898.5        26907.7
+     6.5e+05      -1.7496e+06   2.3077e-06    1.74959e+06     1.7496e+06
+
+   at their reference coupling (above 6.5·10⁵): the free within-class step is too fast by e^(1.75·10⁶) in rate;
+   a class model must put its holonomy at β_eff ≈ e^(1.75·10⁶). The within-class defect is asymptotic freedom's
+   exponential: it is not a property of one link at any polynomial coupling.

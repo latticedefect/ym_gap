@@ -8334,6 +8334,8 @@ extension `TorusExtension.torus_positivity`) already bounds the time defect by t
 * **`timeDefect_le_exp`**: `P(n) ≤ 2 K₀ e^{−n}`.
 * **`purity_ge`**: `Tr ρ² ≥ e^{−2 K₀ e^{−n}}`. The thermal state at the torus's own period is pure up to `e^{−n}`.
 * **`spinSq_le_exp`**: the spin of the holes is at most `4 K₀ e^{−n}`.
+* **`vortexDeficit_le_exp`**: R7's flux half. The mean vortex deficit of every centre twist through every sheet is at
+  most `2 K₀ e^{−n}`, from `FluxCost.vortexDeficit_le` (`Φ ≤ 2 D(n)`).
 * **`wilson_le_thermal_strong`**: the thermal chain through to the Wilson loops,
   `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (2 K₀ e^{−n})^{RT/n²}`. Its rate is `RT/n`, linear in the side as `SpinWilson`
   said, and weaker than the area law of `StrongAnimals`.

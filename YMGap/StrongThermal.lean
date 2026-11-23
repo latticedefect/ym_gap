@@ -22,6 +22,8 @@ weight `s(n)` on a finite spectrum.
 * **`purity_ge`**: `Tr ρ² = Z(n; 2n)/Z(n)² ≥ e^{−2 K₀ e^{−n}}`: the thermal state at the torus's own period is
   pure up to `e^{−n}`.
 * **`spinSq_le_exp`**: the spin of the holes of the Kerr dictionary, `(a/M)²/2 ≤ P(n) ≤ 2 K₀ e^{−n}`.
+* **`vortexDeficit_le_exp`**: the flux half of R7 (`FluxSplit`, `SheetDoor`): the mean vortex deficit of every centre
+  twist through every sheet is at most `2 K₀ e^{−n}` (`FluxCost.vortexDeficit_le`, `Φ ≤ 2 D(n)`).
 * **`wilson_le_thermal_strong`**: through `ThermalPurity.wilson_le_of_defect_le`, every rectangle of the plane
   `(i, time)` other than the whole plane has `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) (2 K₀ e^{−n})^{RT/n²}`. The exponent
   is `RT/n` times a constant: the rate linear in the side that `SpinWilson` predicted, weaker than the area law of
@@ -95,6 +97,19 @@ theorem purity_ge (n : Side) (hn : 2 ≤ n.val) {β : ℝ} (hβ : 0 ≤ β) (hs 
 theorem spinSq_le_exp (n : Side) (hn : 2 ≤ n.val) {β : ℝ} (hβ : 0 ≤ β) (hs : SmallCoupling β) :
     SpinWilson.spinSqAt (G := g.core) (n := n) β / 2 ≤ 2 * defectConst * Real.exp (-(n.val : ℝ)) :=
   (ThermalPurity.spinSqAt_half_le_defect hβ).trans (timeDefect_le_exp n hn hβ hs)
+
+/-- **The flux half at strong coupling**: for every central `z` of order dividing `q`, every direction and every
+sheet, the mean vortex deficit `Φ(n) = 1 − (1/q) Σ_k Z_twisted(z^k)/Z` is at most `2 K₀ e^{−n}`. From
+`FluxCost.vortexDeficit_le` (`Φ ≤ 2 D(n)`) and `StrongDefect`. -/
+theorem vortexDeficit_le_exp {q : ℕ} [NeZero q] (n : Side) (hn : 2 ≤ n.val) {β : ℝ} (hβ : 0 ≤ β)
+    (hs : SmallCoupling β) {z : g.core.El} (hz : ∀ h, z * h = h * z) (hzq : z ^ q = 1)
+    (i : Flat YM.timeAxis) (s : Per n) :
+    TomboulisYaffe.vortexDeficit (q := q) (G := g.core) (n := n) YM.timeAxis β z i s
+      ≤ 2 * defectConst * Real.exp (-(n.val : ℝ)) := by
+  have h1 := FluxCost.vortexDeficit_le (q := q) g n hβ hz hzq i s
+  have h2 := doublingDefect_le_exp (g := g) n hn hβ hs
+  have h3 : doublingDefect g n β ≤ defectConst * Real.exp (-(n.val : ℝ)) := (le_abs_self _).trans h2
+  linarith
 
 section Public
 

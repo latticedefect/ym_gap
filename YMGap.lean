@@ -66,6 +66,7 @@ import YMGap.TorusTwoD
 import YMGap.ThermalStart
 import YMGap.TorusSymmetry
 import YMGap.BondMoving
+import YMGap.VacuumExponent
 import YMGap.LevelCount
 import YMGap.ClassCount
 import YMGap.LadderGap

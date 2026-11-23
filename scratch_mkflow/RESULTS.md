@@ -85,3 +85,24 @@ approximation the descent reaches the base after `log₂ ξ + O(1)` blockings, `
     the gap Ito and Seiler pointed out.
 * **So two-sided bond moving alone cannot give `CompressionAt`.** The blocked normalizations would have to agree on
   both boxes to `O(n⁻⁴)`. That is exponentially small finite-size corrections, the gap itself.
+
+## The vacuum corrections in the exponent (`mk_exponent.py`, `mk_exponent.out`; for `YMGap/VacuumExponent.lean`)
+
+Ideal compression raises the coefficient to the fourth power. The MK step's correction is
+`c_j = log a_{j+1} − 4 log a_j`.
+
+| β | `c_j` at the start | near Haar |
+|---|---|---|
+| 1 | 4.03 | 5.545 |
+| 2 | 2.55 | 5.545 |
+| 4 | 1.29 | 5.545 |
+| 8 | 0.61 | 5.545 |
+
+* **Near Haar the correction is exactly `log 256 = 5.5452`.** Bond moving multiplies a small coefficient by four, and
+  decimation raises that to the fourth power: `a ↦ 256 a⁴`.
+* **At weak coupling it is small but nonzero.** The flow there is marginal: the corrected exponent
+  `S_j = log a₀ + Σ c_i/4^{i+1}` goes down by about `0.002` per step at `β = 8`.
+* **The collapse starts once `a < 256^{−1/3} = 0.157`** (`VacuumExponent.collapse` with `C = log 256`). In every
+  run, `a` then falls like `exp(−δ 4^k)`.
+
+The last entry of each run (`c` in the tens or hundreds) is below the quadrature's precision floor, not the flow.

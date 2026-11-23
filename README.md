@@ -8690,6 +8690,29 @@ sandwich, and the sandwich controls the time defect only if its two normalizatio
 recall, this is the gap Ito and Seiler pointed out. Two-sided bond moving alone cannot give the compression step. It
 has to come from an exact effective action, the renormalisation group, which is open.
 
+## Compression with vacuum corrections in the exponent (2026-11-23)
+
+Tom, 2026-11-23: "so the renomarlizatin the phi^exponents will change from ideal and ew will add vaccume correction
+in phi exponeents", "Yes, write it". Module `VacuumExponent`; axioms receipt `scratch_vacuumexponent/axioms.out`
+(`propext`, `Classical.choice`, `Quot.sound`). Laboratory `scratch_mkflow/RESULTS.md`, last section.
+
+**What is proved.** Ideal compression raises a small quantity to a power `p`: `a ↦ a⁴` on the 2D torus, `s ↦ s²` in
+time. Renormalisation moves each step off that by a factor, `a_{j+1} ≤ e^{c_j} a_j^p`.
+* **`le_exp`**: `a_j ≤ exp(p^j S_j)`, with `S_j = log a₀ + Σ_{i<j} c_i/p^{i+1}`. The vacuum corrections enter the
+  exponent additively, each weighted by `p^{−(i+1)}`.
+* `ideal`: with no corrections, `a_j ≤ a₀^{p^j}`.
+* `le_exp_bounded`: if every `c_i ≤ C`, the exponent is at most `log a₀ + C/(p − 1)`.
+* **`collapse`**: once `log a₀ + C/(p − 1) < 0`, `a_j ≤ exp(−δ p^j)` with `δ > 0`. The seed beats the summed
+  corrections.
+
+**The laboratory** (MK, SU(2), `p = 4`; not proved). The correction is exactly `log 256` near Haar: bond moving
+multiplies a small coefficient by four and decimation raises it to the fourth power. At weak coupling it is small,
+`0.61` at `β = 8`, and the flow is marginal. The collapse starts below `256^{−1/3} = 0.157`.
+
+**What it says.** For an exact compression, the open question is whether its corrections stay summable against the
+seed along the descent. The `ThermalWiring` ladder is not of this form: its vacuum term is of the order of the seed,
+not of its square, so as a correction it grows like `log(1/a_j)`.
+
 ## Build
 
     lake exe cache get

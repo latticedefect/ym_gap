@@ -145,6 +145,28 @@ Ramanujan as a hypothesis, and what they prove we have (`BlockAndCurve`, `GapCer
 Brought in (Tom: "Two-thread pinning"): `PrimeDimensions` and `CrossThread` as `TwoThreads.lean` (`TwoThreads.pin.diff`),
 and the `O(3)` uniqueness mechanism on it as `TwoScales.lean` (§2 B, B2). Then `WidenRicci` and `FlowedPrimes` (the Mathlib-only part, the door abstracted to any target) as `RicciScaling.lean` (`RicciScaling.pin.diff`), with the door at the bottom rung in `ProofPath` Part IX (route R8ᶠ).
 
+**Mined again 2026-11-23 for the UV → IR bridge** (Tom: "mine rh-lean for that solution"; read here, not by an agent). The
+bridge is the one open step: carry the RG from their level-0 coupling `bar > 6.5·10⁵` to the flip's base. rh-lean has
+no proof of it, and no tool that would give one.
+* **The tools there are contraction doors, each with an RH-strength input.**
+  * `BanachWiden`: uniform contraction (`tendsto_zero_of_uniform_contraction`), Ricci scaling with `Δ_k ≥ δ > 0`
+    (`contraction_of_ricciScaling`), a Banach map.
+  * `DeBruijnContraction`: the heat flow's strip shrinking. Its own note: no bootstrap back to `t = 0`.
+  * Asano and Lee–Yang (`ruelle/`). Its own negative: the Lee–Yang stage door cannot reach `ξ`.
+  * `monotone_of_D`: log-concavity.
+  * The Brandt-graph Ricci flow (`ricci_flow_gap_167`): a finite graph, no gauge field (Γ12).
+  * Each needs a uniform margin `δ > 0`.
+* **Its own register names the obstruction.** `LIVE_PROOF.md`, session note of 2026-11-01: "the doors have one shape … In
+  each the open content is a contraction (a ratio ≤ 1) that must hold uniformly while it saturates." And `widen_budget`
+  (NEG, 2026-11-01): the contraction across levels does not converge past the first; "the contraction has to be in the
+  approximation index, not across levels".
+* **That is our bridge exactly.** At weak coupling the compression's correction saturates: the corrected exponent of
+  `VacuumExponent` falls by about `0.002` per step at `β = 8` (`scratch_mkflow/mk_exponent.out`). Across scales the
+  ladder's vacuum term is of the order of the seed (`ThermalWiring`, `BondMoving`). Both repositories stop at the same
+  place: a contraction uniform through its saturating regime.
+* **Already carried here:** the Ricci-scaling door (`RicciScaling`, R8ᶠ) and the compress-to-base pattern
+  (`CompressionDoor`, R10). Nothing new to carry.
+
 **Not in the intake, not read for this:** `thesis_final/15_self_energy_synthesis/paper/lean_ym/` and `lean_ym_sp/` (82
 Lean files, `YMClay`; inventoried by rh-lean on 2026-11-01, never copied), and openai-math's `ClassicalON` (§3).
 

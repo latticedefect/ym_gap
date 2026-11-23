@@ -1,0 +1,8 @@
+trivial  g=0.00 N=2 Gfull(r^-4)=7.0524e-03 G(r^-4)diag=4.2575e-02 offdiag_share=0.8344 ratio=6.037 [0s]
+trivial  g=0.00 N=3 Gfull(r^-4)=7.5983e-03 G(r^-4)diag=4.9504e-02 offdiag_share=0.8465 ratio=6.515 [2s]
+trivial  g=0.00 N=4 Gfull(r^-4)=8.2945e-03 G(r^-4)diag=5.6579e-02 offdiag_share=0.8534 ratio=6.821 [12s]
+trivial  g=0.00 N=5 Gfull(r^-4)=8.9395e-03 G(r^-4)diag=6.3001e-02 offdiag_share=0.8581 ratio=7.047 [66s]
+rough    g=0.20 N=2 Gfull(r^-4)=4.1357e-03 G(r^-4)diag=2.6740e-02 offdiag_share=0.8453 ratio=6.466 [66s]
+rough    g=0.20 N=3 Gfull(r^-4)=2.7394e-03 G(r^-4)diag=1.8737e-02 offdiag_share=0.8538 ratio=6.840 [67s]
+rough    g=0.20 N=4 Gfull(r^-4)=1.7255e-03 G(r^-4)diag=1.2093e-02 offdiag_share=0.8573 ratio=7.008 [78s]
+rough    g=0.20 N=5 Gfull(r^-4)=1.0931e-03 G(r^-4)diag=7.8838e-03 offdiag_share=0.8613 ratio=7.212 [132s]

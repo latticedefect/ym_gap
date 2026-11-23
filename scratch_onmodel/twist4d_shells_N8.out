@@ -1,0 +1,8 @@
+N=8 shell r= 1 rows=80 f(r)=5.2142 [3s]
+N=8 shell r= 2 rows=200 f(r)=12.5456 [11s]
+N=8 shell r= 3 rows=200 f(r)=12.6323 [20s]
+N=8 shell r= 4 rows=200 f(r)=13.1580 [29s]
+N=8 shell r= 5 rows=200 f(r)=13.2673 [39s]
+N=8 shell r= 6 rows=200 f(r)=13.8837 [49s]
+N=8 shell r= 7 rows=200 f(r)=13.9223 [59s]
+N=8 shell r= 8 rows=200 f(r)=11.0154 [69s]

@@ -52,7 +52,7 @@ away from the threshold as `β` grows to their reference couplings. That is wher
 **From the vortex side.** The flux sectors of `FluxSectors` / `SectorKernel` split the slice kernel into nonnegative
 sector kernels that commute with the twists; the same path argument runs in each sector, and at `β = 0` every excited
 flux sector is empty, so its index starts at zero, and `TwistMirror` (red with red is red with anti-red) makes the
-sectors `e` and `−e` cross together. That sector form is not built here.
+sectors `e` and `−e` cross together. That sector form is `SectorResonance`.
 -/
 
 set_option autoImplicit false
@@ -80,10 +80,10 @@ open scoped Matrix.Norms.Frobenius
 of `S'` converge to `Z > 0` and every non-top eigenvalue of `S'` is at most `r'` times the top one, then for every
 `r > r'` and every family `S` with the same limits, eventually every non-top ratio of `S` is at most `r`. -/
 theorem ratio_of_family {Z : ℕ → ℝ} (hZ : ∀ N, 0 < N → 0 < Z N)
-    {d' : ℕ → ℕ} (S' : ∀ k, Spectrum (Fin (d' k)))
+    {ι' : ℕ → Type} [∀ k, Fintype (ι' k)] [∀ k, DecidableEq (ι' k)] (S' : ∀ k, Spectrum (ι' k))
     (hS' : ∀ N, 0 < N → Tendsto (fun k => (S' k).Z N) atTop (𝓝 (Z N)))
     {r' r : ℝ} (hr'0 : 0 ≤ r') (hr' : r' < r)
-    (hrat : ∀ k (i : Fin (d' k)), i ≠ (S' k).top → (S' k).lam i ≤ r' * (S' k).lam (S' k).top)
+    (hrat : ∀ k (i : ι' k), i ≠ (S' k).top → (S' k).lam i ≤ r' * (S' k).lam (S' k).top)
     {d : ℕ → ℕ} (S : ∀ j, Spectrum (Fin (d j)))
     (hS : ∀ N, 0 < N → Tendsto (fun j => (S j).Z N) atTop (𝓝 (Z N))) :
     ∀ᶠ j in atTop, ∀ i : Fin (d j), i ≠ (S j).top → (S j).lam i / (S j).lam (S j).top ≤ r := by
@@ -96,10 +96,10 @@ theorem ratio_of_family {Z : ℕ → ℝ} (hZ : ∀ N, 0 < N → 0 < Z N)
   push Not at hr1
   have hr0 : 0 < r := lt_of_le_of_lt hr'0 hr'
   set D : ℕ → ℝ := fun M => 2 * Real.log (Z M) - Real.log (Z (2 * M)) with hD
-  have hp : ∀ {d₀ : ℕ → ℕ} (T : ∀ j, Spectrum (Fin (d₀ j))),
+  have hp : ∀ {ι₀ : ℕ → Type} [∀ j, Fintype (ι₀ j)] (T : ∀ j, Spectrum (ι₀ j)),
       (∀ N, 0 < N → Tendsto (fun j => (T j).Z N) atTop (𝓝 (Z N))) →
       ∀ M, 0 < M → Tendsto (fun j => (T j).p M) atTop (𝓝 (D M)) := by
-    intro d₀ T hT M hM
+    intro ι₀ _ T hT M hM
     have h1 := (hT M hM).log (hZ M hM).ne'
     have h2 := (hT (2 * M) (by omega)).log (hZ (2 * M) (by omega)).ne'
     simpa [Spectrum.p, D] using (h1.const_mul 2).sub h2

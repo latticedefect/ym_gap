@@ -1,0 +1,12 @@
+import YMGap.SectorResonance
+#print axioms YangMills.InertiaFlow.norm_le_of_path_from_zero
+#print axioms YangMills.InertiaFlow.eigenvalue_le_of_path_from_zero
+#print axioms YangMills.SectorResonance.sum_sector_closed
+#print axioms YangMills.SectorResonance.sector_heat_zero
+#print axioms YangMills.SectorResonance.sectorQuad_zero_ne
+#print axioms YangMills.SectorResonance.sectorQuad_neg
+#print axioms YangMills.SectorResonance.resonanceFree_neg
+#print axioms YangMills.SectorResonance.sliceRatio_of_sectorResonanceFree
+#print axioms YangMills.SectorResonance.familySliceGapInput_of_sectorResonanceFree
+#print axioms YangMills.jointExistenceWithGap_of_sectorResonanceFree
+#print axioms YangMills.jointExistenceWithGap_of_sectorResonanceFree_thermal

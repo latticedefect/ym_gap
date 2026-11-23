@@ -44,7 +44,8 @@ This file proves the conservation, for forms on a finite-dimensional space. Noth
   semidefinite matrix the operator norm is the largest eigenvalue), and **`eigenvalue_ratio_of_path`**: along a
   continuous path of positive semidefinite matrices from rank at most one, with `r' ‖M s‖` never a singular value, every
   non-top eigenvalue at the end is at most `r'` times the top one. `ResonanceDoor` applies it to the quadrature
-  matrices of their slice kernel.
+  matrices of their slice kernel. From zero: **`norm_le_of_path_from_zero`**, **`eigenvalue_le_of_path_from_zero`**
+  (a path from rank zero with no resonance stays below the threshold: `SectorResonance`, the excited flux sectors).
 
 ## What it does not do
 
@@ -501,6 +502,30 @@ theorem contracts_of_path [FiniteDimensional 𝕜 E] {T : ℝ → E →L[𝕜] E
   contracts_of_index_one (hsym b ⟨hab, le_rfl⟩)
     (pencil_index_of_path hab hT hw hsym hres (not_above_of_rank_le hstart (w a))) he heig hμ u hu
 
+/-- **From zero, below the threshold**: if `T` starts at rank zero and no resonance is crossed, then at `b` no
+direction is above the threshold: `‖T b u‖² ≤ (w b)² ‖u‖²` for every `u`. -/
+theorem norm_le_of_path_from_zero [FiniteDimensional 𝕜 E] {T : ℝ → E →L[𝕜] E} {w : ℝ → ℝ} {a b : ℝ}
+    (hab : a ≤ b) (hT : ContinuousOn T (Icc a b)) (hw : ContinuousOn w (Icc a b))
+    (hsym : ∀ s ∈ Icc a b, (T s : E →ₗ[𝕜] E).IsSymmetric)
+    (hres : ∀ s ∈ Icc a b, ∀ u, T s (T s u) = ((w s ^ 2 : ℝ) : 𝕜) • u → u = 0)
+    (hstart : finrank 𝕜 (LinearMap.range (T a : E →ₗ[𝕜] E)) = 0) (u : E) :
+    ‖T b u‖ ^ 2 ≤ w b ^ 2 * ‖u‖ ^ 2 := by
+  have h := pencil_index_of_path (k := 0) hab hT hw hsym hres (not_above_of_rank_le (le_of_eq hstart) (w a))
+  by_contra hc
+  push Not at hc
+  have hu0 : u ≠ 0 := by
+    rintro rfl
+    simp at hc
+  apply h
+  refine ⟨Submodule.span 𝕜 {u}, by simp [finrank_span_singleton hu0], fun v hv hv0 => ?_⟩
+  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hv
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    simp at hv0
+  rw [map_smul, norm_smul, norm_smul, mul_pow, mul_pow]
+  have : 0 < ‖c‖ ^ 2 := by positivity
+  nlinarith
+
 /-! ### Matrices: the eigenvalue ratio along a path -/
 
 section Matrix
@@ -603,6 +628,25 @@ theorem eigenvalue_ratio_of_path {M : ℝ → Matrix ι ι ℂ} {a b r' : ℝ} (
   rw [hn1, hej, hnorm, one_pow, mul_one, mul_pow] at hc
   have h0' : 0 ≤ r' * h.eigenvalues t := mul_nonneg hr'0 htpos.le
   exact (pow_le_pow_iff_left₀ h0 h0' two_ne_zero).mp (by rw [mul_pow]; exact hc)
+
+/-- **The eigenvalues stay below the threshold along a path from zero.** Let `M` move continuously through Hermitian
+matrices on `[a, b]` from `M a = 0`, and suppose that `w s ≥ 0` (continuous) is never a singular value of `M s`. Then
+every eigenvalue of `M b` is at most `w b` in absolute value. -/
+theorem eigenvalue_le_of_path_from_zero {M : ℝ → Matrix ι ι ℂ} {w : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hM : ContinuousOn M (Icc a b)) (hherm : ∀ s ∈ Icc a b, (M s).IsHermitian) (hw : ContinuousOn w (Icc a b))
+    (hres : ∀ s ∈ Icc a b, ∀ x : EuclideanSpace ℂ ι, op (M s) (op (M s) x) = ((w s ^ 2 : ℝ) : ℂ) • x → x = 0)
+    (hstart : M a = 0) (hb : (M b).IsHermitian) (hw0 : 0 ≤ w b) (j : ι) : |hb.eigenvalues j| ≤ w b := by
+  have hT : ContinuousOn (fun s => op (M s)) (Icc a b) := continuous_op.comp_continuousOn hM
+  have h0 : finrank ℂ (LinearMap.range (op (M a) : EuclideanSpace ℂ ι →ₗ[ℂ] EuclideanSpace ℂ ι)) = 0 := by
+    have hz : op (M a) = 0 := by rw [hstart]; exact map_zero _
+    rw [hz, ContinuousLinearMap.coe_zero, LinearMap.range_zero, finrank_bot]
+  have hc := norm_le_of_path_from_zero (T := fun s => op (M s)) hab hT hw
+    (fun s hs => op_isSymmetric (hherm s hs)) hres h0 (hb.eigenvectorBasis j)
+  have hn1 : ‖op (M b) (hb.eigenvectorBasis j)‖ = |hb.eigenvalues j| := by
+    rw [op_eigen hb j, norm_smul, Complex.norm_real, Real.norm_eq_abs, hb.eigenvectorBasis.orthonormal.1 j,
+      mul_one]
+  rw [hn1, hb.eigenvectorBasis.orthonormal.1 j, one_pow, mul_one] at hc
+  exact (pow_le_pow_iff_left₀ (abs_nonneg _) hw0 two_ne_zero).mp hc
 
 end Matrix
 

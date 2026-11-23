@@ -1,0 +1,39 @@
+YMGap/SectorResonance.lean:143:8: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+YMGap/SectorResonance.lean:179:80: warning: This simp argument is unused:
+  star_mul'
+
+Hint: Omit it from the simp argument list.
+  simp only [sectorQuad, sample, Matrix.of_apply, Matrix.map_apply, sector_neg, s̵t̵a̵r̵_̵m̵u̵l̵'̵,̵ ̵piece,
+      Complex.star_def, Complex.conj_ofReal, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/SectorResonance.lean:194:13: warning: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  simp only [WithLp.ofLp_t̵o̵L̵p̵,̵ ̵W̵i̵t̵h̵L̵p̵.̵o̵f̵L̵p̵_̵smul] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/SectorResonance.lean:199:15: warning: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  simp only ̵[̵W̵i̵t̵h̵L̵p̵.̵o̵f̵L̵p̵_̵t̵o̵L̵p̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/SectorResonance.lean:204:10: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵C̵o̵m̵p̵l̵e̵x̵.̵s̵t̵a̵r̵_̵d̵e̵f̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/SectorResonance.lean:207:13: warning: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  simp only [WithLp.ofLp_t̵o̵L̵p̵,̵ ̵W̵i̵t̵h̵L̵p̵.̵o̵f̵L̵p̵_̵zero] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/SectorResonance.lean:271:15: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+exit 0

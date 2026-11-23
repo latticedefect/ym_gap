@@ -137,6 +137,7 @@ import YMGap.OpeningGrowth
 import YMGap.OpeningSize
 import YMGap.InertiaFlow
 import YMGap.ResonanceDoor
+import YMGap.SectorResonance
 import YMGap.KerrOrbits
 import YMGap.BlockRoute
 import YMGap.SpectralTriple

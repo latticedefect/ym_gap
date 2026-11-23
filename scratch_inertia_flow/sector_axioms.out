@@ -1,0 +1,16 @@
+'YangMills.InertiaFlow.norm_le_of_path_from_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.InertiaFlow.eigenvalue_le_of_path_from_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorResonance.sum_sector_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorResonance.sector_heat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorResonance.sectorQuad_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorResonance.sectorQuad_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorResonance.resonanceFree_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorResonance.sliceRatio_of_sectorResonanceFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SectorResonance.familySliceGapInput_of_sectorResonanceFree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.jointExistenceWithGap_of_sectorResonanceFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistenceWithGap_of_sectorResonanceFree_thermal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

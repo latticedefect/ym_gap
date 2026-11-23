@@ -860,7 +860,11 @@ one in each sector of the component group, keep the one-top defect above a const
 about its own top (`SectorBridge`, "the reading corrected"), the form that is not refuted at `SO(3) × ℤ/2`, where
 the terminal is reached from the identity component and the proved `ℤ/2` sectors
 (`CycleDoor.jointExistenceWithGapAt₂_of_SO`). At a connected group line A's start gives the same form with `q = 1`
-(`SectorStart.sectorDefectGap_of_startAt`). -/
+(`SectorStart.sectorDefectGap_of_startAt`). **Read again 2026-11-22 (reading, not Lean):** the sectors here come from a
+central `z`; at a group with trivial centre (`SO(3) × S₃` is simple in the sense of `GaugeGroup.IsSimple`) every
+sector `e ≠ 0` is the zero kernel, `SectorDefectGap` then forces `q = 1`, and the statement asks the whole own-period
+defect to decay, which the deconfined `S₃` part should prevent. As written this `sorry` looks false at such groups;
+the sectors should be those of the component group (PLAN, row R8ᶻ). -/
 theorem componentsSectorDefects (g : GaugeGroup) (hg : g.IsSimple) (hnc : ¬ ConnectedGroup g) :
     SectorDefectsAt g := by
   sorry

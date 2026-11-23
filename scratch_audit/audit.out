@@ -1,0 +1,321 @@
+theorems 10379, on a route 2370, doors 131, statements 566 (187 closed)
+statements that reach the terminal through theorems: 200
+
+## Q1  needed inputs with a proof on no route
+(only theorems whose statement hypotheses are all proved; the rest are other routes from open inputs)
+
+YangMills.CentrelessDoors.NoCentre  (predicate; reaches terminal: False)
+  YangMills.Centreless.noCentreSO  [YMGap.CentrelessDoors]  from: (no statement)
+  YangMills.G2Group.noCentre  [YMGap.G2Group]  from: (no statement)
+
+YangMills.ConfinedTrace.SliceConfinedAt  (predicate; reaches terminal: False)
+  YangMills.ConfinedTrace.confinedAt_of_defect  [YMGap.ConfinedTrace]  from: (no statement)  RAW 2
+      raw: (hd : YangMills.SliceDoubling.defect YM.timeAxis β N < δ)
+      raw: (hδ : δ * Real.exp δ ≤ η)
+
+YangMills.ConnectedStart.JointExistenceWithGapAt  (predicate; reaches terminal: False)
+  YangMills.CycleDoor.jointExistenceWithGapAt₂_of_SO  [YMGap.CycleDoor]  from: (no statement)  RAW 1
+      raw: (h : ∀ (C : YM.Family YangMills.TwoComponent.G₂),   C.Makes →     C.path.levels.clock.kernel.penalty = 1 →       ∀ (o : YM.Extraction.Order) (S : YM.T
+  YangMills.SectorCycles.jointExistenceWithGapAt₂_cycles  [YMGap.SectorCycles]  from: (no statement)  RAW 1
+      raw: (h : ∀ (C : YM.Family YangMills.TwoComponent.G₂),   C.Makes →     C.path.levels.clock.kernel.penalty = 1 →       ∀ (o : YM.Extraction.Order) (S : YM.T
+  YangMills.SectorProduct.jointExistenceWithGapAt₂  [YMGap.SectorProduct]  from: (no statement)  RAW 1
+      raw: (h : ∀ (C : YM.Family YangMills.TwoComponent.G₂),   C.Makes →     C.path.levels.clock.kernel.penalty = 1 →       ∀ (o : YM.Extraction.Order) (S : YM.T
+
+YangMills.ConnectedStart.JointExistenceWithGapConnected  (closed; reaches terminal: True)
+  YangMills.CubeSkeleton.jointExistenceWithGapConnected_of_cube  [YMGap.CubeSkeleton]  from: (no statement)  SORRY
+
+YangMills.ConnectedStart.StartAt  (predicate; reaches terminal: True)
+  YangMills.ConnectedStart.startAt₂_false  [YMGap.ConnectedStart]  from: (no statement)
+
+YangMills.ContractsAt  (predicate; reaches terminal: False)
+  YangMills.contractsAt_of_intertwiner  [YMGap.HeckeStep]  from: (no statement)  RAW 5
+      raw: (T : K →L[ℂ] K)
+      raw: (J : V.H.space →ₗ[ℂ] K)
+
+YangMills.CubeSkeleton.A1gRungAt  (predicate; reaches terminal: False)
+  YangMills.CubeSkeleton.a1gRungAt_of_periodRate  [YMGap.CubeA1gFull]  from: (no statement)  RAW 1
+      raw: (h : ∃ Δ, 0 < Δ ∧ ∀ᶠ (x : ℕ × ℕ) in o.fuse, YangMills.periodDefect C x ≤ Real.exp (-(Δ * ↑↑(C.S.period x.2))))
+  YangMills.CubeSkeleton.steps_of_periodRate  [YMGap.CubeA1gFull]  from: (no statement)  RAW 1
+      raw: (h : ∃ Δ, 0 < Δ ∧ ∀ᶠ (x : ℕ × ℕ) in o.fuse, YangMills.periodDefect C x ≤ Real.exp (-(Δ * ↑↑(C.S.period x.2))))
+
+YangMills.CubeSkeleton.A1gRungConnected  (closed; reaches terminal: True)
+  YangMills.CubeSkeleton.a1gRungConnected_of_step  [YMGap.CubeSkeleton]  from: (no statement)  SORRY
+  YangMills.ProofPath.a1gRungConnected_of_path  [YMGap.ProofPath]  from: (no statement)  SORRY
+
+YangMills.CubicRoute.CubicExtension  (predicate; reaches terminal: False)
+  YangMills.TorusExtension.torus_cubicExtension  [YMGap.TorusExtension]  from: (no statement)
+
+YangMills.DoorWiring.FamilyPeriodDefectConnected  (closed; reaches terminal: True)
+  YangMills.CubeSkeleton.periodDefectConnected_of_step  [YMGap.CubeSkeleton]  from: (no statement)  SORRY
+  YangMills.ProofPath.periodDefectConnected_of_path  [YMGap.ProofPath]  from: (no statement)  SORRY
+
+YangMills.DoorWiring.FamilySliceGapConnected  (closed; reaches terminal: True)
+  YangMills.ProofPath.sliceGapConnected_of_path  [YMGap.ProofPath]  from: (no statement)  SORRY
+
+YangMills.FluxTelescope.Chain  (predicate; reaches terminal: False)
+  YangMills.FluxTelescope.timeChain  [YMGap.FluxTelescope]  from: (no statement)  RAW 7
+      raw: (hz : ∀ (h : G.El), z * h = h * z)
+      raw: (hzq : z ^ q = 1)
+
+YangMills.HalfStepFamily.OnLine  (predicate; reaches terminal: False)
+  YangMills.HalfStepFamily.onLine_of_ramanujan  [YMGap.ZeroPair]  from: YangMills.HalfStepFamily.Ramanujan  RAW 1
+      raw: (hq : 1 < F.q)
+  YangMills.ZeroPair.level167_onLine_47_to_97  [YMGap.ZeroPair]  from: (no statement)
+  YangMills.ZeroPair.level167_onLine_5_to_43  [YMGap.ZeroPair]  from: (no statement)
+  YangMills.ZeroPair.level167_three_onLine  [YMGap.ZeroPair]  from: (no statement)
+  YangMills.ZeroPair.level167_two_onLine  [YMGap.ZeroPair]  from: (no statement)
+
+YangMills.HalfStepFamily.Ramanujan  (predicate; reaches terminal: False)
+  YangMills.ClassCount.classSpectrum.congr_simp  [YMGap.ClassCount]  from: YangMills.HalfStepFamily.Ramanujan  RAW 2
+      raw: (e_F : F✝ = F)
+      raw: (hk : F✝.kappa < 1)
+  YangMills.IcosianBaseChange.weil_level167  [YMGap.IcosianBaseChange]  from: (no statement)
+  YangMills.IcosianBaseChange.weil_level23  [YMGap.IcosianBaseChange]  from: (no statement)
+  YangMills.Ramanujan167.level167q11_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q13_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q17_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q19_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q23_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q29_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q31_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q37_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q41_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q43_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q47_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q53_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q59_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q5_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q61_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q67_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q71_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q73_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q79_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q7_ramanujan  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.Ramanujan167.level167q83_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q89_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.level167q97_ramanujan  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.ramanujan_47_to_97  [YMGap.Ramanujan167b]  from: (no statement)
+  YangMills.Ramanujan167.ramanujan_5_to_43  [YMGap.Ramanujan167a]  from: (no statement)
+  YangMills.level11_three_ramanujan  [YMGap.LatticeClasses]  from: (no statement)
+  YangMills.level11_two_ramanujan  [YMGap.LatticeClasses]  from: (no statement)
+  YangMills.level167_three_ramanujan  [YMGap.LatticeClasses]  from: (no statement)
+  YangMills.oneClass_ramanujan  [YMGap.LatticeClasses]  from: (no statement)
+
+YangMills.Hierarchy.MixedDiagonalDecay  (predicate; reaches terminal: False)
+  YangMills.mixedDiagonalDecay_of_off_ground  [YMGap.WordDecay]  from: (no statement)  RAW 1
+      raw: (hc : ∀ (v : F.α.room.H.space), F.α.room.flow.orth v = 0 → ‖(F.α.room.flow.E ℓ) v‖ ≤ w * ‖v‖)
+
+YangMills.Hierarchy.MixedLossContraction  (predicate; reaches terminal: True)
+  YangMills.mixedLossContraction_of_off_ground  [YMGap.LossContraction]  from: (no statement)  RAW 1
+      raw: (hc : ∀ (v : F.α.room.H.space), F.α.room.flow.orth v = 0 → ‖(F.α.room.flow.E ℓ) v‖ ≤ w * ‖v‖)
+
+YangMills.HolonomyTrace.Dominated  (predicate; reaches terminal: False)
+  YangMills.ConfinedTrace.dominated_own  [YMGap.ConfinedTrace]  from: (no statement)  RAW 1
+      raw: (hs : S.s n < 1)
+  YangMills.HolonomyLevels.dominated_levels  [YMGap.HolonomyLevels]  from: (no statement)  RAW 1
+      raw: (hs : S.s n < 1)
+
+YangMills.IcosianLadder.PeriodTick  (predicate; reaches terminal: False)
+  YangMills.IcosianLadder.periodTick_mul  [YMGap.IcosianLadder]  from: YangMills.IcosianLadder.PeriodTick
+  YangMills.IcosianLadder.periodTick_one  [YMGap.IcosianLadder]  from: (no statement)
+  YangMills.IcosianLadder.periodTick_pow  [YMGap.IcosianLadder]  from: YangMills.IcosianLadder.PeriodTick
+  YangMills.IcosianLadder.periodTick_two  [YMGap.IcosianLadder]  from: (no statement)
+  YangMills.IcosianLadder.periodTick_two_pow  [YMGap.IcosianLadder]  from: (no statement)
+  YangMills.IcosianLadder.periodTick_two_pow_five_pow  [YMGap.IcosianLadder]  from: YangMills.IcosianLadder.PeriodTick
+
+YangMills.IsSpatialUnit  (predicate; reaches terminal: False)
+  YangMills.nearZero_cover  [YMGap.ZeroMomentumGap]  from: (no statement)
+
+YangMills.JointFlux.Commutes  (predicate; reaches terminal: False)
+  YangMills.JointFlux.gcentreTwists_commutes  [YMGap.JointFlux]  from: (no statement)  RAW 2
+      raw: (hz : ∀ (h : G.El), z * h = h * z)
+      raw: (hzq : z ^ q = 1)
+
+YangMills.JointFlux.Triple  (predicate; reaches terminal: False)
+  YangMills.JointFlux.gtriple  [YMGap.JointFlux]  from: (no statement)  RAW 2
+      raw: (hz : ∀ (h : G.El), z * h = h * z)
+      raw: (hzq : z ^ q = 1)
+
+YangMills.MixedWordDecay  (closed; reaches terminal: True)
+  YangMills.mixedWordDecay  [YMGap.Challenge]  from: (no statement)  SORRY
+
+YangMills.MixingExponent.MixingLengthAt  (predicate; reaches terminal: True)
+  YangMills.MixingExponent.mixingLengthAt_exp  [YMGap.MixingExponent]  from: (no statement)  RAW 1
+      raw: (h : 2 * κ * g.core.slopeConstant < 1)
+
+YangMills.OddFromEven.EvenGap  (predicate; reaches terminal: False)
+  YangMills.OddFromEven.evenGap_of_gap  [YMGap.OddFromEven]  from: (no statement)  RAW 1
+      raw: (h : ∀ (y : V.H.space), inner ℂ V.omega y = 0 → ‖(V.flow.E ℓ) y‖ ≤ κ * ‖y‖)
+
+YangMills.OpeningTraceWilson.WilsonTimeDefectSmall  (predicate; reaches terminal: False)
+  YangMills.OpeningSize.exists_tall  [YMGap.OpeningSize]  from: (no statement)
+  YangMills.OpeningSize.timeDefectSmall_of_period  [YMGap.OpeningSize]  from: (no statement)  RAW 1
+      raw: (h : 2 * β * YangMills.SliceGap.stepEnergy a ⟨n₀, hn₀⟩ + Real.log (8 * c / ρ) ≤ ↑(N₀ - 1) * YangMills.OpeningSize.floorC a β)
+  YangMills.OpeningSize.timeDefectSmall_of_tall  [YMGap.OpeningSize]  from: (no statement)  RAW 1
+      raw: (h : 8 * c * Real.exp (2 * β * YangMills.SliceGap.stepEnergy a ⟨n₀, hn₀⟩) * YangMills.OpeningSize.ratioR a β ^ (N₀ - 1) ≤ ρ)
+  YangMills.OpeningTraceWilson.timeDefectSmall_of_strong  [YMGap.OpeningTraceWilson]  from: (no statement)  RAW 1
+      raw: (h : 8 * c * β * YangMills.SliceGap.stepEnergy a ⟨n₀, hn₀⟩ ≤ ρ)
+
+YangMills.ParitySwap.Spatial  (predicate; reaches terminal: False)
+  YangMills.ParitySwap.Spatial.mul  [YMGap.ParitySwap]  from: YangMills.ParitySwap.Spatial
+  YangMills.ParitySwap.move.congr_simp  [YMGap.ParitySwap]  from: YangMills.ParitySwap.Spatial  RAW 2
+      raw: (e_s : s✝ = s)
+      raw: (e_v : v✝ = v)
+  YangMills.ParitySwap.rep.congr_simp  [YMGap.ParitySwap]  from: YangMills.ParitySwap.Spatial  RAW 1
+      raw: (e_s : s✝ = s)
+  YangMills.ParitySwap.spatial_one  [YMGap.ParitySwap]  from: (no statement)
+
+YangMills.QuarterTwist.SectorDefectGap  (predicate; reaches terminal: False)
+  YangMills.SectorProduct.sectorDefectGap₂  [YMGap.SectorProduct]  from: (no statement)  RAW 2
+      raw: (hSO : ∃ Δ,   0 < Δ ∧     ∀ᶠ (x : ℕ × ℕ) in o.fuse,       YangMills.SliceDoubling.defect YM.timeAxis (C.beta x.1 x.2) ↑(C.side x.1 x.2) ≤         Real
+      raw: (hZ : ∃ Δ,   0 < Δ ∧     ∀ᶠ (x : ℕ × ℕ) in o.fuse,       ∀ (s : YM.Lattice.Per (C.side x.1 x.2)) (e : ZMod 2 × ZMod 2 × ZMod 2),         0 <          
+
+YangMills.StiffnessIteration.StiffAt  (predicate; reaches terminal: True)
+  YangMills.CompressionDoor.stiffDecorrelationAt_of_aboveFlip  [YMGap.CompressionDoor]  from: (no statement)  RAW 1
+      raw: (hb₁ : 18 * Real.tanh b₁ < 1)
+
+YangMills.StiffnessIteration.StiffDecorrelationAt  (predicate; reaches terminal: True)
+  YangMills.CompressionDoor.stiffDecorrelationAt_of_aboveFlip  [YMGap.CompressionDoor]  from: (no statement)  RAW 1
+      raw: (hb₁ : 18 * Real.tanh b₁ < 1)
+
+YangMills.StrongDefect.SmallCoupling  (predicate; reaches terminal: True)
+  YangMills.StiffLift.smallCoupling_of_le  [YMGap.StiffLift]  from: (no statement)  RAW 1
+      raw: (h : β ≤ YangMills.StiffLift.βs)
+
+YangMills.StrongRange.RangeAt  (predicate; reaches terminal: True)
+  YangMills.StrongRange.rangeAt_of_lt  [YMGap.StrongRange]  from: (no statement)  RAW 1
+      raw: (h : 63 * (Real.exp (4 * β) - 1) < 1)
+
+YangMills.TimeDefectRoute.SliceRatio  (predicate; reaches terminal: False)
+  YangMills.CubicRoute.sliceRatio_of_pole  [YMGap.CubicRoute]  from: (no statement)  RAW 1
+      raw: (hδ : YangMills.SliceDoubling.defect YM.timeAxis β M < Real.log ((q + 1) ^ 2 / (q ^ 2 + 1)))
+  YangMills.ResonanceDoor.sliceRatio_doeblin  [YMGap.ResonanceDoor]  from: (no statement)  RAW 1
+      raw: (hr : YangMills.OpeningSize.ratioR YM.timeAxis β < r)
+  YangMills.TripleJoin.sliceRatio_of_finite_volume_poincare  [YMGap.TripleJoin]  from: (no statement)  RAW 1
+      raw: (hr : YangMills.OpeningSize.ratioR YM.timeAxis β < r)
+  YangMills.TripleRatio.sliceRatio_finite_volume  [YMGap.TripleRatio]  from: (no statement)  RAW 1
+      raw: (hr : YangMills.OpeningSize.ratioR YM.timeAxis β < r)
+
+YangMills.TorusFactor.Budget  (predicate; reaches terminal: False)
+  YangMills.TorusFactor.budget_const  [YMGap.TorusFactor]  from: (no statement)
+
+YangMills.TraceDoublingFour.Positivity  (predicate; reaches terminal: False)
+  YangMills.TorusExtension.torus_positivity  [YMGap.TorusExtension]  from: (no statement)
+
+YangMills.TripleJoin.SlicePoincare  (predicate; reaches terminal: False)
+  YangMills.TripleJoin.slicePoincare_finite_volume  [YMGap.TripleJoin]  from: (no statement)
+
+YangMills.VitaliDoor.BaseRateAt  (predicate; reaches terminal: True)
+  YangMills.VitaliDoor.baseRateAt_flip  [YMGap.VitaliDoor]  from: (no statement)
+  YangMills.VitaliDoor.baseRateAt_flip_range  [YMGap.VitaliDoor]  from: (no statement)  RAW 1
+      raw: (hb₁ : 18 * Real.tanh b₁ < 1)
+
+## Q2  liftable joins: the family body of X reaches the family body of Y, and no theorem joins X to Y
+  YangMills.CentrelessDoors.FamilyTorusStartConst ⟶ YangMills.ProofPath.FamilySliceReadsBoost  [needed: True]
+      (definition) → torusStartAt_iff_const → ownStartAt_of_torusStartAt → periodRateAt_of_ownStartAt → sliceGapAt_of_periodRateAt → familySliceGap_iff_velocity → readsBoost_of_familySliceVelocity
+  YangMills.FamilyPeriodRate ⟶ YangMills.CubeBridge.FamilyCubeSliceGap  [needed: True]  RAW
+      sliceGapAt_of_periodRateAt → cubeSliceGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.FamilyPeriodRate ⟶ YangMills.ProofPath.FamilySliceReadsBoost  [needed: True]
+      sliceGapAt_of_periodRateAt → familySliceGap_iff_velocity → readsBoost_of_familySliceVelocity
+  YangMills.FamilyPeriodRate ⟶ YangMills.SectorBridge.FamilySectorGap  [needed: True]  RAW
+      sliceGapAt_of_periodRateAt → sectorGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.LevelCount.FamilyLevelCount ⟶ YangMills.CubeBridge.FamilyCubeSliceGap  [needed: True]  RAW
+      (definition) → periodRate_of_levelCount → sliceGapAt_of_periodRateAt → cubeSliceGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.LevelCount.FamilyLevelCount ⟶ YangMills.LevelCount.FamilyLevelCountConnected  [needed: True]
+      (definition) → (definition)
+  YangMills.LevelCount.FamilyLevelCount ⟶ YangMills.ProofPath.FamilySliceReadsBoost  [needed: True]
+      (definition) → periodRate_of_levelCount → sliceGapAt_of_periodRateAt → familySliceGap_iff_velocity → readsBoost_of_familySliceVelocity
+  YangMills.LevelCount.FamilyLevelCount ⟶ YangMills.SectorBridge.FamilySectorGap  [needed: True]  RAW
+      (definition) → periodRate_of_levelCount → sliceGapAt_of_periodRateAt → sectorGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.LevelCount.LevelCountAt ⟶ YangMills.CubeBridge.CubeSliceGapAt  [needed: True]  RAW
+      (definition) → periodRate_of_levelCount → sliceGapAt_of_periodRateAt → cubeSliceGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.LevelCount.LevelCountAt ⟶ YangMills.SectorBridge.SectorGapAt  [needed: True]  RAW
+      (definition) → periodRate_of_levelCount → sliceGapAt_of_periodRateAt → sectorGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.PenaltyOne.FamilyTorusStartConstOne ⟶ YangMills.CubeBridge.FamilyCubeSliceGap  [needed: True]  RAW
+      (definition) → torusStartAt_iff_const → ownStartAt_of_torusStartAt → periodRateAt_of_ownStartAt → sliceGapAt_of_periodRateAt → cubeSliceGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.PenaltyOne.FamilyTorusStartConstOne ⟶ YangMills.SectorBridge.FamilySectorGap  [needed: True]  RAW
+      (definition) → torusStartAt_iff_const → ownStartAt_of_torusStartAt → periodRateAt_of_ownStartAt → sliceGapAt_of_periodRateAt → sectorGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.PeriodRateConnected.PeriodRateAt ⟶ YangMills.CubeBridge.CubeSliceGapAt  [needed: True]  RAW
+      sliceGapAt_of_periodRateAt → cubeSliceGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.PeriodRateConnected.PeriodRateAt ⟶ YangMills.SectorBridge.SectorGapAt  [needed: True]  RAW
+      sliceGapAt_of_periodRateAt → sectorGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.ProofPath.FamilySliceReadsBoost ⟶ YangMills.CubeBridge.FamilyCubeSliceGap  [needed: True]  RAW
+      (definition) → familySliceVelocity_of_readsBoost → familySliceGap_iff_velocity → cubeSliceGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.ProofPath.FamilySliceReadsBoost ⟶ YangMills.SectorBridge.FamilySectorGap  [needed: True]  RAW
+      (definition) → familySliceVelocity_of_readsBoost → familySliceGap_iff_velocity → sectorGapFamily_of_pairs
+      raw: (hth : ∀ (m : ℕ) (W : Fin m → YM.Table.PastTest C.book YM.timeAxis) (c : Fin m → ℂ) (ε : ℝ),   0 < ε → ∀ᶠ (x : ℕ × ℕ) in o.fuse, ∃ Q, ∀ᶠ (j : ℕ) in Filter.atTop
+  YangMills.SectorBrick.FamilyBrickSectorGap ⟶ YangMills.SectorSum.FamilySumGap  [needed: True]
+      (definition) → sumGapFamily_of_brickSectorGap
+
+## Q3  closed statements proved (or from the sorry) that reach no door
+  YangMills.BrickPairs.SlabPairs  [YMGap.BrickPairs]  proved: YangMills.SlabPairs.slabPairs
+  YangMills.FormCertificate.ComplexColumnSplit  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.complexColumnSplit
+  YangMills.FormCertificate.ComplexNodeRealBound  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.complexNodeRealBound
+  YangMills.FormCertificate.ComplexSignedSlackBound  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.complexSignedSlackBound
+  YangMills.FormCertificate.CoordinateSlack  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.coordinateSlack
+  YangMills.FormCertificate.PivotCountPositive  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.pivotCountPositive
+  YangMills.FormCertificate.RealRestrictionAdd  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.realRestrictionAdd
+  YangMills.FormCertificate.RealRestrictionValue  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.realRestrictionValue
+  YangMills.FormCertificate.SignedCertificateTerminal  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.signedCertificateTerminal
+  YangMills.FormCertificate.SignedSlackBound  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.signedSlackBound
+  YangMills.FormCertificate.SignedTreeLowerBound  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.signedTreeLowerBound
+  YangMills.FormCertificate.StateCertificateNonneg  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.stateCertificateNonneg
+  YangMills.FormCertificate.StateTerminalTest  [YMGap.FormCertificate]  proved: YangMills.FormCertificate.stateTerminalTest
+  YangMills.IcosianBaseChange.IcoTraceEveryLevel  [YMGap.IcosianBaseChange]  from the sorry: YangMills.IcosianEveryLevel.ico_trace_every_level
+  YangMills.IcosianBaseChange.MassEveryLevel  [YMGap.IcosianBaseChange]  from the sorry: YangMills.IcosianEveryLevel.mass_every_level
+  YangMills.IcosianBaseChange.ShadowEveryLevel  [YMGap.IcosianBaseChange]  from the sorry: YangMills.IcosianEveryLevel.shadow_every_level
+  YangMills.IcosianBaseChange.TraceTwoEveryLevel  [YMGap.IcosianBaseChange]  from the sorry: YangMills.IcosianEveryLevel.trace_two_every_level
+  YangMills.IcosianTower.IwasawaZero  [YMGap.IcosianTower]  from the sorry: YangMills.IcosianEveryLevel.iwasawa_zero
+  YangMills.JointExistence  [ChallengeSpec]  proved: YangMills.theirJointExistence
+  YangMills.TimeDefectRoute.TransferForm  [YMGap.TimeDefectRoute]  proved: YangMills.transferForm
+  YangMills.TransferTrace.QuadratureForm  [YMGap.TransferTrace]  proved: YangMills.quadratureForm
+
+## Q4  dead ends: closed statements concluded on no route, used by nothing, reaching no door
+  YangMills.JointExistence  [ChallengeSpec]  3: toJointExistence, toJointExistence, theirJointExistence
+  YangMills.FormCertificate.RealRestrictionAdd  [YMGap.FormCertificate]  2: real_restriction_add, realRestrictionAdd
+  YangMills.TimeDefectRoute.TransferForm  [YMGap.TimeDefectRoute]  2: transferForm_of_thermalVanishes, transferForm
+  YangMills.BrickPairs.SlabPairs  [YMGap.BrickPairs]  1: slabPairs_of_slabThermal
+  YangMills.FormCertificate.SignedCertificateTerminal  [YMGap.FormCertificate]  1: certificate_terminal
+  YangMills.FormCertificate.ComplexColumnSplit  [YMGap.FormCertificate]  1: column_split
+  YangMills.FormCertificate.ComplexNodeRealBound  [YMGap.FormCertificate]  1: complex_node
+  YangMills.FormCertificate.ConjugateHalfLowerBound  [YMGap.FormCertificate]  1: conjugate_lower
+  YangMills.FormCertificate.ConjugateOnRealSubspace  [YMGap.FormCertificate]  1: conjugate_real
+  YangMills.FormCertificate.ConjugateFormValue  [YMGap.FormCertificate]  1: conjugate_value
+  YangMills.FormCertificate.CoordinateSlack  [YMGap.FormCertificate]  1: coordinate_slack
+  YangMills.FormCertificate.GaugeFromNullVectors  [YMGap.FormCertificate]  1: gauge_null_vectors
+  YangMills.FormCertificate.PivotCountPositive  [YMGap.FormCertificate]  1: pivot_count
+  YangMills.FormCertificate.RealRestrictionValue  [YMGap.FormCertificate]  1: real_restriction
+  YangMills.FormCertificate.RowDominantRightInverse  [YMGap.FormCertificate]  1: row_dominant
+  YangMills.FormCertificate.ComplexSignedSlackBound  [YMGap.FormCertificate]  1: slack_complex
+  YangMills.FormCertificate.SignedSlackBound  [YMGap.FormCertificate]  1: slack_real
+  YangMills.FormCertificate.StateCertificateNonneg  [YMGap.FormCertificate]  1: state_certificate
+  YangMills.FormCertificate.StateChangeStep  [YMGap.FormCertificate]  1: step_change
+  YangMills.FormCertificate.StateEliminateStep  [YMGap.FormCertificate]  1: step_eliminate
+  YangMills.FormCertificate.StateFreeCopyStep  [YMGap.FormCertificate]  1: step_free_copy
+  YangMills.FormCertificate.StateGaugeStep  [YMGap.FormCertificate]  1: step_gauge
+  YangMills.FormCertificate.StateIdentityStep  [YMGap.FormCertificate]  1: step_identity
+  YangMills.FormCertificate.StateLowerStep  [YMGap.FormCertificate]  1: step_lower
+  YangMills.FormCertificate.StateNullFormStep  [YMGap.FormCertificate]  1: step_null
+  YangMills.FormCertificate.StateRestrictStep  [YMGap.FormCertificate]  1: step_restrict
+  YangMills.FormCertificate.StateUnshareStep  [YMGap.FormCertificate]  1: step_unshare
+  YangMills.FormCertificate.StateTerminalTest  [YMGap.FormCertificate]  1: terminal_test
+  YangMills.FormCertificate.TreeCertificateIsSigned  [YMGap.FormCertificate]  1: tree_is_signed
+  YangMills.FormCertificate.SignedTreeLowerBound  [YMGap.FormCertificate]  1: tree_lower
+  YangMills.FormCertificate.TriangularRightInverse  [YMGap.FormCertificate]  1: triangular_inverse
+  YangMills.IcosianBaseChange.ShadowEveryLevel  [YMGap.IcosianBaseChange]  1: shadow_every_level
+  YangMills.IcosianBaseChange.TraceTwoEveryLevel  [YMGap.IcosianBaseChange]  1: trace_two_every_level
+  YangMills.WilsonAreaLaw.FamilyStartWilson  [YMGap.WilsonAreaLaw]  1: wilson_at_start_of_ownStart
+  YangMills.TransferTrace.QuadratureForm  [YMGap.TransferTrace]  1: quadratureForm
+
+## Q5  open inputs whose body is proved without the name

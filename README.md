@@ -277,6 +277,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/SectorResonance.lean` | on `ResonanceDoor.lean` and `FluxCost.lean`: **route R9 sector by sector**. Theorem (`sum_sector_closed`: the flux sectors add up to the kernel; `sector_heat_zero`, `sectorQuad_zero_zero`, `sectorQuad_zero_ne`: at `β = 0` the sector `0` is the constant kernel and every excited sector is zero; `sectorQuad_neg`, `resonanceFree_neg`: the sector `−e` is the conjugate of `e`, so they cross together; `sliceRatio_of_sectorResonanceFree`: the union of the sector spectra gives `SliceRatio`; `familySliceGapInput_of_sectorResonanceFree`); Conjecture (`SectorResonanceFree`, `FamilySectorResonanceFree`, open: no crossing of `e^{−Δa}` times the top of the sector `0` in any flux sector along `[0, β]`). Doors: `jointExistenceWithGap_of_sectorResonanceFree` (with T7), `_sectorResonanceFree_thermal` |
 | `YMGap/LevelCount.lean` | on `PeriodRateConnected.lean`: **a gap and a count of the low levels give the period rate**. Theorem (`excited_le_of_count`: a gap `t₀` and a count growing like `A e^{b(t−t₀)}` bound the excited weight; `p_le_two_excited`; `defect_le_of_levelCount`; `periodRate_of_levelCount`, `periodRateAt_of_levelCountAt`); Conjecture (`SliceLevelCount`, `LevelCountAlong`, `LevelCountAt`, `FamilyLevelCountConnected` open; `FamilyLevelCount` false, `not_levelCount`). Doors: `jointExistenceWithGapConnected_of_levelCount`, `jointExistenceWithGap_of_levelCount` |
 | `YMGap/DoorWiring.lean` | on `PeriodRateConnected.lean`, `CubeTransfer.lean`, `CubicRoute.lean`: **the doors wired together**. Theorem (`jointExistenceWithGap_iff_connected`: the terminal is the connected terminal and P4, `ComponentsTerminal`; `jointExistenceWithGapAt_of_defect_gap`: line A's rate is used only for S5 and the gap of the spectra; `cubeTransferGapAt_iff`: the cube route asks the same S5; `ownPeriodDefectVanishes_iff`). |
+| `YMGap/FluxDefect.lean` | on `SectorFourier.lean` and `DoorWiring.lean`: **S5 split by the centre: confinement and the no-flux gap at the own period**. Theorem (`deficit_le_defect`, `defect_le`, `noFlux_le`, `joint_le_zero`, `joint_zero_ge`, `cube_sectors`, `periodDefectAt_iff`, `periodDefectConnected_of_split`); Conjecture (`FluxConfinedAt`, `NoFluxGapAt`). |
 | `YMGap/ClassCount.lean` | on `LevelCount.lean`, `Ramanujan167a.lean`, `InertiaFlow.lean`: **the count door on the class walks of degree 4 and 6 at level 167** (strong `q = 3`, weak `q = 5`). Theorem. `sym_contracts` (Ramanujan in the frame of the masses), `eig_one_or_le`, `eig_one_unique`, `classSpectrum` (top `1`), `classSpectrum_gap`, `classSpectrum_count`, `classSpectrum_excited`, `classSpectrum_p`, `strong_p`, `weak_p`, `composite_contracts`, `strong_weak_composite` (`5/12`); the gap as the difference of the degree and Ramanujan's bound: `ham_vac`, `ham_gap`, `energy_zero_or_ge`, `ham_kernel`, `strong_gap` (`(√3 − 1)²`), `weak_gap` (`4/φ²`, `weak_gap_golden`), `gap_grows`, `composite_gap` (`24 − 4√15`) |
 | `YMGap/StrongRange.lean` | on `StrongThermal.lean`: **the strong end widened to `β < log(64/63)/4 ≈ 3.9·10⁻³`**, more than fifty times the range of `StrongDefect`. Theorem. `RangeAt`, `smallCoupling_iff`, `smallCoupling_le`, `doublingDefect_le_rate`, `lt_edge_iff`, `le_edge_of_le`, `rangeAt_of_lt`, `doublingDefect_decays`, `fifty_times_wider`, `timeDefect_le_rate`, `timeDefect_decays`, `vortexDeficit_le_rate`, `stiffDecorrelationAt_of_aboveRange` |
 | `YMGap/FlipContraction.lean` | on Mathlib: **the flip contracts** (Dobrushin's argument, abstract). Theorem. `integral_cov`, `cov_le`, `amgm_le`, `tilt_sub_le`, **`tilt_sub_le_tanh`** (one flip's influence is `tanh β`), `OscBound`, `osc_le_sum`, `upd`, `IsFlip`, `sweep`, `sweepVec`, `mass`, `mass_upd`, `mass_sweepVec_le`, `sweep_bound`, **`sweep_inv`**, **`leak`** |
@@ -8977,6 +8978,48 @@ by its letter exactly (`RepLetter.kinetic_rep_entry`); for SU(2) at spin ½ that
 is the free letter, of the theory with no spatial plaquette. With the plaquettes on, the rate within a class is set by
 tunnelling between the centre sectors: the half-turn lab sees the holonomy leave Haar at weak coupling on tori of
 fixed time extent (`scratch_halfturn`).
+
+## S5 split by the centre, and the cube route from the start (2026-11-23)
+
+Tom, 2026-11-23: "chase it and go to close"; "is this a real proof?"; "didn't we already do all the slices already and
+tie this up"; "Yes, wire and audit". Modules `FluxDefect`, `ProofPath` (four theorems); axioms receipt
+`scratch_fluxdefect/axioms.out`; the audit `scratch_audit/` (`audit.py`, `audit.out`, `NOTES.md`).
+
+**What was there.** The start is already split by the centre, with rates: `FluxSplit` and `SplitDoor` (the mean
+vortex deficit and a no-flux part); `VortexDecay` names the halves, `VortexArea` (Tomboulis–Yaffe) and
+`NoFluxDecay`. `FluxCost.timeDefect_ge` already shows the own-period defect forcing the flux down along one sheet.
+`JointFlux` has the joint flux sectors along three sheets.
+
+**What `FluxDefect` adds.** The same split at S5, the own-period time defect with no rate, and in both directions.
+* **The algebra.** Sectors `a_e` at the period `n` and `b_e` at `2n`, with `b_e ≤ a_e²` and the no-flux sector the
+  largest. With `D` the defect, `D₀` the no-flux defect and `Φ` the deficit:
+  `Φ ≤ D`, `D₀ ≤ D − log(1 − D e^D)`, `D ≤ D₀ − 2 log(1 − Φ)`.
+  Linear forms: `D₀ ≤ 4D` for `D ≤ 1/6`, and `D ≤ D₀ + 4Φ` for `Φ ≤ 1/2`.
+* **On their kernel.** Every twisted trace is real and nonnegative, so the no-flux sector is the largest
+  (`joint_le_zero`) and carries at least `1/q³` of the trace (`joint_zero_ge`). The joint sectors of the cube at
+  `n` and `2n` satisfy the algebra (`cube_sectors`), and their defect is `SliceDoubling.defect` (`cube_D`).
+* **At their families.** `periodDefectAt_iff`: `PeriodDefectAt g ↔ FluxConfinedAt g ∧ NoFluxGapAt g`, for any
+  central `z` of finite order. It has content only for `z ≠ 1`: at `z = 1` the deficit is zero and the no-flux
+  defect is the defect. `periodDefectConnected_of_split` gives S5 from the two halves at one central element per
+  group.
+
+Neither half is proved. With the eight SU(2) sectors equal, `Φ = 7/8` and `D ≥ log 8`, so S5 needs the family's
+boxes physically large against the confinement length.
+
+**The cube route from the start.** An audit of the record (`scratch_audit/`) looked for proved pieces that reach no
+door. It found one missing join: `CubeSkeleton.a1gRungAt_of_periodRate` (S6 from the period rate, at one family) had
+no user. `ProofPath.a1gRungConnected_of_periodRate` and `a1gRungConnected_of_path` now join it. With
+`periodDefectConnected_of_path`, which composes `PeriodRateConnected.periodRateConnected_of_start` and
+`DoorWiring.periodDefectConnected_of_periodRate`, both open steps of the cube route follow from P1–P3.
+
+`CubeA1gFull` and `CubeSkeleton` already said so in prose. The cube route asks less than the start. It is a route
+apart only if S5 and S6 are proved without it.
+
+**What the audit rules out, and what it cannot see.**
+* It rules out joins visible by statement name or by exact body text. The other candidates were RAW (they still
+  ask the thermal input), from refuted statements, or between inputs that each reach the terminal alone.
+* `TransferForm` (T7a) is proved and no door names it. The routes use its lemmas directly.
+* It cannot see joins that need a lemma in between.
 
 ## Build
 

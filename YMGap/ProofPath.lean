@@ -837,6 +837,31 @@ theorem startAt_connected (g : GaugeGroup) (hg : g.IsSimple) (hc : ConnectedGrou
 theorem jointExistenceWithGapConnected_of_path : JointExistenceWithGapConnected :=
   fun g hg hc => jointExistenceWithGapAt_of_startAt g hg (startAt_connected g hg hc)
 
+/-- **S5 from P1–P3.** The start at every simple connected group gives the rate
+(`PeriodRateConnected.periodRateConnected_of_start`) and the rate gives S5
+(`DoorWiring.periodDefectConnected_of_periodRate`). -/
+theorem periodDefectConnected_of_path : DoorWiring.FamilyPeriodDefectConnected :=
+  DoorWiring.periodDefectConnected_of_periodRate
+    (PeriodRateConnected.periodRateConnected_of_start fun g hg hc => startAt_connected g hg hc)
+
+/-- **The gap of the spectra from P1–P3**, the same way (`DoorWiring.sliceGapConnected_of_periodRate`). -/
+theorem sliceGapConnected_of_path : DoorWiring.FamilySliceGapConnected :=
+  DoorWiring.sliceGapConnected_of_periodRate
+    (PeriodRateConnected.periodRateConnected_of_start fun g hg hc => startAt_connected g hg hc)
+
+/-- **S6 from the period rate**, at every family of penalty one: `CubeSkeleton.a1gRungAt_of_periodRate` (the rate
+controls every sector, the A₁g rung only the cube-fixed one), assembled at the connected groups. -/
+theorem a1gRungConnected_of_periodRate (h : PeriodRateConnected.FamilyPeriodRateConnected) :
+    CubeSkeleton.A1gRungConnected :=
+  fun g hg hc C hm hpen o S F => CubeSkeleton.a1gRungAt_of_periodRate C hm o (h g hg hc C hm hpen o S F)
+
+/-- **S6 from P1–P3.** With `periodDefectConnected_of_path`, both open steps of the cube route
+(`CubeSkeleton.periodDefect_connected`, `CubeSkeleton.a1gRung_connected`) follow from line A's start: the cube route
+is open only where the start is. -/
+theorem a1gRungConnected_of_path : CubeSkeleton.A1gRungConnected :=
+  a1gRungConnected_of_periodRate
+    (PeriodRateConnected.periodRateConnected_of_start fun g hg hc => startAt_connected g hg hc)
+
 /-! ## P4: the groups with several components, and the terminal -/
 
 /-- **The sectors' time defects at one group**: a central `z` of order `q` and three directions of the time slice

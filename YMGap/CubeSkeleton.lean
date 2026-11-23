@@ -56,6 +56,10 @@ permutes. What is left is said below as statements, in the order the assembly us
   through the twisted learns and the vacuum in the fixed block): on every cube-adapted form the eigenvalues of the
   cube-fixed block other than the top are eventually at most `φ^{−n a}` times the top, `n` rungs per unit of physical
   time on the A₁g states. Until the twisted learns (2026-11-20) the ratio itself was the open step.
+* **Both follow from line A's start** (2026-11-23): `ProofPath.periodDefectConnected_of_path` and
+  `ProofPath.a1gRungConnected_of_path`, through the rate (`PeriodRateConnected.periodRateConnected_of_start`) and
+  `CubeSkeleton.a1gRungAt_of_periodRate`. The cube route asks less than the start; it is a route apart only if S5
+  and S6 are proved without it.
 
 ## The assembly (no further `sorry`)
 

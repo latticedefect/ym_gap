@@ -378,6 +378,7 @@ import YMGap.QuarterTwist
 import YMGap.SectorStart
 import YMGap.SectorProduct
 import YMGap.SectorFourier
+import YMGap.FluxDefect
 import YMGap.SectorTorus
 import YMGap.SectorCycles
 import YMGap.SignedGas

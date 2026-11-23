@@ -1,0 +1,25 @@
+YMGap/ClassCount.lean:69:0: warning: automatically included section variable(s) unused in theorem `YangMills.ClassCount.symR_symm`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/ClassCount.lean:90:0: warning: automatically included section variable(s) unused in theorem `YangMills.ClassCount.symR_vac`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/ClassCount.lean:112:0: warning: automatically included section variable(s) unused in theorem `YangMills.ClassCount.sym_contracts_real`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/ClassCount.lean:208:0: warning: automatically included section variable(s) unused in theorem `YangMills.ClassCount.vac_ne_zero`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+exit 0

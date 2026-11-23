@@ -60,6 +60,7 @@ import YMGap.PeriodRateRefuted
 import YMGap.ThermalContraction
 import YMGap.ThermalWiring
 import YMGap.LevelCount
+import YMGap.ClassCount
 import YMGap.LadderGap
 import YMGap.ReferenceLevel
 import YMGap.LevelLatticeTransfer

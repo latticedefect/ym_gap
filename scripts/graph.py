@@ -67,7 +67,7 @@ AREAS = [
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",
      "HalfBlock HalfBlockKernel E8Block NormTwo HalfStep HalfStepNoise HalfStepHaar WalkEntropy LatticeClasses "
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy WordHalfStep "
-     "Flip167 Level167Curves Ramanujan167a Ramanujan167b QuaternionLadder BlockAndCurve "
+     "Flip167 Level167Curves Ramanujan167a Ramanujan167b ClassCount QuaternionLadder BlockAndCurve "
      "HurwitzOrder FrobeniusPoints GoldenCurve HalfStepLetters HalfStepOperators "
      "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair TwoThreads E8Names E8Paths H4Fold IcosianOperators IcosianBaseChange IcosianTower IcosianLadder IcosianEveryLevel PetrieRings SheetBit BraidLadder BraidTime TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23 CMReduction23 CellCode LetterBits E8Matrices E8ColourMatch CodeLevels"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",

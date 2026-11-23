@@ -1,0 +1,9 @@
+'YangMills.ClassCount.sym_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClassCount.eig_one_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClassCount.classSpectrum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClassCount.classSpectrum_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClassCount.classSpectrum_excited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClassCount.strong_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClassCount.weak_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ClassCount.strong_weak_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

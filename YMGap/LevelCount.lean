@@ -1,4 +1,5 @@
 import YMGap.PeriodRateConnected
+import YMGap.PeriodRateRefuted
 
 /-!
 # The count of levels: a gap and a count of the low levels give the period rate (2026-11-22)
@@ -34,8 +35,10 @@ these energies grows like a power of `X`); what the count rules out is a deconfi
   **`periodRate_of_levelCount`**: the period rate `periodDefect ≤ e^{−Δ · period}` along the family, same `Δ`.
 * Doors: **`periodRateAt_of_levelCountAt`** (`PeriodRateConnected.PeriodRateAt` at one group);
   **`jointExistenceWithGapConnected_of_levelCount`** (`FamilyLevelCountConnected`, every simple connected group,
-  through `jointExistenceWithGapConnected_of_periodRate`); **`jointExistenceWithGap_of_levelCount`**
+  through `jointExistenceWithGapConnected_of_periodRate`); `jointExistenceWithGap_of_levelCount`
   (`FamilyLevelCount`, every simple group, through `jointExistenceWithGap_of_periodRate`).
+* **`not_levelCount`**: `FamilyLevelCount` is false, since it gives `FamilyPeriodRate`, which another session refuted
+  at `SO(3) × ℤ/2` (`PeriodRateRefuted.not_periodRate`). The live form is `FamilyLevelCountConnected`.
 
 ## What it means, and what it does not do
 
@@ -348,6 +351,12 @@ theorem familyPeriodRateConnected_of_levelCount (h : FamilyLevelCountConnected) 
 theorem familyPeriodRate_of_levelCount (h : FamilyLevelCount) : FamilyPeriodRate :=
   fun g hg C hm o S F => periodRate_of_levelCount hm (h g hg C hm o S F)
 
+/-- **The count asked of every simple group is false**: it gives `FamilyPeriodRate`, which fails at `SO(3) × ℤ/2`
+(`PeriodRateRefuted.not_periodRate`: the deconfined `ℤ/2` part keeps the defect at the torus's own period above
+`log(4/3)`). The count is to be asked of connected groups, `FamilyLevelCountConnected`. -/
+theorem not_levelCount : ¬ FamilyLevelCount := fun h =>
+  PeriodRateRefuted.not_periodRate (familyPeriodRate_of_levelCount h)
+
 end LevelCount
 
 open LevelCount
@@ -357,7 +366,8 @@ theorem jointExistenceWithGapConnected_of_levelCount (h : FamilyLevelCountConnec
     ConnectedStart.JointExistenceWithGapConnected :=
   PeriodRateConnected.jointExistenceWithGapConnected_of_periodRate (familyPeriodRateConnected_of_levelCount h)
 
-/-- **The terminal from the count of levels along every family.** -/
+/-- **The terminal from the count of levels along every family.** A valid door with a false input
+(`LevelCount.not_levelCount`); kept as the all-groups form of `jointExistenceWithGapConnected_of_levelCount`. -/
 theorem jointExistenceWithGap_of_levelCount (h : FamilyLevelCount) : JointExistenceWithGap :=
   jointExistenceWithGap_of_periodRate (familyPeriodRate_of_levelCount h)
 

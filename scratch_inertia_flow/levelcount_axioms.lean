@@ -6,3 +6,4 @@ import YMGap.LevelCount
 #print axioms YangMills.LevelCount.periodRateAt_of_levelCountAt
 #print axioms YangMills.jointExistenceWithGapConnected_of_levelCount
 #print axioms YangMills.jointExistenceWithGap_of_levelCount
+#print axioms YangMills.LevelCount.not_levelCount

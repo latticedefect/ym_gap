@@ -32,6 +32,13 @@ three-sphere, and `q = exp(−3c/4)`: the first eigenvalue `3` is the gap.
   confined at the temperature of its own size, with a rate in the area.
 * `heat`, **`heat_P_rate`**: the heat-kernel weights are `Weights`, and their rate is `3c/4`, the first eigenvalue of
   the Laplacian of `S³` times `c/4`.
+* **Compression, exactly** (2026-11-23, Tom: "aren't we compressing blackhole"; "Yes, try it"). `compress` glues
+  four plaquettes into one, `a_j ↦ a_j⁴`.
+  * **`P_compress`**: the compressed torus of side `L` has the time defect of the torus of side `2L`.
+  * **`P_compressN`**: the time defect at side `2ᵏ L` is that of the `k` times compressed weights at side `L`.
+  * **`q_compressN`**: those weights are below `q^{4ᵏ}`, falling to Haar.
+
+  This is the compression door (`CompressionDoor`) in two dimensions, with equality.
 
 **Why four dimensions differ** (a reading, not proved). On the three-torus a flat connection is three commuting
 holonomies; commuting elements of `SU(2)` lie on one great circle of `S³`, which is flat, so the zero modes see no
@@ -214,6 +221,53 @@ theorem P_rate : ∃ Δ : ℝ, 0 < Δ ∧ ∃ C : ℝ, ∀ L : ℕ, 1 ≤ L → 
   calc W.P L ≤ 2 * (W.q ^ (L * L - 1) * W.s 1) := W.P_le hL
     _ ≤ 2 * (r ^ (L * L - 1) * W.s 1) := by gcongr
     _ = 2 * W.s 1 / r * r ^ (L * L) := by rw [hsplit]; field_simp
+/-! ## Compression: four plaquettes glued into one -/
+
+/-- **The weights after one compression**: the torus halved in both directions, four plaquettes glued into one,
+`a_j ↦ a_j⁴`. -/
+def compress : Weights where
+  a j := W.a j ^ 4
+  a_zero := by rw [W.a_zero, one_pow]
+  nonneg j := pow_nonneg (W.nonneg j) 4
+  q := W.q ^ 4
+  q_lt_one := pow_lt_one₀ W.q_nonneg W.q_lt_one (by norm_num)
+  le_q j := pow_le_pow_left₀ (W.nonneg _) (W.le_q j) 4
+  summable := Summable.of_nonneg_of_le (fun j => pow_nonneg (W.nonneg j) 4)
+    (fun j => pow_le_of_le_one (W.nonneg j) (W.a_le_one j) (by norm_num)) W.summable
+
+lemma Z_compress (A : ℕ) : W.compress.Z A = W.Z (4 * A) := by
+  show (∑' j, (W.a j ^ 4) ^ A) = ∑' j, W.a j ^ (4 * A)
+  simp_rw [← pow_mul]
+
+/-- **Compression is exact for the time defect**: the compressed torus of side `L` has the time defect of the torus of
+side `2L`. -/
+theorem P_compress (L : ℕ) : W.compress.P L = W.P (2 * L) := by
+  unfold P Zt
+  rw [Z_compress, Z_compress, show 4 * (L * L) = 2 * L * (2 * L) by ring,
+    show 4 * (L * (2 * L)) = 2 * L * (2 * (2 * L)) by ring]
+
+/-- `k` compressions. -/
+def compressN : ℕ → Weights
+  | 0 => W
+  | k + 1 => (compressN k).compress
+
+/-- **The time defect at side `2ᵏ L` is that of the `k` times compressed weights at side `L`.** -/
+theorem P_compressN (k L : ℕ) : (W.compressN k).P L = W.P (2 ^ k * L) := by
+  induction k generalizing L with
+  | zero => simp [compressN]
+  | succ k ih =>
+    show (W.compressN k).compress.P L = _
+    rw [P_compress, ih, show 2 ^ k * (2 * L) = 2 ^ (k + 1) * L by ring]
+
+/-- **The descent to Haar**: after `k` compressions the excited weights are below `q^{4ᵏ}`. -/
+lemma q_compressN (k : ℕ) : (W.compressN k).q = W.q ^ (4 ^ k) := by
+  induction k with
+  | zero => simp [compressN]
+  | succ k ih =>
+    show (W.compressN k).compress.q = _
+    show (W.compressN k).q ^ 4 = _
+    rw [ih, ← pow_mul, ← pow_succ]
+
 end Weights
 
 /-! ## The heat kernel on the three-sphere -/

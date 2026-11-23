@@ -8663,6 +8663,33 @@ plaquettes of `Q` in the action.
 strong-coupling condition. The SU(2) crossover at time extent 4 is at `β ≈ 2.3`, about forty times `1/20`, and their
 family's couplings are above `6.5·10⁵`. The weak side, the half-step rotation, is not started.
 
+## Compression toward Haar, and the two-sided bound on bond moving (2026-11-23)
+
+Tom, 2026-11-23: "aren't we compressing blackhole we use th haar in the RH-lean can you try", "Yes, try it". Module
+`BondMoving` and the compression part of `TorusTwoD`; axioms receipt `scratch_bondmoving/axioms.out` (`propext`,
+`Classical.choice`, `Quot.sound`). Laboratory `scratch_mkflow/RESULTS.md`.
+
+**The laboratory** (Migdal–Kadanoff for SU(2) on their weight; not proved). Compression drives every coupling to
+Haar. It reaches `a_{1/2} < 0.1` in exactly `4β − 2` steps and the base of the flip (`WilsonFlip`) in `4β − 1`. So the
+length at which the plaquette reaches Haar is `ξ ∝ e^{2.773β}`, against `e^{2.692β}` from one-loop asymptotic
+freedom: the dynamical scale, from compression. In this approximation it is the descent of the compression door
+(`CompressionDoor`).
+
+**What is proved.**
+* **In two dimensions compression is exact** (`TorusTwoD.P_compress`, `P_compressN`, `q_compressN`). The time defect
+  at side `2ᵏL` is that of the weights `a_j^{4ᵏ}` at side `L`, and these fall to Haar like `q^{4ᵏ}`.
+* **`D_add_vol`**: a doubling defect does not see a free energy per site. So an exact blocking, which changes the
+  action by a constant per site, keeps every time defect: the door's compression with equality.
+* **`D_le_of_sandwich`**, sharp by **`D_sandwich_sharp`**, and `wilson_slack`: two-sided bounds of one shape, whose
+  free energies per site differ by `c₁ − c₂`, bound the own-period time defect of the cube of side `n` only up to
+  `2(c₁ − c₂) n⁴`.
+
+**What it says.** Bond moving is bounded by reflection positivity from one side. A second, lower side would give a
+sandwich, and the sandwich controls the time defect only if its two normalizations agree on the boxes `n⁴` and
+`n³ × 2n` to `O(n⁻⁴)`. Tomboulis's interpolation matches each box at its own parameter, so they need not agree; as I
+recall, this is the gap Ito and Seiler pointed out. Two-sided bond moving alone cannot give the compression step. It
+has to come from an exact effective action, the renormalisation group, which is open.
+
 ## Build
 
     lake exe cache get

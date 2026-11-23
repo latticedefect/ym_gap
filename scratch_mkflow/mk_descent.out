@@ -1,0 +1,8 @@
+base: beta < 0.05561, a_1/2 there = 0.013901
+beta=  2.0  compressions to the base:   7   (4 beta = 8)
+beta=  3.0  compressions to the base:  11   (4 beta = 12)
+beta=  4.0  compressions to the base:  15   (4 beta = 16)
+beta=  6.0  compressions to the base:  23   (4 beta = 24)
+beta=  8.0  compressions to the base:  31   (4 beta = 32)
+beta= 10.0  compressions to the base:  39   (4 beta = 40)
+beta= 12.0  compressions to the base:  47   (4 beta = 48)

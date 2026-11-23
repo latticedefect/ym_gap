@@ -58,3 +58,30 @@ two exponents agree within 3%.
   * The time defect needs two-sided control. That was Tomboulis's 2007 route: Migdal–Kadanoff upper and lower bounds
     joined by an interpolation. As I recall, Ito and Seiler pointed out a gap in that interpolation.
   * The step the record would need is the same: a two-sided bound on bond moving at their couplings.
+
+## The descent to the flip's base (`mk_descent.py`, `mk_descent.out`; for `CompressionDoor.DescentAt`)
+
+The base of the compression door is `WilsonFlip`'s range, `β < log(19/17)/2 = 0.05561`, where `a_{1/2} = 0.0139`.
+Compressions needed to bring `a_{1/2}` below that:
+
+| β | 2 | 3 | 4 | 6 | 8 | 10 | 12 |
+|---|---|---|---|---|---|---|---|
+| compressions | 7 | 11 | 15 | 23 | 31 | 39 | 47 |
+
+That is exactly `4β − 1`, one more than the count to `0.1`: once small, the coefficient collapses. In this
+approximation the descent reaches the base after `log₂ ξ + O(1)` blockings, `ξ ∝ e^{2.773β}`.
+
+## The two-sided bound, tried (`YMGap/BondMoving.lean`, standard axioms)
+
+* **Exact compression keeps the time defect** (`D_add_vol`). An exact blocking changes the action by a constant per
+  site, and a doubling defect does not see a constant per site. In 2D this is a theorem (`TorusTwoD.P_compressN`,
+  `q_compressN`): exact compression down to Haar.
+* **Two-sided bounds of one shape leave a slack equal to the volume** (`D_le_of_sandwich`, sharp by
+  `D_sandwich_sharp`).
+  * If the fine log-partition function sits between two blocked ones whose free energies per site differ by
+    `c₁ − c₂`, the time defect of the cube of side `n` is bounded only up to `2(c₁ − c₂) n⁴` (`wilson_slack`).
+  * Tomboulis's interpolation matches the fine partition function at a parameter that depends on the box. The two
+    boxes of the time defect, `n⁴` and `n³ × 2n`, can get different parameters, so `c₁ ≠ c₂`. This is, as I recall,
+    the gap Ito and Seiler pointed out.
+* **So two-sided bond moving alone cannot give `CompressionAt`.** The blocked normalizations would have to agree on
+  both boxes to `O(n⁻⁴)`. That is exponentially small finite-size corrections, the gap itself.

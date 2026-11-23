@@ -72,6 +72,8 @@ import YMGap.TwistedTrace
 import YMGap.TraceDoubling
 import YMGap.TraceConcentration
 import YMGap.KreinPencil
+import YMGap.FormCertificate
+import YMGap.PencilCertificate
 import YMGap.ReplicaArea
 import YMGap.WilsonPencil
 import YMGap.HeckeStep

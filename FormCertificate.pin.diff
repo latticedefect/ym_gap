@@ -1,0 +1,307 @@
+--- navier-stokes ad53419 lean/Breakdown (CertCell certificate layer, lifted by scratch_ns_mine/lift_certificate.py)
++++ YMGap/FormCertificate.lean
+@@ -1,5 +1,54 @@
+ import Mathlib
+ 
++/-!
++# A certificate engine for quadratic forms (2026-11-22)
++
++Tom, 2026-11-22: "what else form naviar stokes to pull I know you barely looked"; to "Port the certificate engine as
++a YMGap module next?": "Yes, port it".
++
++## Where it comes from
++
++The quadratic-form certificate layer of Alpöge and Buckmaster's formalization of finite-time blow-up for the
++Navier–Stokes equations, `github.com/tristanbuckmaster/navier-stokes` at commit `ad53419` (2026-11-20), the files
++`lean/Breakdown/CertCell/CertificateStatements.lean`, `CertTerminalTest`, `CertTreeLowerBound`, `CertPivotCount`,
++`CertSlackBound`, `CertComplexSlackBound`, `CertRealRestriction`, `CertCoordinateSlack`, `Certificate`, with the finite
++definitions they use from `CertCell/StatementDefs.lean` (lines 1239–1448), `FracCell/StatementDefs.lean` (lines
++119–193) and `FracCell/FiniteDefs.lean`. Their proofs, unchanged; the only change is the namespaces
++(`Breakdown.CellCert.Finite` ↦ `YangMills.FormCertificate.Finite`, `Breakdown.CertCell.Certificate` ↦
++`YangMills.FormCertificate`), recorded in `FormCertificate.pin.diff`; it compiles at this pin as it stands
++(`scratch_ns_mine/certificate.out`). In their proof this layer turns the a priori estimate of a certificate into a
++finite computation checked with interval arithmetic; the reduction from their infinite-dimensional form to the finite
++one is theirs and is not here. Their repository carries no license; this copy is for this private repository.
++
++## What is here
++
++* `quadValue M x = x ⬝ᵥ M x`, `IsPositiveOn`. **`IsState Q v₀ z₀ L Ψ`**: a finite form `Ψ` on (coordinates, free
++  parameters) bounds a functional `Q : V → ℝ` from below along the affine states `z₀ x + L u`, with `z₀ v₀ = 0`.
++* **`stateCertificateNonneg`**: a signed state certificate for `Q` (a base point `v₀` with `Q v₀ ≤ 0`, slaved and
++  free coordinates, a signed tree of cell forms with pivots, slacks and columns, each node passing a real or a complex
++  node condition) gives `Q ≥ 0` everywhere.
++* Its parts: `stateTerminalTest` (enough positive directions and `Q v₀ ≤ 0` give `Q ≥ 0`); `signedTreeLowerBound`
++  (the root form of a signed tree is below its total form); **`pivotCountPositive`** (a tree passing its pivot count
++  is positive on a subspace of the stated dimension: a lower bound on the inertia); **`signedSlackBound`**,
++  `complexSignedSlackBound` (a weighted Schur–Gershgorin bound: an approximate factorisation and row sums of the
++  remainder give an exact lower bound with slack); `realRestrictionValue`, `coordinateSlack`,
++  `complexNodeRealBound` (Hermitian forms read as real forms); the state steps `StateLowerStep`, `StateChangeStep`,
++  `StateRestrictStep`, `StateEliminateStep`, `StateNullFormStep`, `StateIdentityStep`, `StateUnshareStep`,
++  **`StateGaugeStep`** and `GaugeFromNullVectors` (the directions along which a form is invariant are removed),
++  `StateFreeCopyStep`; `SignedInvolution`, `ConjugateOnRealSubspace` (an antilinear signed permutation: on its fixed
++  real subspace a complex form is its real restriction).
++
++## How it is used here
++
++`PencilCertificate` states it for the pole-paid pencil of `KreinPencil`: a certificate for
++`pencil u + (1 − w²) |⟪Ω, u⟫|²` is the one-scale inequality. At a fixed lattice and coupling the non-crossing of
++`ResonanceDoor` is a statement about finitely many matrices, and this layer is the tool for proving it by computation
++(exactly for finite gauge groups, where the slice is finite).
++-/
++
++set_option autoImplicit false
++
++
+ -- ===== FracCell/StatementDefs.lean lines 119-193
+ section
+ 
+@@ -7,7 +56,7 @@
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CellCert.Finite
++namespace YangMills.FormCertificate.Finite
+ 
+ def quadValue {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) (x : ι → ℝ) : ℝ := x ⬝ᵥ (M *ᵥ x)
+ 
+@@ -72,7 +121,7 @@
+     Nat.card {i : Fin a // ¬ T.IsEliminatedSomewhere i} ≤ Module.finrank ℝ P ∧
+     IsPositiveOn (T.front T.root + T.globalForm) P
+ 
+-end Breakdown.CellCert.Finite
++end YangMills.FormCertificate.Finite
+ 
+ end
+ end
+@@ -80,11 +129,11 @@
+ -- ===== CertCell/StatementDefs.lean lines 1239-1448
+ section
+ 
+-open Matrix Breakdown.CellCert.Finite
++open Matrix YangMills.FormCertificate.Finite
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ structure SignedTree (A B : Type) where
+   Leaf : Type
+@@ -215,18 +264,18 @@
+   posColumns : Matrix Index Pos ℂ
+   negColumns : Matrix Index Neg ℂ
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ 
+ end
+ end
+ 
+ section
+ 
+-open Matrix Breakdown.CellCert.Finite
++open Matrix YangMills.FormCertificate.Finite
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ open Classical in
+ structure PassesRealNodeEnclosure {A B : Type} [Fintype A] [Fintype B] (T : SignedTree A B)
+@@ -284,7 +333,7 @@
+   (∃ (D : RealNodeData A B) (E F : Matrix (A ⊕ B) (A ⊕ B) ℝ), PassesRealNodeEnclosure T ν D E F) ∨
+     ∃ (D : ComplexNodeData A B) (E F : Matrix D.Index D.Index ℝ), PassesComplexNodeEnclosure T ν D E F
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ 
+ end
+ end
+@@ -295,7 +344,7 @@
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CellCert.Finite
++namespace YangMills.FormCertificate.Finite
+ 
+ def IsStateBound {V : Type*} {a b : ℕ} (Q : V → ℝ) (z₀ : V → Fin a → ℝ) (L : Matrix (Fin a) (Fin b) ℝ)
+     (Ψ : Matrix (Fin a ⊕ Fin b) (Fin a ⊕ Fin b) ℝ) : Prop :=
+@@ -307,16 +356,16 @@
+ 
+ end TreeCertificate
+ 
+-end Breakdown.CellCert.Finite
++end YangMills.FormCertificate.Finite
+ end
+ 
+ -- ===== CertCell/CertificateStatements.lean
+ 
+-open Matrix Breakdown.CellCert.Finite
++open Matrix YangMills.FormCertificate.Finite
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ def IsState {V A B : Type*} [Fintype A] [Fintype B] (Q : V → ℝ) (v₀ : V) (z₀ : V → A → ℝ)
+     (L : Matrix A B ℝ) (Ψ : Matrix (A ⊕ B) (A ⊕ B) ℝ) : Prop :=
+@@ -787,16 +836,16 @@
+     (isSignedTree_of_nodeConditions h₂ h₃ C.tree hC.root_parent hC.only_root hC.node_conditions)
+     hC.pivot_count hC.base_value hC.state
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ end
+ 
+ -- ===== CertCell/CertTerminalTest.lean
+ 
+-open Matrix Breakdown.CellCert.Finite
++open Matrix YangMills.FormCertificate.Finite
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ theorem stateTerminalTest : StateTerminalTest := by
+   intro V A B _ _ Q v₀ z₀ L Ψ E P hQ hS hE hcard hpos x
+@@ -868,16 +917,16 @@
+   rw [hsame _ _ hr] at hnn
+   exact hnn.trans (hbound x u)
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ end
+ 
+ -- ===== CertCell/CertTreeLowerBound.lean
+ 
+-open Matrix Breakdown.CellCert.Finite
++open Matrix YangMills.FormCertificate.Finite
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ private theorem quad_add_forms {ι : Type*} [Fintype ι] (M N : Matrix ι ι ℝ) (x : ι → ℝ) :
+     quadValue (M + N) x = quadValue M x + quadValue N x := by
+@@ -964,16 +1013,16 @@
+     Finset.sum_sub_distrib, Finset.sum_add_distrib] at hsum
+   rw [hroot, htot]
+   linarith
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ end
+ 
+ -- ===== CertCell/CertPivotCount.lean
+ 
+-open Matrix Breakdown.CellCert.Finite
++open Matrix YangMills.FormCertificate.Finite
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ private theorem quadValue_add_matrix {ι : Type*} [Fintype ι] (M N : Matrix ι ι ℝ) (x : ι → ℝ) :
+     quadValue (M + N) x = quadValue M x + quadValue N x := by
+@@ -1047,16 +1096,16 @@
+     · rw [if_pos hν]
+       exact mul_pos (hT.slack_positive _ _ hν) (by positivity)
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ end
+ 
+ -- ===== CertCell/CertSlackBound.lean
+ 
+-open Matrix Breakdown.CellCert.Finite
++open Matrix YangMills.FormCertificate.Finite
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ private theorem quadValue_add_forms {n : Type*} [Fintype n] (A B : Matrix n n ℝ) (x : n → ℝ) :
+     quadValue (A + B) x = quadValue A x + quadValue B x := by
+@@ -1156,7 +1205,7 @@
+   rw [hdiff]
+   linarith
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ end
+ 
+ -- ===== CertCell/CertComplexSlackBound.lean
+@@ -1165,7 +1214,7 @@
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ private lemma formValue_add {n : Type*} [Fintype n] (M N : Matrix n n ℂ) (z : n → ℂ) :
+     complexFormValue (M + N) z = complexFormValue M z + complexFormValue N z := by
+@@ -1312,16 +1361,16 @@
+   rw [hval, hlhs]
+   linarith
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ end
+ 
+ -- ===== CertCell/CertRealRestriction.lean
+ 
+-open Matrix Breakdown.CellCert.Finite
++open Matrix YangMills.FormCertificate.Finite
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ private lemma re_real_quadratic {m : Type} [Fintype m] (K : Matrix m m ℂ) (y : m → ℝ) :
+     (ofRealVec y ⬝ᵥ (K *ᵥ ofRealVec y)).re = y ⬝ᵥ (K.map Complex.re *ᵥ y) := by
+@@ -1372,7 +1421,7 @@
+   rw [hl, hr, Complex.sq_norm, Complex.normSq_apply, hre, him, mul_pow, mul_pow, Real.sq_sqrt ht]
+   ring
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ end
+ 
+ -- ===== CertCell/CertCoordinateSlack.lean
+@@ -1381,7 +1430,7 @@
+ 
+ noncomputable section
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ private def optionValue {m : Type} [Fintype m] [DecidableEq m] (y : m → ℝ) (o : Option m) : ℝ :=
+   ∑ k, if o = some k then y k else 0
+@@ -1445,12 +1494,12 @@
+     refine Finset.sum_eq_zero fun j hj => ?_
+     simp [hk j hj]
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ end
+ 
+ -- ===== CertCell/Certificate.lean
+ 
+-namespace Breakdown.CertCell.Certificate
++namespace YangMills.FormCertificate
+ 
+ theorem signedCertificateTerminal : SignedCertificateTerminal :=
+   signedCertificateTerminal_of_parts stateTerminalTest signedTreeLowerBound pivotCountPositive
+@@ -1462,5 +1511,5 @@
+ theorem stateCertificateNonneg : StateCertificateNonneg :=
+   stateCertificateNonneg_of_parts signedCertificateTerminal signedSlackBound complexNodeRealBound
+ 
+-end Breakdown.CertCell.Certificate
++end YangMills.FormCertificate
+ 

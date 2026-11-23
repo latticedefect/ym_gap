@@ -20,6 +20,25 @@ What they are:
   projection `Pu` with `‖(T₀ + C)ⁿ(1 − Pu)‖ ≤ K r₁ⁿ` for some `r₁` just above `b`. `finite_spectrum_outside`: the spectrum
   of `T₀ + C` outside any radius `> ‖T₀‖` is finite.
 
-Nothing here is imported by `YMGap`. The joined `.lean` files are not committed: the source repository has no
+A third chain, read 2026-11-22 on Tom's "what else form naviar stokes to pull I know you barely looked": their
+**quadratic-form certificate engine**, lifted by `lift_certificate.py` (the finite definitions of
+`FracCell/StatementDefs.lean` 119–193 and `CertCell/StatementDefs.lean` 1239–1448, `FracCell/FiniteDefs.lean`,
+`CertCell/CertificateStatements.lean`, the seven proof files `CertCell/Cert*.lean` and `CertCell/Certificate.lean`),
+checked at our pin with no change (`certificate.out`): `stateCertificateNonneg`, `signedCertificateTerminal`,
+`pivotCountPositive`, `signedSlackBound`, `complexNodeRealBound`, `tree_terminal_of_signed`, standard axioms.
+
+- `StateCertificateNonneg`: for any `Q : V → ℝ` and a finite signed state certificate (a base point `v₀` with
+  `Q v₀ ≤ 0`, coordinates `z₀`, a free map `L`, a signed tree of cell forms with pivots and slacks), `Q ≥ 0`.
+- `IsState Q v₀ z₀ L Ψ` (a finite form `Ψ` below `Q` along the affine states) and ten steps that transform it:
+  lower, change of variables, restrict, eliminate, null form, identity, unshare, gauge (`GaugeFromNullVectors`: the
+  directions along which the form is invariant are removed), free copy.
+- `SignedSlackBound`, `ComplexSignedSlackBound`: a weighted Schur–Gershgorin bound that turns an approximate
+  factorisation into an exact lower bound with slack, for real and Hermitian forms. `PivotCountPositive`: a signed
+  tree that passes its pivot count is positive on a subspace of the stated dimension (a lower bound on the inertia).
+  `StateTerminalTest`: enough positive directions and `Q v₀ ≤ 0` give `Q ≥ 0`.
+- `SignedInvolution`, `ConjugateOnRealSubspace`: an antilinear signed permutation; on its fixed real subspace a
+  complex form is its real restriction.
+
+The joined `.lean` files are not committed: the source repository has no
 license, so its code is not copied into this one. To rebuild them, clone it and run
 `concat.sh <clone>/lean/Breakdown <out>.lean <modules…>` with the module lists above, then apply `NSSpectral.pin.diff`.

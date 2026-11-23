@@ -1,0 +1,10 @@
+'YangMills.PeriodRateConnected.jointExistenceWithGapAt_of_periodRateAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.PeriodRateConnected.jointExistenceWithGapConnected_of_periodRate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.PeriodRateConnected.periodRateConnected_of_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.PeriodRateConnected.periodRateConnected_of_periodRate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

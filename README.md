@@ -8347,6 +8347,25 @@ extension `TorusExtension.torus_positivity`) already bounds the time defect by t
 torus. It does not reach R8ᵗ's door, which asks the excited weight at a bounded physical period on growing tori, along
 the family. There it is open.
 
+## One open statement for connected groups (2026-11-22)
+
+Tom, 2026-11-22: "keep pushing YM wil surrender". Module `PeriodRateConnected`; axioms receipt
+`scratch_periodrate/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+After the day's merges every route asks one quantity along the family: the time defect at the torus's own period,
+`P(n) = 2 log Z(n) − log Z(n; 2n)`, the Rényi-2 entropy of the thermal state. Line A already had it with a rate and a
+door (`FamilyPeriodRate`, `jointExistenceWithGap_of_periodRate`, 2026-11-18). Asked of every simple group it cannot
+hold at `SO(3) × ℤ/2`, whose `ℤ/2` part keeps the time defect at `log 8` (reading, by the exact `ℤ/2` count). So:
+* `PeriodRateAt g`, **`jointExistenceWithGapAt_of_periodRateAt`**: the rate at one group gives the terminal there.
+* **`FamilyPeriodRateConnected`**, **`jointExistenceWithGapConnected_of_periodRate`**: the one open statement for
+  connected groups, and its door.
+* `periodRateConnected_of_start`, `periodRateConnected_of_periodRate`: it asks less than the connected start and
+  less than the rate at every group.
+
+The SU(2) laboratory measures exactly this quantity: zero within noise until the torus is physically smaller than
+about `1/T_c`, then a jump (`scratch_crossover/RESULTS.md`). So the statement reads: along the family, the tori stay
+confined at the temperature of their own size, with a rate. That is the open crossover.
+
 ## Build
 
     lake exe cache get

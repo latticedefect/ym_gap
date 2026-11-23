@@ -1,0 +1,5 @@
+import YMGap.PeriodRateConnected
+#print axioms YangMills.PeriodRateConnected.jointExistenceWithGapAt_of_periodRateAt
+#print axioms YangMills.PeriodRateConnected.jointExistenceWithGapConnected_of_periodRate
+#print axioms YangMills.PeriodRateConnected.periodRateConnected_of_start
+#print axioms YangMills.PeriodRateConnected.periodRateConnected_of_periodRate

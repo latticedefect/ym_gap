@@ -55,6 +55,7 @@ import YMGap.StrongDefect
 import YMGap.StiffLift
 import YMGap.HolonomyLevels
 import YMGap.StrongThermal
+import YMGap.PeriodRateConnected
 import YMGap.LadderGap
 import YMGap.ReferenceLevel
 import YMGap.LevelLatticeTransfer

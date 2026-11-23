@@ -61,7 +61,7 @@ AREAS = [
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
      "TraceDoubling TraceConcentration HolonomyTrace HolonomyLevels WindingCopies TraceFamily TraceCountable "
      "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace BrickPairs SlabPairs "
-     "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate HodgeIndex ConfinedTrace SpaceTick TorusLeaf TorusLattice TorusExtension TorusStartConst PenaltyOne BoxWinding TorusWinding FactorChange TorusFactor BoxDoor "
+     "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate PeriodRateConnected HodgeIndex ConfinedTrace SpaceTick TorusLeaf TorusLattice TorusExtension TorusStartConst PenaltyOne BoxWinding TorusWinding FactorChange TorusFactor BoxDoor "
      "OpeningGrowth OpeningSize InertiaFlow ResonanceDoor SectorResonance KerrOrbits SurfaceGravity BlockRoute SpectralTriple TripleRatio TripleJoin "
      "TraceLadder CubicClock CubicRoute Z2Poisson Z2Torus Z2Count Z2Vacua Z2Animals Z2Peierls Z2Gauge TwoComponent ConnectedStart TwistKept Z2FluxFano TwistProduct ClosedGas ClosedGasReady TorusCover TorusPoly TorusClusters ClusterReach DualStart SectorBridge SectorSum SectorKernel SectorBrick SlabTwist SectorRatio SectorChess QuarterTwist SectorStart SectorProduct SectorFourier SectorTorus SectorCycles SignedGas SignedGasReady SmallExact SignedTail TimeCoverPoly TimeCoverClusters TimeCover CycleCount CycleDefect CycleDoor SO3Defect FlatCode SO3Lift"),
     ("blocks", "Blocks and lattice classes: the half-step, E₈ and the walk on classes",

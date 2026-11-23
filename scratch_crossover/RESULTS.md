@@ -53,8 +53,9 @@ zero there. Above, it jumps, and the spin is near its largest value `2` by `β �
   A reformulation, not a proof.
 * **For a finite-size criterion.** Time contraction at fixed space is proved for countable spectra
   (`CSpectrum.p_double_le`). The missing law is spatial extensivity, `P_{2L}(N) ≈ 8 P_L(N)`. In the confined region
-  `P` is too small to resolve here, so the extensivity test can only speak on the deconfined side, where it is expected
-  to fail (sector degeneracy does not grow with the volume).
+  `P` is too small to resolve here, so the extensivity test can only speak on the deconfined side. (Corrected by the
+  data below: there the excited weight does grow with the volume, ratio about `4.5`, like a plasma's entropy, not a
+  fixed sector degeneracy as first expected.)
 
 ## n = 2 (complete)
 

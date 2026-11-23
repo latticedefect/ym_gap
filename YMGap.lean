@@ -57,6 +57,7 @@ import YMGap.HolonomyLevels
 import YMGap.StrongThermal
 import YMGap.PeriodRateConnected
 import YMGap.PeriodRateRefuted
+import YMGap.ThermalContraction
 import YMGap.LevelCount
 import YMGap.LadderGap
 import YMGap.ReferenceLevel

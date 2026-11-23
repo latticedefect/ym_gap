@@ -1,0 +1,5 @@
+'YangMills.ThermalContraction.vacDefect_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalContraction.one_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalContraction.defect_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalContraction.stays_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ThermalContraction.collapses' depends on axioms: [propext, Classical.choice, Quot.sound]

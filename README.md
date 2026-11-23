@@ -8394,6 +8394,39 @@ Tom, 2026-11-22: "Prove the refutation". Module `PeriodRateRefuted`; axioms rece
 vacua of a discrete part are degenerate, and the thermal state at the torus's own period stays mixed. The terminal is
 not touched: a deconfined `ℤ/2` field is gapped in infinite volume.
 
+## Compression squares the thermal defect, up to the vacuum's finite-size term (2026-11-22)
+
+Tom, 2026-11-22: "Back to the crossover". Module `ThermalContraction`; axioms receipt
+`scratch_thermalcontraction/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`). The laboratory saw one doubling
+of the torus crush the defect once the doubled torus is past the crossover. This is the law behind it, on
+time-transfer spectra.
+
+**Setting.** For each spatial side `L` the time transfer has a countable spectrum, with excited weight
+`s_L(M) = Z_L(M)/λ_top^M − 1`. The one hypothesis is the chessboard bound in space, `Z_{2L}(M) ≤ Z_L(M)⁸` (`Chess`).
+
+**What is proved.**
+* **`vacDefect_nonneg`**: `g = 8 log λ_L − log λ_{2L} ≥ 0`. This is the vacuum energy's spatial doubling defect, a
+  statement about the top eigenvalues only.
+* **`one_doubling`**: `log(1 + s_{2L}(2N)) ≤ 8 s_L(N)² + 2N g`. It combines the chessboard with the proved time
+  contraction `s(2N) ≤ s(N)²`. Compression squares the thermal defect, up to the vacuum's finite-size term.
+* **`defect_split`**: the 4D doubling defect is exactly
+  `(L/8) g + log(1 + s_L(L)) − log(1 + s_{2L}(2L))/16`, a vacuum part and a thermal part.
+* **`stays_small`**: along a ladder of sides `2^k L₀`, a small seed stays small while the vacuum terms stay below half
+  of it.
+* **`collapses`**: with no vacuum term, the defect falls as `a_k ≤ (16 a₀)^{2^k}/16`.
+
+**What it says.** The open statement is a seed plus the vacuum term. The vacuum energy on the spatial torus has to
+stop feeling the torus:
+* in a gapped theory its finite-size correction is exponentially small in `mL`, and the recursion runs;
+* on a physically small torus at weak coupling it is a Casimir term, `2L · g` of order one, and nothing contracts.
+  That is the deconfined side the laboratory saw.
+
+So the crossover is the vacuum's finite-size energy turning from a power law into an exponential: a statement about
+the ground state alone. It is open.
+
+**Not here.** The link to their lattice: their `periodZ` as the trace of a countable spectrum (steps T5, T6), and the
+chessboard at fixed period from `TorusExtension.torus_positivity`.
+
 ## Build
 
     lake exe cache get

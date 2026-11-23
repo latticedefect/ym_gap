@@ -1,0 +1,8 @@
+import YMGap.LevelCount
+#print axioms YangMills.LevelCount.excited_le_of_count
+#print axioms YangMills.LevelCount.p_le_two_excited
+#print axioms YangMills.LevelCount.defect_le_of_levelCount
+#print axioms YangMills.LevelCount.periodRate_of_levelCount
+#print axioms YangMills.LevelCount.periodRateAt_of_levelCountAt
+#print axioms YangMills.jointExistenceWithGapConnected_of_levelCount
+#print axioms YangMills.jointExistenceWithGap_of_levelCount

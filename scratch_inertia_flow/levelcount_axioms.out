@@ -1,0 +1,8 @@
+'YangMills.LevelCount.excited_le_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LevelCount.p_le_two_excited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LevelCount.defect_le_of_levelCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LevelCount.periodRate_of_levelCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LevelCount.periodRateAt_of_levelCountAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistenceWithGapConnected_of_levelCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistenceWithGap_of_levelCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

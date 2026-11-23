@@ -277,6 +277,8 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/LevelCount.lean` | on `PeriodRateConnected.lean`: **a gap and a count of the low levels give the period rate**. Theorem (`excited_le_of_count`: a gap `t₀` and a count growing like `A e^{b(t−t₀)}` bound the excited weight; `p_le_two_excited`; `defect_le_of_levelCount`; `periodRate_of_levelCount`, `periodRateAt_of_levelCountAt`); Conjecture (`SliceLevelCount`, `LevelCountAlong`, `LevelCountAt`, `FamilyLevelCountConnected` open; `FamilyLevelCount` false, `not_levelCount`). Doors: `jointExistenceWithGapConnected_of_levelCount`, `jointExistenceWithGap_of_levelCount` |
 | `YMGap/ClassCount.lean` | on `LevelCount.lean`, `Ramanujan167a.lean`, `InertiaFlow.lean`: **the count door on the class walks of degree 4 and 6 at level 167** (strong `q = 3`, weak `q = 5`). Theorem. `sym_contracts` (Ramanujan in the frame of the masses), `eig_one_or_le`, `eig_one_unique`, `classSpectrum` (top `1`), `classSpectrum_gap`, `classSpectrum_count`, `classSpectrum_excited`, `classSpectrum_p`, `strong_p`, `weak_p`, `composite_contracts`, `strong_weak_composite` (`5/12`); the gap as the difference of the degree and Ramanujan's bound: `ham_vac`, `ham_gap`, `energy_zero_or_ge`, `ham_kernel`, `strong_gap` (`(√3 − 1)²`), `weak_gap` (`4/φ²`, `weak_gap_golden`), `gap_grows`, `composite_gap` (`24 − 4√15`) |
 | `YMGap/StrongRange.lean` | on `StrongThermal.lean`: **the strong end widened to `β < log(64/63)/4 ≈ 3.9·10⁻³`**, more than fifty times the range of `StrongDefect`. Theorem. `RangeAt`, `smallCoupling_iff`, `smallCoupling_le`, `doublingDefect_le_rate`, `lt_edge_iff`, `le_edge_of_le`, `rangeAt_of_lt`, `doublingDefect_decays`, `fifty_times_wider`, `timeDefect_le_rate`, `timeDefect_decays`, `vortexDeficit_le_rate`, `stiffDecorrelationAt_of_aboveRange` |
+| `YMGap/FlipContraction.lean` | on Mathlib: **the flip contracts** (Dobrushin's argument, abstract). Theorem. `integral_cov`, `cov_le`, `amgm_le`, `tilt_sub_le`, **`tilt_sub_le_tanh`** (one flip's influence is `tanh β`), `OscBound`, `osc_le_sum`, `upd`, `IsFlip`, `sweep`, `sweepVec`, `mass`, `mass_upd`, `mass_sweepVec_le`, `sweep_bound`, **`sweep_inv`**, **`leak`** |
+| `YMGap/WilsonFlip.lean` | on `StrongRange.lean`, `FlipContraction.lean`: **the Wilson flips: the strong end to `β < log(19/17)/2 ≈ 0.0556`**. Theorem. `mp_update`, `integral_resample`, `flip`, `gm`, `integral_boost_flip`, `gm_flip`, `gm_univ`, `gibbsMean_ofReal`, `flip_univ_eq`, `flip_influence`, `kk`, `Cw`, `sum_kk_le`, `row_le`, `isFlip_univ`, `gm_iterate`, `abs_gm_sub_le`, `gm_univ_sub_gm_le`, `torus_sub_box_flip`, `torusMean_sub_le_flip`, `plaquetteMean_sub_le_flip`, **`abs_doublingDefect_le_flip`**, **`doublingDefect_decays_flip`**, **`timeDefect_decays_flip`**, `flip_edge_iff`, `flip_range_of_le`, `flip_range_wider` |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
 | `YMGap/SpaceTick.lean` | on `CubicRoute.lean`: **the tick for any transfer kernel, and along every axis**. Theorem. `odd_double_le`, `dfc_double_le`, `lineL_sq`, `axisOdd_double_le`, `axis_tick`, `axis_defect_double_le`. Not on a route |
@@ -8562,6 +8564,37 @@ best constant is `21 (22/21)^{21} ≈ 55.8` in place of `63`, which would move t
 SU(2) crossover at time extent 4 is at `β ≈ 2.3`, about 600 times higher, and their family's couplings are above
 `6.5·10⁵`. Going further needs a different expansion.
 
+## Strong is the flip: one link's influence is `tanh β` (2026-11-22)
+
+Tom, 2026-11-22: "yeah strong should be the flip and the ewak the half step rotation". Module `FlipContraction`;
+axioms receipt `scratch_flip/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+In the record the flip is the letter of one link (`LetterFlip`). Its flip fraction `t₀` is half at `β = 0`, where the
+link is Haar, and goes to zero as `β → ∞`. Read that way, the strong end is Dobrushin's argument: resample one link
+from its law given the others, and measure how much of the dependence on a neighbour survives. It needs no cluster
+induction.
+
+**What is proved** (abstract: a probability measure, and finite products with no measure):
+* **`tilt_sub_le_tanh`**: tilting a probability measure by a density in `[e^{−2b}, e^{2b}]` moves the mean of a
+  function with values in `[c, c + ω]` by at most `ω tanh b`. The general form is `tilt_sub_le`, with
+  `(√M − √m)/(√M + √m)`. For a link of their lattice, a neighbour shares one plaquette, so the tilt is in
+  `[e^{−2β}, e^{2β}]` and the influence is `tanh β`. That is `1 − 2t₀` for the link of the `ℤ/2` theory.
+* `osc_le_sum`: a function whose oscillation at each coordinate is at most `d i` varies by at most `Σ d`.
+* **`sweep_inv`**: a flip at `i` kills the oscillation at `i` and passes `C i j` of it to `j`. With weights `w` and
+  weighted row sums `Σ_j C i j w j ≤ α w i`, after one sweep the mass left on the swept sites is at most `α` times the
+  mass that was flipped, and the total has fallen by `(1 − α)` times it.
+* **`leak`**: sweeping a set `J` often enough leaves less than any `ε` on `J`, and at most `(Σ w d)/W` in total, where
+  `W` bounds the weights off `J` from below. With weight `λ^{distance}`, what reaches distance `R` is `λ^{−R}` of the
+  start.
+
+**What it gives, once the Wilson flips are written.** In four dimensions 18 links share a plaquette with a given
+link, so Dobrushin's condition is `18 tanh β < 1`, that is `β < atanh(1/18) ≈ 0.0556`. That is fourteen times
+`StrongRange`'s edge. Two tori that agree on a ball of radius `R` then have local means within `O(λ^{−R})`, and the
+doubling defect decays as in `StrongDefect`.
+
+**Not here.** The Wilson flips themselves: the heat-bath kernel of a link of their lattice, its invariance for
+`wilsonLaw`, and the count of 18. The weak side, the half-step rotation, is not started.
+
 ## Their torus is symmetric under relabelling the axes (2026-11-22)
 
 Tom, 2026-11-22: "okay keep solving and reducing proof". Module `TorusSymmetry`; axioms receipt
@@ -8591,6 +8624,44 @@ symmetry for their lattice.
 at some period over some spatial box, at the family's coupling. The routes differ only in which boxes they need. Line
 A needs the four between `n³` and `(2n)³`. `PeriodRateConnected`, the weakest door in the record, needs only `n³` at
 period `n`.
+
+## The Wilson flips: the strong end to `β < log(19/17)/2` (2026-11-22)
+
+Tom, 2026-11-22: "Build them". Module `WilsonFlip`; axioms receipt `scratch_wilsonflip/axioms.out` (`propext`,
+`Classical.choice`, `Quot.sound`).
+
+This carries the abstract flip of `FlipContraction` to their lattice. It runs Dobrushin's argument on their
+partition functions, with no cluster induction.
+
+**The flip of a link.** `flip haar β Q e` resamples the link `e` from its law given the other links, with the
+plaquettes of `Q` in the action.
+* **`integral_boost_flip`**, `gm_flip`: the flip preserves the expectation with the plaquettes of `Q`. With all
+  plaquettes that is `wilsonLaw` (`gm_univ`). The proof resamples one coordinate of the product of Haar measures
+  (`mp_update`, `integral_resample`).
+* **`flip_univ_eq`**: on a link all of whose plaquettes lie in `Q`, the full flip is the flip with `Q`.
+* **`flip_influence`**: if two configurations differ only at a link `e'`, the flips at `e` differ by at most
+  `d(e') + tanh(|β| k) d(e)`, where `k` counts the plaquettes through both links. The two laws of `e` are tilts of each
+  other by a factor in `[K e^{−2|β|k}, K e^{2|β|k}]` (`FlipContraction.tilt_two_tanh`).
+* **`sum_kk_le`**: in four dimensions the plaquettes a link shares with the others number at most 18. There are six
+  plaquettes through a link, with three other links on each.
+
+**The torus against the box.**
+* **`gm_univ_sub_gm_le`** is `FlipContraction.leak` on their lattice. The weights grow by at most `λ` across a
+  plaquette, and `18 λ tanh |β| < 1`.
+* **`torus_sub_box_flip`** uses the weight `λ^{(m−1) − min(depth − 1, m − 1)}` of `BoxPotential`. The full
+  expectation and the expectation over the interior plaquettes of the box differ by at most `2 c · #links/λ^{m−1}`.
+* **`torusMean_sub_le_flip`**: two lattices are within `4 c · #links/λ^{m−1}`.
+
+**The defects.**
+* **`abs_doublingDefect_le_flip`**: `|D(n)| ≤ 3072 β n⁴/λ^{⌊(n−2)/2⌋−1}`.
+* **`doublingDefect_decays_flip`**, **`timeDefect_decays_flip`**: for every `0 ≤ β` with `18 tanh β < 1` and every
+  gauge group, the box defect and the time defect at the torus's own period fall like `K e^{−rn}`.
+* `flip_edge_iff`: the condition is `β < log(19/17)/2 ≈ 0.0556`. `flip_range_of_le`: it covers all of `[0, 1/20]`.
+* `flip_range_wider`: twelve times `StrongRange`'s edge, and more than six hundred times `StrongDefect`'s.
+
+**Where it stops.** Past `log(19/17)/2` the influences no longer sum below one: Dobrushin's condition is a
+strong-coupling condition. The SU(2) crossover at time extent 4 is at `β ≈ 2.3`, about forty times `1/20`, and their
+family's couplings are above `6.5·10⁵`. The weak side, the half-step rotation, is not started.
 
 ## Build
 

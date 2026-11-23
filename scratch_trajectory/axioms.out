@@ -1,0 +1,12 @@
+lean_check: waiting for YMGap/ProofPath.lean (pid 25348)
+'YangMills.TrajectoryDoor.two_pow_dvd_side' depends on axioms: [propext, Quot.sound]
+'YangMills.TrajectoryDoor.period_add_le_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TrajectoryDoor.defect_le_bar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TrajectoryDoor.corr_sum_side_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TrajectoryDoor.periodRateAt_of_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TrajectoryDoor.jointExistenceWithGapConnected_of_trajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.TrajectoryDoor.jointExistenceWithGapConnected_of_trajectoryStrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

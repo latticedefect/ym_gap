@@ -1,0 +1,13 @@
+'YangMills.VitaliDoor.ellipse_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VitaliDoor.rate_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VitaliDoor.differentiable_Zc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VitaliDoor.ratio_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VitaliDoor.tendsto_of_localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VitaliDoor.localBoundAt_of_stripBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VitaliDoor.baseRateAt_of_stripBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VitaliDoor.periodRateAt_of_compressionCorr_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VitaliDoor.periodRateAt_of_stripCompression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.VitaliDoor.jointExistenceWithGapConnected_of_stripCompression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.VitaliDoor.periodRateAt_of_compressionCorr'' depends on axioms: [propext, Classical.choice, Quot.sound]

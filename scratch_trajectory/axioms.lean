@@ -1,0 +1,9 @@
+import YMGap.TrajectoryDoor
+open YangMills.TrajectoryDoor
+#print axioms two_pow_dvd_side
+#print axioms period_add_le_side
+#print axioms defect_le_bar
+#print axioms corr_sum_side_le
+#print axioms periodRateAt_of_trajectory
+#print axioms jointExistenceWithGapConnected_of_trajectory
+#print axioms jointExistenceWithGapConnected_of_trajectoryStrip

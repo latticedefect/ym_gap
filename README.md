@@ -281,6 +281,8 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/FlipContraction.lean` | on Mathlib: **the flip contracts** (Dobrushin's argument, abstract). Theorem. `integral_cov`, `cov_le`, `amgm_le`, `tilt_sub_le`, **`tilt_sub_le_tanh`** (one flip's influence is `tanh β`), `OscBound`, `osc_le_sum`, `upd`, `IsFlip`, `sweep`, `sweepVec`, `mass`, `mass_upd`, `mass_sweepVec_le`, `sweep_bound`, **`sweep_inv`**, **`leak`** |
 | `YMGap/WilsonFlip.lean` | on `StrongRange.lean`, `FlipContraction.lean`: **the Wilson flips: the strong end to `β < log(19/17)/2 ≈ 0.0556`**. Theorem. `mp_update`, `integral_resample`, `flip`, `gm`, `integral_boost_flip`, `gm_flip`, `gm_univ`, `gibbsMean_ofReal`, `flip_univ_eq`, `flip_influence`, `kk`, `Cw`, `sum_kk_le`, `row_le`, `isFlip_univ`, `gm_iterate`, `abs_gm_sub_le`, `gm_univ_sub_gm_le`, `torus_sub_box_flip`, `torusMean_sub_le_flip`, `plaquetteMean_sub_le_flip`, **`abs_doublingDefect_le_flip`**, **`doublingDefect_decays_flip`**, **`timeDefect_decays_flip`**, `flip_edge_iff`, `flip_range_of_le`, `flip_range_wider` |
 | `YMGap/CompressionDoor.lean` | on `WilsonFlip.lean`, `PeriodRateConnected.lean`: **the compression door: block down the `E₈` ladder to the flip's base**. Theorem; Conjecture (`CompressionAt`, `DescentAt`, `FamilyCompression`, open). `P`, `compression_iterate`, `doublingDefect_le_uniform`, `timeDefect_le_uniform`, `periodRateAt_of_compression`. Doors: `jointExistenceWithGapAt_of_compression`, `jointExistenceWithGapConnected_of_compression`; `familyPeriodRateConnected_of_compression`; `stiffDecorrelationAt_of_aboveFlip` (P3 open only above the flip's range); with a prime scale and vacuum corrections: `corr`, `CompressionCorrAt`, `DescentQAt`, `corr_iterate`, `corr_sum_le`, `periodRateAt_of_compressionCorr`, `jointExistenceWithGapAt_of_compressionCorr`, `FamilyCompressionCorr`, `jointExistenceWithGapConnected_of_compressionCorr`, `compressionCorr_of_compression`, `familyCompressionCorr_of_compression` |
+| `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
+| `YMGap/TrajectoryDoor.lean` | on `VitaliDoor.lean`: **R10 along their trajectory: compress level by level with their own blocks and running couplings**. Theorem; Conjecture (`TrajectoryCompressionAt`, `FamilyTrajectory`, `FamilyTrajectoryStrip`, open). `two_pow_dvd_side` (why the fixed-scale descent fails), `side_succ`, `side_zero`, `period_add_le_side`, `trajectory_iterate`, `defect_le_bar`, `corr_sum_side_le`. Doors: `periodRateAt_of_trajectory`, `jointExistenceWithGapAt_of_trajectory`, `familyPeriodRateConnected_of_trajectory`, `jointExistenceWithGapConnected_of_trajectory`, `familyTrajectory_of_strip`, `jointExistenceWithGapConnected_of_trajectoryStrip` |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
 | `YMGap/SpaceTick.lean` | on `CubicRoute.lean`: **the tick for any transfer kernel, and along every axis**. Theorem. `odd_double_le`, `dfc_double_le`, `lineL_sq`, `axisOdd_double_le`, `axis_tick`, `axis_defect_double_le`. Not on a route |
@@ -8788,6 +8790,45 @@ a block-diagonal product is two independent gauge theories. `TwoComponent.partit
 That second part needs a Peierls bound for the finite group at weak coupling, and a door by its sectors, each
 measured against its own top. Both are open. The direct-product half of the reduction is now proved.
 
+## The Vitali door: the strong base carried up by analytic continuation (2026-11-23)
+
+Tom, 2026-11-23: "sure go mine the rh-lean for what we need to close the gaps", "Build it" (the Vitali door at one
+group), "okay min the thesis final for help here". Module `VitaliDoor`; axioms receipt `scratch_vitali/axioms.out`
+(`propext`, `Classical.choice`, `Quot.sound`).
+
+**What was mined.** rh-lean `intake/raw/plans_2026-11-11/vitali_leeyang` splits each Lee–Yang door's convergence into
+local bounds on a complex region (`hbd`) and convergence on one real segment (`hseg`). The engine is theirs, in this
+library and unused here until now: `YM.EveryPhase.propagate_limit`, `equi_on`. `thesis_final` (read on Tom's ask,
+nothing written there) has nothing on complex couplings for gauge fields: its Lee–Yang Lean is for Ising spins, and its
+crossover notes are a heat-bath run and a Migdal–Kadanoff blocking, as in `scratch_mkflow`.
+
+**What is proved.**
+* **The defect is a ratio of entire functions.** `e^{−P_β(n)} = Z(n; 2n)/Z(n)²` (`ratio_real`), and each partition
+  function extends to complex `β` and is entire (`differentiable_Zc`).
+* **`ellipse_step`**: `s ↦ c + r cosh s` maps the strip `0 ≤ Re s ≤ 1` onto an ellipse whose edge `Re s = 0` is the
+  real segment `[c − r, c + r]`. So Hadamard's three lines (Mathlib) gives `‖G(c + r cosh x)‖ ≤ a^{1−x} M^x` from a
+  bound `a` on the real segment alone and `M` on the ellipse.
+* **`rate_continuation`**: ellipses stepped along the axis inside the strip of half-width `h` round `[0, B]` carry
+  `‖G‖ ≤ ε` from `[0, β₀]` to `‖G‖ ≤ M^{1−θ} ε^θ` on all of `[0, B]`, with one `θ = 2^{−k} > 0` fixed by `B`, `β₀`,
+  `h`. With `ε = K e^{−rn}` the rate survives.
+* **The Vitali door** (`tendsto_of_localBound`): partition functions nonvanishing on a tail and ratios locally bounded
+  on a region `U` round the flip's segment (`LocalBoundAt`) give `P_β(n) → 0` at every real `β ≥ 0` of `U`, with no
+  rate.
+* **The rate door** (`baseRateAt_of_stripBound`): with one bound `M` on the strip round `[0, B]` (`StripBoundAt`), the
+  defect has one rate on all of `[0, B]` (`BaseRateAt`). `localBoundAt_of_stripBound`: this input contains the Vitali
+  door's.
+* **R10 on the larger base** (`periodRateAt_of_compressionCorr_base`): the corrected compression door with any base
+  that has a rate. `periodRateAt_of_stripCompression` and `jointExistenceWithGapConnected_of_stripCompression` take it
+  to the terminal. `periodRateAt_of_compressionCorr'` is the old door, on the flip's base.
+
+**What is open.**
+* `StripBoundAt` itself: no zeros of the torus's partition function near the real segment, uniformly in the size,
+  with the finite-size ratio bounded. Lattice studies report a first-order bulk transition for `SU(N)`, `N ≥ 5`, with
+  the Wilson action. There the input fails, so this is a door at a group (SU(2) and SU(3) are where it can hold).
+* The compression above `B` and the descent to `[0, B]` are R10's and untouched. With `B` at their reference coupling
+  `6.5·10⁵`, the descent need only reach their level 0.
+* The rate is `2^{−k} r`, with `k` about `(B − 1/20)/d` ellipses: a rate exists, but it is not a useful one.
+
 ## The half-step on their torus: octahedral down to tetrahedral (2026-11-23)
 
 Tom, 2026-11-23: "look you need to use the ward identity, a tweak born rules, the phi fields, and th ekrien index.. we
@@ -8818,6 +8859,44 @@ for any `α`, with no measure.
 **What it leaves.** This is the block map, not a contraction. The half-stepped law is not the Wilson law at a blocked
 coupling. The record's doors (the Krein pencil, the Hecke step, the Ward and Grassmann forms, PLAN §2 G) need each
 half-step to contract, uniformly, at their weak coupling. That is the open step, unchanged.
+
+## R10 along their trajectory: the descent is theirs (2026-11-23)
+
+Tom, 2026-11-23: "okay so keep attack the ym proof", "we have lee yang arleady", "so fix it". Module
+`TrajectoryDoor`; axioms receipt `scratch_trajectory/axioms.out` (`propext`, `Classical.choice`, `Quot.sound`).
+
+**What was wrong.** Their lattices have side `period(p) · ∏_{k<m} block(k)`, with odd blocks of at least `3`
+(`YM.Schedule.side`). On a period four times odd, `2ʲ ∣ side` forces `j ≤ 2` (**`two_pow_dvd_side`**, the fact behind
+`CubicChess.quarter_le_of_dyadic`). So R10's descent by doublings (`CompressionDoor.DescentAt`) would have to reach
+the base in two steps. A fixed prime `q` (`DescentQAt`) fails the same way unless every block is a power of `q`, and
+the schedule is theirs.
+
+**The fix.** Their renormalisation group runs along the blocks. At cutoff `N` and period `p` the level couplings
+`β N p m` step by `slopeConstant · log block(m)` up to a drift (`Transfer`). Level `0` is pinned at their reference
+coupling, `β N p 0 = bar` (`Selected.reaches`, inside `C.Makes`), and its side is the period (`side_zero`). So:
+* **`TrajectoryCompressionAt g C a`** (open): beyond some period, one block at their running coupling does not raise
+  the own-period defect of the Wilson theory, up to `C φ^{−a·side}`.
+* **`defect_le_bar`**: the cutoff's defect is at most `P_{bar}(period)` plus the corrections, with no descent
+  hypothesis. **`corr_sum_side_le`**: the corrections add up to `C φ^{−a·period}/(1 − φ^{−a})`.
+* **`periodRateAt_of_trajectory`**: with a base at `bar` (`VitaliDoor.BaseRateAt`), the own-period rate along every
+  family, and the terminal at connected groups (`jointExistenceWithGapConnected_of_trajectory`; with the base from
+  the strip, `jointExistenceWithGapConnected_of_trajectoryStrip`).
+
+**What is open.**
+* The compression level by level. If the defect is a decreasing function of the physical size of the torus, this says
+  their couplings run no slower than the lattice's. At two loops the physical size grows slightly along their levels,
+  which is the right direction.
+* Confinement at the single coupling `bar` (above `6.5·10⁵`): the Wilson theory at one fixed coupling has a defect
+  decaying in the side. There is no continuum limit in this statement. Through `VitaliDoor` it is the absence of
+  partition-function zeros near `[0, bar]`.
+
+**Lee–Yang** (Tom: "we have lee yang already"). The Lee–Yang in the record is the circle theorem for ferromagnetic
+Ising pair couplings in complex fields (rh-lean `RH.Ruelle.NSpinFull.lee_yang_n_spin_ferromagnetic`, the thesis's
+`Vendored/LeeYang*`). The strip bound is about zeros in the gauge coupling of a plaquette interaction. That coupling
+is not a field fugacity, so the theorem does not apply. What does carry over: one SU(2) plaquette has its zeros in `β`
+on the imaginary axis (its weight is `2 I₁(β)/β`, and the zeros of `I₁` are imaginary). The ratio `Z(n; 2n)/Z(n)²`
+does not see any factor per plaquette, so the strip bound is a statement about the character expansion's activities
+`I_{2j+1}(β)/I₁(β)`, not about one plaquette.
 
 ## The doors wired together (2026-11-23)
 

@@ -15,3 +15,21 @@
 'YangMills.TowerPullback.jointExistenceWithGap_of_towerPullback' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'YangMills.ScaledPullback.lazyW_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ScaledPullback.lazyW_sq_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ScaledPullback.PagePullbackW.ofContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ScaledPullback.TowerPullbackW.offGround_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ScaledPullback.iterate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ScaledPullback.offGround_exp_of_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ScaledPullback.ScaledPullbackAt.offGround_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ScaledPullback.floor_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ScaledPullback.PagePullbackW.ofGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ScaledPullback.mixedLossContraction_of_scaledPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ScaledPullback.wordLossContraction_of_scaledPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.ScaledPullback.jointExistenceWithGap_of_scaledPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

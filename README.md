@@ -158,6 +158,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/WordDecay.lean` | on their copied library: **the terminal from decay of single words in the mixed state**. `Hierarchy.MixedDiagonalDecay` (`DiagonalDecay` for the mixed state `none`, on the public correlations); a word whose diagonal heat kernel converges exponentially has its part orthogonal to the ground space decaying (`mem_groundDecaying_of_inner`); if every word does, one step contracts everything orthogonal to the ground space (`contracts_off_ground_of_groundDecaying`); **`jointExistenceWithGap_of_mixedWordDecay : MixedWordDecay → JointExistenceWithGap`** and **`mixedWordDecay_of_gap : OneScaleGap → MixedWordDecay`**; no `sorry` |
 | `YMGap/LossContraction.lean` | on their copied library: **the open statement as a contraction of the loss**. For a word, `C(t) = S(θW · τ_t W)` and `D_k = Re C(ks) − Re C((k+1)s)`; `Hierarchy.MixedLossContraction`: `D_{m+1} ≤ κ D_m` for arbitrarily large `m`. The loss is logarithmically convex in the step (`loss_sq_le`), so a late contraction is an early one; the ground space drops out of the loss (`loss_offGround`); **`wordLossContraction_iff_mixedWordDecay`**, `jointExistenceWithGap_of_lossContraction`. The entropy form: `Hierarchy.wordCompression` (`log D_k − log D_{k+1}`, in nats) never increases (`wordCompression_succ_le`), and a rate of compression `Δ` is the contraction with `κ = e^{−Δs}` (**`wordCompressionRate_iff_lossContraction`**); no `sorry` |
 | `YMGap/TowerPullback.lean` | on `LossContraction.lean` and `LatticeClasses.lean`: **the tower's pullback as the contraction of words**. Theorem (`step_sq_le`, `lazy_sq_le`, `lazy_sq_ge`, `PagePullback.E_le`, `PagePullback.ofContract`, `TowerPullbackAt.offGround_contract`, `wordLossContraction_of_towerPullback`); Conjecture (`PagePullback`, `TowerPullbackAt`, `FamilyTowerPullback`). |
+| `YMGap/ScaledPullback.lean` | on `TowerPullback.lean`: **the scaled pullback: backwards, the half-step gets smaller**. Theorem (`lazyW_sq_le`, `lazyW_sq_ge`, `TowerPullbackW.offGround_contract`, `iterate_le`, `ScaledPullbackAt.offGround_exp`, `floor_of_gap`, `PagePullbackW.ofGap`, `wordLossContraction_of_scaledPullback`); Conjecture (`PagePullbackW`, `TowerPullbackW`, `ScaledPullbackAt`, `FamilyScaledPullback`). |
 | `YMGap/WalkEntropy.lean` | Mathlib only: **entropy on a reversible walk**, from the thesis's Turok correspondence. `Walk`: positive weights, a nonnegative kernel with row sums one (Ward) and detailed balance. For a positive density `f`, `R(f) = −Σ π_i log f_i` obeys `dR/dt = −½ Σ c_ij (f_i − f_j)²/(f_i f_j)` along `df/dt = (P − 1)f` (**`sum_rate_eq_dissipation`**, `hasDerivAt_R`); `R(Pf) ≤ R(f)` (`R_step_le`); the quadratic loss is `½ Σ c_ij (u_i − u_j)²` (`loss_eq`); the entropy's rate is at least the loss of `log f` (`loss_log_le_dissipation`); no `sorry` |
 | `YMGap/LevelEntropy.lean` | on their copied library: **the loss and the entropy at every level** of the submission's renormalisation group. For a history `A` and each level `k`: the walk of the level, `levelWalk = lift ∘ cond` (one step down and back), fixes the constants and is self-adjoint for the level law (`levelWalk_const`, `integral_mul_levelWalk`); `levelLoss` is the mean conditional variance and the loss of that walk (`levelLoss_eq`, `levelLoss_eq_walk`); the entropy `levelR m f = −⟨log f⟩_m` obeys `levelR k (cond f) + levelLoss k f/(4M²) ≤ levelR (k+1) f` (**`levelR_step`**) and the same through any number of levels (**`levelR_descent`**); no `sorry` |
 | `dag/`, `scripts/graph.py`, `scripts/graph_body.lean` | **the graph of this project**, read from the compiled Lean: `dag/ROUTES.md` (every closed statement, its computed status, its route to the terminal, the diagram, which statement gives which, the level statements), `dag/INVENTORY.md`, `dag/graph.jsonl` (one line per theorem), `dag/statements.jsonl`; regenerate with `python3 scripts/graph.py` (one file with `lake env lean`, no build) |
@@ -9251,6 +9252,38 @@ matter, so the Born rule against `P` fails at any zero Hecke eigenvalue.
 * Tied to their lattice step `h = a`, it asks `a·m ≥ −log((1 + √κ₀)/2)`, at least `0.029` at `q = 2`. That is a gap
   of order one in lattice units, where asymptotic freedom puts it near `e^{−bar/slope}`: false at weak coupling.
 * The tower gives a rate per step and no scale. As in R8ʰ, a count needs a second scale.
+
+## The scaled pullback: backwards, the half-step gets smaller (2026-11-23)
+
+Tom, 2026-11-23: "if you take a half step and your are double.. if you go backwards the half steps gets smaller wick
+rotation"; "Yes, state it"; "with the kerr black hole plank scale and exttreaml at C and we have the angle can't you
+work it out". Module `ScaledPullback`; axioms receipt `scratch_pullback/axioms.out` (standard axioms).
+
+**Why.** `TowerPullback` fixes a rate per step, `(1 + √κ₀)/2`. Tied to their lattice step it is false at weak
+coupling.
+
+**The statement** (open). At every level `k`, a pullback of the tower at the step `h₀/2^k`, dominated by the
+half-step of weight `ε₀/2^k`, `L_ε = (1 − ε) + εP`. Going backwards the time step and the half-step's weight halve
+together. The page, its norm `q` and the bound of Ramanujan are kept; only the weight shrinks. It is the discrete
+form of the walk in imaginary time `e^{−t(1 − P)}`.
+
+**Proved.**
+* `(1 − ε(1 + √κ))² ≤ ‖L_ε u‖²/‖u‖² ≤ (1 − ε(1 − √κ))²` on matter.
+* From any one level, `‖e^{−h₀H} v‖ ≤ e^{−ε₀(1 − √κ₀)} ‖v‖` off the ground space: the `2^k` steps give
+  `(1 − ε₀δ/2^k)^{2^k} ≤ e^{−ε₀δ}`. So the physical rate is the same from every level, and **`FamilyScaledPullback →
+  WordLossContraction`**.
+* Conversely, a gap `m` makes every isometry off the ground space a pullback of every page at every level once
+  `ε₀(1 + √κ) ≤ m h₀/(1 + m h₀)` (`floor_of_gap`, `PagePullbackW.ofGap`).
+
+So it is the gap in a form that holds at every scale, with no contradiction at weak coupling.
+
+**The scale.** `c = ε₀/h₀` is placed by their running coupling. `ProofPath.planck_gap_eq`: a gap `φ^{−n}` per Planck
+length is `e^{−bar/slope}` per unit of their length, for every `n`. Near extremality the Kerr hole gives its shape:
+`κ₊ = tanh(touch)/p` falls linearly in the angle while the gap falls as its square (rh-lean `ErgoTemp`,
+`LadderGap.tree_gap_scaling`).
+
+The value of `c` is not what is missing. The theorems need some `c > 0`, and the pullback has to be shown across
+`84 < β < 8.9·10⁵`, where `reference_weak` fails.
 
 ## Build
 

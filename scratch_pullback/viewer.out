@@ -1,12 +1,12 @@
-wrote dag/viewer/index.html (5208 KB)
-statement graph: 10334 theorems in 431 modules, 557 statements (183 closed, 374 predicates), 23237 direct edges, 130 doors, 16 sorry, 139 on the root's path, 2375 on a route, 2154 end results, 65 equivalences; absent from the reading: none; read on 2026-11-23
+wrote dag/viewer/index.html (5280 KB)
+statement graph: 10459 theorems in 440 modules, 572 statements (190 closed, 382 predicates), 23499 direct edges, 133 doors, 16 sorry, 139 on the root's path, 2408 on a route, 2181 end results, 65 equivalences; absent from the reading: none; read on 2026-11-23
 wrote dag/viewer/area.html (112 KB)
 map: 10 statements, 14 arrows (10 from theorems); Q8 runs: 5 two-dimensional rows, four-dimensional limit read; two-dimensional family read; reading of 2026-11-23
-wrote dag/viewer/attack.html (1003 KB)
-code spans of PLAN.md lines 17–256: 761 resolved to the reading (633 distinct), 0 in modules not in the reading (0 distinct), 1149 resolved to nothing (846 distinct), 175 theirs or rh-lean's (not looked up), 208 module names
-most frequent unresolved: sorry ×18, SO(3) × ℤ/2 ×9, ℤ/2 ×9, β ×9, E₈ ×9, 0 ×8, n ×8, m ×8, θ ×8, q ×8
+wrote dag/viewer/attack.html (1013 KB)
+code spans of PLAN.md lines 17–256: 836 resolved to the reading (687 distinct), 0 in modules not in the reading (0 distinct), 1170 resolved to nothing (854 distinct), 171 theirs or rh-lean's (not looked up), 211 module names
+most frequent unresolved: sorry ×18, bar ×14, E₈ ×11, SO(3) × ℤ/2 ×9, ℤ/2 ×9, β ×9, m ×9, 0 ×8, n ×8, θ ×8
 not in the reading: 
-doors: 130, 127 distinct sets, 127 groups; routes diagram: 143 statements, 327 edges, 9 columns; connections: 35 rows, 25 solid; inputs marked: ['A5', 'B4', 'C4']; rate at: ['P5', 'P6']
+doors: 133, 130 distinct sets, 130 groups; routes diagram: 150 statements, 342 edges, 9 columns; connections: 35 rows, 25 solid; inputs marked: ['A5', 'B4', 'C4']; rate at: ['P5', 'P6']
   conn 0 ['forms'] 0/0 dashed []
   conn 1 ['trace', 'swap'] 2/2 solid ['tanh']
   conn 2 ['kerr', 'trace'] 11/11 solid []
@@ -64,8 +64,8 @@ map: 30 nodes, 36 arrows; ProofPath: 159 theorems (7 sorry, 25 from the sorry, 1
 wrote dag/viewer/plaquette.html (181 KB)
 143 Lean names on the page; not in the reading: none
 read from PLAN.md: window 0.0039, reference coupling 650000.0, sharp threshold 896677.2
-wrote dag/viewer/routes.html (260 KB)
-rows: 21 reassessed, 25 in full; diagram: 11 nodes, 23 arrows; descent points: 8; crossover read: 2.299
+wrote dag/viewer/routes.html (283 KB)
+rows: 27 reassessed, 28 in full; diagram: 11 nodes, 23 arrows; descent points: 8; crossover read: 2.299
 wrote dag/viewer/sectors.html (218 KB)
 map: 24 nodes, 34 arrows; 984 theorems in 51 modules (984 proved); modules without theorems: []; reading of 2026-11-23
 wrote dag/viewer/seven.html (204 KB)

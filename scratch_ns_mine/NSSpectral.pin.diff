@@ -1,0 +1,13 @@
+643c643
+<   have hS : IsClosed {T : Y →L[ℂ] Y | IsCompactOperator T} := isClosed_setOfPred_isCompactOperator
+---
+>   have hS : IsClosed {T : Y →L[ℂ] Y | IsCompactOperator T} := isClosed_setOf_isCompactOperator
+798c798
+<   | zero => simpa using (isCompactOperator_zero : IsCompactOperator (0 : Y → Y))
+---
+>   | zero => simp only [pow_zero, sub_self, ContinuousLinearMap.coe_zero]; exact isCompactOperator_zero
+1664a1665,1668
+> 
+> #print axioms Breakdown.dichotomyHolds
+> #print axioms Breakdown.Spectral.finite_spectrum_outside
+> #print axioms Breakdown.Spectral.norm_pow_mul_specProj_le

@@ -1,0 +1,4 @@
+'Breakdown.exists_fixedPoint_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Breakdown.Held.convexCompactFixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Breakdown.Held.testSetZero_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

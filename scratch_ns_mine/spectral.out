@@ -1,0 +1,101 @@
+scratch_ns_mine/NSSpectral.lean:205:0: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.resolvent_mul_sub`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:212:0: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.sub_mul_resolvent`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:219:0: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.commute_resolvent`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:273:8: warning: automatically included section variable(s) unused in theorem `_private.scratch_ns_mine.NSSpectral.0.Breakdown.Spectral.norm_le_of_sub_apply`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:591:8: warning: automatically included section variable(s) unused in theorem `_private.scratch_ns_mine.NSSpectral.0.Breakdown.Spectral.Internal.norm_inv_pow_integral_le`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:714:0: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.finiteDimensional_range_of_isCompactOperator`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:798:43: warning: `ContinuousLinearMap.coe_zero` has been deprecated: Use `ContinuousLinearMap.toLinearMap_zero` instead
+scratch_ns_mine/NSSpectral.lean:795:0: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.isCompactOperator_pow_sub_pow`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:798:43: warning: This simp argument is unused:
+  ContinuousLinearMap.coe_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [pow_zero, sub_self,̵ ̵C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_ns_mine/NSSpectral.lean:807:0: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.hasEigenvalue_pow`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:831:8: warning: automatically included section variable(s) unused in theorem `_private.scratch_ns_mine.NSSpectral.0.Breakdown.Spectral.exists_far_in_span`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:896:0: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.not_separated_of_compact`:
+  [CompleteSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:1054:55: warning: Variable name `hQB` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+scratch_ns_mine/NSSpectral.lean:1222:0: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.Complexification.toProd_injective`:
+  [AddCommGroup X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:1385:8: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.Complexification.conj_re`:
+  [InnerProductSpace ℝ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:1386:8: warning: automatically included section variable(s) unused in theorem `Breakdown.Spectral.Complexification.conj_im`:
+  [InnerProductSpace ℝ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+scratch_ns_mine/NSSpectral.lean:1518:8: warning: automatically included section variable(s) unused in theorem `_private.scratch_ns_mine.NSSpectral.0.Breakdown.Spectral.ofReal_injective_aux`:
+  [CompleteSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Breakdown.dichotomyHolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Breakdown.Spectral.finite_spectrum_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Breakdown.Spectral.norm_pow_mul_specProj_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

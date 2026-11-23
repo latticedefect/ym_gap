@@ -1,0 +1,12 @@
+import YMGap.ResonanceDoor
+#print axioms YangMills.InertiaFlow.hasNeg_iff_of_path
+#print axioms YangMills.InertiaFlow.pencil_index_of_path
+#print axioms YangMills.InertiaFlow.contracts_of_path
+#print axioms YangMills.InertiaFlow.eigenvalue_ratio_of_path
+#print axioms YangMills.ResonanceDoor.ratio_of_family
+#print axioms YangMills.ResonanceDoor.sliceRatio_doeblin
+#print axioms YangMills.ResonanceDoor.heatQuad_zero_rank
+#print axioms YangMills.ResonanceDoor.quad_spectra_of_resonanceFree
+#print axioms YangMills.ResonanceDoor.familySliceGapInput_of_resonanceFree
+#print axioms YangMills.jointExistenceWithGap_of_resonanceFree
+#print axioms YangMills.jointExistenceWithGap_of_resonanceFree_thermal

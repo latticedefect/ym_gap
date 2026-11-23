@@ -1,0 +1,25 @@
+YMGap/ResonanceDoor.lean:232:36: warning: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  simp only [heatQuad, sample, heat_zero, Matrix.mulVec, dotProduct, Matrix.of_apply, mul_one, v,
+        PiLp.smul_apply, smul_eq_mul, WithLp.ofLp_t̵o̵L̵p̵,̵ ̵W̵i̵t̵h̵L̵p̵.̵o̵f̵L̵p̵_̵smul, Pi.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/ResonanceDoor.lean:232:54: warning: This simp argument is unused:
+  WithLp.ofLp_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [heatQuad, sample, heat_zero, Matrix.mulVec, dotProduct, Matrix.of_apply, mul_one, v,
+        PiLp.smul_apply, smul_eq_mul, WithLp.ofLp_toLp, W̵i̵t̵h̵L̵p̵.̵o̵f̵L̵p̵_̵s̵m̵u̵l̵,̵ ̵Pi.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/ResonanceDoor.lean:232:72: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [heatQuad, sample, heat_zero, Matrix.mulVec, dotProduct, Matrix.of_apply, mul_one, v,
+        PiLp.smul_apply, smul_eq_mul, WithLp.ofLp_toLp, WithLp.ofLp_smul,̵ ̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+exit 0

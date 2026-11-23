@@ -1,0 +1,14 @@
+'YangMills.InertiaFlow.hasNeg_iff_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.InertiaFlow.pencil_index_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.InertiaFlow.contracts_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.InertiaFlow.eigenvalue_ratio_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ResonanceDoor.ratio_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ResonanceDoor.sliceRatio_doeblin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ResonanceDoor.heatQuad_zero_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ResonanceDoor.quad_spectra_of_resonanceFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ResonanceDoor.familySliceGapInput_of_resonanceFree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.jointExistenceWithGap_of_resonanceFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.jointExistenceWithGap_of_resonanceFree_thermal' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

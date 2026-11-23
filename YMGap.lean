@@ -59,6 +59,7 @@ import YMGap.PeriodRateConnected
 import YMGap.PeriodRateRefuted
 import YMGap.ThermalContraction
 import YMGap.ThermalWiring
+import YMGap.TorusTwoD
 import YMGap.LevelCount
 import YMGap.ClassCount
 import YMGap.LadderGap

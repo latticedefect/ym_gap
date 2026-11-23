@@ -1,0 +1,4 @@
+'YangMills.TorusTwoD.Weights.P_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwoD.Weights.vac_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwoD.Weights.s_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TorusTwoD.heat_P_le' depends on axioms: [propext, Classical.choice, Quot.sound]

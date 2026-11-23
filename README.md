@@ -8475,6 +8475,42 @@ the change of the vacuum energy under compression is the thermal defect turned b
   that `PeriodRateConnected` asks for needs the vacuum terms to fall exponentially in the physical size, not only to
   stay small.
 
+## The two-dimensional torus, and where the time holonomy sits (2026-11-22)
+
+Tom, 2026-11-22: "the 3 sphere is the plaquetet in e8", "same thing", "8d mery's perry black hole 3.5 spin axis the
+.5 is the imaginary time", "sure". Module `TorusTwoD`; axioms receipt `scratch_halfturn/axioms.out` (`propext`,
+`Classical.choice`, `Quot.sound`). Laboratory `scratch_halfturn/RESULTS.md`.
+
+**In two dimensions the gap is the curvature of `S³`.** On a spatial circle the one gauge-invariant variable of
+`SU(2)` is the holonomy, a point of `S³ = SU(2)`, and the Hamiltonian is a multiple of the Laplacian of `S³`. The
+module takes the classical character expansion of the 2D torus (Migdal; cited, not proved): `Z(A) = Σ_j a_j^A` over
+the representations, with `a_0 = 1` and `a_j ≤ q < 1`. On it, everything the open statement asks of the 4D torus is
+a theorem:
+* **`P_rate`**: the time defect at the torus's own period is at most `C e^{−Δ L²}`, with `Δ > 0`. It is confined at
+  the temperature of its own size, with a rate in the area.
+* **`vac_tendsto`**: the vacuum of every circle has transfer eigenvalue one, and the vacuum term tends to `0`.
+* **`s_two_mul_le`**: doubling either side squares the excited weight, with no vacuum term.
+* `swap`: space and time exchange exactly.
+* **`heat_P_le`**: with the heat kernel of `S³` the weights are `e^{−(c/4) n(n+2)}`, `n(n+2)` the eigenvalues of the
+  Laplacian of the unit three-sphere, and the rate is set by the first, `3`.
+
+It is a proof of concept for the mechanism, not their four-dimensional lattice. In 4D (a reading, not proved), a flat
+connection of the three-torus is three commuting holonomies. These lie on one great circle of `S³`, which has no
+curvature, so the zero modes see none and small tori deconfine.
+
+**Where the time holonomy sits** (SU(2), tori `4³×2`, `8³×2`, `4³×4`, `8³×4`, 14 couplings; a laboratory):
+* **Confined: Haar, centred on the half-turn.** Up to the crossover the local Polyakov loop is Haar-distributed:
+  `⟨cos²θ⟩ = 1/4` to three digits, and the density at `θ = π/2` is Haar's `2/π`. The mean and the mode of its angle
+  sit at the half-turn, eigenvalues `±i`, the equator of `S³`.
+* **The jump of the time defect is the holonomy leaving the half-turn.** On `8³×2` the spatial mean `√V⟨|P̄|⟩`
+  jumps from `1.86` to `6.22` between `β = 1.8` and `1.9` (literature `β_c = 1.880`). On `8³×4` it jumps from `1.17`
+  to `3.30` between `2.2` and `2.3` (literature `2.299`). These are the couplings where the time defect jumped
+  (`scratch_crossover/RESULTS.md`).
+* **Above the crossover it leans toward a centre element.** At `β = 3` on `8³×2` the folded peak is at `0.19π` and
+  the density at `π/2` is `0.07`.
+
+**What it leaves.** That the half-turn survives as `a → 0` on tori larger than `1/T_c`: the open crossover, unchanged.
+
 ## Build
 
     lake exe cache get

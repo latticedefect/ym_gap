@@ -1,0 +1,76 @@
+wrote dag/viewer/index.html (5418 KB)
+statement graph: 10780 theorems in 448 modules, 577 statements (194 closed, 383 predicates), 23889 direct edges, 136 doors, 16 sorry, 139 on the root's path, 2442 on a route, 2204 end results, 65 equivalences; absent from the reading: none; read on 2026-11-23
+wrote dag/viewer/area.html (112 KB)
+map: 10 statements, 14 arrows (10 from theorems); Q8 runs: 5 two-dimensional rows, four-dimensional limit read; two-dimensional family read; reading of 2026-11-23
+wrote dag/viewer/attack.html (1022 KB)
+code spans of PLAN.md lines 17–256: 867 resolved to the reading (707 distinct), 0 in modules not in the reading (0 distinct), 1179 resolved to nothing (864 distinct), 169 theirs or rh-lean's (not looked up), 216 module names
+most frequent unresolved: sorry ×18, bar ×14, E₈ ×11, β ×10, q ×10, SO(3) × ℤ/2 ×9, ℤ/2 ×9, n ×9, m ×9, 0 ×8
+not in the reading: 
+doors: 136, 133 distinct sets, 133 groups; routes diagram: 154 statements, 351 edges, 9 columns; connections: 35 rows, 25 solid; inputs marked: ['A5', 'B4', 'C4']; rate at: ['P5', 'P6']
+  conn 0 ['forms'] 0/0 dashed []
+  conn 1 ['trace', 'swap'] 2/2 solid ['tanh']
+  conn 2 ['kerr', 'trace'] 11/11 solid []
+  conn 3 [] 15/15 solid []
+  conn 4 [] 6/6 solid []
+  conn 5 ['classes'] 10/10 solid ['dag/viewer/lfun.html']
+  conn 6 ['flip'] 9/9 solid []
+  conn 7 ['trace', 'blocks'] 6/6 solid []
+  conn 8 ['kernel', 'triple'] 20/20 solid []
+  conn 9 [] 1/1 solid []
+  conn 10 [] 2/2 solid ['ladder', 'photonS', 'ladderS', 'rotEnergy']
+  conn 11 [] 4/4 solid ['oddTr', 'hyG']
+  conn 12 ['classes'] 6/6 solid ['Q4', 'normSq', 'mul', 'rotEnergy']
+  conn 13 ['classes'] 3/3 solid ['mul', 'oneClass', 'WeierstrassCurve.ofJ0', 'ofJ1728']
+  conn 14 ['classes'] 4/5 dashed ['F4', 'elts4', 'halfSteps', 'tr']
+  conn 15 ['classes'] 2/3 dashed ['heckeTr', 'points', 'pointsC', 'traceSum']
+  conn 16 ['classes'] 3/3 solid ['halfSteps', 'shell', 'mul']
+  conn 17 [] 0/0 dashed ['scratch_small_torus/RESULTS.md']
+  conn 18 ['triple'] 2/3 dashed []
+  conn 19 ['holonomy', 'trace'] 2/2 solid []
+  conn 20 ['classes', 'kernel'] 0/0 dashed []
+  conn 21 ['letters'] 0/0 dashed []
+  conn 22 ['letters'] 133/133 solid ['starBilN', 'sorry']
+  conn 23 ['holonomy', 'kernel'] 2/2 solid []
+  conn 24 ['kernel', 'letters'] 1/1 solid []
+  conn 25 ['letters', 'flip'] 1/1 solid []
+  conn 26 ['forms', 'hecke'] 1/1 solid []
+  conn 27 ['levels', 'classes'] 0/0 dashed []
+  conn 28 ['levels', 'terminal'] 3/3 solid []
+  conn 29 ['classes', 'levels'] 4/4 solid []
+  conn 30 ['curves', 'classes'] 6/6 solid []
+  conn 31 ['refc', 'levels'] 2/3 dashed []
+  conn 32 ['trace', 'kernel'] 0/0 dashed []
+  conn 33 ['trace', 'terminal'] 13/13 solid []
+  conn 34 ['trace', 'winding'] 6/6 solid []
+  line A [('A1', 'done'), ('A2', 'done'), ('A3', 'done'), ('A4', '—'), ('A4′', 'open'), ('A4″', 'open'), ('A4‴', 'open'), ('A4ᵇ', 'open'), ('A4ᶜ', 'open'), ('A4ᵖ', 'open'), ('A4ˣ', 'open'), ('A4ᶠ', 'open'), ('A4ˢ', 'open'), ('A4ᵛ', 'open'), ('A4ⁿ', 'open'), ('A4ᵈ', 'open'), ('A4ᶠᵈ', 'open'), ('A4ʳ', '—'), ('A4ᵖᶠ', 'open'), ('A4ᵉ', '—'), ('A4ᶻ', '—'), ('A4ᶜᶜ', '—'), ('A4ᵉᶠ', '—'), ('A4ᵒʰ', 'open'), ('A4ˡ', 'open'), ('A5', 'open'), ('lab', 'run')]
+  line B [('B1', 'open'), ('B2', 'open'), ('B3', 'follows'), ('B4', 'open'), ('B4′', 'open'), ('B4″', '—'), ('B4‴', '—'), ('B4ᶜ', '—'), ('B4⁗', '—'), ('B4ᵖ', 'open'), ('B4ᵗ', 'open'), ('lab', '—')]
+  line C [('C1', 'not started'), ('C2', '—'), ('C3', '—'), ('C4', 'open')]
+wrote dag/viewer/code.html (289 KB)
+212 Lean names on the page; not in the reading: none
+read: 256 rows, 41 names, 30 Fano planes, 120 positive roots; height_counts [8, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1], exponents [29, 23, 19, 17, 13, 11, 7, 1], icoTr 12 = 491520, heckeTr 6 1 = 24
+wrote dag/viewer/compression.html (57 KB)
+descent points: 8; crossover: 2.299; reference coupling: 650000.0
+wrote dag/viewer/cube.html (241 KB)
+map A: 15 nodes, 27 arrows; map B: 19 nodes, 27 arrows; skeleton: 10 steps, 14 arrows; LMFDB FCC row read; Lean numbers: shells read, orbits read, hamming read, fccw read, eighteen read
+wrote dag/viewer/gap.html (173 KB)
+wrote dag/viewer/holonomy.html (238 KB)
+"not in the Lean reading": 0 badges, 0 names
+wrote dag/viewer/kerr.html (158 KB)
+wrote dag/viewer/lab.html (103 KB)
+wrote dag/viewer/lfun.html (581 KB)
+wrote dag/viewer/model.html (58 KB)
+wrote dag/viewer/path.html (289 KB)
+map: 30 nodes, 36 arrows; ProofPath: 159 theorems (7 sorry, 25 from the sorry, 127 proved, 11 doors); docstring from disk; reading of 2026-11-23
+wrote dag/viewer/plaquette.html (181 KB)
+143 Lean names on the page; not in the reading: none
+read from PLAN.md: window 0.0039, reference coupling 650000.0, sharp threshold 896677.2
+wrote dag/viewer/routes.html (292 KB)
+rows: 29 reassessed, 30 in full; diagram: 11 nodes, 23 arrows; descent points: 8; crossover read: 2.299
+wrote dag/viewer/sectors.html (218 KB)
+map: 24 nodes, 34 arrows; 984 theorems in 51 modules (984 proved); modules without theorems: []; reading of 2026-11-23
+wrote dag/viewer/seven.html (204 KB)
+runs: loops read, sevens read, nines read, touch7 read, touch9 read, surface read; Lean lists: closedLen read, area read, tau read, eta read, touchLoop read, touchRoot read, touchN9 read; constants ['K10', 'K8', 'K9']; H23 at 0, 1728 agree with the Lean: [True, True]; doors map 13 nodes, 16 arrows
+23 Lean names on the page; not in the reading: none
+wrote dag/viewer/sheet.html (72 KB)
+wrote dag/viewer/statement.html (188 KB)
+wrote dag/viewer/trace.html (318 KB)

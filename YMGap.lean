@@ -283,6 +283,7 @@ import YMGap.IcosianTower
 import YMGap.RicciClip
 import YMGap.RicciClassDoor
 import YMGap.HolonomyLetter
+import YMGap.ClassDefect
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

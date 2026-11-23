@@ -206,6 +206,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/RicciClassDoor.lean` | on `RicciClip.lean`: **the class route with the Ricci flow as the time step, at every level and every layer**. Theorem; Conjecture (`ClassRicciModel`, `ClassRicciInput`, `ClassRicciInputEveryLevel`, `ClassRicciInputTower`, open). `ricciHolonomy` (`(1 − s) f + s S f`), `classMean_ricci`, `classMean_iterate_ricci` (the class means are `RicciClip`'s flow), `wmean_ricci`, `sqNorm_ricci_le` (rate `1 − s(1 − √ρ)`), `abs_pair_iterate_ricci`, `referenceClusters_of_classRicci`. Doors: `jointExistenceWithGap_of_classRicci`, `jointExistenceWithGap_of_classRicci_everyLevel`, `jointExistenceWithGap_of_classRicciTower` |
 | `YMGap/IcosianEveryLevel.lean` | on `IcosianBaseChange.lean`, **not imported by the root**: the open inputs at every prime level as `sorry` (`weil_every_level`, `mass_every_level`, `trace_two_every_level`, `ico_trace_every_level`, `shadow_every_level`) and their consequences (`icoTrace_every_level`, `icosian_rung_every_level`, `jointExistenceWithGap_of_classTime_every_level`) |
 | `YMGap/HolonomyLetter.lean` | on `IcosianTower.lean`: **the holonomy within a class at the rate of its letters**. Theorem (`LetterBound`, `letterBound_floor`, `letter_sq_le`, `letter_defining_sq_le`, `holonomyStep_contracts_of_letter`, `exists_layer_rateL_eq`); Conjecture (`PeterWeylBound`, classical, not in Mathlib; `letterBound_iff`). |
+| `YMGap/ClassDefect.lean` | on `HolonomyLetter.lean`: **a class model is no faster than their correlations**. Theorem (`rate_ge_of_slow`, `rateL_ge_of_slow`, `letter_ge_of_slow`, `no_model_of_fast` under `PeterWeylBound`, `light_rate_one`). |
 | `YMGap/IcosianTower.lean` | on `IcosianBaseChange.lean`: **the Iwasawa tower of the icosians, the cyclotomic `ℤ₅`-tower over `ℚ(√5)`, every layer**. Theorem (definite over every layer; 2 a primitive root mod `5^{n+1}`, inert up the tower; the one-layer step `dk_comp`; Ramanujan at every layer of every level); `IwasawaZero` stated. `icosian_definite`, `two_order`, `two_inert`, `dk_comp`, `towerRung_succ`, `towerRung_sq_le`, `tower_of_weil`, `iwasawa_invariants_zero`; every prime `ℓ ≠ 5`: `card_galLayer`, `resDeg_dvd`, `resDeg_dvd_succ`, `towerRungAt_succ`, `towerRungAt_sq_le`, `tower_of_family_at`; the class door at every layer: `rate_eq_floor`, `exists_layer_rate_eq_floor`, `jointExistenceWithGap_of_classTimeTower`. Door, open input `ClassTimeInputTower` |
 | `YMGap/IcosianLadder.lean` | on `IcosianTower.lean`, `BraidTime.lean`: **the icosian ladder: the rungs of the tower on the braid ladder of the time steps**. Theorem (the braid ladder is the rung sequence of `λ = 3`, `q = 1`; one layer up the tower is the ×5 step; a pair at the period `kN` is rung `k`; the ticks of their kernel compose, every period `2ᵃ`); Refutation (the tick of period 5 below the edge); `PeriodTick`, `FinitePeriodTick`, `SORungTowerAt` stated. `braid_eq_dk`, `braid_mul`, `braid_five_pow`, `braid_layer_succ`, `braid_cosh`, `dk_one_mono`, `pair_rung_pow`, `periodTick_mul`, `periodTick_two_pow`, `periodTick_of_finite`, `not_tick_five_below_edge`, `soBraidRungAt_of_tower`, `jointExistenceWithGapAt₂_of_dyadic`, `jointExistenceWithGapAt₂_of_quinary`. Door at `SO(3) × ℤ/2`, open inputs `FinitePeriodTick 5` and the start `SORungTowerAt` |
 | `YMGap/GolayCode.lean` | Mathlib only; copied from rh-lean (the sphere-packing project's dimension-24 layer, `GolayConcrete.lean` and what it uses), changes in `GolayCode.pin.diff`: **the extended binary Golay code `[24, 12, 8]`**. The systematic encoder `m ↦ (m \| m X)` from 12 letters to 24, `X` the `12 × 12` matrix of the Paley biplane on `ℤ/11`; `squareSet_eq_squares` (added: its blocks are the translates of the nonzero squares mod 11); **`isExtendedBinaryGolayCode_extendedBinaryGolayConcrete`** (linear, `2¹²` words, minimum distance `8` by the kernel). Not on a route |
@@ -9347,6 +9348,32 @@ through a link. `E₈` is the same cell doubled by the octonions.
 
 **Not proved.** That the shell of norm 6 of `E₈` has `240 σ₃(3)` vectors: `θ_{E₈} = E₄` is classical and not in
 Mathlib. Nothing here is about a coupling or their transfer operator: it is the lattice, not the field on it.
+
+## A class model is no faster than their correlations (2026-11-23)
+
+Tom, 2026-11-23: "Yes, onto their kernel"; "okay so prove it"; "trust that it is my mechanistic insights.. light
+moving … perfectly through the 111 phase … if its pushed off then it compressed and forms mass"; "the gluons exchange
+and bind and compress agaist the natural spacing". Module `ClassDefect`; axioms receipt
+`scratch_classdefect/axioms.out` (standard axioms); numbers `scratch_classdefect/lab.out`.
+
+**The class route.** It asks a class model whose `time` field makes their truncated two-point function the pairing
+`⟨E Φ, Sᵗ E₀ Ψ⟩` of the half-step with a holonomy. With a one-link bound `a` at the model's coupling, `S` contracts by
+`max(κ, a²)` (`HolonomyLetter`).
+
+**Proved.**
+* If their correlation of `Φ` against observables local on at most `k` sites, `t` apart, stays above `c ρᵗ` at
+  arbitrarily late `t`, then every class model has `ρ² ≤ max(κ, a²)` (`rateL_ge_of_slow`).
+* So `ρ² ≤ a²` once `κ < ρ²` (`letter_ge_of_slow`).
+* Under Peter–Weyl, no model sits at a coupling whose letters are all below `ρ` (`no_model_of_fast`).
+* On correlations that do not decay, the rate is one (`light_rate_one`): the light on the [111] phase, no gap. Mass is
+  the compression, `ρ < 1`.
+
+**With the numbers.** For SU(2) their glueball decays at `ρ = e^{−a m}` per lattice step. The free letter at their
+reference coupling is faster by `e^{1.75·10⁶}` in rate, so no class model sits there. Its within-class step must run
+at `β_eff ≈ e^{β/(8 b₀)}`. The binding pushes the holonomy's effective coupling away from the natural spacing's.
+
+**Not proved.** That their correlations stay above `c ρᵗ`: that is the glueball existing at their coupling, physics.
+The gap, the upper bound, is the open problem.
 
 ## Build
 

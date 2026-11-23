@@ -1,0 +1,12 @@
+E8SquaresKernel1 exit 0
+      275.13 real       268.30 user         8.14 sys
+         15125577728  maximum resident set size
+E8SquaresKernel2 exit 0
+      271.77 real       264.91 user         8.34 sys
+         15160229888  maximum resident set size
+E8SquaresKernel3 exit 0
+      281.29 real       274.60 user         8.19 sys
+         15403319296  maximum resident set size
+E8Squares exit 0
+        6.21 real         3.98 user         2.41 sys
+          9036431360  maximum resident set size

@@ -1,0 +1,19 @@
+lean_check: waiting for scratch_plaq/Time2.lean (pid 46620)
+lean_check: waiting for scratch_plaq/Time2.lean (pid 46620)
+YMGap/LatticePlaquettes.lean:73:82: warning: Variable name `hs'` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/LatticePlaquettes.lean:74:5: warning: Variable name `h1` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/LatticePlaquettes.lean:103:5: warning: Variable name `hrs` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+scripts/lean_check.sh YMGap/LatticePlaquettes.lean  77.06s user 6.06s system 39% cpu 3:28.62 total
+exit 0

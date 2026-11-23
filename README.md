@@ -195,6 +195,9 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HalfStepPairs.lean` | on `CoarseLoopPairs.lean`: **the pair count for other half-steps**. `reduce` cancels a step followed by the same link backwards and trims a word that leaves and returns by the same link; a function invariant under conjugation does not see it (`hol_reduce_class`, `hol_loopOf`); for `1 + i + j` the reduced loop is `coarseLoop` (`loopOf_three`). `Counted`, `SearchedTo`, `smallest_of`: the plaquettes of the non-parallel pairs (step of one side, step of the next) are a smallest closed set. `1 + i` (norm 2): 8 steps, 64 pairs, 2 or 4 by plane (`counted_two`, `smallest_two`). `2 + i` (norm 5): 12 steps, 144 pairs, 5 or 9 by plane (`counted_five`, `smallest_five`). `1 + i + j` (norm 3): 7 in each plane, all six projections (`counted_three`, `smallest_three`). Not here: every quaternion of each norm, and norms 4, 6, 7 (script); a general theorem. |
 | `YMGap/ProjectedAreas.lean` | on `HalfStepPairs.lean` and `E8Block.lean`: **where the projected areas of a coarse plaquette sit**. On `ℤ⁴` (three pairs of complementary coordinate planes, `dual`): for `1 + i + j` the area is `1` on every plane and `2` on the coarse plaquette's plane or its complement, `7 = 2 · 3 + 1` (`seven_is_six_and_one`, `seven_by_pairs`); for `1 + i + j + k` it is `2` on four planes, two of the three pairs, and `0` on the third, eight (`root_two_pairs`, `root_area`). On `ℤ⁸` with the octonion product: for the 224 roots of `E₈` with four entries `±1` and the 28 coarse planes, eight (four planes of area two, the two sides on the same four axes), fourteen (one of area two, twelve of area one) or sixteen (`root_kinds`, `kinds_occur`, `roots_norm`). Not here: the lattices `D₈`, `E₈` with their own links; closed sets on `ℤ⁸`; which planes are gauge fields and which is time (Tom's reading). |
 | `YMGap/E8Names.lean` | on `PlaquetteCell.lean`, `ProjectedAreas.lean` and `NormTwo.lean`, data by `scratch_e8_appendix/gen_lean.py`: **the names of `E₈`, Moxness's appendix B** (256 rows: word, quantum bits, doubled vector, root, height, 41 named structures, octonions). `rows`, `norm_cases`, `root_count`, `ortho8_iff`, `vecs_nodup`, `bits_all`, `root_shapes`, `half_bits`, `name_counts`; **`hamming_code`**, **`hamming_half`**, `idempot_code`, **`support_code`**, **`support_relabel`** (`ProjectedAreas.supports` is the appendix's Hamming code with axes 3, 4 exchanged); **`paperFano_eq`** (the paper's octonion is `PlaquetteCell`'s Fano plane), `fanoTable_fano`, `fanoTable_eleven`, **`fanoTable_seven`**; `thesisFano_eq`, `thesisCode_weights`, `thesisKernel`, **`hamming_puncture`**, **`hamming_extend`** (the appendix's code is the thesis's Hamming code of Ch 8 §8.5.3b with a parity digit, no relabelling), **`codeLabellings_length`** (168 orderings carry the one to the other); **`slots_nodup`** (480 octonions, one to each root and flip bit); **`pascal_row_nine`**, **`nine_bits`**; `cell24_split`, `H4_split`, `H4_partition`; `D8_norm_two`, **`D8_split`**, `D8_count_eq_normTwo`, `D4_iff`, `cube6_half`; **`root_eq_combo`**, `height_eq`. No door |
+| `YMGap/LatticePlaquettes.lean` | on `E8Names.lean`: **the plaquettes of each rung and its theta series**. Theorem (`triangle_unique`, `triangle_norm`, `square_partner`, `square_from_neighbour`, `sum_misses_shell`; by the kernel `z2_squares`, `d4_fill`, `d4_cn`, `e8_dist`, `e8_triangles`, `e8_squares`, `e8_triangles_sigma`). |
+| `YMGap/E8SquaresKernel1.lean`, `2`, `3` | the kernel check of `E8Squares`, roots 0–79, 80–159, 160–239 (`rootOK_i`), split so that no module needs more than about sixteen gigabytes. |
+| `YMGap/E8Squares.lean` | on `E8SquaresKernel3.lean`: **seven squares on every diagonal of `E₈`**. Theorem (`e8_rootOK`, `e8_square_starts`, `e8_cn_card`). |
 | `YMGap/E8Paths.lean` | on `E8Names.lean`: **the paths of `E₈`, Moxness's appendix A**: every positive root a word in the eight simple roots. `cartan_eq_srm`, `posRoots_norm`, `simple_mem`, **`path_word`**, **`path_length`**, **`path_steps`** (every prefix a root), **`height_counts`**, **`exponents`** (`29, 23, 19, 17, 13, 11, 7, 1`), **`highest`**, `rows_on_paths`, `rows_positive`, `hamming_heights`. No door |
 | `YMGap/H4Fold.lean` | on `E8Block.lean`, `E8Names.lean` and `HalfStepLetters.lean`: **the fold of `E₈` onto `H₄` (the paper's eq. (1))**. `fold_symm`, **`fold_mul_foldInv`** (invertible, against the paper's remark), **`fold_eigen`**, `top_bottom`, `top_twin`; `foldIco`, **`fold_top`**, `twin_coord`, **`par_foldIco`**, `perp_foldIco`; **`unfold_fold`**, `foldIco_injective`, `golden_int_eq`, **`fold_top_injective`** (four golden coordinates determine the vector of `ℤ⁸`); **`images_nodup`**, `shells`, `shell_counts`, **`small_eq_down_big`** (the small shell is `Ico.down` of the big one), **`shell_ratio`**, `par_big`, `par_small`; `big_halves`, **`cell24H4_hurwitz`** (the Hurwitz units), **`H4_shells`**; `icoTr`, **`ico_design`** (letters zero up to spin `11/2`), **`ico_spin_six`**, `ico_after`, **`tetra_vs_ico`**; **`esR_eq_fold`**, **`esRbar_eq_twin`** (the thesis's Elser–Sloane `R` is `φ` times eq. (1) after a signed permutation of `E₈`, `R̄` is `ψ` times the twin), `esR_mulVec`, `esR_sq`, `esPerm_roots`; `quarter`, `quarter_quarter`, `quarter_roots`, `U3_orth`, **`twin_quarter`**, `quarter_AB`, **`quarter_par`**, **`quarter_shells`** (a quarter turn of `E₈` carries the fold to its Galois partner and exchanges the two shells). No door |
 | `YMGap/IcosianOperators.lean` | on `H4Fold.lean`: **the icosian half-steps on `SU(2)` as operators**. Computation (by `decide +kernel`, in chunks); Theorem (the representation is multiplicative, the units are a group, the half-step sums from the cosets). `rep_mul`, `units_mul`, `unitSum_zero`, `unitSum_twelve`, `P_sq`, `P_hecke_two`, `P_hecke_sqrt5`, `P_hecke_eleven`, `halfSteps_nodup`, `halfSteps_sum_zero`, `halfSteps_sum_twelve`, `ramanujan_eleven`. Not on a route |
@@ -9309,6 +9312,41 @@ length is `e^{−bar/slope}` per unit of their length, for every `n`. Near extre
 
 The value of `c` is not what is missing. The theorems need some `c > 0`, and the pullback has to be shown across
 `84 < β < 8.9·10⁵`, where `reference_weak` fails.
+
+## The plaquettes of each rung and its theta series (2026-11-23)
+
+Tom, 2026-11-23: "we know how many plaquettes are within e8"; "prove it in lean for all levels and you'll find it
+you're avoiding it but it ties out"; "don't we want to prove that?". Modules `LatticePlaquettes`, `E8Squares` (kernel:
+`E8SquaresKernel1`–`3`); axioms receipt `scratch_plaq/axioms.out` (standard axioms); numbers
+`scratch_glueball/rungs.out`.
+
+**The objects.** At a vertex of a lattice with minimal norm `m`:
+* a triangle is a pair of minimal vectors at inner product `m/2` (the third side `r − s` is minimal);
+* a square is a pair at inner product `0`, with diagonal `r + s`.
+
+**Every rung.**
+* A triangle is determined by the sum of its two edges (`triangle_unique`), so the triangles inject into the shell of
+  norm `3m` (`triangle_norm`).
+* A square's diagonal is shared exactly by the squares starting at its two edges and at their common neighbours
+  (`square_partner`, `square_from_neighbour`).
+* An orthogonal sum misses every vector with both parts nonzero (`sum_misses_shell`).
+
+**Where it ties out.**
+* `ℤ²`: no vector of norm 3, and one square on each diagonal.
+* `D₄`: the 96 triangles are the whole shell of norm 6 (`d4_fill`), and 3 squares sit on every diagonal (`d4_cn`).
+* `E₈`: 6720 triangles `= 240 σ₃(3)` and 15120 squares at a vertex, and 7 squares on every diagonal
+  (`e8_square_starts`, `e8_cn_card`). The 12 common neighbours of each of the 30240 orthogonal pairs are checked by
+  the kernel one root at a time.
+
+The squares per diagonal are `d − 1` for `d = 2, 4, 8`: the imaginary units of `ℂ, ℍ, 𝕆`. On their lattice the
+diagonals of their plaquettes are the 24 roots of `D₄`, and its 3 squares on a diagonal are the plaquette planes
+through a link. `E₈` is the same cell doubled by the octonions.
+
+**Where it fails.** On `E₈ ⊕ E₈` (rung 16) and the Leech lattice (rung 24), where no division algebra exists:
+`sum_misses_shell`, and the counts in `rungs.out`.
+
+**Not proved.** That the shell of norm 6 of `E₈` has `240 σ₃(3)` vectors: `θ_{E₈} = E₄` is classical and not in
+Mathlib. Nothing here is about a coupling or their transfer operator: it is the lattice, not the field on it.
 
 ## Build
 

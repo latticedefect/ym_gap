@@ -1,0 +1,33 @@
+YMGap/E8Squares.lean:331:17: warning: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵List.contains_iff_mem, beq_iff_eq] at ht
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/E8Squares.lean:331:58: warning: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [Bool.and_eq_true, List.contains_iff_mem,̵ ̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵] at ht
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+      812.01 real       789.26 user        36.60 sys
+         26055311360  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1742265  page reclaims
+                 178  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   2  signals received
+                  52  voluntary context switches
+              652181  involuntary context switches
+            34096557  instructions retired
+            18358467  cycles elapsed
+             1147192  peak memory footprint
+exit 0

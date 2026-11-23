@@ -1,0 +1,9 @@
+scratch_plaq/Time2.lean:18:2: error: [Error pretty printing: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information]
+scratch_plaq/Time2.lean:21:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+scripts/lean_check.sh scratch_plaq/Time2.lean  232.83s user 513.05s system 87% cpu 14:13.77 total

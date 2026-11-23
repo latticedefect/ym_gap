@@ -1,0 +1,13 @@
+A2: 6 minimal vectors of norm 2; inner products with one: {-2: 1, -1: 2, 1: 2, 2: 1}
+   triangles at a vertex 6 (sums distinct: True); shell of norm 6: 6  -> fills it: True
+   squares at a vertex 0; diagonals 0 (shell of norm 4: 0); squares per diagonal []
+D4: 24 minimal vectors of norm 2; inner products with one: {-2: 1, -1: 8, 0: 6, 1: 8, 2: 1}
+   triangles at a vertex 96 (sums distinct: True); shell of norm 6: 96  -> fills it: True
+   squares at a vertex 72; diagonals 24 (shell of norm 4: 24); squares per diagonal [3]
+E8: 240 minimal vectors of norm 2; inner products with one: {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+   triangles at a vertex 6720 (sums distinct: True); shell of norm 6: 6720  -> fills it: True
+   squares at a vertex 15120; diagonals 2160 (shell of norm 4: 2160); squares per diagonal [7]
+E8+E8: 480 minimal vectors of norm 2; inner products with one: {-2: 1, -1: 56, 0: 366, 1: 56, 2: 1}
+   triangles at a vertex 13440 (sums distinct: True); shell of norm 6: 1050240  -> fills it: False
+   squares at a vertex 87840; diagonals 61920 (shell of norm 4: 61920); squares per diagonal [1, 7]
+Leech (from Conway–Sloane's counts): triangles at a vertex 452088000; shell of norm 12: 34417656000 -> fills 1.31%; squares at a vertex 9154782000; shell of norm 8: 398034000

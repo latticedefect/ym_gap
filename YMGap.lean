@@ -270,6 +270,11 @@ import YMGap.FamilyDoubling
 import YMGap.FluxCost
 import YMGap.StartExact
 import YMGap.E8Names
+import YMGap.LatticePlaquettes
+import YMGap.E8SquaresKernel1
+import YMGap.E8SquaresKernel2
+import YMGap.E8SquaresKernel3
+import YMGap.E8Squares
 import YMGap.E8Paths
 import YMGap.H4Fold
 import YMGap.IcosianOperators

@@ -25,7 +25,7 @@ Tom: "The ℤ_q gas (#1)". Goal: discharge the ℤ_q half of `SectorProductQ.Blo
 - [x] (C') readiness on the torus with four periods (in `QGas`: `pat_xd2q` makes the record's geometry apply; `log_xGq`, `xGq_pos`).
 - [x] (D1) `SmallExactQ`: `exact_of_card_lt`, `act_eq_of_small_slab`. (D2) tail, in the same file: `log_xGq_sub_le`
       (`QGas.ready_of_le` makes the comparison gas `t^{|γ|}` ready).
-- [ ] (D3) time cover.
+- [x] (D3) time cover: `TimeCoverQ` (`act0_proj`, `time_defect_leQ`, `time_defect_le_selfQ`).
 - [ ] (E) `CycleCountQ`, `CycleDefectQ`, `CycleDoorQ`: the ℤ_q half of `BlockHalvesQ` along every family.
 - [ ] simplicity of `gaugeProd SO (ZqG q)` (as `TwoComponent.isSimple₂`).
 

@@ -322,6 +322,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/FoldTrajectory.lean` | on `HalfPeriodDoor.lean`, `TorusFactor.lean`: **compression is the fold: rapidity down their trajectory gives the gap of the spectra**. Theorem; Conjecture (`RatioCompressionAt`, `RatioBaseAt`, `FamilyFoldTrajectory`, open). `den_succ_cast`, **`ratio_down_trajectory`**, **`sliceGapAt_of_foldTrajectory`**, `sliceGapConnected_of_fold`, **`jointExistenceWithGapConnected_of_fold_defect`**, **`jointExistenceWithGapConnected_of_fold_half`**; `BarBlockStartAt`, **`ratioBaseAt_of_barBlockStart`**, `FamilyFoldBlockStart`, `familyFoldTrajectory_of_blockStart` |
 | `YMGap/FoldCycle.lean` | on `H4Fold.lean`, `HalfStepClock.lean`, `VortexPlane.lean`, `FoldTrajectory.lean`: **the perfect cycle and the defect: the half-step opens no gap, the fold opens `ϕ` per fold, and R10ᶠ split as the cycle and the defect**. Theorem; Conjecture (`PerfectCycleAt`, `FamilyPerfectCycle`, open). `hs`, `hs_halfStep`, `hs_similarity`, `hs_iter_sq`, **`hs_no_gap`**, **`hs_pow_eight`**; `nf`, `bv`, `tv`, **`decomp`**, `nf_pow`, `bv_tv`, **`fold_gap`**, **`nf_not_similarity`**, `gap_eq`; **`rate_eq`** (`log φ` per fold), **`rate_zamolodchikov`** (`= m₂/m₁`); **`sliceRatio_of_cycle`**, **`ratioCompressionAt_of_perfectCycle`**, `familyFoldTrajectory_of_perfectCycle`, **`jointExistenceWithGapConnected_of_perfectCycle`**. On R10ᶠ |
 | `YMGap/FoldBlock.lean` | on `FoldCycle.lean`, `TriangleHodge.lean`: **the fold as their blocking, a block with a loss, and the defect as a hyperbolic triangle: R10ᶠ's two inputs weakened and put on the triangle theory**. Theorem; Conjecture (`FoldBlockAt`, `RatioCompressionCorrAt`, `StarBaseAt`, `FamilyFoldStar`, `FamilyFoldCorrStar`, open). **`sliceRatio_of_fold`**, **`ratioCompressionAt_of_foldBlock`**, `foldBlockAt_of_perfectCycle`; `ratioCompressionCorrAt_of_ratioCompression`, **`ratio_down_corr`**, **`sliceGapAt_of_foldCorr`**; **`ratioBaseAt_iff_starBase`**, **`no_negative_of_flat`**; `familyFoldTrajectory_of_foldStar`, **`jointExistenceWithGapConnected_of_foldStar`**, `familyFoldCorrStar_of_foldStar`, **`jointExistenceWithGapConnected_of_foldCorrStar`**. On R10ᶠ |
+| `YMGap/GoldenClosure.lean` | on `FoldBlock.lean`: **the golden closure of the defect: S5 at a coupling, and the Vitali door's input at complex coupling, from `φ`**. Theorem; Conjecture (`GoldenClosureAt`, `GoldenClosureOn`, `FamilyTrajectoryClosure`, open). `rpow_phi_le_self`, **`closure_bound`**, **`closure_tendsto`**, **`closure_of_exp`**, **`not_closure_of_plateau`**; `wd`, **`defect_tendsto_of_goldenClosure`**; **`closureOn_bound`**, **`localBoundAt_of_goldenClosure`**; `periodDefectAt_of_trajectoryClosure`, **`periodDefectConnected_of_trajectoryClosure`**, **`jointExistenceWithGapConnected_of_closure_foldCorr`**, **`familyTrajectoryLocal_of_closureOn`**. On R10ᵗ and R10ᵛ |
 | `YMGap/FoldReading.lean` | on `ProofPath.lean`, `FoldTrajectory.lean` (outside the default target, as `ProofPath`): **the fold reading is exactly the gap of the spectra**. Theorem. `icoUnit`, `touchE_icoUnit`, **`readsBoost_of_familySliceVelocity`**, **`readsBoost_iff`**, **`readsBoost_of_foldTrajectory`** |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
@@ -8967,6 +8968,41 @@ falls at every real coupling there. With `TrajectoryCompressionAt` that is S5 (`
 
 So for SU(2) the input looks right: the only crossing near the axis is each torus's own, and it leaves every fixed segment.
 This is evidence, not proof. SU(3) is the case to measure next.
+
+## The golden closure of the defect: S5 and the Vitali door's input from `φ` (2026-11-24)
+
+Tom, 2026-11-23: "bounded by the phi closure the quasi crystal of the e8 node with the eslcer sloan projecition";
+2026-11-24: "I told you the phi closure the eschler sloan projection complex time through e8 bounds it"; "Yes, build it".
+Module `GoldenClosure`; standard axioms (checked 2026-11-24).
+
+`VortexPlane.golden_closure_area_law` closes Wilson loops by `φ²`, the area. Here the closure is put on the defect the
+doors ask for, `1 − r` with `r = Z(2n × n³)/Z(n⁴)²`. A mass is linear in the size, so the exponent is `φ`.
+
+**Proved.**
+* **The closure on a sequence** (`closure_bound`, `closure_tendsto`). Seeds `w ≤ q < 1` on `[n₀, 2n₀]` and
+  `w(m) ≤ w(n)^φ` for `m ≥ φ n` give `w(m) ≤ q^{φ^k}` once `m ≥ n₀ 2^k`, so `w → 0`. A mass `e^{−μn}` meets the closure
+  (`closure_of_exp`). A plateau breaks it (`not_closure_of_plateau`).
+* **At one coupling the closure is S5** (`defect_tendsto_of_goldenClosure`). `GoldenClosureAt g β` (open) gives
+  `P(β, n) → 0`. At a real coupling the seed is free, because `1 − e^{−P} < 1`.
+* **At complex coupling the closure is the Vitali door's input** (`localBoundAt_of_goldenClosure`). On an open,
+  preconnected `U` containing the flip's segment, `GoldenClosureOn g U` (open) gives `LocalBoundAt g U`. There are no
+  zeros, since a zero would make `r = 0` and `‖1 − r‖ = 1`, and `‖r‖ ≤ 1 + q`.
+* **Doors.** `periodDefectConnected_of_trajectoryClosure` gives S5 from `TrajectoryCompressionAt` and the closure at each
+  family's `bar`. `jointExistenceWithGapConnected_of_closure_foldCorr` gives the connected terminal, with `FoldBlock`'s
+  lossy fold for the gap of the spectra. `familyTrajectoryLocal_of_closureOn` gives the complex form, the Vitali door's
+  input.
+
+**Where it starts.** The SU(2) lab (`scratch_strip`) has the defect on a plateau, `P ≈ 3–4`, below each torus's own
+deconfinement point. There the closure fails: `0.970 > 0.970^φ = 0.952`. So `n₀` lies past the deconfinement side of the
+coupling, and only its existence is asked.
+
+**Complex time through `E₈`.** The exact model is `Θ_{E₈}(τ) = E₄(τ)`. By the classical valence formula (not proved here)
+its zeros are only the `SL(2, ℤ)`-orbit of `ρ`, and the Wick fold is its modularity. On integer sides the golden inflation
+is the Fibonacci ladder, the one-dimensional Elser–Sloane cut-and-project. Nothing maps their partition function onto the
+`E₈` one.
+
+**What it does not.** The closures at `bar` are open. At a real coupling the closure is a self-similar form of the
+defect's exponential decay, not weaker than it.
 ## The half-step on their torus: octahedral down to tetrahedral (2026-11-23)
 
 Tom, 2026-11-23: "look you need to use the ward identity, a tweak born rules, the phi fields, and th ekrien index.. we

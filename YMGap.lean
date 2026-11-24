@@ -69,6 +69,7 @@ import YMGap.ClusterWindows
 import YMGap.FoldTrajectory
 import YMGap.FoldCycle
 import YMGap.FoldBlock
+import YMGap.GoldenClosure
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

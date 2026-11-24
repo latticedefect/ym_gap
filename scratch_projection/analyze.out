@@ -1,0 +1,92 @@
+/Users/tomblackburn/Developer/ym_gap/scratch_projection/analyze.py:61: RuntimeWarning: Mean of empty slice
+  err = np.sqrt((nb - 1) * np.nanmean((loo - loo.mean(axis=0)) ** 2, axis=0))
+SU(2) on their hypercubic torus, Wilson loops in every plane, against the closed 2D form u(b)^{RT}
+chi(R): Creutz ratio (chi(1) = -log plaquette); b(R): the 2D coupling with -log u(b) = chi(R)
+
+beta = 1.8, L = 12, 400 measurements, plaquette 0.4411, free letter u(beta) = 0.3994
+   R = 1:  W(R,R) = 4.411e-01 +- 6.9e-05   chi = 0.8184 +- 0.0002   b(R) =     2.05  [2.05, 2.05]   b(R)/beta = 1.14
+   R = 2:  W(R,R) = 4.098e-02 +- 8.0e-05   chi = 0.7719 +- 0.0016   b(R) =     2.18  [2.18, 2.19]   b(R)/beta = 1.21
+   R = 3:  W(R,R) = 8.151e-04 +- 7.5e-05   chi = 0.7970 +- 0.0891   b(R) =     2.11  [1.87, 2.39]   b(R)/beta = 1.17
+   fit on R,T >= 3: -log W = -0.2955 RT + 1.5967 (R+T) + 1.680  (2D: perimeter 0)
+   Migdal-Kadanoff per unit area at side 1, 2, 4: 0.9179, 0.2229, 0.0649;  measured chi at R = 1, 2, 4: 0.8184, 0.7719, nan
+
+beta = 2.0, L = 12, 400 measurements, plaquette 0.5013, free letter u(beta) = 0.4331
+   R = 1:  W(R,R) = 5.013e-01 +- 9.5e-05   chi = 0.6905 +- 0.0002   b(R) =     2.46  [2.46, 2.46]   b(R)/beta = 1.23
+   R = 2:  W(R,R) = 7.361e-02 +- 1.1e-04   chi = 0.5992 +- 0.0009   b(R) =     2.84  [2.83, 2.84]   b(R)/beta = 1.42
+   R = 3:  W(R,R) = 3.663e-03 +- 9.0e-05   chi = 0.5427 +- 0.0223   b(R) =     3.12  [3.00, 3.25]   b(R)/beta = 1.56
+   fit on R,T >= 3: -log W = -0.7164 RT + 3.7998 (R+T) + -10.443  (2D: perimeter 0)
+   Migdal-Kadanoff per unit area at side 1, 2, 4: 0.8367, 0.1994, 0.0569;  measured chi at R = 1, 2, 4: 0.6905, 0.5992, -0.5940
+
+beta = 2.2, L = 12, 400 measurements, plaquette 0.5692, free letter u(beta) = 0.4645
+   R = 1:  W(R,R) = 5.692e-01 +- 1.3e-04   chi = 0.5635 +- 0.0002   b(R) =     3.01  [3.01, 3.01]   b(R)/beta = 1.37
+   R = 2:  W(R,R) = 1.362e-01 +- 1.7e-04   chi = 0.4061 +- 0.0006   b(R) =     4.11  [4.11, 4.12]   b(R)/beta = 1.87
+   R = 3:  W(R,R) = 1.731e-02 +- 1.1e-04   chi = 0.3186 +- 0.0033   b(R) =     5.16  [5.11, 5.21]   b(R)/beta = 2.34
+   R = 4:  W(R,R) = 1.238e-03 +- 7.0e-05   chi = 0.3097 +- 0.0493   b(R) =     5.30  [4.62, 6.22]   b(R)/beta = 2.41
+   fit on R,T >= 3: -log W = 0.1660 RT + 0.6744 (R+T) + -1.455  (2D: perimeter 0)
+   Migdal-Kadanoff per unit area at side 1, 2, 4: 0.7668, 0.1803, 0.0507;  measured chi at R = 1, 2, 4: 0.5635, 0.4061, 0.3097
+
+beta = 2.3, L = 12, 400 measurements, plaquette 0.6023, free letter u(beta) = 0.4793
+   R = 1:  W(R,R) = 6.023e-01 +- 1.2e-04   chi = 0.5070 +- 0.0002   b(R) =     3.34  [3.33, 3.34]   b(R)/beta = 1.45
+   R = 2:  W(R,R) = 1.799e-01 +- 2.0e-04   chi = 0.3182 +- 0.0005   b(R) =     5.16  [5.16, 5.17]   b(R)/beta = 2.24
+   R = 3:  W(R,R) = 3.516e-02 +- 1.1e-04   chi = 0.2165 +- 0.0021   b(R) =     7.40  [7.33, 7.47]   b(R)/beta = 3.22
+   R = 4:  W(R,R) = 5.027e-03 +- 6.3e-05   chi = 0.1807 +- 0.0083   b(R) =     8.78  [8.42, 9.18]   b(R)/beta = 3.82
+   fit on R,T >= 3: -log W = 0.2389 RT + 0.1196 (R+T) + 0.507  (2D: perimeter 0)
+   Migdal-Kadanoff per unit area at side 1, 2, 4: 0.7355, 0.1720, 0.0481;  measured chi at R = 1, 2, 4: 0.5070, 0.3182, 0.1807
+
+beta = 2.4, L = 12, 400 measurements, plaquette 0.6298, free letter u(beta) = 0.4935
+   R = 1:  W(R,R) = 6.298e-01 +- 1.0e-04   chi = 0.4623 +- 0.0002   b(R) =     3.64  [3.64, 3.64]   b(R)/beta = 1.52
+   R = 2:  W(R,R) = 2.221e-01 +- 2.2e-04   chi = 0.2548 +- 0.0004   b(R) =     6.35  [6.34, 6.36]   b(R)/beta = 2.65
+   R = 3:  W(R,R) = 5.876e-02 +- 1.8e-04   chi = 0.1512 +- 0.0008   b(R) =    10.40  [10.35, 10.46]   b(R)/beta = 4.33
+   R = 4:  W(R,R) = 1.304e-02 +- 1.0e-04   chi = 0.1065 +- 0.0043   b(R) =    14.57  [14.02, 15.16]   b(R)/beta = 6.07
+   fit on R,T >= 3: -log W = 0.0703 RT + 0.5018 (R+T) + -0.812  (2D: perimeter 0)
+   Migdal-Kadanoff per unit area at side 1, 2, 4: 0.7062, 0.1645, 0.0457;  measured chi at R = 1, 2, 4: 0.4623, 0.2548, 0.1065
+
+beta = 2.5, L = 12, 400 measurements, plaquette 0.6520, free letter u(beta) = 0.5072
+   R = 1:  W(R,R) = 6.520e-01 +- 7.7e-05   chi = 0.4277 +- 0.0001   b(R) =     3.92  [3.92, 3.92]   b(R)/beta = 1.57
+   R = 2:  W(R,R) = 2.582e-01 +- 1.8e-04   chi = 0.2133 +- 0.0003   b(R) =     7.51  [7.50, 7.52]   b(R)/beta = 3.00
+   R = 3:  W(R,R) = 8.336e-02 +- 2.2e-04   chi = 0.1122 +- 0.0010   b(R) =    13.86  [13.74, 13.97]   b(R)/beta = 5.54
+   R = 4:  W(R,R) = 2.417e-02 +- 1.8e-04   chi = 0.0691 +- 0.0033   b(R) =    22.19  [21.20, 23.28]   b(R)/beta = 8.88
+   R = 5:  W(R,R) = 6.326e-03 +- 9.2e-05   chi = 0.0639 +- 0.0068   b(R) =    23.98  [21.71, 26.80]   b(R)/beta = 9.59
+   fit on R,T >= 3: -log W = 0.0567 RT + 0.4074 (R+T) + -0.460  (2D: perimeter 0)
+   Migdal-Kadanoff per unit area at side 1, 2, 4: 0.6789, 0.1576, 0.0436;  measured chi at R = 1, 2, 4: 0.4277, 0.2133, 0.0691
+
+beta = 2.5, L = 16, 400 measurements, plaquette 0.6520, free letter u(beta) = 0.5072
+   R = 1:  W(R,R) = 6.520e-01 +- 4.4e-05   chi = 0.4278 +- 0.0001   b(R) =     3.92  [3.92, 3.92]   b(R)/beta = 1.57
+   R = 2:  W(R,R) = 2.579e-01 +- 9.9e-05   chi = 0.2140 +- 0.0002   b(R) =     7.48  [7.48, 7.49]   b(R)/beta = 2.99
+   R = 3:  W(R,R) = 8.309e-02 +- 1.1e-04   chi = 0.1119 +- 0.0005   b(R) =    13.89  [13.84, 13.95]   b(R)/beta = 5.56
+   R = 4:  W(R,R) = 2.393e-02 +- 7.9e-05   chi = 0.0729 +- 0.0011   b(R) =    21.07  [20.77, 21.38]   b(R)/beta = 8.43
+   R = 5:  W(R,R) = 6.302e-03 +- 5.6e-05   chi = 0.0598 +- 0.0076   b(R) =    25.57  [22.73, 29.24]   b(R)/beta = 10.23
+   fit on R,T >= 3: -log W = 0.0626 RT + 0.3890 (R+T) + -0.398  (2D: perimeter 0)
+   Migdal-Kadanoff per unit area at side 1, 2, 4: 0.6789, 0.1576, 0.0436;  measured chi at R = 1, 2, 4: 0.4278, 0.2140, 0.0729
+
+beta = 2.6, L = 16, 400 measurements, plaquette 0.6700, free letter u(beta) = 0.5203
+   R = 1:  W(R,R) = 6.700e-01 +- 3.7e-05   chi = 0.4005 +- 0.0001   b(R) =     4.17  [4.17, 4.17]   b(R)/beta = 1.60
+   R = 2:  W(R,R) = 2.876e-01 +- 8.2e-05   chi = 0.1879 +- 0.0001   b(R) =     8.46  [8.46, 8.47]   b(R)/beta = 3.25
+   R = 3:  W(R,R) = 1.050e-01 +- 1.2e-04   chi = 0.0910 +- 0.0004   b(R) =    16.98  [16.91, 17.05]   b(R)/beta = 6.53
+   R = 4:  W(R,R) = 3.567e-02 +- 9.1e-05   chi = 0.0520 +- 0.0010   b(R) =    29.37  [28.83, 29.92]   b(R)/beta = 11.29
+   R = 5:  W(R,R) = 1.148e-02 +- 7.5e-05   chi = 0.0354 +- 0.0028   b(R) =    42.92  [39.78, 46.61]   b(R)/beta = 16.51
+   fit on R,T >= 3: -log W = 0.0384 RT + 0.3927 (R+T) + -0.440  (2D: perimeter 0)
+   Migdal-Kadanoff per unit area at side 1, 2, 4: 0.6533, 0.1513, 0.0416;  measured chi at R = 1, 2, 4: 0.4005, 0.1879, 0.0520
+
+beta = 2.7, L = 16, 400 measurements, plaquette 0.6856, free letter u(beta) = 0.5330
+   R = 1:  W(R,R) = 6.856e-01 +- 3.3e-05   chi = 0.3775 +- 0.0000   b(R) =     4.40  [4.40, 4.40]   b(R)/beta = 1.63
+   R = 2:  W(R,R) = 3.136e-01 +- 8.4e-05   chi = 0.1689 +- 0.0001   b(R) =     9.36  [9.35, 9.37]   b(R)/beta = 3.47
+   R = 3:  W(R,R) = 1.254e-01 +- 9.4e-05   chi = 0.0770 +- 0.0003   b(R) =    19.96  [19.90, 20.03]   b(R)/beta = 7.39
+   R = 4:  W(R,R) = 4.737e-02 +- 8.3e-05   chi = 0.0444 +- 0.0006   b(R) =    34.25  [33.80, 34.71]   b(R)/beta = 12.68
+   R = 5:  W(R,R) = 1.732e-02 +- 6.4e-05   chi = 0.0304 +- 0.0015   b(R) =    49.90  [47.65, 52.38]   b(R)/beta = 18.48
+   fit on R,T >= 3: -log W = 0.0315 RT + 0.3628 (R+T) + -0.375  (2D: perimeter 0)
+   Migdal-Kadanoff per unit area at side 1, 2, 4: 0.6293, 0.1454, 0.0399;  measured chi at R = 1, 2, 4: 0.3775, 0.1689, 0.0444
+
+Summary: the largest reliable scale
+ beta   L  R    chi(R)      +-      b(R)  log b(R)   area s  perim p
+  1.8  12  3    0.7970  0.0891      2.11     0.747  -0.2955   1.5967
+  2.0  12  3    0.5427  0.0223      3.12     1.139  -0.7164   3.7998
+  2.2  12  4    0.3097  0.0493      5.30     1.667   0.1660   0.6744
+  2.3  12  4    0.1807  0.0083      8.78     2.173   0.2389   0.1196
+  2.4  12  4    0.1065  0.0043     14.57     2.679   0.0703   0.5018
+  2.5  12  5    0.0639  0.0068     23.98     3.177   0.0567   0.4074
+  2.5  16  5    0.0598  0.0076     25.57     3.241   0.0626   0.3890
+  2.6  16  5    0.0354  0.0028     42.92     3.759   0.0384   0.3927
+  2.7  16  5    0.0304  0.0015     49.90     3.910   0.0315   0.3628
+
+slope of log b(R_max) in beta for beta >= 2.2: 4.71  (asymptotic freedom for sigma a^2, b ~ 3/(2 sigma a^2): 6 pi^2/11 = 5.38)

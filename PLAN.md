@@ -80,7 +80,7 @@ places.
 Proved at the strong end: the defects decay for `β < log(19/17)/2 ≈ 0.0556`, every gauge group (`WilsonFlip`, R6), now
 the base of R10. Between the strong end and their reference coupling lies the crossover: SU(2) at time extent 4
 deconfines at `β ≈ 2.3` (`scratch_crossover`), and in the Migdal–Kadanoff approximation `4β − 2` blockings carry SU(2)
-to Haar, the exponent within 3% of one-loop asymptotic freedom (`scratch_mkflow`, a laboratory). Every route needs
+to Haar, the exponent within 3% of one-loop asymptotic freedom (`scratch_mkflow`, a laboratory). Measured on their `ℤ⁴` (`scratch_projection`, 2026-11-23): a 4D Wilson loop's area part is that of the closed 2D theory, but at a 2D coupling `b(R)` that runs with the scale, from 1.1–1.6 `β` at the plaquette to 18 `β` at `R = 5` (`β = 2.7`), toward `b(∞) ≈ 3/(2σa²)` (43 at `β = 2.5`, growing about `e^{6β}`), plus a perimeter term the 2D form lacks; the projection to 2D holds with a running coupling, and that running is `CompressionAt`. Every route needs
 control across it, and nothing in the record supplies it. R10 names it as two statements: a comparison of their
 kernel with its blocking (`CompressionAt`; the two-sided bound on bond moving, Tomboulis's route, where Ito and Seiler
 found a gap) and the descent (`DescentAt`, asymptotic freedom carried through the crossover).

@@ -353,6 +353,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/VortexChain.lean` | on `VortexMerge.lean`: **the Tomboulis–Yaffe chain with the vortex carried through**. Theorem (`vortex_time_step`, `vortexLoop_symm`, `vortex_space_step`, `vortex_chessboard_rpow`). `shiftTwist_sheet`, `vortex_time_step`, `vortexLoop_symm`, `vortex_space_step`, `vortex_chessboard`, `vortex_chessboard_rpow`. Not on a route |
 | `YMGap/VortexMerge.lean` | on `WilsonDoubling.lean` and `TwistedTrace.lean`: **the vortex merge: Kanazawa's Lemma 1 with an observable inserted, and the doubling with a vortex**. Theorem (`integral_vortexObs_coboundary`, `integral_electric_mul_electric`, `twistedEnergy_reflectConfig`, `vortex_doubling_step`). `integral_electric_coboundary`, `integral_electric_mul_electric`, `sheet_move`, `conj_electricObs_reflect`, `doubled_avoids_slabs`, `vortex_doubling_step`. Not on a route |
 | `YMGap/WilsonAreaLaw.lean` | on `KanazawaEndgame.lean`, `VortexDecay.lean`, `LatticeBridge.lean` and `FluxCost.lean`: **the area law for Wilson loops along the family, from the vortex area law**. Theorem (`wilson_le_vortexDeficit`, `familyWilsonArea_of_vortexArea`, `wilson_le_doublingDefect`, `wilson_at_start_of_ownStart`); Identification (`vortexDeficit_eq_public`: their `TomboulisYaffe.vortexDeficit` is `1 − Re ⟨F⁰[V]⟩` on the public lattice); Conjecture (`VortexDecay.VortexArea`, `FamilyScalarCentreHalves`, open). `vortexDeficit_eq_public`, `wilson_le_vortexDeficit`, `familyWilsonArea_of_vortexArea`, `jointExistenceWithGap_and_wilsonArea`, `wilson_le_doublingDefect`, `wilson_at_start_of_ownStart`. Not on a route |
+| `YMGap/VortexPlane.lean` | Mathlib only: **the vortex plane: the closed 2D form, the closure bound, the E₈ ladder**. Theorem (`vortexW_eq`: independent piercings with probability `p` give `(1 − 2p)^{|A|}`; `vortex_closed`, `abs_vortexW`, `tension_pos`; `creutz_closed`: every Creutz ratio of `u^{RT}` is `u`; `closedW_block`; `closure_area_law`, `golden_closure_area_law`: a step bound `|W_{k+1}| ≤ |W_k|^s` gives `|W_k| ≤ |W_0|^{s^k}`; `e8Mass`, `e8Mass_one` (`m₂ = φ`), `e8Mass_two_bounds` (`1.988 < m₃ < 1.990`), `e8Mass_three`, `e8Mass_six`). Off the route |
 | `YMGap/BoxDoor.lean` | on `TorusFactor.lean` and `PeriodRate.lean`: **the door from a box start along changing blocks**. Theorem (`two_pow_stage_lt_block`, `block_gt`, `log_block_le`, `family_reserveBudget`: their blocks, read, and the budget their calendar pays); Conjecture (`FamilyOwnStart`, `FamilyBoxStart`, open). `block_gt`, `tendsto_block`, `family_reserveBudget`, `familyPeriodRate_of_ownStart`, `jointExistenceWithGap_of_ownStart`, `jointExistenceWithGap_of_boxStart`. Doors: `jointExistenceWithGap_of_boxStart`, `jointExistenceWithGap_of_ownStart`; open hypotheses `FamilyBoxStart`, `FamilyOwnStart` (status hypothesis) |
 | `YMGap/TorusExtension.lean` | on `TorusLattice.lean`: **the four-period extension of their partition functions, and the clock on their lattice**. Theorem (`torusL_line`, `torus_positivity`, `torus_cubicExtension`, `wilson_clock`, `wilson_ratio`); Identification (`torus_agrees`: on the boxes with a cubic cross-section the extension is the logarithm of their `periodZ`; `cubicStart_iff`); Conjecture (`CubicRoute.WilsonCubicStart`, not proved at any coupling of their family). `torusL_line`, `torus_positivity`, `torus_agrees`, `torus_cubicExtension`, `wilson_clock`, `wilson_ratio`. On a route (4 of 10 theorems used by a door's proof) |
 | `YMGap/SliceGaussLaw.lean` | on `TraceConcentration.lean`: **Gauss's law on the Wilson transfer kernel, and its finite spectra**. Theorem (`heat_eq_gauge_average`, `transfer_eq_zero_of_gaugeAverage_eq_zero`, `eventually_spectrum`, `closed_replicate_double_le`, `slice_spectrum`); Identification (`periodZ_side`: at the time period `n` the cyclic integral is their Wilson partition function); Reading (the gauge average of the kernel as the holonomy integral of the Hawking–Page count: an open letter does not propagate). `heat_eq_gauge_average`, `transfer_gaugeAverage`, `quadZ_tendsto`, `eventually_spectrum`, `periodZ_double_le`, `slice_spectrum`. On a route (13 of 28 theorems used by a door's proof) |
@@ -9431,6 +9432,26 @@ functions are Hecke spectra at `q = 2`.
 
 **Not proved.** That their transfer step is a Hecke step on such a hole: the hole reads the number `q`. Codes are an
 input; whether every extremal code keeps its matter at real latitudes is Duursma's conjecture, untouched.
+
+## The vortex plane: the closed 2D form, the closure bound, the E₈ ladder (2026-11-23)
+
+Tom, 2026-11-23: "the 4D ym gaps project to 2D"; "so make them closed force it"; "what happens if it is bounded by the phi
+closure"; "holographic resonance"; "and shouldn't the vortex be helping us here"; "lean it up". Module `VortexPlane`
+(Mathlib only); axioms receipt `scratch_vortexplane/axioms.out` (standard axioms). Labs: `scratch_projection`,
+`scratch_glueball` (the third A₁⁺⁺ state).
+
+**Proved.**
+* Vortices piercing each plaquette independently with probability `p` give the Wilson loop `(1 − 2p)^{|A|}` exactly
+  (`vortexW_eq`): the closed 2D form with letter `1 − 2p`, no perimeter, string tension `−log|1 − 2p| > 0`
+  (`vortex_closed`, `abs_vortexW`, `tension_pos`).
+* The closed form has the same Creutz ratio at every scale (`creutz_closed`) and blocks exactly (`closedW_block`).
+* A closure bound `|W_{k+1}| ≤ |W_k|^s` on a ladder whose areas grow by `s` gives `|W_k| ≤ |W_0|^{s^k}`, an area law on
+  the whole ladder (`closure_area_law`); the golden ladder is `s = φ²` (`golden_closure_area_law`).
+* Zamolodchikov's E₈ masses: `m₂ = 2cos(π/5) = φ` (`e8Mass_one`), `1.988 < m₃ = 2cos(π/30) < 1.990`
+  (`e8Mass_two_bounds`), and two fusion relations. SU(2)'s A₁⁺⁺ ratios are 1.620(14) and 1.994(29).
+
+**Not proved.** That their vortices decorrelate (`VortexArea`, open); that their compression obeys the golden closure
+(`ℤ⁴` has no inflation by `φ`); that SU(2)'s scalar tower is E₈ (one hit, on the source's less likely reading of the state).
 
 ## Build
 

@@ -299,6 +299,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HierarchicalMK.lean` | on `TorusTwoD.lean`: **the hierarchical model: the time defect of `SO(3) ⊕ 1₄` under an exact Migdal–Kadanoff flow, stage one**. Theorem (`Flow`, `step`, `iter`, `hierP`; `hierP_succ`: exact compression, the next level at `L` is the bond-moved weight at `2L`; `hierP_id`; `hierP_le_of_base`; `hier_mixing`, `hier_mixing_exp`: from `DescentCount` and `SBounded` (open, stage two), the defect at level `⌈cβ + d⌉` is at most `(2S/q_b) e^{−Δ n/X(β)}`, `X = 2^{⌈cβ+d⌉}`, uniformly in `β`). Off the route |
 | `YMGap/HierarchicalDoor.lean` | on `HierarchicalMK.lean`, `SO3Defect.lean`, `CycleDoor.lean`: **the hierarchical model wired to the terminal at `SO(3) × ℤ/2`**. Theorem (`scale`, `mixScale`; `ModelBound` (open: their `SO(3) ⊕ 1₄` defect bounded by the model's); `soTimeMixing_of_model`: `DescentCount`, `SBounded`, `ModelBound` give `SO3Defect.SOTimeMixing`; `jointExistenceWithGapAt₂_of_model`: with `MixingLengthAt gauge₂`, the terminal at `SO(3) × ℤ/2`). On the route |
 | `YMGap/HeatDescent.lean` | on `HierarchicalDoor.lean`: **stage two: the descent count of the heat-kernel Migdal–Kadanoff flow, from a one-step gain**. Theorem (`descent_reach`: a map with `R c ≥ c + κc²` below `c_s` reaches `c_s` in `(1 + κc_s)/(κc₀)` steps; `cOf`, `heatFlow`, `HeatShaped`, `cOf_step`, `step_heatShaped`, `cOf_iter`; `descentCount_heat`, `sBounded_heat`; `jointExistenceWithGapAt₂_of_heatGain`: the terminal at `SO(3) × ℤ/2` from the gain, `ModelBound` and the mixing length). On the route |
+| `YMGap/HeatGain.lean` | on `HeatDescent.lean`: **the gain of the heat-kernel Migdal–Kadanoff step, from the tilt of bond moving**. Theorem (`chebyshev_quant`: Chebyshev's correlation inequality, quantitative; `pair_of_slope`; `varC_eq`, `varC_ge`: `Var(cos θ) ≥ (3/128)c²e^{−c/2}`; `HeatTilt`, `bmMean_le`, `Rval_ge`, `Rval_gain`: a tilt rising with slope `m` in `1 − cos θ` gives `R ≥ c + (m/8)c²e^{−5c/16}`; `HeatTiltFamily`, `Rfam_mono`, `Rfam_pos`, `Rfam_gain`; `jointExistenceWithGapAt₂_of_tilts`: the terminal at `SO(3) × ℤ/2` from the tilts, `ModelBound` and the mixing length). On the route |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9559,6 +9560,36 @@ Tom, 2026-11-23: "Yes, push and go". Module `HeatDescent`; standard axioms (chec
 **Open.** The gain itself for the concrete heat-kernel step: one inequality on one real function, the Fourier coefficient
 of a fourth power of the three-sphere's heat kernel (measured `κ = 1/8`). Then `ModelBound` (their lattice against the
 model) and the mixing length (marginal).
+
+## The gain of the heat-kernel step, from the tilt of bond moving (2026-11-23)
+
+Tom, 2026-11-23: "Yes, the gain". Module `HeatGain`; standard axioms (checked 2026-11-23). Labs:
+`scratch_so3/gain_mechanism.py`, `tilt_mp.py`, `tilt_slope.py`.
+
+**The mechanism.** The heat weight at parameter `c/4` is a probability measure `ρ_c` on the class angle, with
+`⟨cos θ⟩ = e^{−3c/16}` and `⟨cos² θ⟩ = (1 + 3e^{−c/2})/4` from its characters. Bond moving `w_c ↦ w_c⁴` is `ρ_c` tilted by
+`f_c = w_c⁴/w_{c/4}` (mean `1`). The tilt rises with `h = 1 − cos θ`, and a rising tilt lowers `⟨cos θ⟩`. That is the gain.
+
+**The laboratory.** From the heat kernel's image sum (Jacobi) in 50 digits, `log f_c` increases on `(0, π)` at every `c`
+from 0.01 to 20. The least slope `a(c) = inf df/dh` is 0.996, 0.981, 0.927, 0.856, 0.517 at `c = 0.02, 0.1, 0.4, 0.8, 3`. The
+two moments agree with the characters to every digit printed. The bound `(16/3) a Var e^{3c/16}` sits below the measured
+`R − c` at every `c` (at `c = 0.1`: 0.001214 against 0.001271; `c²/8 = 0.00125`).
+
+**Proved.**
+* Chebyshev's correlation inequality in quantitative form (`chebyshev_quant`): if `(f x − f y)(g x − g y) ≤ −m(h x − h y)²` on
+  the support, then `Cov(f, g) ≤ −m Var(h)`.
+* `4 Var = (1 − y)²(1 + 2y + 3y²)` with `y = e^{−c/8}` (`varC_eq`), so `Var ≥ (3/128)c²e^{−c/2}` (`varC_ge`), with no calculus.
+* For a tilt with slope `m` and the two moments (`HeatTilt`): `⟨cos θ⟩_{fρ} ≤ e^{−3c/16} − m Var` (`bmMean_le`), so
+  `R ≥ c + (16/3) m Var e^{3c/16}` (`Rval_ge`) and `R ≥ c + (m/8)c²e^{−5c/16}` (`Rval_gain`). At `m = 1` that is the
+  laboratory's `c²/8`.
+* A family of tilts with slopes at least `m₀ > 0` on `(0, c_s]` gives `HeatDescent`'s three hypotheses, with
+  `κ = (m₀/8)e^{−5c_s/16}` (`Rfam_mono`, `Rfam_pos`, `Rfam_gain`). With `ModelBound` and the mixing length that is the
+  terminal at `SO(3) × ℤ/2` (`jointExistenceWithGapAt₂_of_tilts`).
+
+**Open.** The family for the actual heat kernel. Its moments and normalisation are classical (character orthogonality on
+SU(2)). What is not proved is the slope: `df_c/dh ≥ m(c) ≥ 0` on `(0, π)`, and `≥ m₀ > 0` on `(0, c_s]` (the laboratory:
+`m₀ = 0.926` on `(0, 0.4]`, so `κ ≈ 0.107`). It is one property of the three-sphere's heat kernel, from its image sum. Then
+`ModelBound` and the mixing length (marginal).
 
 ## Build
 

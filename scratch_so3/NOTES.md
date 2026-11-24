@@ -59,3 +59,29 @@ the family; matching `a₁` (`a₂` for `SO(3) ⊕ 1₄`) projects it back. One 
   `8/c₀ = 4β` steps: `scratch_mkflow`'s `4β − 2`. In Lean: `HeatDescent.descent_reach` (`(1 + κc_s)/(κc₀)` steps),
   `descentCount_heat`, `sBounded_heat`, and the terminal at `SO(3) × ℤ/2` from the gain,
   `jointExistenceWithGapAt₂_of_heatGain`.
+
+## Why the step gains: the tilt of bond moving (`gain_mechanism.py`, `tilt_mp.py`, `tilt_slope.py`)
+
+The heat weight at `c/4` is a probability measure `ρ_c` on the class angle (Haar `(2/π) sin²θ dθ`), with `⟨cos θ⟩ = e^{−3c/16}`.
+Bond moving is `ρ_c` tilted by `r_c = w_c⁴/w_{c/4}`. If `r_c` rises on `(0, π)`, Chebyshev's correlation inequality gives
+`⟨cos θ⟩_{w_c⁴} ≤ e^{−3c/16}`, that is `R(c) ≥ c`.
+
+* **`gain_mechanism.py`** (double precision, the character series). The gains agree with `heat_gain.py`. Its monotonicity
+  column is not usable below `c = 2`: `w_c⁴` underflows near `θ = π`, hence the `False`/`nan`. `tilt_mp.py` settles it.
+* **`tilt_mp.py`** (60 digits, the image sum `w_c ∝ Σ_k (θ + 2πk) e^{−(θ+2πk)²/c}/sin θ`, Jacobi). The closed form agrees with
+  the series up to a constant (4.55175158894 at four angles, `c = 1`). `log r_c` increases on a 300-point grid of `(0, π)` at
+  every `c` from 0.01 to 20.
+* **`tilt_slope.py`** (50 digits). `a(c) = min dr/dh` in `h = 1 − cos θ`, `r` normalised to mean `1` under `ρ_c`:
+
+| c | 0.02 | 0.05 | 0.1 | 0.2 | 0.4 | 0.8 | 1.5 | 3 |
+|---|---|---|---|---|---|---|---|---|
+| `a(c)` | 0.9963 | 0.9907 | 0.9814 | 0.9629 | 0.9266 | 0.8560 | 0.7388 | 0.5171 |
+| `R − c` | 5.017e-5 | 3.151e-4 | 1.2712e-3 | 5.173e-3 | 0.02145 | 0.09265 | 0.3818 | 2.333 |
+| `(16/3) a Var e^{3c/16}` | 4.971e-5 | 3.080e-4 | 1.2141e-3 | 4.716e-3 | 0.01779 | 0.06324 | 0.1801 | 0.4487 |
+| `c²/8` | 5.0e-5 | 3.125e-4 | 1.25e-3 | 5.0e-3 | 0.02 | 0.08 | 0.2813 | 1.125 |
+
+  `⟨cos θ⟩_ρ` and `Var_ρ(cos θ)` agree with `e^{−3c/16}` and `(1 + 3e^{−c/2})/4 − e^{−3c/8}` to every digit printed.
+
+* **The bound is the gain at weak coupling.** `a → 1` as `c → 0`, and `(16/3) a Var e^{3c/16} → c²/8`. In Lean (`HeatGain`):
+  quantitative Chebyshev (`chebyshev_quant`), `Var ≥ (3/128)c²e^{−c/2}` (`varC_ge`), and `R ≥ c + (m/8)c²e^{−5c/16}` for a tilt
+  of slope `m` (`Rval_gain`). The slope itself, for the actual heat kernel, is not proved.

@@ -1,0 +1,10 @@
+series / image sum at c = 1: ['4.55175158894', '4.55175158894', '4.55175158894', '4.55175158894']
+c =  0.01: min step of log r_c on the grid = 0.000164496  (increasing)
+c =  0.03: min step of log r_c on the grid = 0.000164496  (increasing)
+c =   0.1: min step of log r_c on the grid = 0.000164496  (increasing)
+c =   0.3: min step of log r_c on the grid = 0.000164496  (increasing)
+c =     1: min step of log r_c on the grid = 0.000164496  (increasing)
+c =     2: min step of log r_c on the grid = 0.000164495  (increasing)
+c =     4: min step of log r_c on the grid = 0.00016074  (increasing)
+c =     8: min step of log r_c on the grid = 0.0001032  (increasing)
+c =    20: min step of log r_c on the grid = 1.43008e-5  (increasing)

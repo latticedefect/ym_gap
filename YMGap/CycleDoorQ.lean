@@ -37,7 +37,8 @@ first. It is the `ℤ_q` form of `CycleDefect` and `CycleDoor`.
 
 `TimeHalfQ`: along every family returned for a simple `G₀ × ℤ_q` at penalty one, the time defect of `G₀` at `w₁ β`
 falling like `e^{−ΔP}`. That is the connected-type input, line A's start; the `ℤ_q` sectors no longer ask anything.
-Whether `gaugeProd G₀ (ZqG q)` is simple as a `GaugeGroup` is a hypothesis of the door, not proved here.
+The simplicity of `gaugeProd G₀ (ZqG q)` is a hypothesis here; `BlockSimple` proves it is equivalent to that of `G₀`
+(`isSimple_prod_iff`), so `SO(3) × ℤ_q` is simple for every `q`.
 -/
 
 set_option autoImplicit false

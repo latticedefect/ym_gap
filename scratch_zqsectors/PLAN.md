@@ -28,7 +28,7 @@ Tom: "The ℤ_q gas (#1)". Goal: discharge the ℤ_q half of `SectorProductQ.Blo
 - [x] (D3) time cover: `TimeCoverQ` (`act0_proj`, `time_defect_leQ`, `time_defect_le_selfQ`).
 - [x] (E) `CycleCountQ` (`card_sector_doubleQ`), `CycleDoorQ` (the defect and the family in one file: `cycleInputQ`,
       door `jointExistenceWithGap_of_blockTime`): the ℤ_q half of `BlockHalvesQ` along every family, every `q`.
-- [ ] simplicity of `gaugeProd SO (ZqG q)` (as `TwoComponent.isSimple₂`).
+- [x] simplicity of `gaugeProd SO (ZqG q)`: `BlockSimple.isSimple_SOZq`, from `isSimple_prod_iff` (any finite second factor).
 
 ## Notes
 

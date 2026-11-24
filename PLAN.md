@@ -509,7 +509,7 @@ ratio and the velocity (`velocity_cayley`); for `ℤ₂` it is the Kramers–Wan
 as `velocity_two_state`; the `ℤ_N` duality itself (Theorem 2 of arXiv:2611.30489) is `ZNDuality.duality`, on their
 torus at `N = 2` `ZNDuality.duality_two_torus`, with the self-dual points `wilson_two_selfDual`,
 `wilson_three_selfDual` and Villain's `τ ↔ 1/τ` (`villain_dual`), which on `E₈`'s node coupling is the Galois
-conjugation (`ZNDuality.holoE_gal`, `villain_node`; 2026-11-24). Off the routes. The four thesis notes that mention surface gravity were read at those passages only.
+conjugation (`ZNDuality.holoE_gal`, `villain_node`; 2026-11-24). On `ℤ₂` Wilson's and Villain's dualities are the one map `y ↦ (1 − y)/(1 + y)` (`WilsonVillain.wilson_two_dual`, `villain_two_dual`), the ratio–velocity exchange above; on `ℤ₅` the `χ₅` channel is self-dual for every weight (`chi5_selfDual`), and for Villain's it is the theta functional equation of `L(s, χ₅)` (`theta_functional`), whose `L(1, χ₅) = 2 log φ/√5` is `GoldenArithmetic`'s. Off the routes. The four thesis notes that mention surface gravity were read at those passages only.
 
 ### How it closes against their proof: the mechanism on their points, the induction across scales, and the one-scale input (2026-11-18)
 

@@ -327,6 +327,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/TimeCompression.lean` | on `GoldenClosure.lean`, `LevelCount.lean`: **compression in time creates the golden closure, exactly; the constant left is the space**. Theorem; Conjecture (`GoldenClosureCAt`, `FamilyTrajectoryClosureC`, open). `sum_rpow_le`, **`excited_closure`**, **`excited_golden`**, `excited_decay`, **`p_decay`**; **`closure_tendsto_const`**, **`defect_tendsto_of_goldenClosureC`**, `goldenClosureCAt_of_goldenClosureAt`; `periodDefectAt_of_barLimit`, **`periodDefectConnected_of_trajectoryClosureC`**, `familyTrajectoryClosureC_of_closure`, **`jointExistenceWithGapConnected_of_closureC_foldCorr`**. On R10ᵗ |
 | `YMGap/HolographicGrowth.lean` | on `TimeCompression.lean`: **holographic growth closes the golden closure: the constant is explicit**. Theorem; Conjecture (`HolographicAt`, `FamilyTrajectoryHolographic`, open). `holoConst`, **`tpow_le_holoConst`**; `GrowthFrom`, **`growth_closure`**; **`tendsto_of_condClosure`**, `xo_tendsto`, **`ownDefect_tendsto`**; **`defect_tendsto_of_holographic`**, **`periodDefectConnected_of_trajectoryHolographic`**, **`jointExistenceWithGapConnected_of_holographic_foldCorr`**. On R10ᵗ |
 | `YMGap/FoldTerminal.lean` | on `HolographicGrowth.lean`: **the fold line's doors to the terminal itself, with `ComponentsTerminal`**. Theorem (`jointExistenceWithGap_of_perfectCycle`, `_of_foldStar`, `_of_foldCorrStar`, `_of_closure_foldCorr`, `_of_closureC_foldCorr`, `_of_holographic_foldCorr`). Doors |
+| `YMGap/HoloCoupling.lean` | on `ErgoStiffness.lean`, `FoldTerminal.lean`: **the weak coupling is the holographic coupling from node to node: the ratio of the Kerr horizon areas, `φ⁻⁴` a rung on `E₈`, and the golden closure along the ladder**. Theorem; Conjecture (`HoloNodeAt`, `FamilyTrajectoryHoloNode`, open). `kerrArea`, `areaOut`, `areaIn`, `holo`, **`holo_eq`**, **`pairStiff_eq_share`**, `holo_odds`; `nodeSpec`, **`excited_node`**, `p_node_le`; `holoE`, **`holoE_up`**, **`holoE_up_iterate`**; **`node_closure`**, **`node_tendsto`**; **`defect_tendsto_of_holoNode`**, `periodDefectConnected_of_trajectoryHoloNode`, `jointExistenceWithGapConnected_of_holoNode_foldCorr`, **`jointExistenceWithGap_of_holoNode_foldCorr`**. Door |
 | `YMGap/FoldReading.lean` | on `ProofPath.lean`, `FoldTrajectory.lean` (outside the default target, as `ProofPath`): **the fold reading is exactly the gap of the spectra**. Theorem. `icoUnit`, `touchE_icoUnit`, **`readsBoost_of_familySliceVelocity`**, **`readsBoost_iff`**, **`readsBoost_of_foldTrajectory`** |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
@@ -9078,6 +9079,28 @@ spectral theorem for unitary matrices at this pin, so the proof goes through a C
 So `SU(3)` sits on every connected door. `jointExistenceWithGapAt₃_of_connected`: the connected terminal asks it. The
 earlier `mixingByGroup_at₃`, on the refuted `MixingByGroup`, is replaced by `mixingByConnectedGroup_at₃`: the door's
 witness at `SU(3)` is never the heat-kernel model's scale at the matched start.
+
+## The weak coupling is the holographic coupling from node to node (2026-11-24)
+
+Tom, 2026-11-24: "and the weak coupling is the holographic coupling from node to node please" ("E₈ nodes, Kerr areas").
+Module `HoloCoupling`; standard axioms (checked 2026-11-24).
+
+**Proved.**
+* **The coupling is the ratio of the horizon areas.** A pair `x ≥ y` is the Kerr hole with horizons `x`, `y`
+  (`KerrOrbits`), with areas `4πx(x + y)` and `4πy(x + y)`. Their ratio is the propagator, `holo = y/x` (`holo_eq`). The
+  pair's stiffness is the inner horizon's share of the horizon area (`pairStiff_eq_share`).
+* **A node's excited weight is its coupling to the power of the period** (`excited_node`), and its defect is at most
+  `2 holo^N` (`p_node_le`).
+* **From node to node on `E₈`, one rung multiplies the coupling by `φ⁻⁴`** (`holoE_up`, `holoE_up_iterate`): the two
+  horizon areas move apart by `φ⁴` a rung.
+* **The golden closure along the ladder** (`node_closure`). With periods growing by `φ` per node, the own-period excited
+  weight obeys `x_{k+1} ≤ x_k^φ`, and it tends to `0` (`node_tendsto`).
+* **The door.** `HoloNodeAt` (open): their own-period excited weight at `bar` is at most an `E₈` node's coupling to that
+  power. It gives S5 at `bar` (`defect_tendsto_of_holoNode`). With the trajectory and `FoldBlock`, and with
+  `ComponentsTerminal`, it gives the terminal (`jointExistenceWithGap_of_holoNode_foldCorr`).
+
+**What it does not.** `HoloNodeAt` is a uniform gap at `bar`, quantised to `E₈`'s values. It is not weaker than the gap
+there, and nothing makes their transfer pair a node of `E₈`.
 ## The half-step on their torus: octahedral down to tetrahedral (2026-11-23)
 
 Tom, 2026-11-23: "look you need to use the ward identity, a tweak born rules, the phi fields, and th ekrien index.. we

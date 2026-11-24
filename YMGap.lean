@@ -73,6 +73,7 @@ import YMGap.GoldenClosure
 import YMGap.TimeCompression
 import YMGap.HolographicGrowth
 import YMGap.FoldTerminal
+import YMGap.HoloCoupling
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

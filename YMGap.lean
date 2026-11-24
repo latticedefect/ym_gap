@@ -296,6 +296,7 @@ import YMGap.HeatDescent
 import YMGap.HeatGain
 import YMGap.HeatSlope
 import YMGap.HeatJacobi
+import YMGap.HeatImages
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

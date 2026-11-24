@@ -59,7 +59,7 @@ AREAS = [
      "WordHolonomy SpatialFirstOrder SpatialCluster SpatialClosedSet SpatialSum FirstFlip EigenFloor CoarseLoopPairs HalfStepPairs "
      "ProjectedAreas"),
     ("trace", "The trace route: doubling (two and any number of directions), concentration, the holonomy trace",
-     "TraceDoubling TraceConcentration HolonomyTrace HolonomyLevels ThermalContraction ThermalWiring TorusTwoD ThermalStart TorusSymmetry BondMoving VacuumExponent WindingCopies TraceFamily TraceCountable "
+     "TraceDoubling TraceConcentration HolonomyTrace HolonomyLevels ThermalContraction ThermalWiring TorusTwoD HierarchicalMK ThermalStart TorusSymmetry BondMoving VacuumExponent WindingCopies TraceFamily TraceCountable "
      "TraceDoublingFour EvenOddTrace OpeningTrace OpeningTraceWilson TimeDefectRoute TransferTrace BrickPairs SlabPairs "
      "ChessThermal ChessRoute CubicChess BlockPeriod PointBound ChessBound PeriodRate PeriodRateConnected DoorWiring LevelCount CompressionDoor StrongSlice VitaliDoor TrajectoryDoor HalfPeriodDoor FoldTrajectory RatioCompressionDoor HodgeIndex ConfinedTrace SpaceTick TorusLeaf TorusLattice TorusExtension TorusStartConst PenaltyOne BoxWinding TorusWinding FactorChange TorusFactor BoxDoor "
      "OpeningGrowth OpeningSize InertiaFlow ResonanceDoor SectorResonance KerrOrbits SurfaceGravity BlockRoute SpectralTriple TripleRatio TripleJoin "

@@ -105,6 +105,7 @@ class Torus:
             assert per * N == len(sels)
             others = np.stack([self.L[sels, (cols + 1) % 3], self.L[sels, (cols + 2) % 3]], 1)
             self.upd.append((sels.reshape(N, per).astype(np.int32), others.reshape(N, per, 2).astype(np.int32)))
+            self.updcol = getattr(self, "updcol", []) + [cols.reshape(N, per).astype(np.int8)]
         self.per = per
         return self
 

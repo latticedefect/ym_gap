@@ -1,0 +1,12 @@
+SU(2) on E8/3E8: 6561 sites, 787320 links, 14696640 triangles, 56 per link
+the centre twist on 714420 triangles
+  β = 0.1 (hot), λ up: F_tw =        10.66;  <½trU> at λ = 0, 1: 0.0254 0.0230
+  β = 0.1 (hot), λ down: F_tw =       -16.56;  <½trU> at λ = 0, 1: 0.0255 0.0230
+  β = 0.1: F_tw ≈ -2.95
+  β = 0.4 (cold), λ up: F_tw =    104972.07;  <½trU> at λ = 0, 1: 0.7867 0.7100
+  β = 0.4 (cold), λ down: F_tw =    -99445.06;  <½trU> at λ = 0, 1: 0.7868 0.7102
+  β = 0.4: F_tw ≈ 2763.51
+  β = 1.0 (cold), λ up: F_tw =    308267.66;  <½trU> at λ = 0, 1: 0.9184 0.8289
+  β = 1.0 (cold), λ down: F_tw =   -263376.82;  <½trU> at λ = 0, 1: 0.9184 0.8291
+  β = 1.0: F_tw ≈ 22445.42
+/opt/homebrew/bin/python3 scratch_e8gauge/su2.py E8 3 twist  10 5 9  6722.29s user 48.86s system 99% cpu 1:53:19.54 total

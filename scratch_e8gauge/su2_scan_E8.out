@@ -1,0 +1,9 @@
+SU(2) on E8/3E8: 6561 sites, 787320 links, 14696640 triangles, 56 per link
+  beta  cold <½trU>   hot <½trU>  free letter u   cold/u    hot/u
+ 0.100       0.0254       0.0254         0.0250    1.018    1.017
+ 0.200       0.5134       0.0541         0.0499   10.284    1.084
+ 0.300       0.7063       0.4927         0.0747    9.453    6.594
+ 0.400       0.7866       0.7102         0.0993    7.918    7.149
+ 0.600       0.8615       0.7878         0.1478    5.829    5.330
+ 1.000       0.9184       0.8486         0.2402    3.824    3.533
+/opt/homebrew/bin/python3 scratch_e8gauge/su2.py E8 3 scan  15 15  2798.68s user 16.46s system 99% cpu 47:00.25 total

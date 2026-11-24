@@ -289,6 +289,7 @@ import YMGap.ErgoHecke
 import YMGap.VortexPlane
 import YMGap.KerrNewmanHecke
 import YMGap.ZeroRung
+import YMGap.MyersPerryHecke
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

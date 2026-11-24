@@ -273,6 +273,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/ErgoHecke.lean` | on `WickAngle.lean`, `HorizonFlip.lean`: **the ergosphere's frequency in Hecke: the horizon's rotation is the contraction**. Theorem (the hole of a step at `q`, `M = (q+1)/4`, `a = √q/2`, horizons `q/2`, `½`: `horizon_factor`, `rPlus_eq`; `outer_kappa`, `inner_kappa` (`2rκ = sin φ`), `outer_omega`, `inner_omega` (`2rΩ = cos φ`), `unit_phase`, `phase_complex`; `contraction_eq_rotation` (`2√q/(q+1) = 2r₊Ω₊`), `classKappa_eq`, `walk_value`, `photon_value`, `gap_eq`; `ergo_outside_iff`, `ergo_photon`; `extremal`; `inner_phase`, `rung_eq_csc_sq`, `innerPhase_three`; `codes_hole`, `omega_two`, `codes_rotation`, `tower_rotation`). Off the route |
 | `YMGap/KerrNewmanHecke.lean` | on `ErgoHecke.lean`: **charge on the step's hole: the cold, gapless Kerr–Newman hole**. Theorem (`discKN_eq`, `horizonKN_roots`; `ergo_outside_iff_KN`: the matter band does not move; `photonKN`, `ergo_meet_KN`, `photonKN_zero`: the ergosurfaces meet at `4√(M² − Q²)`, `q + 1` without charge; `gapKN_zero`, `gapKN_anti`, `gapKN_nonneg`, `gapKN_eq_zero_iff`: the gap `4(√(M² − Q²) − a)` vanishes exactly at the extremal charge `Q² = ((q − 1)/4)²`; `discKN_extremal`, `photonKN_extremal` (the photon on the edge `2√q`), `kappaKN_eq_zero_iff` (cold exactly there)). Off the route |
 | `YMGap/ZeroRung.lean` | on `KerrNewmanHecke.lean`: **the rung `D = 0`: the massless hole with imaginary spin, and the dimension as energy**. Theorem (`mass_eq_rung`: `M = D/4`; `photon_eq_rung`: the photon is `D`; `rPlus_eq_spinAxis`, `spinAxis_mirror`; at `D = 0`: `zero_mass`, `zero_photon`, `zero_spin` (`a = i/2`), `zero_horizons` (`±½`), `zero_spinAxis` (`−½`), `zero_edge` (`2i`), `zero_photon_in_band` (no gap), `zero_extremal` (`Q = ½`: both horizons at `0`); the Myers–Perry plane count: `spinAxis_planes` (`(D − 1)/2 = ⌊(D − 1)/2⌋ + ½·[D even]`), `leftover_half`, `spinAxis_glue`, `spin_sq_per_plane` (`a² = ½` per plane), `zero_spin_per_plane`). Off the route |
+| `YMGap/MyersPerryHecke.lean` | on `ZeroRung.lean`: **Myers–Perry horizons against Hecke and the holonomy: which horizon equation for which group**. Theorem (`mpEven`, `mpOdd`; `kerr_is_mp`: one plane in `D = 4` is Kerr; `satake_hole`, `vacuum_hole`: every Satake pair is a Kerr hole, the vacuum's is `ErgoHecke`'s; `matter_past_extremal`, `satake_roots_complex`: matter has complex horizons `(√q/2)e^{±iθ}`; `su2_charpoly`, `hecke_is_su2`: the Hecke quadratic is SU(2)'s holonomy rescaled; `su3_charpoly`: SU(3)'s is the cubic `x³ − t x² + t̄ x − 1`; `mpOdd_two`: the two-plane hole in `D = 5` is a quadratic in `r²`). Off the route |
 | `YMGap/TraceLadder.lean` | on `LadderBridge.lean`: **the ladder value of a trace and Hartnoll–Yang's table**. Theorem; Identification (proved); Reading. `exp_p_ladder`, `card_le`, `le_of_top`, `top_simple`, `table_iff`, `traceLadder_eq_hyG`. Not on a route |
 | `YMGap/QuaternionLadder.lean` | on `NormTwo.lean` and `LadderBridge.lean`: **the half-step on the ladder**. Theorem; Computation; Identification (proved); Reading. `rotEnergy_eq_normSq`, `ladderOf_le_four`, `one_le_normSq_sub_one`, `tr_lt_edge_of_norm_two`, `hurwitzUnits_ladder`, `unit_corner`. Not on a route |
 | `YMGap/HalfStepClock.lean` | on `HurwitzOrder.lean` and `HorizonFlip.lean`: **the half-step of the torus as the clock**. Theorem; Computation; Identification (proved); Reading. `trace_zero_cuboctahedron`, `trace_two_octahedron`, `two_halfSteps`, `ladder_tick`, `tick_stays`, `tick_grows`. Not on a route |
@@ -9490,6 +9491,30 @@ horizons.
 
 **Not proved.** Anything about their gauge field; the reading that reality is these holes in motion, with Hecke operators
 and `L`-functions as what the motion gives, is a program, of which these identities are the proved part.
+
+## Myers–Perry horizons against Hecke and the holonomy (2026-11-23)
+
+Tom, 2026-11-23: "well is that the problem with the horizon equatoin we're usign the wrong ones?"; "yeah that's it that
+what we need to do"; "D 8 = 3.5 the left over is time". Module `MyersPerryHecke`; axioms receipt
+`scratch_myersperry/axioms.out` (standard axioms).
+
+**Proved.**
+* One Myers–Perry plane in `D = 4` is Kerr (`kerr_is_mp`).
+* Every GL₂ Satake pair `(α, β)` is a Kerr hole with horizons `α/2`, `β/2` (`satake_hole`). The vacuum's pair `(q, 1)` is
+  `ErgoHecke`'s hole (`vacuum_hole`).
+* A matter value (`λ² < 4q`) gives a hole past extremality (`matter_past_extremal`), with horizons `(√q/2)e^{±iθ}` on the
+  circle of radius `a` (`satake_roots_complex`).
+* SU(2)'s holonomy has the quadratic `x² − 2cos θ x + 1` (`su2_charpoly`), and the Hecke quadratic is it rescaled by `√q`
+  (`hecke_is_su2`).
+* SU(3)'s holonomy has the cubic `x³ − t x² + t̄ x − 1` (`su3_charpoly`), while the two-plane hole in `D = 5` is a quadratic in
+  `r²` (`mpOdd_two`).
+
+**What it says.** The Kerr equation is the right one for SU(2), one plane and one angle. It is not right for SU(3). Myers–Perry's
+horizon functions have even degree in `r`. The two-plane ones are quadratics in `r²` (`D = 5`) or quartics in `r` (`D = 6`), so
+none is SU(3)'s cubic. The SU(3) dictionary needs a hole whose horizon equation is the cubic, which is not constructed.
+
+**`D = 8`.** `spinAxis 8 = 3 + ½`: three planes and the half that belongs to none. In rh-lean's reading (`SpinReal`) that half
+is the critical line, turning in imaginary time.
 
 ## Build
 

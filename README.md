@@ -323,6 +323,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/FoldCycle.lean` | on `H4Fold.lean`, `HalfStepClock.lean`, `VortexPlane.lean`, `FoldTrajectory.lean`: **the perfect cycle and the defect: the half-step opens no gap, the fold opens `ϕ` per fold, and R10ᶠ split as the cycle and the defect**. Theorem; Conjecture (`PerfectCycleAt`, `FamilyPerfectCycle`, open). `hs`, `hs_halfStep`, `hs_similarity`, `hs_iter_sq`, **`hs_no_gap`**, **`hs_pow_eight`**; `nf`, `bv`, `tv`, **`decomp`**, `nf_pow`, `bv_tv`, **`fold_gap`**, **`nf_not_similarity`**, `gap_eq`; **`rate_eq`** (`log φ` per fold), **`rate_zamolodchikov`** (`= m₂/m₁`); **`sliceRatio_of_cycle`**, **`ratioCompressionAt_of_perfectCycle`**, `familyFoldTrajectory_of_perfectCycle`, **`jointExistenceWithGapConnected_of_perfectCycle`**. On R10ᶠ |
 | `YMGap/FoldBlock.lean` | on `FoldCycle.lean`, `TriangleHodge.lean`: **the fold as their blocking, a block with a loss, and the defect as a hyperbolic triangle: R10ᶠ's two inputs weakened and put on the triangle theory**. Theorem; Conjecture (`FoldBlockAt`, `RatioCompressionCorrAt`, `StarBaseAt`, `FamilyFoldStar`, `FamilyFoldCorrStar`, open). **`sliceRatio_of_fold`**, **`ratioCompressionAt_of_foldBlock`**, `foldBlockAt_of_perfectCycle`; `ratioCompressionCorrAt_of_ratioCompression`, **`ratio_down_corr`**, **`sliceGapAt_of_foldCorr`**; **`ratioBaseAt_iff_starBase`**, **`no_negative_of_flat`**; `familyFoldTrajectory_of_foldStar`, **`jointExistenceWithGapConnected_of_foldStar`**, `familyFoldCorrStar_of_foldStar`, **`jointExistenceWithGapConnected_of_foldCorrStar`**. On R10ᶠ |
 | `YMGap/GoldenClosure.lean` | on `FoldBlock.lean`: **the golden closure of the defect: S5 at a coupling, and the Vitali door's input at complex coupling, from `φ`**. Theorem; Conjecture (`GoldenClosureAt`, `GoldenClosureOn`, `FamilyTrajectoryClosure`, open). `rpow_phi_le_self`, **`closure_bound`**, **`closure_tendsto`**, **`closure_of_exp`**, **`not_closure_of_plateau`**; `wd`, **`defect_tendsto_of_goldenClosure`**; **`closureOn_bound`**, **`localBoundAt_of_goldenClosure`**; `periodDefectAt_of_trajectoryClosure`, **`periodDefectConnected_of_trajectoryClosure`**, **`jointExistenceWithGapConnected_of_closure_foldCorr`**, **`familyTrajectoryLocal_of_closureOn`**. On R10ᵗ and R10ᵛ |
+| `YMGap/TimeCompression.lean` | on `GoldenClosure.lean`, `LevelCount.lean`: **compression in time creates the golden closure, exactly; the constant left is the space**. Theorem; Conjecture (`GoldenClosureCAt`, `FamilyTrajectoryClosureC`, open). `sum_rpow_le`, **`excited_closure`**, **`excited_golden`**, `excited_decay`, **`p_decay`**; **`closure_tendsto_const`**, **`defect_tendsto_of_goldenClosureC`**, `goldenClosureCAt_of_goldenClosureAt`; `periodDefectAt_of_barLimit`, **`periodDefectConnected_of_trajectoryClosureC`**, `familyTrajectoryClosureC_of_closure`, **`jointExistenceWithGapConnected_of_closureC_foldCorr`**. On R10ᵗ |
 | `YMGap/FoldReading.lean` | on `ProofPath.lean`, `FoldTrajectory.lean` (outside the default target, as `ProofPath`): **the fold reading is exactly the gap of the spectra**. Theorem. `icoUnit`, `touchE_icoUnit`, **`readsBoost_of_familySliceVelocity`**, **`readsBoost_iff`**, **`readsBoost_of_foldTrajectory`** |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
@@ -9003,6 +9004,30 @@ is the Fibonacci ladder, the one-dimensional Elser–Sloane cut-and-project. Not
 
 **What it does not.** The closures at `bar` are open. At a real coupling the closure is a self-similar form of the
 defect's exponential decay, not weaker than it.
+
+## Compression in time creates the golden closure; the constant is the space (2026-11-24)
+
+Tom, 2026-11-24: "now compress it". Module `TimeCompression`; standard axioms (checked 2026-11-24).
+
+**Proved.**
+* **In the time direction the closure is a theorem, for every finite transfer spectrum** (`excited_closure`). A longer
+  period is a power of the transfer, so the excited weight `ex(n) = Σ_{i ≠ top} (λᵢ/λ_top)ⁿ` has `ex(m) ≤ ex(n)^{m/n}`
+  for `m ≥ n`; the proof is `Σ xᵢ^p ≤ (Σ xᵢ)^p` (`sum_rpow_le`). So `ex(m) ≤ ex(n)^φ` for `m ≥ φ n` once `ex(n) ≤ 1`
+  (`excited_golden`), with no hypothesis on the spectrum. One period `n₀` with `ex(n₀) = q < 1` gives `ex(m) ≤ q^{m/n₀}`
+  and the time defect `p(m) ≤ 2 q^{m/n₀}` (`p_decay`): a mass `log(1/q)/n₀` on that spatial torus, made by the
+  compression.
+* **A constant in the closure is absorbed by the seed** (`closure_tendsto_const`; rescale by `C^φ`, since
+  `φ(φ − 1) = 1`). `GoldenClosureCAt` (open) is the defect's closure with a constant `C` and a seed below `C^{−φ}`. It
+  gives S5 at that coupling (`defect_tendsto_of_goldenClosureC`) and asks less than `GoldenClosureAt`, which is `C = 1`
+  (`goldenClosureCAt_of_goldenClosureAt`). Doors: `periodDefectConnected_of_trajectoryClosureC`, and with `FoldBlock`,
+  `jointExistenceWithGapConnected_of_closureC_foldCorr`.
+
+**What it says.** The perfect cycle is the time compression: it closes exactly. The defect is the space. At the torus's
+own period the side grows with the period, the excited levels grow with the volume, and that growth is the constant `C`.
+If the excited weight grows at most like the volume, `C = sup_{t ≥ φ} t^d q₀^{t−φ}` (not formalised). The seed then has
+to fall below `C^{−φ}` past the deconfinement plateau.
+
+**What it does not.** `GoldenClosureCAt` at `bar` is open, and so is the volume growth of their excited weight.
 ## The half-step on their torus: octahedral down to tetrahedral (2026-11-23)
 
 Tom, 2026-11-23: "look you need to use the ward identity, a tweak born rules, the phi fields, and th ekrien index.. we

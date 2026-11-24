@@ -30,6 +30,19 @@ us reality and number theory we get the heck and he l functions .. go with it".
    * **`zero_extremal`**: with the charge `Q = ½` the horizon function is `r²`: both horizons at `0`, `a² + Q² = 0`. This is
      `KerrNewmanHecke`'s extremal charge at `q = −1` (`zero_extremal_charge`).
 
+3. **The spin axis is the Myers–Perry plane count** (Tom: "the spin axis is myers perry so D-1/2"). In `D` dimensions the
+   `D − 1` space dimensions pair into rotation planes. `planes D = ⌊(D − 1)/2⌋`, and `leftover D` is `½` when `D` is even
+   (one axis unpaired) and `0` when it is odd.
+   * **`spinAxis_planes`**: `(D − 1)/2 = planes D + leftover D` for every `D ≥ 1`.
+   * `leftover_half`: `spinAxis (2m + 2) = m + ½`, `m` planes and a half (rh-lean `SpinReal.leftover_half`).
+     `planes_four`, `planes_eight`, `planes_twentyfour`: 1, 3, 11.
+   * `spinAxis_glue`: `spinAxis (D₁ + D₂) = spinAxis D₁ + spinAxis D₂ + ½` (rh-lean `SpinReal.leftover_glue`).
+   * **`spin_sq_per_plane`**: the hole's spin squared `a² = (D − 1)/4` is `½` per plane: the equal-spin reading, with
+     `a_i² = ½` in each plane. **`zero_spin_per_plane`**: at `D = 0`, `a² = (−½)·½ = −¼`.
+
+   The count, not the geometry: the record's holes keep the Kerr-form horizons `r² − 2Mr + a² = 0` with `M = D/4`. A
+   Myers–Perry hole in `D` dimensions has another horizon equation.
+
 ## What it says
 
 * **Small holes: the dimension is the energy.** Along the ladder the mass is linear in the rung (`M = D/4`), and the
@@ -126,5 +139,54 @@ theorem zero_extremal (r : ℝ) : r ^ 2 - 2 * mass (-1) * r + (-1) / 4 + (1 / 2)
 
 /-- That charge is `KerrNewmanHecke`'s extremal charge `(q − 1)/4` at `q = −1`, up to sign. -/
 theorem zero_extremal_charge : ((-1 : ℝ) - 1) / 4 = -(1 / 2) := by norm_num
+
+/-! ## 3. The spin axis is the Myers–Perry plane count -/
+
+/-- The number of rotation planes in `D` dimensions: `⌊(D − 1)/2⌋`. -/
+def planes (D : ℕ) : ℕ := (D - 1) / 2
+
+/-- The unpaired axis: `½` in even dimension, `0` in odd. -/
+def leftover (D : ℕ) : ℝ := if D % 2 = 0 then 1 / 2 else 0
+
+/-- **The spin axis is the planes plus the leftover half.** -/
+theorem spinAxis_planes (D : ℕ) (hD : 1 ≤ D) : spinAxis D = planes D + leftover D := by
+  unfold spinAxis planes leftover
+  obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' D
+  · obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    have h1 : (2 * (j + 1) - 1) / 2 = j := by omega
+    have h2 : 2 * (j + 1) % 2 = 0 := by omega
+    rw [h1, if_pos h2]
+    push_cast
+    ring
+  · have h1 : (2 * k + 1 - 1) / 2 = k := by omega
+    have h2 : ¬ ((2 * k + 1) % 2 = 0) := by omega
+    rw [h1, if_neg h2]
+    push_cast
+    ring
+
+/-- **`m` planes and a half.** -/
+theorem leftover_half (m : ℕ) : spinAxis (2 * m + 2) = m + 1 / 2 := by
+  unfold spinAxis
+  ring
+
+theorem planes_four : planes 4 = 1 := by decide
+theorem planes_eight : planes 8 = 3 := by decide
+theorem planes_twentyfour : planes 24 = 11 := by decide
+
+/-- Gluing two rungs adds their spin axes and a half. -/
+theorem spinAxis_glue (D₁ D₂ : ℝ) : spinAxis (D₁ + D₂) = spinAxis D₁ + spinAxis D₂ + 1 / 2 := by
+  unfold spinAxis
+  ring
+
+/-- **The spin squared is `½` per plane.** -/
+theorem spin_sq_per_plane {D : ℝ} (hD : 1 ≤ D) : spin (D - 1) ^ 2 = spinAxis D * (1 / 2) := by
+  rw [spin_sq (by linarith)]
+  unfold spinAxis
+  ring
+
+/-- **At `D = 0`, a negative half plane: `a² = (−½)·½ = −¼`.** -/
+theorem zero_spin_per_plane : spinAxis 0 * (1 / 2) = (-1 : ℝ) / 4 := by
+  unfold spinAxis
+  norm_num
 
 end ZeroRung

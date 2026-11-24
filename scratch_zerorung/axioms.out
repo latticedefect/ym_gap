@@ -7,3 +7,9 @@
 'ZeroRung.zero_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZeroRung.zero_photon_in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZeroRung.zero_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroRung.spinAxis_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroRung.leftover_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroRung.spinAxis_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroRung.spin_sq_per_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroRung.zero_spin_per_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroRung.planes_twentyfour' does not depend on any axioms

@@ -40,9 +40,9 @@ the restrictions of a closed field to them are closed, since a cube meets at mos
 ## Not here, and the route
 
 That a polymer with few faces carries only coboundaries (the `ℤ_q` `SmallExact`), the tail, the time covering, the
-count of the `ℤ_q` cycles of a sector, and the door (steps (D)–(E)). This file is on no route yet: it is the gas
-layer of the `ℤ_q` half of `SectorProductQ.BlockHalvesQ`, which reaches the route through
-`SectorProductQ.jointExistenceWithGap_of_blockZq` once those steps land.
+count of the `ℤ_q` cycles of a sector, and the door (steps (D)–(E): `SmallExactQ`, `TimeCoverQ`, `CycleCountQ`,
+`CycleDoorQ`). On a route through `CycleDoorQ.jointExistenceWithGap_of_blockTime`, as the gas layer of the `ℤ_q`
+half of `SectorProductQ.BlockHalvesQ`.
 -/
 
 set_option autoImplicit false

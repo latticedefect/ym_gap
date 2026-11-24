@@ -86,6 +86,8 @@ import YMGap.GoldenDescent
 import YMGap.QGas
 import YMGap.SmallExactQ
 import YMGap.TimeCoverQ
+import YMGap.CycleCountQ
+import YMGap.CycleDoorQ
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

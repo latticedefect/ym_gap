@@ -37,7 +37,8 @@ cluster layer is written once for any activity bounded by `y^{|γ|}` (`termV`, `
 
 ## Not here, and the route
 
-The count of the `ℤ_q` cycles of a sector and the door (step (E)). On no route yet, as `QGas`.
+The count of the `ℤ_q` cycles of a sector and the door (`CycleCountQ`, `CycleDoorQ`). On a route through
+`CycleDoorQ.jointExistenceWithGap_of_blockTime`.
 -/
 
 set_option autoImplicit false

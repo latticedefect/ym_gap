@@ -39,9 +39,8 @@ In `ℤ/2` the sign of `s_0` is invisible; here it is the only change in the con
 
 ## Not here, and the route
 
-The time covering of fibre two for `G(0)` (step (D3)), the cycle count and the door (step (E)). On no route yet, for the
-same reason as `QGas`: it is the `ℤ_q` half of `SectorProductQ.BlockHalvesQ`, which reaches the door
-`jointExistenceWithGap_of_blockZq` with step (E).
+The time covering of fibre two for `G(0)` (`TimeCoverQ`), the cycle count and the door (`CycleCountQ`,
+`CycleDoorQ`). On a route through `CycleDoorQ.jointExistenceWithGap_of_blockTime`.
 -/
 
 set_option autoImplicit false

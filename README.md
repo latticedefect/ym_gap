@@ -297,6 +297,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/WilsonFlip.lean` | on `StrongRange.lean`, `FlipContraction.lean`: **the Wilson flips: the strong end to `β < log(19/17)/2 ≈ 0.0556`**. Theorem. `mp_update`, `integral_resample`, `flip`, `gm`, `integral_boost_flip`, `gm_flip`, `gm_univ`, `gibbsMean_ofReal`, `flip_univ_eq`, `flip_influence`, `kk`, `Cw`, `sum_kk_le`, `row_le`, `isFlip_univ`, `gm_iterate`, `abs_gm_sub_le`, `gm_univ_sub_gm_le`, `torus_sub_box_flip`, `torusMean_sub_le_flip`, `plaquetteMean_sub_le_flip`, **`abs_doublingDefect_le_flip`**, **`doublingDefect_decays_flip`**, **`timeDefect_decays_flip`**, `flip_edge_iff`, `flip_range_of_le`, `flip_range_wider` |
 | `YMGap/CompressionDoor.lean` | on `WilsonFlip.lean`, `PeriodRateConnected.lean`: **the compression door: block down the `E₈` ladder to the flip's base**. Theorem; Conjecture (`CompressionAt`, `DescentAt`, `FamilyCompression`, open). `P`, `compression_iterate`, `doublingDefect_le_uniform`, `timeDefect_le_uniform`, `periodRateAt_of_compression`. Doors: `jointExistenceWithGapAt_of_compression`, `jointExistenceWithGapConnected_of_compression`; `familyPeriodRateConnected_of_compression`; `stiffDecorrelationAt_of_aboveFlip` (P3 open only above the flip's range); with a prime scale and vacuum corrections: `corr`, `CompressionCorrAt`, `DescentQAt`, `corr_iterate`, `corr_sum_le`, `periodRateAt_of_compressionCorr`, `jointExistenceWithGapAt_of_compressionCorr`, `FamilyCompressionCorr`, `jointExistenceWithGapConnected_of_compressionCorr`, `compressionCorr_of_compression`, `familyCompressionCorr_of_compression` |
 | `YMGap/HierarchicalMK.lean` | on `TorusTwoD.lean`: **the hierarchical model: the time defect of `SO(3) ⊕ 1₄` under an exact Migdal–Kadanoff flow, stage one**. Theorem (`Flow`, `step`, `iter`, `hierP`; `hierP_succ`: exact compression, the next level at `L` is the bond-moved weight at `2L`; `hierP_id`; `hierP_le_of_base`; `hier_mixing`, `hier_mixing_exp`: from `DescentCount` and `SBounded` (open, stage two), the defect at level `⌈cβ + d⌉` is at most `(2S/q_b) e^{−Δ n/X(β)}`, `X = 2^{⌈cβ+d⌉}`, uniformly in `β`). Off the route |
+| `YMGap/HierarchicalDoor.lean` | on `HierarchicalMK.lean`, `SO3Defect.lean`, `CycleDoor.lean`: **the hierarchical model wired to the terminal at `SO(3) × ℤ/2`**. Theorem (`scale`, `mixScale`; `ModelBound` (open: their `SO(3) ⊕ 1₄` defect bounded by the model's); `soTimeMixing_of_model`: `DescentCount`, `SBounded`, `ModelBound` give `SO3Defect.SOTimeMixing`; `jointExistenceWithGapAt₂_of_model`: with `MixingLengthAt gauge₂`, the terminal at `SO(3) × ℤ/2`). On the route |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9385,7 +9386,7 @@ The gap, the upper bound, is the open problem.
 ## The Wick angle of a step: the dilation as a turn (2026-11-23)
 
 Tom, 2026-11-23: "what does the thesis say about angles and weak coupling"; "glueballs and angles weinberg weak
-dilation"; "Yes, state it". Module `WickAngle`; axioms receipt `scratch_wickangle/axioms.out` (standard axioms).
+dilation"; "Yes, state it". Module `WickAngle`; standard axioms (checked 2026-11-23).
 
 **The reading.** The thesis's Hecke step at `q` is a rotation and a dilation by `√q`. A dilation is a hyperbolic angle,
 `u = ½ log q`, and the Wick rotation turns it into a circular one by the Gudermannian, `gd u = arctan(sinh u)`.
@@ -9413,7 +9414,7 @@ rungs `q = 2` and `q = 3`, at `q ≈ 2.85`, and nothing here puts a step there. 
 ## The ergosphere's frequency in Hecke: the horizon's rotation is the contraction (2026-11-23)
 
 Tom, 2026-11-23: "don't we get the heck codes from how this works something werid with trees the ergosphere make a
-frequency in hecke"; "Yes, state it". Module `ErgoHecke`; axioms receipt `scratch_ergohecke/axioms.out` (standard axioms).
+frequency in hecke"; "Yes, state it". Module `ErgoHecke`; standard axioms (checked 2026-11-23).
 The record it reads is rh-lean `plans_2026-11-22/hecke_touch/` (read, not imported): a Hecke value `2√q cos θ` is the
 ergosurface at latitude `θ` on the hole `M = (q + 1)/4`, `a = √q/2`; Ramanujan is that ergosurface outside the horizon;
 the photon is the imaginary latitude where the ergosurfaces meet; on the tree the latitude is a turn; the codes' zeta
@@ -9441,7 +9442,7 @@ input; whether every extremal code keeps its matter at real latitudes is Duursma
 
 Tom, 2026-11-23: "the 4D ym gaps project to 2D"; "so make them closed force it"; "what happens if it is bounded by the phi
 closure"; "holographic resonance"; "and shouldn't the vortex be helping us here"; "lean it up". Module `VortexPlane`
-(Mathlib only); axioms receipt `scratch_vortexplane/axioms.out` (standard axioms). Labs: `scratch_projection`,
+(Mathlib only); standard axioms (checked 2026-11-23). Labs: `scratch_projection`,
 `scratch_glueball` (the third A₁⁺⁺ state).
 
 **Proved.**
@@ -9460,7 +9461,7 @@ closure"; "holographic resonance"; "and shouldn't the vortex be helping us here"
 ## Charge on the step's hole: the cold, gapless Kerr–Newman hole (2026-11-23)
 
 Tom, 2026-11-23: "cold start the balckholes have no vac energy they collpase into a newman balckhole.."; "Yes, state it".
-Module `KerrNewmanHecke`; axioms receipt `scratch_kerrnewman/axioms.out` (standard axioms).
+Module `KerrNewmanHecke`; standard axioms (checked 2026-11-23).
 
 **Proved.** Give `ErgoHecke`'s hole (`M = (q + 1)/4`, `a = √q/2`) a charge `Q`.
 * The matter band does not move: the ergosurface at `c` is outside the horizon iff `(2√q c)² ≤ 4q`
@@ -9480,7 +9481,7 @@ theory, or that their field never reaches extremality.
 
 Tom, 2026-11-23: "yeah its D=0 so only -1/2 which is imaginary"; "the blackholes dimension is sort of like its energy
 state it seems when its really small"; "reality is just a bunch of these moving around ... we get the heck and he l
-functions .. go with it". Module `ZeroRung`; axioms receipt `scratch_zerorung/axioms.out` (standard axioms).
+functions .. go with it". Module `ZeroRung`; standard axioms (checked 2026-11-23).
 
 **Proved.** On the step's hole, the rung `D = q + 1` has mass `D/4` (`mass_eq_rung`), photon `D` (`photon_eq_rung`) and outer
 horizon the spin axis `(D − 1)/2` (`rPlus_eq_spinAxis`). At `D = 0` the mass and the photon are `0`, the spin is `i/2`, the
@@ -9496,8 +9497,8 @@ and `L`-functions as what the motion gives, is a program, of which these identit
 ## Myers–Perry horizons against Hecke and the holonomy (2026-11-23)
 
 Tom, 2026-11-23: "well is that the problem with the horizon equatoin we're usign the wrong ones?"; "yeah that's it that
-what we need to do"; "D 8 = 3.5 the left over is time". Module `MyersPerryHecke`; axioms receipt
-`scratch_myersperry/axioms.out` (standard axioms).
+what we need to do"; "D 8 = 3.5 the left over is time". Module `MyersPerryHecke`; standard axioms
+(checked 2026-11-23).
 
 **Proved.**
 * One Myers–Perry plane in `D = 4` is Kerr (`kerr_is_mp`).
@@ -9519,8 +9520,8 @@ is the critical line, turning in imaginary time.
 
 ## The hierarchical model of the `SO(3) ⊕ 1₄` time defect, stage one (2026-11-23)
 
-Tom, 2026-11-23: "Yes, aim there"; "Yes, start it". Module `HierarchicalMK`; axioms receipt `scratch_hiermk/axioms.out`
-(standard axioms). Lab: `scratch_so3`.
+Tom, 2026-11-23: "Yes, aim there"; "Yes, start it". Module `HierarchicalMK`; standard axioms
+(checked 2026-11-23). Lab: `scratch_so3`.
 
 The one input left at `SO(3) × ℤ/2` is `SO3Defect.SOTimeMixing`. On the hierarchical lattice the Migdal–Kadanoff step is
 exact, and a level is a 2D torus whose weight runs: bond moving (`Flow.bm`), then `TorusTwoD`'s exact decimation.
@@ -9532,6 +9533,12 @@ From the descent count and bounded excited sums, the hierarchical `SOTimeMixing`
 
 **Open (stage two).** `DescentCount` and `SBounded` for the explicit SU(2)/`SO(3) ⊕ 1₄` bond moving `w ↦ w⁴`: the marginal
 flow at weak coupling. The laboratory measures `c ≈ 4.56`. Then the step from the model to their lattice, `CompressionAt`.
+
+**Wired** (`HierarchicalDoor`, standard axioms, checked 2026-11-23): `DescentCount`, `SBounded` and `ModelBound` (their
+defect bounded by the model's, open) give `SO3Defect.SOTimeMixing` (`soTimeMixing_of_model`), and with
+`MixingLengthAt gauge₂` the terminal at `SO(3) × ℤ/2` through `CycleDoor`'s proved `ℤ/2` input
+(`jointExistenceWithGapAt₂_of_model`). The mixing length is marginal at the laboratory's `c`: `mixScale` sits 3% above
+the asymptotic-freedom exponent.
 
 ## Build
 

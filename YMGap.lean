@@ -291,6 +291,7 @@ import YMGap.KerrNewmanHecke
 import YMGap.ZeroRung
 import YMGap.MyersPerryHecke
 import YMGap.HierarchicalMK
+import YMGap.HierarchicalDoor
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

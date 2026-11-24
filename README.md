@@ -304,6 +304,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HeatJacobi.lean` | on `HeatSlope.lean`: **the heat kernel as its images: the Jacobi bridge, and the slope in image form**. Theorem (`sSum`, `imgSum`, `jacK`; `jacobiTheta₂'_eq_sSum`, **`sSum_eq`**: the character sum is its image sum, from Mathlib's `jacobiTheta₂'_functional_equation`; **`heatClass_eq_img`**, **`tilt_eq_img`**: the tilt is a constant times `H_c⁴/(sin³θ H_{c/4})`, the Gaussians cancel; `log_tilt_eq`; `ImagePos`, `ImageSlope` (open); `heat_pos_of_image`, **`tiltLogSlope_of_image`**, `jointExistenceWithGapAt₂_of_images`). On the route |
 | `YMGap/HeatImages.lean` | on `HeatJacobi.lean`: **the images are positive, `ImagePos 1`: the SU(2) heat kernel is positive on `(0, π)` for `c ∈ (0, 1]`**. Theorem (`imgTerm`, `gF`, `imgTerm_eq`, `gF_lt`: `x e^{−x²/ε}` falls past `√(ε/2)`; `summable_pos`, `summable_neg`; `pair_pos`, **`imgSum_pos_far`**: mirror pairs about `π`; `pair_ge`, **`imgSum_pos_near`**: pairs `k, −k`, `H ≥ θ(1 − 16s/(1−s))`, `s = e^{−π²/ε} < 1/17`; **`imgSum_pos`**, **`imagePos_one`**, **`heat_pos`**, `jointExistenceWithGapAt₂_of_imageSlope`). On the route |
 | `YMGap/HeatTiltAway.lean` | on `HeatImages.lean`: **the tilt's slope away from `π`: the images move it by at most `800 e^{−π²/c_s}`**. Theorem (`sinh_le_mul_cosh`, `vcosh_sub_sinh_le`, `pairF`, `pairF_deriv_le`, `pairF_lip`; `qPair`, `pair_eq`, `Qsum`, `imgSum_eq_Q`: `H = θ(1 + Q)`; **`q_abs_le`**, **`q_lip`**: each pair `≤ 18 s^K`, Lipschitz `30 s^K` in `θ²`; `Q_abs_le`, `Q_lip`; `log_one_add_lip`; `sq_sub_le_h` (Jordan); `Psi`, **`imageSlope_away`**; `ImageSlopeNearPi` (open), **`imageSlope_of_parts`**, `jointExistenceWithGapAt₂_of_nearPi`). On the route |
+| `YMGap/HeatTiltBound.lean` | on `HeatTiltAway.lean`: **the tilt is bounded: `H_c⁴/(sin³θ H_{c/4}) ≤ 1024π¹¹/c⁴` on `(0, π)`, and `≥ 0.9` on `(0, π/2]`**. Theorem (`pair0_lower`, **`imgSum_ge_near_pi`**: `H_ε ≥ (π − θ)/2` on `[π/2, π)`; `pair_upper`, `odd_sq_le`, **`imgSum_le_near_pi`**: `H_ε ≤ 8π²(π − θ)/ε`; `rhat`, `tilt_eq_rhat`, **`rhat_le_near_pi`**, **`rhat_bounds_away`**, **`rhat_le`**). Inputs of the next step (the heat measure's facts, the gain with an exceptional set) |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9693,6 +9694,22 @@ needs only `ImageSlopeNearPi` on the slope's side (`jointExistenceWithGapAt₂_o
 **Open.** `ImageSlopeNearPi`: near `π` the two nearest images cancel and the tilt is governed by
 `sinh⁴ψ/(ψ³ sinh 4ψ)`, `ψ = 2π(π − θ)/c`; the laboratory puts the slope there at `10¹¹`–`10¹⁷` for `c = 0.005`. Then the
 rest of `HeatMeasureFacts`.
+
+## The tilt is bounded (2026-11-24)
+
+Tom, 2026-11-23: "please in order". The first open item, step four. Module `HeatTiltBound`; standard axioms (checked
+2026-11-24).
+
+**Why this step.** Near `π` a pointwise slope would need a second-order expansion in which the `1/φ` terms cancel. The
+heat measure's facts need two bounds there anyway (the tilt integrable, the bond-moved mean positive), and with them a
+Chebyshev step that allows a small exceptional set near `π` gives the gain without a slope there. This module is the
+bound on the tilt.
+
+**Proved** (`ε, c ∈ (0, 1]`). Near `π`, `(π − θ)/2 ≤ H_ε(θ) ≤ 8π²(π − θ)/ε` on `[π/2, π)` (`imgSum_ge_near_pi`,
+`imgSum_le_near_pi`): the nearest mirror pair is at least `(π − θ)/2`, every mirror pair is positive, and the pair `n` is
+at most `(4a²φ/ε) e^{−4πn(θ+πn)/ε}`. So `rhat = H_c⁴/(sin³θ H_{c/4}) ≤ 1024π¹¹/c⁴` near `π` (`rhat_le_near_pi`); away
+from `π`, `0.9 ≤ rhat ≤ 5` (`rhat_bounds_away`); and `rhat ≤ 1024π¹¹/c⁴` on `(0, π)` (`rhat_le`). The tilt is
+`tiltConst c · rhat` (`tilt_eq_rhat`).
 
 ## Build
 

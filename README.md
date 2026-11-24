@@ -270,6 +270,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HagedornGibbsBias.lean` | on Mathlib only: **the free Hagedorn points on `S³` as the two Gibbs biases**. Theorem; Imported (not used by a proof); Identification (not proved). `letter_poly_gauge`, `letter_tanh_form`, `gibbs_odds_111`, `hagedorn_root_golden`, `letter_reflection`, `quartic_closed_form`. Not on a route |
 | `YMGap/LadderBridge.lean` | on `KerrOrbits.lean` and `LadderGap.lean`: **the transfer step on the (2,3,∞) triangle**. Theorem; Identification (proved); Reading. `ladder_pow`, `four_lt_ladder`, `corner_six`, `rotEnergy_two_corner`, `hyG_sub`, `hyG_axis_sq`. Not on a route |
 | `YMGap/WickAngle.lean` | on `LadderGap.lean`: **the Wick angle of a step: the dilation as a turn**. Theorem (`gd` the Gudermannian: `cos_gd`, `sin_gd`, `tan_half_gd`; `wickAngle q = gd(½ log q)`: `cos_wickAngle` (`2√q/(q+1)`, the contraction), `wickAngle_eq_arctan` (`2 arctan √q − π/2`), `gap_eq`, `rotEnergy_zero_eq`; the rungs `wickAngle_two` (twice the magic angle less π/2; `cos_two_magicAngle = −1/3`), `wickAngle_three` (`π/6`), `wickAngle_goldenSq` (`2 arctan φ − π/2`); `sin_wickAngle_eq_tan_half` (half-step and block); `cos_wickAngle_le_of_two_le`, `heckeSpan`, `exp_heckeSpan`, `one_lt_heckeSpan`, `tendsto_heckeSpan`; `no_integer_rung`: the Weinberg angle is not a rung). Off the route |
+| `YMGap/ErgoHecke.lean` | on `WickAngle.lean`, `HorizonFlip.lean`: **the ergosphere's frequency in Hecke: the horizon's rotation is the contraction**. Theorem (the hole of a step at `q`, `M = (q+1)/4`, `a = √q/2`, horizons `q/2`, `½`: `horizon_factor`, `rPlus_eq`; `outer_kappa`, `inner_kappa` (`2rκ = sin φ`), `outer_omega`, `inner_omega` (`2rΩ = cos φ`), `unit_phase`, `phase_complex`; `contraction_eq_rotation` (`2√q/(q+1) = 2r₊Ω₊`), `classKappa_eq`, `walk_value`, `photon_value`, `gap_eq`; `ergo_outside_iff`, `ergo_photon`; `extremal`; `inner_phase`, `rung_eq_csc_sq`, `innerPhase_three`; `codes_hole`, `omega_two`, `codes_rotation`, `tower_rotation`). Off the route |
 | `YMGap/TraceLadder.lean` | on `LadderBridge.lean`: **the ladder value of a trace and Hartnoll–Yang's table**. Theorem; Identification (proved); Reading. `exp_p_ladder`, `card_le`, `le_of_top`, `top_simple`, `table_iff`, `traceLadder_eq_hyG`. Not on a route |
 | `YMGap/QuaternionLadder.lean` | on `NormTwo.lean` and `LadderBridge.lean`: **the half-step on the ladder**. Theorem; Computation; Identification (proved); Reading. `rotEnergy_eq_normSq`, `ladderOf_le_four`, `one_le_normSq_sub_one`, `tr_lt_edge_of_norm_two`, `hurwitzUnits_ladder`, `unit_corner`. Not on a route |
 | `YMGap/HalfStepClock.lean` | on `HurwitzOrder.lean` and `HorizonFlip.lean`: **the half-step of the torus as the clock**. Theorem; Computation; Identification (proved); Reading. `trace_zero_cuboctahedron`, `trace_two_octahedron`, `two_halfSteps`, `ladder_tick`, `tick_stays`, `tick_grows`. Not on a route |
@@ -9403,6 +9404,33 @@ the coupling sets how many lattice steps it takes. That span is `ScaledPullback`
 
 **Not proved.** That a Hecke step acts on their fields, or the value of `am`. The Weinberg angle: it falls between the
 rungs `q = 2` and `q = 3`, at `q ≈ 2.85`, and nothing here puts a step there. Glueballs: no `J^PC` is assigned.
+
+## The ergosphere's frequency in Hecke: the horizon's rotation is the contraction (2026-11-23)
+
+Tom, 2026-11-23: "don't we get the heck codes from how this works something werid with trees the ergosphere make a
+frequency in hecke"; "Yes, state it". Module `ErgoHecke`; axioms receipt `scratch_ergohecke/axioms.out` (standard axioms).
+The record it reads is rh-lean `plans_2026-11-22/hecke_touch/` (read, not imported): a Hecke value `2√q cos θ` is the
+ergosurface at latitude `θ` on the hole `M = (q + 1)/4`, `a = √q/2`; Ramanujan is that ergosurface outside the horizon;
+the photon is the imaginary latitude where the ergosurfaces meet; on the tree the latitude is a turn; the codes' zeta
+functions are Hecke spectra at `q = 2`.
+
+**Proved.**
+* On both horizons, in units of the horizon's diameter, the surface gravity is `sin φ` and the angular velocity
+  `cos φ`, `φ = wickAngle q` (`outer_kappa`, `outer_omega`, `inner_kappa`, `inner_omega`): a unit phase,
+  `2r₊(κ₊ + iΩ₊) = i e^{−iφ}` (`phase_complex`).
+* So the contraction off the photon is the horizon's rotation, `2√q/(q + 1) = 2r₊Ω₊` (`contraction_eq_rotation`), its
+  square is the class walks' `4q/(q + 1)²` (`classKappa_eq`), a Hecke value at latitude `θ` over the degree is
+  `2r₊Ω₊ cos θ` (`walk_value`), it is `1` at the photon's imaginary latitude (`photon_value`), and the gap per step is
+  `1 − 2r₊Ω₊` (`gap_eq`).
+* The ergosurface at `c` is outside the horizon iff `(2√q c)² ≤ 4q` (`ergo_outside_iff`); the two meet at
+  `c = cosh(½ log q)` (`ergo_photon`). At `q = 1` the hole is extremal, cold and rotating at full speed (`extremal`).
+* The record's inner phase `θ_D` (`κ₋ + iΩ₋ = e^{iθ_D}`, `D = csc²(θ_D/2)`) is `π/2 − φ` (`inner_phase`,
+  `rung_eq_csc_sq`); `π/3` at the photon rung (`innerPhase_three`).
+* At `q = 2` it is `HorizonFlip`'s hole, the codes' photon factor, with rotation `2√2/3` (`codes_hole`, `omega_two`,
+  `codes_rotation`); at the tower's probe prime `q = 4` the rotation is `4/5` (`tower_rotation`).
+
+**Not proved.** That their transfer step is a Hecke step on such a hole: the hole reads the number `q`. Codes are an
+input; whether every extremal code keeps its matter at real latitudes is Duursma's conjecture, untouched.
 
 ## Build
 

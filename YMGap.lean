@@ -285,6 +285,7 @@ import YMGap.RicciClassDoor
 import YMGap.HolonomyLetter
 import YMGap.ClassDefect
 import YMGap.WickAngle
+import YMGap.ErgoHecke
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

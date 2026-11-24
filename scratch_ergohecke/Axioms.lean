@@ -1,0 +1,23 @@
+import YMGap.ErgoHecke
+#print axioms ErgoHecke.outer_kappa
+#print axioms ErgoHecke.outer_omega
+#print axioms ErgoHecke.inner_kappa
+#print axioms ErgoHecke.inner_omega
+#print axioms ErgoHecke.unit_phase
+#print axioms ErgoHecke.phase_complex
+#print axioms ErgoHecke.contraction_eq_rotation
+#print axioms ErgoHecke.classKappa_eq
+#print axioms ErgoHecke.walk_value
+#print axioms ErgoHecke.photon_value
+#print axioms ErgoHecke.gap_eq
+#print axioms ErgoHecke.ergo_outside_iff
+#print axioms ErgoHecke.ergo_photon
+#print axioms ErgoHecke.extremal
+#print axioms ErgoHecke.inner_phase
+#print axioms ErgoHecke.rung_eq_csc_sq
+#print axioms ErgoHecke.innerPhase_three
+#print axioms ErgoHecke.codes_hole
+#print axioms ErgoHecke.omega_two
+#print axioms ErgoHecke.codes_rotation
+#print axioms ErgoHecke.tower_rotation
+#print axioms ErgoHecke.rPlus_eq

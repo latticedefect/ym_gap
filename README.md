@@ -308,6 +308,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HeatGainEx.lean` | on `HeatSlope.lean`: **the gain with an exceptional set near `π`: a slope on `(0, π/2]` only, the tilt bounded, the measure near `π` small**. Theorem (**`expTilt_le`**: the exponential tilt lowers the mean by `(λ/Z_b) varC`; `HeatLogTiltEx`, **`HeatLogTiltEx.bmMean_le`**: the bond-moved mean is at most `e^{−3c/16} − (λ/Z_b) varC + 2Me^{4λ}τ/(r₀(1−τ))`; **`HeatLogTiltEx.Rval_gain`**; `HeatLogTiltExBelow`, `RcapEx`, `kappaEx`, `RcapEx_mono`, `RcapEx_pos`, **`RcapEx_gain`**, **`jointExistenceWithGapAt₂_of_logTiltsEx`**). On the route |
 | `YMGap/HeatMeasure.lean` | on `HeatTiltBound.lean`: **the heat measure: normalisation and the two moments, from character orthogonality**. Theorem (`orth`: `∫_0^π sin jθ sin kθ = (π/2)δ_{jk}`; `mom0`, `mom1`, `mom2`; `abs_sin_nat_mul_le`, `chCoef`, `heatClass_continuousOn`, `sin_mul_heatClass`; **`integral_series`**: the sine series integrates term by term; `dens`, **`integral_heatMeasure`**, `integral_dens_mul`; **`heatMeasure_prob`**, **`heatMeasure_cos`**: `⟨cos θ⟩ = e^{−3c/16}`, **`heatMeasure_cos2`**: `⟨cos²θ⟩ = (1 + 3e^{−c/2})/4`). On the route |
 | `YMGap/HeatFamily.lean` | on `HeatMeasure.lean`, `HeatGainEx.lean`: **the actual heat-kernel family: the gain of the bond-moving step, proved for `c ≤ 1/1000`**. Theorem (`jacK_le`, `tauH`, **`heatMeasure_tail`**: `ρ_c(π/2, π) ≤ 3072π⁴e^{−π²/c}/c³`; `tilt_continuousOn`, `tilt_le`, `tilt_ge`, **`tilt_integrable`**, **`tilt_bm_pos`**; `X_le`, `Kc`, `Mtau_small`, `tau_le_half`, `small_bm`; `rises_tilt`, **`tiltEx`**, **`err_small`**, **`heatFamily`**, **`jointExistenceWithGapAt₂_of_heatKernel`**). On the route |
+| `YMGap/MixCount.lean` | on `HeatFamily.lean`: **the hierarchical model's count against their running coupling: the mixing input is refuted at the matched start, the exponent `44 log 2/(3π²) = 1.030`**. Theorem (**`casimir₂`**: the Casimir of `SO(3) × ℤ/2` is 7; **`slope₂`**: `slopeConstant = 77/(24π²)`; `mixScale_ge`, `mixScale_le`; **`not_mixingLengthAt_mixScale`**, **`mixingLengthAt_mixScale`**: the pure exponential scale fails above `2(c log 2)·slope > 1` and holds below; `cStar`, `two_cStar`, `mixingLengthAt₂_of_lt`, `not_mixingLengthAt₂_of_gt`; `slope_ge_of_count`, `MatchedStart`, `heatStart`, `matchedStart_heat`; **`not_mixingLengthAt_matched`**: with a gain `κ ≤ 1/8` and the matched start every allowed count makes the mixing input false; `kappa_le`, `not_mixingLengthAt_tiltSlope`, `kappaEx_le`, **`not_mixingLengthAt_heatKernel`**). Refutes the mixing input of the doors |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9754,6 +9755,32 @@ gain of the actual heat-kernel Migdal–Kadanoff map: `R(c) ≥ c + κc²` on `(
 **What remains on this line.** The model's side: the weights `w` and the count (`hw`, `hcd`), their defect against the
 stopped model (`ModelBound`, which `ModelRate` — in progress — finds is the area law and false given a mass), and the
 mixing length. `HeatSlope.TiltLogSlope` (a slope on all of `(0, π)`) is no longer needed.
+
+## The mixing length at the matched start: refuted, the exponent 1.030 (2026-11-24)
+
+Tom, 2026-11-23: "please in order". The second open item of the `SO(3) × ℤ/2` line. Module `MixCount`; standard axioms
+(checked 2026-11-24). Drafted by a session started from this one and stopped; checked and finished here. Lab:
+`scratch_mixcount/mix_count.py`.
+
+**Proved.**
+* **Their slope at `SO(3) × ℤ/2`** (`casimir₂`, `slope₂`): the colours are orthonormal for `−(1/7) tr(XY)`, the
+  Casimir is 7, and `slopeConstant = 77/(24π²)`. Asymptotic freedom along their families is `1/a ≈ e^{β/slope₂} =
+  e^{3.076β}`.
+* **The pure exponential scale, both sides** (`not_mixingLengthAt_mixScale`, `mixingLengthAt_mixScale`): the mixing input
+  at `mixScale c d q_b` is false when `2(c log 2)·slope > 1` and a theorem when `< 1`. At `gauge₂` the threshold is
+  `c* = 12π²/(77 log 2) ≈ 2.219`.
+* **The count forces the slope.** With the model's start matched to their weight (`MatchedStart`: heat parameter
+  `(7/2 + o(1))/b` at `b = 2β`, the Gaussian of their price `(4/7) sin²θ`), a gain `κ ≤ 1/8` forces `c ≥ 16/7 > c*`, so
+  **every count the door allows makes the mixing input false** (`not_mixingLengthAt_matched`). The ratio is
+  `(32/7) log 2 · slope₂ = 44 log 2/(3π²) = 1.030`.
+* So neither `HeatSlope`'s door (`not_mixingLengthAt_tiltSlope`) nor the actual heat-kernel door of `HeatFamily`
+  (`not_mixingLengthAt_heatKernel`, its proved `κ ≈ 1/85`) can be entered at the matched start.
+
+**What it says.** The mixing input is refuted at the matched start, not marginal. The 3% is the Migdal–Kadanoff one-loop
+coefficient against the true one. The hierarchical model's correlation length grows like `e^{1.030 β/slope₂}`, faster
+than `1/a`, so in physical units it diverges along their families. A model reaches the terminal through this door only
+if its one-loop coefficient is the true one, or if its start is shifted to stronger coupling (by `1.03` at `κ = 1/8`).
+A shifted start moves the difficulty into the comparison with their lattice.
 
 ## Build
 

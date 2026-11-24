@@ -1,0 +1,58 @@
+1. their slope at SO(3) x Z/2
+   |A|^2 = 0.285714 (2/7 = 0.285714); -tr ad_A^2 = 2.000000
+   casimir from A, B, C: [np.float64(7.0), np.float64(7.0), np.float64(7.0)]  (7)
+   slope2 = 77/(24 pi^2) = 0.325072;  1/slope2 = 3.076240 (NOTES: e^(3.08 beta))
+   MixingExponent's threshold for mixScale c d q: 2 c log2 slope2 < 1, c < c* = 2.219038
+   in steps per unit of their beta (steps(2 beta) = 2 c beta): 2 c* = 4.438077
+
+2. the matched start: a_2 of exp(-(4 beta/7) sin^2 theta) = exp(-2 c0)
+  beta        a_2         c0   beta*c0   (7/4)
+     1   0.050996   1.488007   1.48801   1.750
+     2   0.108427   1.110841   2.22168   1.750
+     4   0.237816   0.718130   2.87252   1.750
+     8   0.494795   0.351806   2.81445   1.750
+    16   0.760842   0.136665   2.18663   1.750
+    32   0.886975   0.059969   1.91902   1.750
+    64   0.944495   0.028552   1.82735   1.750
+
+3. the count from the matched start to c_s, against asymptotic freedom
+   c_s = 0.4
+  beta        c0  steps k     8/c0  k log2 slope2/beta
+     4   0.71813        0    11.14              0.0000
+     8   0.35181        3    22.74              0.0845
+    12   0.20232       20    39.54              0.3755
+    16   0.13666       39    58.54              0.5492
+    24   0.08302       76    96.37              0.7135
+    32   0.05997      113   133.40              0.7957
+   fitted k = 4.2500 beta + O(1); exponent ratio 0.9576
+   c_s = 1.0
+  beta        c0  steps k     8/c0  k log2 slope2/beta
+     4   0.71813        4    11.14              0.2253
+     8   0.35181       15    22.74              0.4225
+    12   0.20232       31    39.54              0.5821
+    16   0.13666       50    58.54              0.7041
+    24   0.08302       88    96.37              0.8262
+    32   0.05997      125   133.40              0.8802
+   fitted k = 4.4338 beta + O(1); exponent ratio 0.9990
+   leading order: k = 8/c0 = 32 beta/7 = 4.5714 beta; ratio 44 log 2/(3 pi^2) = 1.030047
+
+4. the provable count (1 + kappa c_s)/(kappa c0), kappa = HeatSlope.kappa c_s 1 (lambda = 1)
+   c_s     kappa  K=(1+k cs)/k  ratio K/8 * 1.030
+   0.4  0.088991      11.63711            1.49835
+   0.1  0.114307       8.84834            1.13928
+  0.01  0.123868       8.08311            1.04075
+ 0.001  0.124886       8.00829            1.03112
+
+5. the start that would put the model at the exponent: c0 * b >= 16 log2 slope2 (K = 8)
+   16 log 2 slope2 = 3.605165 against the matched 7/2: the start must be 1.03005 times the matched heat parameter, at least
+
+6. large beta (their families have beta > 3.25e5, TwoComponent): the start and the count
+   gain/c^2 at c = 0.01: 0.12521 (1/8 = 0.125)
+   beta   beta*c0  steps to c_s=1  k log2 slope2/beta
+     64   1.82735             271             0.95410
+    128   1.78721             564             0.99283
+    256   1.76827            1149             1.01131
+    512   1.75905            2318             1.02011
+   1024   1.75451            4655             1.02429
+   2048   1.75225            9329             1.02639
+   beta*c0 - 7/4 falls like 5/beta; with beta*c0 = 7/4 exactly the ratio is 1.030 less O(log beta / beta)

@@ -77,6 +77,7 @@ import YMGap.HoloCoupling
 import YMGap.ColourClasses
 import YMGap.ZNDuality
 import YMGap.SectorCyclesQ
+import YMGap.SectorProductQ
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

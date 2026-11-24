@@ -1,0 +1,25 @@
+1. tr(ad_A01^2) = -12   ||A01||^2 = 2/3   casimir = 18   slope = 11*18/(24 pi^2) = 0.835900
+
+3. The heat-kernel MK gain (R(c) - c)/c^2; check: the heat measure at c/4 has <chi_F/N> = e^{-C_F c/4}
+  SU(2), predicted kappa = N/16 = 0.125000
+    c = 0.4    (R - c)/c^2 = 0.134035   heat check 1.795e-15
+    c = 0.2    (R - c)/c^2 = 0.129334   heat check 1.153e-16
+    c = 0.1    (R - c)/c^2 = 0.127124   heat check 1.131e-16
+    c = 0.05   (R - c)/c^2 = 0.126052   heat check 2.241e-16
+    c = 0.02   (R - c)/c^2 = 0.125418   heat check 1.114e-16
+    c = 0.01   (R - c)/c^2 = 0.125209   heat check 1.112e-16
+  SU(3), predicted kappa = N/16 = 0.187500
+    c = 0.4    (R - c)/c^2 = 0.208762   heat check 1.269e-16
+    c = 0.2    (R - c)/c^2 = 0.197459   heat check 1.187e-16
+    c = 0.1    (R - c)/c^2 = 0.192329   heat check 1.148e-16
+    c = 0.05   (R - c)/c^2 = 0.189878   heat check 3.387e-16
+    c = 0.02   (R - c)/c^2 = 0.188443   heat check 1.118e-16
+    c = 0.01   (R - c)/c^2 = 0.187970   heat check 0.000e+00
+
+4. The exponent ratio 2 log2 slope_N/(A_N kappa_N):
+  SU(2): A = 4, kappa = 1/8, slope = 0.3715, ratio = 1.030047
+  SU(3): A = 6, kappa = 3/16, slope = 0.8359, ratio = 1.030047
+  SU(4): A = 8, kappa = 1/4, slope = 1.4860, ratio = 1.030047
+  SU(5): A = 10, kappa = 5/16, slope = 2.3219, ratio = 1.030047
+  SO(3) x Z/2 (A = 7/2, kappa = 1/8, slope = 77/(24 pi^2)): ratio = 1.030047
+  44 log 2/(3 pi^2) = 1.030047

@@ -310,6 +310,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HeatFamily.lean` | on `HeatMeasure.lean`, `HeatGainEx.lean`: **the actual heat-kernel family: the gain of the bond-moving step, proved for `c ≤ 1/1000`**. Theorem (`jacK_le`, `tauH`, **`heatMeasure_tail`**: `ρ_c(π/2, π) ≤ 3072π⁴e^{−π²/c}/c³`; `tilt_continuousOn`, `tilt_le`, `tilt_ge`, **`tilt_integrable`**, **`tilt_bm_pos`**; `X_le`, `Kc`, `Mtau_small`, `tau_le_half`, `small_bm`; `rises_tilt`, **`tiltEx`**, **`err_small`**, **`heatFamily`**, **`jointExistenceWithGapAt₂_of_heatKernel`**). On the route |
 | `YMGap/MixCount.lean` | on `HeatFamily.lean`: **the hierarchical model's count against their running coupling: the mixing input is refuted at the matched start, the exponent `44 log 2/(3π²) = 1.030`**. Theorem (**`casimir₂`**: the Casimir of `SO(3) × ℤ/2` is 7; **`slope₂`**: `slopeConstant = 77/(24π²)`; `mixScale_ge`, `mixScale_le`; **`not_mixingLengthAt_mixScale`**, **`mixingLengthAt_mixScale`**: the pure exponential scale fails above `2(c log 2)·slope > 1` and holds below; `cStar`, `two_cStar`, `mixingLengthAt₂_of_lt`, `not_mixingLengthAt₂_of_gt`; `slope_ge_of_count`, `MatchedStart`, `heatStart`, `matchedStart_heat`; **`not_mixingLengthAt_matched`**: with a gain `κ ≤ 1/8` and the matched start every allowed count makes the mixing input false; `kappa_le`, `not_mixingLengthAt_tiltSlope`, `kappaEx_le`, **`not_mixingLengthAt_heatKernel`**). Refutes the mixing input of the doors |
 | `YMGap/ModelRate.lean` | on `MixCount.lean`: **their lattice against the hierarchical model: `ModelBound` is the area law, refuted by a mass; the model's rate, linear in the coarse side and above a coupling, is what is left**. Theorem (`gauss_lt`; `MassAt` (physics), **`not_modelBound_of_mass`**: `ModelBound` is false at every flow, weight and constant given a mass at one coupling; `ModelRateAbove` (open), `modelRate_of_modelBound`, `SOTimeMixingAbove`, **`soTimeMixingAbove_of_modelRate`**, **`soTimeDefectAt_of_mixingAbove`** (`β₀ ≤ 875`), `jointExistenceWithGapAt₂_of_mixingAbove`, **`jointExistenceWithGapAt₂_of_modelRate`**, `_of_logTiltsRate`, `_of_tiltSlopeRate`; `CoexistenceOn` (physics), `not_soTimeMixing_of_coexistence`, `not_soTimeMixing_mixScale_of_coexistence`, `not_modelRate_zero_of_coexistence`; **`jointExistenceWithGapAt₂_of_heatKernelRate`**, **`heatKernelRate_blocked`**). On the route |
+| `YMGap/SU3Group.lean` | on `SpecialUnitary.lean` and `MixCount.lean`: **`SU(3)` as a simple `GaugeGroup`, its Casimir 18, and the Migdal–Kadanoff exponent at `SU(3)`: the mixing input is refuted at the matched start there too, the same `44 log 2/(3π²) = 1.030`**. Theorem (`det_exp_skew`; `gauge₃`, **`mem_lie_iff`**: the Lie algebra is `su(3)`; `sv`, `co`, `brk`, `br_sv`, `lie_eq`; `invariant_eq`, **`isSimple₃`**; `trace_adA`, `inner_AA`, **`casimir₃`**, **`slope₃`**: `33/(4π²)`; `cStar₃`, `mixingLengthAt₃_of_lt`, `not_mixingLengthAt₃_of_gt`; **`not_mixingLengthAt_start`** (any simple group, `Aκ < 2 log 2 · slope`), `gap₃`, **`not_mixingLengthAt_matched₃`**: gain `κ ≤ 3/16`, start `6/b`; `jointExistenceWithGapAt₃_of_terminal`, **`mixingByGroup_at₃`**). On the door `MixingByGroup` at `SU(3)` |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9820,6 +9821,39 @@ their action): between `β = 5.7` and `6.0`, `⟨χ₁⟩/3` jumps from `0.41` t
 the matched start: `heatKernelRate_blocked`. A shifted start would ask `ModelRateAbove` at a scale below their own
 correlation length. So the hierarchical line reaches the terminal only through a model whose one-loop coefficient is the
 true one.
+
+## `SU(3)`: a simple gauge group, Casimir 18, and the same exponent 1.030 (2026-11-24)
+
+Tom, 2026-11-24: "what about su3?", then "Yes, do both". Module `SU3Group`; standard axioms (checked 2026-11-24). Lab:
+`scratch_su3mk/su3mk.py`, `NOTES.md`.
+
+**Proved.**
+* **`SU(3)` is a simple `GaugeGroup`** (`gauge₃`, `isSimple₃`). `SpecialUnitary.suGauge 2` with its Lie algebra
+  `YM.Gauge.lie`, which is exactly the traceless skew-Hermitian matrices (`mem_lie_iff`). For this, `det e^X = e^{tr X}`
+  for skew-Hermitian `X` (`det_exp_skew`, through the spectral theorem; Mathlib has no `det_exp` at this pin).
+  Simplicity is in the eight real coordinates: `ad_H⁴ + ad_H²` projects on one root plane for `H = H₁`, `H₁ + H₂`,
+  `H₂`, a root-plane part gives `A_jk`, a Cartan element gives `S_jk`, and from `A₀₁` the brackets reach all eight.
+  The terminal quantifies over every simple `GaugeGroup`, so it asks `JointExistenceWithGapAt gauge₃`
+  (`jointExistenceWithGapAt₃_of_terminal`).
+* **Their Casimir at `SU(3)` is 18, `2N²`** (`casimir₃`, through their `trace_adjoint`: `tr(ad_{A₀₁}²) = −12`,
+  `‖A₀₁‖² = 2/3`), and **their slope is `33/(4π²) ≈ 0.836`** (`slope₃`). The mixing input at `mixScale c d q_b` is a
+  theorem below `c*₃ = 2π²/(33 log 2) ≈ 0.863` and false above it (`mixingLengthAt₃_of_lt`, `not_mixingLengthAt₃_of_gt`).
+* **The matched start refutes it at `SU(3)`** (`not_mixingLengthAt_matched₃`): with a gain `κ ≤ 3/16` and a start
+  `(6 + o(1))/b`, every count the door allows has `c ≥ 8/9 > c*₃`. The general form (`not_mixingLengthAt_start`, any
+  simple group): the input is false whenever `Aκ < 2 log 2 · slope`. On the door `MixingByGroup` at `SU(3)`, its
+  witness is never this scale (`mixingByGroup_at₃`).
+
+**The two numbers of the model, in the laboratory.** The start: their price `1 − Re tr u/3 ≈ |X|²/3` against the heat
+kernel's `e^{−|X|²/c}` gives `c₀ = 3/β = 6/b`, and `2N` at `SU(N)`. The gain: bond moving tilts the heat measure at `c/4`
+by `j³`, `j = Π_{α>0}(α/2)/sin(α/2)`, and to second order `R(c) = c + (N/16)c²`. Quadrature on the maximal torus gives
+`(R − c)/c² = 0.18797` at `c = 0.01`, falling to `3/16` (and to `1/8` at SU(2)). The gain falls to its limit as `c → 0`,
+so a gain valid near `0` is at most `3/16`. `κ` and the start are hypotheses of the Lean theorem; there is no `SU(3)`
+heat-kernel family in Lean (the analogue of `HeatFamily`).
+
+**What it says.** `A_N κ_N = N²/8` and `slope_N = 11N²/(12π²)`, so the ratio `2 log 2 · slope/(Aκ) = 44 log 2/(3π²) =
+1.030` is the same at every `SU(N)` and at `SO(3) × ℤ/2`. The Migdal–Kadanoff one-loop coefficient is 3% off the true
+one for every gauge group, so `MixCount`'s verdict is not an accident of `SO(3)`. A hierarchical model enters the door at
+any `SU(N)` only with the true one-loop coefficient. The door itself (`HierarchicalDoor`) is built at `SO(3) × ℤ/2` only.
 
 ## Build
 

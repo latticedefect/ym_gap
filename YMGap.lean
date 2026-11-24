@@ -304,6 +304,7 @@ import YMGap.HeatMeasure
 import YMGap.HeatFamily
 import YMGap.MixCount
 import YMGap.ModelRate
+import YMGap.SU3Group
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

@@ -305,6 +305,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HeatImages.lean` | on `HeatJacobi.lean`: **the images are positive, `ImagePos 1`: the SU(2) heat kernel is positive on `(0, π)` for `c ∈ (0, 1]`**. Theorem (`imgTerm`, `gF`, `imgTerm_eq`, `gF_lt`: `x e^{−x²/ε}` falls past `√(ε/2)`; `summable_pos`, `summable_neg`; `pair_pos`, **`imgSum_pos_far`**: mirror pairs about `π`; `pair_ge`, **`imgSum_pos_near`**: pairs `k, −k`, `H ≥ θ(1 − 16s/(1−s))`, `s = e^{−π²/ε} < 1/17`; **`imgSum_pos`**, **`imagePos_one`**, **`heat_pos`**, `jointExistenceWithGapAt₂_of_imageSlope`). On the route |
 | `YMGap/HeatTiltAway.lean` | on `HeatImages.lean`: **the tilt's slope away from `π`: the images move it by at most `800 e^{−π²/c_s}`**. Theorem (`sinh_le_mul_cosh`, `vcosh_sub_sinh_le`, `pairF`, `pairF_deriv_le`, `pairF_lip`; `qPair`, `pair_eq`, `Qsum`, `imgSum_eq_Q`: `H = θ(1 + Q)`; **`q_abs_le`**, **`q_lip`**: each pair `≤ 18 s^K`, Lipschitz `30 s^K` in `θ²`; `Q_abs_le`, `Q_lip`; `log_one_add_lip`; `sq_sub_le_h` (Jordan); `Psi`, **`imageSlope_away`**; `ImageSlopeNearPi` (open), **`imageSlope_of_parts`**, `jointExistenceWithGapAt₂_of_nearPi`). On the route |
 | `YMGap/HeatTiltBound.lean` | on `HeatTiltAway.lean`: **the tilt is bounded: `H_c⁴/(sin³θ H_{c/4}) ≤ 1024π¹¹/c⁴` on `(0, π)`, and `≥ 0.9` on `(0, π/2]`**. Theorem (`pair0_lower`, **`imgSum_ge_near_pi`**: `H_ε ≥ (π − θ)/2` on `[π/2, π)`; `pair_upper`, `odd_sq_le`, **`imgSum_le_near_pi`**: `H_ε ≤ 8π²(π − θ)/ε`; `rhat`, `tilt_eq_rhat`, **`rhat_le_near_pi`**, **`rhat_bounds_away`**, **`rhat_le`**). Inputs of the next step (the heat measure's facts, the gain with an exceptional set) |
+| `YMGap/HeatGainEx.lean` | on `HeatSlope.lean`: **the gain with an exceptional set near `π`: a slope on `(0, π/2]` only, the tilt bounded, the measure near `π` small**. Theorem (**`expTilt_le`**: the exponential tilt lowers the mean by `(λ/Z_b) varC`; `HeatLogTiltEx`, **`HeatLogTiltEx.bmMean_le`**: the bond-moved mean is at most `e^{−3c/16} − (λ/Z_b) varC + 2Me^{4λ}τ/(r₀(1−τ))`; **`HeatLogTiltEx.Rval_gain`**; `HeatLogTiltExBelow`, `RcapEx`, `kappaEx`, `RcapEx_mono`, `RcapEx_pos`, **`RcapEx_gain`**, **`jointExistenceWithGapAt₂_of_logTiltsEx`**). On the route |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9710,6 +9711,26 @@ bound on the tilt.
 at most `(4a²φ/ε) e^{−4πn(θ+πn)/ε}`. So `rhat = H_c⁴/(sin³θ H_{c/4}) ≤ 1024π¹¹/c⁴` near `π` (`rhat_le_near_pi`); away
 from `π`, `0.9 ≤ rhat ≤ 5` (`rhat_bounds_away`); and `rhat ≤ 1024π¹¹/c⁴` on `(0, π)` (`rhat_le`). The tilt is
 `tiltConst c · rhat` (`tilt_eq_rhat`).
+
+## The gain with an exceptional set near `π` (2026-11-24)
+
+Tom, 2026-11-23: "please in order". The first open item, step five. Module `HeatGainEx`; standard axioms (checked
+2026-11-24).
+
+**Proved.** `HeatLogTiltEx c λ`: a probability measure on `(0, π)` with the heat measure's two moments, and a positive
+tilt `r` whose log rises at least `λ` per unit of `1 − cos θ` on `(0, π/2]` only, with `r₀ ≤ r` there, `r ≤ M` on
+`(0, π)`, and the measure of `(π/2, π)` at most `τ ≤ 1/2`. Then the bond-moved mean is at most
+`e^{−3c/16} − (λ/Z_b) varC(c) + 2Me^{4λ}τ/(r₀(1 − τ))` (`HeatLogTiltEx.bmMean_le`). In Chebyshev's double integral the
+pairs in `(0, π/2]²` give at most `0` and the others at most `2Me^{4λ}` on a set of product measure at most `2τ`; the
+exponential tilt is `HeatGain`'s (`expTilt_le`). When the error is at most half the gain,
+`R ≥ c + (λ/(16 Z_b)) c² e^{−5c/16}` (`HeatLogTiltEx.Rval_gain`), and a family of such tilts on `(0, c_s]` gives the
+terminal at `SO(3) × ℤ/2` (`jointExistenceWithGapAt₂_of_logTiltsEx`), with `κ = λ e^{−5c_s/16}/(16 Z_b)`.
+
+**What it replaces.** `HeatSlope.TiltLogSlope` asks a slope on all of `(0, π)`; this door asks it on `(0, π/2]`, where
+it is proved for the actual kernel (`HeatTiltAway.imageSlope_away`), with the bounds of `HeatTiltBound` near `π`.
+
+**Open.** The actual family: the heat measure's facts (normalisation, the two moments, integrability, the tail mass
+near `π`, a positive bond-moved mean), then the error condition for `c ≤ c_s`.
 
 ## Build
 

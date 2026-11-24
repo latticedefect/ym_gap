@@ -295,6 +295,7 @@ import YMGap.HierarchicalDoor
 import YMGap.HeatDescent
 import YMGap.HeatGain
 import YMGap.HeatSlope
+import YMGap.HeatJacobi
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

@@ -60,7 +60,7 @@ def ModelBound (F : Flow) (w : ℝ → Weights) (c d C₁ : ℝ) : Prop :=
 
 /-- **The model gives `SOTimeMixing`.** -/
 theorem soTimeMixing_of_model {F : Flow} {w : ℝ → Weights} {qb c d S C₁ : ℝ}
-    (hD : F.DescentCount w qb c d) (hS : F.SBounded w S) (hB : ModelBound F w c d C₁)
+    (hD : F.DescentCount w qb c d) (hS : F.SBounded w S c d) (hB : ModelBound F w c d C₁)
     (hqb0 : 0 < qb) (hqb1 : qb < 1) (hS0 : 0 ≤ S) (hC₁ : 0 ≤ C₁) :
     SO3Defect.SOTimeMixing (mixScale c d qb) (C₁ * (2 * S / qb) * Real.exp (-Real.log qb)) := by
   intro β hβ n hn
@@ -106,7 +106,7 @@ theorem soTimeMixing_of_model {F : Flow} {w : ℝ → Weights} {qb c d S C₁ : 
 /-- **The terminal at `SO(3) × ℤ/2` from the hierarchical model**: the descent, their defect bounded by the model's,
 and the mixing length; the `ℤ/2` sectors are `CycleDoor`'s, proved. -/
 theorem jointExistenceWithGapAt₂_of_model {F : Flow} {w : ℝ → Weights} {qb c d S C₁ : ℝ}
-    (hD : F.DescentCount w qb c d) (hS : F.SBounded w S) (hB : ModelBound F w c d C₁)
+    (hD : F.DescentCount w qb c d) (hS : F.SBounded w S c d) (hB : ModelBound F w c d C₁)
     (hqb0 : 0 < qb) (hqb1 : qb < 1) (hS0 : 0 ≤ S) (hC₁ : 0 ≤ C₁)
     (hL : MixingLengthAt gauge₂ (mixScale c d qb)) :
     ConnectedStart.JointExistenceWithGapAt gauge₂ :=

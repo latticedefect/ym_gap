@@ -37,7 +37,7 @@ function, renormalised). The decimation is `TorusTwoD`'s exact `compress`.
 * **`hierP_le_of_base`**: once the flow's excited weight is below `q_b`, the defect at the coarse side `L` is at most
   `2 q_b^{L² − 1} s₁`.
 * `DescentCount F w q_b c d` (stage two's input, open): from the weight `w β` at coupling `β`, `⌈cβ + d⌉` steps bring
-  the excited weight below `q_b`. `SBounded F w S` (open): the excited sums `s₁` stay at most `S` along the flow.
+  the excited weight below `q_b`. `SBounded F w S c d` (open): at the descent step the excited sum `s₁` is at most `S`.
 * **`hier_mixing`: the hierarchical `SOTimeMixing`.** With both, at every coupling, on the coarse torus of side `L` at
   level `k₀(β) = ⌈cβ + d⌉`, the defect is at most `2 S q_b^{L² − 1}`, uniformly in `β`. The fine side is `n = 2^{k₀} L`, so
   the scale is `X(β) = 2^{⌈cβ + d⌉}`. **`hier_mixing_exp`**: the same in the form `(2S/q_b) e^{−Δ n/X}`,
@@ -130,23 +130,23 @@ excited weight below `q_b`. -/
 def DescentCount (w : ℝ → Weights) (qb c d : ℝ) : Prop :=
   ∀ β, 0 ≤ β → (F.iter (w β) (steps c d β)).q ≤ qb
 
-/-- **The excited sums stay bounded along the flow** (open). -/
-def SBounded (w : ℝ → Weights) (S : ℝ) : Prop :=
-  ∀ β, 0 ≤ β → ∀ k, (F.iter (w β) k).s 1 ≤ S
+/-- **The excited sums are bounded at the descent step** (open): at level `⌈cβ + d⌉` the sum `s₁` is at most `S`. -/
+def SBounded (w : ℝ → Weights) (S c d : ℝ) : Prop :=
+  ∀ β, 0 ≤ β → (F.iter (w β) (steps c d β)).s 1 ≤ S
 
 /-- **The hierarchical `SOTimeMixing`**: at every coupling, on the coarse torus of side `L` at level `⌈cβ + d⌉`, the
 defect is at most `2 S q_b^{L² − 1}`, uniformly in `β`. -/
-theorem hier_mixing {w : ℝ → Weights} {qb c d S : ℝ} (hD : F.DescentCount w qb c d) (hS : F.SBounded w S)
+theorem hier_mixing {w : ℝ → Weights} {qb c d S : ℝ} (hD : F.DescentCount w qb c d) (hS : F.SBounded w S c d)
     (hqb : 0 ≤ qb) {β : ℝ} (hβ : 0 ≤ β) {L : ℕ} (hL : 1 ≤ L) :
     F.hierP (w β) (steps c d β) L ≤ 2 * (qb ^ (L * L - 1) * S) := by
   have h := F.hierP_le_of_base (w β) (steps c d β) (hD β hβ) hL
   have hp : 0 ≤ qb ^ (L * L - 1) := pow_nonneg hqb _
   calc F.hierP (w β) (steps c d β) L ≤ 2 * (qb ^ (L * L - 1) * (F.iter (w β) (steps c d β)).s 1) := h
-    _ ≤ 2 * (qb ^ (L * L - 1) * S) := by gcongr; exact hS β hβ _
+    _ ≤ 2 * (qb ^ (L * L - 1) * S) := by gcongr; exact hS β hβ
 
 /-- **The same in `SOTimeMixing`'s shape**: `(2S/q_b) e^{−Δ L}`, `Δ = −log q_b`, with `L = n/X(β)` the side in units of
 the scale `X(β) = 2^{⌈cβ + d⌉}`. -/
-theorem hier_mixing_exp {w : ℝ → Weights} {qb c d S : ℝ} (hD : F.DescentCount w qb c d) (hS : F.SBounded w S)
+theorem hier_mixing_exp {w : ℝ → Weights} {qb c d S : ℝ} (hD : F.DescentCount w qb c d) (hS : F.SBounded w S c d)
     (hqb0 : 0 < qb) (hqb1 : qb ≤ 1) (hS0 : 0 ≤ S) {β : ℝ} (hβ : 0 ≤ β) {L : ℕ} (hL : 1 ≤ L) :
     F.hierP (w β) (steps c d β) L ≤ 2 * S / qb * Real.exp (-(-Real.log qb * L)) := by
   have h := F.hier_mixing hD hS hqb0.le hβ hL

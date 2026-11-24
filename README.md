@@ -298,6 +298,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/CompressionDoor.lean` | on `WilsonFlip.lean`, `PeriodRateConnected.lean`: **the compression door: block down the `E₈` ladder to the flip's base**. Theorem; Conjecture (`CompressionAt`, `DescentAt`, `FamilyCompression`, open). `P`, `compression_iterate`, `doublingDefect_le_uniform`, `timeDefect_le_uniform`, `periodRateAt_of_compression`. Doors: `jointExistenceWithGapAt_of_compression`, `jointExistenceWithGapConnected_of_compression`; `familyPeriodRateConnected_of_compression`; `stiffDecorrelationAt_of_aboveFlip` (P3 open only above the flip's range); with a prime scale and vacuum corrections: `corr`, `CompressionCorrAt`, `DescentQAt`, `corr_iterate`, `corr_sum_le`, `periodRateAt_of_compressionCorr`, `jointExistenceWithGapAt_of_compressionCorr`, `FamilyCompressionCorr`, `jointExistenceWithGapConnected_of_compressionCorr`, `compressionCorr_of_compression`, `familyCompressionCorr_of_compression` |
 | `YMGap/HierarchicalMK.lean` | on `TorusTwoD.lean`: **the hierarchical model: the time defect of `SO(3) ⊕ 1₄` under an exact Migdal–Kadanoff flow, stage one**. Theorem (`Flow`, `step`, `iter`, `hierP`; `hierP_succ`: exact compression, the next level at `L` is the bond-moved weight at `2L`; `hierP_id`; `hierP_le_of_base`; `hier_mixing`, `hier_mixing_exp`: from `DescentCount` and `SBounded` (open, stage two), the defect at level `⌈cβ + d⌉` is at most `(2S/q_b) e^{−Δ n/X(β)}`, `X = 2^{⌈cβ+d⌉}`, uniformly in `β`). Off the route |
 | `YMGap/HierarchicalDoor.lean` | on `HierarchicalMK.lean`, `SO3Defect.lean`, `CycleDoor.lean`: **the hierarchical model wired to the terminal at `SO(3) × ℤ/2`**. Theorem (`scale`, `mixScale`; `ModelBound` (open: their `SO(3) ⊕ 1₄` defect bounded by the model's); `soTimeMixing_of_model`: `DescentCount`, `SBounded`, `ModelBound` give `SO3Defect.SOTimeMixing`; `jointExistenceWithGapAt₂_of_model`: with `MixingLengthAt gauge₂`, the terminal at `SO(3) × ℤ/2`). On the route |
+| `YMGap/HeatDescent.lean` | on `HierarchicalDoor.lean`: **stage two: the descent count of the heat-kernel Migdal–Kadanoff flow, from a one-step gain**. Theorem (`descent_reach`: a map with `R c ≥ c + κc²` below `c_s` reaches `c_s` in `(1 + κc_s)/(κc₀)` steps; `cOf`, `heatFlow`, `HeatShaped`, `cOf_step`, `step_heatShaped`, `cOf_iter`; `descentCount_heat`, `sBounded_heat`; `jointExistenceWithGapAt₂_of_heatGain`: the terminal at `SO(3) × ℤ/2` from the gain, `ModelBound` and the mixing length). On the route |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9539,6 +9540,25 @@ defect bounded by the model's, open) give `SO3Defect.SOTimeMixing` (`soTimeMixin
 `MixingLengthAt gauge₂` the terminal at `SO(3) × ℤ/2` through `CycleDoor`'s proved `ℤ/2` input
 (`jointExistenceWithGapAt₂_of_model`). The mixing length is marginal at the laboratory's `c`: `mixScale` sits 3% above
 the asymptotic-freedom exponent.
+
+## Stage two: the descent count of the heat-kernel flow, from a one-step gain (2026-11-23)
+
+Tom, 2026-11-23: "Yes, push and go". Module `HeatDescent`; standard axioms (checked 2026-11-23). Lab: `scratch_so3/heat_gain.py`.
+
+**The laboratory.** On the heat-kernel weights decimation is exact (`c ↦ 4c`). Bond moving, projected back to the family, is
+`c ↦ c/4` at leading order, so one step `c ↦ R(c)` is marginal. The gain is `R(c) − c = c²/8 + …` (`(R − c)/c²` is
+0.1254 at `c = 0.02`, at least 0.125 up to `c = 6`).
+
+**Proved.**
+* A map with a one-step gain `R c ≥ c + κc²` below `c_s` (and `R c ≥ c`) reaches `c_s` in `(1 + κc_s)/(κc₀)` steps
+  (`descent_reach`): about `(1 + κc_s)β/(2κ)` from `c₀ ≈ 2/β`, `≈ 4.5β` at `κ = 1/8`, the laboratory's count.
+* On the heat-kernel flow the parameter runs as `Rᵏ c₀` and the weights stay heat-shaped (`cOf_iter`). So the gain gives
+  `DescentCount` and `SBounded` (`descentCount_heat`, `sBounded_heat`).
+* With `ModelBound` and the mixing length, the terminal at `SO(3) × ℤ/2` (`jointExistenceWithGapAt₂_of_heatGain`).
+
+**Open.** The gain itself for the concrete heat-kernel step: one inequality on one real function, the Fourier coefficient
+of a fourth power of the three-sphere's heat kernel (measured `κ = 1/8`). Then `ModelBound` (their lattice against the
+model) and the mixing length (marginal).
 
 ## Build
 

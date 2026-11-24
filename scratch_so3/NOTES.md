@@ -40,3 +40,22 @@ The flip's base is `β = log(19/17)/2 = 0.0556` (`WilsonFlip`, every group), whe
 * **Not shown.** That the true 4D lattice obeys the MK recursion. Bond moving is bounded from one side only, and
   `BondMoving` shows a two-sided sandwich cannot give the defect. The step from this model to their lattice is
   `CompressionAt`.
+
+## The heat-kernel Migdal–Kadanoff map and its gain (`heat_gain.py`, `heat_gain.out`)
+
+On `TorusTwoD`'s heat-kernel weights `a_n = e^{−(c/4) n(n+2)}` decimation is exact (`c ↦ 4c`). Bond moving `w ↦ w⁴` leaves
+the family; matching `a₁` (`a₂` for `SO(3) ⊕ 1₄`) projects it back. One step is then `c ↦ R(c)`.
+
+| c | 0.02 | 0.05 | 0.1 | 0.2 | 0.4 | 0.8 | 1.5 | 3 | 6 |
+|---|---|---|---|---|---|---|---|---|---|
+| `(R − c)/c²`, SU(2) | 0.1254 | 0.1261 | 0.1271 | 0.1293 | 0.1340 | 0.1448 | 0.1697 | 0.2592 | 0.2949 |
+| `(R − c)/c²`, `SO(3) ⊕ 1₄` | 0.1254 | 0.1261 | 0.1271 | 0.1293 | 0.1340 | 0.1875 | 0.6589 | 0.6895 | 0.4230 |
+
+* **The heat-kernel step is marginal at leading order** (bond moving `c/4`, decimation `4c`). The gain is
+  `R(c) − c = c²/8 + …`, positive at every `c` tested.
+* **The projection is accurate at weak coupling.** The next coefficient of `w⁴` agrees with the heat weight's to 10⁻⁴ for
+  `c ≤ 0.4`. It drifts at strong coupling, where the descent has already reached the base.
+* **The gain gives the count.** `1/c` falls by about `1/8` per step, so from `c₀ ≈ 2/β` the base is reached in about
+  `8/c₀ = 4β` steps: `scratch_mkflow`'s `4β − 2`. In Lean: `HeatDescent.descent_reach` (`(1 + κc_s)/(κc₀)` steps),
+  `descentCount_heat`, `sBounded_heat`, and the terminal at `SO(3) × ℤ/2` from the gain,
+  `jointExistenceWithGapAt₂_of_heatGain`.

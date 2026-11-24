@@ -1,6 +1,7 @@
 import YMGap.SectorCyclesQ
 import YMGap.SectorProduct
 import YMGap.BlockProduct
+import YMGap.CycleDoor
 
 /-!
 # The sectors of a block product split, and the door at `G₀ × ℤ_q` (2026-11-24)
@@ -30,8 +31,15 @@ that the group is block-diagonal and that the centre twist sits in one block. Th
    and the second factor's sector time defects along every family.
 6. **At `G₀ × ℤ_q`.** **`jointExistenceWithGapAt_cyclesQ`**: at a simple `gaugeProd G₀ (ZqG q)`, the terminal from
    the time defect of `G₀` at `w₁β` and, for the `ℤ_q` part at `w₂β`, the cycle sums of `SectorCyclesQ` (positive
-   at the periods `n` and `2n`, with `2 log S_e(n) − log S_e(2n) ≤ e^{−ΔP}`). It is the `ℤ_q` form of
+   at the periods `n` and `2n`, with `2 log S_e(n) − log S_e(2n) ≤ e^{−ΔP}`; `BlockHalvesQ`). It is the `ℤ_q` form of
    `SectorCycles.jointExistenceWithGapAt₂_cycles`.
+7. **On the route** (Tom: "it should connect on the route"). P4 cut at `SO(3) × ℤ/2` and at the block products:
+   `IsBlockZq`, `BlockZqInput` (the two halves at every simple `G₀ × ℤ_q`), `SOInput₂` (the time defect of
+   `SO(3) ⊕ 1₄`, the only input of `CycleDoor.jointExistenceWithGapAt₂_of_SO`), `ComponentsOffBlock` (P4 at the
+   other groups with several components); `jointExistenceWithGapAt_of_blockZq`; **`componentsTerminal_of_blockZq`**:
+   `DoorWiring.ComponentsTerminal` from the three; **`jointExistenceWithGap_of_blockZq`**: the terminal from the
+   connected terminal and the three. This door puts this file, `SectorCyclesQ`, and the record's `ℤ/2` sector chain
+   (`SectorCycles`, `CycleDoor`, `CycleDefect`, `TimeCover`, `CycleCount`, `SignedTail`, `SectorProduct`, …) on a route.
 
 ## What it does not
 
@@ -40,9 +48,9 @@ that the group is block-diagonal and that the centre twist sits in one block. Th
   (P4a's `CentralComponents`, with `z = diag(1, e^{2πi/q})`) when `G₀` is connected is a reading, not proved here.
 * The `ℤ_q` cycle sums' bounds, steps (C)–(E) for `ℤ_q`, are open; at `q = 2` the record has them on its own
   embedding (`CycleDoor`).
-* **On no route, and why.** The doors here conclude the terminal at one group (`JointExistenceWithGapAt`), as
-  `SectorProduct.jointExistenceWithGapAt₂` does; the terminal over all groups needs P4a at every group with central
-  components.
+* The door of §7 does not weaken P4 at the other groups: `ComponentsOffBlock` is P4 there, and the connected terminal
+  is a hypothesis. What it removes from P4 are `SO(3) × ℤ/2` (down to `SOInput₂`) and the block products `G₀ × ℤ_q`
+  (down to `BlockZqInput`).
 
 Standard axioms (checked 2026-11-24).
 -/
@@ -407,22 +415,28 @@ end door
 /-! ## 6. At `G₀ × ℤ_q`: the door with the cycle sums -/
 
 open SectorCyclesQ in
-/-- **The terminal at a simple `G₀ × ℤ_q` from the time defect of `G₀` and the `ℤ_q` cycle sums**: along every
-family, the time defect of `G₀` at `w₁β` falling like `e^{−ΔP}`, and for every sheet coordinate and sector `e` the
-`ℤ_q` cycle sums at `w₂β` positive at the periods `n` and `2n` with `2 log S_e(n) − log S_e(2n) ≤ e^{−ΔP}`. -/
+/-- **The two halves at `G₀ × ℤ_q`** (open): along every family, the time defect of `G₀` at `w₁β` falling like
+`e^{−ΔP}`, and for every sheet coordinate and sector `e` the `ℤ_q` cycle sums at `w₂β` positive at the periods `n`
+and `2n` with `2 log S_e(n) − log S_e(2n) ≤ e^{−ΔP}`. -/
+def BlockHalvesQ (G₀ : Gauge) (q : ℕ) [NeZero q] : Prop :=
+  ∀ C : YM.Family (prodGauge G₀ (ZqG q)), C.Makes → C.path.levels.clock.kernel.penalty = 1 →
+    ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S →
+      (∃ Δ : ℝ, 0 < Δ ∧ ∀ᶠ x in o.fuse, SliceDoubling.defect (G := G₀) (n := C.side x.1 x.2) YM.timeAxis
+        (w₁ G₀ (ZqG q) * C.beta x.1 x.2) (C.side x.1 x.2).val ≤ Real.exp (-(Δ * ((C.S.period x.2 : ℕ+) : ℕ)))) ∧
+      (∃ Δ : ℝ, 0 < Δ ∧ ∀ᶠ x in o.fuse, ∀ (s : Per (C.side x.1 x.2)) (e : ZMod q × ZMod q × ZMod q),
+        0 < cycleSumQ q (C.side x.1 x.2) (w₂ G₀ (ZqG q) * C.beta x.1 x.2) ax0 ax1 ax2 s e (C.side x.1 x.2) ∧
+        0 < cycleSumQ q (C.side x.1 x.2) (w₂ G₀ (ZqG q) * C.beta x.1 x.2) ax0 ax1 ax2 s e (2 * C.side x.1 x.2) ∧
+        2 * Real.log (cycleSumQ q (C.side x.1 x.2) (w₂ G₀ (ZqG q) * C.beta x.1 x.2) ax0 ax1 ax2 s e
+            (C.side x.1 x.2))
+          - Real.log (cycleSumQ q (C.side x.1 x.2) (w₂ G₀ (ZqG q) * C.beta x.1 x.2) ax0 ax1 ax2 s e
+            (2 * C.side x.1 x.2))
+          ≤ Real.exp (-(Δ * ((C.S.period x.2 : ℕ+) : ℕ))))
+
+open SectorCyclesQ in
+/-- **The terminal at a simple `G₀ × ℤ_q` from the two halves** (`BlockHalvesQ`): the time defect of `G₀` and
+the `ℤ_q` cycle sums. -/
 theorem jointExistenceWithGapAt_cyclesQ (G₀ : Gauge) (q : ℕ) [NeZero q] (hg : (gaugeProd G₀ (ZqG q)).IsSimple)
-    (h : ∀ C : YM.Family (prodGauge G₀ (ZqG q)), C.Makes → C.path.levels.clock.kernel.penalty = 1 →
-      ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S →
-        (∃ Δ : ℝ, 0 < Δ ∧ ∀ᶠ x in o.fuse, SliceDoubling.defect (G := G₀) (n := C.side x.1 x.2) YM.timeAxis
-          (w₁ G₀ (ZqG q) * C.beta x.1 x.2) (C.side x.1 x.2).val ≤ Real.exp (-(Δ * ((C.S.period x.2 : ℕ+) : ℕ)))) ∧
-        (∃ Δ : ℝ, 0 < Δ ∧ ∀ᶠ x in o.fuse, ∀ (s : Per (C.side x.1 x.2)) (e : ZMod q × ZMod q × ZMod q),
-          0 < cycleSumQ q (C.side x.1 x.2) (w₂ G₀ (ZqG q) * C.beta x.1 x.2) ax0 ax1 ax2 s e (C.side x.1 x.2) ∧
-          0 < cycleSumQ q (C.side x.1 x.2) (w₂ G₀ (ZqG q) * C.beta x.1 x.2) ax0 ax1 ax2 s e (2 * C.side x.1 x.2) ∧
-          2 * Real.log (cycleSumQ q (C.side x.1 x.2) (w₂ G₀ (ZqG q) * C.beta x.1 x.2) ax0 ax1 ax2 s e
-              (C.side x.1 x.2))
-            - Real.log (cycleSumQ q (C.side x.1 x.2) (w₂ G₀ (ZqG q) * C.beta x.1 x.2) ax0 ax1 ax2 s e
-              (2 * C.side x.1 x.2))
-            ≤ Real.exp (-(Δ * ((C.S.period x.2 : ℕ+) : ℕ))))) :
+    (h : BlockHalvesQ G₀ q) :
     ConnectedStart.JointExistenceWithGapAt (gaugeProd G₀ (ZqG q)) := by
   refine jointExistenceWithGapAt_prod hg (ez_central q) (ez_pow_q q) fun C hm hp o S F =>
     ⟨(h C hm hp o S F).1, ?_⟩
@@ -441,5 +455,54 @@ theorem jointExistenceWithGapAt_cyclesQ (G₀ : Gauge) (q : ℕ) [NeZero q] (hg 
     exact mul_pos (pow_pos hq _) h2
   · rw [brickSectorDefect_cycles_q hβ _ _ _ _ _ _ h1.ne' h2.ne']
     exact h3
+
+/-! ## 7. On the route: P4 cut at `SO(3) × ℤ/2` and at the block products `G₀ × ℤ_q` -/
+
+open SectorCyclesQ (ZqG)
+
+/-- **A block product `G₀ × ℤ_q`.** -/
+def IsBlockZq (g : GaugeGroup) : Prop := ∃ (G₀ : Gauge) (q : ℕ) (_ : NeZero q), g = gaugeProd G₀ (ZqG q)
+
+/-- **The input at the block products** (open): the two halves at every simple `G₀ × ℤ_q`. -/
+def BlockZqInput : Prop := ∀ (G₀ : Gauge) (q : ℕ) [NeZero q], (gaugeProd G₀ (ZqG q)).IsSimple → BlockHalvesQ G₀ q
+
+open TwoComponent in
+/-- **The input at `SO(3) × ℤ/2`** (open): the time defect of `SO(3) ⊕ 1₄` along every family, the only input
+`CycleDoor.jointExistenceWithGapAt₂_of_SO` asks. -/
+def SOInput₂ : Prop :=
+  ∀ C : YM.Family G₂, C.Makes → C.path.levels.clock.kernel.penalty = 1 →
+    ∀ (o : YM.Extraction.Order) (S : YM.Table C.book), YM.Spec.Final C o S →
+      ∃ Δ : ℝ, 0 < Δ ∧ ∀ᶠ x in o.fuse, SliceDoubling.defect (G := SO) (n := C.side x.1 x.2) YM.timeAxis
+        (C.beta x.1 x.2) (C.side x.1 x.2).val ≤ Real.exp (-(Δ * ((C.S.period x.2 : ℕ+) : ℕ)))
+
+/-- **P4 off these groups** (open): the terminal at every simple group with several components other than
+`SO(3) × ℤ/2` and the block products `G₀ × ℤ_q`. -/
+def ComponentsOffBlock : Prop :=
+  ∀ g : GaugeGroup, g.IsSimple → ¬ ConnectedStart.ConnectedGroup g → g ≠ TwoComponent.gauge₂ → ¬ IsBlockZq g →
+    ConnectedStart.JointExistenceWithGapAt g
+
+/-- **The terminal at a block product `G₀ × ℤ_q`**, from the block input, through `jointExistenceWithGapAt_cyclesQ`. -/
+theorem jointExistenceWithGapAt_of_blockZq (hb : BlockZqInput) {g : GaugeGroup} (hg : g.IsSimple)
+    (h : IsBlockZq g) : ConnectedStart.JointExistenceWithGapAt g := by
+  obtain ⟨G₀, q, _, rfl⟩ := h
+  exact jointExistenceWithGapAt_cyclesQ G₀ q hg (hb G₀ q hg)
+
+/-- **P4 cut at `SO(3) × ℤ/2` and at the block products**: `DoorWiring.ComponentsTerminal` from the input at
+`SO(3) × ℤ/2` (through `CycleDoor`), the block input (through the `ℤ_q` cycle sums) and P4 off these groups. -/
+theorem componentsTerminal_of_blockZq (hs : SOInput₂) (hb : BlockZqInput) (ho : ComponentsOffBlock) :
+    DoorWiring.ComponentsTerminal := by
+  intro g hg hnc
+  by_cases h2 : g = TwoComponent.gauge₂
+  · subst h2
+    exact CycleDoor.jointExistenceWithGapAt₂_of_SO hs
+  · by_cases h : IsBlockZq g
+    · exact jointExistenceWithGapAt_of_blockZq hb hg h
+    · exact ho g hg hnc h2 h
+
+/-- **The door**: the terminal from the connected terminal, the input at `SO(3) × ℤ/2`, the block input, and P4 off
+these groups. -/
+theorem jointExistenceWithGap_of_blockZq (hc : ConnectedStart.JointExistenceWithGapConnected) (hs : SOInput₂)
+    (hb : BlockZqInput) (ho : ComponentsOffBlock) : JointExistenceWithGap :=
+  DoorWiring.jointExistenceWithGap_of_connected hc (componentsTerminal_of_blockZq hs hb ho)
 
 end YangMills.SectorProductQ

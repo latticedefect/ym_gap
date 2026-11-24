@@ -303,6 +303,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HeatSlope.lean` | on `HeatGain.lean`: **the slope of the bond-moving tilt: one curvature factor per Myers–Perry plane**. Theorem (`kcurv_nonneg`, `phiC_mono`, `curvature_slope`: `3 log(θ/sin θ)` rises at least `1` per unit of `1 − cos θ`; `curvature_slope_planes`; `gaussian_cancels`: bond moving over the kernel at `c/4` leaves the curvature factor cubed; `su2_one_plane`, `su3_three_planes`; `chebyshev_weighted`; `HeatLogTilt`, `bmMean_le`, `Rval_gain`: a tilt whose log rises at least `λ` gives `R ≥ c + (λ/(8Z_b))c²e^{−5c/16}`, no normalisation; `Rcap`, `Rcap_gain`, `jointExistenceWithGapAt₂_of_logTilts`: only `c ≤ c_s` needed, the flow stops above; `heatClass`, `tilt`, `heatMeasure`, `HeatMeasureFacts`, `TiltLogSlope` (open), `ofHeat`, `jointExistenceWithGapAt₂_of_tiltSlope`; `oneImage_logSlope`: the kernel without its images has the slope with `λ = 1`). On the route |
 | `YMGap/HeatJacobi.lean` | on `HeatSlope.lean`: **the heat kernel as its images: the Jacobi bridge, and the slope in image form**. Theorem (`sSum`, `imgSum`, `jacK`; `jacobiTheta₂'_eq_sSum`, **`sSum_eq`**: the character sum is its image sum, from Mathlib's `jacobiTheta₂'_functional_equation`; **`heatClass_eq_img`**, **`tilt_eq_img`**: the tilt is a constant times `H_c⁴/(sin³θ H_{c/4})`, the Gaussians cancel; `log_tilt_eq`; `ImagePos`, `ImageSlope` (open); `heat_pos_of_image`, **`tiltLogSlope_of_image`**, `jointExistenceWithGapAt₂_of_images`). On the route |
 | `YMGap/HeatImages.lean` | on `HeatJacobi.lean`: **the images are positive, `ImagePos 1`: the SU(2) heat kernel is positive on `(0, π)` for `c ∈ (0, 1]`**. Theorem (`imgTerm`, `gF`, `imgTerm_eq`, `gF_lt`: `x e^{−x²/ε}` falls past `√(ε/2)`; `summable_pos`, `summable_neg`; `pair_pos`, **`imgSum_pos_far`**: mirror pairs about `π`; `pair_ge`, **`imgSum_pos_near`**: pairs `k, −k`, `H ≥ θ(1 − 16s/(1−s))`, `s = e^{−π²/ε} < 1/17`; **`imgSum_pos`**, **`imagePos_one`**, **`heat_pos`**, `jointExistenceWithGapAt₂_of_imageSlope`). On the route |
+| `YMGap/HeatTiltAway.lean` | on `HeatImages.lean`: **the tilt's slope away from `π`: the images move it by at most `800 e^{−π²/c_s}`**. Theorem (`sinh_le_mul_cosh`, `vcosh_sub_sinh_le`, `pairF`, `pairF_deriv_le`, `pairF_lip`; `qPair`, `pair_eq`, `Qsum`, `imgSum_eq_Q`: `H = θ(1 + Q)`; **`q_abs_le`**, **`q_lip`**: each pair `≤ 18 s^K`, Lipschitz `30 s^K` in `θ²`; `Q_abs_le`, `Q_lip`; `log_one_add_lip`; `sq_sub_le_h` (Jordan); `Psi`, **`imageSlope_away`**; `ImageSlopeNearPi` (open), **`imageSlope_of_parts`**, `jointExistenceWithGapAt₂_of_nearPi`). On the route |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9671,6 +9672,27 @@ For `c_s ≤ 1` the terminal at `SO(3) × ℤ/2` through `HeatSlope`'s door need
 (`jointExistenceWithGapAt₂_of_imageSlope`).
 
 **Open.** `ImageSlope`; the rest of `HeatMeasureFacts` (the measure, its two moments, integrability).
+
+## The tilt's slope away from `π` (2026-11-24)
+
+Tom, 2026-11-23: "please in order". The first open item, step three. Module `HeatTiltAway`; standard axioms (checked
+2026-11-24).
+
+**Proved.** For `c ∈ (0, c_s]`, `c_s ≤ 1`, on `(0, π/2]`, the log of the actual tilt rises at least `1 − 800 e^{−π²/c_s}`
+per unit of `1 − cos θ` (`imageSlope_away`): at least `0.2`, and `→ 1` as `c_s → 0`.
+* `H_ε(θ) = θ(1 + Q_ε(θ))`, with `Q_ε` the sum over `K ≥ 1` of the images `K` and `−K` together,
+  `q_K = 2e^{−4π²K²/ε}(cosh(aθ) − b sinh(aθ)/θ)` (`pair_eq`, `imgSum_eq_Q`).
+* On `(0, π/2]` with `ε ≤ 1`: `|q_K| ≤ 18 s^K` and `|q_K(x) − q_K(y)| ≤ 30 s^K (x² − y²)`, `s = e^{−π²/ε}` (`q_abs_le`,
+  `q_lip`). The derivative of each pair is explicit (`|f'| ≤ θ cosh(aθ)(a² + ba³/3)`); no derivative of a series is
+  taken. Then `x² − y² ≤ (π²/2)Δ(1 − cos)` (Jordan) and `HeatSlope.curvature_slope` for the image `K = 0`.
+
+**The whole slope.** `ImageSlopeNearPi c_s λ` (open) is the same statement on `[π/2, π)`. With `λ ≤ 1 − 800σ` the two
+halves give `HeatJacobi.ImageSlope` (`imageSlope_of_parts`), and the terminal at `SO(3) × ℤ/2` through `HeatSlope`'s door
+needs only `ImageSlopeNearPi` on the slope's side (`jointExistenceWithGapAt₂_of_nearPi`).
+
+**Open.** `ImageSlopeNearPi`: near `π` the two nearest images cancel and the tilt is governed by
+`sinh⁴ψ/(ψ³ sinh 4ψ)`, `ψ = 2π(π − θ)/c`; the laboratory puts the slope there at `10¹¹`–`10¹⁷` for `c = 0.005`. Then the
+rest of `HeatMeasureFacts`.
 
 ## Build
 

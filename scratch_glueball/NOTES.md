@@ -64,3 +64,36 @@ the same size.
    would need its own object.
 3. **Predictions before looking.** All SU(2) and SU(3) states in these tables have now been seen. A rule should
    predict several of them at once from one principle, with its significance computed as here.
+
+## The third A₁⁺⁺ state against the E₈ ladder (2026-11-23)
+
+Tom, 2026-11-23: "what happens if it is bounded by the phi closure the quasi crystal of the e8 node with the eslcer sloan
+projecition why its confied and resonances via holmony"; "holographic resonance". Data: `data.json`, `SU2_AT_A1pp_tower`
+(Athenodorou–Teper 2021, Table 23, read from the PDF text).
+
+**Before.** SU(2) `0⁺⁺*/0⁺⁺ = 6.126/3.781 = 1.620(14)` is near `φ = 1.618`. That was noticed after the tables were read, so it
+is post hoc. Zamolodchikov's E₈ masses run `1, φ, 2cos(π/30) = 1.989, 2.405, …`. In the session the third was named as the
+next test, `3.781 × 1.989 = 7.52√σ`, before Table 23 was read. It was not written into the record before now.
+
+**Table 23.** SU(2)'s continuum A₁⁺⁺ states are 3.781(23), 6.126(38) and **7.54(10)**.
+* **E₈.** The third ratio is 1.994(29), 0.2σ from 1.989.
+* **The hard-wall holographic model.** It puts 0⁺⁺ masses at the zeros of `J₂` (5.136, 8.417, 11.620), with ratios 1.639
+  and 2.262. Its second ratio is 1.3σ off; its third, `8.55√σ`, is 10σ off.
+
+**The caveat, from the source.** The authors' Table 33 assigns the third A₁⁺⁺ state, with E⁺⁺ ex2, T₁⁺⁺ and T₂⁺⁺ states,
+to the 4⁺⁺ ground state. Their text: it is "most likely part of the nonet" of the 4⁺⁺, "if not then it would probably be the
+third scalar glueball". Their Table 34 lists no third 0⁺⁺ for SU(2).
+* SU(2)'s candidate partners are E⁺⁺ ex2 7.722(82), T₂⁺⁺ ex2 8.23(10), and T₁⁺⁺ 8.14(10) / 8.46(12).
+* So the match holds only on the source's less likely reading, the third scalar.
+
+**Against chance and the other groups.**
+* **Chance.** One pre-named target, hit within 1σ, in a plausible range of ratios of about `[1.7, 2.6]`, is about 1 in 15.
+* **SU(3).** `0⁺⁺*/0⁺⁺ = 1.720(16)` is 6σ from φ. So the φ ratio is SU(2)'s, not every SU(N)'s.
+
+**Predictions, if E₈ governs SU(2)'s scalar channel.** A fourth 0⁺⁺ at `2.405 × 3.781 = 9.09√σ`, and no scalar between 7.54
+and 9.09. A lattice separation of the 4⁺⁺ from the third scalar would also settle the state at 7.54.
+
+**Reading, not shown.** SU(2)'s centre is Z₂. Its deconfinement is in the Ising class (Svetitsky–Yaffe). Zamolodchikov's E₈
+is the 2D Ising model in a magnetic field. The chain from the 4D theory, through its projection to 2D (`scratch_projection`)
+and the centre vortices' piercings of the plane as Ising spins, to E₈ in a field, is a conjecture. Nothing in the record
+derives it.

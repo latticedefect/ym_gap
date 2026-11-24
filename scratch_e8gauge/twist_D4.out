@@ -1,0 +1,8 @@
+D4 on L/6L: 41472 triangles, of them 288 carry the twist cocycle (ω = 1)
+  β = 0.15 (hot start), λ up: F_tw =         0.22   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:      13.62      -1.19     -14.54;  ⟨U⟩ at λ = 0, 1: 0.1612 0.1584
+  β = 0.15 (hot start), λ down: F_tw =         0.52   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:      14.28       0.89     -13.95;  ⟨U⟩ at λ = 0, 1: 0.1598 0.1585
+  β = 0.15: F_tw ≈ 0.37 (up 0.22, down 0.52); per twisted triangle 0.0013; e^(−F_tw) = 6.921e-01
+  β = 0.4 (cold start), λ up: F_tw =       168.66   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:     228.16     201.32     -22.64;  ⟨U⟩ at λ = 0, 1: 0.9891 0.9713
+  β = 0.4 (cold start), λ down: F_tw =       170.56   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:     228.40     207.08     -18.72;  ⟨U⟩ at λ = 0, 1: 0.9892 0.9708
+  β = 0.4: F_tw ≈ 169.61 (up 168.66, down 170.56); per twisted triangle 0.5889; e^(−F_tw) = 2.179e-74
+/opt/homebrew/bin/python3 scratch_e8gauge/twist.py D4 6 0.15:hot,0.4:cold 40   1.73s user 0.02s system 99% cpu 1.751 total

@@ -1,0 +1,14 @@
+E8 on L/3L: 14696640 triangles, of them 714420 carry the twist cocycle (ω = 1)
+  β = 0.03 (hot start), λ up: F_tw =        -4.43   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:    1323.48       4.32   -1323.99;  ⟨U⟩ at λ = 0, 1: 0.0308 0.0278
+  β = 0.03 (hot start), λ down: F_tw =        -3.61   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:    1312.76      -8.81   -1318.22;  ⟨U⟩ at λ = 0, 1: 0.0308 0.0278
+  β = 0.03: F_tw ≈ -4.02 (up -4.43, down -3.61); per twisted triangle -0.0000; e^(−F_tw) = 5.568e+01
+  β = 0.05 (hot start), λ up: F_tw =        -1.86   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:    3868.13      21.98   -3867.15;  ⟨U⟩ at λ = 0, 1: 0.0542 0.0490
+  β = 0.05 (hot start), λ down: F_tw =        -2.72   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:    3870.78       5.66   -3873.01;  ⟨U⟩ at λ = 0, 1: 0.0543 0.0490
+  β = 0.05: F_tw ≈ -2.29 (up -1.86, down -2.72); per twisted triangle -0.0000; e^(−F_tw) = 9.876e+00
+  β = 0.06 (cold start), λ up: F_tw =     48409.87   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:   85090.89   75126.69  -20833.02;  ⟨U⟩ at λ = 0, 1: 0.9925 0.8942
+  β = 0.06 (cold start), λ down: F_tw =     48407.12   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:   85097.21   75090.85  -20724.06;  ⟨U⟩ at λ = 0, 1: 0.9925 0.8944
+  β = 0.06: F_tw ≈ 48408.49 (up 48409.87, down 48407.12); per twisted triangle 0.0678; e^(−F_tw) = 0.000e+00
+  β = 0.1 (cold start), λ up: F_tw =     85570.50   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:  142874.18  140682.64  -21529.77;  ⟨U⟩ at λ = 0, 1: 0.9999 0.9189
+  β = 0.1 (cold start), λ down: F_tw =     84368.29   ⟨Σ_tw 2βU⟩ at λ = 0, ½, 1:  142874.15  140679.73  -25667.14;  ⟨U⟩ at λ = 0, 1: 0.9999 0.9163
+  β = 0.1: F_tw ≈ 84969.40 (up 85570.50, down 84368.29); per twisted triangle 0.1189; e^(−F_tw) = 0.000e+00
+/opt/homebrew/bin/python3 scratch_e8gauge/twist.py E8 3  40 20 9  1570.62s user 10.31s system 99% cpu 26:24.65 total

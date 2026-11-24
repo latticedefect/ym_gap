@@ -34,8 +34,9 @@ there, and redoes `MixCount`'s exponent check at `SU(3)`.
    (`gap₃`: `9/8 < 33 log 2/(2π²)` is `mk_above`).
 
 6. **On the routes.** `jointExistenceWithGapAt₃_of_terminal`: the terminal asks `JointExistenceWithGapAt gauge₃`.
-   `mixingByGroup_at₃`: the door `MixingExponent.MixingByGroup` has a witness at `SU(3)`, and it is not the
-   heat-kernel model's scale at the matched start.
+   `SU(3)` is connected and its door through `StiffnessConnected.MixingByConnectedGroup` is in `SU3Connected`. (An
+   earlier `mixingByGroup_at₃` sat on `MixingExponent.MixingByGroup`, which `SO3Defect.not_mixingByGroup` refutes; it
+   is removed.)
 
 ## The two numbers of the model at `SU(3)` (laboratory, `scratch_su3mk`)
 
@@ -602,19 +603,5 @@ theorem not_mixingLengthAt_matched₃ {κ cs c d qb : ℝ} (hκ : 0 < κ) (hκ3 
 theorem jointExistenceWithGapAt₃_of_terminal (h : JointExistenceWithGap) :
     ConnectedStart.JointExistenceWithGapAt gauge₃ :=
   ConnectedStart.jointExistenceWithGap_iff.mp h gauge₃ isSimple₃
-
-/-- **The door `MixingByGroup` at `SU(3)`**: its input there is a pair `(X, K)` with `MixingLengthAt gauge₃ X`, and
-that `X` is never the heat-kernel model's scale `mixScale c d q_b` of a count at the matched start with a gain
-`κ ≤ 3/16`. -/
-theorem mixingByGroup_at₃ (h : MixingByGroup) :
-    ∃ (X : ℝ → ℝ) (K : ℝ), PinnedMixingAt gauge₃ X K ∧ MixingLengthAt gauge₃ X ∧
-      ∀ {κ cs c d qb : ℝ} {c₀ : ℝ → ℝ}, 0 < κ → κ ≤ 3 / 16 → 0 ≤ cs → (∀ b, 0 ≤ b → 0 < c₀ b) →
-        (∀ b, 0 ≤ b → (1 + κ * cs) / (κ * c₀ b) ≤ c * b + d) →
-        (∀ ε : ℝ, 0 < ε → ∃ b₁ : ℝ, ∀ b, b₁ ≤ b → c₀ b ≤ (6 + ε) / b) → 0 < qb → qb < 1 →
-        X ≠ HierarchicalDoor.mixScale c d qb := by
-  obtain ⟨X, K, hP, hL⟩ := h gauge₃ isSimple₃
-  refine ⟨X, K, hP, hL, ?_⟩
-  intro κ cs c d qb c₀ hκ hκ3 hcs hpos hcd hM hq0 hq1 hX
-  exact not_mixingLengthAt_matched₃ hκ hκ3 hcs hpos hcd hM hq0 hq1 (hX ▸ hL)
 
 end YangMills.SU3Group

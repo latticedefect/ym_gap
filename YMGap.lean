@@ -72,6 +72,7 @@ import YMGap.FoldBlock
 import YMGap.GoldenClosure
 import YMGap.TimeCompression
 import YMGap.HolographicGrowth
+import YMGap.FoldTerminal
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring
@@ -310,6 +311,7 @@ import YMGap.HeatFamily
 import YMGap.MixCount
 import YMGap.ModelRate
 import YMGap.SU3Group
+import YMGap.SU3Connected
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

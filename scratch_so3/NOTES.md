@@ -1,0 +1,42 @@
+# The SO(3) ⊕ 1₄ time defect: Migdal–Kadanoff on their weight (2026-11-23)
+
+Tom, 2026-11-23: "Yes, aim there", at the one input left at `SO(3) × ℤ/2` after `CycleDoor.cycleInput₂` (the `ℤ/2` cycle
+sums, proved): `SO3Defect.SOTimeMixing X K`, the time defect of `SO(3) ⊕ 1₄` at most `K e^{−n/X(2β)}` at every coupling
+and every side `n ≥ X(2β)`, with `MixingLengthAt gauge₂ X`. A laboratory, not a proof. Files: `mk_so3.py`, `mk_so3.out`.
+
+## The weight
+
+`SO3Lift.price_ad`: their SO price of `ad U` is `(4 − (Re tr U)²)/7 = (4/7) sin²θ` on the class angle of `U ∈ SU(2)`. Their
+weight `e^{−β · price}` is the SU(2) class function `e^{−(4β/7) sin²θ}`, even under `U ↦ −U`, so only integer spins carry
+it (`a_{1/2} = 5·10⁻¹⁷` at `β = 5`). At small fields it is the fundamental action at `β_F = 8β/7`, so asymptotic freedom
+predicts a correlation length `e^{(3π²/11)(8/7)β} = e^{3.08 β}`.
+
+## Results
+
+`scratch_mkflow`'s step (bond moving `w ↦ w⁴`, then decimation `a_j ↦ a_j⁴`), on the adjoint coefficient `a₁`:
+
+| β | 2 | 4 | 6 | 8 | 10 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|---|
+| `a₁` at the start | 0.108 | 0.238 | 0.373 | 0.495 | 0.593 | 0.667 | 0.761 | 0.814 | 0.847 |
+| steps to `a₁ < 0.1` | 1 | 9 | 18 | 27 | 36 | 45 | 64 | 82 | 100 |
+| steps to the flip's base | 3 | 10 | 20 | 29 | 38 | 47 | 65 | 84 | 102 |
+
+The flip's base is `β = log(19/17)/2 = 0.0556` (`WilsonFlip`, every group), where `a₁ = 0.00266`.
+
+* **Compression reaches the base from every coupling.** In this approximation the time defect of `SO(3) ⊕ 1₄` falls to
+  the strong-coupling regime, where the record proves it decays, after a number of blockings linear in `β`.
+* **The count is `4.56 β + O(1)`,** so the scale is `2^{4.56β} = e^{3.16β}`, within 3% of asymptotic freedom's `e^{3.08β}`.
+  This is the same agreement as for SU(2)'s fundamental weight (`scratch_mkflow`).
+
+## What it says, against the door
+
+* The hierarchical model, where bond moving and decimation are exact, carries `SOTimeMixing` with `X` at the
+  asymptotic-freedom scale. So the open input is right in kind: a defect that decays on the correlation length, from
+  every coupling.
+* `MixingExponent`'s verdict stands. The exponential door `X = C₀e^{κb}` holds for the families only when
+  `2κ · slope < 1`, and a mixing length is at least a correlation length, which sits at the exponent. The MK scale is 3%
+  above it. So the door with a pure exponential is marginal, and `soTimeDefectAt_of_mixing` with the true scale (two-loop
+  running included) is the form to aim at.
+* **Not shown.** That the true 4D lattice obeys the MK recursion. Bond moving is bounded from one side only, and
+  `BondMoving` shows a two-sided sandwich cannot give the defect. The step from this model to their lattice is
+  `CompressionAt`.

@@ -85,3 +85,20 @@ Bond moving is `ρ_c` tilted by `r_c = w_c⁴/w_{c/4}`. If `r_c` rises on `(0, �
 * **The bound is the gain at weak coupling.** `a → 1` as `c → 0`, and `(16/3) a Var e^{3c/16} → c²/8`. In Lean (`HeatGain`):
   quantitative Chebyshev (`chebyshev_quant`), `Var ≥ (3/128)c²e^{−c/2}` (`varC_ge`), and `R ≥ c + (m/8)c²e^{−5c/16}` for a tilt
   of slope `m` (`Rval_gain`). The slope itself, for the actual heat kernel, is not proved.
+
+## The edge at θ → π and the log-slope (`tilt_edge.py`, `tilt_logslope.py`)
+
+`tilt_mp.py` and `tilt_slope.py` used uniform grids of 300–600 points. At small `c` they did not resolve `π − θ ~ c`,
+where the `k = 0` and `k = −1` images cancel. `tilt_edge.py` computes `df/dh` pointwise from the image sum (80 digits) on
+a grid dense near `0` (scale `√c`) and near `π` (down to `10⁻¹² c`).
+
+* **The edge is steep, not flat.** At `c = 0.005` the slope of the normalised tilt is `7.8·10¹⁷` at `π − 10⁻⁹c`,
+  `3.0·10¹³` at `π − c`. The minimum is always at `θ → 0`: 0.99907 (`c = 0.005`), 0.98139 (0.1), 0.92670 (0.4), 0.35056 (6),
+  about `1 − 3c/16` at small `c`, the normalisation `1/⟨(θ/sin θ)³⟩`.
+* **`tilt_logslope.py`: the log-slope** `Λ = (d log r/dθ)/sin θ`, the quantity `HeatSlope.TiltLogSlope` asks, with no
+  normalisation. Its minimum is `1` at `θ → 0` for every `c` from 0.005 to 0.4, the curvature factor's
+  (`3 log(θ/sin θ)`, `HeatSlope.curvature_slope`). The images move it by at most `5·10⁻⁶⁹` on `(0, π/2]` for `c ≤ 0.1`,
+  `10⁻⁴⁰` at `c = 0.2`, `1.4·10⁻¹⁹` at `c = 0.4`.
+* **Near `π`, two images.** With `φ = π − θ` and `ψ = 2πφ/c`, the two nearest images give
+  `r ∝ [π sinh ψ − φ cosh ψ]⁴/(sin³φ [π sinh 4ψ − φ cosh 4ψ])`; the Gaussians cancel here too. At leading order this is
+  `(2π/c)³ sinh⁴ψ/(ψ³ sinh 4ψ)`, which falls in `ψ` (log-derivative `4 coth ψ − 3/ψ − 4 coth 4ψ < 0`), so `r` rises toward `π`.

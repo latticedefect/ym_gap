@@ -300,6 +300,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HierarchicalDoor.lean` | on `HierarchicalMK.lean`, `SO3Defect.lean`, `CycleDoor.lean`: **the hierarchical model wired to the terminal at `SO(3) × ℤ/2`**. Theorem (`scale`, `mixScale`; `ModelBound` (open: their `SO(3) ⊕ 1₄` defect bounded by the model's); `soTimeMixing_of_model`: `DescentCount`, `SBounded`, `ModelBound` give `SO3Defect.SOTimeMixing`; `jointExistenceWithGapAt₂_of_model`: with `MixingLengthAt gauge₂`, the terminal at `SO(3) × ℤ/2`). On the route |
 | `YMGap/HeatDescent.lean` | on `HierarchicalDoor.lean`: **stage two: the descent count of the heat-kernel Migdal–Kadanoff flow, from a one-step gain**. Theorem (`descent_reach`: a map with `R c ≥ c + κc²` below `c_s` reaches `c_s` in `(1 + κc_s)/(κc₀)` steps; `cOf`, `heatFlow`, `HeatShaped`, `cOf_step`, `step_heatShaped`, `cOf_iter`; `descentCount_heat`, `sBounded_heat`; `jointExistenceWithGapAt₂_of_heatGain`: the terminal at `SO(3) × ℤ/2` from the gain, `ModelBound` and the mixing length). On the route |
 | `YMGap/HeatGain.lean` | on `HeatDescent.lean`: **the gain of the heat-kernel Migdal–Kadanoff step, from the tilt of bond moving**. Theorem (`chebyshev_quant`: Chebyshev's correlation inequality, quantitative; `pair_of_slope`; `varC_eq`, `varC_ge`: `Var(cos θ) ≥ (3/128)c²e^{−c/2}`; `HeatTilt`, `bmMean_le`, `Rval_ge`, `Rval_gain`: a tilt rising with slope `m` in `1 − cos θ` gives `R ≥ c + (m/8)c²e^{−5c/16}`; `HeatTiltFamily`, `Rfam_mono`, `Rfam_pos`, `Rfam_gain`; `jointExistenceWithGapAt₂_of_tilts`: the terminal at `SO(3) × ℤ/2` from the tilts, `ModelBound` and the mixing length). On the route |
+| `YMGap/HeatSlope.lean` | on `HeatGain.lean`: **the slope of the bond-moving tilt: one curvature factor per Myers–Perry plane**. Theorem (`kcurv_nonneg`, `phiC_mono`, `curvature_slope`: `3 log(θ/sin θ)` rises at least `1` per unit of `1 − cos θ`; `curvature_slope_planes`; `gaussian_cancels`: bond moving over the kernel at `c/4` leaves the curvature factor cubed; `su2_one_plane`, `su3_three_planes`; `chebyshev_weighted`; `HeatLogTilt`, `bmMean_le`, `Rval_gain`: a tilt whose log rises at least `λ` gives `R ≥ c + (λ/(8Z_b))c²e^{−5c/16}`, no normalisation; `Rcap`, `Rcap_gain`, `jointExistenceWithGapAt₂_of_logTilts`: only `c ≤ c_s` needed, the flow stops above; `heatClass`, `tilt`, `heatMeasure`, `HeatMeasureFacts`, `TiltLogSlope` (open), `ofHeat`, `jointExistenceWithGapAt₂_of_tiltSlope`; `oneImage_logSlope`: the kernel without its images has the slope with `λ = 1`). On the route |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9590,6 +9591,42 @@ two moments agree with the characters to every digit printed. The bound `(16/3) 
 SU(2)). What is not proved is the slope: `df_c/dh ≥ m(c) ≥ 0` on `(0, π)`, and `≥ m₀ > 0` on `(0, c_s]` (the laboratory:
 `m₀ = 0.926` on `(0, 0.4]`, so `κ ≈ 0.107`). It is one property of the three-sphere's heat kernel, from its image sum. Then
 `ModelBound` and the mixing length (marginal).
+
+## The slope of the tilt: one curvature factor per Myers–Perry plane (2026-11-23)
+
+Tom, 2026-11-23: "Yes, the slope"; "we changed to myers perry"; "are we not using it now or what". Module `HeatSlope`;
+standard axioms (checked 2026-11-23). Labs: `scratch_so3/tilt_edge.py`, `tilt_logslope.py`. `HeatGain` now carries the
+log step as `gain_of_mean_le`, `gain_sq_of_mean_le`.
+
+**The mechanism.** The heat kernel of a compact group is a Gaussian in the class angle times one curvature factor per
+rotation plane of the adjoint action, plus images. SU(2) has one plane, `(3 − 1)/2`, Myers–Perry's count at `D = 3`
+(`su2_one_plane`); SU(3) has three, `(8 − 2)/2`, the count at `D = 8` with its half left over (`su3_three_planes`).
+Bond moving takes the fourth power, and the kernel at `c/4` has the Gaussian's fourth power. So the Gaussians cancel
+exactly (`gaussian_cancels`), and the leading tilt is the curvature factor cubed, `(θ/sin θ)³` for SU(2).
+
+**Proved.**
+* `3 log(θ/sin θ)` rises at least `1` per unit of `1 − cos θ` on `(0, π)` (`curvature_slope`). The derivative is
+  `k(θ)/(θ sin θ)`, `k = 3 sin θ − 3θ cos θ − θ sin²θ ≥ 0`, since `k' = sin θ((θ − sin θ) + 2θ(1 − cos θ))`. Plane by
+  plane for any number of planes (`curvature_slope_planes`). So the kernel without its images has the slope with
+  `λ = 1` at every `c` (`oneImage_logSlope`): the gain's `κ = 1/8` from the geometry of one plane.
+* In log form the slope needs no normalisation. If `log r` rises at least `λ` per unit of `1 − cos θ`, then `r` is the
+  exponential tilt `e^{λ(1 − cos θ)}` times a rising factor, and Chebyshev with a weight (`chebyshev_weighted`) puts the
+  bond-moved mean below the exponential tilt's. That one is `HeatGain`'s tilt with slope `λ/Z`, `Z ≤ 1 + (3c/32)(e^{2λ} − 1)`
+  (convexity). So `R ≥ c + (λ/(8Z_b))c²e^{−5c/16}` (`HeatLogTilt.Rval_gain`).
+* Only `c ≤ c_s` is needed. The flow stops above `c_s` (`Rcap`), and the gain on `(0, c_s]` with
+  `κ = λe^{−5c_s/16}/(8Z_b)` gives the terminal at `SO(3) × ℤ/2` (`jointExistenceWithGapAt₂_of_logTilts`). For the actual
+  kernel, `heatClass`, `tilt`, `heatMeasure`: the classical facts (`HeatMeasureFacts`) and the slope (`TiltLogSlope`) give
+  the tilts (`ofHeat`) and the terminal (`jointExistenceWithGapAt₂_of_tiltSlope`).
+
+**The laboratory.** From the image sum in 80 digits, the actual log-slope `(d log r/dθ)/sin θ` has its minimum `1` at
+`θ → 0`. For `c ≤ 0.4` the images move it by less than `10⁻¹⁹` on `(0, π/2]`, and near `π` it is large. The earlier
+grids had not resolved `π − θ ~ c` at small `c`; `tilt_edge.py` does, and the slope there is `10¹¹`–`10¹⁷` at
+`c = 0.005`.
+
+**Open.** `TiltLogSlope c_s λ` for some `λ > 0`: the image correction. It is exponentially small away from `π`. Near `π`
+the two nearest images cancel, and the tilt is governed by `sinh⁴ψ/(ψ³ sinh 4ψ)`, `ψ = 2π(π − θ)/c`, which falls in `ψ`.
+`HeatMeasureFacts` is classical and not formalized. Then `ModelBound`, now asked of the stopped flow, and the mixing
+length (marginal).
 
 ## Build
 

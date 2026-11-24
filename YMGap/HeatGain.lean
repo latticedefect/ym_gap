@@ -154,7 +154,47 @@ theorem varC_ge {c : ℝ} (hc : 0 ≤ c) : 3 / 128 * c ^ 2 * Real.exp (-(c / 2))
 theorem varC_nonneg {c : ℝ} (hc : 0 ≤ c) : 0 ≤ varC c :=
   le_trans (by positivity) (varC_ge hc)
 
-/-! ## 3. A tilt at one parameter -/
+/-! ## 3. A mean below the heat mean gains -/
+
+/-- **A mean below `e^{−3c/16} − s varC(c)` gains at least `(16/3) s varC(c) e^{3c/16}`**:
+`−(16/3) log M ≥ c + (16/3) s varC(c) e^{3c/16}`. -/
+theorem gain_of_mean_le {c s M : ℝ} (hpos : 0 < M) (hle : M ≤ Real.exp (-(3 * c / 16)) - s * varC c) :
+    c + 16 / 3 * s * varC c * Real.exp (3 * c / 16) ≤ -(16 / 3) * Real.log M := by
+  set E := Real.exp (-(3 * c / 16)) with hE
+  have hE0 : 0 < E := Real.exp_pos _
+  have hEinv : E * Real.exp (3 * c / 16) = 1 := by rw [hE, ← Real.exp_add]; simp
+  set x := s * varC c * Real.exp (3 * c / 16) with hx
+  have hfac : E - s * varC c = E * (1 - x) := by
+    rw [hx]
+    have : s * varC c = s * varC c * (E * Real.exp (3 * c / 16)) := by rw [hEinv, mul_one]
+    nlinarith
+  have h1x : 0 < 1 - x := by
+    have : 0 < E * (1 - x) := by rw [← hfac]; linarith
+    exact pos_of_mul_pos_right this hE0.le
+  have hlog : Real.log M ≤ Real.log (E * (1 - x)) := Real.log_le_log hpos (by rw [← hfac]; exact hle)
+  rw [Real.log_mul hE0.ne' h1x.ne', hE, Real.log_exp] at hlog
+  have hl := Real.log_le_sub_one_of_pos h1x
+  nlinarith
+
+/-- **The same in powers of `c`**: `−(16/3) log M ≥ c + (s/8) c² e^{−5c/16}` for `c ≥ 0`, `s ≥ 0`. -/
+theorem gain_sq_of_mean_le {c s M : ℝ} (hc : 0 ≤ c) (hs : 0 ≤ s) (hpos : 0 < M)
+    (hle : M ≤ Real.exp (-(3 * c / 16)) - s * varC c) :
+    c + s / 8 * c ^ 2 * Real.exp (-(5 * c / 16)) ≤ -(16 / 3) * Real.log M := by
+  have h := gain_of_mean_le hpos hle
+  have hv := varC_ge hc
+  have hexp : Real.exp (-(c / 2)) * Real.exp (3 * c / 16) = Real.exp (-(5 * c / 16)) := by
+    rw [← Real.exp_add]; ring_nf
+  have e3 : 0 ≤ Real.exp (3 * c / 16) := (Real.exp_pos _).le
+  have hs' : 0 ≤ 16 / 3 * s := by positivity
+  have : s / 8 * c ^ 2 * Real.exp (-(5 * c / 16)) ≤ 16 / 3 * s * varC c * Real.exp (3 * c / 16) := by
+    calc s / 8 * c ^ 2 * Real.exp (-(5 * c / 16))
+        = 16 / 3 * s * (3 / 128 * c ^ 2 * Real.exp (-(c / 2))) * Real.exp (3 * c / 16) := by
+          rw [← hexp]; ring
+      _ ≤ 16 / 3 * s * varC c * Real.exp (3 * c / 16) :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hv hs') e3
+  linarith
+
+/-! ## 4. A tilt at one parameter -/
 
 /-- **The heat measure at `c/4`, tilted by bond moving.** -/
 structure HeatTilt (c : ℝ) where
@@ -237,45 +277,16 @@ theorem bmMean_le : T.bmMean ≤ Real.exp (-(3 * c / 16)) - T.slope * varC c := 
   linarith
 
 /-- **The step gains at least `(16/3) m varC(c) e^{3c/16}`.** -/
-theorem Rval_ge : c + 16 / 3 * T.slope * varC c * Real.exp (3 * c / 16) ≤ T.Rval := by
-  have hle := T.bmMean_le
-  have hpos : 0 < T.bmMean := T.bm_pos
-  set E := Real.exp (-(3 * c / 16)) with hE
-  have hE0 : 0 < E := Real.exp_pos _
-  have hEinv : E * Real.exp (3 * c / 16) = 1 := by rw [hE, ← Real.exp_add]; simp
-  set x := T.slope * varC c * Real.exp (3 * c / 16) with hx
-  have hfac : E - T.slope * varC c = E * (1 - x) := by
-    rw [hx]
-    have : T.slope * varC c = T.slope * varC c * (E * Real.exp (3 * c / 16)) := by rw [hEinv, mul_one]
-    nlinarith
-  have h1x : 0 < 1 - x := by
-    have : 0 < E * (1 - x) := by rw [← hfac]; linarith
-    exact pos_of_mul_pos_right this hE0.le
-  have hlog : Real.log T.bmMean ≤ Real.log (E * (1 - x)) := Real.log_le_log hpos (by rw [← hfac]; exact hle)
-  rw [Real.log_mul hE0.ne' h1x.ne', hE, Real.log_exp] at hlog
-  have hl := Real.log_le_sub_one_of_pos h1x
-  unfold Rval
-  nlinarith
+theorem Rval_ge : c + 16 / 3 * T.slope * varC c * Real.exp (3 * c / 16) ≤ T.Rval :=
+  gain_of_mean_le T.bm_pos T.bmMean_le
 
 /-- **The gain in powers of `c`**: `R ≥ c + (m/8) c² e^{−5c/16}` for `c ≥ 0`. -/
-theorem Rval_gain (hc : 0 ≤ c) : c + T.slope / 8 * c ^ 2 * Real.exp (-(5 * c / 16)) ≤ T.Rval := by
-  have h := T.Rval_ge
-  have hv := varC_ge hc
-  have hm := T.slope_nonneg
-  have hexp : Real.exp (-(c / 2)) * Real.exp (3 * c / 16) = Real.exp (-(5 * c / 16)) := by
-    rw [← Real.exp_add]; ring_nf
-  have : T.slope / 8 * c ^ 2 * Real.exp (-(5 * c / 16))
-      ≤ 16 / 3 * T.slope * varC c * Real.exp (3 * c / 16) := by
-    have e3 : 0 ≤ Real.exp (3 * c / 16) := (Real.exp_pos _).le
-    calc T.slope / 8 * c ^ 2 * Real.exp (-(5 * c / 16))
-        = 16 / 3 * T.slope * (3 / 128 * c ^ 2 * Real.exp (-(c / 2))) * Real.exp (3 * c / 16) := by
-          rw [← hexp]; ring
-      _ ≤ 16 / 3 * T.slope * varC c * Real.exp (3 * c / 16) := by gcongr
-  linarith
+theorem Rval_gain (hc : 0 ≤ c) : c + T.slope / 8 * c ^ 2 * Real.exp (-(5 * c / 16)) ≤ T.Rval :=
+  gain_sq_of_mean_le hc T.slope_nonneg T.bm_pos T.bmMean_le
 
 end HeatTilt
 
-/-! ## 4. The family and the terminal -/
+/-! ## 5. The family and the terminal -/
 
 /-- **A tilt at every parameter `c > 0`.** -/
 def HeatTiltFamily : Type := ∀ c : ℝ, 0 < c → HeatTilt c

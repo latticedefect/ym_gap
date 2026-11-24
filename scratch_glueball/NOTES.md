@@ -97,3 +97,28 @@ and 9.09. A lattice separation of the 4⁺⁺ from the third scalar would also s
 is the 2D Ising model in a magnetic field. The chain from the 4D theory, through its projection to 2D (`scratch_projection`)
 and the centre vortices' piercings of the plane as Ising spins, to E₈ in a field, is a conjecture. Nothing in the record
 derives it.
+
+## The scalar ratio across N (2026-11-23)
+
+Tom, 2026-11-23: "so the other reason could be the 2d blackholes spinning in e8 are making 3d spacetime"; "and higher due
+to werid blackhole shit". Athenodorou–Teper 2021, Tables 23, 24 and 38 (`data.json`; SU(3)'s A₁⁺⁺ tower read from Table 24).
+
+| group | `0⁺⁺*/0⁺⁺` | third A₁⁺⁺ / ground |
+|---|---|---|
+| SU(2) | 1.620(14) | 1.994(29) (7.54) |
+| SU(3) | 1.720(16) | 2.167(35) (7.38), then 2.207(21) (7.515) |
+| SU(∞) | 1.903(18) | — |
+
+* **The ratio rises with N,** toward the large-N theory, where holography is expected to apply.
+* **The thesis's Chebyshev dictionary** (Ch9 §9.1.2c) pairs the weak force with `2cos(π/5) = φ` and the strong with
+  `2cos(π/6) = √3`. SU(2) is 0.1σ from `φ`, SU(3) 0.8σ from `√3`. This was noticed after reading, so it is post hoc. Near 2
+  the values `2cos(π/n)` are about 0.02 apart, which is the size of the errors, so SU(∞)'s 1.90 (`2cos(π/10) = 1.902`)
+  cannot test anything.
+* **A test that failed.** If SU(3)'s tower were the A-type ladder with Coxeter number 6 (masses `sin(aπ/6)/sin(π/6)`:
+  1, √3, 2), its third state would sit at `2 × 3.405 = 6.81√σ`. The table has no A₁⁺⁺ state between 5.855 and 7.38, and
+  the third is at ratio 2.167. That ladder is ruled out. SU(2)'s E₈ ladder survives on its third state only on the
+  source's less likely reading (above).
+* **The holographic reading, not computed here.** In the holographic models of confinement the extra dimension is the
+  scale. Confinement is that dimension capping off at the tip of a cigar, a Euclidean 2D black hole, and the glueballs
+  are its normal modes. The running 2D coupling of `scratch_projection` is the radial profile in that reading. Those
+  models are large-N supergravity computations; none of their ratios is computed or compared here.

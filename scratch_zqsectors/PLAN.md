@@ -23,7 +23,9 @@ Tom: "The ℤ_q gas (#1)". Goal: discharge the ℤ_q half of `SectorProductQ.Blo
 - [x] (C) `QGas` (2026-11-24, with (C')): : `G(τ) = Σ_s Gas.value Clash (A_τ) s` for any `D : Matrix C F (ZMod q)`; `|A_τ(γ)| ≤ (Σ_{a≠0} w a)^{|γ|}`;
       exact polymers have `A_τ = A_0`.
 - [x] (C') readiness on the torus with four periods (in `QGas`: `pat_xd2q` makes the record's geometry apply; `log_xGq`, `xGq_pos`).
-- [ ] (D1) `SmallExactQ`. (D2) tail. (D3) time cover.
+- [x] (D1) `SmallExactQ`: `exact_of_card_lt`, `act_eq_of_small_slab`. (D2) tail, in the same file: `log_xGq_sub_le`
+      (`QGas.ready_of_le` makes the comparison gas `t^{|γ|}` ready).
+- [ ] (D3) time cover.
 - [ ] (E) `CycleCountQ`, `CycleDefectQ`, `CycleDoorQ`: the ℤ_q half of `BlockHalvesQ` along every family.
 - [ ] simplicity of `gaugeProd SO (ZqG q)` (as `TwoComponent.isSimple₂`).
 

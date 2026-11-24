@@ -32,7 +32,8 @@ the restrictions of a closed field to them are closed, since a cube meets at mos
 * On the torus with four periods: `wq_zero`, `wq_neg`, **`xGq_eq_gas`**, `abs_xact_le`, **`xact_eq_of_exact`**.
 * Readiness, for `q ≥ 2`: **`pat_xd2q`** (the `ℤ_q` cube coboundary has the nonzero pattern of the `ℤ/2` one, so the
   record's geometry applies: `adj_eq`), `bases`, `polySupp`, **`tests`**, `linked`, **`coverNumber_le`**,
-  `rooted_le`, `yq` (the single-face weight `y_q(β) = Σ_{a≠0} w_β(a)`), **`hit`**, **`ready`**, `total_eq`;
+  `rooted_le`, `yq` (the single-face weight `y_q(β) = Σ_{a≠0} w_β(a)`), **`hit_of_le`**, **`ready_of_le`** (any activity
+  bounded by `y^{|γ|}`), `hit`, `ready`, `total_eq`;
   **`log_xGq`**: on a torus whose periods are multiples of `N`, under `486² K y_q e^{81(a+1)} ≤ 1/2`, `G(τ)` is real
   and `log G(τ) = Gas.logSum (Clash) (A_τ)` for every `ℤ_q` field `τ`; **`xGq_pos`**: `G(τ) > 0`.
 
@@ -646,18 +647,16 @@ def yq (q : ℕ) [NeZero q] (β : ℝ) : ℝ := ∑ a ∈ univ.filter (fun a : Z
 omit [Fact (1 < q)] in
 lemma yq_nonneg (β : ℝ) : 0 ≤ yq q β := sum_nonneg fun a _ => (wq_pos β a).le
 
-/-- **The hit condition**: per site, the polymers whose support holds it, weighed with the cover penalty. -/
-theorem hit {β c : ℝ} (hc : 0 ≤ c) (hCt : (486 : ℝ) ^ 2 * (yq q β * Real.exp (81 * c)) ≤ 1 / 2)
-    (τ : XFace x → ZMod q) :
-    Ac.Hit (polySupp hN) 0 (fun γ => ‖act (xd2q q x) (wq q β) τ γ‖) c
-      (972 * fib hN * (yq q β * Real.exp (81 * c))) := by
+/-- **The hit condition** for any activity bounded by `y^{|γ|}`: per site, the polymers whose support holds it,
+weighed with the cover penalty. -/
+theorem hit_of_le {y c : ℝ} (hy : 0 ≤ y) (hc : 0 ≤ c) (hCt : (486 : ℝ) ^ 2 * (y * Real.exp (81 * c)) ≤ 1 / 2)
+    (v : Poly (xd2q q x) → ℝ) (hv : ∀ γ, ‖v γ‖ ≤ y ^ γ.1.card) :
+    Ac.Hit (polySupp hN) 0 (fun γ => ‖v γ‖) c (972 * fib hN * (y * Real.exp (81 * c))) := by
   intro z
-  set y := yq q β with hydef
-  have hy : 0 ≤ y := yq_nonneg β
   set t := y * Real.exp (81 * c) with htdef
   have ht : 0 ≤ t := by positivity
   set f : Poly (xd2q q x) → ℝ := fun γ => if z ∈ polySupp hN γ then
-    ‖act (xd2q q x) (wq q β) τ γ‖ * Real.exp (c * coverNumber 0 (polySupp hN γ)) else 0 with hf
+    ‖v γ‖ * Real.exp (c * coverNumber 0 (polySupp hN γ)) else 0 with hf
   have hf0 : ∀ γ, 0 ≤ f γ := fun γ => by simp only [hf]; split_ifs <;> positivity
   refine ⟨hf0, Summable.of_finite, ?_⟩
   rw [tsum_fintype]
@@ -668,9 +667,9 @@ theorem hit {β c : ℝ} (hc : 0 ≤ c) (hCt : (486 : ℝ) ^ 2 * (yq q β * Real
     · obtain ⟨b, hb, hs⟩ := halo_spec.mp hz
       obtain ⟨p, hp, rfl⟩ := mem_image.mp hb
       have hpn : p ∈ nearFaces hN z := mem_filter.mpr ⟨mem_univ _, hs⟩
-      have hle : ‖act (xd2q q x) (wq q β) τ γ‖ * Real.exp (c * coverNumber 0 (polySupp hN γ)) ≤ t ^ γ.1.card := by
+      have hle : ‖v γ‖ * Real.exp (c * coverNumber 0 (polySupp hN γ)) ≤ t ^ γ.1.card := by
         rw [htdef, mul_pow, ← Real.exp_nat_mul]
-        refine mul_le_mul (abs_xact_le x β τ γ) (Real.exp_le_exp.mpr ?_) (by positivity) (pow_nonneg hy _)
+        refine mul_le_mul (hv γ) (Real.exp_le_exp.mpr ?_) (by positivity) (pow_nonneg hy _)
         have := coverNumber_le hN γ
         have h' : (coverNumber 0 (polySupp hN γ) : ℝ) ≤ 81 * γ.1.card := by exact_mod_cast this
         nlinarith
@@ -689,18 +688,38 @@ theorem hit {β c : ℝ} (hc : 0 ≤ c) (hCt : (486 : ℝ) ^ 2 * (yq q β * Real
         mul_le_mul_of_nonneg_right (by exact_mod_cast card_nearFaces hN z) (by positivity)
     _ = 972 * fib hN * t := by push_cast; ring
 
-/-- **Their hit condition holds** with cover radius `0`, `δ = 1`, when `486² K y_q e^{81(a+1)} ≤ 1/2`. -/
+/-- **Their hit condition holds** for any activity bounded by `y^{|γ|}`, with cover radius `0`, `δ = 1`, when
+`486² K y e^{81(a+1)} ≤ 1/2`. -/
+theorem ready_of_le {y a : ℝ} (hy : 0 < y) (ha : 0 ≤ a)
+    (hsmall : (486 : ℝ) ^ 2 * fib hN * (y * Real.exp (81 * (a + 1))) ≤ 1 / 2) (v : Poly (xd2q q x) → ℝ)
+    (hv : ∀ γ, ‖v γ‖ ≤ y ^ γ.1.card) :
+    Trees.Ready (polySupp hN) 0 (fun γ => ‖v γ‖) a (972 * fib hN * (y * Real.exp (81 * (a + 1)))) 1
+      (4 * (972 * fib hN * (y * Real.exp (81 * (a + 1))))) := by
+  have hK : (1 : ℝ) ≤ fib hN := by exact_mod_cast one_le_fib hN
+  have hpos : 0 < y * Real.exp (81 * (a + 1)) := by positivity
+  have hsmall' : (486 : ℝ) ^ 2 * (y * Real.exp (81 * (a + 1))) ≤ 1 / 2 := by nlinarith
+  refine ⟨by positivity, one_pos, ?_, by nlinarith, fun _ => norm_nonneg _, ?_⟩
+  · simp only [Trees.degreePrice, Trees.stretch, Animals.ballCost]; norm_num
+  · exact hit_of_le hN hy.le (by linarith) hsmall' v hv
+
+lemma norm_xact_le (β : ℝ) (τ : XFace x → ZMod q) (γ : Poly (xd2q q x)) :
+    ‖act (xd2q q x) (wq q β) τ γ‖ ≤ yq q β ^ γ.1.card := by
+  rw [Real.norm_eq_abs]; exact abs_xact_le x β τ γ
+
+/-- **The hit condition for `G(τ)`.** -/
+theorem hit {β c : ℝ} (hc : 0 ≤ c) (hCt : (486 : ℝ) ^ 2 * (yq q β * Real.exp (81 * c)) ≤ 1 / 2)
+    (τ : XFace x → ZMod q) :
+    Ac.Hit (polySupp hN) 0 (fun γ => ‖act (xd2q q x) (wq q β) τ γ‖) c
+      (972 * fib hN * (yq q β * Real.exp (81 * c))) :=
+  hit_of_le hN (yq_nonneg β) hc hCt _ (norm_xact_le β τ)
+
+/-- **Their hit condition holds for `G(τ)`** when `486² K y_q e^{81(a+1)} ≤ 1/2`. -/
 theorem ready {β a : ℝ} (hy : 0 < yq q β) (ha : 0 ≤ a)
     (hsmall : (486 : ℝ) ^ 2 * fib hN * (yq q β * Real.exp (81 * (a + 1))) ≤ 1 / 2) (τ : XFace x → ZMod q) :
     Trees.Ready (polySupp hN) 0 (fun γ => ‖act (xd2q q x) (wq q β) τ γ‖) a
       (972 * fib hN * (yq q β * Real.exp (81 * (a + 1)))) 1
-      (4 * (972 * fib hN * (yq q β * Real.exp (81 * (a + 1))))) := by
-  have hK : (1 : ℝ) ≤ fib hN := by exact_mod_cast one_le_fib hN
-  have hpos : 0 < yq q β * Real.exp (81 * (a + 1)) := by positivity
-  have hsmall' : (486 : ℝ) ^ 2 * (yq q β * Real.exp (81 * (a + 1))) ≤ 1 / 2 := by nlinarith
-  refine ⟨by positivity, one_pos, ?_, by nlinarith, fun _ => norm_nonneg _, ?_⟩
-  · simp only [Trees.degreePrice, Trees.stretch, Animals.ballCost]; norm_num
-  · exact hit hN (by linarith) hsmall' τ
+      (4 * (972 * fib hN * (yq q β * Real.exp (81 * (a + 1))))) :=
+  ready_of_le hN hy ha hsmall _ (norm_xact_le β τ)
 
 lemma total_eq (β : ℝ) (τ : XFace x → ZMod q) :
     ((Gas.total (Clash (xd2q q x)) (act (xd2q q x) (wq q β) τ) : ℝ) : ℂ) = xGq q x β τ := by

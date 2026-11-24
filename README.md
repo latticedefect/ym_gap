@@ -321,6 +321,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/ClusterWindows.lean` | on `WindowGap.lean`, `ConstructedPhases.lean`: **the class route through the window door: uniform clustering gives the window bounds**. Theorem; Conjecture (`ConstructedWindows`, open). `inner_offGround`, `orth_offGround`, `WindowAt`, `windowGapInput_iff`, `offGroundWords`, `smul_mem_span`, **`dense_offGround`**, **`windows_offGround`**, **`windowAt_of_clustersUniformly`**, **`constructedWindows_of_uniform`**, **`constructedWindows_of_windowGap`**, **`jointExistenceWithGap_of_constructedWindows`** |
 | `YMGap/FoldTrajectory.lean` | on `HalfPeriodDoor.lean`, `TorusFactor.lean`: **compression is the fold: rapidity down their trajectory gives the gap of the spectra**. Theorem; Conjecture (`RatioCompressionAt`, `RatioBaseAt`, `FamilyFoldTrajectory`, open). `den_succ_cast`, **`ratio_down_trajectory`**, **`sliceGapAt_of_foldTrajectory`**, `sliceGapConnected_of_fold`, **`jointExistenceWithGapConnected_of_fold_defect`**, **`jointExistenceWithGapConnected_of_fold_half`**; `BarBlockStartAt`, **`ratioBaseAt_of_barBlockStart`**, `FamilyFoldBlockStart`, `familyFoldTrajectory_of_blockStart` |
 | `YMGap/FoldCycle.lean` | on `H4Fold.lean`, `HalfStepClock.lean`, `VortexPlane.lean`, `FoldTrajectory.lean`: **the perfect cycle and the defect: the half-step opens no gap, the fold opens `ϕ` per fold, and R10ᶠ split as the cycle and the defect**. Theorem; Conjecture (`PerfectCycleAt`, `FamilyPerfectCycle`, open). `hs`, `hs_halfStep`, `hs_similarity`, `hs_iter_sq`, **`hs_no_gap`**, **`hs_pow_eight`**; `nf`, `bv`, `tv`, **`decomp`**, `nf_pow`, `bv_tv`, **`fold_gap`**, **`nf_not_similarity`**, `gap_eq`; **`rate_eq`** (`log φ` per fold), **`rate_zamolodchikov`** (`= m₂/m₁`); **`sliceRatio_of_cycle`**, **`ratioCompressionAt_of_perfectCycle`**, `familyFoldTrajectory_of_perfectCycle`, **`jointExistenceWithGapConnected_of_perfectCycle`**. On R10ᶠ |
+| `YMGap/FoldBlock.lean` | on `FoldCycle.lean`, `TriangleHodge.lean`: **the fold as their blocking, a block with a loss, and the defect as a hyperbolic triangle: R10ᶠ's two inputs weakened and put on the triangle theory**. Theorem; Conjecture (`FoldBlockAt`, `RatioCompressionCorrAt`, `StarBaseAt`, `FamilyFoldStar`, `FamilyFoldCorrStar`, open). **`sliceRatio_of_fold`**, **`ratioCompressionAt_of_foldBlock`**, `foldBlockAt_of_perfectCycle`; `ratioCompressionCorrAt_of_ratioCompression`, **`ratio_down_corr`**, **`sliceGapAt_of_foldCorr`**; **`ratioBaseAt_iff_starBase`**, **`no_negative_of_flat`**; `familyFoldTrajectory_of_foldStar`, **`jointExistenceWithGapConnected_of_foldStar`**, `familyFoldCorrStar_of_foldStar`, **`jointExistenceWithGapConnected_of_foldCorrStar`**. On R10ᶠ |
 | `YMGap/FoldReading.lean` | on `ProofPath.lean`, `FoldTrajectory.lean` (outside the default target, as `ProofPath`): **the fold reading is exactly the gap of the spectra**. Theorem. `icoUnit`, `touchE_icoUnit`, **`readsBoost_of_familySliceVelocity`**, **`readsBoost_iff`**, **`readsBoost_of_foldTrajectory`** |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
@@ -9256,6 +9257,37 @@ the gap and creates none. `RatioBaseAt` is the defect, which has to open it; on 
 exact (`BondMoving`), so on their lattice it is open and not expected as an equality; `RatioCompressionAt` asks only its
 inequality form. Nothing maps the fold onto their blocking, and `φ = m₂/m₁` is an equality of numbers. The fold's kept
 block is four-dimensional, a degenerate top.
+
+## The fold as their blocking, a block with a loss, and the defect as a hyperbolic triangle (2026-11-24)
+
+Tom, 2026-11-24: "make progress on the proof"; "have we not wired up all the triangle theory". Module `FoldBlock`;
+standard axioms (checked 2026-11-24).
+
+`FoldCycle` asked an exact blocking (`PerfectCycleAt`) for R10ᶠ's compression. This weakens it twice and puts the triangle
+theory on R10ᶠ's other input.
+
+**Proved.**
+* **A fold carries the gap** (`sliceRatio_of_fold`). The coarse level may drop states of the fine one: if every spectral
+  representation of the fine level, raised to the block and scaled, keeps a set of states (with the top) that represents
+  the coarse level, and every dropped state lies below a kept excited one, the ratio passes as R10ᶠ asks. This is the
+  `E₈` fold: the slice kept, the twin dropped below it. Along their trajectory, `FoldBlockAt` (open) gives
+  `RatioCompressionAt` (`ratioCompressionAt_of_foldBlock`) and is weaker than the exact blocking
+  (`foldBlockAt_of_perfectCycle`).
+* **A block may lose part of the gap** (`RatioCompressionCorrAt`, open): each block may lose a fraction `η_m` of the gap in
+  physical units, if the partial products `∏(1 − η_j)` stay above some `ρ > 0`. Down their trajectory the gap is then at
+  least `ρ δ₀` (`ratio_down_corr`, `sliceGapAt_of_foldCorr`). R10ᶠ's compression is the case `η = 0`
+  (`ratioCompressionCorrAt_of_ratioCompression`). This is the form an approximate blocking would prove.
+* **R10ᶠ's defect is the hyperbolic triangle at `bar`** (`ratioBaseAt_iff_starBase`). `RatioBaseAt` is exactly
+  `StarBaseAt`: at their one reference coupling, on every torus of side a large period, their transfer form maps
+  isometrically into minus the star of `(2, 3, m)`, `m > 6`, with the vacuum on a class of negative square (`TriangleHodge`).
+  A flat or spherical triangle has no such class (`no_negative_of_flat`): the curvature of the triangle is what the gap
+  needs, and the flat `(2, 3, 6)` carries none.
+* **Doors**: `jointExistenceWithGapConnected_of_foldStar` (fold and triangle), `jointExistenceWithGapConnected_of_foldCorrStar`
+  (lossy block and triangle), each with `TrajectoryDoor.FamilyTrajectoryLocal` for S5.
+
+**What it does not.** `FoldBlockAt` still asks the kept states to match exactly; `RatioCompressionCorrAt` asks only the
+ratio. `StarBaseAt` restates `RatioBaseAt` with an explicit target; nothing here builds the fold from their kernel or the
+isometry from the gauge field.
 ## S5 split by the centre, and the cube route from the start (2026-11-23)
 
 Tom, 2026-11-23: "chase it and go to close"; "is this a real proof?"; "didn't we already do all the slices already and

@@ -328,6 +328,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HolographicGrowth.lean` | on `TimeCompression.lean`: **holographic growth closes the golden closure: the constant is explicit**. Theorem; Conjecture (`HolographicAt`, `FamilyTrajectoryHolographic`, open). `holoConst`, **`tpow_le_holoConst`**; `GrowthFrom`, **`growth_closure`**; **`tendsto_of_condClosure`**, `xo_tendsto`, **`ownDefect_tendsto`**; **`defect_tendsto_of_holographic`**, **`periodDefectConnected_of_trajectoryHolographic`**, **`jointExistenceWithGapConnected_of_holographic_foldCorr`**. On R10ᵗ |
 | `YMGap/FoldTerminal.lean` | on `HolographicGrowth.lean`: **the fold line's doors to the terminal itself, with `ComponentsTerminal`**. Theorem (`jointExistenceWithGap_of_perfectCycle`, `_of_foldStar`, `_of_foldCorrStar`, `_of_closure_foldCorr`, `_of_closureC_foldCorr`, `_of_holographic_foldCorr`). Doors |
 | `YMGap/HoloCoupling.lean` | on `ErgoStiffness.lean`, `FoldTerminal.lean`: **the weak coupling is the holographic coupling from node to node: the ratio of the Kerr horizon areas, `φ⁻⁴` a rung on `E₈`, and the golden closure along the ladder**. Theorem; Conjecture (`HoloNodeAt`, `FamilyTrajectoryHoloNode`, open). `kerrArea`, `areaOut`, `areaIn`, `holo`, **`holo_eq`**, **`pairStiff_eq_share`**, `holo_odds`; `nodeSpec`, **`excited_node`**, `p_node_le`; `holoE`, **`holoE_up`**, **`holoE_up_iterate`**; **`node_closure`**, **`node_tendsto`**; **`defect_tendsto_of_holoNode`**, `periodDefectConnected_of_trajectoryHoloNode`, `jointExistenceWithGapConnected_of_holoNode_foldCorr`, **`jointExistenceWithGap_of_holoNode_foldCorr`**. Door |
+| `YMGap/ColourClasses.lean` | on `FoldCycle.lean`: **each compressed node of `E₈` is in one colour field: the half-step's fifteen classes, three colours `R, G, B` of five, five colour-neutral triples**. Theorem (`mul16`, `pow16_fifteen`, `colour`, `weak`, **`colour_mem`**, **`colour_count`**, **`colour_cycle`**, `colour_cycle_ne`, **`colour_weak_inj`**, **`rgb_triple`**, `weak_count`; `cls`, `hsZ`, `hsZ_cast`, **`class_ne_zero`**, **`class_count`**, **`halfStep_class`**, `nodeColour`, **`nodeColour_count`**; `OneColour`, **`oneColour_nodeColour`**). On no route: a constraint on `E₈`'s compression |
 | `YMGap/FoldReading.lean` | on `ProofPath.lean`, `FoldTrajectory.lean` (outside the default target, as `ProofPath`): **the fold reading is exactly the gap of the spectra**. Theorem. `icoUnit`, `touchE_icoUnit`, **`readsBoost_of_familySliceVelocity`**, **`readsBoost_iff`**, **`readsBoost_of_foldTrajectory`** |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
@@ -9101,6 +9102,31 @@ Module `HoloCoupling`; standard axioms (checked 2026-11-24).
 
 **What it does not.** `HoloNodeAt` is a uniform gap at `bar`, quantised to `E₈`'s values. It is not weaker than the gap
 there, and nothing makes their transfer pair a node of `E₈`.
+
+## Each compressed node of `E₈` is in one colour field: 15 = 3 × 5 (2026-11-24)
+
+Tom, 2026-11-24: "lets put a contrainst in that each e8 node once compressed is in one gauge feild e.g R G B"; "which
+one fits"; "Yes, build it". Module `ColourClasses`; lab `scratch_colour/find_classes.py`; standard axioms (checked
+2026-11-24).
+
+**Proved.**
+* **The compression.** The half-step sends `E₈` into itself with image of index `16`. The class map `cls` is four
+  explicit mod-2 functionals. No root is in the zero class (`class_ne_zero`), sixteen roots lie in each of the fifteen
+  others (`class_count`), and the half-step of every root lands in the zero class (`halfStep_class`).
+* **The colours.** Read as the units of `F₂[x]/(x⁴ + x + 1)`, the fifteen classes form a cyclic group of order
+  `15 = 3 × 5`. The colour `c⁵` is one of `R = 1`, `G = x⁵`, `B = x¹⁰` (`colour_mem`), with five classes of each
+  (`colour_count`). Multiplying by `ω = x⁵` cycles the colours `R → B → G` with no fixed colour (`colour_cycle`,
+  `colour_cycle_ne`).
+* **Colour and weak index.** A class is fixed by its colour and its weak index `c³` (`colour_weak_inj`). The three
+  classes of each weak index carry the three colours, one each, so the fifteen classes are five colour-neutral triples
+  (`rgb_triple`). That is `ClassCount`'s strong × weak, `3 × 5`.
+* **The constraint.** `OneColour ψ`: every compressed node is in exactly one of `R`, `G`, `B`, and nodes in the same class
+  are in the same one. The canonical colouring satisfies it (`oneColour_nodeColour`), with eighty nodes of each colour
+  (`nodeColour_count`).
+
+**What it does not.** The field structure on the classes is a choice; another relabels the colours, not the split.
+Nothing ties the three colours to their `SU(3)` field: as a group they are the centre `ℤ/3` of `SU(3)`, but no map
+between them is built. The constraint is on `E₈`'s compression and is on no route.
 ## The half-step on their torus: octahedral down to tetrahedral (2026-11-23)
 
 Tom, 2026-11-23: "look you need to use the ward identity, a tweak born rules, the phi fields, and th ekrien index.. we

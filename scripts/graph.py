@@ -69,7 +69,7 @@ AREAS = [
      "ClassField ClassSplit PolyakovClasses LinkHolonomy TwoPlaces ClassClock Level23 ClassHolonomy HolonomyLetter ClassDefect WordHalfStep "
      "Flip167 Level167Curves Ramanujan167a Ramanujan167b ClassCount QuaternionLadder BlockAndCurve "
      "HurwitzOrder FrobeniusPoints GoldenCurve HalfStepLetters HalfStepOperators "
-     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair TwoThreads E8Names LatticePlaquettes E8SquaresKernel1 E8SquaresKernel2 E8SquaresKernel3 E8Squares E8Paths H4Fold IcosianOperators IcosianBaseChange IcosianTower RicciClip RicciClassDoor IcosianLadder IcosianEveryLevel PetrieRings SheetBit BraidLadder BraidTime TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23 CMReduction23 CellCode LetterBits E8Matrices E8ColourMatch CodeLevels"),
+     "GoldenJacobian SupersingularCounts HalfStepClock ZeroPair TwoThreads E8Names LatticePlaquettes E8SquaresKernel1 E8SquaresKernel2 E8SquaresKernel3 E8Squares E8Paths H4Fold ColourClasses IcosianOperators IcosianBaseChange IcosianTower RicciClip RicciClassDoor IcosianLadder IcosianEveryLevel PetrieRings SheetBit BraidLadder BraidTime TriangleLattice TriangleHodge PlaquetteAngle GolayCode GolayQR GolayOctads GolayTuryn ThetaBrandt23 Wilton23 CMReduction23 CellCode LetterBits E8Matrices E8ColourMatch CodeLevels"),
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
      "HagedornGibbsBias LadderBridge WickAngle ErgoHecke KerrNewmanHecke ZeroRung MyersPerryHecke"),

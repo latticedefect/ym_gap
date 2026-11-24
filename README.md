@@ -271,6 +271,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/LadderBridge.lean` | on `KerrOrbits.lean` and `LadderGap.lean`: **the transfer step on the (2,3,∞) triangle**. Theorem; Identification (proved); Reading. `ladder_pow`, `four_lt_ladder`, `corner_six`, `rotEnergy_two_corner`, `hyG_sub`, `hyG_axis_sq`. Not on a route |
 | `YMGap/WickAngle.lean` | on `LadderGap.lean`: **the Wick angle of a step: the dilation as a turn**. Theorem (`gd` the Gudermannian: `cos_gd`, `sin_gd`, `tan_half_gd`; `wickAngle q = gd(½ log q)`: `cos_wickAngle` (`2√q/(q+1)`, the contraction), `wickAngle_eq_arctan` (`2 arctan √q − π/2`), `gap_eq`, `rotEnergy_zero_eq`; the rungs `wickAngle_two` (twice the magic angle less π/2; `cos_two_magicAngle = −1/3`), `wickAngle_three` (`π/6`), `wickAngle_goldenSq` (`2 arctan φ − π/2`); `sin_wickAngle_eq_tan_half` (half-step and block); `cos_wickAngle_le_of_two_le`, `heckeSpan`, `exp_heckeSpan`, `one_lt_heckeSpan`, `tendsto_heckeSpan`; `no_integer_rung`: the Weinberg angle is not a rung). Off the route |
 | `YMGap/ErgoHecke.lean` | on `WickAngle.lean`, `HorizonFlip.lean`: **the ergosphere's frequency in Hecke: the horizon's rotation is the contraction**. Theorem (the hole of a step at `q`, `M = (q+1)/4`, `a = √q/2`, horizons `q/2`, `½`: `horizon_factor`, `rPlus_eq`; `outer_kappa`, `inner_kappa` (`2rκ = sin φ`), `outer_omega`, `inner_omega` (`2rΩ = cos φ`), `unit_phase`, `phase_complex`; `contraction_eq_rotation` (`2√q/(q+1) = 2r₊Ω₊`), `classKappa_eq`, `walk_value`, `photon_value`, `gap_eq`; `ergo_outside_iff`, `ergo_photon`; `extremal`; `inner_phase`, `rung_eq_csc_sq`, `innerPhase_three`; `codes_hole`, `omega_two`, `codes_rotation`, `tower_rotation`). Off the route |
+| `YMGap/KerrNewmanHecke.lean` | on `ErgoHecke.lean`: **charge on the step's hole: the cold, gapless Kerr–Newman hole**. Theorem (`discKN_eq`, `horizonKN_roots`; `ergo_outside_iff_KN`: the matter band does not move; `photonKN`, `ergo_meet_KN`, `photonKN_zero`: the ergosurfaces meet at `4√(M² − Q²)`, `q + 1` without charge; `gapKN_zero`, `gapKN_anti`, `gapKN_nonneg`, `gapKN_eq_zero_iff`: the gap `4(√(M² − Q²) − a)` vanishes exactly at the extremal charge `Q² = ((q − 1)/4)²`; `discKN_extremal`, `photonKN_extremal` (the photon on the edge `2√q`), `kappaKN_eq_zero_iff` (cold exactly there)). Off the route |
 | `YMGap/TraceLadder.lean` | on `LadderBridge.lean`: **the ladder value of a trace and Hartnoll–Yang's table**. Theorem; Identification (proved); Reading. `exp_p_ladder`, `card_le`, `le_of_top`, `top_simple`, `table_iff`, `traceLadder_eq_hyG`. Not on a route |
 | `YMGap/QuaternionLadder.lean` | on `NormTwo.lean` and `LadderBridge.lean`: **the half-step on the ladder**. Theorem; Computation; Identification (proved); Reading. `rotEnergy_eq_normSq`, `ladderOf_le_four`, `one_le_normSq_sub_one`, `tr_lt_edge_of_norm_two`, `hurwitzUnits_ladder`, `unit_corner`. Not on a route |
 | `YMGap/HalfStepClock.lean` | on `HurwitzOrder.lean` and `HorizonFlip.lean`: **the half-step of the torus as the clock**. Theorem; Computation; Identification (proved); Reading. `trace_zero_cuboctahedron`, `trace_two_octahedron`, `two_halfSteps`, `ladder_tick`, `tick_stays`, `tick_grows`. Not on a route |
@@ -9452,6 +9453,25 @@ closure"; "holographic resonance"; "and shouldn't the vortex be helping us here"
 
 **Not proved.** That their vortices decorrelate (`VortexArea`, open); that their compression obeys the golden closure
 (`ℤ⁴` has no inflation by `φ`); that SU(2)'s scalar tower is E₈ (one hit, on the source's less likely reading of the state).
+
+## Charge on the step's hole: the cold, gapless Kerr–Newman hole (2026-11-23)
+
+Tom, 2026-11-23: "cold start the balckholes have no vac energy they collpase into a newman balckhole.."; "Yes, state it".
+Module `KerrNewmanHecke`; axioms receipt `scratch_kerrnewman/axioms.out` (standard axioms).
+
+**Proved.** Give `ErgoHecke`'s hole (`M = (q + 1)/4`, `a = √q/2`) a charge `Q`.
+* The matter band does not move: the ergosurface at `c` is outside the horizon iff `(2√q c)² ≤ 4q`
+  (`ergo_outside_iff_KN`).
+* The photon comes down: the ergosurfaces meet at the Hecke value `4√(M² − Q²)` (`ergo_meet_KN`), `q + 1` without charge
+  (`photonKN_zero`).
+* The gap `4(√(M² − Q²) − a)` is `(√q − 1)²` without charge (`gapKN_zero`), falls as the charge grows (`gapKN_anti`), and
+  vanishes exactly at the extremal charge `Q² = ((q − 1)/4)²` (`gapKN_eq_zero_iff`). There the horizons meet
+  (`discKN_extremal`), the photon sits on the edge `2√q` (`photonKN_extremal`), and the hole is cold
+  (`kappaKN_eq_zero_iff`).
+
+**Reading.** Cold, with no vacuum energy above the band, is the extremal Kerr–Newman hole. E₈'s cold, ordered branch
+(`scratch_e8gauge`) is that gapless reading; their `ℤ⁴` has no such branch. **Not proved:** what the charge is in their
+theory, or that their field never reaches extremality.
 
 ## Build
 

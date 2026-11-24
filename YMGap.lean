@@ -287,6 +287,7 @@ import YMGap.ClassDefect
 import YMGap.WickAngle
 import YMGap.ErgoHecke
 import YMGap.VortexPlane
+import YMGap.KerrNewmanHecke
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

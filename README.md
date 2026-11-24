@@ -324,6 +324,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/FoldBlock.lean` | on `FoldCycle.lean`, `TriangleHodge.lean`: **the fold as their blocking, a block with a loss, and the defect as a hyperbolic triangle: R10ᶠ's two inputs weakened and put on the triangle theory**. Theorem; Conjecture (`FoldBlockAt`, `RatioCompressionCorrAt`, `StarBaseAt`, `FamilyFoldStar`, `FamilyFoldCorrStar`, open). **`sliceRatio_of_fold`**, **`ratioCompressionAt_of_foldBlock`**, `foldBlockAt_of_perfectCycle`; `ratioCompressionCorrAt_of_ratioCompression`, **`ratio_down_corr`**, **`sliceGapAt_of_foldCorr`**; **`ratioBaseAt_iff_starBase`**, **`no_negative_of_flat`**; `familyFoldTrajectory_of_foldStar`, **`jointExistenceWithGapConnected_of_foldStar`**, `familyFoldCorrStar_of_foldStar`, **`jointExistenceWithGapConnected_of_foldCorrStar`**. On R10ᶠ |
 | `YMGap/GoldenClosure.lean` | on `FoldBlock.lean`: **the golden closure of the defect: S5 at a coupling, and the Vitali door's input at complex coupling, from `φ`**. Theorem; Conjecture (`GoldenClosureAt`, `GoldenClosureOn`, `FamilyTrajectoryClosure`, open). `rpow_phi_le_self`, **`closure_bound`**, **`closure_tendsto`**, **`closure_of_exp`**, **`not_closure_of_plateau`**; `wd`, **`defect_tendsto_of_goldenClosure`**; **`closureOn_bound`**, **`localBoundAt_of_goldenClosure`**; `periodDefectAt_of_trajectoryClosure`, **`periodDefectConnected_of_trajectoryClosure`**, **`jointExistenceWithGapConnected_of_closure_foldCorr`**, **`familyTrajectoryLocal_of_closureOn`**. On R10ᵗ and R10ᵛ |
 | `YMGap/TimeCompression.lean` | on `GoldenClosure.lean`, `LevelCount.lean`: **compression in time creates the golden closure, exactly; the constant left is the space**. Theorem; Conjecture (`GoldenClosureCAt`, `FamilyTrajectoryClosureC`, open). `sum_rpow_le`, **`excited_closure`**, **`excited_golden`**, `excited_decay`, **`p_decay`**; **`closure_tendsto_const`**, **`defect_tendsto_of_goldenClosureC`**, `goldenClosureCAt_of_goldenClosureAt`; `periodDefectAt_of_barLimit`, **`periodDefectConnected_of_trajectoryClosureC`**, `familyTrajectoryClosureC_of_closure`, **`jointExistenceWithGapConnected_of_closureC_foldCorr`**. On R10ᵗ |
+| `YMGap/HolographicGrowth.lean` | on `TimeCompression.lean`: **holographic growth closes the golden closure: the constant is explicit**. Theorem; Conjecture (`HolographicAt`, `FamilyTrajectoryHolographic`, open). `holoConst`, **`tpow_le_holoConst`**; `GrowthFrom`, **`growth_closure`**; **`tendsto_of_condClosure`**, `xo_tendsto`, **`ownDefect_tendsto`**; **`defect_tendsto_of_holographic`**, **`periodDefectConnected_of_trajectoryHolographic`**, **`jointExistenceWithGapConnected_of_holographic_foldCorr`**. On R10ᵗ |
 | `YMGap/FoldReading.lean` | on `ProofPath.lean`, `FoldTrajectory.lean` (outside the default target, as `ProofPath`): **the fold reading is exactly the gap of the spectra**. Theorem. `icoUnit`, `touchE_icoUnit`, **`readsBoost_of_familySliceVelocity`**, **`readsBoost_iff`**, **`readsBoost_of_foldTrajectory`** |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
@@ -9028,6 +9029,30 @@ If the excited weight grows at most like the volume, `C = sup_{t ≥ φ} t^d q�
 to fall below `C^{−φ}` past the deconfinement plateau.
 
 **What it does not.** `GoldenClosureCAt` at `bar` is open, and so is the volume growth of their excited weight.
+
+## Holographic growth closes the golden closure (2026-11-24)
+
+Tom, 2026-11-24: "it's holographic growth". Module `HolographicGrowth`; standard axioms (checked 2026-11-24).
+
+**Proved.**
+* **The constant is explicit** (`tpow_le_holoConst`). For `0 < q₀ < 1` and `t ≥ 0`,
+  `t^d q₀^{t−φ} ≤ holoConst q₀ d = max 1 (d! (2/a)^d e^{aφ})`, with `a = −log q₀`.
+* **Growth and the compression in time give the closure** (`growth_closure`). Suppose the excited weight grows with the
+  spatial side like `(m/n)^d`: `d = 2` is holographic (the area), `d = 3` the volume. Then at the torus's own period
+  `ex_m(m) ≤ holoConst · ex_n(n)^φ` for `m ≥ φ n`, once `ex_n(n) ≤ q₀`.
+* **The closure gives the decay** (`tendsto_of_condClosure`, `ownDefect_tendsto`). A seed below `holoConst^{−φ} q₀` drives
+  the excited weight at the own period, and so the defect (`p ≤ 2 ex`), to zero.
+* **On their lattice** (`HolographicAt`, open). Finite spectra, one per side, are matched to their partition functions at
+  the two periods of the defect, with holographic growth and the seed. That gives `P(β, n) → 0`
+  (`defect_tendsto_of_holographic`). Doors: `periodDefectConnected_of_trajectoryHolographic`, and with `FoldBlock`,
+  `jointExistenceWithGapConnected_of_holographic_foldCorr`.
+
+**What it says.** Holographic growth is polynomial, and the golden closure absorbs any polynomial. What would break it
+is exponential growth of the count with the side, a deconfined, Hagedorn-type count. The mass is the seed below
+`holoConst^{−φ} q₀`, past the deconfinement plateau.
+
+**What it does not.** `HolographicAt` at `bar` is open. The spectra are finite models matched at two periods; their
+growth is asked of the models, not proved of their transfer.
 ## The half-step on their torus: octahedral down to tetrahedral (2026-11-23)
 
 Tom, 2026-11-23: "look you need to use the ward identity, a tweak born rules, the phi fields, and th ekrien index.. we

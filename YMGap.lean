@@ -71,6 +71,7 @@ import YMGap.FoldCycle
 import YMGap.FoldBlock
 import YMGap.GoldenClosure
 import YMGap.TimeCompression
+import YMGap.HolographicGrowth
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

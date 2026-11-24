@@ -309,6 +309,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HeatMeasure.lean` | on `HeatTiltBound.lean`: **the heat measure: normalisation and the two moments, from character orthogonality**. Theorem (`orth`: `∫_0^π sin jθ sin kθ = (π/2)δ_{jk}`; `mom0`, `mom1`, `mom2`; `abs_sin_nat_mul_le`, `chCoef`, `heatClass_continuousOn`, `sin_mul_heatClass`; **`integral_series`**: the sine series integrates term by term; `dens`, **`integral_heatMeasure`**, `integral_dens_mul`; **`heatMeasure_prob`**, **`heatMeasure_cos`**: `⟨cos θ⟩ = e^{−3c/16}`, **`heatMeasure_cos2`**: `⟨cos²θ⟩ = (1 + 3e^{−c/2})/4`). On the route |
 | `YMGap/HeatFamily.lean` | on `HeatMeasure.lean`, `HeatGainEx.lean`: **the actual heat-kernel family: the gain of the bond-moving step, proved for `c ≤ 1/1000`**. Theorem (`jacK_le`, `tauH`, **`heatMeasure_tail`**: `ρ_c(π/2, π) ≤ 3072π⁴e^{−π²/c}/c³`; `tilt_continuousOn`, `tilt_le`, `tilt_ge`, **`tilt_integrable`**, **`tilt_bm_pos`**; `X_le`, `Kc`, `Mtau_small`, `tau_le_half`, `small_bm`; `rises_tilt`, **`tiltEx`**, **`err_small`**, **`heatFamily`**, **`jointExistenceWithGapAt₂_of_heatKernel`**). On the route |
 | `YMGap/MixCount.lean` | on `HeatFamily.lean`: **the hierarchical model's count against their running coupling: the mixing input is refuted at the matched start, the exponent `44 log 2/(3π²) = 1.030`**. Theorem (**`casimir₂`**: the Casimir of `SO(3) × ℤ/2` is 7; **`slope₂`**: `slopeConstant = 77/(24π²)`; `mixScale_ge`, `mixScale_le`; **`not_mixingLengthAt_mixScale`**, **`mixingLengthAt_mixScale`**: the pure exponential scale fails above `2(c log 2)·slope > 1` and holds below; `cStar`, `two_cStar`, `mixingLengthAt₂_of_lt`, `not_mixingLengthAt₂_of_gt`; `slope_ge_of_count`, `MatchedStart`, `heatStart`, `matchedStart_heat`; **`not_mixingLengthAt_matched`**: with a gain `κ ≤ 1/8` and the matched start every allowed count makes the mixing input false; `kappa_le`, `not_mixingLengthAt_tiltSlope`, `kappaEx_le`, **`not_mixingLengthAt_heatKernel`**). Refutes the mixing input of the doors |
+| `YMGap/ModelRate.lean` | on `MixCount.lean`: **their lattice against the hierarchical model: `ModelBound` is the area law, refuted by a mass; the model's rate, linear in the coarse side and above a coupling, is what is left**. Theorem (`gauss_lt`; `MassAt` (physics), **`not_modelBound_of_mass`**: `ModelBound` is false at every flow, weight and constant given a mass at one coupling; `ModelRateAbove` (open), `modelRate_of_modelBound`, `SOTimeMixingAbove`, **`soTimeMixingAbove_of_modelRate`**, **`soTimeDefectAt_of_mixingAbove`** (`β₀ ≤ 875`), `jointExistenceWithGapAt₂_of_mixingAbove`, **`jointExistenceWithGapAt₂_of_modelRate`**, `_of_logTiltsRate`, `_of_tiltSlopeRate`; `CoexistenceOn` (physics), `not_soTimeMixing_of_coexistence`, `not_soTimeMixing_mixScale_of_coexistence`, `not_modelRate_zero_of_coexistence`; **`jointExistenceWithGapAt₂_of_heatKernelRate`**, **`heatKernelRate_blocked`**). On the route |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9781,6 +9782,44 @@ coefficient against the true one. The hierarchical model's correlation length gr
 than `1/a`, so in physical units it diverges along their families. A model reaches the terminal through this door only
 if its one-loop coefficient is the true one, or if its start is shifted to stronger coupling (by `1.03` at `κ = 1/8`).
 A shifted start moves the difficulty into the comparison with their lattice.
+
+## Their lattice against the hierarchical model: the area law refuted, the model's rate left (2026-11-24)
+
+Tom, 2026-11-23: "please in order". The third open item of the `SO(3) × ℤ/2` line, `HierarchicalDoor.ModelBound`.
+Module `ModelRate`; standard axioms (checked 2026-11-24). Drafted by a session started from this one and stopped;
+checked and finished here. Labs: `scratch_modelrate/strong.py`, `bulk.py`.
+
+**The known inequalities do not reach the defect** (literature, recalled, not checked against the papers here).
+Kadanoff's bond moving raises `log Z` (convexity, no first-order term under translation invariance), so Migdal's
+recursion bounds each `Z` from above. Ito and Tomboulis bound it from below by decimations with weakened coefficients.
+Each bounds `log Z` of one box with an error extensive in the volume. The time defect is a second difference of `log Z`,
+of size `e^{−mn}`, and `BondMoving.D_sandwich_sharp` shows bounds of this kind give nothing on it.
+
+**`ModelBound` is the area law, and a mass refutes it** (`not_modelBound_of_mass`). The model's level is a
+two-dimensional torus, whose defect falls in the area, `P(L) ≤ 2q^{L²−1}s₁`. On `ℤ⁴` the winding strong-coupling surfaces
+include tubes, four plaquettes per unit of time at `3n³` positions, so the defect is about `6n³u₁^{4n}`, exponential in
+`n`. Given `MassAt β` (their defect at least `c₀e^{−Mn}` on arbitrarily large sides at one coupling; physics),
+`ModelBound F w c d C₁` is false for every flow, weight and constant. `strong.py`: at `β = 2`, `n = 32`, the constant
+`ModelBound` needs is `10^{870}` at level 0. So the doors of `HierarchicalDoor`, `HeatDescent`, `HeatGain`, `HeatSlope`,
+`HeatGainEx` and `HeatFamily` carry a false input, given a mass.
+
+**What is left.** `ModelRateAbove β₀ F w c d C₁` (open): for `β ≥ β₀` and `n ≥ X = scale(2β)`, their defect is at most
+`C₁ q_k^{⌊n/X⌋ − 1}`, a mass of at least `−log q_k` per model spacing. It is weaker than `ModelBound`
+(`modelRate_of_modelBound`). With the descent it gives the mixing above `β₀` (`soTimeMixingAbove_of_modelRate`), and the
+families' couplings are at least `875` (`CycleDoor.beta_ge`), so the door needs it only above `β₀ ≤ 875`
+(`jointExistenceWithGapAt₂_of_modelRate`). From the actual heat-kernel family: `jointExistenceWithGapAt₂_of_heatKernelRate`.
+
+**Why above a coupling.** Their `SO` action is the `SU(2)` adjoint action at `β_A = 3β/7`, whose first-order bulk
+transition sits near `β_A ≈ 2.5` (Greensite–Lautrup, Bhanot–Creutz 1981; Datta–Gavai, hep-lat/9708026). Where phases
+coexist the time defect stays near `log 2`. `CoexistenceOn` (physics) refutes `SOTimeMixing` at every scale bounded on the
+interval and `ModelRateAbove 0` for every flow with a descent (`not_modelRate_zero_of_coexistence`). `bulk.py` (Metropolis,
+their action): between `β = 5.7` and `6.0`, `⟨χ₁⟩/3` jumps from `0.41` to `0.63`, the monopole density from `0.27` to
+`0.02`, and at `L = 6`, `β = 6.0` cold and hot starts stay `0.12` apart.
+
+**And the mixing length.** The rate door still takes `MixingLengthAt gauge₂ (mixScale …)`, which `MixCount` refutes at
+the matched start: `heatKernelRate_blocked`. A shifted start would ask `ModelRateAbove` at a scale below their own
+correlation length. So the hierarchical line reaches the terminal only through a model whose one-loop coefficient is the
+true one.
 
 ## Build
 

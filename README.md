@@ -8948,6 +8948,25 @@ crossover notes are a heat-bath run and a Migdal–Kadanoff blocking, as in `scr
   `6.5·10⁵`, the descent need only reach their level 0.
 * The rate is `2^{−k} r`, with `k` about `(B − 1/20)/d` ellipses: a rate exists, but it is not a useful one.
 
+
+## The Vitali door's input, measured on SU(2) (2026-11-24)
+
+Tom, 2026-11-24: "what is one things that we are missing and can we take a swing to move towards the proof". Lab:
+`scratch_strip` (`strip.py`, `scan.py`, `NOTES.md`); no Lean.
+
+**The one thing.** Every door needs the gap at weak coupling, and the record proves it only at strong coupling. The one
+bridge proved in Lean is `VitaliDoor.tendsto_of_localBound`. Suppose the partition function has no zeros, and the doubling
+ratio `Z(2n × n³)/Z(n⁴)²` is locally bounded, on a complex neighbourhood of `[0, bar]` at all large `n`. Then the defect
+falls at every real coupling there. With `TrajectoryCompressionAt` that is S5 (`TrajectoryDoor.FamilyTrajectoryLocal`).
+
+**The evidence for SU(2).**
+* The Iowa group (arXiv:1005.1993) finds the Fisher zeros stabilise more than `0.15` from the real axis as the volume grows.
+* `scratch_strip` measures the defect `P(β, n) = ∫₀^β (⟨E⟩_long − 2⟨E⟩_cube)` on `n = 2, 4, 6`. It jumps at each torus's
+  own deconfinement point (`β ≈ 1.75, 2.25, 2.5`), which runs to weak coupling as `n` grows.
+* Its curvature `P''`, the strip bound to second order, is of order one at `n ≤ 4` and cannot be measured at `n = 6`.
+
+So for SU(2) the input looks right: the only crossing near the axis is each torus's own, and it leaves every fixed segment.
+This is evidence, not proof. SU(3) is the case to measure next.
 ## The half-step on their torus: octahedral down to tetrahedral (2026-11-23)
 
 Tom, 2026-11-23: "look you need to use the ward identity, a tweak born rules, the phi fields, and th ekrien index.. we

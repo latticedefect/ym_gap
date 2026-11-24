@@ -76,6 +76,7 @@ import YMGap.FoldTerminal
 import YMGap.HoloCoupling
 import YMGap.ColourClasses
 import YMGap.ZNDuality
+import YMGap.SectorCyclesQ
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

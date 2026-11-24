@@ -269,6 +269,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/TwoPlaces.lean` | on `LatticeClasses.lean`: **letters at two places: the constant mode goes soft first**. Theorem. `Walk.ip_step_le`, `HalfStepFamily.hecke_form_le`, `two_place_form_ge`, `two_place_hagedorn`, `level167_two_three_hagedorn`. Not on a route |
 | `YMGap/HagedornGibbsBias.lean` | on Mathlib only: **the free Hagedorn points on `S³` as the two Gibbs biases**. Theorem; Imported (not used by a proof); Identification (not proved). `letter_poly_gauge`, `letter_tanh_form`, `gibbs_odds_111`, `hagedorn_root_golden`, `letter_reflection`, `quartic_closed_form`. Not on a route |
 | `YMGap/LadderBridge.lean` | on `KerrOrbits.lean` and `LadderGap.lean`: **the transfer step on the (2,3,∞) triangle**. Theorem; Identification (proved); Reading. `ladder_pow`, `four_lt_ladder`, `corner_six`, `rotEnergy_two_corner`, `hyG_sub`, `hyG_axis_sq`. Not on a route |
+| `YMGap/WickAngle.lean` | on `LadderGap.lean`: **the Wick angle of a step: the dilation as a turn**. Theorem (`gd` the Gudermannian: `cos_gd`, `sin_gd`, `tan_half_gd`; `wickAngle q = gd(½ log q)`: `cos_wickAngle` (`2√q/(q+1)`, the contraction), `wickAngle_eq_arctan` (`2 arctan √q − π/2`), `gap_eq`, `rotEnergy_zero_eq`; the rungs `wickAngle_two` (twice the magic angle less π/2; `cos_two_magicAngle = −1/3`), `wickAngle_three` (`π/6`), `wickAngle_goldenSq` (`2 arctan φ − π/2`); `sin_wickAngle_eq_tan_half` (half-step and block); `cos_wickAngle_le_of_two_le`, `heckeSpan`, `exp_heckeSpan`, `one_lt_heckeSpan`, `tendsto_heckeSpan`; `no_integer_rung`: the Weinberg angle is not a rung). Off the route |
 | `YMGap/TraceLadder.lean` | on `LadderBridge.lean`: **the ladder value of a trace and Hartnoll–Yang's table**. Theorem; Identification (proved); Reading. `exp_p_ladder`, `card_le`, `le_of_top`, `top_simple`, `table_iff`, `traceLadder_eq_hyG`. Not on a route |
 | `YMGap/QuaternionLadder.lean` | on `NormTwo.lean` and `LadderBridge.lean`: **the half-step on the ladder**. Theorem; Computation; Identification (proved); Reading. `rotEnergy_eq_normSq`, `ladderOf_le_four`, `one_le_normSq_sub_one`, `tr_lt_edge_of_norm_two`, `hurwitzUnits_ladder`, `unit_corner`. Not on a route |
 | `YMGap/HalfStepClock.lean` | on `HurwitzOrder.lean` and `HorizonFlip.lean`: **the half-step of the torus as the clock**. Theorem; Computation; Identification (proved); Reading. `trace_zero_cuboctahedron`, `trace_two_octahedron`, `two_halfSteps`, `ladder_tick`, `tick_stays`, `tick_grows`. Not on a route |
@@ -9374,6 +9375,34 @@ at `β_eff ≈ e^{β/(8 b₀)}`. The binding pushes the holonomy's effective cou
 
 **Not proved.** That their correlations stay above `c ρᵗ`: that is the glueball existing at their coupling, physics.
 The gap, the upper bound, is the open problem.
+
+## The Wick angle of a step: the dilation as a turn (2026-11-23)
+
+Tom, 2026-11-23: "what does the thesis say about angles and weak coupling"; "glueballs and angles weinberg weak
+dilation"; "Yes, state it". Module `WickAngle`; axioms receipt `scratch_wickangle/axioms.out` (standard axioms).
+
+**The reading.** The thesis's Hecke step at `q` is a rotation and a dilation by `√q`. A dilation is a hyperbolic angle,
+`u = ½ log q`, and the Wick rotation turns it into a circular one by the Gudermannian, `gd u = arctan(sinh u)`.
+
+**Proved.**
+* The turn of a step, `wickAngle q = gd(½ log q) = 2 arctan √q − π/2`, has cosine `2√q/(q+1)`, the contraction off the
+  vacuum (`cos_wickAngle`, `wickAngle_eq_arctan`), and the gap is `(√q − 1)² = (q + 1)(1 − cos)` (`gap_eq`).
+* The thesis's two angles are two rungs. `q = 2` turns by twice the magic angle less a right angle, 19.47°, and twice
+  the magic angle is the tetrahedral angle (`wickAngle_two`, `cos_two_magicAngle`). `q = φ²` turns by twice `arctan φ`
+  less a right angle, 26.57° (`wickAngle_goldenSq`). The strong step `q = 3` turns by 30° (`wickAngle_three`).
+* The sine of the half-step's turn is the tangent of half the block's turn (`sin_wickAngle_eq_tan_half`).
+* A Hecke step turns by at least 19.47° (`cos_wickAngle_le_of_two_le`). So if correlations fall by `e^{−m}` per lattice
+  step with `m < log(3/(2√2)) ≈ 0.0589`, one step spans more than one lattice step (`one_lt_heckeSpan`), and the span
+  tends to infinity as `m → 0` (`tendsto_heckeSpan`).
+* No integer `q` has `sin²` of its turn strictly between `1/9` and `1/4` (`no_integer_rung`), where every measured
+  `sin²θ_W` lies (0.2229 on-shell, 0.23122 MS-bar at `M_Z`, 0.2386 at low energy).
+
+**With the numbers.** At `q = 3` the span is `0.144/(am)`: 0.20 lattice steps at `β = 2.5`, 0.42 at 2.74, and
+`0.144·e^{1.75·10⁶}` at their reference coupling (`scratch_classdefect`, two-loop). The turn is fixed by the arithmetic;
+the coupling sets how many lattice steps it takes. That span is `ScaledPullback`'s scale `c = ε₀/h₀`.
+
+**Not proved.** That a Hecke step acts on their fields, or the value of `am`. The Weinberg angle: it falls between the
+rungs `q = 2` and `q = 3`, at `q ≈ 2.85`, and nothing here puts a step there. Glueballs: no `J^PC` is assigned.
 
 ## Build
 

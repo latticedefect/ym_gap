@@ -506,7 +506,10 @@ The account of this thread in full, with every number and its receipt: `README.m
 **Readings, not theorems.** M3 with the spatial plaquettes on. M6 is about a pair of eigenvalues and their boost of a four-vector: that the transfer step of the Wilson theory is a Lorentz boost of space-time is not claimed (their boost acts on the field vectors and is tied to the time step through the joint spectral measure, as the paragraph above says; the boost of M6 is the time step on a pair). No KMS, Unruh or wedge statement was found in their Lean by search; the proofs inside the BOUNDARY files other than `Core.lean`, the files that mention temperature (`YM/RG12/Shadows/`) and those that mention dilation were not read. That the drift of M5 is what cancels the rapidity of
 the loop round a period: read off the table. The word gravity for the tension. `u ↦ (1 − u)/(1 + u)` exchanges the
 ratio and the velocity (`velocity_cayley`); for `ℤ₂` it is the Kramers–Wannier duality `tanh β* = e^{−2β}`, in Lean
-only as `velocity_two_state`. The four thesis notes that mention surface gravity were read at those passages only.
+as `velocity_two_state`; the `ℤ_N` duality itself (Theorem 2 of arXiv:2611.30489) is `ZNDuality.duality`, on their
+torus at `N = 2` `ZNDuality.duality_two_torus`, with the self-dual points `wilson_two_selfDual`,
+`wilson_three_selfDual` and Villain's `τ ↔ 1/τ` (`villain_dual`), which on `E₈`'s node coupling is the Galois
+conjugation (`ZNDuality.holoE_gal`, `villain_node`; 2026-11-24). Off the routes. The four thesis notes that mention surface gravity were read at those passages only.
 
 ### How it closes against their proof: the mechanism on their points, the induction across scales, and the one-scale input (2026-11-18)
 

@@ -329,6 +329,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/FoldTerminal.lean` | on `HolographicGrowth.lean`: **the fold line's doors to the terminal itself, with `ComponentsTerminal`**. Theorem (`jointExistenceWithGap_of_perfectCycle`, `_of_foldStar`, `_of_foldCorrStar`, `_of_closure_foldCorr`, `_of_closureC_foldCorr`, `_of_holographic_foldCorr`). Doors |
 | `YMGap/HoloCoupling.lean` | on `ErgoStiffness.lean`, `FoldTerminal.lean`: **the weak coupling is the holographic coupling from node to node: the ratio of the Kerr horizon areas, `φ⁻⁴` a rung on `E₈`, and the golden closure along the ladder**. Theorem; Conjecture (`HoloNodeAt`, `FamilyTrajectoryHoloNode`, open). `kerrArea`, `areaOut`, `areaIn`, `holo`, **`holo_eq`**, **`pairStiff_eq_share`**, `holo_odds`; `nodeSpec`, **`excited_node`**, `p_node_le`; `holoE`, **`holoE_up`**, **`holoE_up_iterate`**; **`node_closure`**, **`node_tendsto`**; **`defect_tendsto_of_holoNode`**, `periodDefectConnected_of_trajectoryHoloNode`, `jointExistenceWithGapConnected_of_holoNode_foldCorr`, **`jointExistenceWithGap_of_holoNode_foldCorr`**. Door |
 | `YMGap/ColourClasses.lean` | on `FoldCycle.lean`: **each compressed node of `E₈` is in one colour field: the half-step's fifteen classes, three colours `R, G, B` of five, five colour-neutral triples**. Theorem (`mul16`, `pow16_fifteen`, `colour`, `weak`, **`colour_mem`**, **`colour_count`**, **`colour_cycle`**, `colour_cycle_ne`, **`colour_weak_inj`**, **`rgb_triple`**, `weak_count`; `cls`, `hsZ`, `hsZ_cast`, **`class_ne_zero`**, **`class_count`**, **`halfStep_class`**, `nodeColour`, **`nodeColour_count`**; `OneColour`, **`oneColour_nodeColour`**). On no route: a constraint on `E₈`'s compression |
+| `YMGap/ZNDuality.lean` | on `HoloCoupling.lean`, `HurwitzOrder.lean`, `Z2Torus.lean`: **`ℤ_N` lattice gauge theory after Yamaguchi (arXiv:2611.30489): the Fourier duality, its interface and centre defects, Villain's `τ ↔ 1/τ`, and on `E₈` that duality as the Galois conjugation**. Theorem (`χ`, **`sum_χ`**, `F`, **`F_F`**, `F_neg_F`, **`F_four`**, **`F_even`**; `flat`, `Zhat`, `Zdual`, **`flat_eq`**, **`duality`**, **`duality_two_torus`**, `duality_two_torus_cycle`; `wP`, **`F_wP`**, `wilson`, **`wilson_two_selfDual`**, **`wilson_three_selfDual`**; `H`, **`H_mul_H_compl`**, `sum_fiber`, **`row_move`**, **`row_move_balanced`**, **`col_move`**, **`sphere`**, **`connected_sum`**, `junction_move`, `disk_removal`, **`braiding`**; `villain`, **`villain_dual`**, `villain_selfDual`; `gal`, **`par_gal`**, **`perp_gal`**, **`holoE_gal`**, **`holoE_gal_up`**, **`dual_ladder`**, **`holoE_eq_one_iff`**, **`villain_node`**, `inv_phi`, **`fixed_shift_dual`**; **`lam_union_iff`**, `lam_union_double`, **`cell_regular`**, `cell_hurwitz`). On no route: it relates a `ℤ_N` theory to its dual and bounds no defect |
 | `YMGap/FoldReading.lean` | on `ProofPath.lean`, `FoldTrajectory.lean` (outside the default target, as `ProofPath`): **the fold reading is exactly the gap of the spectra**. Theorem. `icoUnit`, `touchE_icoUnit`, **`readsBoost_of_familySliceVelocity`**, **`readsBoost_iff`**, **`readsBoost_of_foldTrajectory`** |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
@@ -9127,6 +9128,48 @@ one fits"; "Yes, build it". Module `ColourClasses`; lab `scratch_colour/find_cla
 **What it does not.** The field structure on the classes is a choice; another relabels the colours, not the split.
 Nothing ties the three colours to their `SU(3)` field: as a group they are the centre `ℤ/3` of `SU(3)`, but no map
 between them is built. The constraint is on `E₈`'s compression and is on no route.
+## `ℤ_N` duality defects, Villain's `τ ↔ 1/τ`, and the Galois conjugation of `E₈` (2026-11-24)
+
+Tom, 2026-11-24: "look at the newest paper I put into the the repo" (S. Yamaguchi, *Non-invertible duality defects in
+four-dimensional `ℤ_N` lattice gauge theories*, arXiv:2611.30489; the PDF is at the root of this folder, not
+committed); "prove"; while it was built, "The τ ↔ 1/τ is the phi ideneity.. if you haven't noticed". Module
+`ZNDuality`; standard axioms (checked 2026-11-24; `cell_regular` uses `propext` only).
+
+**Proved, from the paper.**
+* **The Fourier transform on `ℤ_N`.** `F_k² = C` (`F_F`), `F_k⁴ = 1` (`F_four`), `F_{−k}F_k = 1` (`F_neg_F`), and
+  even weights stay even (`F_even`, Lemma 1).
+* **Theorem 2, the duality.** For any finite links, plaquettes and cubes with `∂ ∘ d = 0` and a closed background, the
+  theory with its centre gauged is the theory of `F_k w` on the dual cells, with the factor `N^{|P|/2 − |D|}`
+  (`duality`). On their four-torus at `N = 2` this uses the record's `ℤ₂` coboundaries and `Z2Torus.d2_d1`
+  (`duality_two_torus`, with a coordinate two-torus as background `duality_two_torus_cycle`).
+* **Self-dual weights.** `w_P = 1 + √N δ₀` is self-dual for every `N` (`F_wP`). So are the `ℤ₂` Wilson weight at
+  `K = ½ log(1 + √2)` and the `ℤ₃` one at `K = (2/3) log(1 + √3)` (`wilson_two_selfDual`, `wilson_three_selfDual`), each
+  a multiple of `w_P`.
+* **The interface.** `H_I H_J = χ(X, Y)` (`H_mul_H_compl`). The local moves leave the weight unchanged once the site and
+  link weights `N^{−1/2}` are counted: with complete rows (`row_move`, `row_move_balanced`) or with empty columns
+  (`col_move`). An empty sphere is removed at `N^{−1/2}` (`sphere`), and a tube costs `√N` (`connected_sum`).
+  The centre defects: a junction crosses a prism (`junction_move`), a disk is removed at coefficient one
+  (`disk_removal`), and the braiding phase is `χ_k(r, t)` (`braiding`).
+* **Villain's weights.** `(F_k v_τ)(b) = τ^{−1/2} v_{1/τ}(kb)`, by Poisson summation (`villain_dual`), so `v₁` is
+  self-dual (`villain_selfDual`).
+* **The geometry.** The original and dual sites `(2ℤ)⁴ ∪ (2ℤ + 1)⁴` are the doubled Hurwitz order
+  (`lam_union_iff`, `lam_union_double`). The plaquette and its dual span a regular 16-cell of edge `2`
+  (`cell_center`, `cell_regular`).
+
+**Proved, Tom's remark.** On `E₈` the duality `τ ↔ 1/τ` is the Galois conjugation `φ ↦ ψ = −1/φ`. `φψ = −1` is the
+identity. Conjugating the icosian coordinates (`gal`) exchanges the two four-dimensional spaces (`par_gal`,
+`perp_gal`). So the holographic coupling of a node, `perp/par`, goes to its inverse (`holoE_gal`). A rung down the
+ladder, `×φ⁻⁴`, becomes a rung up, `×φ⁴` (`holoE_gal_up`), so the ladder `φ^{−4j}τ` goes to `φ^{4j}/τ`
+(`dual_ladder`). The self-dual nodes, `τ = 1`, are those whose two squared lengths agree, `B v = 0`
+(`holoE_eq_one_iff`). Villain's duality at a node's coupling is the conjugate node's coupling (`villain_node`). With
+the unit shift, `φ⁻¹ = φ − 1` (`inv_phi`), and `φ` is the positive fixed point of `τ ↦ 1 + 1/τ` (`fixed_shift_dual`).
+
+**What it does not.** Theorem 2 on their torus is at `N = 2` only: the signed complex for `N > 2` is not built. The
+topology of the moves is not formalized: Lemma 3 (the Hopf link), the counting (3.15), and the global identities
+(3.20), (3.24) and (3.26). Not here: the count `d_{N,k}` with its Gauss sums, the `N = 4` family, the `ℤ₂`
+Kramers–Wannier map away from the self-dual point, and §4.3–§5. On no route: the theorems relate a `ℤ_N` theory to its
+dual, and none bounds the defect of their `SU(N)` theory. On the node coupling the duality is the Galois conjugation,
+which is a statement about `E₈`, not an input of a door.
 ## The half-step on their torus: octahedral down to tetrahedral (2026-11-23)
 
 Tom, 2026-11-23: "look you need to use the ward identity, a tweak born rules, the phi fields, and th ekrien index.. we

@@ -607,3 +607,5 @@
 {"name": "YangMills.Z2Torus.InQ", "module": "YMGap.Z2Torus", "arity": 2, "doc": "`m` is one of the two axes of the face type `q`. ", "value": "fun m q => m = (↑q).1 ∨ m = (↑q).2"}
 {"name": "YangMills.Z2Torus.Plane", "module": "YMGap.Z2Torus", "arity": 4, "doc": "The plane of the torus through `t`. ", "value": "fun n q t x => ∀ (c : YM.Axis), ¬YangMills.Z2Torus.InQ c q → x c = t c"}
 {"name": "YangMills.Z2Torus.Step", "module": "YMGap.Z2Peierls", "arity": 4, "doc": "The step relation inside a set. ", "value": "fun n S a b => YangMills.Z2Torus.Adj n a b ∧ a ∈ S ∧ b ∈ S"}
+{"name": "YangMills.ZNDuality.InLam", "module": "YMGap.ZNDuality", "arity": 1, "doc": "The original lattice `Λ = (2ℤ)⁴` (3.2). ", "value": "fun x => x.1 % 2 = 0 ∧ x.2.1 % 2 = 0 ∧ x.2.2.1 % 2 = 0 ∧ x.2.2.2 % 2 = 0"}
+{"name": "YangMills.ZNDuality.InLamDual", "module": "YMGap.ZNDuality", "arity": 1, "doc": "The dual lattice `Λ* = (2ℤ + 1)⁴` (3.2). ", "value": "fun x => x.1 % 2 = 1 ∧ x.2.1 % 2 = 1 ∧ x.2.2.1 % 2 = 1 ∧ x.2.2.2 % 2 = 1"}

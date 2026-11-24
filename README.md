@@ -296,6 +296,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/FlipContraction.lean` | on Mathlib: **the flip contracts** (Dobrushin's argument, abstract). Theorem. `integral_cov`, `cov_le`, `amgm_le`, `tilt_sub_le`, **`tilt_sub_le_tanh`** (one flip's influence is `tanh β`), `OscBound`, `osc_le_sum`, `upd`, `IsFlip`, `sweep`, `sweepVec`, `mass`, `mass_upd`, `mass_sweepVec_le`, `sweep_bound`, **`sweep_inv`**, **`leak`** |
 | `YMGap/WilsonFlip.lean` | on `StrongRange.lean`, `FlipContraction.lean`: **the Wilson flips: the strong end to `β < log(19/17)/2 ≈ 0.0556`**. Theorem. `mp_update`, `integral_resample`, `flip`, `gm`, `integral_boost_flip`, `gm_flip`, `gm_univ`, `gibbsMean_ofReal`, `flip_univ_eq`, `flip_influence`, `kk`, `Cw`, `sum_kk_le`, `row_le`, `isFlip_univ`, `gm_iterate`, `abs_gm_sub_le`, `gm_univ_sub_gm_le`, `torus_sub_box_flip`, `torusMean_sub_le_flip`, `plaquetteMean_sub_le_flip`, **`abs_doublingDefect_le_flip`**, **`doublingDefect_decays_flip`**, **`timeDefect_decays_flip`**, `flip_edge_iff`, `flip_range_of_le`, `flip_range_wider` |
 | `YMGap/CompressionDoor.lean` | on `WilsonFlip.lean`, `PeriodRateConnected.lean`: **the compression door: block down the `E₈` ladder to the flip's base**. Theorem; Conjecture (`CompressionAt`, `DescentAt`, `FamilyCompression`, open). `P`, `compression_iterate`, `doublingDefect_le_uniform`, `timeDefect_le_uniform`, `periodRateAt_of_compression`. Doors: `jointExistenceWithGapAt_of_compression`, `jointExistenceWithGapConnected_of_compression`; `familyPeriodRateConnected_of_compression`; `stiffDecorrelationAt_of_aboveFlip` (P3 open only above the flip's range); with a prime scale and vacuum corrections: `corr`, `CompressionCorrAt`, `DescentQAt`, `corr_iterate`, `corr_sum_le`, `periodRateAt_of_compressionCorr`, `jointExistenceWithGapAt_of_compressionCorr`, `FamilyCompressionCorr`, `jointExistenceWithGapConnected_of_compressionCorr`, `compressionCorr_of_compression`, `familyCompressionCorr_of_compression` |
+| `YMGap/HierarchicalMK.lean` | on `TorusTwoD.lean`: **the hierarchical model: the time defect of `SO(3) ⊕ 1₄` under an exact Migdal–Kadanoff flow, stage one**. Theorem (`Flow`, `step`, `iter`, `hierP`; `hierP_succ`: exact compression, the next level at `L` is the bond-moved weight at `2L`; `hierP_id`; `hierP_le_of_base`; `hier_mixing`, `hier_mixing_exp`: from `DescentCount` and `SBounded` (open, stage two), the defect at level `⌈cβ + d⌉` is at most `(2S/q_b) e^{−Δ n/X(β)}`, `X = 2^{⌈cβ+d⌉}`, uniformly in `β`). Off the route |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9515,6 +9516,22 @@ none is SU(3)'s cubic. The SU(3) dictionary needs a hole whose horizon equation 
 
 **`D = 8`.** `spinAxis 8 = 3 + ½`: three planes and the half that belongs to none. In rh-lean's reading (`SpinReal`) that half
 is the critical line, turning in imaginary time.
+
+## The hierarchical model of the `SO(3) ⊕ 1₄` time defect, stage one (2026-11-23)
+
+Tom, 2026-11-23: "Yes, aim there"; "Yes, start it". Module `HierarchicalMK`; axioms receipt `scratch_hiermk/axioms.out`
+(standard axioms). Lab: `scratch_so3`.
+
+The one input left at `SO(3) × ℤ/2` is `SO3Defect.SOTimeMixing`. On the hierarchical lattice the Migdal–Kadanoff step is
+exact, and a level is a 2D torus whose weight runs: bond moving (`Flow.bm`), then `TorusTwoD`'s exact decimation.
+
+**Proved.** Compression is exact in the model (`hierP_succ`), and with no bond moving it is the 2D torus at the fine side
+(`hierP_id`). Once the flow's excited weight is below `q_b` the defect falls in the coarse area (`hierP_le_of_base`).
+From the descent count and bounded excited sums, the hierarchical `SOTimeMixing` holds uniformly in `β`, at the scale
+`X(β) = 2^{⌈cβ + d⌉}` (`hier_mixing`, `hier_mixing_exp`).
+
+**Open (stage two).** `DescentCount` and `SBounded` for the explicit SU(2)/`SO(3) ⊕ 1₄` bond moving `w ↦ w⁴`: the marginal
+flow at weak coupling. The laboratory measures `c ≈ 4.56`. Then the step from the model to their lattice, `CompressionAt`.
 
 ## Build
 

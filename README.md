@@ -320,6 +320,7 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/WindowGap.lean` | on `LogConvexGap.lean`, `PhaseGap.lean`: **the window door: Gram bounds on windows of time give the mass gap**. Theorem; Conjecture (`WindowGapInput`, open). `realT`, `realT_zero`, `realT_add`, `realT_self`, **`offGround_of_windows`**, **`hasMassGap_of_windows`**, **`jointExistenceWithGap_of_windowGap`**; `orth_E_eq_zero`, `norm_E_nsmul_le`, `norm_E_le_exp`, `windows_of_contraction`, **`windowGapInput_of_oneScaleGap`** |
 | `YMGap/ClusterWindows.lean` | on `WindowGap.lean`, `ConstructedPhases.lean`: **the class route through the window door: uniform clustering gives the window bounds**. Theorem; Conjecture (`ConstructedWindows`, open). `inner_offGround`, `orth_offGround`, `WindowAt`, `windowGapInput_iff`, `offGroundWords`, `smul_mem_span`, **`dense_offGround`**, **`windows_offGround`**, **`windowAt_of_clustersUniformly`**, **`constructedWindows_of_uniform`**, **`constructedWindows_of_windowGap`**, **`jointExistenceWithGap_of_constructedWindows`** |
 | `YMGap/FoldTrajectory.lean` | on `HalfPeriodDoor.lean`, `TorusFactor.lean`: **compression is the fold: rapidity down their trajectory gives the gap of the spectra**. Theorem; Conjecture (`RatioCompressionAt`, `RatioBaseAt`, `FamilyFoldTrajectory`, open). `den_succ_cast`, **`ratio_down_trajectory`**, **`sliceGapAt_of_foldTrajectory`**, `sliceGapConnected_of_fold`, **`jointExistenceWithGapConnected_of_fold_defect`**, **`jointExistenceWithGapConnected_of_fold_half`**; `BarBlockStartAt`, **`ratioBaseAt_of_barBlockStart`**, `FamilyFoldBlockStart`, `familyFoldTrajectory_of_blockStart` |
+| `YMGap/FoldCycle.lean` | on `H4Fold.lean`, `HalfStepClock.lean`, `VortexPlane.lean`, `FoldTrajectory.lean`: **the perfect cycle and the defect: the half-step opens no gap, the fold opens `ϕ` per fold, and R10ᶠ split as the cycle and the defect**. Theorem; Conjecture (`PerfectCycleAt`, `FamilyPerfectCycle`, open). `hs`, `hs_halfStep`, `hs_similarity`, `hs_iter_sq`, **`hs_no_gap`**, **`hs_pow_eight`**; `nf`, `bv`, `tv`, **`decomp`**, `nf_pow`, `bv_tv`, **`fold_gap`**, **`nf_not_similarity`**, `gap_eq`; **`rate_eq`** (`log φ` per fold), **`rate_zamolodchikov`** (`= m₂/m₁`); **`sliceRatio_of_cycle`**, **`ratioCompressionAt_of_perfectCycle`**, `familyFoldTrajectory_of_perfectCycle`, **`jointExistenceWithGapConnected_of_perfectCycle`**. On R10ᶠ |
 | `YMGap/FoldReading.lean` | on `ProofPath.lean`, `FoldTrajectory.lean` (outside the default target, as `ProofPath`): **the fold reading is exactly the gap of the spectra**. Theorem. `icoUnit`, `touchE_icoUnit`, **`readsBoost_of_familySliceVelocity`**, **`readsBoost_iff`**, **`readsBoost_of_foldTrajectory`** |
 | `YMGap/CubicClock.lean` | on `TraceDoublingFour.lean`, `TraceLadder.lean` and `WilsonPencil.lean`: **the clock from a cubic start, and the pole as its threshold**. Theorem; Identification (`det_metric_ladder`, `traceLadder_eq_ladderOfDefect`); Conjecture (`CubicStart`). `tick_le`, `ratio_pow_le_exp`, `gapForm_nonneg_of_ladder`, `positivity_of_time`, `cube_above_pole`, `gap_every_cube`. On a route (1 of 36 theorems used by a door's proof) |
 | `YMGap/BlockAndCurve.lean` | on `CubicRoute.lean` and `QuaternionLadder.lean`: **the block and the curve: the diagonal half-step and its tick on their kernel**. Theorem; Computation (`diag_norm`, `diag_tr`); Reading (the half-step readings). `sin_sq_two_angle_of_diag`, `ladderOf_sq_of_diag`, `diagThree_magic`, `wilsonOdd_double_le`, `wilson_tick`, `wilson_pole_double`. Not on a route |
@@ -9221,6 +9222,40 @@ only makes the periods multiples of four.
 * The gap at the one coupling `bar`.
 * The defect's or the half-period's own compression and base.
 
+
+## The perfect cycle and the defect: what the E₈ fold lab showed (2026-11-24)
+
+Tom, 2026-11-24: "without a defect the compresion expansion cycle is perfect … a defect its like eneryg hitting a
+releativistic brick wall and the mass field appears"; "its like a cyclic hamiltonian"; "we missed the whole fucking point
+a few commits ago when we were modeling the e8"; "Yes, build it". Module `FoldCycle`; standard axioms (checked
+2026-11-24).
+
+**What was missed.** `scratch_fold` (2026-11-23) found that on `E₈`'s nodes the half-step opens no gap and the golden fold
+opens `ϕ` per fold. It was filed as "the lattice with no field on it". It is the mechanism of mass: the cycle with no
+defect is perfect and creates nothing; the defect breaks it and the mass appears.
+
+**Proved.**
+* **The perfect cycle** (`hs`, the half-step on each pair of coordinates, `hs_halfStep`). It is a similarity
+  (`hs_similarity`). Every power keeps every ratio of square lengths (`hs_no_gap`): no direction is suppressed, so there
+  is no gap and no mass. Eight half-steps close the cycle exactly, `hs⁸ = 16` (`hs_pow_eight`).
+* **The defect** (`nf = fold/2`). Every vector is its `H₄`-slice part plus its twin part (`decomp`, orthogonal, `bv_tv`),
+  and `|nfᵏ v|² = |P v|² + (ϕ²)ᵏ |Q v|²` (`fold_gap`): the slice is kept whole, the twin shrinks by `ϕ²` per fold. The
+  fold is not a similarity (`nf_not_similarity`); its gap is `1 − ϕ = ϕ²` (`gap_eq`).
+* **The mass**: `ϕᵏ = e^{−k log φ}`, `log φ` per fold (`rate_eq`). And `e^{log φ} = m₂/m₁` of Zamolodchikov's `E₈`
+  masses (`rate_zamolodchikov`, from `VortexPlane.e8Mass_one`). The Ising field theory in a magnetic field is the
+  exactly solved case: a perfect, conformal cycle broken by one defect.
+* **On their spectra, the perfect cycle carries a gap exactly** (`sliceRatio_of_cycle`). If the coarse partition
+  function at period `M` is `c^M` times the fine one at `bM`, a ratio `e^{−δ}` of the coarse spectra gives `e^{−δ/b}` of
+  the fine, for every spectral representation. Along their trajectory this is `PerfectCycleAt` (open), and it gives
+  R10ᶠ's `RatioCompressionAt` (`ratioCompressionAt_of_perfectCycle`). The door: `jointExistenceWithGapConnected_of_perfectCycle`.
+
+**What it says.** R10ᶠ's two inputs are the two halves of the mechanism. `RatioCompressionAt` is the cycle, which carries
+the gap and creates none. `RatioBaseAt` is the defect, which has to open it; on `E₈` the fold does.
+
+**What it does not.** `PerfectCycleAt` is an exact blocking up to a vacuum energy. For the Wilson action blocking is not
+exact (`BondMoving`), so on their lattice it is open and not expected as an equality; `RatioCompressionAt` asks only its
+inequality form. Nothing maps the fold onto their blocking, and `φ = m₂/m₁` is an equality of numbers. The fold's kept
+block is four-dimensional, a degenerate top.
 ## S5 split by the centre, and the cube route from the start (2026-11-23)
 
 Tom, 2026-11-23: "chase it and go to close"; "is this a real proof?"; "didn't we already do all the slices already and

@@ -67,6 +67,7 @@ import YMGap.LogConvexGap
 import YMGap.WindowGap
 import YMGap.ClusterWindows
 import YMGap.FoldTrajectory
+import YMGap.FoldCycle
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

@@ -83,6 +83,7 @@ import YMGap.WilsonVillain
 import YMGap.DiagonalBisector
 import YMGap.BisectorWick
 import YMGap.GoldenDescent
+import YMGap.QGas
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

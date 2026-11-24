@@ -300,6 +300,8 @@ import YMGap.HeatImages
 import YMGap.HeatTiltAway
 import YMGap.HeatTiltBound
 import YMGap.HeatGainEx
+import YMGap.HeatMeasure
+import YMGap.HeatFamily
 import YMGap.IcosianLadder
 import YMGap.PetrieRings
 import YMGap.SheetBit

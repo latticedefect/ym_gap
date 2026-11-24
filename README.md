@@ -306,6 +306,8 @@ have a section below that walks through the proof. Every module of `YMGap/` has 
 | `YMGap/HeatTiltAway.lean` | on `HeatImages.lean`: **the tilt's slope away from `π`: the images move it by at most `800 e^{−π²/c_s}`**. Theorem (`sinh_le_mul_cosh`, `vcosh_sub_sinh_le`, `pairF`, `pairF_deriv_le`, `pairF_lip`; `qPair`, `pair_eq`, `Qsum`, `imgSum_eq_Q`: `H = θ(1 + Q)`; **`q_abs_le`**, **`q_lip`**: each pair `≤ 18 s^K`, Lipschitz `30 s^K` in `θ²`; `Q_abs_le`, `Q_lip`; `log_one_add_lip`; `sq_sub_le_h` (Jordan); `Psi`, **`imageSlope_away`**; `ImageSlopeNearPi` (open), **`imageSlope_of_parts`**, `jointExistenceWithGapAt₂_of_nearPi`). On the route |
 | `YMGap/HeatTiltBound.lean` | on `HeatTiltAway.lean`: **the tilt is bounded: `H_c⁴/(sin³θ H_{c/4}) ≤ 1024π¹¹/c⁴` on `(0, π)`, and `≥ 0.9` on `(0, π/2]`**. Theorem (`pair0_lower`, **`imgSum_ge_near_pi`**: `H_ε ≥ (π − θ)/2` on `[π/2, π)`; `pair_upper`, `odd_sq_le`, **`imgSum_le_near_pi`**: `H_ε ≤ 8π²(π − θ)/ε`; `rhat`, `tilt_eq_rhat`, **`rhat_le_near_pi`**, **`rhat_bounds_away`**, **`rhat_le`**). Inputs of the next step (the heat measure's facts, the gain with an exceptional set) |
 | `YMGap/HeatGainEx.lean` | on `HeatSlope.lean`: **the gain with an exceptional set near `π`: a slope on `(0, π/2]` only, the tilt bounded, the measure near `π` small**. Theorem (**`expTilt_le`**: the exponential tilt lowers the mean by `(λ/Z_b) varC`; `HeatLogTiltEx`, **`HeatLogTiltEx.bmMean_le`**: the bond-moved mean is at most `e^{−3c/16} − (λ/Z_b) varC + 2Me^{4λ}τ/(r₀(1−τ))`; **`HeatLogTiltEx.Rval_gain`**; `HeatLogTiltExBelow`, `RcapEx`, `kappaEx`, `RcapEx_mono`, `RcapEx_pos`, **`RcapEx_gain`**, **`jointExistenceWithGapAt₂_of_logTiltsEx`**). On the route |
+| `YMGap/HeatMeasure.lean` | on `HeatTiltBound.lean`: **the heat measure: normalisation and the two moments, from character orthogonality**. Theorem (`orth`: `∫_0^π sin jθ sin kθ = (π/2)δ_{jk}`; `mom0`, `mom1`, `mom2`; `abs_sin_nat_mul_le`, `chCoef`, `heatClass_continuousOn`, `sin_mul_heatClass`; **`integral_series`**: the sine series integrates term by term; `dens`, **`integral_heatMeasure`**, `integral_dens_mul`; **`heatMeasure_prob`**, **`heatMeasure_cos`**: `⟨cos θ⟩ = e^{−3c/16}`, **`heatMeasure_cos2`**: `⟨cos²θ⟩ = (1 + 3e^{−c/2})/4`). On the route |
+| `YMGap/HeatFamily.lean` | on `HeatMeasure.lean`, `HeatGainEx.lean`: **the actual heat-kernel family: the gain of the bond-moving step, proved for `c ≤ 1/1000`**. Theorem (`jacK_le`, `tauH`, **`heatMeasure_tail`**: `ρ_c(π/2, π) ≤ 3072π⁴e^{−π²/c}/c³`; `tilt_continuousOn`, `tilt_le`, `tilt_ge`, **`tilt_integrable`**, **`tilt_bm_pos`**; `X_le`, `Kc`, `Mtau_small`, `tau_le_half`, `small_bm`; `rises_tilt`, **`tiltEx`**, **`err_small`**, **`heatFamily`**, **`jointExistenceWithGapAt₂_of_heatKernel`**). On the route |
 | `YMGap/StrongSlice.lean` | on `CompressionDoor.lean`, `CubicRoute.lean`: **the gap of the transfer at strong coupling, uniform in the volume**. Theorem. `sliceRatio_strong`: for `18 tanh b₁ < 1`, one `r > 0` and one `n₀` with the ratio `e^{−r}` of the time transfer spectra at every `β ∈ [0, b₁]` and every side `n ≥ n₀` (`timeDefect_le_uniform` with `sliceRatio_of_defect` at period `n`). The slice Poincaré inequality of `D·K·D` in its spectral form where the pull is weak; along a family it is open (`TripleJoin.FamilySlicePoincare`) |
 | `YMGap/RatioCompressionDoor.lean` | on `StrongSlice.lean`, `FoldTrajectory.lean`: **the compression door in the form of the spectra, with the strong slice gap as its base**. Theorem; Conjecture (`RatioBlockAt`, `FamilyRatioCompression`, open). `ratioBlock_iterate`, `sliceGapAt_of_ratioBlock` (with R10's `DescentQAt`: the ratio `e^{−r c a_N}` at the family's coupling and side). Doors: `jointExistenceWithGapConnected_of_ratioCompression_defect`, `jointExistenceWithGapConnected_of_ratioCompression_half` |
 | `YMGap/VitaliDoor.lean` | on `CompressionDoor.lean`, `TorusExtension.lean`, `VortexBlock.lean`, their `YM/EveryPhase/Vitali.lean`: **the Vitali door: the strong base carried up by analytic continuation in the coupling**. Theorem; Conjecture (`LocalBoundAt`, `StripBoundAt`, `FamilyStripCompression`, open). `strip`, `ellipse_step` (Hadamard's three lines on `c + r cosh s`), `rate_continuation`, `Zc`, `differentiable_Zc`, `Zc_ofReal`, `cubeT`, `longT`, `P_eq`, `ratio`, `ratio_real`, `norm_ratio_sub_one`, `BaseRateAt`, `baseRateAt_flip_range`, `baseRateAt_flip`, `tendsto_ratio_flip`, `frequently_real`. Doors: `tendsto_of_localBound` (Vitali, no rate), `localBoundAt_of_stripBound`, `baseRateAt_of_stripBound` (the rate on `[0, B]`), `periodRateAt_of_compressionCorr_base`, `periodRateAt_of_stripCompression`, `jointExistenceWithGapAt_of_stripCompression`, `familyPeriodRateConnected_of_stripCompression`, `jointExistenceWithGapConnected_of_stripCompression`, `periodRateAt_of_compressionCorr'` (the old door on the flip's base) |
@@ -9731,6 +9733,27 @@ it is proved for the actual kernel (`HeatTiltAway.imageSlope_away`), with the bo
 
 **Open.** The actual family: the heat measure's facts (normalisation, the two moments, integrability, the tail mass
 near `π`, a positive bond-moved mean), then the error condition for `c ≤ c_s`.
+
+## The heat measure, and the actual family: the gain is proved (2026-11-24)
+
+Tom, 2026-11-23: "please in order". The first open item of the `SO(3) × ℤ/2` line, closed. Modules `HeatMeasure`,
+`HeatFamily`; standard axioms (checked 2026-11-24).
+
+**The heat measure** (`HeatMeasure`). `ρ_c = (2/π) sin²θ w_{c/4}(θ) dθ` on `(0, π)` is a probability measure with
+`⟨cos θ⟩ = e^{−3c/16}` and `⟨cos²θ⟩ = (1 + 3e^{−c/2})/4` for `c ∈ (0, 1]` (`heatMeasure_prob`, `heatMeasure_cos`,
+`heatMeasure_cos2`): orthogonality on `(0, π)` (`orth`), `|sin((n+1)θ)| ≤ (n+1)|sin θ|` for the heat kernel's continuity,
+and the character series integrated term by term (`integral_series`).
+
+**The family** (`HeatFamily`). For `c ∈ (0, 1/1000]`, the actual tilt `w_c⁴/w_{c/4}` against `ρ_c` is a tilt with an
+exceptional set (`tiltEx`): the slope `1/5` on `(0, π/2]` (`HeatTiltAway`), the bounds of `HeatTiltBound`, the tail
+`ρ_c(π/2, π) ≤ 3072π⁴e^{−π²/c}/c³` (`heatMeasure_tail`), integrability and a positive bond-moved mean. Its error is at
+most half the gain (`err_small`, from `e^{−π²/c} ≤ 20!(c/9)²⁰`). So `heatFamily`, and with `HeatGainEx` **the one-step
+gain of the actual heat-kernel Migdal–Kadanoff map: `R(c) ≥ c + κc²` on `(0, 1/1000]`, `κ = kappaEx (1/1000) (1/5) > 0`**
+(`HeatGainEx.RcapEx_gain heatFamily`). The terminal at `SO(3) × ℤ/2` through it: `jointExistenceWithGapAt₂_of_heatKernel`.
+
+**What remains on this line.** The model's side: the weights `w` and the count (`hw`, `hcd`), their defect against the
+stopped model (`ModelBound`, which `ModelRate` — in progress — finds is the area law and false given a mass), and the
+mixing length. `HeatSlope.TiltLogSlope` (a slope on all of `(0, π)`) is no longer needed.
 
 ## Build
 

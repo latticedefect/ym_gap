@@ -80,6 +80,7 @@ import YMGap.SectorCyclesQ
 import YMGap.SectorProductQ
 import YMGap.DualCyclesQ
 import YMGap.WilsonVillain
+import YMGap.DiagonalBisector
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

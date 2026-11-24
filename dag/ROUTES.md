@@ -2207,5 +2207,5 @@ Modules none of whose theorems is used by a door. Each is proved (no `sorry`) an
 | `WickAngle` | The Wick angle of a step: the dilation as a turn | 41 | 16 | `LadderGap` |
 | `WilsonBessel` | The half-step for the Wilson weight's Bessel coefficients | 9 | 3 | Mathlib |
 | `WilsonPencil` | The Wilson pencil's metric, at any `q` | 7 | 4 | Mathlib |
-| `ZeroRung` | The rung `D = 0`: the massless hole with imaginary spin, and the dimension as energy | 21 | 20 | `KerrNewmanHecke` |
+| `ZeroRung` | The rung `D = 0`: the massless hole with imaginary spin, and the dimension as energy | 21 | 20 | `KerrNewmanHecke`, `PlaquetteCell` |
 

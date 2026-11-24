@@ -1,4 +1,5 @@
 import YMGap.KerrNewmanHecke
+import YMGap.PlaquetteCell
 
 /-!
 # The rung `D = 0`: the massless hole with imaginary spin, and the dimension as energy (2026-11-23)
@@ -32,7 +33,8 @@ us reality and number theory we get the heck and he l functions .. go with it".
 
 3. **The spin axis is the Myers–Perry plane count** (Tom: "the spin axis is myers perry so D-1/2"). In `D` dimensions the
    `D − 1` space dimensions pair into rotation planes. `planes D = ⌊(D − 1)/2⌋`, and `leftover D` is `½` when `D` is even
-   (one axis unpaired) and `0` when it is odd.
+   (one axis unpaired) and `0` when it is odd. `planes` is `PlaquetteCell.mpSpinCount`, which already
+   counts the cell's planes and matches them to the plaquette planes (`PlaquetteCell.card_pair_eq_spinCount`).
    * **`spinAxis_planes`**: `(D − 1)/2 = planes D + leftover D` for every `D ≥ 1`.
    * `leftover_half`: `spinAxis (2m + 2) = m + ½`, `m` planes and a half (rh-lean `SpinReal.leftover_half`).
      `planes_four`, `planes_eight`, `planes_twentyfour`: 1, 3, 11.
@@ -142,15 +144,16 @@ theorem zero_extremal_charge : ((-1 : ℝ) - 1) / 4 = -(1 / 2) := by norm_num
 
 /-! ## 3. The spin axis is the Myers–Perry plane count -/
 
-/-- The number of rotation planes in `D` dimensions: `⌊(D − 1)/2⌋`. -/
-def planes (D : ℕ) : ℕ := (D - 1) / 2
+/-- The number of rotation planes in `D` dimensions, `⌊(D − 1)/2⌋`: the record's `PlaquetteCell.mpSpinCount`
+(2026-11-16, the thesis's `mpSpinCount`), reused here. -/
+abbrev planes (D : ℕ) : ℕ := YangMills.PlaquetteCell.mpSpinCount D
 
 /-- The unpaired axis: `½` in even dimension, `0` in odd. -/
 def leftover (D : ℕ) : ℝ := if D % 2 = 0 then 1 / 2 else 0
 
 /-- **The spin axis is the planes plus the leftover half.** -/
 theorem spinAxis_planes (D : ℕ) (hD : 1 ≤ D) : spinAxis D = planes D + leftover D := by
-  unfold spinAxis planes leftover
+  unfold spinAxis planes YangMills.PlaquetteCell.mpSpinCount leftover
   obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' D
   · obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
     have h1 : (2 * (j + 1) - 1) / 2 = j := by omega
@@ -170,7 +173,7 @@ theorem leftover_half (m : ℕ) : spinAxis (2 * m + 2) = m + 1 / 2 := by
   ring
 
 theorem planes_four : planes 4 = 1 := by decide
-theorem planes_eight : planes 8 = 3 := by decide
+theorem planes_eight : planes 8 = 3 := YangMills.PlaquetteCell.mpSpinCount_eight
 theorem planes_twentyfour : planes 24 = 11 := by decide
 
 /-- Gluing two rungs adds their spin axes and a half. -/

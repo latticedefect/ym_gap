@@ -1,0 +1,3 @@
+import YMGap.ShellDrop
+#print axioms YangMills.ShellDrop.not_shellDropByGroup
+#print axioms YangMills.ShellDrop.jointExistenceWithGapConnected_of_shellDrop

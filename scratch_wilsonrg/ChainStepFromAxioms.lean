@@ -1,0 +1,4 @@
+import YMGap.ChainStep
+#print axioms YangMills.ChainStep.halfDefect_double_eq
+#print axioms YangMills.ChainStep.compareStep_of_spatialFrom
+#print axioms YangMills.ChainStep.jointExistenceWithGapConnected_of_spatialChainsFrom

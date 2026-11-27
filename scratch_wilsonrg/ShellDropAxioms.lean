@@ -1,0 +1,7 @@
+import YMGap.ShellDrop
+#print axioms YangMills.ShellDrop.stiffIterationAt_of_shellDrop
+#print axioms YangMills.ShellDrop.shellDrop_of_rungs
+#print axioms YangMills.ShellDrop.jointExistenceWithGap_of_shellDrop
+#print axioms YangMills.ShellDrop.jointExistenceWithGap_of_rungsReference
+#print axioms YangMills.ShellDrop.gauss_not_rung
+#print axioms YangMills.ShellDrop.logOdds_stiffE_iterate

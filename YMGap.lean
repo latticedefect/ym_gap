@@ -493,3 +493,10 @@ import YMGap.GbsCoefficients
 import YMGap.GbsEffectiveForm
 import YMGap.GbsWick
 import YMGap.GaussStiffness
+import YMGap.OneLoopStiffness
+import YMGap.OneLoopShells
+import YMGap.ShellDrop
+import YMGap.DeepColour
+import YMGap.LevelsBelow
+import YMGap.LevelChain
+import YMGap.ChainStep

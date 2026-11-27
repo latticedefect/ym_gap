@@ -1,0 +1,6 @@
+import YMGap.LevelChain
+#print axioms YangMills.LevelChain.periodRateAt_of_trajectoryOne
+#print axioms YangMills.LevelChain.baseRateOne_of_chain
+#print axioms YangMills.LevelChain.chain_of_levelsOn
+#print axioms YangMills.LevelChain.jointExistenceWithGapConnected_of_chains
+#print axioms YangMills.LevelChain.familyChains_of_levelsOn

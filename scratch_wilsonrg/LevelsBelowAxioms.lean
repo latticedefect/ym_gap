@@ -1,0 +1,6 @@
+import YMGap.LevelsBelow
+#print axioms YangMills.LevelsBelow.baseRate_step
+#print axioms YangMills.LevelsBelow.baseRateAt_of_levels
+#print axioms YangMills.LevelsBelow.jointExistenceWithGapConnected_of_levels
+#print axioms YangMills.LevelsBelow.couplingDrop_of_stiffDrop
+#print axioms YangMills.LevelsBelow.jointExistenceWithGapConnected_of_stiffLevels

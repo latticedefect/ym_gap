@@ -1,0 +1,45 @@
+Vendored from github.com/MathePhysics/4D_Wilson_Loop_RG, LEAN/Libraries/GaussianBlockSpin, commit 72fac65 (2026-11-23), CC0 1.0.
+Upstream: Lean v4.34.0-rc2, Mathlib 8d52ea9a. Here: Lean 4.32.0, Mathlib 81a5d25. Six of its 77 modules, the import closure of
+GaussianIntegral, Kernel, Convolution, Coefficients, EffectiveForm, Wick; renamed GaussianBlockSpin.X -> YMGap.GbsX.
+
+--- 4D_Wilson_Loop_RG GaussianBlockSpin/Kernel.lean (Lean 4.34.0-rc2)
++++ ym_gap YMGap/GbsKernel.lean (Lean 4.32.0, Mathlib 81a5d25)
+@@ -1,4 +1,4 @@
+-import GaussianBlockSpin.GaussianIntegral
++import YMGap.GbsGaussianIntegral
+ 
+ /-!
+ # The Gaussian block-spin kernel
+--- 4D_Wilson_Loop_RG GaussianBlockSpin/Convolution.lean (Lean 4.34.0-rc2)
++++ ym_gap YMGap/GbsConvolution.lean (Lean 4.32.0, Mathlib 81a5d25)
+@@ -1,4 +1,4 @@
+-import GaussianBlockSpin.Kernel
++import YMGap.GbsKernel
+ 
+ /-!
+ # Composition of Gaussian block-spin kernels
+--- 4D_Wilson_Loop_RG GaussianBlockSpin/EffectiveForm.lean (Lean 4.34.0-rc2)
++++ ym_gap YMGap/GbsEffectiveForm.lean (Lean 4.32.0, Mathlib 81a5d25)
+@@ -1,4 +1,4 @@
+-import GaussianBlockSpin.Kernel
++import YMGap.GbsKernel
+ 
+ /-!
+ # The effective quadratic form after a block-spin transformation
+--- 4D_Wilson_Loop_RG GaussianBlockSpin/Wick.lean (Lean 4.34.0-rc2)
++++ ym_gap YMGap/GbsWick.lean (Lean 4.32.0, Mathlib 81a5d25)
+@@ -1,4 +1,4 @@
+-import GaussianBlockSpin.GaussianIntegral
++import YMGap.GbsGaussianIntegral
+ 
+ /-! Wick's theorem (Isserlis) for Gaussian weights on a finite-dimensional real inner product space, by Gaussian
+ integration by parts: for `T` symmetric positive definite and `C` with `T C = 1`,
+@@ -212,7 +212,7 @@
+     |linProd s v x| ≤ (∏ i ∈ s, ‖v i‖) * ‖x‖ ^ s.card := by
+   unfold linProd
+   rw [Finset.abs_prod, ← Finset.prod_const, ← Finset.prod_mul_distrib]
+-  exact Finset.prod_le_prod₀ (fun i _ => abs_nonneg _) fun i _ => abs_real_inner_le_norm _ _
++  exact Finset.prod_le_prod (fun i _ => abs_nonneg _) fun i _ => abs_real_inner_le_norm _ _
+ 
+ omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
+ lemma hasFDerivAt_linProd {ι : Type*} [DecidableEq ι] (s : Finset ι) (v : ι → E) (x : E) :

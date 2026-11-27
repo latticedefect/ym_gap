@@ -1,0 +1,11 @@
+import YMGap.GbsConvolution
+import YMGap.GbsCoefficients
+import YMGap.GbsEffectiveForm
+import YMGap.GbsWick
+#print axioms GaussianBlockSpin.integral_exp_neg_half_inner
+#print axioms GaussianBlockSpin.integral_blockKernel
+#print axioms GaussianBlockSpin.integral_blockKernel_mul_blockKernel
+#print axioms GaussianBlockSpin.blockCoeff_eq_closed_form
+#print axioms GaussianBlockSpin.integral_blockKernel_mul_gaussian
+#print axioms GaussianBlockSpin.gaussMoment_eq_wickSum
+#print axioms GaussianBlockSpin.integral_inner_mul_gaussWeight

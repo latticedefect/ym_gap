@@ -42,7 +42,7 @@ AREAS = [
      "GapSupport EnergyGap Reduction Boost LorentzGap EuclideanGap ComplexTime ZeroMomentumGap"),
     ("construction", "On the submission's construction: the one-scale inequality and its forms",
      "ConstructedVectors ConstructedTransfer ConstructedPhases ClusterWindows BlockContraction LatticeContraction SmearedVectors "
-     "TheirTheorem SecondDifference PhaseGap LogConvexGap WindowGap WordDecay LossContraction TowerPullback ScaledPullback OpeningWord KreinPencil FormCertificate PencilCertificate ParitySwap OddFromEven ThreeMirrors DiagonalPositivity CubeChessboard CubeSchwarz CubeCluster CubeGap GoldenCubeGap MixedToSelected GroundCube CubeSector CubeLattice CubeBridge CubeTransfer CubeTransferQuad CubeAction CubeInvariance CubeVacuum CubePlaquettes CubeChessSym CubeSlab CubeOrbitSlab CubeStem CubeDefect CubeTwistTrace CubeA1g CubeA1gFull CubeA1gDefect CubeA1gBraid CubeA1gPointwise CubeA1gLevels CubeA1gMixing CubeA1gTwistRatio CubeA1gCount CubeA1gFcc CubeA1gTouch E8Touch PlaquetteLevels ErgoStiffness StiffnessPair StiffnessConnected RungStiffness ReplicaArea HeckeStep GapCertificate"),
+     "TheirTheorem SecondDifference PhaseGap LogConvexGap WindowGap WordDecay LossContraction TowerPullback ScaledPullback OpeningWord KreinPencil FormCertificate PencilCertificate ParitySwap OddFromEven ThreeMirrors DiagonalPositivity CubeChessboard CubeSchwarz CubeCluster CubeGap GoldenCubeGap MixedToSelected GroundCube CubeSector CubeLattice CubeBridge CubeTransfer CubeTransferQuad CubeAction CubeInvariance CubeVacuum CubePlaquettes CubeChessSym CubeSlab CubeOrbitSlab CubeStem CubeDefect CubeTwistTrace CubeA1g CubeA1gFull CubeA1gDefect CubeA1gBraid CubeA1gPointwise CubeA1gLevels CubeA1gMixing CubeA1gTwistRatio CubeA1gCount CubeA1gFcc CubeA1gTouch E8Touch PlaquetteLevels ErgoStiffness StiffnessPair StiffnessConnected RungStiffness GaussStiffness ReplicaArea HeckeStep GapCertificate"),
     ("levels", "The levels: the submission's renormalisation group, level by level",
      "ReferenceLevel LevelLatticeTransfer LevelEntropy ReferenceCoupling ProjectedLocality LevelRoute RicciFlow TwoScales RicciScaling MarkedLog MarkedLogN MomentCumulant QuietReadout LevelSpacing LevelLocality TwoStageDescent StepLocality"),
     ("lattice-law", "Wilson's lattice law: loops, symmetries, reflection positivity",
@@ -73,6 +73,8 @@ AREAS = [
     ("thesis", "Thesis mechanisms carried to this pin: the golden tree, the pencil, the ladder, the flip",
      "GoldenTree GoldenArithmetic PrimeTrees PlaquetteTree WilsonPencil WilsonBessel LadderGap HorizonFlip "
      "HagedornGibbsBias LadderBridge WickAngle ErgoHecke KerrNewmanHecke ZeroRung MyersPerryHecke"),
+    ("gaussian-block-spin", "Bałaban's Gaussian block-spin algebra, vendored from 4D_Wilson_Loop_RG (CC0): the Gaussian integral, the block kernel and its convolution, the coefficients, the effective form, Wick",
+     "GbsGaussianIntegral GbsKernel GbsConvolution GbsCoefficients GbsEffectiveForm GbsWick"),
 ]
 
 

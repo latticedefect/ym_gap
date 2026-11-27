@@ -486,3 +486,10 @@ import YMGap.LevelSpacing
 import YMGap.LevelLocality
 import YMGap.TwoStageDescent
 import YMGap.StepLocality
+import YMGap.GbsGaussianIntegral
+import YMGap.GbsKernel
+import YMGap.GbsConvolution
+import YMGap.GbsCoefficients
+import YMGap.GbsEffectiveForm
+import YMGap.GbsWick
+import YMGap.GaussStiffness

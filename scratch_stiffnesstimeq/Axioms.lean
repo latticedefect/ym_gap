@@ -1,0 +1,5 @@
+import YMGap.StiffnessTimeQ
+#print axioms YangMills.StiffnessTimeQ.timeHalfQ_of_soTimeMixing
+#print axioms YangMills.StiffnessTimeQ.timeHalfQ_of_expMixing
+#print axioms YangMills.StiffnessTimeQ.jointExistenceWithGapAt_SOZq_of_soTimeMixing
+#print axioms YangMills.StiffnessTimeQ.jointExistenceWithGapAt_SOZq_of_pinnedSO

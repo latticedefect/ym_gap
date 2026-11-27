@@ -89,6 +89,7 @@ import YMGap.TimeCoverQ
 import YMGap.CycleCountQ
 import YMGap.CycleDoorQ
 import YMGap.BlockSimple
+import YMGap.StiffnessTimeQ
 import YMGap.RatioCompressionDoor
 import YMGap.PeriodRateConnected
 import YMGap.DoorWiring

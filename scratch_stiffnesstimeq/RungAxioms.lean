@@ -1,0 +1,5 @@
+import YMGap.RungStiffness
+#print axioms YangMills.RungStiffness.stiffIterationAt_of_rungs
+#print axioms YangMills.RungStiffness.jointExistenceWithGapConnected_of_rungs
+#print axioms YangMills.RungStiffness.timeHalfQ_of_rungs
+#print axioms YangMills.RungStiffness.jointExistenceWithGapAt_SOZq_of_rungs

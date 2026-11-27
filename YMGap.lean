@@ -366,6 +366,7 @@ import YMGap.PlaquetteNeighbour
 import YMGap.ErgoStiffness
 import YMGap.StiffnessPair
 import YMGap.StiffnessConnected
+import YMGap.RungStiffness
 import YMGap.GolayCode
 import YMGap.GolayQR
 import YMGap.GolayOctads

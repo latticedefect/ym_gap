@@ -61,6 +61,12 @@ renormalisation group would double the gap in lattice units, `Δ_m(β') = 2Δ_n(
 a little above the exactly blocked coupling, `Δ_m(β') < 2Δ_n(β)` and the exponential beats the multiplicities on large
 tori. So the step asks the blocked coupling to drop a little less than the exact one, and the chain still descends.
 
+## Overlap with `HalfPeriodDoor` (found the next day)
+
+`HalfPeriodDoor` (2026-11-23), not read before this file was written, has the same half period: its `Ph g β n` is
+`halfDefect g β n`, and its `Spectrum.p_two_mul_le` (`D(2m) ≤ 2 r^m (e^{D(m)} − 1)`, with the ratio `r` of the spectra)
+is the form of `ownPeriod_le_half_sq` that uses the gap. New here: `defect_antitone` and the spatial half step.
+
 ## What it does not
 
 `SpatialHalfStep` is not proved: spatial blocking of their transfer operator with a change of coupling is the

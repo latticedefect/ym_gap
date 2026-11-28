@@ -1,0 +1,4 @@
+import YMGap.LeeYangBase
+#print axioms YangMills.LeeYangBase.halfBaseEven_of_doubling
+#print axioms YangMills.LeeYangBase.halfPeriodBoundAt_of_trajectoryEven
+#print axioms YangMills.LeeYangBase.jointExistenceWithGapConnected_of_leeYangBase

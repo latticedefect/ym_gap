@@ -1,0 +1,6 @@
+import YMGap.NoLongRange
+#print axioms YangMills.NoLongRange.halfDefect_double_le
+#print axioms YangMills.NoLongRange.ownPeriod_double_le_doubling_sq
+#print axioms YangMills.NoLongRange.halfDefect_double_flip
+#print axioms YangMills.NoLongRange.tendsto_doubling_of_localBound
+#print axioms YangMills.NoLongRange.noLongRange_even

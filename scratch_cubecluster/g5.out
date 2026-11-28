@@ -1,0 +1,14 @@
+YMGap/CubeGap.lean:428:55: warning: Variable name `hB` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/CubeGap.lean:528:6: error: Type mismatch
+  hc
+has type
+  (‖(V.flow.E (N • ℓ)) (V.GNS.plant ⟨w, hw⟩)‖ ^ 48) ^ 2 ≤
+    ‖(V.flow.E (N • ℓ)) (V.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, ⋯⟩)‖ ^ 2
+but is expected to have type
+  (‖(V.flow.E (N • ℓ)) (V.GNS.plant ⟨w, hw⟩)‖ ^ 2) ^ 48 ≤
+    ‖(V.flow.E (N • ℓ)) (V.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, hp⟩)‖ ^ 2
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.

@@ -1,0 +1,3 @@
+ym_gap graph: 7251 theorems, 326 statements
+dag/: 7251 theorems, 98 closed statements, 228 predicates, 315 edges, 88 statements reach the terminal
+python3 scratch_z2vacua/graph_skip.py  15.66s user 2.82s system 96% cpu 19.154 total

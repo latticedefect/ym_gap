@@ -1,0 +1,1 @@
+timeout 1500 scripts/lean_check.sh YMGap/CubeChessboard.lean  3.74s user 2.73s system 106% cpu 6.093 total

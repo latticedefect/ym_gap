@@ -1,0 +1,127 @@
+YMGap/CubeSector.lean:237:15: warning: `AddSubmonoidClass.coe_finset_sum` has been deprecated: Use `AddSubmonoidClass.coe_finsetSum` instead
+YMGap/CubeSector.lean:277:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟪F.α.leaps.GNS.plant (u i), (F.α.leaps.flow.E t) (F.α.leaps.GNS.plant (u j))⟫_ℂ
+in the target expression
+  ⟪F.α.leaps.GNS.plant (u j), (F.α.leaps.flow.E t) (F.α.leaps.GNS.plant (u i))⟫_ℂ -
+      (F.α.space.character F.α.atPoint) (F.α.unselected.slot (opposite YM.timeAxis c ↑(u i)) c ⋯) *
+        (F.α.space.character F.α.atPoint) (F.α.unselected.slot (↑(u j)) c ⋯) =
+    (F.α.space.character F.α.atPoint)
+        (F.α.unselected.slot (linked YM.timeAxis c (opposite YM.timeAxis c ↑(u i)) (linked YM.timeAxis t [] ↑(u j)))
+          (c + (t + c)) ⋯) -
+      (F.α.space.character F.α.atPoint) (F.α.unselected.slot (opposite YM.timeAxis c ↑(u i)) c ⋯) *
+        (F.α.space.character F.α.atPoint) (F.α.unselected.slot (↑(u j)) c ⋯)
+
+g : GaugeGroup
+C : Family g.core
+p : Extraction.Order
+S : Table C.book
+F : Final C p S
+ι : Type
+inst✝ : Fintype ι
+c : ℝ≥0
+u : ι → Future C.book timeAxis
+hu : ∀ (i : ι), Slab timeAxis c ↑(u i)
+ε : ℝ≥0 → ℝ
+hε0 : ∀ (t : ℝ≥0), 0 ≤ ε t
+hε :
+  ∀ (t : ℝ≥0),
+    0 < t →
+      ∀ (x : ↥F.α.room.D),
+        ‖(F.α.room.flow.E t) (∑ j, (F.α.unselected.place c ↑(u j)) ↑x) -
+              F.α.room.flow.orth (∑ j, (F.α.unselected.place c ↑(u j)) ↑x)‖ ≤
+          ε t * ‖x‖
+Cξ : ℝ
+hCξ0 : 0 ≤ Cξ
+hCξ :
+  ∀ {ι : Type} [inst : Fintype ι] (a : ι → ι → ↥F.α.unselected.algebra) (b c : ι → ↥F.α.unselected.algebra),
+    ‖∑ i,
+          ∑ j,
+            ((F.α.space.character F.α.atPoint) (a i j) -
+              (F.α.space.character F.α.atPoint) (b i) * (F.α.space.character F.α.atPoint) (c j))‖ ≤
+      Cξ * ‖∑ i, ∑ j, (↑(a i j) - ↑(b i) * ↑(c j))‖
+t : ℝ≥0
+ht : 0 < t
+i : ι
+x✝¹ : i ∈ Finset.univ
+j : ι
+x✝ : j ∈ Finset.univ
+⊢ ⟪F.α.leaps.GNS.plant (u j), (F.α.leaps.flow.E t) (F.α.leaps.GNS.plant (u i))⟫_ℂ -
+      (F.α.space.character F.α.atPoint) (F.α.unselected.slot (opposite YM.timeAxis c ↑(u i)) c ⋯) *
+        (F.α.space.character F.α.atPoint) (F.α.unselected.slot (↑(u j)) c ⋯) =
+    (F.α.space.character F.α.atPoint)
+        (F.α.unselected.slot (linked YM.timeAxis c (opposite YM.timeAxis c ↑(u i)) (linked YM.timeAxis t [] ↑(u j)))
+          (c + (t + c)) ⋯) -
+      (F.α.space.character F.α.atPoint) (F.α.unselected.slot (opposite YM.timeAxis c ↑(u i)) c ⋯) *
+        (F.α.space.character F.α.atPoint) (F.α.unselected.slot (↑(u j)) c ⋯)
+YMGap/CubeSector.lean:290:17: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+YMGap/CubeSector.lean:293:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.1127, ?f x - ∑ x ∈ ?m.1127, ?g x
+in the target expression
+  F.α.room.D.orthogonalProjectionOnto
+      ((F.α.unselected.place c (opposite timeAxis c ↑(u i)))
+        (∑ x_1,
+          ((F.α.room.flow.E t) ((F.α.unselected.place c ↑(u x_1)) ↑x) -
+            F.α.room.flow.orth ((F.α.unselected.place c ↑(u x_1)) ↑x)))) =
+    F.α.room.D.orthogonalProjectionOnto
+      ((F.α.unselected.place c (opposite timeAxis c ↑(u i)))
+        ((F.α.room.flow.E t) (∑ j, (F.α.unselected.place c ↑(u j)) ↑x) -
+          F.α.room.flow.orth (∑ j, (F.α.unselected.place c ↑(u j)) ↑x)))
+
+g : GaugeGroup
+C : Family g.core
+p : Extraction.Order
+S : Table C.book
+F : Final C p S
+ι : Type
+inst✝ : Fintype ι
+c : ℝ≥0
+u : ι → Future C.book timeAxis
+hu : ∀ (i : ι), Slab timeAxis c ↑(u i)
+ε : ℝ≥0 → ℝ
+hε0 : ∀ (t : ℝ≥0), 0 ≤ ε t
+hε :
+  ∀ (t : ℝ≥0),
+    0 < t →
+      ∀ (x : ↥F.α.room.D),
+        ‖(F.α.room.flow.E t) (∑ j, (F.α.unselected.place c ↑(u j)) ↑x) -
+              F.α.room.flow.orth (∑ j, (F.α.unselected.place c ↑(u j)) ↑x)‖ ≤
+          ε t * ‖x‖
+Cξ : ℝ
+hCξ0 : 0 ≤ Cξ
+hCξ :
+  ∀ {ι : Type} [inst : Fintype ι] (a : ι → ι → ↥F.α.unselected.algebra) (b c : ι → ↥F.α.unselected.algebra),
+    ‖∑ i,
+          ∑ j,
+            ((F.α.space.character F.α.atPoint) (a i j) -
+              (F.α.space.character F.α.atPoint) (b i) * (F.α.space.character F.α.atPoint) (c j))‖ ≤
+      Cξ * ‖∑ i, ∑ j, (↑(a i j) - ↑(b i) * ↑(c j))‖
+t : ℝ≥0
+ht : 0 < t
+hval :
+  ⟪∑ i, F.α.leaps.GNS.plant (u i), (F.α.leaps.flow.E t) (∑ i, F.α.leaps.GNS.plant (u i))⟫_ℂ -
+      ∑ i,
+        ∑ j,
+          (F.α.space.character F.α.atPoint) (F.α.unselected.slot (opposite YM.timeAxis c ↑(u i)) c ⋯) *
+            (F.α.space.character F.α.atPoint) (F.α.unselected.slot (↑(u j)) c ⋯) =
+    ∑ i,
+      ∑ j,
+        ((F.α.space.character F.α.atPoint)
+            (F.α.unselected.slot (linked YM.timeAxis c (opposite YM.timeAxis c ↑(u i)) (linked YM.timeAxis t [] ↑(u j)))
+              (c + (t + c)) ⋯) -
+          (F.α.space.character F.α.atPoint) (F.α.unselected.slot (opposite YM.timeAxis c ↑(u i)) c ⋯) *
+            (F.α.space.character F.α.atPoint) (F.α.unselected.slot (↑(u j)) c ⋯))
+hε0' : 0 ≤ ε t
+x : ↥F.α.room.D
+i : ι
+x✝ : i ∈ Finset.univ
+⊢ F.α.room.D.orthogonalProjectionOnto
+      ((F.α.unselected.place c (opposite timeAxis c ↑(u i)))
+        (∑ x_1,
+          ((F.α.room.flow.E t) ((F.α.unselected.place c ↑(u x_1)) ↑x) -
+            F.α.room.flow.orth ((F.α.unselected.place c ↑(u x_1)) ↑x)))) =
+    F.α.room.D.orthogonalProjectionOnto
+      ((F.α.unselected.place c (opposite timeAxis c ↑(u i)))
+        ((F.α.room.flow.E t) (∑ j, (F.α.unselected.place c ↑(u j)) ↑x) -
+          F.α.room.flow.orth (∑ j, (F.α.unselected.place c ↑(u j)) ↑x)))

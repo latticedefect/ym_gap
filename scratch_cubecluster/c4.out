@@ -1,0 +1,25 @@
+YMGap/CubeCluster.lean:240:82: error: unsolved goals
+G : Gauge
+C : Family G
+β : Type u_1
+inst✝ : Fintype β
+Gw : β → C.book.Word
+k : β
+⊢ ∀ (x : ℝ) (x_1 : E4) (x_2 : ℕ) (x_3 : C.book.Ref x_2), (x_1, ⟨x_2, x_3⟩) ∈ Gw k → ‖x_1‖ = x → 0 ≤ x
+YMGap/CubeCluster.lean:243:24: error: unsolved goals
+G : Gauge
+C : Family G
+β : Type u_1
+inst✝ : Fintype β
+Gw : β → C.book.Word
+h0 : ∀ (k : β), 0 ≤ (List.map (fun p => ‖p.1‖) (Gw k)).sum
+k : β
+p : C.book.Plant
+hp : p ∈ Gw k
+⊢ ∀ (x : ℝ) (x_1 : E4) (x_2 : ℕ) (x_3 : C.book.Ref x_2), (x_1, ⟨x_2, x_3⟩) ∈ Gw k → ‖x_1‖ = x → 0 ≤ x
+YMGap/CubeCluster.lean:414:16: error: typeclass instance problem is stuck
+  InnerProductSpace ?m.825 V.H.space
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `InnerProductSpace` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.

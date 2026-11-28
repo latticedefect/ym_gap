@@ -1,0 +1,33 @@
+YMGap/CubeLattice.lean:209:12: warning: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵i̵n̵n̵e̵r̵_̵s̵m̵u̵l̵_̵r̵i̵g̵h̵t̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubeLattice.lean:217:10: warning: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵i̵n̵n̵e̵r̵_̵s̵m̵u̵l̵_̵r̵i̵g̵h̵t̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubeLattice.lean:351:5: error: unexpected token 'Σ'; expected '_' or identifier
+YMGap/CubeLattice.lean:350:80: error: unsolved goals
+G : Gauge
+C : Family G
+S : Table C.book
+V : Chamber S YM.timeAxis
+H : S.RealSpin
+hs : S.Symmetric
+hsm : S.Smooth
+ℓ : ℝ≥0
+κ : ℝ
+h : SmearedCubeGapAbove S (ℓ + ℓ) κ
+a✝ : ?m.24 := sorry
+⊢ GapAboveOn V (CubeFixed V H) ℓ κ
+YMGap/CubeLattice.lean:417:39: warning: Variable name `m` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

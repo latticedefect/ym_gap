@@ -1,0 +1,3 @@
+wrote dag/viewer/index.html (3373 KB)
+statement graph: 6760 theorems in 277 modules, 302 statements (94 closed, 208 predicates), 13070 direct edges, 92 doors, 1 sorry, 139 on the root's path, 1498 on a route, 1462 end results, 47 equivalences; absent from the reading: none; read on 2026-11-19
+/usr/bin/python3 scripts/viewer.py  0.17s user 0.03s system 93% cpu 0.207 total

@@ -1,0 +1,14 @@
+YMGap/CubeChessboard.lean:176:76: error: Tactic `decide` failed for proposition
+  ∀ (i : Fin 3) (g : Cube), reflC i (reflC i g) = g
+because its `Decidable` instance
+  Nat.decidableForallFin fun i => ∀ (g : Cube), reflC i (reflC i g) = g
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  ⋯ ▸ isTrue ⋯
+
+Hint: Reduction got stuck on `▸` (Eq.rec), which suggests that one of the `Decidable` instances is defined using tactics such as `rw` or `simp`. To avoid tactics, make use of functions such as `«inferInstanceAs»` or `decidable_of_decidable_of_iff` to alter a proposition.
+YMGap/CubeChessboard.lean:194:56: error: [Error pretty printing: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information]
+timeout 1500 scripts/lean_check.sh YMGap/CubeChessboard.lean  3.14s user 2.33s system 107% cpu 5.077 total

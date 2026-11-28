@@ -1,0 +1,10 @@
+YMGap/CubeLattice.lean:359:13: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+YMGap/CubeLattice.lean:363:22: error(lean.unknownIdentifier): Unknown identifier `hW'`
+YMGap/CubeLattice.lean:363:4: error: expected a term of the shape `∀ xs, ∃ a, p xs a` or `∀ xs, p xs ∧ q xs`
+YMGap/CubeLattice.lean:417:39: warning: Variable name `m` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

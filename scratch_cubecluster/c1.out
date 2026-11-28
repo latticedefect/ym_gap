@@ -1,0 +1,151 @@
+YMGap/CubeCluster.lean:28:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (Positive w timeAxis)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+YMGap/CubeCluster.lean:30:97: error: Type mismatch
+  dif_pos h
+has type
+  dite (Positive w timeAxis) ?m.28 ?m.29 = ?m.28 h
+but is expected to have type
+  plantW V w = V.GNS.plant ⟨w, h⟩
+YMGap/CubeCluster.lean:50:30: error: unexpected token 'over'; expected ')', '↑', '↥', '⇑' or term
+YMGap/CubeCluster.lean:50:21: error: Application type mismatch: The argument
+  travel ?m.117
+has type
+  ℝ≥0 → Future ?m.115 ?m.116
+but is expected to have type
+  Future C.book timeAxis
+in the application
+  entering hZ (travel ?m.117)
+YMGap/CubeCluster.lean:50:29: error: (↥) must have a function type, not
+  Future ?m.115 ?m.116
+YMGap/CubeCluster.lean:47:65: error: unsolved goals
+case he
+G : Gauge
+C : Family G
+T : Table C.book
+V : Chamber T YM.timeAxis
+P : Spread V
+d : ℝ≥0
+Z : C.book.Word
+hZ : Slab timeAxis d Z
+p : Future C.book timeAxis
+t : ℝ≥0
+s : Cross timeAxis
+⊢ Z ++ carry (↑p) ((↑d + ↑t) • basis timeAxis + ↑s) = ↑(entering hZ sorry)
+
+G : Gauge
+C : Family G
+T : Table C.book
+V : Chamber T YM.timeAxis
+P : Spread V
+d : ℝ≥0
+Z : C.book.Word
+hZ : Slab timeAxis d Z
+p : Future C.book timeAxis
+t : ℝ≥0
+s : Cross timeAxis
+he : Z ++ carry (↑p) ((↑d + ↑t) • basis timeAxis + ↑s) = ↑(entering hZ sorry)
+⊢ plantW V (Z ++ carry (↑p) ((↑d + ↑t) • basis timeAxis + ↑s)) = V.GNS.plant (entering hZ (travel («over» p s) t))
+YMGap/CubeCluster.lean:124:37: error: unexpected token 'over'; expected ')', '↑', '↥', '⇑' or term
+YMGap/CubeCluster.lean:118:68: error: unsolved goals
+case e_a
+G : Gauge
+C : Family G
+d : ℝ≥0
+y : E4
+Z' : C.book.Word
+rest : List (E4 × C.book.Word)
+Z : C.book.Word
+hZ : Slab timeAxis d Z
+hq : ∀ q ∈ (y, Z') :: rest, Slab timeAxis d q.2 ∧ ↑d ≤ q.1.ofLp timeAxis
+ih : Positive (chain Z' rest) timeAxis
+hy : ↑d ≤ (y, Z').1.ofLp timeAxis
+t : ℝ≥0 := ⟨y.ofLp timeAxis - ↑d, ⋯⟩
+⊢ y.ofLp timeAxis • basis timeAxis = (↑d + ↑⟨y.ofLp timeAxis - ↑d, ⋯⟩) • basis timeAxis
+YMGap/CubeCluster.lean:124:28: error: Application type mismatch: The argument
+  travel ?m.187
+has type
+  ℝ≥0 → Future ?m.185 ?m.186
+but is expected to have type
+  Future C.book timeAxis
+in the application
+  entering hZ (travel ?m.187)
+YMGap/CubeCluster.lean:124:36: error: (↥) must have a function type, not
+  Future ?m.185 ?m.186
+YMGap/CubeCluster.lean:113:34: error: unsolved goals
+G : Gauge
+C : Family G
+d : ℝ≥0
+y : E4
+Z' : C.book.Word
+rest : List (E4 × C.book.Word)
+Z : C.book.Word
+hZ : Slab timeAxis d Z
+hq : ∀ q ∈ (y, Z') :: rest, Slab timeAxis d q.2 ∧ ↑d ≤ q.1.ofLp timeAxis
+ih : Positive (chain Z' rest) timeAxis
+hy : ↑d ≤ (y, Z').1.ofLp timeAxis
+t : ℝ≥0 := ⟨y.ofLp timeAxis - ↑d, ⋯⟩
+hy' : y = (↑d + ↑t) • basis timeAxis + ↑(spat y)
+hf : Future C.book timeAxis
+⊢ Positive (Z ++ carry (chain Z' rest) ((↑d + ↑t) • basis timeAxis + ↑(spat y))) timeAxis
+YMGap/CubeCluster.lean:149:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @Filter.Eventually ?m.205 (fun x => ∀ i ∈ {x | x ∈ ?m.209}, ?m.211 i x) ?m.210
+in the target expression
+  @Filter.Eventually ι (fun i => ∀ q ∈ (y, Z') :: rest, ↑d ≤ (q.1 i).ofLp timeAxis) l
+
+G : Gauge
+C : Family G
+T : Table C.book
+V : Chamber T YM.timeAxis
+hb : T.Basic
+hu : V.UniqueHeat
+ι : Type u_1
+l : Filter ι
+d : ℝ≥0
+y : ι → E4
+Z' : C.book.Word
+rest : List ((ι → E4) × C.book.Word)
+Z : C.book.Word
+hZ : Slab timeAxis d Z
+hs : ∀ q ∈ (y, Z') :: rest, Slab timeAxis d q.2
+ht : ∀ q ∈ (y, Z') :: rest, Tendsto (fun i => (q.1 i).ofLp timeAxis) l atTop
+hZ' : Slab timeAxis d Z'
+ih :
+  Tendsto (fun i => plantW V (chain Z' (List.map (fun q => (q.1 i, q.2)) rest))) l
+    (𝓝 ((List.map (fun q => T.expect q.2) rest).prod • plantW V Z'))
+hy : Tendsto (fun i => (y i).ofLp timeAxis) l atTop
+⊢ ∀ᶠ (i : ι) in l, ∀ q ∈ (y, Z') :: rest, ↑d ≤ (q.1 i).ofLp timeAxis
+YMGap/CubeCluster.lean:162:20: error(lean.unknownIdentifier): Unknown identifier `P.place`
+YMGap/CubeCluster.lean:142:38: error: unsolved goals
+G : Gauge
+C : Family G
+T : Table C.book
+V : Chamber T YM.timeAxis
+hb : T.Basic
+hu : V.UniqueHeat
+ι : Type u_1
+l : Filter ι
+d : ℝ≥0
+y : ι → E4
+Z' : C.book.Word
+rest : List ((ι → E4) × C.book.Word)
+Z : C.book.Word
+hZ : Slab timeAxis d Z
+hs : ∀ q ∈ (y, Z') :: rest, Slab timeAxis d q.2
+ht : ∀ q ∈ (y, Z') :: rest, Tendsto (fun i => (q.1 i).ofLp timeAxis) l atTop
+hZ' : Slab timeAxis d Z'
+ih :
+  Tendsto (fun i => plantW V (chain Z' (List.map (fun q => (q.1 i, q.2)) rest))) l
+    (𝓝 ((List.map (fun q => T.expect q.2) rest).prod • plantW V Z'))
+hy : Tendsto (fun i => (y i).ofLp timeAxis) l atTop
+hev : ∀ᶠ (i : ι) in l, ∀ q ∈ (y, Z') :: rest, ↑d ≤ (q.1 i).ofLp timeAxis
+hpos : ∀ᶠ (i : ι) in l, Positive (chain Z' (List.map (fun q => (q.1 i, q.2)) rest)) timeAxis
+t : ι → ℝ≥0 := fun i => Real.toNNReal ((y i).ofLp timeAxis - ↑d)
+htt : Tendsto t l atTop
+hlim :
+  Tendsto
+    (fun i => (V.flow.E (t i)) ((V.flow.U (spat (y i))) (plantW V (chain Z' (List.map (fun q => (q.1 i, q.2)) rest)))))
+    l (𝓝 (⟪V.omega, (List.map (fun q => T.expect q.2) rest).prod • plantW V Z'⟫_ℂ • V.omega))
+⊢ Tendsto (fun i => plantW V (chain Z (List.map (fun q => (q.1 i, q.2)) ((y, Z') :: rest)))) l
+    (𝓝 ((List.map (fun q => T.expect q.2) ((y, Z') :: rest)).prod • plantW V Z))

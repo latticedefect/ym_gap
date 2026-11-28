@@ -1,0 +1,49 @@
+YMGap/CubeCluster.lean:426:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (T.expect ∘ f) g0 * (List.map (T.expect ∘ f) rest).prod
+in the target expression
+  T.expect (f g0) * (List.map (T.expect ∘ f) rest).prod = ∏ k, T.expect (Gw k)
+
+G : Gauge
+C : Family G
+S T : Table C.book
+R : S.Rotation
+V : Chamber T YM.timeAxis
+P : Spread V
+hb : T.Basic
+hu : V.UniqueHeat
+HT : T.Homogeneous
+hr : T.respects S
+hO : R.Oriented T
+Gw : Cube → C.book.Word
+hG : ∀ (k : Cube), distinct (Gw k)
+hs : T.Symmetric
+Rr : ℝ
+hR0 : 0 ≤ Rr
+hR : ∀ (k : Cube), ∀ p ∈ Gw k, ‖p.1‖ ≤ Rr
+f : Cube → C.book.Word := fun k => carry (rotW R qturn (Gw k)) ((Rr + 1) • basis timeAxis)
+hf : f = fun k => carry (rotW R qturn (Gw k)) ((Rr + 1) • basis timeAxis)
+d : ℝ≥0 := ⟨2 * Rr + 2, ⋯⟩
+hd : d = ⟨2 * Rr + 2, ⋯⟩
+hslab : ∀ (k : Cube), Slab timeAxis d (f k)
+pos : ℝ → Cube → E4 := fun a k => qturn.move (a • (↑k).ortho.move ptE) - (Rr + 1) • basis timeAxis
+hpos : pos = fun a k => qturn.move (a • (↑k).ortho.move ptE) - (Rr + 1) • basis timeAxis
+hpos_time : ∀ (a : ℝ) (k : Cube), (pos a k).ofLp timeAxis = a * (↑(hZ k) / 27) - (Rr + 1)
+hrot : ∀ (a : ℝ), rotW R qturn (config Gw a) = List.flatMap (fun k => carry (f k) (pos a k)) allC
+g0 : Cube
+rest : List Cube
+hsort : sortedC = g0 :: rest
+hpw : List.Pairwise (fun g h => hZ g < hZ h) (g0 :: rest)
+offs : List ((ℝ → E4) × C.book.Word) := offsetsF f pos g0 rest
+hoffs : offs = offsetsF f pos g0 rest
+hoffs_slab : ∀ q ∈ offs, Slab timeAxis d q.2
+hoffs_t : ∀ q ∈ offs, Tendsto (fun a => (q.1 a).ofLp timeAxis) atTop atTop
+hlim :
+  Tendsto (fun i => plantW V (chain (f g0) (List.map (fun q => (q.1 i, q.2)) offs))) atTop
+    (𝓝 ((List.map (fun q => T.expect q.2) offs).prod • plantW V (f g0)))
+hev : ∀ᶠ (i : ℝ) in atTop, Positive (chain (f g0) (List.map (fun q => (q.1 i, q.2)) offs)) timeAxis
+hlim2 :
+  Tendsto (fun t => ⟪V.omega, plantW V (chain (f g0) (List.map (fun q => (q.1 t, q.2)) offs))⟫_ℂ) atTop
+    (𝓝 ⟪V.omega, (List.map (fun q => T.expect q.2) offs).prod • plantW V (f g0)⟫_ℂ)
+hexp : ∀ (k : Cube), T.expect (f k) = T.expect (Gw k)
+hp : (T.expect ∘ f) g0 * (List.map (T.expect ∘ f) rest).prod = (List.map (T.expect ∘ f) allC).prod
+⊢ T.expect (f g0) * (List.map (T.expect ∘ f) rest).prod = ∏ k, T.expect (Gw k)

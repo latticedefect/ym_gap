@@ -1,0 +1,14 @@
+YMGap/CubeCluster.lean:121:45: error: unsolved goals
+G : Gauge
+C : Family G
+d : ℝ≥0
+y : E4
+Z' : C.book.Word
+rest : List (E4 × C.book.Word)
+Z : C.book.Word
+hZ : Slab timeAxis d Z
+hq : ∀ q ∈ (y, Z') :: rest, Slab timeAxis d q.2 ∧ ↑d ≤ q.1.ofLp timeAxis
+ih : Positive (chain Z' rest) timeAxis
+hy : ↑d ≤ (y, Z').1.ofLp timeAxis
+t : ℝ≥0 := ⟨y.ofLp timeAxis - ↑d, ⋯⟩
+⊢ ↑d + ↑⟨y.ofLp timeAxis - ↑d, ⋯⟩ = y.ofLp timeAxis

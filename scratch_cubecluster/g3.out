@@ -1,0 +1,246 @@
+YMGap/CubeGap.lean:341:4: warning: The namespace `CubeGap` is duplicated in the declaration `YangMills.CubeGap.CubeGap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+YMGap/CubeGap.lean:351:104: error: unsolved goals
+G : Gauge
+C : Family G
+T : Table C.book
+V : Chamber T YM.timeAxis
+t : ℝ≥0
+u : V.H.space
+⊢ ↑‖(V.flow.E t) u‖ ^ 2 = ↑‖(V.flow.E t) u‖ ^ 2
+YMGap/CubeGap.lean:426:55: warning: Variable name `hB` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/CubeGap.lean:462:49: error: unsolved goals
+g : GaugeGroup
+C : Family g.core
+w : C.book.Word
+h1 : ∀ p ∈ w, ∀ᶠ (a : ℝ) in atTop, 2 * (|p.1.ofLp 0| + |p.1.ofLp 1| + |p.1.ofLp 2|) < a
+a : ℝ
+ha : ∀ q ∈ w, 2 * (|q.1.ofLp 0| + |q.1.ofLp 1| + |q.1.ofLp 2|) < a
+ha0 : 0 < a
+q : C.book.Plant
+hq : q ∈ w
+hp : (q.1 + a • ptE, q.2) ∈ carry w (a • ptE)
+hqa : 2 * (|q.1.ofLp 0| + |q.1.ofLp 1| + |q.1.ofLp 2|) < a
+⊢ q.1.ofLp 0 + a * 3 - 3 * a = q.1.ofLp 0
+YMGap/CubeGap.lean:463:49: error: unsolved goals
+g : GaugeGroup
+C : Family g.core
+w : C.book.Word
+h1 : ∀ p ∈ w, ∀ᶠ (a : ℝ) in atTop, 2 * (|p.1.ofLp 0| + |p.1.ofLp 1| + |p.1.ofLp 2|) < a
+a : ℝ
+ha : ∀ q ∈ w, 2 * (|q.1.ofLp 0| + |q.1.ofLp 1| + |q.1.ofLp 2|) < a
+ha0 : 0 < a
+q : C.book.Plant
+hq : q ∈ w
+hp : (q.1 + a • ptE, q.2) ∈ carry w (a • ptE)
+hqa : 2 * (|q.1.ofLp 0| + |q.1.ofLp 1| + |q.1.ofLp 2|) < a
+e0 : (q.1 + a • ptE).ofLp 0 - 3 * a = q.1.ofLp 0
+⊢ q.1.ofLp 1 + a * 2 - 2 * a = q.1.ofLp 1
+YMGap/CubeGap.lean:497:46: error: Application type mismatch: The argument
+  F.α.slabs
+has type
+  Spread F.α.leaps
+but is expected to have type
+  Spread V
+in the application
+  cube_cluster F.sector.turns V F.α.slabs
+YMGap/CubeGap.lean:499:46: error: Application type mismatch: The argument
+  F.α.slabs
+has type
+  Spread F.α.leaps
+but is expected to have type
+  Spread V
+in the application
+  cube_cluster F.sector.turns V F.α.slabs
+YMGap/CubeGap.lean:525:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖(V.flow.E (N • ℓ)) (V.GNS.plant ⟨carry w (a • ptE), hwa⟩)‖
+in the target expression
+  (‖(F.α.leaps.flow.E (N • ℓ)) (F.α.leaps.GNS.plant ⟨carry w (a • ptE), hwa⟩)‖ ^ 2) ^ 48 ≤
+    ‖(F.α.leaps.flow.E (N • ℓ)) (F.α.leaps.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, ⋯⟩)‖ ^ 2
+
+case refine_1
+g : GaugeGroup
+C : Family g.core
+o : Extraction.Order
+S : Table C.book
+F : Final C o S
+ℓ : ℝ≥0
+κ : ℝ
+hκ0 : 0 ≤ κ
+w : C.book.Word
+hreal : RealWord w
+hw : Positive w timeAxis
+V✝ : Chamber (F.α.ensemble F.α.atPoint) YM.timeAxis := F.α.leaps
+hV : V✝ = F.α.leaps
+HT✝ : (F.α.ensemble F.α.atPoint).RealSpin := (F.phase.phase.states F.α.atPoint).spin
+hg : CubeGap V✝ HT✝ ℓ κ
+hHT : HT✝ = ⋯
+hu : F.α.leaps.UniqueHeat
+Tt : Table C.book := F.α.ensemble F.α.atPoint
+V : Chamber Tt YM.timeAxis
+HT : Tt.RealSpin
+hb : Tt.Basic
+hs : Tt.Symmetric
+hhom : Tt.Homogeneous
+hr : Tt.respects S
+hO : F.sector.turns.Oriented Tt
+hTt : Tt = F.α.ensemble F.α.atPoint
+hlimΩ : Tendsto (fun a => Tt.expect (config (fun k => copy k w) a)) atTop (𝓝 (Tt.expect w ^ 48))
+M : ℂ := ∏ k, Tt.expect (reflect (copy k w) timeAxis ++ copy k w)
+hlimN : Tendsto (fun a => Tt.expect (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)) atTop (𝓝 M)
+hM : M = ∏ k, Tt.expect (reflect (copy k w) timeAxis ++ copy k w)
+z : V.GNS.H.space := V.GNS.plant ⟨w, hw⟩
+hz : z = V.GNS.plant ⟨w, hw⟩
+hSz : ⟪V.omega, z⟫_ℂ = Tt.expect w
+hprod : ∏ k, Tt.expect (copy k w) = Tt.expect w ^ 48
+a : ℝ
+ha : 0 < a
+hN : Near a (carry w (a • ptE))
+u : Cross timeAxis := ⟨a • ptE, ⋯⟩
+hwa : Positive (carry w (a • ptE)) timeAxis
+hp : Positive (confP (carry w (a • ptE)) fun x => true) timeAxis
+N : ℕ
+hc :
+  (‖(F.α.leaps.flow.E (N • ℓ)) (F.α.leaps.GNS.plant ⟨carry w (a • ptE), hwa⟩)‖ ^ 2) ^ 48 ≤
+    ‖(F.α.leaps.flow.E (N • ℓ)) (F.α.leaps.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, ⋯⟩)‖ ^ 2
+e : ‖(V.flow.E (N • ℓ)) (V.GNS.plant ⟨carry w (a • ptE), hwa⟩)‖ = ‖(V.flow.E (N • ℓ)) z‖
+⊢ (‖(V.flow.E (N • ℓ)) z‖ ^ 2) ^ 48 ≤
+    ‖(V.flow.E (N • ℓ)) (V.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, hp⟩)‖ ^ 2
+YMGap/CubeGap.lean:533:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Tt.expect (reflect (confP (carry w (a • ptE)) fun x => true) timeAxis ++ confP (carry w (a • ptE)) fun x => true)
+in the target expression
+  ‖V.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, hp⟩‖ ^ 2 =
+    (Tt.expect (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)).re
+
+case refine_3
+g : GaugeGroup
+C : Family g.core
+o : Extraction.Order
+S : Table C.book
+F : Final C o S
+ℓ : ℝ≥0
+κ : ℝ
+hκ0 : 0 ≤ κ
+w : C.book.Word
+hreal : RealWord w
+hw : Positive w timeAxis
+V✝ : Chamber (F.α.ensemble F.α.atPoint) YM.timeAxis := F.α.leaps
+hV : V✝ = F.α.leaps
+HT✝ : (F.α.ensemble F.α.atPoint).RealSpin := (F.phase.phase.states F.α.atPoint).spin
+hg : CubeGap V✝ HT✝ ℓ κ
+hHT : HT✝ = ⋯
+hu : F.α.leaps.UniqueHeat
+Tt : Table C.book := F.α.ensemble F.α.atPoint
+V : Chamber Tt YM.timeAxis
+HT : Tt.RealSpin
+hb : Tt.Basic
+hs : Tt.Symmetric
+hhom : Tt.Homogeneous
+hr : Tt.respects S
+hO : F.sector.turns.Oriented Tt
+hTt : Tt = F.α.ensemble F.α.atPoint
+hlimΩ : Tendsto (fun a => Tt.expect (config (fun k => copy k w) a)) atTop (𝓝 (Tt.expect w ^ 48))
+M : ℂ := ∏ k, Tt.expect (reflect (copy k w) timeAxis ++ copy k w)
+hlimN : Tendsto (fun a => Tt.expect (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)) atTop (𝓝 M)
+hM : M = ∏ k, Tt.expect (reflect (copy k w) timeAxis ++ copy k w)
+z : V.GNS.H.space := V.GNS.plant ⟨w, hw⟩
+hz : z = V.GNS.plant ⟨w, hw⟩
+hSz : ⟪V.omega, z⟫_ℂ = Tt.expect w
+hprod : ∏ k, Tt.expect (copy k w) = Tt.expect w ^ 48
+a : ℝ
+ha : 0 < a
+hN : Near a (carry w (a • ptE))
+u : Cross timeAxis := ⟨a • ptE, ⋯⟩
+hwa : Positive (carry w (a • ptE)) timeAxis
+hp : Positive (confP (carry w (a • ptE)) fun x => true) timeAxis
+hd : distinct (reflect (confP (carry w (a • ptE)) fun x => true) timeAxis ++ confP (carry w (a • ptE)) fun x => true)
+hpe :
+  List.Perm (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)
+    (reflect (confP (carry w (a • ptE)) fun x => true) timeAxis ++ confP (carry w (a • ptE)) fun x => true)
+⊢ ‖V.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, hp⟩‖ ^ 2 =
+    (Tt.expect (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)).re
+YMGap/CubeGap.lean:549:42: error: Application type mismatch: The argument
+  hg
+has type
+  CubeGap V✝ HT✝ ℓ κ
+but is expected to have type
+  ∀ (y : V.H.space), CubeFixed V HT y → ⟪V.omega, y⟫_ℂ = 0 → ‖(V.flow.E ?m.1616) y‖ ≤ ?m.1617 * ‖y‖
+in the application
+  sector_bound V hb (fun t y hy => cubeFixed_E V HT t hy) (fun y hy => cubeFixed_off V HT hy) hg
+YMGap/CubeGap.lean:565:2: error: linarith failed to find a contradiction
+g : GaugeGroup
+C : Family g.core
+o : Extraction.Order
+S : Table C.book
+F : Final C o S
+ℓ : ℝ≥0
+κ : ℝ
+hκ0 : 0 ≤ κ
+w : C.book.Word
+hreal : RealWord w
+hw : Positive w timeAxis
+V✝ : Chamber (F.α.ensemble F.α.atPoint) YM.timeAxis := F.α.leaps
+hV : V✝ = F.α.leaps
+HT✝ : (F.α.ensemble F.α.atPoint).RealSpin := (F.phase.phase.states F.α.atPoint).spin
+hg : CubeGap V✝ HT✝ ℓ κ
+hHT : HT✝ = ⋯
+hu : F.α.leaps.UniqueHeat
+Tt : Table C.book := F.α.ensemble F.α.atPoint
+V : Chamber Tt YM.timeAxis
+HT : Tt.RealSpin
+hb : Tt.Basic
+hs : Tt.Symmetric
+hhom : Tt.Homogeneous
+hr : Tt.respects S
+hO : F.sector.turns.Oriented Tt
+hTt : Tt = F.α.ensemble F.α.atPoint
+hlimΩ : Tendsto (fun a => Tt.expect (config (fun k => copy k w) a)) atTop (𝓝 (Tt.expect w ^ 48))
+M : ℂ := ∏ k, Tt.expect (reflect (copy k w) timeAxis ++ copy k w)
+hlimN : Tendsto (fun a => Tt.expect (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)) atTop (𝓝 M)
+hM : M = ∏ k, Tt.expect (reflect (copy k w) timeAxis ++ copy k w)
+z : V.GNS.H.space := V.GNS.plant ⟨w, hw⟩
+hz : z = V.GNS.plant ⟨w, hw⟩
+hSz : ⟪V.omega, z⟫_ℂ = Tt.expect w
+hprod : ∏ k, Tt.expect (copy k w) = Tt.expect w ^ 48
+hstep :
+  ∀ᶠ (a : ℝ) in atTop,
+    ∃ (hp : Positive (confP (carry w (a • ptE)) fun x => true) timeAxis),
+      (∀ (N : ℕ),
+          (‖(V.flow.E (N • ℓ)) z‖ ^ 2) ^ 48 ≤
+            ‖(V.flow.E (N • ℓ)) (V.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, hp⟩)‖ ^ 2) ∧
+        ⟪V.omega, V.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, hp⟩⟫_ℂ =
+            Tt.expect (config (fun k => copy k w) a) ∧
+          ‖V.GNS.plant ⟨confP (carry w (a • ptE)) fun x => true, hp⟩‖ ^ 2 =
+            (Tt.expect (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)).re
+hre : Tendsto (fun a => (Tt.expect (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)).re) atTop (𝓝 M.re)
+hM0 : 0 ≤ M.re
+N : ℕ
+X : ℝ := ‖(V.flow.E (N • ℓ)) z‖ ^ 2
+hX : X = ‖(V.flow.E (N • ℓ)) z‖ ^ 2
+c₀ : ℝ := ‖⟪V.omega, z⟫_ℂ‖ ^ 2
+hc₀ : c₀ = ‖⟪V.omega, z⟫_ℂ‖ ^ 2
+hev :
+  ∀ᶠ (a : ℝ) in atTop,
+    X ^ 48 ≤
+      ‖Tt.expect (config (fun k => copy k w) a)‖ ^ 2 +
+        (κ ^ N) ^ 2 * (Tt.expect (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)).re
+hlimR :
+  Tendsto
+    (fun a =>
+      ‖Tt.expect (config (fun k => copy k w) a)‖ ^ 2 +
+        (κ ^ N) ^ 2 * (Tt.expect (config (fun k => reflect (copy k w) timeAxis ++ copy k w) a)).re)
+    atTop (𝓝 (‖Tt.expect w ^ 48‖ ^ 2 + (κ ^ N) ^ 2 * M.re))
+hlim : X ^ 48 ≤ c₀ ^ 48 + (κ ^ N) ^ 2 * M.re
+hc48 : ‖Tt.expect w ^ 48‖ ^ 2 = c₀ ^ 48
+hcX : c₀ ≤ X
+h : X - ‖⟪V.omega, z⟫_ℂ‖ ^ 2 ≤ (κ ^ (1 / 24)) ^ N * M.re ^ (1 / 48)
+a✝ :
+  ‖⟪V✝.omega, V✝.GNS.plant ⟨w, hw⟩⟫_ℂ‖ ^ 2 + (κ ^ (1 / 24)) ^ N * M.re ^ (1 / 48) <
+    ‖(V✝.flow.E (N • ℓ)) (V✝.GNS.plant ⟨w, hw⟩)‖ ^ 2
+⊢ False
+failed

@@ -1,0 +1,3 @@
+wrote dag/viewer/index.html (3519 KB)
+statement graph: 7114 theorems in 290 modules, 316 statements (96 closed, 220 predicates), 14151 direct edges, 93 doors, 1 sorry, 139 on the root's path, 1537 on a route, 1524 end results, 49 equivalences; absent from the reading: TorusClusters; read on 2026-11-19
+/usr/bin/python3 scripts/viewer.py  0.20s user 0.03s system 95% cpu 0.237 total

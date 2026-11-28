@@ -1,0 +1,6 @@
+'YangMills.SupersingularCounts.card_j1728' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SupersingularCounts.cube_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SupersingularCounts.card_j0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SupersingularCounts.points_ofJ1728' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SupersingularCounts.points_ofJ0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SupersingularCounts.points_1728_167' depends on axioms: [propext, Classical.choice, Quot.sound]

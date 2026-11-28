@@ -1,0 +1,72 @@
+YMGap/CubeGap.lean:103:48: error: Type mismatch
+  config (fun k => copy k ?m.17) a
+has type
+  (Family.book ?m.12).Word
+but is expected to have type
+  L.Word
+YMGap/CubeGap.lean:116:85: error: unsolved goals
+k : Cube
+a : ℝ
+⊢ (if (↑k).flip ((Equiv.symm (↑k).perm) 3) = true then -(a * ↑(![3, 2, 1, 0] ((Equiv.symm (↑k).perm) 3)))
+    else a * ↑(![3, 2, 1, 0] ((Equiv.symm (↑k).perm) 3))) =
+    0
+YMGap/CubeGap.lean:118:24: warning: This simp argument is unused:
+  k.2.1
+
+Hint: Omit it from the simp argument list.
+  simp [p0, Signed.act, k.2.1̵,̵ ̵k̵.̵2.̵2̵, timeAxis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubeGap.lean:118:31: warning: This simp argument is unused:
+  k.2.2
+
+Hint: Omit it from the simp argument list.
+  simp [p0, Signed.act, k.2.1, k̵.̵2̵.̵2̵,̵ ̵timeAxis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubeGap.lean:123:82: error: Application type mismatch: The argument
+  w
+has type
+  L.Word
+but is expected to have type
+  (Family.book ?m.21).Word
+in the application
+  copy k w
+YMGap/CubeGap.lean:230:12: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+YMGap/CubeGap.lean:305:8: error: Tactic `rfl` failed: The left-hand side
+  (1 / 2) • plantW V ((p, ⟨d, A + star A⟩) :: (h ++ u)) +
+    plantW V ((p, ⟨d, Complex.I • (-Complex.I / 2) • (A - star A)⟩) :: (h ++ u))
+is not definitionally equal to the right-hand side
+  plantW V ((p, reTok ⟨d, A⟩) :: (h ++ u)) + Complex.I • plantW V ((p, imTok ⟨d, A⟩) :: (h ++ u))
+
+G : Gauge
+C : Family G
+T : Table C.book
+V : Chamber T YM.timeAxis
+hb : T.Basic
+p : E4
+d : ℕ
+A : C.book.Ref d
+u : List C.book.Plant
+h : C.book.Word
+l₁ : List (ℂ × C.book.Word)
+hl₁ : ∀ q ∈ l₁, RealWord q.2 ∧ List.map Prod.fst q.2 = List.map Prod.fst u
+he₁ :
+  plantW V (h ++ [(p, reTok ⟨d, A⟩)] ++ u) =
+    (List.map (fun q => q.1 • plantW V (h ++ [(p, reTok ⟨d, A⟩)] ++ q.2)) l₁).sum
+l₂ : List (ℂ × C.book.Word)
+hl₂ : ∀ q ∈ l₂, RealWord q.2 ∧ List.map Prod.fst q.2 = List.map Prod.fst u
+he₂ :
+  plantW V (h ++ [(p, imTok ⟨d, A⟩)] ++ u) =
+    (List.map (fun q => q.1 • plantW V (h ++ [(p, imTok ⟨d, A⟩)] ++ q.2)) l₂).sum
+e1 : plantW V (h ++ (p, ⟨d, A⟩) :: u) = plantW V ((p, ⟨d, A⟩) :: (h ++ u))
+e2 : ∀ (t' : C.book.Token), plantW V ((p, t') :: (h ++ u)) = plantW V (h ++ [(p, t')] ++ u)
+this :
+  plantW V ((p, ⟨d, A⟩) :: (h ++ u)) =
+    plantW V ((p, ⟨d, (1 / 2) • (A + star A)⟩) :: (h ++ u)) +
+      plantW V ((p, ⟨d, Complex.I • (-Complex.I / 2) • (A - star A)⟩) :: (h ++ u))
+⊢ (1 / 2) • plantW V ((p, ⟨d, A + star A⟩) :: (h ++ u)) +
+      plantW V ((p, ⟨d, Complex.I • (-Complex.I / 2) • (A - star A)⟩) :: (h ++ u)) =
+    plantW V ((p, reTok ⟨d, A⟩) :: (h ++ u)) + Complex.I • plantW V ((p, imTok ⟨d, A⟩) :: (h ++ u))

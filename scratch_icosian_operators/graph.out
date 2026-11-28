@@ -1,0 +1,21 @@
+ym_gap graph: 8832 theorems, 406 statements
+dag/: 8832 theorems, 116 closed statements, 290 predicates, 350 edges, 103 statements reach the terminal
+       31.22 real        17.38 user         3.82 sys
+          8703606784  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              557672  page reclaims
+              132775  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               22776  voluntary context switches
+              117861  involuntary context switches
+          3469615657  instructions retired
+           783757655  cycles elapsed
+           117604880  peak memory footprint
+exit 0

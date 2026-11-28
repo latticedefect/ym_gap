@@ -1,0 +1,143 @@
+== Z2Poisson
+YMGap/Z2Poisson.lean:69:0: warning: automatically included section variable(s) unused in theorem `YangMills.Z2Poisson.dot_range_of_kerT`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/Z2Poisson.lean:137:0: warning: automatically included section variable(s) unused in theorem `YangMills.Z2Poisson.sum_comp_range`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/Z2Poisson.lean:199:0: warning: automatically included section variable(s) unused in theorem `YangMills.Z2Poisson.card_kerM_eq`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/Z2Poisson.lean:231:0: warning: automatically included section variable(s) unused in theorem `YangMills.Z2Poisson.pow_wt`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/Z2Poisson.lean:234:0: warning: automatically included section variable(s) unused in theorem `YangMills.Z2Poisson.sgn_dot`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+YMGap/Z2Poisson.lean:256:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+YMGap/Z2Poisson.lean:256:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+== Z2Torus
+YMGap/Z2Torus.lean:106:49: warning: This simp argument is unused:
+  add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [two_eq_zero', add_comm, add_left_comm, add_a̵s̵s̵o̵c̵,̵ ̵a̵d̵d̵_̵right_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/Z2Torus.lean:106:60: warning: This simp argument is unused:
+  add_right_comm
+
+Hint: Omit it from the simp argument list.
+  simp [two_eq_zero', add_comm, add_left_comm, add_assoc,̵ ̵a̵d̵d̵_̵r̵i̵g̵h̵t̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/Z2Torus.lean:142:71: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [e, P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/Z2Torus.lean:315:36: warning: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [ht', Pi.add_apply, P̵i̵.̵z̵e̵r̵o̵_̵a̵p̵p̵l̵y̵,̵ ̵nsmul_e_apply, ↓reduceIte, if_neg hAB, zero_add, add_zero,
+         ̵ ̵ZMod.natCast_zmod_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/Z2Torus.lean:317:36: warning: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [ht', Pi.add_apply, P̵i̵.̵z̵e̵r̵o̵_̵a̵p̵p̵l̵y̵,̵ ̵nsmul_e_apply, ↓reduceIte, if_neg (Ne.symm hAB), zero_add,
+  ̲  ̲ ̲ ̲ ̲ ̲add_zero, ZMod.natCast_zmod_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/Z2Torus.lean:317:110: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [ht', Pi.add_apply, Pi.zero_apply, nsmul_e_apply, ↓reduceIte, if_neg (Ne.symm hAB),
+  ̲  ̲ ̲ ̲ ̲ ̲zero_add, a̵d̵d̵_̵z̵e̵r̵o̵,̵ZMod.natCast_zmod_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Z2Count
+YMGap/Z2Count.lean:55:19: warning: This simp argument is unused:
+  ZMod.natCast_zmod_val
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵Z̵M̵o̵d̵.̵n̵a̵t̵C̵a̵s̵t̵_̵z̵m̵o̵d̵_̵v̵a̵l̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/Z2Count.lean:76:76: warning: Variable name `hz₀` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/Z2Count.lean:154:54: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [hz, Pi.add_apply, nsmul_e_apply, i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵,̵ ̵hz0, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+== Z2Vacua
+YMGap/Z2Vacua.lean:109:41: warning: This simp argument is unused:
+  sum_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [dotProduct, cyc, mul_sum,̵ ̵s̵u̵m̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/Z2Vacua.lean:165:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+YMGap/Z2Vacua.lean:206:40: warning: Variable name `hq1` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/Z2Vacua.lean:317:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+YMGap/Z2Vacua.lean:264:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+YMGap/Z2Vacua.lean:358:15: warning: Variable name `s` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/Z2Vacua.lean:367:8: error: (kernel) unknown constant 'YangMills.Z2Torus.Zs_lower'
+FAILED Z2Vacua

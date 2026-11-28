@@ -1,0 +1,26 @@
+YMGap/CubeGap.lean:428:55: warning: Variable name `hB` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/CubeGap.lean:466:67: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+YMGap/CubeGap.lean:464:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+YMGap/CubeGap.lean:465:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+YMGap/CubeGap.lean:466:67: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+YMGap/CubeGap.lean:519:36: error: Application type mismatch: The argument
+  w
+has type
+  C.book.Word
+but is expected to have type
+  (Family.book ?m.588).Word
+in the application
+  eventually_near w
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.

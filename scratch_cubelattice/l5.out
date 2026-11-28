@@ -1,0 +1,20 @@
+YMGap/CubeLattice.lean:350:80: error: unsolved goals
+G : Gauge
+C : Family G
+S : Table C.book
+V : Chamber S YM.timeAxis
+H : S.RealSpin
+hs : S.Symmetric
+hsm : S.Smooth
+ℓ : ℝ≥0
+κ : ℝ
+h✝ : SmearedCubeGapAbove S (ℓ + ℓ) κ
+Rs : V.H.space →L[ℂ] V.H.space := ∑ g, ParitySwap.rep V H ↑g ⋯
+h : Rs = ∑ g, ParitySwap.rep V H ↑g ⋯
+⊢ GapAboveOn V (CubeFixed V H) ℓ κ
+YMGap/CubeLattice.lean:351:77: error: unexpected token 'Σ'; expected command
+YMGap/CubeLattice.lean:417:39: warning: Variable name `m` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

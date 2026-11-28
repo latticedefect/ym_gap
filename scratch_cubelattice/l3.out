@@ -1,0 +1,152 @@
+YMGap/CubeLattice.lean:194:60: error: unsolved goals
+G : Gauge
+C : Family G
+S : Table C.book
+V : Chamber S YM.timeAxis
+hs : S.Symmetric
+hsm : S.Smooth
+u : Future C.book timeAxis
+B : ℕ → Bulb (positions ↑u) timeAxis
+hB : Tendsto (fun i => (B i).bump.rOut) atTop (𝓝 0)
+hx : Pairing.single (positions ↑u) timeAxis
+z : V.GNS.H.space := V.GNS.plant u
+hzdef : z = V.GNS.plant u
+hz0 : wordVec V (tokens ↑u) (positions ↑u) = z
+h :
+  Tendsto
+    (fun i =>
+      ∫ (z : YM.Points ((B i).tests (tokens ↑u)).n × YM.Points ((B i).tests (tokens ↑u)).n),
+        S.smeared YM.timeAxis ((B i).tests (tokens ↑u)) ((B i).tests (tokens ↑u)) z)
+    atTop (𝓝 (S.gram YM.timeAxis ↑u ↑u))
+e :
+  ∀ (k : ℕ),
+    ‖smearedVec V ((B k).tests (tokens ↑u))‖ ^ 2 =
+      (∫ (z' : YM.Points ((B k).tests (tokens ↑u)).n × YM.Points ((B k).tests (tokens ↑u)).n),
+          S.smeared timeAxis ((B k).tests (tokens ↑u)) ((B k).tests (tokens ↑u)) z').re
+⊢ RCLike.re (S.gram YM.timeAxis ↑u ↑u) = (S.gram timeAxis ↑u ↑u).re
+YMGap/CubeLattice.lean:204:62: error: unsolved goals
+G : Gauge
+C : Family G
+S : Table C.book
+V : Chamber S YM.timeAxis
+hs : S.Symmetric
+hsm : S.Smooth
+u : Future C.book timeAxis
+B : ℕ → Bulb (positions ↑u) timeAxis
+hB : Tendsto (fun i => (B i).bump.rOut) atTop (𝓝 0)
+hx : Pairing.single (positions ↑u) timeAxis
+z : V.GNS.H.space := V.GNS.plant u
+hzdef : z = V.GNS.plant u
+hz0 : wordVec V (tokens ↑u) (positions ↑u) = z
+hn : Tendsto (fun k => ‖smearedVec V ((B k).tests (tokens ↑u))‖ ^ 2) atTop (𝓝 (‖z‖ ^ 2))
+hK : ContinuousAt (fun x => ⟪z, wordVec V (tokens ↑u) x⟫_ℂ) (positions ↑u)
+k : ℕ
+this :
+  Integrable (fun a => ((innerSL ℂ) z) (((B k).tests (tokens ↑u)).f a • wordVec V ((B k).tests (tokens ↑u)).v a)) volume
+x : YM.Points ((B k).tests (tokens ↑u)).n
+⊢ ⟪z, wordVec V ((B k).tests (tokens ↑u)).v x⟫_ℂ = ⟪z, wordVec V (tokens ↑u) x⟫_ℂ ∨ ((B k).tests (tokens ↑u)).f x = 0
+YMGap/CubeLattice.lean:199:27: error: unsolved goals
+G : Gauge
+C : Family G
+S : Table C.book
+V : Chamber S YM.timeAxis
+hs : S.Symmetric
+hsm : S.Smooth
+u : Future C.book timeAxis
+B : ℕ → Bulb (positions ↑u) timeAxis
+hB : Tendsto (fun i => (B i).bump.rOut) atTop (𝓝 0)
+hx : Pairing.single (positions ↑u) timeAxis
+z : V.GNS.H.space := V.GNS.plant u
+hzdef : z = V.GNS.plant u
+hz0 : wordVec V (tokens ↑u) (positions ↑u) = z
+hn : Tendsto (fun k => ‖smearedVec V ((B k).tests (tokens ↑u))‖ ^ 2) atTop (𝓝 (‖z‖ ^ 2))
+hK : ContinuousAt (fun x => ⟪z, wordVec V (tokens ↑u) x⟫_ℂ) (positions ↑u)
+hP : ∀ (k : ℕ), Integrable (fun x => ((B k).tests (tokens ↑u)).f x * ⟪z, wordVec V (tokens ↑u) x⟫_ℂ) volume
+h : Tendsto (fun i => ((B i).tests (tokens ↑u)).f.applyTo fun x => ⟪z, wordVec V (tokens ↑u) x⟫_ℂ) atTop (𝓝 ⟪z, z⟫_ℂ)
+k : ℕ
+x : YM.Points ((B k).tests (tokens ↑u)).n
+⊢ ⟪z, wordVec V (tokens ↑u) x⟫_ℂ = ⟪z, wordVec V ((B k).tests (tokens ↑u)).v x⟫_ℂ ∨ ((B k).tests (tokens ↑u)).f x = 0
+YMGap/CubeLattice.lean:219:88: error: unsolved goals
+G : Gauge
+C : Family G
+S : Table C.book
+V : Chamber S YM.timeAxis
+hs : S.Symmetric
+hsm : S.Smooth
+u : Future C.book timeAxis
+B : ℕ → Bulb (positions ↑u) timeAxis
+hB : Tendsto (fun i => (B i).bump.rOut) atTop (𝓝 0)
+hx : Pairing.single (positions ↑u) timeAxis
+z : V.GNS.H.space := V.GNS.plant u
+hzdef : z = V.GNS.plant u
+hz0 : wordVec V (tokens ↑u) (positions ↑u) = z
+hn : Tendsto (fun k => ‖smearedVec V ((B k).tests (tokens ↑u))‖ ^ 2) atTop (𝓝 (‖z‖ ^ 2))
+hc : Tendsto (fun k => ⟪z, smearedVec V ((B k).tests (tokens ↑u))⟫_ℂ) atTop (𝓝 ⟪z, z⟫_ℂ)
+k : ℕ
+⊢ ‖smearedVec V ((B k).tests (tokens ↑u))‖ ^ 2 - 2 * RCLike.re ⟪smearedVec V ((B k).tests (tokens ↑u)), z⟫_ℂ + ‖z‖ ^ 2 =
+    ‖smearedVec V ((B k).tests (tokens ↑u))‖ ^ 2 - 2 * (⟪smearedVec V ((B k).tests (tokens ↑u)), z⟫_ℂ).re + ‖z‖ ^ 2
+YMGap/CubeLattice.lean:225:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  RCLike.re ⟪?x, ?x⟫_ℂ
+in the target expression
+  ‖z‖ ^ 2 - 2 * (⟪z, z⟫_ℂ).re + ‖z‖ ^ 2 = 0
+
+G : Gauge
+C : Family G
+S : Table C.book
+V : Chamber S YM.timeAxis
+hs : S.Symmetric
+hsm : S.Smooth
+u : Future C.book timeAxis
+B : ℕ → Bulb (positions ↑u) timeAxis
+hB : Tendsto (fun i => (B i).bump.rOut) atTop (𝓝 0)
+hx : Pairing.single (positions ↑u) timeAxis
+z : V.GNS.H.space := V.GNS.plant u
+hzdef : z = V.GNS.plant u
+hz0 : wordVec V (tokens ↑u) (positions ↑u) = z
+hn : Tendsto (fun k => ‖smearedVec V ((B k).tests (tokens ↑u))‖ ^ 2) atTop (𝓝 (‖z‖ ^ 2))
+hc : Tendsto (fun k => ⟪z, smearedVec V ((B k).tests (tokens ↑u))⟫_ℂ) atTop (𝓝 ⟪z, z⟫_ℂ)
+e :
+  ∀ (k : ℕ),
+    ‖smearedVec V ((B k).tests (tokens ↑u)) - z‖ ^ 2 =
+      ‖smearedVec V ((B k).tests (tokens ↑u))‖ ^ 2 - 2 * (⟪z, smearedVec V ((B k).tests (tokens ↑u))⟫_ℂ).re + ‖z‖ ^ 2
+h3 :
+  Tendsto
+    (fun x =>
+      ‖smearedVec V ((B x).tests (tokens ↑u))‖ ^ 2 -
+          2 * (Complex.re ∘ fun k => ⟪z, smearedVec V ((B k).tests (tokens ↑u))⟫_ℂ) x +
+        ‖z‖ ^ 2)
+    atTop (𝓝 (‖z‖ ^ 2 - 2 * (⟪z, z⟫_ℂ).re + ‖z‖ ^ 2))
+⊢ ‖z‖ ^ 2 - 2 * (⟪z, z⟫_ℂ).re + ‖z‖ ^ 2 = 0
+YMGap/CubeLattice.lean:208:12: warning: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵i̵n̵n̵e̵r̵_̵s̵m̵u̵l̵_̵r̵i̵g̵h̵t̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubeLattice.lean:215:10: warning: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵i̵n̵n̵e̵r̵_̵s̵m̵u̵l̵_̵r̵i̵g̵h̵t̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/CubeLattice.lean:346:5: error: unexpected token 'Σ'; expected '_' or identifier
+YMGap/CubeLattice.lean:345:80: error: unsolved goals
+G : Gauge
+C : Family G
+S : Table C.book
+V : Chamber S YM.timeAxis
+H : S.RealSpin
+hs : S.Symmetric
+hsm : S.Smooth
+ℓ : ℝ≥0
+κ : ℝ
+h : SmearedCubeGapAbove S (ℓ + ℓ) κ
+a✝ : ?m.24 := sorry
+⊢ GapAboveOn V (CubeFixed V H) ℓ κ
+YMGap/CubeLattice.lean:412:39: warning: Variable name `m` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

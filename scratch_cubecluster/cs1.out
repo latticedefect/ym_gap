@@ -1,0 +1,25 @@
+YMGap/CubeSector.lean:166:6: error(lean.unknownIdentifier): Unknown identifier `act_append'`
+YMGap/CubeSector.lean:158:85: error: unsolved goals
+G : Gauge
+C : Family G
+T : Table C.book
+V : Chamber T YM.timeAxis
+H : T.RealSpin
+P : Spread V
+s : Signed
+hs : Spatial s
+d : ℝ≥0
+w : C.book.Word
+h : Slab timeAxis d w
+q : Future C.book YM.timeAxis
+⊢ act s w ++ raised timeAxis d (act s ↑q) = act s (w ++ raised timeAxis d ↑q)
+YMGap/CubeSector.lean:244:8: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+YMGap/CubeSector.lean:220:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

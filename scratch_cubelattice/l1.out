@@ -1,0 +1,23 @@
+YMGap/CubeLattice.lean:119:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (y : Points W.n), (moveTest s hsp W).f y • wordVec V (moveTest s hsp W).v y
+in the target expression
+  ∫ (x : YM.Points (moveTest s hsp W).n), (moveTest s hsp W).f x • wordVec V (moveTest s hsp W).v x =
+    (ParitySwap.rep V H s hsp) (∫ (x : YM.Points W.n), W.f x • wordVec V W.v x)
+
+G : Gauge
+C : Family G
+S : Table C.book
+V : Chamber S YM.timeAxis
+H : S.RealSpin
+hs : S.Symmetric
+hsm : S.Smooth
+s : Signed
+hsp : Spatial s
+W : PastTest C.book timeAxis
+hmp : MeasurePreserving (⇑(pmove s.ortho W.n)) volume volume
+h1 :
+  ∫ (x : Points W.n),
+      (moveTest s hsp W).f ((pmove s.ortho W.n) x) • wordVec V (moveTest s hsp W).v ((pmove s.ortho W.n) x) =
+    ∫ (y : Points W.n), (moveTest s hsp W).f y • wordVec V (moveTest s hsp W).v y
+⊢ ∫ (x : YM.Points (moveTest s hsp W).n), (moveTest s hsp W).f x • wordVec V (moveTest s hsp W).v x =
+    (ParitySwap.rep V H s hsp) (∫ (x : YM.Points W.n), W.f x • wordVec V W.v x)

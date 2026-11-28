@@ -1,0 +1,4 @@
+ym_gap graph: 6861 theorems, 309 statements
+dag/: 6861 theorems, 96 closed statements, 213 predicates, 312 edges, 86 statements reach the terminal
+python3 scripts/graph.py  16.27s user 3.38s system 89% cpu 21.991 total
+graph exit 0

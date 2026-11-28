@@ -1,0 +1,19 @@
+YMGap/CubeChessboard.lean:176:76: error: Tactic `decide` failed for proposition
+  ∀ (i : Fin 3) (g : Cube), reflC i (reflC i g) = g
+because its `Decidable` instance
+  Nat.decidableForallFin fun i => ∀ (g : Cube), reflC i (reflC i g) = g
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `decidable_of_decidable_of_iff`, `decidable_of_iff`, `instDecidableAnd`, `instDecidableEqBool`, `instDecidableEqFin`, `instDecidableEqNat`, `Bool.decEq`, `Finset.decidableDforallFinset`, `Fintype.decidableEqEquivFintype`, `Fintype.decidableForallFintype`, `Fintype.decidablePiFintype`, `List.decidableBAll`, `Multiset.decidableDforallMultiset`, `Multiset.decidableForallMultiset`, `Nat.decEq`, `Nat.decidableBallLT`, `Nat.decidableForallFin`, `Subtype.instDecidableEq`, `instDecidableEqSigned`, and `instDecidableEqSigned.decEq`, reduction got stuck at the `Decidable` instance
+  ⋯ ▸ isTrue ⋯
+
+Hint: Reduction got stuck on `▸` (Eq.rec), which suggests that one of the `Decidable` instances is defined using tactics such as `rw` or `simp`. To avoid tactics, make use of functions such as `«inferInstanceAs»` or `decidable_of_decidable_of_iff` to alter a proposition.
+YMGap/CubeChessboard.lean:178:82: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+YMGap/CubeChessboard.lean:194:56: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+timeout 1200 scripts/lean_check.sh YMGap/CubeChessboard.lean  5.68s user 4.32s system 49% cpu 20.012 total

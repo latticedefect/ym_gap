@@ -1,0 +1,11 @@
+import Mathlib
+#check @HasSum.nat_add_neg
+#check @Complex.exp_mul_I
+#check @Complex.ofReal_cpow
+#check @MeasureTheory.integral_tsum
+#check @MeasureTheory.integral_tsum_of_summable_integral_norm
+#check @MonotoneOn.union
+#check @intervalIntegral.integral_comp_sub_left
+#check @integral_sin_sq
+#check @Real.mul_le_sin
+#check @integrable_withDensity_iff_integrable_smul

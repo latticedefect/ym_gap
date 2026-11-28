@@ -1,0 +1,1 @@
+timeout 900 scripts/lean_check.sh scratch_chessboard/Test1.lean  2.55s user 2.27s system 106% cpu 4.512 total

@@ -1,0 +1,16 @@
+== Z2Vacua
+YMGap/Z2Vacua.lean:264:51: error: unexpected token 'set_option'; expected 'lemma'
+YMGap/Z2Vacua.lean:324:51: error: unexpected token 'set_option'; expected 'lemma'
+== Z2Animals
+== Z2Peierls
+YMGap/Z2Peierls.lean:319:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+YMGap/Z2Peierls.lean:460:8: error: (kernel) unknown constant 'YangMills.Z2Torus.oddSum_le'
+== Z2Gauge
+== TwoComponent
+== axioms
+'YangMills.TwoComponent.not_torusStartConstOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwoComponent.not_ownStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TwoComponent.doublingDefect₂_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Z2Gauge.z2_defect_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Z2Torus.vacuum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Z2Torus.Peven_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
